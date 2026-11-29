@@ -9153,7 +9153,7 @@ export const grammarQuestions = [
         "meaning": "đường xu hướng tuyến tính"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0678",
@@ -9181,7 +9181,7 @@ export const grammarQuestions = [
         "meaning": "nhạy cảm/dễ vỡ"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0565",
@@ -9382,7 +9382,7 @@ export const grammarQuestions = [
         "meaning": "sự theo dõi"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0588",
@@ -9410,7 +9410,7 @@ export const grammarQuestions = [
         "meaning": "phương pháp chia đôi"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0693",
@@ -9438,7 +9438,7 @@ export const grammarQuestions = [
         "meaning": "điều chỉnh"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0642",
@@ -9466,7 +9466,7 @@ export const grammarQuestions = [
         "meaning": "hãng vận tải/người chuyên chở"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0703",
@@ -9494,7 +9494,7 @@ export const grammarQuestions = [
         "meaning": "bến bốc hàng"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1906",
@@ -9517,7 +9517,7 @@ export const grammarQuestions = [
         "meaning": "hiện vật"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0626",
@@ -9545,7 +9545,7 @@ export const grammarQuestions = [
         "meaning": "tính toán"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0630",
@@ -9573,7 +9573,7 @@ export const grammarQuestions = [
         "meaning": "ngay lập tức"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0029",
@@ -9606,7 +9606,7 @@ export const grammarQuestions = [
         "meaning": "sắp tới"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0592",
@@ -9634,7 +9634,7 @@ export const grammarQuestions = [
         "meaning": "tấm pallet gỗ"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1839",
@@ -9657,7 +9657,7 @@ export const grammarQuestions = [
         "meaning": "sự đổi mới"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1856",
@@ -9680,7 +9680,7 @@ export const grammarQuestions = [
         "meaning": "tim mạch học"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1903",
@@ -9703,7 +9703,7 @@ export const grammarQuestions = [
         "meaning": "độ cao lớn"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0015",
@@ -9736,7 +9736,7 @@ export const grammarQuestions = [
         "meaning": "chuyến công tác"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0662",
@@ -9843,7 +9843,7 @@ export const grammarQuestions = [
         "meaning": "phụ trách/tổ chức (triển lãm)"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0591",
@@ -9871,7 +9871,7 @@ export const grammarQuestions = [
         "meaning": "một cách thành công"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0607",
@@ -9899,7 +9899,7 @@ export const grammarQuestions = [
         "meaning": "mô hình hồi quy"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1910",
@@ -9922,7 +9922,7 @@ export const grammarQuestions = [
         "meaning": "nhận thức"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0700",
@@ -9950,7 +9950,7 @@ export const grammarQuestions = [
         "meaning": "chính sách vận chuyển"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0694",
@@ -9978,7 +9978,7 @@ export const grammarQuestions = [
         "meaning": "một cách thành công"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0683",
@@ -10006,7 +10006,7 @@ export const grammarQuestions = [
         "meaning": "cơ sở/tiện nghi"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0618",
@@ -10034,7 +10034,7 @@ export const grammarQuestions = [
         "meaning": "một cách an toàn/chắc chắn"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0583",
@@ -10062,7 +10062,7 @@ export const grammarQuestions = [
         "meaning": "tờ khai"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1885",
@@ -10085,7 +10085,7 @@ export const grammarQuestions = [
         "meaning": "triển khai/thực hiện"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1806",
@@ -10108,7 +10108,7 @@ export const grammarQuestions = [
         "meaning": "sự tư vấn/thăm khám"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0621",
@@ -10136,7 +10136,7 @@ export const grammarQuestions = [
         "meaning": "đo lường/đo đạc"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0668",
@@ -10164,7 +10164,7 @@ export const grammarQuestions = [
         "meaning": "mức sai số"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0684",
@@ -10192,7 +10192,7 @@ export const grammarQuestions = [
         "meaning": "xử lý/điều khiển"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0688",
@@ -10220,7 +10220,7 @@ export const grammarQuestions = [
         "meaning": "tung ra/khởi chạy"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0675",
@@ -10248,7 +10248,7 @@ export const grammarQuestions = [
         "meaning": "lịch giao hàng"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0027",
@@ -10281,7 +10281,7 @@ export const grammarQuestions = [
         "meaning": "hội thảo"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0704",
@@ -10309,7 +10309,7 @@ export const grammarQuestions = [
         "meaning": "kiểm soát nhiệt độ"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0594",
@@ -10337,7 +10337,7 @@ export const grammarQuestions = [
         "meaning": "tam giác sắt (trong QLDA)"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1831",
@@ -10360,7 +10360,7 @@ export const grammarQuestions = [
         "meaning": "đề cương khóa học"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0636",
@@ -10388,7 +10388,7 @@ export const grammarQuestions = [
         "meaning": "được chỉ định"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1881",
@@ -10411,7 +10411,7 @@ export const grammarQuestions = [
         "meaning": "bản thảo"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0644",
@@ -10439,7 +10439,7 @@ export const grammarQuestions = [
         "meaning": "sớm/trong thời gian ngắn tới"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0677",
@@ -10467,7 +10467,7 @@ export const grammarQuestions = [
         "meaning": "nặng"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0611",
@@ -10495,7 +10495,7 @@ export const grammarQuestions = [
         "meaning": "phương trình phi tuyến"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0635",
@@ -10523,7 +10523,7 @@ export const grammarQuestions = [
         "meaning": "ngăn chặn/phòng ngừa"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0585",
@@ -10551,7 +10551,7 @@ export const grammarQuestions = [
         "meaning": "xác định/nhận dạng"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1835",
@@ -10574,7 +10574,7 @@ export const grammarQuestions = [
         "meaning": "khởi xướng/phát động"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0562",
@@ -10602,7 +10602,7 @@ export const grammarQuestions = [
         "meaning": "sự đặt chỗ"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0690",
@@ -10630,7 +10630,7 @@ export const grammarQuestions = [
         "meaning": "thiết bị"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1860",
@@ -10653,7 +10653,7 @@ export const grammarQuestions = [
         "meaning": "thuyết phục/hấp dẫn"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1814",
@@ -10676,7 +10676,7 @@ export const grammarQuestions = [
         "meaning": "triết học"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0593",
@@ -10704,7 +10704,7 @@ export const grammarQuestions = [
         "meaning": "cơ sở/tiện nghi"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0032",
@@ -10732,7 +10732,7 @@ export const grammarQuestions = [
         "meaning": "một cách nhiệt tình"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0595",
@@ -10760,7 +10760,7 @@ export const grammarQuestions = [
         "meaning": "tạo ra"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1864",
@@ -10783,7 +10783,7 @@ export const grammarQuestions = [
         "meaning": "khoản trợ cấp/học bổng"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0008",
@@ -10816,7 +10816,7 @@ export const grammarQuestions = [
         "meaning": "người sáng lập"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1889",
@@ -10839,7 +10839,7 @@ export const grammarQuestions = [
         "meaning": "liên ngành"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1914",
@@ -10862,7 +10862,7 @@ export const grammarQuestions = [
         "meaning": "sáng kiến"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0036",
@@ -10895,7 +10895,7 @@ export const grammarQuestions = [
         "meaning": "sự tự động hóa"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0005",
@@ -10928,7 +10928,7 @@ export const grammarQuestions = [
         "meaning": "nảy sinh, phát sinh"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0031",
@@ -10956,7 +10956,7 @@ export const grammarQuestions = [
         "meaning": "nghỉ hưu"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1896",
@@ -10979,7 +10979,7 @@ export const grammarQuestions = [
         "meaning": "kinh phí/nguồn tiền"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1871",
@@ -11002,7 +11002,7 @@ export const grammarQuestions = [
         "meaning": "lời khai/chứng cứ"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0002",
@@ -11035,7 +11035,7 @@ export const grammarQuestions = [
         "meaning": "xem xét, cân nhắc"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1821",
@@ -11058,7 +11058,7 @@ export const grammarQuestions = [
         "meaning": "hợp đồng/thỏa thuận"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0572",
@@ -11086,7 +11086,7 @@ export const grammarQuestions = [
         "meaning": "quy định nghiêm ngặt"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0623",
@@ -11114,7 +11114,7 @@ export const grammarQuestions = [
         "meaning": "thị trường Châu Âu"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0609",
@@ -11142,7 +11142,7 @@ export const grammarQuestions = [
         "meaning": "linh kiện điện tử"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0584",
@@ -11170,7 +11170,7 @@ export const grammarQuestions = [
         "meaning": "linh kiện"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0654",
@@ -11198,7 +11198,7 @@ export const grammarQuestions = [
         "meaning": "sự khởi hành"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0570",
@@ -11226,7 +11226,7 @@ export const grammarQuestions = [
         "meaning": "vượt quá"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0672",
@@ -11254,7 +11254,7 @@ export const grammarQuestions = [
         "meaning": "điều khoản pháp lý"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q0698",
@@ -11282,7 +11282,7 @@ export const grammarQuestions = [
         "meaning": "sự nội suy"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "q1846",
@@ -11305,7 +11305,7 @@ export const grammarQuestions = [
         "meaning": "đáp ứng đúng thời hạn"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0014",
@@ -11333,7 +11333,7 @@ export const grammarQuestions = [
         "meaning": "bắt đầu, khởi đầu"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1921",
@@ -11356,7 +11356,7 @@ export const grammarQuestions = [
         "meaning": "đã được sửa đổi"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0011",
@@ -11389,7 +11389,7 @@ export const grammarQuestions = [
         "meaning": "đại lý buôn bán"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0669",
@@ -11863,7 +11863,7 @@ export const grammarQuestions = [
         "meaning": "nguyên liệu thô"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0582",
@@ -11891,7 +11891,7 @@ export const grammarQuestions = [
         "meaning": "sự thực thi"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0022",
@@ -11919,7 +11919,7 @@ export const grammarQuestions = [
         "meaning": "mua, sắm"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0581",
@@ -11947,7 +11947,7 @@ export const grammarQuestions = [
         "meaning": "khả năng/sức chứa"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0561",
@@ -11975,7 +11975,7 @@ export const grammarQuestions = [
         "meaning": "khía cạnh"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0702",
@@ -12171,7 +12171,7 @@ export const grammarQuestions = [
         "meaning": "tạp chí chuyên ngành"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1815",
@@ -12194,7 +12194,7 @@ export const grammarQuestions = [
         "meaning": "thuộc phẫu thuật"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1836",
@@ -12217,7 +12217,7 @@ export const grammarQuestions = [
         "meaning": "tiểu thuyết gia"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0575",
@@ -12245,7 +12245,7 @@ export const grammarQuestions = [
         "meaning": "tái cơ cấu"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1890",
@@ -12268,7 +12268,7 @@ export const grammarQuestions = [
         "meaning": "thuộc khảo cổ học"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0012",
@@ -12301,7 +12301,7 @@ export const grammarQuestions = [
         "meaning": "thêm, bổ sung"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1832",
@@ -12324,7 +12324,7 @@ export const grammarQuestions = [
         "meaning": "có thể tiếp cận"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1865",
@@ -12347,7 +12347,7 @@ export const grammarQuestions = [
         "meaning": "đoàn làm phim"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1840",
@@ -12370,7 +12370,7 @@ export const grammarQuestions = [
         "meaning": "khách mời ưu tú/đặc biệt"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0013",
@@ -12398,7 +12398,7 @@ export const grammarQuestions = [
         "meaning": "sự xao nhãng, điều gây mất tập trung"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1882",
@@ -12421,7 +12421,7 @@ export const grammarQuestions = [
         "meaning": "giao thức mã hóa"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0687",
@@ -12449,7 +12449,7 @@ export const grammarQuestions = [
         "meaning": "báo cáo số liệu"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0646",
@@ -12477,7 +12477,7 @@ export const grammarQuestions = [
         "meaning": "một cách đáng kể"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0652",
@@ -12505,7 +12505,7 @@ export const grammarQuestions = [
         "meaning": "hàng điện tử"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0666",
@@ -12533,7 +12533,7 @@ export const grammarQuestions = [
         "meaning": "báo cáo hiệu suất"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0643",
@@ -12561,7 +12561,7 @@ export const grammarQuestions = [
         "meaning": "một cách hiệu quả"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0628",
@@ -12589,7 +12589,7 @@ export const grammarQuestions = [
         "meaning": "thời gian giao hàng"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0620",
@@ -12617,7 +12617,7 @@ export const grammarQuestions = [
         "meaning": "một cách đáng kể"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0025",
@@ -12645,7 +12645,7 @@ export const grammarQuestions = [
         "meaning": "điện thoại di động"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0600",
@@ -12673,7 +12673,7 @@ export const grammarQuestions = [
         "meaning": "một cách hiệu quả"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0613",
@@ -12701,7 +12701,7 @@ export const grammarQuestions = [
         "meaning": "sự tăng trưởng"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0682",
@@ -12729,7 +12729,7 @@ export const grammarQuestions = [
         "meaning": "một cách đáng kể"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1907",
@@ -12752,7 +12752,7 @@ export const grammarQuestions = [
         "meaning": "kiểm toán/kiểm tra"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0571",
@@ -12780,7 +12780,7 @@ export const grammarQuestions = [
         "meaning": "sự gợi ý"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1915",
@@ -12803,7 +12803,7 @@ export const grammarQuestions = [
         "meaning": "thực tập sinh"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1813",
@@ -12826,7 +12826,7 @@ export const grammarQuestions = [
         "meaning": "tập luyện"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1880",
@@ -12849,7 +12849,7 @@ export const grammarQuestions = [
         "meaning": "liên tục"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1867",
@@ -12872,7 +12872,7 @@ export const grammarQuestions = [
         "meaning": "thuốc/dược phẩm"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1892",
@@ -12895,7 +12895,7 @@ export const grammarQuestions = [
         "meaning": "bác sĩ nội trú"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1905",
@@ -12918,7 +12918,7 @@ export const grammarQuestions = [
         "meaning": "tình nguyện viên"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1851",
@@ -12941,7 +12941,7 @@ export const grammarQuestions = [
         "meaning": "tập luyện"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0001",
@@ -12969,7 +12969,7 @@ export const grammarQuestions = [
         "meaning": "thuộc địa phương, sở tại"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0030",
@@ -12997,7 +12997,7 @@ export const grammarQuestions = [
         "meaning": "đất đai, khu đất"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1812",
@@ -13020,7 +13020,7 @@ export const grammarQuestions = [
         "meaning": "mua"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1859",
@@ -13043,7 +13043,7 @@ export const grammarQuestions = [
         "meaning": "khai quật"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0034",
@@ -13071,7 +13071,7 @@ export const grammarQuestions = [
         "meaning": "thập kỷ (10 năm)"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0697",
@@ -13099,7 +13099,7 @@ export const grammarQuestions = [
         "meaning": "chi phí vận chuyển"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0564",
@@ -13127,7 +13127,7 @@ export const grammarQuestions = [
         "meaning": "tăng lên"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0599",
@@ -13155,7 +13155,7 @@ export const grammarQuestions = [
         "meaning": "từ vựng"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1908",
@@ -13178,7 +13178,7 @@ export const grammarQuestions = [
         "meaning": "khoa thần kinh"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1828",
@@ -13201,7 +13201,7 @@ export const grammarQuestions = [
         "meaning": "nhà phát triển"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1912",
@@ -13224,7 +13224,7 @@ export const grammarQuestions = [
         "meaning": "phòng tổng thống"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1862",
@@ -13247,7 +13247,7 @@ export const grammarQuestions = [
         "meaning": "giàn/thiết bị"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1817",
@@ -13270,7 +13270,7 @@ export const grammarQuestions = [
         "meaning": "rạn san hô"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1863",
@@ -13293,7 +13293,7 @@ export const grammarQuestions = [
         "meaning": "gỡ lỗi"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1930",
@@ -13316,7 +13316,7 @@ export const grammarQuestions = [
         "meaning": "buổi biểu diễn"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1866",
@@ -13339,7 +13339,7 @@ export const grammarQuestions = [
         "meaning": "nắm vững/thông thạo"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1830",
@@ -13362,7 +13362,7 @@ export const grammarQuestions = [
         "meaning": "nguyên liệu"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1917",
@@ -13385,7 +13385,7 @@ export const grammarQuestions = [
         "meaning": "thập kỷ"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1816",
@@ -13689,7 +13689,7 @@ export const grammarQuestions = [
         "meaning": "kỳ thực tập"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1808",
@@ -13712,7 +13712,7 @@ export const grammarQuestions = [
         "meaning": "dàn nhạc giao hưởng"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1883",
@@ -13735,7 +13735,7 @@ export const grammarQuestions = [
         "meaning": "kỳ lưu trú/nội trú"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1833",
@@ -13758,7 +13758,7 @@ export const grammarQuestions = [
         "meaning": "vũ công chính"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1858",
@@ -13781,7 +13781,7 @@ export const grammarQuestions = [
         "meaning": "giám tuyển/người quản lý bảo tàng"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0023",
@@ -13809,7 +13809,7 @@ export const grammarQuestions = [
         "meaning": "an ninh, bảo vệ"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1927",
@@ -14115,7 +14115,7 @@ export const grammarQuestions = [
         "meaning": "tiếp thị"
       }
     ],
-    "difficulty": "easy"
+    "difficulty": "hard"
   },
   {
     "id": "q0632",
@@ -14143,7 +14143,7 @@ export const grammarQuestions = [
         "meaning": "phương pháp chia đôi"
       }
     ],
-    "difficulty": "easy"
+    "difficulty": "hard"
   },
   {
     "id": "q0641",
@@ -14171,7 +14171,7 @@ export const grammarQuestions = [
         "meaning": "tuần trước"
       }
     ],
-    "difficulty": "easy"
+    "difficulty": "hard"
   },
   {
     "id": "q0655",
@@ -14199,7 +14199,7 @@ export const grammarQuestions = [
         "meaning": "phê duyệt"
       }
     ],
-    "difficulty": "easy"
+    "difficulty": "hard"
   },
   {
     "id": "q0606",
@@ -14227,7 +14227,7 @@ export const grammarQuestions = [
         "meaning": "kiểm tra/thanh tra"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q1819",
@@ -14250,7 +14250,7 @@ export const grammarQuestions = [
         "meaning": "sảnh ăn"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q1820",
@@ -14273,7 +14273,7 @@ export const grammarQuestions = [
         "meaning": "danh giá/uy tín"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0018",
@@ -14306,7 +14306,7 @@ export const grammarQuestions = [
         "meaning": "kính cường lực"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0024",
@@ -14339,7 +14339,7 @@ export const grammarQuestions = [
         "meaning": "chi nhánh"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1900",
@@ -14362,7 +14362,7 @@ export const grammarQuestions = [
         "meaning": "ngoại lai/kì lạ"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q0577",
@@ -14390,7 +14390,7 @@ export const grammarQuestions = [
         "meaning": "sự sửa đổi"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1887",
@@ -14464,7 +14464,7 @@ export const grammarQuestions = [
         "meaning": "sự ước tính thời gian"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0676",
@@ -14492,7 +14492,7 @@ export const grammarQuestions = [
         "meaning": "giao hàng"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0614",
@@ -14520,7 +14520,7 @@ export const grammarQuestions = [
         "meaning": "điều chỉnh"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0659",
@@ -14548,7 +14548,7 @@ export const grammarQuestions = [
         "meaning": "hành trình/chuyến đi"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0016",
@@ -14576,7 +14576,7 @@ export const grammarQuestions = [
         "meaning": "xử lý"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q1824",
@@ -14599,7 +14599,7 @@ export const grammarQuestions = [
         "meaning": "an toàn/bảo mật"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0006",
@@ -14984,7 +14984,7 @@ export const grammarQuestions = [
         "meaning": "vận chuyển"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0009",
@@ -15012,7 +15012,7 @@ export const grammarQuestions = [
         "meaning": "mới nhất, gần đây nhất"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0657",
@@ -15040,7 +15040,7 @@ export const grammarQuestions = [
         "meaning": "cảng"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0689",
@@ -15068,7 +15068,7 @@ export const grammarQuestions = [
         "meaning": "tự động"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q1870",
@@ -15494,7 +15494,7 @@ export const grammarQuestions = [
         "meaning": "thông quan hải quan"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0004",
@@ -15619,7 +15619,7 @@ export const grammarQuestions = [
         "meaning": "tiêu chuẩn"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0580",
@@ -15647,7 +15647,7 @@ export const grammarQuestions = [
         "meaning": "nộp"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0667",
@@ -15675,7 +15675,7 @@ export const grammarQuestions = [
         "meaning": "dự đoán"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "hard"
   },
   {
     "id": "q0649",
