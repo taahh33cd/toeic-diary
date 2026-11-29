@@ -164,6 +164,155 @@ function buildScorer(questions) {
   };
 }
 
+/* ------------------------------------------------- bậc ngữ pháp để rải đề */
+
+/**
+ * Thẻ nào xếp lại thứ tự đề cho độ khó tăng dần từ test 1 -> test cuối thì bật
+ * `ramped: true` trong lib/grammar/topics.ts — khai ở đó chứ không khai ở đây,
+ * vì web cũng cần biết (nhãn Dễ/TB/Khó của đề lấy theo vị trí, xem
+ * lib/grammar/test-difficulty.ts), hai chỗ khai hai nơi là sớm muộn lệch nhau.
+ *
+ * Mặc định thứ tự đề = thứ tự nguồn (bank cũ rồi từng thẻ Docs), nên thẻ không
+ * bật cờ vẫn giữ nguyên đề như cũ. Bật cờ cho thẻ mới thì phải viết bậc ngữ
+ * pháp cho thẻ đó: bậc của "12 thì" dưới đây không dùng lại được cho so sánh
+ * hay giới từ.
+ */
+
+/**
+ * Bậc dạng thì, 1 (dễ) -> 5 (khó), dò theo DẠNG CỦA ĐÁP ÁN ĐÚNG chứ không theo
+ * từ khoá tiếng Việt trong lời giải: lời giải viết tự do ("Bị động", "Thể bị
+ * động của động từ khuyết thiếu", "Hiện tại tiếp diễn bị động") nên dò chữ thì
+ * 10 câu rơi ra ngoài, còn dạng đáp án thì phủ đủ 310/310 câu.
+ *
+ *   1  thì đơn thuần: hiện tại / quá khứ / tương lai đơn
+ *   2  tiếp diễn, hiện tại hoàn thành, khuyết thiếu
+ *   3  quá khứ / tương lai hoàn thành, hoàn thành tiếp diễn
+ *   4  thì + bị động
+ *   5  thì + điều kiện loại 2/3, đảo ngữ, giả định cách
+ *
+ * Mỗi luật là [bậc, tên dạng, regex trên đáp án, regex trên lời giải]. Luật có
+ * cả hai regex thì phải khớp cả hai. Xét từ trên xuống, khớp cái đầu tiên.
+ *
+ * Trợ động từ hay nằm sẵn trong câu nên đáp án nhiều khi chỉ còn mảnh
+ * ("be obtained", "being cleaned") — phải nhận cả mảnh, và `not` chen giữa
+ * ("will not be prepared") cũng vẫn là bị động.
+ */
+const TENSE_FORMS = [
+  [5, "điều kiện loại 2/3/hỗn hợp", null, /loại 2|loại 3|loại hỗn hợp|ước ở hiện tại/i],
+  [5, "đảo ngữ / giả định", null, /đảo ngữ|giả định|subjunctive/i],
+  [5, "would have + V3", /^would\s+have\s+/i, null],
+
+  // `been/be + V-ing` là tiếp diễn CHỦ ĐỘNG (have been studying), `been/be + V3`
+  // mới là bị động (has been translated). Phải loại -ing ở đây, không thì luật
+  // bị động chặn trước luật hoàn thành tiếp diễn bên dưới và 27 câu chủ động bị
+  // gắn nhãn bị động.
+  [4, "bị động (mảnh been V3)", /^been\s+(?!\w+ing)\w+/i, null],
+  [4, "bị động (mảnh being V3)", /^being\s+\w+/i, null],
+  [4, "bị động (mảnh be V3)", /^be\s+(?!\w+ing)\w+/i, null],
+  [4, "bị động hoàn thành", /^(?:will\s+)?(?:have|has|had)\s+(?:not\s+)?been\s+(?!\w+ing)\w+/i, null],
+  [4, "bị động tiếp diễn", /^(?:is|are|am|was|were)\s+being\s+\w+/i, null],
+  [4, "bị động tương lai", /^will\s+(?:not\s+)?be\s+(?!\w+ing)\w+/i, null],
+  [4, "bị động khuyết thiếu", /^(?:can|could|should|must|may|might)\s+(?:not\s+)?be\s+(?!\w+ing)\w+/i, null],
+  [4, "bị động đơn", /^(?:is|are|am|was|were)\s+(?:not\s+)?[a-z]+(?:ed|en|n|t|d)$/i, null],
+
+  [3, "tương lai hoàn thành tiếp diễn", /^will\s+have\s+been\s+\w+ing$/i, null],
+  [3, "hiện tại hoàn thành tiếp diễn", /^(?:have|has)\s+been\s+\w+ing$/i, null],
+  [3, "quá khứ hoàn thành tiếp diễn", /^had\s+been\s+\w+ing$/i, null],
+  [3, "tiếp diễn (mảnh been V-ing)", /^been\s+\w+ing$/i, null],
+  [3, "tương lai hoàn thành", /^will\s+have\s+\w+/i, null],
+  [3, "quá khứ hoàn thành", /^had\s+\w+/i, null],
+
+  [2, "hiện tại hoàn thành", /^(?:have|has)\s+\w+/i, null],
+  [2, "tương lai tiếp diễn", /^will\s+be\s+\w+ing$/i, null],
+  [2, "tiếp diễn", /^(?:is|are|am|was|were)\s+\w+ing$/i, null],
+
+  [1, "tương lai đơn", /^(?:will|shall)\s+\w+$/i, null],
+  [1, "be (là/thì)", /^(?:is|are|am|was|were)$/i, null],
+];
+
+/** `{ tier, form }` của một câu. Không có luật nào khớp -> ném, đừng gán bừa bậc 1. */
+function tenseTier(q) {
+  const ans = String(q.options?.[q.correct_answer] ?? "").trim();
+  const hay = `${q.explanation_grammar ?? ""} ${q.explanation_reason ?? ""}`;
+
+  for (const [tier, form, reAns, reHay] of TENSE_FORMS) {
+    if (reAns && reHay) {
+      if (reAns.test(ans) && reHay.test(hay)) return { tier, form };
+      continue;
+    }
+    if (reAns && reAns.test(ans)) return { tier, form };
+    if (!reAns && reHay && reHay.test(hay)) return { tier, form };
+  }
+
+  // Đáp án một từ: V / V-s / V-ed / V-ing / to V.
+  //
+  // Nhưng be đứng sẵn ngay trước ô trống ("are being ______", "should be
+  // ______") thì ô trống chính là V3 của câu bị động, dù đáp án chỉ một từ —
+  // học viên vẫn phải nhận ra khung bị động, nên không được tính là thì đơn.
+  // Đáp án -ing thì khung đó là tiếp diễn chủ động, để rơi xuống luật V-ing.
+  if (/^[\w'-]+$/.test(ans) && !/ing$/i.test(ans) && /\b(?:is|are|am|was|were|be|been|being)\s+(?:not\s+)?_{2,}/i.test(q.question))
+    return { tier: 4, form: "bị động (ô trống là V3)" };
+
+  if (/^to\s+\w+$/i.test(ans)) return { tier: 1, form: "nguyên thể (to V)" };
+  if (/^\w+ing$/i.test(ans)) return { tier: 2, form: "V-ing" };
+  if (/^(?:can|could|should|must|may|might|would)\s+/i.test(ans)) return { tier: 2, form: "khuyết thiếu" };
+  if (/^[\w'-]+$/.test(ans)) {
+    if (/quá khứ đơn/i.test(hay)) return { tier: 1, form: "quá khứ đơn" };
+    if (/hiện tại đơn/i.test(hay)) return { tier: 1, form: "hiện tại đơn" };
+    return { tier: 1, form: "thì đơn (V/V-s/V-ed)" };
+  }
+  throw new Error(`Không phân được bậc thì cho ${q.id}: đáp án ${JSON.stringify(ans)}`);
+}
+
+/**
+ * Rải lại các test của một thẻ cho độ khó tăng dần từ test 1 đến test cuối,
+ * giữ nguyên số câu mỗi test.
+ *
+ * Xếp cứng theo điểm rồi cắt khúc thì được đường tăng sạch nhưng test 1 thành
+ * 20 câu cùng một dạng (toàn quá khứ đơn), nên ở đây mỗi lần lấy câu được phép
+ * nhìn trước LOOKAHEAD câu để chọn dạng thì chưa xuất hiện trong test đó. Ô cửa
+ * nhìn trước hẹp dần khi test gần đủ câu, nên không câu nào xê dịch quá
+ * LOOKAHEAD bậc so với chỗ của nó trong thứ tự cứng — tâm độ khó vẫn tăng đều,
+ * chỉ là mỗi test có vài dạng thì khác nhau thay vì một dạng lặp lại.
+ *
+ * 14 là con số đo được, không phải đoán: 8 thì test 8 có 18/25 câu cùng dạng
+ * "hiện tại hoàn thành"; 20-30 thì biến thiên không khá hơn nữa mà bắt đầu để
+ * câu thì đơn (bậc 1) lọt xuống test 9-10, học tới đề 10 còn gặp hiện tại đơn.
+ */
+const LOOKAHEAD = 14;
+
+function redistributeTests(tests, keyOf, formOf) {
+  const pool = tests.flatMap((t) => t.questions);
+  const remaining = pool
+    .map((q, i) => ({ q, i }))
+    .sort((a, b) => keyOf(a.q) - keyOf(b.q) || a.i - b.i)
+    .map((x) => x.q);
+
+  for (const test of tests) {
+    const size = test.questions.length;
+    const picked = [];
+    const used = new Map();
+
+    for (let n = 0; n < size; n++) {
+      const windowEnd = Math.min(remaining.length, size - n + LOOKAHEAD);
+      let bestIdx = 0;
+      let bestUsed = Infinity;
+      for (let i = 0; i < windowEnd; i++) {
+        const u = used.get(formOf(remaining[i])) ?? 0;
+        if (u < bestUsed) {
+          bestUsed = u;
+          bestIdx = i;
+          if (u === 0) break; // dạng chưa dùng, và là câu dễ nhất trong số đó
+        }
+      }
+      const [q] = remaining.splice(bestIdx, 1);
+      picked.push(q);
+      used.set(formOf(q), (used.get(formOf(q)) ?? 0) + 1);
+    }
+    test.questions = picked;
+  }
+}
+
 /* -------------------------------------------------------------- nạp dữ liệu */
 
 const base = JSON.parse(fs.readFileSync(path.join(DATA, "base-questions.json"), "utf8"));
@@ -321,18 +470,33 @@ function readTopics() {
     // Bỏ comment để regex dưới đây không bị chặn giữa name: và testSizes:.
     .replace(/^\s*\/\/.*$/gm, "");
   const out = [];
-  const re = /id:\s*"([^"]+)",\s*slug:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*testSizes:\s*\[([^\]]*)\]/g;
+  const re =
+    /id:\s*"([^"]+)",\s*slug:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*(ramped:\s*true,\s*)?testSizes:\s*\[([^\]]*)\]/g;
   let m;
   while ((m = re.exec(block))) {
     out.push({
       id: m[1],
       slug: m[2],
       name: m[3],
-      testSizes: m[4]
+      ramped: Boolean(m[4]),
+      testSizes: m[5]
         .split(",")
         .map((s) => Number(s.trim()))
         .filter((n) => Number.isFinite(n) && n > 0),
     });
+  }
+
+  // `ramped` đặt sai chỗ (sau testSizes, sau emoji…) thì regex trên không thấy
+  // và thẻ đó âm thầm không được rải lại. Đếm đối chiếu để dừng ngay thay vì
+  // xuất ra một file questions.ts sai thứ tự mà không ai biết.
+  const declared = (block.match(/ramped:\s*true/g) ?? []).length;
+  const parsed = out.filter((t) => t.ramped).length;
+  if (declared !== parsed) {
+    console.error(
+      `topics.ts có ${declared} thẻ ghi "ramped: true" nhưng đọc được ${parsed}.` +
+        ` Phải đặt "ramped: true" ngay TRƯỚC testSizes của thẻ đó.`
+    );
+    process.exit(1);
   }
   return out;
 }
@@ -413,12 +577,42 @@ const T_HARD = p(2 / 3);
 const bandOf = (total) => (total <= T_EASY ? "easy" : total <= T_HARD ? "medium" : "hard");
 
 const scoreById = new Map(scored.map((s) => [s.q, s]));
-const csv = ["topic,test,thu_tu_cu,thu_tu_moi,id,diem,bac,ngu_phap,cau,tu_vung,gay_nhieu,cau_hoi"];
+
+/* ------------------------------------ rải lại test cho thẻ bật `ramped` */
+
+/**
+ * Khoá xếp hạng: bậc ngữ pháp đứng trước, điểm 4 tiêu chí chỉ phân thứ tự TRONG
+ * cùng một bậc. Điểm chạy 0-10 nên nhân bậc với 100 là bậc không bao giờ bị
+ * điểm lấn: một câu bị động (bậc 4) có câu ngắn, đáp án dễ loại vẫn không rơi
+ * xuống trước câu hiện tại đơn (bậc 1) nào.
+ */
+const tierById = new Map();
+const tenseKey = (q) => {
+  const t = tierById.get(q);
+  return t.tier * 100 + (scoreById.get(q)?.total ?? 0);
+};
+
+const reordered = [];
+for (const topic of topics) {
+  if (!topic.ramped) continue;
+  const tests = allTests.filter((t) => t.topicId === topic.id);
+  if (!tests.length) continue;
+  for (const t of tests) for (const q of t.questions) tierById.set(q, tenseTier(q));
+  const before = tests.map((t) => t.questions.map((q) => q.id));
+  redistributeTests(tests, tenseKey, (q) => tierById.get(q).form);
+  reordered.push({ topic, tests, before });
+}
+
+const csv = ["topic,test,thu_tu_cu,thu_tu_moi,id,diem,bac,bac_thi,dang_thi,ngu_phap,cau,tu_vung,gay_nhieu,cau_hoi"];
 const output = [];
 
 for (const test of allTests) {
   const withOrder = test.questions.map((q, i) => ({ q, oldIdx: i + 1, ...scoreById.get(q) }));
-  const ordered = [...withOrder].sort((a, b) => a.total - b.total || a.oldIdx - b.oldIdx);
+  // Thẻ được rải lại thì trong test cũng sắp theo bậc trước rồi mới tới điểm,
+  // nếu không một câu bị động điểm thấp lại nằm trước câu thì đơn điểm cao.
+  const ordered = tierById.has(test.questions[0])
+    ? [...withOrder].sort((a, b) => tenseKey(a.q) - tenseKey(b.q) || a.oldIdx - b.oldIdx)
+    : [...withOrder].sort((a, b) => a.total - b.total || a.oldIdx - b.oldIdx);
 
   ordered.forEach((item, i) => {
     const band = bandOf(item.total);
@@ -442,6 +636,8 @@ for (const test of allTests) {
         item.q.id,
         item.total,
         band,
+        tierById.get(item.q)?.tier ?? "",
+        tierById.get(item.q)?.form ?? "",
         item.parts.grammar,
         item.parts.sentence,
         Math.round(item.parts.vocab * 10) / 10,
@@ -468,6 +664,59 @@ const bands = { easy: 0, medium: 0, hard: 0 };
 for (const q of output) bands[q.difficulty]++;
 lines.push(`  Dễ ${bands.easy} · TB ${bands.medium} · Khó ${bands.hard}`);
 lines.push("");
+
+if (reordered.length) {
+  for (const { topic, tests, before } of reordered) {
+    lines.push(`--- ${topic.name}: rải lại ${tests.length} test cho độ khó tăng dần ---`);
+    const dist = new Map();
+    for (const t of tests) for (const q of t.questions) {
+      const { tier, form } = tierById.get(q);
+      dist.set(`${tier} · ${form}`, (dist.get(`${tier} · ${form}`) ?? 0) + 1);
+    }
+    lines.push("  Bậc thì trong thẻ:");
+    for (const k of [...dist.keys()].sort()) lines.push(`    ${k.padEnd(34)} ${dist.get(k)}`);
+
+    lines.push("  Test      n   bậc TB   điểm TB   Dễ/TB/Khó   bậc có mặt   dạng/lặp nhiều nhất");
+    let prevTierMean = -Infinity;
+    const notMonotone = [];
+    let moved = 0;
+    tests.forEach((t, i) => {
+      const scores = t.questions.map((q) => scoreById.get(q).total);
+      const tiers = t.questions.map((q) => tierById.get(q).tier);
+      const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+      const tierMean = tiers.reduce((a, b) => a + b, 0) / tiers.length;
+      const b = { easy: 0, medium: 0, hard: 0 };
+      for (const sc of scores) b[sc <= T_EASY ? "easy" : sc <= T_HARD ? "medium" : "hard"]++;
+      const seen = [...new Set(tiers)].sort().join(",");
+      const forms = new Map();
+      for (const q of t.questions) {
+        const f = tierById.get(q).form;
+        forms.set(f, (forms.get(f) ?? 0) + 1);
+      }
+      const top = [...forms.entries()].sort((a, b) => b[1] - a[1])[0];
+      lines.push(
+        `  Test ${String(i + 1).padEnd(3)} ${String(t.questions.length).padStart(3)}` +
+          `   ${tierMean.toFixed(2).padStart(6)}   ${mean.toFixed(2).padStart(7)}` +
+          `   ${String(b.easy).padStart(2)}/${String(b.medium).padStart(2)}/${String(b.hard).padStart(2)}` +
+          `      ${seen.padEnd(10)}   ${forms.size} dạng, ${top[1]}× ${top[0]}`
+      );
+      if (tierMean < prevTierMean) notMonotone.push(i + 1);
+      prevTierMean = tierMean;
+      const was = new Set(before[i]);
+      moved += t.questions.filter((q) => !was.has(q.id)).length;
+    });
+    lines.push(`  Đổi chỗ: ${moved}/${tests.reduce((a, t) => a + t.questions.length, 0)} câu sang test khác`);
+    // Bậc TB mới là cái phải tăng đơn điệu. Điểm TB (4 tiêu chí) được phép lùi
+    // nhẹ ở chỗ giao hai bậc: câu bậc cao nhưng câu ngắn, đáp án dễ loại có
+    // điểm thấp hơn câu bậc dưới khó nhất — đó là ý của việc xếp bậc trước.
+    lines.push(
+      notMonotone.length
+        ? `  !! bậc TB KHÔNG tăng đơn điệu ở test: ${notMonotone.join(", ")}`
+        : "  bậc TB tăng đơn điệu từ test 1 đến test cuối"
+    );
+    lines.push("");
+  }
+}
 
 lines.push("--- Số test & số câu mỗi topic (dùng để cập nhật testSizes) ---");
 const byTopic = new Map();

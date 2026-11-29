@@ -18,6 +18,16 @@ export interface TopicConfig {
   id: string;
   slug: string;
   name: string;
+  /**
+   * Đề của thẻ này đã được rải lại cho độ khó tăng dần từ test 1 đến test cuối
+   * (scripts/grammar/build-questions.mjs). Bật cờ thì THỨ TỰ ĐỀ CHÍNH LÀ thứ tự
+   * độ khó, nên nhãn Dễ/TB/Khó của đề lấy theo vị trí thay vì so điểm với các
+   * thẻ khác — xem test-difficulty.ts.
+   *
+   * Phải đặt NGAY TRƯỚC testSizes: build-questions.mjs đọc lại file này bằng
+   * regex và chỉ tìm cờ ở đó (script có kiểm tra, đặt sai chỗ là nó dừng).
+   */
+  ramped?: boolean;
   testSizes: number[];
   emoji: string;
   color: string;

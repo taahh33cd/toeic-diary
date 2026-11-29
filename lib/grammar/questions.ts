@@ -8064,1784 +8064,144 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "id": "q0009",
-    "question": "Sookie Choi's latest children's book is being ______ by Chung-He Park.",
+    "id": "q0658",
+    "question": "Enterprise A ______ the exact HS codes to the customs broker this morning.",
     "options": {
-      "A": "illustrating",
-      "B": "illustrated",
-      "C": "illustration",
-      "D": "illustrates"
+      "A": "provides",
+      "B": "provided",
+      "C": "providing",
+      "D": "provide"
     },
     "correct_answer": "B",
     "grammar_type": "12 thì",
-    "explanation_reason": "Cụm 'is being' cộng với dấu hiệu 'by Chung-He Park' chỉ ra đây là câu bị động thì hiện tại tiếp diễn. Dạng từ cần điền phải là động từ ở thì Phân từ 2 (V3/ed).",
-    "explanation_grammar": "Cấu trúc bị động ở thì hiện tại tiếp diễn: S + is/am/are + being + V3/ed + (by O).",
-    "translation": "Cuốn sách thiếu nhi mới nhất của Sookie Choi đang được minh họa bởi Chung-He Park.",
+    "explanation_reason": "Dấu hiệu 'this morning' (trong ngữ cảnh này là một sự việc đã hoàn thành sáng nay) yêu cầu thì quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Doanh nghiệp A đã cung cấp mã HS chính xác cho người môi giới hải quan vào sáng nay.",
     "core_vocabulary": [
       {
-        "word": "illustrate",
-        "type": "v.",
-        "meaning": "minh họa"
-      },
-      {
-        "word": "latest",
-        "type": "adj.",
-        "meaning": "mới nhất, gần đây nhất"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0015",
-    "question": "Mr. Jones ______ Ms. Cheng's clients while she is on a business trip to Hong Kong.",
-    "options": {
-      "A": "will assist",
-      "B": "assisted",
-      "C": "to assist",
-      "D": "is assisted"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Mệnh đề 'while she is on a...' miêu tả lịch trình hay tính chất hiện tại/tương lai gần. Hành động 'giúp đỡ' của Mr.Jones là một sự việc sắp diễn ra tương ứng với kế hoạch công tác. Vì vậy ta chia thì Tương lai (will + V).",
-    "explanation_grammar": "Trong câu ghép, khi mệnh đề phụ dùng thời Hiện tại, mệnh đề chính có thể diễn tả hành động Tương lai đơn.",
-    "translation": "Ông Jones sẽ hỗ trợ các khách hàng của cô Cheng trong khi cô ấy đi công tác tại Hồng Kông.",
-    "core_vocabulary": [
-      {
-        "word": "assist",
-        "type": "v.",
-        "meaning": "hỗ trợ, trợ giúp"
-      },
-      {
-        "word": "client",
+        "word": "HS code",
         "type": "n.",
-        "meaning": "khách hàng"
+        "meaning": "mã phân loại hàng hóa"
       },
       {
-        "word": "business trip",
+        "word": "customs broker",
         "type": "n.",
-        "meaning": "chuyến công tác"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0018",
-    "question": "All four walls of the greenhouse ______ of fully tempered glass.",
-    "options": {
-      "A": "construct",
-      "B": "constructing",
-      "C": "have constructed",
-      "D": "will be constructed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "4 bức tường nhà kính ('All four walls') không thể làm chủ thể chủ động cho hành động 'xây dựng', chúng phải 'được xây dựng'. Trong các phương án chỉ duy nhất D là thể bị động (will be + V3/ed).",
-    "explanation_grammar": "Câu bị động ở thì tương lai đơn: S (vật) + will be + V3/ed.",
-    "translation": "Cả bốn bức tường của nhà kính sẽ được thiết kế/xây bằng kính cường lực toàn phần.",
-    "core_vocabulary": [
-      {
-        "word": "greenhouse",
-        "type": "n.",
-        "meaning": "nhà kính (trồng cây)"
-      },
-      {
-        "word": "construct",
-        "type": "v.",
-        "meaning": "xây dựng, thi công"
-      },
-      {
-        "word": "tempered glass",
-        "type": "n.",
-        "meaning": "kính cường lực"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0016",
-    "question": "Your order cannot ______ until we have received full payment.",
-    "options": {
-      "A": "to process",
-      "B": "be processed",
-      "C": "being processed",
-      "D": "has processed"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ ngữ 'Your order' (Đơn hàng của bạn) là vật nên phải mang nghĩa bị động: 'được xử lý' thay vì tự xử lý. Phía trước có động từ khuyết thiếu 'cannot', cấu trúc là 'cannot + be + V3/ed'.",
-    "explanation_grammar": "Bị động của modal verb (can/could/may/must..): Modal + be + V3/ed.",
-    "translation": "Đơn đặt hàng của bạn không thể được xử lý cho đến khi chúng tôi nhận được toàn bộ khoản thanh toán.",
-    "core_vocabulary": [
-      {
-        "word": "order",
-        "type": "n.",
-        "meaning": "đơn đặt hàng"
-      },
-      {
-        "word": "process",
-        "type": "v.",
-        "meaning": "xử lý"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0006",
-    "question": "A special sale on stationery ______ on the Write Things Web site yesterday.",
-    "options": {
-      "A": "was announced",
-      "B": "announced",
-      "C": "was announcing",
-      "D": "to announce"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ ngữ 'A special sale' (đợt giảm giá) là sự vật, không thể tự thực hiện hành động 'thông báo', do đó động từ phải ở thể bị động. Trạng từ 'yesterday' (hôm qua) yêu cầu chia thì quá khứ đơn bị động.",
-    "explanation_grammar": "Cấu trúc bị động thì quá khứ đơn: S (vật) + was/were + V3/ed.",
-    "translation": "Một đợt giảm giá đặc biệt cho văn phòng phẩm đã được thông báo trên trang web Write Things ngày hôm qua.",
-    "core_vocabulary": [
-      {
-        "word": "stationery",
-        "type": "n.",
-        "meaning": "văn phòng phẩm"
-      },
-      {
-        "word": "announce",
-        "type": "v.",
-        "meaning": "thông báo, loan báo"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0008",
-    "question": "Proceeds from the sale of Delcrest Corporation were equally ______ among the founder's three daughters.",
-    "options": {
-      "A": "divisions",
-      "B": "dividing",
-      "C": "divide",
-      "D": "divided"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ ngữ 'Proceeds' (Tiền thu được) phải 'được chia' chứ không tự chia (bị động). Động từ tobe 'were' đã có sẵn, ta cần V3/ed để hoàn thành cấu trúc bị động thì quá khứ đơn. (equally chỉ bổ nghĩa).",
-    "explanation_grammar": "Cấu trúc bị động cơ bản: to be + (adv) + V3/ed.",
-    "translation": "Tiền thu được từ việc bán tập đoàn Delcrest đã được chia đều cho ba cô con gái của người sáng lập.",
-    "core_vocabulary": [
-      {
-        "word": "proceeds",
-        "type": "n.",
-        "meaning": "tiền thu được (từ sự kiện, buôn bán)"
-      },
-      {
-        "word": "divide",
-        "type": "v.",
-        "meaning": "chia, phân chia"
-      },
-      {
-        "word": "founder",
-        "type": "n.",
-        "meaning": "người sáng lập"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0012",
-    "question": "Depending on your answers to the survey, we ______ you to collect additional information.",
-    "options": {
-      "A": "may call",
-      "B": "are calling",
-      "C": "have been called",
-      "D": "must be calling"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Ngữ cảnh 'Depending on' dự đoán một khả năng có thể diễn ra trong tương lai nhưng không chắc chắn 100%. 'may call' (có thể gọi) biểu thị xác suất hợp lí và sát nghĩa nhất so với các lựa chọn khác.",
-    "explanation_grammar": "May + V-inf, biểu thị khả năng (possibility) ở tương lai/hiện tại.",
-    "translation": "Tùy thuộc vào các câu trả lời của bạn cho cuộc khảo sát, chúng tôi có thể sẽ gọi cho bạn để thu thập thông tin bổ sung.",
-    "core_vocabulary": [
-      {
-        "word": "depending on",
-        "type": "phr.",
-        "meaning": "tùy thuộc vào"
-      },
-      {
-        "word": "survey",
-        "type": "n.",
-        "meaning": "khảo sát"
-      },
-      {
-        "word": "additional",
-        "type": "adj.",
-        "meaning": "thêm, bổ sung"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0005",
-    "question": "Book fair volunteers may be asked to work longer shifts if the need ______.",
-    "options": {
-      "A": "arise",
-      "B": "arises",
-      "C": "had arisen",
-      "D": "arising"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Mệnh đề chính chứa động từ khuyết thiếu 'may be asked', chỉ ra đây là câu điều kiện loại 1 (sự việc có thể xảy ra ở hướng lai). Mệnh đề 'if' bắt buộc dùng hiện tại đơn. Chủ ngữ 'the need' (khái niệm không đếm được/ số ít), theo sau phải là động từ thêm -s/-es.",
-    "explanation_grammar": "Câu điều kiện loại 1: If + S + V(s/es), S + May/Can/Will + V.",
-    "translation": "Các tình nguyện viên hội chợ sách có thể được yêu cầu làm ca dài hơn nếu phát sinh nhu cầu.",
-    "core_vocabulary": [
-      {
-        "word": "volunteer",
-        "type": "n.",
-        "meaning": "tình nguyện viên"
-      },
-      {
-        "word": "shift",
-        "type": "n.",
-        "meaning": "ca làm việc"
-      },
-      {
-        "word": "arise",
-        "type": "v.",
-        "meaning": "nảy sinh, phát sinh"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0019",
-    "question": "Ms. Hyun is reviewing the training manual to see if updates ______.",
-    "options": {
-      "A": "need",
-      "B": "needing",
-      "C": "are needed",
-      "D": "to be needed"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ ngữ của vế 'if' là 'updates' (những bản sửa đổi / nâng cấp cập nhật). Các sửa đổi này tự chúng không thể 'need' (cần thiết cái gì khác), mà chúng phải 'được cần đến'. Do đó dùng bị động 'are needed' để tạo thành mệnh đề chuẩn.",
-    "explanation_grammar": "Câu bị động thì hiện tại đơn: S + am/is/are + V(p.p/ed).",
-    "translation": "Cô Hyun đang xem xét lại cuốn sổ tay đào tạo để xem liệu các bản cập nhật có cần thiết hay không.",
-    "core_vocabulary": [
-      {
-        "word": "review",
-        "type": "v.",
-        "meaning": "xem xét, duyệt thẩm định lại"
-      },
-      {
-        "word": "manual",
-        "type": "n.",
-        "meaning": "sổ tay hướng dẫn làm việc"
-      },
-      {
-        "word": "update",
-        "type": "n.",
-        "meaning": "sự / bản cập nhật"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0010",
-    "question": "The salmon dish at Salia's Café ______ with a brown sugar, mustard, and pepper glaze.",
-    "options": {
-      "A": "to serve",
-      "B": "will serve",
-      "C": "is served",
-      "D": "was serving"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "'The salmon dish' (món cá hồi) là vật, phải mang nghĩa bị động ('được phục vụ'). Câu diễn tả một sự thật hiển nhiên/ thói quen cố định trong menu nhà hàng, nên ta chia thì hiện tại đơn ở thể bị động.",
-    "explanation_grammar": "Hiện tại đơn bị động: S + is/am/are + V3/ed.",
-    "translation": "Món cá hồi tại Salia's Café được phục vụ với lớp men đường nâu, mù tạt và hạt tiêu.",
-    "core_vocabulary": [
-      {
-        "word": "salmon",
-        "type": "n.",
-        "meaning": "cá hồi"
-      },
-      {
-        "word": "serve",
-        "type": "v.",
-        "meaning": "phục vụ (đồ ăn, nước uống)"
-      },
-      {
-        "word": "mustard",
-        "type": "n.",
-        "meaning": "mù tạt"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0013",
-    "question": "Mr. Volante is working at home tomorrow so he ______ the technical report without any distractions.",
-    "options": {
-      "A": "can finish",
-      "B": "would finish",
-      "C": "finished",
-      "D": "has been finishing"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Từ 'so' đóng vai trò như 'so that' dùng để chỉ mục đích. Mệnh đề đầu là dự định trương lai ('is working... tomorrow'), nên vế sau ta cần Modal verb dùng trong cấu trúc mục đích thời tương lai / hiện tại ('can/will+V').",
-    "explanation_grammar": "Cấu trúc chỉ mục đích: S + V + so (that) + S + can / will / may + V.",
-    "translation": "Ông Volante sẽ làm việc ở nhà vào ngày mai để ông ấy có thể hoàn thành báo cáo kỹ thuật mà không bị xao nhãng.",
-    "core_vocabulary": [
-      {
-        "word": "technical report",
-        "type": "n.",
-        "meaning": "báo cáo kỹ thuật"
-      },
-      {
-        "word": "distraction",
-        "type": "n.",
-        "meaning": "sự xao nhãng, điều gây mất tập trung"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0002",
-    "question": "While he is not enthusiastic about the suggestions, Mr. Shang ______ them.",
-    "options": {
-      "A": "considering",
-      "B": "to consider",
-      "C": "will consider",
-      "D": "consider"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Mệnh đề phụ bắt đầu bằng 'While' đang ở thì hiện tại đơn ('is not enthusiastic') miêu tả tình trạng hiện tại. Mệnh đề chính thường đi cặp với thì tương lai đơn (will + V) để chỉ hành động tiếp theo. Tùy chọn C đóng vai trò làm động từ chính đúng ngữ pháp.",
-    "explanation_grammar": "Sự phối hợp thì trong câu phức: While + S + V(hiện tại), S + will + V(nguyên mẫu).",
-    "translation": "Mặc dù ông ấy không nhiệt tình với các đề xuất, ông Shang sẽ xem xét chúng.",
-    "core_vocabulary": [
-      {
-        "word": "enthusiastic",
-        "type": "adj.",
-        "meaning": "nhiệt tình, hăng hái"
-      },
-      {
-        "word": "suggestion",
-        "type": "n.",
-        "meaning": "đề xuất, lời gợi ý"
-      },
-      {
-        "word": "consider",
-        "type": "v.",
-        "meaning": "xem xét, cân nhắc"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0017",
-    "question": "The equipment-use guidelines ______ on our internal corporate Web site.",
-    "options": {
-      "A": "may find",
-      "B": "can be found",
-      "C": "have found",
-      "D": "have to find"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Vì 'guidelines' (các hướng dẫn) không thể tự 'tìm kiếm', nó là đối tượng bị hành động tác động tới (vật). Vì vậy đáp án phải mang yếu tố bị động 'có thể được tìm thấy'.",
-    "explanation_grammar": "Cấu trúc bị động động từ khuyết thiếu Can: Can + be + V3/ed.",
-    "translation": "Các hướng dẫn sử dụng thiết bị có thể được tìm thấy trên trang web nội bộ của công ty chúng tôi.",
-    "core_vocabulary": [
-      {
-        "word": "guideline",
-        "type": "n.",
-        "meaning": "đường lối, sách hướng dẫn"
-      },
-      {
-        "word": "internal",
-        "type": "adj.",
-        "meaning": "nội bộ"
-      },
-      {
-        "word": "corporate",
-        "type": "adj.",
-        "meaning": "thuộc công ty, đoàn thể"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0007",
-    "question": "Written permission must ______ before using Thavor Corporation's logo.",
-    "options": {
-      "A": "to obtain",
-      "B": "obtained",
-      "C": "be obtained",
-      "D": "obtaining"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ ngữ 'Written permission' (Sự cho phép bằng văn bản) là danh từ chỉ vật nên câu mang nghĩa bị động. Đi theo sau động từ khuyết thiếu (modal verb) 'must' sẽ là cấu trúc bị động nguyên thể: 'be + V3/ed'.",
-    "explanation_grammar": "Thể bị động của động từ khuyết thiếu (must/can/will...): Modal Verb + be + V3/ed.",
-    "translation": "Sự cho phép bằng văn bản phải được lấy (xin phép) trước khi sử dụng logo của tập đoàn Thavor.",
-    "core_vocabulary": [
-      {
-        "word": "written permission",
-        "type": "n.",
-        "meaning": "sự cho phép bằng văn bản"
-      },
-      {
-        "word": "obtain",
-        "type": "v.",
-        "meaning": "đạt được, xin được, kiếm được"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0004",
-    "question": "Ms. Choi would have been at the keynote address if her train ______ on time.",
-    "options": {
-      "A": "arrives",
-      "B": "will arrive",
-      "C": "had arrived",
-      "D": "arriving"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Mệnh đề chính có dạng 'would have been' -> đây là câu điều kiện loại 3, được dùng để diễn tả một sự việc trái ngược với sự thật trong quá khứ. Do đó, mệnh đề 'if' phải chia ở thì quá khứ hoàn thành (had + V3/ed).",
-    "explanation_grammar": "Cấu trúc điều kiện loại 3: If + S + had + P.P (Phân từ 2), S + would/could + have + P.P.",
-    "translation": "Cô Choi đáng lẽ đã có mặt ở cuộc phát biểu nếu chuyến tàu của cô ấy đến đúng giờ.",
-    "core_vocabulary": [
-      {
-        "word": "keynote address",
-        "type": "n.",
-        "meaning": "bài phát biểu chính/quan trọng"
-      },
-      {
-        "word": "on time",
-        "type": "adv.",
-        "meaning": "đúng giờ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0001",
-    "question": "The grocery store ______ vegetables from out of town until local prices went down last month.",
-    "options": {
-      "A": "is buying",
-      "B": "will be buying",
-      "C": "has been buying",
-      "D": "had been buying"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cụm từ 'until local prices went down last month' (cho đến khi giá nội địa giảm vào tháng trước) diễn tả một mốc thời gian trong quá khứ. Việc 'mua rau' xảy ra và kéo dài liên tục trước cột mốc đó, nên ta cần dùng thì quá khứ hoàn thành tiếp diễn (had been V-ing).",
-    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn: S + had + been + V-ing (diễn tả hành động kéo dài đến trước 1 thời điểm quá khứ).",
-    "translation": "Cửa hàng tạp hóa đã và đang mua rau từ ngoại tỉnh cho đến khi giá cả tại địa phương giảm vào tháng trước.",
-    "core_vocabulary": [
-      {
-        "word": "grocery store",
-        "type": "n.",
-        "meaning": "cửa hàng tạp hóa"
-      },
-      {
-        "word": "local",
-        "type": "adj.",
-        "meaning": "thuộc địa phương, sở tại"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0014",
-    "question": "Unless the shipment of tiles arrives early, work on the lobby floor ______ after the holiday.",
-    "options": {
-      "A": "has commenced",
-      "B": "commencing",
-      "C": "will commence",
-      "D": "commenced"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Từ 'Unless' (Trừ khi) mang ý nghĩa 'If...not' của câu điều kiện. Mệnh đề Unless chia hiện tại đơn (arrives) cho thấy đây là điều kiện loại 1. Mệnh đề chính vì thế phải chia thì Tương lai đơn (will + V).",
-    "explanation_grammar": "Câu điều kiện loại 1 (Type 1): Unless + S + V(hiện tại), S + will/can + V(nguyên mẫu).",
-    "translation": "Trừ khi lô gạch được giao đến sớm, việc thi công sàn sảnh chính sẽ bắt đầu sau kỳ nghỉ lễ.",
-    "core_vocabulary": [
-      {
-        "word": "shipment",
-        "type": "n.",
-        "meaning": "chuyến hàng, lô hàng"
-      },
-      {
-        "word": "commence",
-        "type": "v.",
-        "meaning": "bắt đầu, khởi đầu"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0011",
-    "question": "After the lease ______, customers have the option of purchasing the car or returning it to their local dealer.",
-    "options": {
-      "A": "expired",
-      "B": "is expiring",
-      "C": "will be expiring",
-      "D": "expires"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Mệnh đề chính dùng thì hiện tại ('have the option') mô tả một quy định. Theo luật hòa hợp mệnh đề thời gian (bắt đầu bằng After), không được sử dụng thì tương lai mà chỉ được sử dụng thì Hiện tại đơn hoặc Hiện tại hoàn thành.",
-    "explanation_grammar": "Trong mệnh đề trạng ngữ chỉ thời gian (sau After/ When/ As soon as), động từ thường chia ở Hiện tại đơn.",
-    "translation": "Sau khi hợp đồng thuê hết hạn, khách hàng có quyền lựa chọn mua chiếc xe hoặc trả nó cho đại lý địa phương.",
-    "core_vocabulary": [
-      {
-        "word": "lease",
-        "type": "n.",
-        "meaning": "hợp đồng cho thuê"
-      },
-      {
-        "word": "expire",
-        "type": "v.",
-        "meaning": "hết hạn, mãn hạn"
-      },
-      {
-        "word": "dealer",
-        "type": "n.",
-        "meaning": "đại lý buôn bán"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0020",
-    "question": "The lease with The Pawlicki Group ______ if modifications to the existing offices are made.",
-    "options": {
-      "A": "had continued",
-      "B": "will be continued",
-      "C": "was continuing",
-      "D": "has been continuing"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Nhìn vào vị trí vế 'if' đang sử dụng thì hiện tại (are made) - đây là câu điều kiện loại 1. Mệnh đề chính vì thế ở thì tương lai đơn. Hợp đồng 'lease' phải mang dạng bị động (sẽ được tiếp tục).",
-    "explanation_grammar": "Công thức câu Điều kiện loại 1 với nghĩa bị động: If + Hiện tại, S + will + be + V3/ed.",
-    "translation": "Hợp đồng thuê với Tập đoàn Pawlicki sẽ được tiếp diễn nếu các sửa đổi đối với những văn phòng hiện tại được thực thi.",
-    "core_vocabulary": [
-      {
-        "word": "modification",
-        "type": "n.",
-        "meaning": "sự sửa đổi, cải biến"
-      },
-      {
-        "word": "existing",
-        "type": "adj.",
-        "meaning": "hiện tại, đang tồn tại/hiện hành"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0003",
-    "question": "Ms. DeSoto ______ all employees to come to last week's budget meeting even though only officers were obligated to attend.",
-    "options": {
-      "A": "to have urged",
-      "B": "had urged",
-      "C": "will have urged",
-      "D": "was urged"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sự việc 'budget meeting' mang dấu hiệu 'last week' và 'were obligated' là ở quá khứ. Việc Ms.Desoto 'hối thúc' xảy ra trước hoặc để nhấn mạnh hành động đã diễn ra hoàn tât trong quá khứ đó nên ta dùng thì quá khứ hoàn thành. (D sai vì mang nghĩa bị động, cô ấy là người chủ động hối thúc).",
-    "explanation_grammar": "Thì quá khứ hoàn thành (had + V3/ed) diễn tả một hành động xảy ra hoàn tất tại hoặc trước một thời điểm trong quá khứ.",
-    "translation": "Cô DeSoto đã thúc giục tất cả nhân viên đến dự cuộc họp ngân sách tuần trước mặc dù chỉ có các quản lý mới bắt buộc phải tham gia.",
-    "core_vocabulary": [
-      {
-        "word": "urge",
-        "type": "v.",
-        "meaning": "hối thúc, giục giã"
-      },
-      {
-        "word": "employee",
-        "type": "n.",
-        "meaning": "nhân viên"
-      },
-      {
-        "word": "obligated",
-        "type": "adj.",
-        "meaning": "bắt buộc, có nghĩa vụ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0033",
-    "question": "The Delmar Highway Department ______ an online list of current road closures.",
-    "options": {
-      "A": "maintenance",
-      "B": "is maintained",
-      "C": "maintaining",
-      "D": "maintains"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu bày tỏ một sự thật hiển nhiên/ thói quen (Sở luôn duy trì một website). Vì Sở là 1 tổ chức (chủ ngữ số ít), cần dùng Hiện tại đơn ở thể chủ động (maintains).",
-    "explanation_grammar": "Thì hiện tại đơn diễn tả sự thật khách quan/hoạt động cố định. S + V(-s/-es).",
-    "translation": "Sở Quốc lộ Delmar luôn duy trì một danh sách trực tuyến về tình trạng phong tỏa đường bộ hiện tại.",
-    "core_vocabulary": [
-      {
-        "word": "maintain",
-        "type": "v.",
-        "meaning": "duy trì"
-      },
-      {
-        "word": "closure",
-        "type": "n.",
-        "meaning": "sự đóng cửa, phong tỏa"
+        "meaning": "người môi giới hải quan"
       }
     ],
     "difficulty": "easy"
   },
   {
-    "id": "q0035",
-    "question": "Mr. Brennel ______ positions in various areas of the company before he became president.",
-    "options": {
-      "A": "occupying",
-      "B": "occupied",
-      "C": "occupational",
-      "D": "occupation"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Mệnh đề chính trước 'before' thiếu một động từ chia thì (finite verb). Chọn động từ thể quá khứ đơn 'occupied' để hoàn chỉnh câu.",
-    "explanation_grammar": "Cần một động từ chính trong câu. Lựa chọn B là trợ động từ duy nhất có khả năng làm động từ vị ngữ.",
-    "translation": "Ông Brennel đã đảm nhiệm các vị trí ở nhiều mảng khác nhau của công ty trước khi ông trở thành chủ tịch.",
-    "core_vocabulary": [
-      {
-        "word": "occupy",
-        "type": "v.",
-        "meaning": "chiếm giữ, đảm nhiệm (vị trí)"
-      },
-      {
-        "word": "various",
-        "type": "adj.",
-        "meaning": "đa dạng, nhiều khác nhau"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0021",
-    "question": "Mr. Guo ______ with an electrician yesterday about the rewiring project.",
-    "options": {
-      "A": "to consult",
-      "B": "consults",
-      "C": "consulted",
-      "D": "is consulting"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu nhận biết 'yesterday' (hôm qua) chỉ thời gian ở quá khứ, nên động từ phải chia ở thì Quá khứ đơn (consulted).",
-    "explanation_grammar": "Thì Quá khứ đơn (Past Simple): S + V2/ed. Dùng để diễn tả hành động đã xảy ra và chấm dứt trong quá khứ.",
-    "translation": "Ông Guo đã tham khảo ý kiến với thợ điện hôm qua về dự án đi lại đường dây điện.",
-    "core_vocabulary": [
-      {
-        "word": "consult",
-        "type": "v.",
-        "meaning": "tham khảo, hỏi ý kiến"
-      },
-      {
-        "word": "electrician",
-        "type": "n.",
-        "meaning": "thợ điện"
-      },
-      {
-        "word": "rewiring",
-        "type": "n.",
-        "meaning": "việc đi lại đường dây điện"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0029",
-    "question": "At the next meeting, the board of directors ______ a new chairperson for the forthcoming fiscal year.",
-    "options": {
-      "A": "will be elected",
-      "B": "elected",
-      "C": "elects",
-      "D": "will elect"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cụm 'At the next meeting' (Tại cuộc họp tới) chỉ hành động trong tương lai. Ban giám đốc chủ động bầu chọn chủ tịch, do đó cần thì Tương lai đơn chủ động (will elect).",
-    "explanation_grammar": "Thì Tương lai đơn (Future Simple): S + will + V-inf.",
-    "translation": "Tại cuộc họp tiếp theo, ban giám đốc sẽ bầu một chủ tịch mới cho năm tài chính sắp tới.",
-    "core_vocabulary": [
-      {
-        "word": "elect",
-        "type": "v.",
-        "meaning": "bầu cử, bình chọn"
-      },
-      {
-        "word": "chairperson",
-        "type": "n.",
-        "meaning": "chủ tịch hội đồng"
-      },
-      {
-        "word": "forthcoming",
-        "type": "adj.",
-        "meaning": "sắp tới"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0027",
-    "question": "Several staff heads ______ a better understanding of the importance of motivation and teamwork from the last workshop.",
-    "options": {
-      "A": "were gained",
-      "B": "gained",
-      "C": "gaining",
-      "D": "will gain"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cụm từ 'from the last workshop' (từ hội thảo lần trước) là căn cứ để chia thể quá khứ. Chủ thể 'trưởng phòng' tự thực hiện việc hiểu (chủ động). Do đó chọn Quá khứ đơn chủ động 'gained'.",
-    "explanation_grammar": "Quá khứ đơn (Past Simple) diễn tả sự việc đã xảy ra và chấm dứt. S + V2/ed.",
-    "translation": "Một vài trưởng nhóm nhân viên đã có được hiểu biết tốt hơn về tầm quan trọng của việc tạo động lực và làm việc nhóm từ hội thảo lần trước.",
-    "core_vocabulary": [
-      {
-        "word": "gain",
-        "type": "v.",
-        "meaning": "thu được, đạt được"
-      },
-      {
-        "word": "motivation",
-        "type": "n.",
-        "meaning": "động lực"
-      },
-      {
-        "word": "workshop",
-        "type": "n.",
-        "meaning": "hội thảo"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0032",
-    "question": "Consumers ______ enthusiastically to the new colors developed by Sanwell Paint.",
-    "options": {
-      "A": "responding",
-      "B": "response",
-      "C": "responded",
-      "D": "responsively"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ ngữ là 'Consumers' và mệnh đề chưa có động từ chính. Dạng V-ing (A), danh từ (B) hay trạng từ (D) không thể làm động từ chính. Chọn C là động từ chia ở thì quá khứ đơn.",
-    "explanation_grammar": "Cấu trúc câu S + V + Adv + Prep + O. Cần 1 V chính.",
-    "translation": "Người tiêu dùng đã phản hồi nồng nhiệt với những màu sắc mới do Hãng sơn Sanwell phát triển.",
-    "core_vocabulary": [
-      {
-        "word": "respond",
-        "type": "v.",
-        "meaning": "phản hồi, đáp lại"
-      },
-      {
-        "word": "enthusiastically",
-        "type": "adv.",
-        "meaning": "một cách nhiệt tình"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0026",
-    "question": "Soaring fuel prices have ______ to manufacturers seeking raw materials from less remote suppliers.",
-    "options": {
-      "A": "contribute",
-      "B": "contributions",
-      "C": "contributor",
-      "D": "contributed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau trợ động từ 'have' cần một Phân từ 2 (V3/ed) để hoàn thành cấu trúc thi Hiện tại hoàn thành.",
-    "explanation_grammar": "Thì Hiện tại hoàn thành: S + have/has + V3/ed + to + sth: góp phần làm điều gì.",
-    "translation": "Giá nhiên liệu tăng vọt đã góp phần khiến các nhà sản xuất tìm kiếm nguyên liệu thô từ các nhà cung cấp ít xa xôi hơn.",
-    "core_vocabulary": [
-      {
-        "word": "soar",
-        "type": "v.",
-        "meaning": "tăng vọt"
-      },
-      {
-        "word": "contribute (to)",
-        "type": "v.",
-        "meaning": "đóng góp, góp phần (vào)"
-      },
-      {
-        "word": "raw material",
-        "type": "n.",
-        "meaning": "nguyên liệu thô"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0036",
-    "question": "Following the visit to your production facility in Hong Kong next week, we ______ a comprehensive factory automation program to meet your company's needs.",
-    "options": {
-      "A": "will create",
-      "B": "having created",
-      "C": "was created",
-      "D": "had created"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Từ khóa 'next week' (tuần tới) ám chỉ sự việc tương lai. Do đó động từ chính phải chia thì Tương lai đơn (will create).",
-    "explanation_grammar": "Thì tương lai đơn diễn tả 1 dự định ở tương lai. S + will + V-inf.",
-    "translation": "Sau chuyến tham quan cơ sở sản xuất của bạn tại Hồng Kông vào tuần tới, chúng tôi sẽ lập ra một dự án tự động hoá nhà máy toàn diện để đáp ứng nhu cầu công ty bạn.",
-    "core_vocabulary": [
-      {
-        "word": "facility",
-        "type": "n.",
-        "meaning": "cơ sở (hạ tầng, sản xuất)"
-      },
-      {
-        "word": "comprehensive",
-        "type": "adj.",
-        "meaning": "toàn diện, bao quát"
-      },
-      {
-        "word": "automation",
-        "type": "n.",
-        "meaning": "sự tự động hóa"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0025",
-    "question": "So far, the Grantley store ______ 20 percent more mobile phones than it did last year.",
-    "options": {
-      "A": "are selling",
-      "B": "will sell",
-      "C": "was sold",
-      "D": "has sold"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cụm từ 'So far' (Cho đến nay) yêu cầu sử dụng thì Hiện tại hoàn thành. Chủ động 'cửa hàng đã bán' (has sold).",
-    "explanation_grammar": "Dấu hiệu nhận biết thì Hiện tại hoàn thành: so far, up to now, lately, recently.",
-    "translation": "Cho đến nay, cửa hàng Grantley đã bán được nhiều điện thoại di động hơn 20 phần trăm so với năm ngoái.",
-    "core_vocabulary": [
-      {
-        "word": "so far",
-        "type": "adv.",
-        "meaning": "cho đến nay"
-      },
-      {
-        "word": "mobile phone",
-        "type": "n.",
-        "meaning": "điện thoại di động"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0022",
-    "question": "If you have recently ______ a digital camera and want to learn how to use it, this course is for you.",
-    "options": {
-      "A": "purchase",
-      "B": "purchasing",
-      "C": "to purchase",
-      "D": "purchased"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc 'have + trạng từ (recently) + V3/ed' cho thấy đây là thì Hiện tại hoàn thành. Động từ 'purchase' cần dạng phân từ hai là 'purchased'.",
-    "explanation_grammar": "Thì Hiện tại hoàn thành: S + have/has + (adv) + V3/ed. Often comes with 'recently', 'lately'.",
-    "translation": "Nếu bạn vừa mới mua một chiếc máy ảnh kỹ thuật số và muốn học cách sử dụng nó, khóa học này là dành cho bạn.",
-    "core_vocabulary": [
-      {
-        "word": "recently",
-        "type": "adv.",
-        "meaning": "gần đây, mới đây"
-      },
-      {
-        "word": "purchase",
-        "type": "v.",
-        "meaning": "mua, sắm"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0031",
-    "question": "None of the employees ______ that Mr. Annan planned to retire at the end of the year.",
-    "options": {
-      "A": "to know",
-      "B": "knowingly",
-      "C": "knew",
-      "D": "known"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu kết hợp mệnh đề danh ngữ (rằng ông Annan đã lên kế hoạch..). Mệnh đề chính 'None of the employees...' còn thiếu một động từ được chia (finite verb). Chỉ có C là chia thì quá khứ đơn phù hợp.",
-    "explanation_grammar": "Missing finite verb trong mệnh đề chính. 'known' là V3 cần trợ động từ, 'to know' là nguyên thể không phải finite verb.",
-    "translation": "Không nhân viên nào biết rằng ông Annan đã lên kế hoạch nghỉ hưu vào cuối năm nay.",
-    "core_vocabulary": [
-      {
-        "word": "employee",
-        "type": "n.",
-        "meaning": "nhân viên"
-      },
-      {
-        "word": "retire",
-        "type": "v.",
-        "meaning": "nghỉ hưu"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0039",
-    "question": "Once your payment has cleared, you ______ with a membership pass that is valid for twelve months from the purchase date.",
-    "options": {
-      "A": "have issued",
-      "B": "to be issued",
-      "C": "to issue",
-      "D": "will be issued"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Mệnh đề trạng ngữ (Once + HTHT) cho thấy sự việc chính sẽ nằm ở tương lai (will). 'You' là đối tượng tiếp nhận hành động 'cấp phát' --> bị động tương lai (will be issued).",
-    "explanation_grammar": "Phối hợp thì & bị động: Once + S + HTHT, S + tương lai đơn/dạng bị động (will be V3).",
-    "translation": "Khi khoản thanh toán của bạn đã thông qua, bạn sẽ được cấp một thẻ thành viên có giá trị trong mười hai tháng kể từ ngày mua.",
-    "core_vocabulary": [
-      {
-        "word": "clear",
-        "type": "v.",
-        "meaning": "hoàn tất, thông qua (giao dịch)"
-      },
-      {
-        "word": "issue",
-        "type": "v.",
-        "meaning": "cấp, phát hành"
-      },
-      {
-        "word": "valid",
-        "type": "adj.",
-        "meaning": "có hiệu lực"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0030",
-    "question": "The company ______ working on the project for the main office even before it chose the land to build on.",
-    "options": {
-      "A": "will begin",
-      "B": "has begun",
-      "C": "is beginning",
-      "D": "had begun"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Mệnh đề trạng ngữ thời gian dùng cấu trúc 'before + V(quá khứ)' (before it chose). Hành động bắt đầu làm việc diễn ra TRƯỚC một hành động khác trong quá khứ nên phải dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Sự phối hợp thì: S + had + V3/ed + before + S + V2/ed.",
-    "translation": "Công ty đã khởi công dự án cho văn phòng chính ngay cả trước khi họ chọn được khu đất để xây dựng.",
-    "core_vocabulary": [
-      {
-        "word": "begin",
-        "type": "v.",
-        "meaning": "bắt đầu"
-      },
-      {
-        "word": "land",
-        "type": "n.",
-        "meaning": "đất đai, khu đất"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0040",
-    "question": "Access to the computer terminals ______ during evening hours, so it is necessary for us to finish the work during the day.",
-    "options": {
-      "A": "is restricted",
-      "B": "has restricted",
-      "C": "restrict",
-      "D": "to restrict"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "'Access' (Sự truy cập) là danh từ trừu tượng mang tính bị động ('bị giới hạn'). Câu miêu tả quy định hiện hành nên phải dùng hiện tại đơn bị động (is restricted).",
-    "explanation_grammar": "Thể bị động (Passive voice): S + is/am/are + V3/ed.",
-    "translation": "Quyền truy cập vào các thiết bị đầu cuối máy tính bị giới hạn trong những giờ buổi tối, do đó chúng ta cần thiết phải hoàn thành công việc vào ban ngày.",
-    "core_vocabulary": [
-      {
-        "word": "restrict",
-        "type": "v.",
-        "meaning": "hạn chế, giới hạn"
-      },
-      {
-        "word": "terminal",
-        "type": "n.",
-        "meaning": "thiết bị đầu cuối, trạm kết nối"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0023",
-    "question": "Over the past ten years, Bellworth Medical Clinic ______ Atlan Protection officers for all security needs.",
-    "options": {
-      "A": "is hiring",
-      "B": "has hired",
-      "C": "were hiring",
-      "D": "was hired"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cụm 'Over the past ten years' (Trong suốt 10 năm qua) là dấu hiệu của thì Hiện tại hoàn thành, diễn tả một hành động bắt đầu trong quá khứ kéo dài đến hiện tại. Chủ ngữ số ít nên dùng 'has hired'.",
-    "explanation_grammar": "Thì Hiện tại hoàn thành với dấu hiệu 'Over/For/During + the past/last + khoảng thời gian'.",
-    "translation": "Trong mười năm qua, Phòng khám Y khoa Bellworth đã thuê các nhân viên an ninh của Atlan Protection cho mọi nhu cầu bảo vệ.",
-    "core_vocabulary": [
-      {
-        "word": "hire",
-        "type": "v.",
-        "meaning": "thuê, tuyển dụng"
-      },
-      {
-        "word": "security",
-        "type": "n.",
-        "meaning": "an ninh, bảo vệ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0024",
-    "question": "Northeast Community Finance ______ an online system in order to shorten service lines at branch locations.",
-    "options": {
-      "A": "is implemented",
-      "B": "to have been implementing",
-      "C": "has implemented",
-      "D": "to be implementing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu còn thiếu động từ chính (finite verb). Đáp án B và D ở dạng nguyên thể, A là bị động (sai vì tổ chức tài chính chủ động triển khai). Chỉ có C là thì Hiện tại hoàn thành chủ động phù hợp ngữ pháp và ý nghĩa.",
-    "explanation_grammar": "Một câu đơn hoàn chỉnh luôn cần một động từ chia theo thì (finite verb).",
-    "translation": "Tổ chức Tài chính Cộng đồng Northeast đã triển khai một hệ thống trực tuyến nhằm rút ngắn hàng đợi dịch vụ tại các chi nhánh.",
-    "core_vocabulary": [
-      {
-        "word": "implement",
-        "type": "v.",
-        "meaning": "thực hiện, triển khai"
-      },
-      {
-        "word": "shorten",
-        "type": "v.",
-        "meaning": "rút ngắn"
-      },
-      {
-        "word": "branch",
-        "type": "n.",
-        "meaning": "chi nhánh"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0034",
-    "question": "The Oakwood Restaurant ______ a special dinner menu on Saturdays for the past decade.",
-    "options": {
-      "A": "would have been offering",
-      "B": "will be offering",
-      "C": "has been offering",
-      "D": "is offering"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "'for the past decade' (trong suốt thập kỷ qua) cho thấy một hành động bắt đầu trong quá khứ liên tục cho đến hiện tại. Hiện tại hoàn thành tiếp diễn (has been offering) nhấn mạnh tính liên tục của việc này.",
-    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn: S + have/has + been + V-ing + for/since + time.",
-    "translation": "Nhà hàng Oakwood đã và đang phục vụ một thực đơn bữa tối đặc biệt vào các ngày thứ Bảy trong suốt thập kỷ qua.",
-    "core_vocabulary": [
-      {
-        "word": "offer",
-        "type": "v.",
-        "meaning": "cung cấp, phục vụ"
-      },
-      {
-        "word": "decade",
-        "type": "n.",
-        "meaning": "thập kỷ (10 năm)"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0038",
-    "question": "The newest prototype ______ to give the engineers at Nova Enterprises a marked advantage over their competition.",
-    "options": {
-      "A": "expect",
-      "B": "had expected",
-      "C": "is expected",
-      "D": "expected"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ thể 'prototype' (nguyên mẫu) không thể tự mong đợi (expect). Do đó cần thì bị động ('được kỳ vọng'). Đáp án C (is expected) là thì hiện tại đơn bị động.",
-    "explanation_grammar": "Cấu trúc bị động chỉ một sự kỳ vọng/hy vọng: S + is expected + to V.",
-    "translation": "Nguyên mẫu mới nhất được kỳ vọng sẽ mang lại cho các kỹ sư tại Nova Enterprises một lợi thế rõ rệt so với đối thủ của họ.",
-    "core_vocabulary": [
-      {
-        "word": "prototype",
-        "type": "n.",
-        "meaning": "nguyên mẫu, sản phẩm mẫu"
-      },
-      {
-        "word": "advantage",
-        "type": "n.",
-        "meaning": "lợi thế"
-      },
-      {
-        "word": "competition",
-        "type": "n.",
-        "meaning": "sự cạnh tranh, đối thủ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0028",
-    "question": "The technician ______ repairs on the machinery, so production of the X220 will resume when she has finished.",
-    "options": {
-      "A": "making",
-      "B": "had made",
-      "C": "has been making",
-      "D": "will have been made"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Vế sau dùng thì tương lai (will resume) và liên kết bởi 'so' (vì vậy). Việc kỹ thuật viên 'đang thực hiện' sửa chữa diễn ra từ quá khứ và vẫn đang tiếp diễn ở hiện tại (chưa xong). Do đó dùng Hiện tại hoàn thành tiếp diễn (has been making) là phù hợp nhất.",
-    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn: S + have/has + been + V-ing.",
-    "translation": "Kỹ thuật viên hiện vẫn đang thực hiện sửa chữa trên máy móc, vì vậy việc sản xuất X220 sẽ tiếp tục lại khi cô ấy hoàn thành.",
-    "core_vocabulary": [
-      {
-        "word": "technician",
-        "type": "n.",
-        "meaning": "kỹ thuật viên"
-      },
-      {
-        "word": "resume",
-        "type": "v.",
-        "meaning": "tiếp tục lại (sau khi bị gián đoạn)"
-      },
-      {
-        "word": "machinery",
-        "type": "n.",
-        "meaning": "hệ thống máy móc"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0037",
-    "question": "Even though construction ______ by unexpected electrical storms, the new office building was still finished in a timely manner.",
-    "options": {
-      "A": "be interrupted",
-      "B": "was interrupted",
-      "C": "to interrupt",
-      "D": "interrupts"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Mệnh đề chính dùng quá khứ đơn (was finished). Chủ ngữ phụ 'construction' (việc thi công) không tự gián đoạn mà bị bão sét gián đoạn. Vì vậy phải dùng quá khứ đơn bị động (was interrupted).",
-    "explanation_grammar": "Câu bị động thời quá khứ đơn: S + was/were + V3/ed + by O.",
-    "translation": "Mặc dù việc thi công đã bị gián đoạn bởi những cơn bão sét bất ngờ, tòa nhà văn phòng mới vẫn được hoàn thành đúng thời hạn.",
-    "core_vocabulary": [
-      {
-        "word": "interrupt",
-        "type": "v.",
-        "meaning": "gián đoạn, cắt ngang"
-      },
-      {
-        "word": "unexpected",
-        "type": "adj.",
-        "meaning": "không báo trước, bất ngờ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0565",
-    "question": "Ms. Rodriguez will speak about a banking conference she ______ in Lisbon last month.",
+    "id": "q0696",
+    "question": "The chief data analyst ______ a supply chain conference in Lisbon last week.",
     "options": {
       "A": "attend",
-      "B": "attended",
-      "C": "will attend",
-      "D": "attends"
+      "B": "attends",
+      "C": "attended",
+      "D": "attending"
     },
-    "correct_answer": "B",
+    "correct_answer": "C",
     "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'last month' cho biết hành động đã xảy ra và kết thúc trong quá khứ.",
+    "explanation_reason": "Dấu hiệu 'last week' yêu cầu thì quá khứ đơn.",
     "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Cô Rodriguez sẽ nói về một hội nghị ngân hàng mà cô ấy đã tham dự tại Lisbon vào tháng trước.",
+    "translation": "Trưởng phòng phân tích dữ liệu đã tham dự một hội nghị chuỗi cung ứng tại Lisbon vào tuần trước.",
     "core_vocabulary": [
-      {
-        "word": "conference",
-        "type": "n.",
-        "meaning": "hội nghị"
-      },
       {
         "word": "attend",
         "type": "v.",
         "meaning": "tham dự"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0566",
-    "question": "Waveby's new hair care products are being ______ to both men and women.",
-    "options": {
-      "A": "markets",
-      "B": "market",
-      "C": "marketing",
-      "D": "marketed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại tiếp diễn (are being + V3/ed).",
-    "explanation_grammar": "Thì hiện tại tiếp diễn, thể bị động",
-    "translation": "Các sản phẩm chăm sóc tóc mới của Waveby đang được tiếp thị cho cả nam và nữ.",
-    "core_vocabulary": [
+      },
       {
-        "word": "hair care",
+        "word": "supply chain",
         "type": "n.",
-        "meaning": "chăm sóc tóc"
-      },
-      {
-        "word": "market",
-        "type": "v.",
-        "meaning": "tiếp thị"
+        "meaning": "chuỗi cung ứng"
       }
     ],
     "difficulty": "easy"
   },
   {
-    "id": "q0569",
-    "question": "Milldell Bus Company's service connecting the city's two airports ______ shortly.",
+    "id": "q0663",
+    "question": "Ms. Trang Anh ______ the project schedule closely to avoid any unexpected delays.",
     "options": {
-      "A": "will commence",
-      "B": "commenced",
-      "C": "commence",
-      "D": "commencing"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'shortly' (trong thời gian ngắn tới) chỉ tương lai.",
-    "explanation_grammar": "Thì tương lai đơn",
-    "translation": "Dịch vụ của Công ty Xe buýt Milldell kết nối hai sân bay của thành phố sẽ sớm bắt đầu hoạt động.",
-    "core_vocabulary": [
-      {
-        "word": "connect",
-        "type": "v.",
-        "meaning": "kết nối"
-      },
-      {
-        "word": "commence",
-        "type": "v.",
-        "meaning": "bắt đầu"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0563",
-    "question": "All cargo is securely ______ before the carrier leaves the loading dock.",
-    "options": {
-      "A": "fasten",
-      "B": "fastened",
-      "C": "fastening",
-      "D": "fastens"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động (is + V3/ed) mô tả trạng thái của hàng hóa.",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Tất cả hàng hóa được buộc chặt an toàn trước khi phương tiện vận chuyển rời khỏi bến bốc hàng.",
-    "core_vocabulary": [
-      {
-        "word": "cargo",
-        "type": "n.",
-        "meaning": "hàng hóa"
-      },
-      {
-        "word": "fasten",
-        "type": "v.",
-        "meaning": "buộc chặt/thắt chặt"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0574",
-    "question": "Businesses on Ellory Avenue ______ early yesterday to allow work crews to repave the street.",
-    "options": {
-      "A": "to close",
-      "B": "are closed",
-      "C": "closing",
-      "D": "closed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'yesterday' chỉ quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Các doanh nghiệp đã đóng cửa sớm vào ngày hôm qua để công nhân lát lại đường.",
-    "core_vocabulary": [
-      {
-        "word": "work crew",
-        "type": "n.",
-        "meaning": "đội ngũ công nhân"
-      },
-      {
-        "word": "repave",
-        "type": "v.",
-        "meaning": "lát lại (đường)"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0562",
-    "question": "Please ______ your Konel Travel agent of any special requests before booking your reservation.",
-    "options": {
-      "A": "inform",
-      "B": "informing",
-      "C": "informs",
-      "D": "informed"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Đây là câu mệnh lệnh bắt đầu bằng 'Please', yêu cầu động từ nguyên mẫu.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng thông báo cho đại lý du lịch Konel của bạn về bất kỳ yêu cầu đặc biệt nào trước khi đặt chỗ.",
-    "core_vocabulary": [
-      {
-        "word": "inform",
-        "type": "v.",
-        "meaning": "thông báo"
-      },
-      {
-        "word": "reservation",
-        "type": "n.",
-        "meaning": "sự đặt chỗ"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0580",
-    "question": "Any requests to take a leave of absence must be ______ to a department supervisor at least two weeks in advance.",
-    "options": {
-      "A": "submitting",
-      "B": "submit",
-      "C": "submitted",
-      "D": "submission"
+      "A": "monitoring",
+      "B": "monitor",
+      "C": "monitors",
+      "D": "monitored"
     },
     "correct_answer": "C",
     "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'must be' là V3/ed trong cấu trúc bị động với động từ khuyết thiếu.",
-    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
-    "translation": "Bất kỳ yêu cầu xin nghỉ phép nào cũng phải được nộp cho giám sát bộ phận trước ít nhất hai tuần.",
+    "explanation_reason": "Diễn tả hành động theo dõi thường xuyên (thói quen công việc) ở hiện tại.",
+    "explanation_grammar": "Thì hiện tại đơn",
+    "translation": "Cô Trang Anh theo dõi sát sao lịch trình dự án để tránh bất kỳ sự chậm trễ ngoài dự kiến nào.",
     "core_vocabulary": [
       {
-        "word": "leave of absence",
-        "type": "n.",
-        "meaning": "sự nghỉ phép"
+        "word": "closely",
+        "type": "adv.",
+        "meaning": "một cách sát sao"
       },
+      {
+        "word": "unexpected",
+        "type": "adj.",
+        "meaning": "ngoài dự kiến"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0686",
+    "question": "Ms. Anh ______ the final project schedule to the management team yesterday.",
+    "options": {
+      "A": "submitted",
+      "B": "submitting",
+      "C": "submit",
+      "D": "submits"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Cô Anh đã nộp lịch trình dự án cuối cùng cho ban quản lý vào ngày hôm qua.",
+    "core_vocabulary": [
       {
         "word": "submit",
         "type": "v.",
-        "meaning": "nộp"
+        "meaning": "nộp/đệ trình"
+      },
+      {
+        "word": "schedule",
+        "type": "n.",
+        "meaning": "lịch trình"
       }
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
-    "id": "q0570",
-    "question": "The financial review board has stated that no budget proposal may ______ ten pages.",
+    "id": "q0638",
+    "question": "The warehouse manager ______ the HS code for the new ASUS mainboards yesterday.",
     "options": {
-      "A": "exceed",
-      "B": "excess",
-      "C": "excessive",
-      "D": "exceeding"
+      "A": "verifies",
+      "B": "verify",
+      "C": "verifying",
+      "D": "verified"
     },
-    "correct_answer": "A",
+    "correct_answer": "D",
     "grammar_type": "12 thì",
-    "explanation_reason": "Sau động từ khuyết thiếu 'may' là động từ nguyên mẫu không 'to'.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Hội đồng thẩm định tài chính đã tuyên bố rằng không có đề xuất ngân sách nào được vượt quá mười trang.",
+    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Quản lý kho đã xác minh mã HS cho các bo mạch chủ ASUS mới vào ngày hôm qua.",
     "core_vocabulary": [
       {
-        "word": "state",
+        "word": "verify",
         "type": "v.",
-        "meaning": "tuyên bố/phát biểu"
+        "meaning": "xác minh"
       },
       {
-        "word": "exceed",
-        "type": "v.",
-        "meaning": "vượt quá"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0579",
-    "question": "All passengers ______ to stay seated while the bus is in motion.",
-    "options": {
-      "A": "can require",
-      "B": "are required",
-      "C": "are requiring",
-      "D": "have required"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động (được yêu cầu). Quy định chung ở hiện tại.",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Tất cả hành khách được yêu cầu ngồi yên tại chỗ khi xe buýt đang di chuyển.",
-    "core_vocabulary": [
-      {
-        "word": "stay seated",
-        "type": "v.",
-        "meaning": "ngồi yên tại chỗ"
-      },
-      {
-        "word": "in motion",
-        "type": "phr.",
-        "meaning": "đang chuyển động"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0575",
-    "question": "When Paxton Enterprises ______ its textile division, several middle managers were laid off.",
-    "options": {
-      "A": "to restructure",
-      "B": "restructures",
-      "C": "was restructuring",
-      "D": "were restructured"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả một hành động đang diễn ra trong quá khứ thì một hành động khác xen vào.",
-    "explanation_grammar": "Thì quá khứ tiếp diễn",
-    "translation": "Khi Tập đoàn Paxton đang tái cơ cấu bộ phận dệt may, một vài quản lý đã bị sa thải.",
-    "core_vocabulary": [
-      {
-        "word": "textile",
-        "type": "n.",
-        "meaning": "dệt may"
-      },
-      {
-        "word": "restructure",
-        "type": "v.",
-        "meaning": "tái cơ cấu"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0568",
-    "question": "Laboratory conditions ______ frequently to ensure temperature stability.",
-    "options": {
-      "A": "are monitored",
-      "B": "monitor",
-      "C": "are monitoring",
-      "D": "monitored"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ ngữ là vật nên cần bị động. 'Frequently' chỉ thói quen lặp lại ở hiện tại.",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Các điều kiện trong phòng thí nghiệm được theo dõi thường xuyên để đảm bảo sự ổn định của nhiệt độ.",
-    "core_vocabulary": [
-      {
-        "word": "laboratory",
-        "type": "n.",
-        "meaning": "phòng thí nghiệm"
-      },
-      {
-        "word": "monitor",
-        "type": "v.",
-        "meaning": "theo dõi"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0573",
-    "question": "The office complex ______ on the outskirts of the pedestrian shopping area.",
-    "options": {
-      "A": "builder",
-      "B": "built",
-      "C": "will be built",
-      "D": "are building"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ ngữ là vật nên cần bị động. 'Will be built' chỉ một kế hoạch tương lai.",
-    "explanation_grammar": "Thì tương lai đơn, thể bị động",
-    "translation": "Khu phức hợp văn phòng sẽ được xây dựng ở ngoại ô khu mua sắm dành cho người đi bộ.",
-    "core_vocabulary": [
-      {
-        "word": "outskirts",
-        "type": "n.",
-        "meaning": "ngoại ô"
-      },
-      {
-        "word": "pedestrian",
-        "type": "n.",
-        "meaning": "người đi bộ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0564",
-    "question": "The magazine's readership ______ almost 20 percent in three months.",
-    "options": {
-      "A": "rising",
-      "B": "has risen",
-      "C": "to rise",
-      "D": "rise"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả một sự thay đổi/kết quả kéo dài đến hiện tại.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Số lượng độc giả của tạp chí đã tăng gần 20% trong vòng ba tháng.",
-    "core_vocabulary": [
-      {
-        "word": "readership",
-        "type": "n.",
-        "meaning": "lượng độc giả"
-      },
-      {
-        "word": "rise",
-        "type": "v.",
-        "meaning": "tăng lên"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0571",
-    "question": "The Tyneside Recreation Department ______ suggestions for new programs until the end of this month.",
-    "options": {
-      "A": "will be accepting",
-      "B": "accepting",
-      "C": "to accept",
-      "D": "has accepted"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả hành động sẽ đang diễn ra liên tục đến một thời điểm trong tương lai.",
-    "explanation_grammar": "Thì tương lai tiếp diễn",
-    "translation": "Bộ phận Giải trí Tyneside sẽ tiếp nhận các gợi ý cho các chương trình mới cho đến cuối tháng này.",
-    "core_vocabulary": [
-      {
-        "word": "recreation",
-        "type": "n.",
-        "meaning": "sự giải trí"
-      },
-      {
-        "word": "suggestion",
-        "type": "n.",
-        "meaning": "sự gợi ý"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0572",
-    "question": "A number of vehicles ______ parked illegally every night despite the city's strict regulations.",
-    "options": {
-      "A": "been",
-      "B": "are",
-      "C": "being",
-      "D": "is"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc 'A number of + danh từ số nhiều + động từ số nhiều'.",
-    "explanation_grammar": "Hoà hợp chủ ngữ - động từ",
-    "translation": "Một số lượng xe cộ bị đỗ trái phép mỗi đêm bất chấp các quy định nghiêm ngặt.",
-    "core_vocabulary": [
-      {
-        "word": "illegally",
+        "word": "yesterday",
         "type": "adv.",
-        "meaning": "trái phép"
-      },
-      {
-        "word": "strict regulation",
-        "type": "n.",
-        "meaning": "quy định nghiêm ngặt"
+        "meaning": "hôm qua"
       }
     ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0576",
-    "question": "More university students ______ in internships in the last five years than ever before.",
-    "options": {
-      "A": "will participate",
-      "B": "participating",
-      "C": "have participated",
-      "D": "were participated"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'in the last five years' là dấu hiệu của thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Nhiều sinh viên đã tham gia vào các kỳ thực tập trong 5 năm qua hơn bao giờ hết.",
-    "core_vocabulary": [
-      {
-        "word": "participate",
-        "type": "v.",
-        "meaning": "tham gia"
-      },
-      {
-        "word": "internship",
-        "type": "n.",
-        "meaning": "kỳ thực tập"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0578",
-    "question": "The technical manuals for the True Photo Printer ______ into Spanish by contractors from A-Language, Inc.",
-    "options": {
-      "A": "are translating",
-      "B": "translation",
-      "C": "were translated",
-      "D": "translator"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Chủ ngữ là vật nên cần bị động. Diễn tả sự việc đã thực hiện xong.",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Sách hướng dẫn kỹ thuật cho Máy in Ảnh True đã được các nhà thầu dịch sang tiếng Tây Ban Nha.",
-    "core_vocabulary": [
-      {
-        "word": "manual",
-        "type": "n.",
-        "meaning": "sách hướng dẫn"
-      },
-      {
-        "word": "translate",
-        "type": "v.",
-        "meaning": "dịch"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0561",
-    "question": "Before starting a business, entrepreneurs should ______ every aspect of their chosen industry.",
-    "options": {
-      "A": "understand",
-      "B": "to understand",
-      "C": "understanding",
-      "D": "are understood"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau động từ khuyết thiếu 'should' là động từ nguyên mẫu không 'to'.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Trước khi bắt đầu kinh doanh, các doanh nhân nên hiểu mọi khía cạnh của ngành công nghiệp mà họ đã chọn.",
-    "core_vocabulary": [
-      {
-        "word": "entrepreneur",
-        "type": "n.",
-        "meaning": "doanh nhân"
-      },
-      {
-        "word": "aspect",
-        "type": "n.",
-        "meaning": "khía cạnh"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0577",
-    "question": "The Salisbury Nature Club's treasurer ______ and suggested revisions to the budget for the next financial quarter.",
-    "options": {
-      "A": "is examining",
-      "B": "will examine",
-      "C": "to examine",
-      "D": "has examined"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Động từ 'suggested' là quá khứ, 'has examined' phù hợp để chỉ chuỗi hành động vừa hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Thủ quỹ của Câu lạc bộ Salisbury đã kiểm tra và đề xuất các sửa đổi cho ngân sách.",
-    "core_vocabulary": [
-      {
-        "word": "treasurer",
-        "type": "n.",
-        "meaning": "thủ quỹ"
-      },
-      {
-        "word": "revision",
-        "type": "n.",
-        "meaning": "sự sửa đổi"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0567",
-    "question": "By the time the merger was announced, Trexler Co. ______ operating under its new name, Trexler-Compton, Inc.",
-    "options": {
-      "A": "having begun",
-      "B": "begins",
-      "C": "will begin",
-      "D": "had begun"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc 'By the time + Past Simple, Past Perfect'. Hành động bắt đầu hoạt động dưới tên mới xảy ra trước một hành động khác trong quá khứ.",
-    "explanation_grammar": "Thì quá khứ hoàn thành",
-    "translation": "Vào thời điểm việc sáp nhập được công bố, Công ty Trexler đã bắt đầu hoạt động dưới cái tên mới.",
-    "core_vocabulary": [
-      {
-        "word": "merger",
-        "type": "n.",
-        "meaning": "sự sáp nhập"
-      },
-      {
-        "word": "announce",
-        "type": "v.",
-        "meaning": "công bố"
-      }
-    ],
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "q0602",
@@ -9895,2806 +8255,6 @@ export const grammarQuestions = [
         "word": "divide",
         "type": "v.",
         "meaning": "chia/phân chia"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0605",
-    "question": "The manager ______ a banking conference in Lisbon to discuss supply chain financing last month.",
-    "options": {
-      "A": "attend",
-      "B": "attends",
-      "C": "attended",
-      "D": "attending"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'last month' (tháng trước) yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Quản lý đã tham dự một hội nghị ngân hàng tại Lisbon để thảo luận về tài chính chuỗi cung ứng vào tháng trước.",
-    "core_vocabulary": [
-      {
-        "word": "supply chain",
-        "type": "n.",
-        "meaning": "chuỗi cung ứng"
-      },
-      {
-        "word": "financing",
-        "type": "n.",
-        "meaning": "tài trợ/tài chính"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0601",
-    "question": "The customs officers ______ the cargo of electronic components at the main port yesterday.",
-    "options": {
-      "A": "inspects",
-      "B": "inspecting",
-      "C": "inspected",
-      "D": "inspect"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'yesterday' (hôm qua) yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Các nhân viên hải quan đã kiểm tra lô hàng linh kiện điện tử tại cảng chính vào ngày hôm qua.",
-    "core_vocabulary": [
-      {
-        "word": "inspect",
-        "type": "v.",
-        "meaning": "kiểm tra/thanh tra"
-      },
-      {
-        "word": "port",
-        "type": "n.",
-        "meaning": "cảng"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0604",
-    "question": "The carrier ______ the loading dock earlier than expected due to clear weather conditions.",
-    "options": {
-      "A": "left",
-      "B": "leave",
-      "C": "leaves",
-      "D": "leaving"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả một sự việc đã xảy ra và kết thúc trong quá khứ.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Phương tiện vận chuyển đã rời bến bốc hàng sớm hơn dự kiến do điều kiện thời tiết quang đãng.",
-    "core_vocabulary": [
-      {
-        "word": "expected",
-        "type": "adj.",
-        "meaning": "được kỳ vọng/dự kiến"
-      },
-      {
-        "word": "clear weather",
-        "type": "n.",
-        "meaning": "thời tiết quang đãng"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0589",
-    "question": "Please ______ the time estimation for these project tasks using the PERT method.",
-    "options": {
-      "A": "recalculate",
-      "B": "recalculating",
-      "C": "recalculates",
-      "D": "recalculated"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng tính toán lại thời gian ước tính cho các nhiệm vụ dự án này bằng phương pháp PERT.",
-    "core_vocabulary": [
-      {
-        "word": "estimation",
-        "type": "n.",
-        "meaning": "sự ước tính"
-      },
-      {
-        "word": "recalculate",
-        "type": "v.",
-        "meaning": "tính toán lại"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0587",
-    "question": "Please ______ the exact HS code on the customs form to avoid any unexpected delays.",
-    "options": {
-      "A": "to provide",
-      "B": "providing",
-      "C": "provided",
-      "D": "provide"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh bắt đầu bằng 'Please' + V-bare.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng cung cấp chính xác mã HS trên tờ khai hải quan để tránh bất kỳ sự chậm trễ ngoài dự kiến nào.",
-    "core_vocabulary": [
-      {
-        "word": "HS code",
-        "type": "n.",
-        "meaning": "Mã phân loại hàng hóa"
-      },
-      {
-        "word": "delay",
-        "type": "n.",
-        "meaning": "sự chậm trễ"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0590",
-    "question": "Please ______ the warehouse manager before loading the fresh produce into the cooling unit.",
-    "options": {
-      "A": "contact",
-      "B": "contacts",
-      "C": "contacting",
-      "D": "contacted"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng liên hệ với quản lý kho trước khi bốc hàng nông sản tươi vào thiết bị làm lạnh.",
-    "core_vocabulary": [
-      {
-        "word": "warehouse",
-        "type": "n.",
-        "meaning": "kho hàng"
-      },
-      {
-        "word": "cooling unit",
-        "type": "n.",
-        "meaning": "thiết bị làm lạnh"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0588",
-    "question": "Kindly ______ the error rates using the bisection method for our weekly numerical report.",
-    "options": {
-      "A": "checks",
-      "B": "check",
-      "C": "checked",
-      "D": "checking"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "'Kindly' tương tự 'Please', theo sau là động từ nguyên mẫu.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng kiểm tra tỷ lệ lỗi bằng phương pháp chia đôi cho báo cáo số liệu hàng tuần của chúng tôi.",
-    "core_vocabulary": [
-      {
-        "word": "error rate",
-        "type": "n.",
-        "meaning": "tỷ lệ lỗi"
-      },
-      {
-        "word": "bisection method",
-        "type": "n.",
-        "meaning": "phương pháp chia đôi"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0591",
-    "question": "The new VNACCS software was successfully ______ on all company computers last weekend.",
-    "options": {
-      "A": "install",
-      "B": "installs",
-      "C": "installed",
-      "D": "installing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed).",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Phần mềm VNACCS mới đã được cài đặt thành công trên tất cả các máy tính của công ty vào cuối tuần trước.",
-    "core_vocabulary": [
-      {
-        "word": "install",
-        "type": "v.",
-        "meaning": "cài đặt"
-      },
-      {
-        "word": "successfully",
-        "type": "adv.",
-        "meaning": "một cách thành công"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0592",
-    "question": "All 1,258 units of ASUS ROG Strix mainboards are carefully ______ onto the wooden pallets.",
-    "options": {
-      "A": "load",
-      "B": "loaded",
-      "C": "loading",
-      "D": "loads"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Tất cả 1.258 bộ bo mạch chủ ASUS ROG Strix đều được xếp cẩn thận lên các tấm pallet gỗ.",
-    "core_vocabulary": [
-      {
-        "word": "load",
-        "type": "v.",
-        "meaning": "xếp hàng/bốc hàng"
-      },
-      {
-        "word": "wooden pallet",
-        "type": "n.",
-        "meaning": "tấm pallet gỗ"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0583",
-    "question": "The customs broker will ______ the VNACCS declaration for the imported goods tomorrow.",
-    "options": {
-      "A": "submitting",
-      "B": "submit",
-      "C": "submits",
-      "D": "submitted"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau trợ động từ 'will' là động từ nguyên mẫu.",
-    "explanation_grammar": "Thì tương lai đơn",
-    "translation": "Người môi giới hải quan sẽ nộp tờ khai VNACCS cho hàng hóa nhập khẩu vào ngày mai.",
-    "core_vocabulary": [
-      {
-        "word": "customs broker",
-        "type": "n.",
-        "meaning": "người môi giới hải quan"
-      },
-      {
-        "word": "declaration",
-        "type": "n.",
-        "meaning": "tờ khai"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0585",
-    "question": "The data analyst can ______ the regression chart to identify long-term shipping trends easily.",
-    "options": {
-      "A": "updates",
-      "B": "updating",
-      "C": "update",
-      "D": "updated"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'can' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Nhà phân tích dữ liệu có thể cập nhật biểu đồ hồi quy để xác định các xu hướng vận chuyển dài hạn một cách dễ dàng.",
-    "core_vocabulary": [
-      {
-        "word": "regression chart",
-        "type": "n.",
-        "meaning": "biểu đồ hồi quy"
-      },
-      {
-        "word": "identify",
-        "type": "v.",
-        "meaning": "xác định/nhận dạng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0596",
-    "question": "The shipping company ______ its delivery routes to optimize load capacity this year.",
-    "options": {
-      "A": "has improved",
-      "B": "improving",
-      "C": "improve",
-      "D": "improved"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành (has + V3) diễn tả một sự thay đổi/tiến bộ tính đến thời điểm hiện tại.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Công ty vận chuyển đã cải thiện các tuyến đường giao hàng để tối ưu hóa khả năng chịu tải trong năm nay.",
-    "core_vocabulary": [
-      {
-        "word": "delivery route",
-        "type": "n.",
-        "meaning": "tuyến đường giao hàng"
-      },
-      {
-        "word": "improve",
-        "type": "v.",
-        "meaning": "cải thiện"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0584",
-    "question": "To optimize shipping costs, we should ______ the correct pallet type for electronic components.",
-    "options": {
-      "A": "selecting",
-      "B": "select",
-      "C": "selected",
-      "D": "selects"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Để tối ưu hóa chi phí vận chuyển, chúng ta nên lựa chọn loại pallet chính xác cho các linh kiện điện tử.",
-    "core_vocabulary": [
-      {
-        "word": "optimize",
-        "type": "v.",
-        "meaning": "tối ưu hóa"
-      },
-      {
-        "word": "component",
-        "type": "n.",
-        "meaning": "linh kiện"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0594",
-    "question": "The project schedule is frequently ______ to balance the iron triangle of cost, schedule, and quality.",
-    "options": {
-      "A": "adjusts",
-      "B": "adjust",
-      "C": "adjusting",
-      "D": "adjusted"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (is + V3/ed).",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Lịch trình dự án được điều chỉnh thường xuyên để cân bằng 'tam giác sắt' gồm chi phí, tiến độ và chất lượng.",
-    "core_vocabulary": [
-      {
-        "word": "adjust",
-        "type": "v.",
-        "meaning": "điều chỉnh"
-      },
-      {
-        "word": "iron triangle",
-        "type": "n.",
-        "meaning": "tam giác sắt (trong QLDA)"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0593",
-    "question": "The fresh apples from the United States are securely ______ in a temperature-controlled facility.",
-    "options": {
-      "A": "stored",
-      "B": "store",
-      "C": "storing",
-      "D": "stores"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Những quả táo tươi từ Hoa Kỳ được lưu kho an toàn trong cơ sở kiểm soát nhiệt độ.",
-    "core_vocabulary": [
-      {
-        "word": "store",
-        "type": "v.",
-        "meaning": "lưu kho/cất giữ"
-      },
-      {
-        "word": "facility",
-        "type": "n.",
-        "meaning": "cơ sở/tiện nghi"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0586",
-    "question": "Please ______ all international shipping requirements before exporting the cargo to Lisbon.",
-    "options": {
-      "A": "reviews",
-      "B": "reviewing",
-      "C": "reviewed",
-      "D": "review"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'Please' dùng động từ nguyên mẫu để tạo câu mệnh lệnh.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng xem lại tất cả các yêu cầu vận chuyển quốc tế trước khi xuất khẩu hàng hóa sang Lisbon.",
-    "core_vocabulary": [
-      {
-        "word": "requirement",
-        "type": "n.",
-        "meaning": "yêu cầu"
-      },
-      {
-        "word": "cargo",
-        "type": "n.",
-        "meaning": "hàng hóa/lô hàng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0598",
-    "question": "The import volume of fresh produce into Vietnam ______ significantly over the past decade.",
-    "options": {
-      "A": "increases",
-      "B": "increasing",
-      "C": "has increased",
-      "D": "increase"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'over the past decade' (trong thập kỷ qua) đi với thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Khối lượng nhập khẩu nông sản tươi vào Việt Nam đã tăng đáng kể trong thập kỷ qua.",
-    "core_vocabulary": [
-      {
-        "word": "import volume",
-        "type": "n.",
-        "meaning": "khối lượng nhập khẩu"
-      },
-      {
-        "word": "significantly",
-        "type": "adv.",
-        "meaning": "một cách đáng kể"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0597",
-    "question": "Our new data analyst ______ several regression charts to track fuel consumption recently.",
-    "options": {
-      "A": "creating",
-      "B": "creates",
-      "C": "has created",
-      "D": "create"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'recently' (gần đây) là đặc trưng của thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Nhà phân tích dữ liệu mới của chúng tôi đã tạo ra một vài biểu đồ hồi quy để theo dõi mức tiêu thụ nhiên liệu gần đây.",
-    "core_vocabulary": [
-      {
-        "word": "fuel consumption",
-        "type": "n.",
-        "meaning": "mức tiêu thụ nhiên liệu"
-      },
-      {
-        "word": "track",
-        "type": "v.",
-        "meaning": "theo dõi"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0595",
-    "question": "The linear trendlines in Google Sheets are automatically ______ when new numerical data is entered.",
-    "options": {
-      "A": "generate",
-      "B": "generated",
-      "C": "generating",
-      "D": "generates"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động hiện tại đơn (are + V3/ed).",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Các đường xu hướng tuyến tính trong Google Sheets được tạo tự động khi dữ liệu số mới được nhập vào.",
-    "core_vocabulary": [
-      {
-        "word": "trendline",
-        "type": "n.",
-        "meaning": "đường xu hướng"
-      },
-      {
-        "word": "generate",
-        "type": "v.",
-        "meaning": "tạo ra"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0582",
-    "question": "Project managers must ______ a detailed Work Breakdown Structure to ensure smooth execution.",
-    "options": {
-      "A": "creating",
-      "B": "to create",
-      "C": "create",
-      "D": "created"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau động từ khuyết thiếu 'must' là động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Các quản lý dự án phải tạo ra một Cấu trúc phân chia công việc (WBS) chi tiết để đảm bảo thực hiện suôn sẻ.",
-    "core_vocabulary": [
-      {
-        "word": "Work Breakdown Structure",
-        "type": "n.",
-        "meaning": "Cấu trúc phân chia công việc"
-      },
-      {
-        "word": "execution",
-        "type": "n.",
-        "meaning": "sự thực thi"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0600",
-    "question": "We ______ the Newton interpolation method to solve these complex numerical examples efficiently.",
-    "options": {
-      "A": "apply",
-      "B": "applies",
-      "C": "applying",
-      "D": "have applied"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả một hành động đã thực hiện và để lại kết quả hoặc kinh nghiệm ở hiện tại.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Chúng tôi đã áp dụng phương pháp nội suy Newton để giải các ví dụ số phức tạp này một cách hiệu quả.",
-    "core_vocabulary": [
-      {
-        "word": "interpolation",
-        "type": "n.",
-        "meaning": "sự nội suy"
-      },
-      {
-        "word": "efficiently",
-        "type": "adv.",
-        "meaning": "một cách hiệu quả"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0599",
-    "question": "Ms. Anh ______ her business English vocabulary significantly since the training program started.",
-    "options": {
-      "A": "expands",
-      "B": "expand",
-      "C": "expanding",
-      "D": "has expanded"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc 'since + quá khứ đơn', mệnh đề còn lại chia hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Cô Anh đã mở rộng đáng kể vốn từ vựng tiếng Anh thương mại của mình kể từ khi chương trình đào tạo bắt đầu.",
-    "core_vocabulary": [
-      {
-        "word": "expand",
-        "type": "v.",
-        "meaning": "mở rộng"
-      },
-      {
-        "word": "vocabulary",
-        "type": "n.",
-        "meaning": "từ vựng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0581",
-    "question": "The logistics team should ______ the container load capacity before dispatching the ASUS mainboards.",
-    "options": {
-      "A": "to calculate",
-      "B": "calculated",
-      "C": "calculating",
-      "D": "calculate"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau động từ khuyết thiếu 'should' là động từ nguyên mẫu không 'to'.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Đội ngũ hậu cần nên tính toán khả năng chịu tải của container trước khi gửi các bo mạch chủ ASUS.",
-    "core_vocabulary": [
-      {
-        "word": "logistics",
-        "type": "n.",
-        "meaning": "hậu cần"
-      },
-      {
-        "word": "capacity",
-        "type": "n.",
-        "meaning": "khả năng/sức chứa"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0617",
-    "question": "Mr. Chen ______ an important banking conference in Lisbon to discuss trade financing.",
-    "options": {
-      "A": "attending",
-      "B": "attended",
-      "C": "attend",
-      "D": "attends"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả hành động đã xảy ra trong quá khứ liên quan đến một sự kiện cụ thể.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Ông Chen đã tham dự một hội nghị ngân hàng quan trọng tại Lisbon để thảo luận về tài trợ thương mại.",
-    "core_vocabulary": [
-      {
-        "word": "trade financing",
-        "type": "n.",
-        "meaning": "tài trợ thương mại"
-      },
-      {
-        "word": "attend",
-        "type": "v.",
-        "meaning": "tham dự"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0612",
-    "question": "The logistics coordinator ______ the Konel Travel agency to book flights for the conference.",
-    "options": {
-      "A": "contacting",
-      "B": "contacted",
-      "C": "contact",
-      "D": "contacts"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả một hành động đã xảy ra và kết thúc trong quá khứ (liên hệ để đặt vé).",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Điều phối viên hậu cần đã liên hệ với đại lý Konel Travel để đặt vé máy bay cho hội nghị.",
-    "core_vocabulary": [
-      {
-        "word": "coordinator",
-        "type": "n.",
-        "meaning": "điều phối viên"
-      },
-      {
-        "word": "agency",
-        "type": "n.",
-        "meaning": "đại lý"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0625",
-    "question": "The team ______ a detailed trendline in Google Sheets to present the sales forecast yesterday.",
-    "options": {
-      "A": "created",
-      "B": "creates",
-      "C": "creating",
-      "D": "create"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Nhóm nghiên cứu đã tạo ra một đường xu hướng chi tiết trong Google Sheets để trình bày dự báo doanh số ngày hôm qua.",
-    "core_vocabulary": [
-      {
-        "word": "sales forecast",
-        "type": "n.",
-        "meaning": "dự báo doanh số"
-      },
-      {
-        "word": "trendline",
-        "type": "n.",
-        "meaning": "đường xu hướng"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0615",
-    "question": "Please ______ the data points using Newton interpolation to predict next month's demand.",
-    "options": {
-      "A": "calculating",
-      "B": "calculate",
-      "C": "calculated",
-      "D": "calculates"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh bắt đầu với 'Please' + V-bare.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng tính toán các điểm dữ liệu bằng phương pháp nội suy Newton để dự báo nhu cầu tháng tới.",
-    "core_vocabulary": [
-      {
-        "word": "predict",
-        "type": "v.",
-        "meaning": "dự báo/tiên đoán"
-      },
-      {
-        "word": "demand",
-        "type": "n.",
-        "meaning": "nhu cầu"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0627",
-    "question": "The manager wants to ______ the complex job into smaller, more manageable daily tasks.",
-    "options": {
-      "A": "dividing",
-      "B": "divides",
-      "C": "divided",
-      "D": "divide"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'wants to' là động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ nguyên thể có 'to'",
-    "translation": "Quản lý muốn chia công việc phức tạp thành các nhiệm vụ hàng ngày nhỏ hơn và dễ quản lý hơn.",
-    "core_vocabulary": [
-      {
-        "word": "manageable",
-        "type": "adj.",
-        "meaning": "dễ quản lý"
-      },
-      {
-        "word": "divide",
-        "type": "v.",
-        "meaning": "chia nhỏ"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0606",
-    "question": "The imported fresh produce from the United States must be ______ carefully at the border.",
-    "options": {
-      "A": "inspect",
-      "B": "inspecting",
-      "C": "inspected",
-      "D": "inspects"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động đi kèm động từ khuyết thiếu (must be + V3/ed).",
-    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
-    "translation": "Nông sản tươi nhập khẩu từ Hoa Kỳ phải được kiểm tra cẩn thận tại biên giới.",
-    "core_vocabulary": [
-      {
-        "word": "fresh produce",
-        "type": "n.",
-        "meaning": "nông sản tươi"
-      },
-      {
-        "word": "inspect",
-        "type": "v.",
-        "meaning": "kiểm tra/thanh tra"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0622",
-    "question": "The time estimation for the new facility construction was ______ using the PERT method.",
-    "options": {
-      "A": "determining",
-      "B": "determined",
-      "C": "determines",
-      "D": "determine"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động quá khứ đơn (was + V3/ed).",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Việc ước tính thời gian xây dựng cơ sở mới đã được xác định bằng phương pháp PERT.",
-    "core_vocabulary": [
-      {
-        "word": "determine",
-        "type": "v.",
-        "meaning": "xác định"
-      },
-      {
-        "word": "time estimation",
-        "type": "n.",
-        "meaning": "sự ước tính thời gian"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0614",
-    "question": "The project budget was ______ to maintain the balance between cost, schedule, and quality.",
-    "options": {
-      "A": "adjust",
-      "B": "adjusting",
-      "C": "adjusted",
-      "D": "adjusts"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed).",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Ngân sách dự án đã được điều chỉnh để duy trì sự cân bằng giữa chi phí, tiến độ và chất lượng.",
-    "core_vocabulary": [
-      {
-        "word": "balance",
-        "type": "n.",
-        "meaning": "sự cân bằng"
-      },
-      {
-        "word": "adjust",
-        "type": "v.",
-        "meaning": "điều chỉnh"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0626",
-    "question": "The monthly error rates are automatically ______ by the newly installed software system.",
-    "options": {
-      "A": "calculates",
-      "B": "calculating",
-      "C": "calculate",
-      "D": "calculated"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Tỷ lệ lỗi hàng tháng được tính toán tự động bằng hệ thống phần mềm mới được cài đặt.",
-    "core_vocabulary": [
-      {
-        "word": "error rate",
-        "type": "n.",
-        "meaning": "tỷ lệ lỗi"
-      },
-      {
-        "word": "calculate",
-        "type": "v.",
-        "meaning": "tính toán"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0630",
-    "question": "Please ______ your travel agent immediately if there are any changes to your reservation.",
-    "options": {
-      "A": "notified",
-      "B": "notifying",
-      "C": "notify",
-      "D": "notifies"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh sau 'Please' + V-bare.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng thông báo cho đại lý du lịch của bạn ngay lập tức nếu có bất kỳ thay đổi nào liên quan đến việc đặt chỗ.",
-    "core_vocabulary": [
-      {
-        "word": "notify",
-        "type": "v.",
-        "meaning": "thông báo"
-      },
-      {
-        "word": "immediately",
-        "type": "adv.",
-        "meaning": "ngay lập tức"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0607",
-    "question": "The analytics team should ______ the new regression model before tomorrow's meeting.",
-    "options": {
-      "A": "evaluate",
-      "B": "evaluated",
-      "C": "evaluates",
-      "D": "evaluating"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu không 'to'.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Nhóm phân tích nên đánh giá mô hình hồi quy mới trước cuộc họp ngày mai.",
-    "core_vocabulary": [
-      {
-        "word": "evaluate",
-        "type": "v.",
-        "meaning": "đánh giá"
-      },
-      {
-        "word": "regression model",
-        "type": "n.",
-        "meaning": "mô hình hồi quy"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0629",
-    "question": "Over 1,000 units of the ASUS ROG Strix mainboards were ______ to the retailer this morning.",
-    "options": {
-      "A": "shipped",
-      "B": "ships",
-      "C": "shipping",
-      "D": "ship"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động quá khứ đơn (were + V3/ed).",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Hơn 1.000 bộ bo mạch chủ ASUS ROG Strix đã được vận chuyển đến nhà bán lẻ vào sáng nay.",
-    "core_vocabulary": [
-      {
-        "word": "retailer",
-        "type": "n.",
-        "meaning": "nhà bán lẻ"
-      },
-      {
-        "word": "ship",
-        "type": "v.",
-        "meaning": "vận chuyển"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0618",
-    "question": "All cargo must be securely ______ before the transport vehicle departs from the loading dock.",
-    "options": {
-      "A": "fastening",
-      "B": "fastens",
-      "C": "fasten",
-      "D": "fastened"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu 'must be' + V3/ed.",
-    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
-    "translation": "Tất cả hàng hóa phải được buộc chặt an toàn trước khi phương tiện vận chuyển khởi hành khỏi bến bốc hàng.",
-    "core_vocabulary": [
-      {
-        "word": "depart",
-        "type": "v.",
-        "meaning": "khởi hành"
-      },
-      {
-        "word": "securely",
-        "type": "adv.",
-        "meaning": "một cách an toàn/chắc chắn"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0621",
-    "question": "The warehouse supervisor plans to ______ the container load capacity by Friday afternoon.",
-    "options": {
-      "A": "measures",
-      "B": "measuring",
-      "C": "measure",
-      "D": "measured"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'plans to' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ nguyên thể có 'to'",
-    "translation": "Giám sát kho hàng có kế hoạch đo đạc khả năng chịu tải của container vào chiều thứ Sáu.",
-    "core_vocabulary": [
-      {
-        "word": "supervisor",
-        "type": "n.",
-        "meaning": "người giám sát"
-      },
-      {
-        "word": "measure",
-        "type": "v.",
-        "meaning": "đo lường/đo đạc"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0611",
-    "question": "We need to ______ the bisection method to find the root of this non-linear equation.",
-    "options": {
-      "A": "applies",
-      "B": "applied",
-      "C": "applying",
-      "D": "apply"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau cấu trúc 'need to' là động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ nguyên thể có 'to'",
-    "translation": "Chúng ta cần áp dụng phương pháp chia đôi để tìm nghiệm của phương trình phi tuyến này.",
-    "core_vocabulary": [
-      {
-        "word": "root",
-        "type": "n.",
-        "meaning": "nghiệm (toán học)"
-      },
-      {
-        "word": "non-linear equation",
-        "type": "n.",
-        "meaning": "phương trình phi tuyến"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0623",
-    "question": "Kindly ______ the shipping requirements before exporting the goods to the European market.",
-    "options": {
-      "A": "verifying",
-      "B": "verified",
-      "C": "verifies",
-      "D": "verify"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "'Kindly' là cách yêu cầu lịch sự, theo sau là V-bare.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng xác minh các yêu cầu vận chuyển trước khi xuất khẩu hàng hóa sang thị trường Châu Âu.",
-    "core_vocabulary": [
-      {
-        "word": "verify",
-        "type": "v.",
-        "meaning": "xác minh"
-      },
-      {
-        "word": "European market",
-        "type": "n.",
-        "meaning": "thị trường Châu Âu"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0608",
-    "question": "Ms. Anh ______ the Work Breakdown Structure for the upcoming supply chain project.",
-    "options": {
-      "A": "has finished",
-      "B": "finish",
-      "C": "finishing",
-      "D": "finishes"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động vừa mới hoàn thành và có kết quả ở hiện tại.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Cô Anh đã hoàn thành Cấu trúc phân chia công việc (WBS) cho dự án chuỗi cung ứng sắp tới.",
-    "core_vocabulary": [
-      {
-        "word": "upcoming",
-        "type": "adj.",
-        "meaning": "sắp tới"
-      },
-      {
-        "word": "supply chain",
-        "type": "n.",
-        "meaning": "chuỗi cung ứng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0609",
-    "question": "Please ______ the correct HS code when filing the documentation for the electronic parts.",
-    "options": {
-      "A": "used",
-      "B": "uses",
-      "C": "using",
-      "D": "use"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh bắt đầu bằng 'Please' + V-bare.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng sử dụng mã HS chính xác khi nộp hồ sơ cho các bộ phận điện tử.",
-    "core_vocabulary": [
-      {
-        "word": "file documentation",
-        "type": "phr.",
-        "meaning": "nộp hồ sơ/tài liệu"
-      },
-      {
-        "word": "electronic part",
-        "type": "n.",
-        "meaning": "linh kiện điện tử"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0616",
-    "question": "It is necessary to ______ the VNACCS system early to avoid customs clearance delays.",
-    "options": {
-      "A": "access",
-      "B": "accesses",
-      "C": "accessed",
-      "D": "accessing"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau cấu trúc giả định 'It is necessary to' là động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ nguyên thể có 'to'",
-    "translation": "Cần phải truy cập hệ thống VNACCS sớm để tránh sự chậm trễ trong thông quan hải quan.",
-    "core_vocabulary": [
-      {
-        "word": "access",
-        "type": "v.",
-        "meaning": "truy cập"
-      },
-      {
-        "word": "customs clearance",
-        "type": "n.",
-        "meaning": "thông quan hải quan"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0610",
-    "question": "The fragile computer mainboards are currently being ______ onto the standard wooden pallets.",
-    "options": {
-      "A": "load",
-      "B": "loaded",
-      "C": "loading",
-      "D": "loads"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại tiếp diễn (are being + V3/ed).",
-    "explanation_grammar": "Thì hiện tại tiếp diễn, thể bị động",
-    "translation": "Các bo mạch chủ máy tính dễ vỡ hiện đang được bốc xếp lên các tấm pallet gỗ tiêu chuẩn.",
-    "core_vocabulary": [
-      {
-        "word": "fragile",
-        "type": "adj.",
-        "meaning": "dễ vỡ"
-      },
-      {
-        "word": "standard",
-        "type": "adj.",
-        "meaning": "tiêu chuẩn"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0624",
-    "question": "Enterprise A ______ several shipments of fresh apples to the warehouse in Vietnam.",
-    "options": {
-      "A": "deliver",
-      "B": "has delivered",
-      "C": "delivers",
-      "D": "delivering"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã diễn ra dẫn đến kết quả hiện tại.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Doanh nghiệp A đã giao một vài lô hàng táo tươi đến kho hàng tại Việt Nam.",
-    "core_vocabulary": [
-      {
-        "word": "deliver",
-        "type": "v.",
-        "meaning": "giao hàng"
-      },
-      {
-        "word": "shipment",
-        "type": "n.",
-        "meaning": "lô hàng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0619",
-    "question": "Before starting a new venture, entrepreneurs should ______ the market conditions thoroughly.",
-    "options": {
-      "A": "researching",
-      "B": "research",
-      "C": "researched",
-      "D": "researches"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Trước khi bắt đầu một dự án mới, các doanh nhân nên nghiên cứu kỹ các điều kiện thị trường.",
-    "core_vocabulary": [
-      {
-        "word": "venture",
-        "type": "n.",
-        "meaning": "dự án kinh doanh/liên doanh"
-      },
-      {
-        "word": "thoroughly",
-        "type": "adv.",
-        "meaning": "một cách kỹ lưỡng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0628",
-    "question": "The shipping company ______ its delivery times by optimizing the main transportation routes.",
-    "options": {
-      "A": "reduces",
-      "B": "reduce",
-      "C": "has reduced",
-      "D": "reducing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả kết quả của việc tối ưu hóa tính đến nay.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Công ty vận chuyển đã giảm thời gian giao hàng bằng cách tối ưu hóa các tuyến vận tải chính.",
-    "core_vocabulary": [
-      {
-        "word": "optimize",
-        "type": "v.",
-        "meaning": "tối ưu hóa"
-      },
-      {
-        "word": "delivery time",
-        "type": "n.",
-        "meaning": "thời gian giao hàng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0620",
-    "question": "The new analyst ______ her skills in numerical mathematical methods significantly this year.",
-    "options": {
-      "A": "improves",
-      "B": "improving",
-      "C": "improve",
-      "D": "has improved"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả kinh nghiệm hoặc sự thay đổi trong khoảng thời gian bao gồm cả hiện tại (this year).",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Nhà phân tích mới đã cải thiện đáng kể các kỹ năng của mình trong các phương pháp toán học số học trong năm nay.",
-    "core_vocabulary": [
-      {
-        "word": "numerical method",
-        "type": "n.",
-        "meaning": "phương pháp số"
-      },
-      {
-        "word": "significantly",
-        "type": "adv.",
-        "meaning": "một cách đáng kể"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0613",
-    "question": "The readership of our monthly supply chain magazine ______ steadily since last January.",
-    "options": {
-      "A": "has grown",
-      "B": "grows",
-      "C": "growing",
-      "D": "grow"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'since last January' yêu cầu thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Lượng độc giả của tạp chí chuỗi cung ứng hàng tháng của chúng tôi đã tăng trưởng đều đặn kể từ tháng Giêng năm ngoái.",
-    "core_vocabulary": [
-      {
-        "word": "steadily",
-        "type": "adv.",
-        "meaning": "một cách đều đặn"
-      },
-      {
-        "word": "growth",
-        "type": "n.",
-        "meaning": "sự tăng trưởng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0638",
-    "question": "The warehouse manager ______ the HS code for the new ASUS mainboards yesterday.",
-    "options": {
-      "A": "verifies",
-      "B": "verify",
-      "C": "verifying",
-      "D": "verified"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Quản lý kho đã xác minh mã HS cho các bo mạch chủ ASUS mới vào ngày hôm qua.",
-    "core_vocabulary": [
-      {
-        "word": "verify",
-        "type": "v.",
-        "meaning": "xác minh"
-      },
-      {
-        "word": "yesterday",
-        "type": "adv.",
-        "meaning": "hôm qua"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0653",
-    "question": "The new analytical software ______ the minor error rates in the numerical report yesterday.",
-    "options": {
-      "A": "detects",
-      "B": "detected",
-      "C": "detect",
-      "D": "detecting"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Phần mềm phân tích mới đã phát hiện ra các tỷ lệ lỗi nhỏ trong báo cáo số liệu vào ngày hôm qua.",
-    "core_vocabulary": [
-      {
-        "word": "detect",
-        "type": "v.",
-        "meaning": "phát hiện"
-      },
-      {
-        "word": "minor error",
-        "type": "n.",
-        "meaning": "lỗi nhỏ"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0648",
-    "question": "Data analysts routinely ______ large datasets to find hidden supply chain inefficiencies.",
-    "options": {
-      "A": "examined",
-      "B": "examines",
-      "C": "examining",
-      "D": "examine"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'routinely' (thường xuyên/theo quy trình) yêu cầu thì hiện tại đơn cho chủ ngữ số nhiều.",
-    "explanation_grammar": "Thì hiện tại đơn",
-    "translation": "Các nhà phân tích dữ liệu thường xuyên kiểm tra các tập dữ liệu lớn để tìm ra những điểm không hiệu quả tiềm ẩn trong chuỗi cung ứng.",
-    "core_vocabulary": [
-      {
-        "word": "inefficiency",
-        "type": "n.",
-        "meaning": "sự không hiệu quả"
-      },
-      {
-        "word": "routinely",
-        "type": "adv.",
-        "meaning": "thường xuyên"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0647",
-    "question": "The travel agent ______ the hotel reservation for the logistics conference in Lisbon yesterday.",
-    "options": {
-      "A": "confirms",
-      "B": "confirming",
-      "C": "confirm",
-      "D": "confirmed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Đại lý du lịch đã xác nhận việc đặt phòng khách sạn cho hội nghị hậu cần tại Lisbon vào ngày hôm qua.",
-    "core_vocabulary": [
-      {
-        "word": "hotel reservation",
-        "type": "n.",
-        "meaning": "sự đặt phòng khách sạn"
-      },
-      {
-        "word": "conference",
-        "type": "n.",
-        "meaning": "hội nghị"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0650",
-    "question": "The team ______ the bisection method to solve the complex non-linear equation successfully.",
-    "options": {
-      "A": "uses",
-      "B": "use",
-      "C": "used",
-      "D": "using"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả hành động đã xảy ra và dẫn đến kết quả thành công.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Nhóm nghiên cứu đã sử dụng phương pháp chia đôi để giải phương trình phi tuyến phức tạp một cách thành công.",
-    "core_vocabulary": [
-      {
-        "word": "successfully",
-        "type": "adv.",
-        "meaning": "thành công"
-      },
-      {
-        "word": "non-linear equation",
-        "type": "n.",
-        "meaning": "phương trình phi tuyến"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0632",
-    "question": "The error margin in the bisection method should be ______ carefully by the team.",
-    "options": {
-      "A": "calculating",
-      "B": "calculate",
-      "C": "calculated",
-      "D": "calculates"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động đi với động từ khuyết thiếu (should be + V3/ed).",
-    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
-    "translation": "Mức sai số trong phương pháp chia đôi nên được nhóm tính toán cẩn thận.",
-    "core_vocabulary": [
-      {
-        "word": "error margin",
-        "type": "n.",
-        "meaning": "mức sai số"
-      },
-      {
-        "word": "bisection method",
-        "type": "n.",
-        "meaning": "phương pháp chia đôi"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0631",
-    "question": "The logistics data analyst must ______ the new shipment data by the end of the day.",
-    "options": {
-      "A": "analyzing",
-      "B": "analyzes",
-      "C": "analyze",
-      "D": "analyzed"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau động từ khuyết thiếu 'must' dùng động từ nguyên mẫu không 'to'.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Nhà phân tích dữ liệu hậu cần phải phân tích dữ liệu lô hàng mới trước cuối ngày.",
-    "core_vocabulary": [
-      {
-        "word": "logistics",
-        "type": "n.",
-        "meaning": "hậu cần"
-      },
-      {
-        "word": "analyze",
-        "type": "v.",
-        "meaning": "phân tích"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0641",
-    "question": "The container load capacity was ______ by the new logistics software last week.",
-    "options": {
-      "A": "optimize",
-      "B": "optimizes",
-      "C": "optimized",
-      "D": "optimizing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed) với dấu hiệu 'last week'.",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Khả năng chịu tải của container đã được tối ưu hóa bởi phần mềm hậu cần mới vào tuần trước.",
-    "core_vocabulary": [
-      {
-        "word": "optimize",
-        "type": "v.",
-        "meaning": "tối ưu hóa"
-      },
-      {
-        "word": "last week",
-        "type": "adv.",
-        "meaning": "tuần trước"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0655",
-    "question": "The updated business strategy was ______ by the board of directors last Monday morning.",
-    "options": {
-      "A": "approve",
-      "B": "approved",
-      "C": "approving",
-      "D": "approves"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed) với dấu hiệu 'last Monday morning'.",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Chiến lược kinh doanh cập nhật đã được hội đồng quản trị phê duyệt vào sáng thứ Hai tuần trước.",
-    "core_vocabulary": [
-      {
-        "word": "business strategy",
-        "type": "n.",
-        "meaning": "chiến lược kinh doanh"
-      },
-      {
-        "word": "approve",
-        "type": "v.",
-        "meaning": "phê duyệt"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0634",
-    "question": "Please ______ the Work Breakdown Structure before the main project meeting begins.",
-    "options": {
-      "A": "review",
-      "B": "reviewing",
-      "C": "reviewed",
-      "D": "reviews"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh sau 'Please' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng xem lại Cấu trúc phân chia công việc (WBS) trước khi cuộc họp dự án chính bắt đầu.",
-    "core_vocabulary": [
-      {
-        "word": "Work Breakdown Structure",
-        "type": "n.",
-        "meaning": "Cấu trúc phân chia công việc"
-      },
-      {
-        "word": "begin",
-        "type": "v.",
-        "meaning": "bắt đầu"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0639",
-    "question": "It is crucial to ______ the iron triangle of project management during the execution phase.",
-    "options": {
-      "A": "balanced",
-      "B": "balancing",
-      "C": "balances",
-      "D": "balance"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau cấu trúc 'It is crucial to' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ nguyên thể có 'to'",
-    "translation": "Điều cốt yếu là phải cân bằng 'tam giác sắt' của quản lý dự án trong giai đoạn thực thi.",
-    "core_vocabulary": [
-      {
-        "word": "crucial",
-        "type": "adj.",
-        "meaning": "cốt yếu"
-      },
-      {
-        "word": "execution phase",
-        "type": "n.",
-        "meaning": "giai đoạn thực thi"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0645",
-    "question": "The overall time estimation for the project was accurately ______ using the PERT technique.",
-    "options": {
-      "A": "calculates",
-      "B": "calculate",
-      "C": "calculated",
-      "D": "calculating"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed).",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Ước tính thời gian tổng thể cho dự án đã được tính toán chính xác bằng kỹ thuật PERT.",
-    "core_vocabulary": [
-      {
-        "word": "accurately",
-        "type": "adv.",
-        "meaning": "một cách chính xác"
-      },
-      {
-        "word": "PERT technique",
-        "type": "n.",
-        "meaning": "kỹ thuật PERT"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0651",
-    "question": "Project managers should ______ complex tasks into manageable sub-tasks for better tracking.",
-    "options": {
-      "A": "decompose",
-      "B": "decomposed",
-      "C": "decomposes",
-      "D": "decomposing"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Các quản lý dự án nên phân rã các nhiệm vụ phức tạp thành các nhiệm vụ con có thể quản lý được để theo dõi tốt hơn.",
-    "core_vocabulary": [
-      {
-        "word": "decompose",
-        "type": "v.",
-        "meaning": "phân rã/chia nhỏ"
-      },
-      {
-        "word": "tracking",
-        "type": "n.",
-        "meaning": "sự theo dõi"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0642",
-    "question": "Kindly ______ the required shipping documents to the carrier before 5 PM today.",
-    "options": {
-      "A": "submit",
-      "B": "submitting",
-      "C": "submits",
-      "D": "submitted"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "'Kindly' dùng trong yêu cầu lịch sự, theo sau là động từ nguyên mẫu.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng gửi các tài liệu vận chuyển bắt buộc cho hãng vận tải trước 5 giờ chiều nay.",
-    "core_vocabulary": [
-      {
-        "word": "submit",
-        "type": "v.",
-        "meaning": "nộp/gửi"
-      },
-      {
-        "word": "carrier",
-        "type": "n.",
-        "meaning": "hãng vận tải/người chuyên chở"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0644",
-    "question": "The contracted shipping agency will ______ the international shipping requirements shortly.",
-    "options": {
-      "A": "confirming",
-      "B": "confirm",
-      "C": "confirms",
-      "D": "confirmed"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau trợ động từ 'will' là động từ nguyên mẫu.",
-    "explanation_grammar": "Thì tương lai đơn",
-    "translation": "Đại lý vận chuyển đã ký hợp đồng sẽ sớm xác nhận các yêu cầu vận chuyển quốc tế.",
-    "core_vocabulary": [
-      {
-        "word": "contracted",
-        "type": "adj.",
-        "meaning": "đã ký hợp đồng"
-      },
-      {
-        "word": "shortly",
-        "type": "adv.",
-        "meaning": "sớm/trong thời gian ngắn tới"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0635",
-    "question": "Customs brokers should ______ the VNACCS system guidelines thoroughly to prevent errors.",
-    "options": {
-      "A": "understanding",
-      "B": "understands",
-      "C": "understand",
-      "D": "understood"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Các nhà môi giới hải quan nên hiểu kỹ các hướng dẫn hệ thống VNACCS để tránh sai sót.",
-    "core_vocabulary": [
-      {
-        "word": "guideline",
-        "type": "n.",
-        "meaning": "hướng dẫn"
-      },
-      {
-        "word": "prevent",
-        "type": "v.",
-        "meaning": "ngăn chặn/phòng ngừa"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0633",
-    "question": "Enterprise A ______ three batches of fresh apples from the United States this month.",
-    "options": {
-      "A": "import",
-      "B": "imports",
-      "C": "has imported",
-      "D": "importing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã xảy ra trong khoảng thời gian bao gồm hiện tại (this month).",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Doanh nghiệp A đã nhập khẩu ba đợt táo tươi từ Hoa Kỳ trong tháng này.",
-    "core_vocabulary": [
-      {
-        "word": "batch",
-        "type": "n.",
-        "meaning": "đợt/lô hàng"
-      },
-      {
-        "word": "import",
-        "type": "v.",
-        "meaning": "nhập khẩu"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0636",
-    "question": "All electronic components are safely ______ onto the designated pallets to prevent damage.",
-    "options": {
-      "A": "loading",
-      "B": "loaded",
-      "C": "load",
-      "D": "loads"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Tất cả các linh kiện điện tử đều được bốc xếp an toàn lên các pallet được chỉ định để tránh hư hỏng.",
-    "core_vocabulary": [
-      {
-        "word": "component",
-        "type": "n.",
-        "meaning": "linh kiện"
-      },
-      {
-        "word": "designated",
-        "type": "adj.",
-        "meaning": "được chỉ định"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0654",
-    "question": "Please ______ that all delicate cargo is securely fastened before the truck's departure.",
-    "options": {
-      "A": "ensured",
-      "B": "ensuring",
-      "C": "ensures",
-      "D": "ensure"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh sau 'Please' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng đảm bảo rằng tất cả hàng hóa dễ vỡ đều được buộc chặt an toàn trước khi xe tải khởi hành.",
-    "core_vocabulary": [
-      {
-        "word": "delicate",
-        "type": "adj.",
-        "meaning": "dễ vỡ/nhạy cảm"
-      },
-      {
-        "word": "departure",
-        "type": "n.",
-        "meaning": "sự khởi hành"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0637",
-    "question": "Ms. Trang Anh ______ a new trendline in Google Sheets for the weekly performance report.",
-    "options": {
-      "A": "create",
-      "B": "creates",
-      "C": "creating",
-      "D": "has created"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả một hành động vừa thực hiện xong và để lại kết quả.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Cô Trang Anh đã tạo một đường xu hướng mới trong Google Sheets cho báo cáo hiệu suất hàng tuần.",
-    "core_vocabulary": [
-      {
-        "word": "trendline",
-        "type": "n.",
-        "meaning": "đường xu hướng"
-      },
-      {
-        "word": "weekly performance",
-        "type": "n.",
-        "meaning": "hiệu suất hàng tuần"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0640",
-    "question": "The engineering team needs to ______ Newton interpolation to estimate the missing data points.",
-    "options": {
-      "A": "applied",
-      "B": "apply",
-      "C": "applies",
-      "D": "applying"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'needs to' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ nguyên thể có 'to'",
-    "translation": "Nhóm kỹ thuật cần áp dụng nội suy Newton để ước tính các điểm dữ liệu còn thiếu.",
-    "core_vocabulary": [
-      {
-        "word": "apply",
-        "type": "v.",
-        "meaning": "áp dụng"
-      },
-      {
-        "word": "missing data point",
-        "type": "n.",
-        "meaning": "điểm dữ liệu còn thiếu"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0649",
-    "question": "The imported fresh produce must be ______ in a temperature-controlled storage facility.",
-    "options": {
-      "A": "keep",
-      "B": "keeps",
-      "C": "kept",
-      "D": "keeping"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động đi kèm động từ khuyết thiếu (must be + V3/ed). Động từ 'keep' có dạng V3 là 'kept'.",
-    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
-    "translation": "Nông sản tươi nhập khẩu phải được cất giữ trong kho lưu trữ kiểm soát nhiệt độ.",
-    "core_vocabulary": [
-      {
-        "word": "storage facility",
-        "type": "n.",
-        "meaning": "kho bãi/cơ sở lưu trữ"
-      },
-      {
-        "word": "temperature-controlled",
-        "type": "adj.",
-        "meaning": "kiểm soát nhiệt độ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0646",
-    "question": "The market demand for ASUS ROG Strix mainboards ______ significantly during this quarter.",
-    "options": {
-      "A": "rising",
-      "B": "rises",
-      "C": "has risen",
-      "D": "rise"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả một sự thay đổi kéo dài trong suốt quý này.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Nhu cầu thị trường đối với bo mạch chủ ASUS ROG Strix đã tăng đáng kể trong quý này.",
-    "core_vocabulary": [
-      {
-        "word": "demand",
-        "type": "n.",
-        "meaning": "nhu cầu"
-      },
-      {
-        "word": "significantly",
-        "type": "adv.",
-        "meaning": "một cách đáng kể"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0652",
-    "question": "The national customs department ______ the new import regulations for electronic goods recently.",
-    "options": {
-      "A": "announces",
-      "B": "announce",
-      "C": "has announced",
-      "D": "announcing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'recently' yêu cầu thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Cục hải quan quốc gia đã công bố quy định nhập khẩu mới cho các mặt hàng điện tử gần đây.",
-    "core_vocabulary": [
-      {
-        "word": "regulation",
-        "type": "n.",
-        "meaning": "quy định"
-      },
-      {
-        "word": "electronic goods",
-        "type": "n.",
-        "meaning": "hàng điện tử"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0643",
-    "question": "We ______ several regression charts to analyze the international delivery times effectively.",
-    "options": {
-      "A": "have generated",
-      "B": "generating",
-      "C": "generated",
-      "D": "generate"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã làm và có kết quả giúp ích cho phân tích hiện tại.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Chúng tôi đã tạo ra một vài biểu đồ hồi quy để phân tích thời gian giao hàng quốc tế một cách hiệu quả.",
-    "core_vocabulary": [
-      {
-        "word": "generate",
-        "type": "v.",
-        "meaning": "tạo ra"
-      },
-      {
-        "word": "effectively",
-        "type": "adv.",
-        "meaning": "một cách hiệu quả"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0658",
-    "question": "Enterprise A ______ the exact HS codes to the customs broker this morning.",
-    "options": {
-      "A": "provides",
-      "B": "provided",
-      "C": "providing",
-      "D": "provide"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'this morning' (trong ngữ cảnh này là một sự việc đã hoàn thành sáng nay) yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Doanh nghiệp A đã cung cấp mã HS chính xác cho người môi giới hải quan vào sáng nay.",
-    "core_vocabulary": [
-      {
-        "word": "HS code",
-        "type": "n.",
-        "meaning": "mã phân loại hàng hóa"
-      },
-      {
-        "word": "customs broker",
-        "type": "n.",
-        "meaning": "người môi giới hải quan"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0663",
-    "question": "Ms. Trang Anh ______ the project schedule closely to avoid any unexpected delays.",
-    "options": {
-      "A": "monitoring",
-      "B": "monitor",
-      "C": "monitors",
-      "D": "monitored"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả hành động theo dõi thường xuyên (thói quen công việc) ở hiện tại.",
-    "explanation_grammar": "Thì hiện tại đơn",
-    "translation": "Cô Trang Anh theo dõi sát sao lịch trình dự án để tránh bất kỳ sự chậm trễ ngoài dự kiến nào.",
-    "core_vocabulary": [
-      {
-        "word": "closely",
-        "type": "adv.",
-        "meaning": "một cách sát sao"
-      },
-      {
-        "word": "unexpected",
-        "type": "adj.",
-        "meaning": "ngoài dự kiến"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0656",
-    "question": "The customs department ______ the VNACCS system for all international shipments yesterday.",
-    "options": {
-      "A": "updated",
-      "B": "updating",
-      "C": "updates",
-      "D": "update"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Cục hải quan đã cập nhật hệ thống VNACCS cho tất cả các lô hàng quốc tế vào ngày hôm qua.",
-    "core_vocabulary": [
-      {
-        "word": "customs department",
-        "type": "n.",
-        "meaning": "cục hải quan"
-      },
-      {
-        "word": "update",
-        "type": "v.",
-        "meaning": "cập nhật"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0662",
-    "question": "Time estimation for this phase was accurately ______ using the PERT method last week.",
-    "options": {
-      "A": "calculates",
-      "B": "calculate",
-      "C": "calculated",
-      "D": "calculating"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động quá khứ đơn (was + V3/ed) với dấu hiệu 'last week'.",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Việc ước tính thời gian cho giai đoạn này đã được tính toán chính xác bằng phương pháp PERT vào tuần trước.",
-    "core_vocabulary": [
-      {
-        "word": "time estimation",
-        "type": "n.",
-        "meaning": "ước tính thời gian"
-      },
-      {
-        "word": "method",
-        "type": "n.",
-        "meaning": "phương pháp"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0660",
-    "question": "To calculate the container load capacity accurately, the analyst ______ a new software tool.",
-    "options": {
-      "A": "to use",
-      "B": "uses",
-      "C": "using",
-      "D": "used"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả một thói quen hoặc quy trình làm việc ở hiện tại.",
-    "explanation_grammar": "Thì hiện tại đơn",
-    "translation": "Để tính toán chính xác khả năng chịu tải của container, nhà phân tích sử dụng một công cụ phần mềm mới.",
-    "core_vocabulary": [
-      {
-        "word": "accurately",
-        "type": "adv.",
-        "meaning": "một cách chính xác"
-      },
-      {
-        "word": "load capacity",
-        "type": "n.",
-        "meaning": "khả năng chịu tải"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0674",
-    "question": "Mr. Lee ______ an international banking conference in Lisbon to discuss trade next month.",
-    "options": {
-      "A": "attending",
-      "B": "attended",
-      "C": "attend",
-      "D": "will attend"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'next month' yêu cầu thì tương lai đơn.",
-    "explanation_grammar": "Thì tương lai đơn",
-    "translation": "Ông Lee sẽ tham dự hội nghị ngân hàng quốc tế tại Lisbon để thảo luận về thương mại vào tháng tới.",
-    "core_vocabulary": [
-      {
-        "word": "conference",
-        "type": "n.",
-        "meaning": "hội nghị"
-      },
-      {
-        "word": "trade",
-        "type": "n.",
-        "meaning": "thương mại"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0679",
-    "question": "The carrier ______ the loading dock as soon as the final container is sealed tomorrow.",
-    "options": {
-      "A": "leaves",
-      "B": "leaving",
-      "C": "left",
-      "D": "will leave"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Diễn tả một hành động sẽ xảy ra trong tương lai ('tomorrow').",
-    "explanation_grammar": "Thì tương lai đơn",
-    "translation": "Phương tiện vận chuyển sẽ rời bến bốc hàng ngay khi container cuối cùng được niêm phong vào ngày mai.",
-    "core_vocabulary": [
-      {
-        "word": "seal",
-        "type": "v.",
-        "meaning": "niêm phong"
-      },
-      {
-        "word": "loading dock",
-        "type": "n.",
-        "meaning": "bến bốc hàng"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0670",
-    "question": "Please ______ all the necessary numerical data into the system before 3 PM.",
-    "options": {
-      "A": "enters",
-      "B": "entered",
-      "C": "enter",
-      "D": "entering"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh dùng động từ nguyên mẫu sau 'Please'.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng nhập tất cả các dữ liệu số cần thiết vào hệ thống trước 3 giờ chiều.",
-    "core_vocabulary": [
-      {
-        "word": "necessary",
-        "type": "adj.",
-        "meaning": "cần thiết"
-      },
-      {
-        "word": "enter",
-        "type": "v.",
-        "meaning": "nhập (dữ liệu)"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0661",
-    "question": "The project manager should ______ the Work Breakdown Structure before assigning tasks.",
-    "options": {
-      "A": "finalized",
-      "B": "finalizes",
-      "C": "finalizing",
-      "D": "finalize"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu không 'to'.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Quản lý dự án nên hoàn thiện Cấu trúc phân chia công việc (WBS) trước khi giao nhiệm vụ.",
-    "core_vocabulary": [
-      {
-        "word": "finalize",
-        "type": "v.",
-        "meaning": "hoàn thiện/chốt"
-      },
-      {
-        "word": "assign",
-        "type": "v.",
-        "meaning": "giao phó/phân công"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0664",
-    "question": "Please ______ the linear trendlines in the spreadsheet after inserting the new data.",
-    "options": {
-      "A": "updated",
-      "B": "updates",
-      "C": "updating",
-      "D": "update"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu mệnh lệnh bắt đầu bằng 'Please' + V-bare.",
-    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
-    "translation": "Vui lòng cập nhật các đường xu hướng tuyến tính trong bảng tính sau khi chèn dữ liệu mới.",
-    "core_vocabulary": [
-      {
-        "word": "spreadsheet",
-        "type": "n.",
-        "meaning": "bảng tính"
-      },
-      {
-        "word": "linear trendline",
-        "type": "n.",
-        "meaning": "đường xu hướng tuyến tính"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0676",
-    "question": "Over 1,258 units of ASUS ROG Strix mainboards were ______ to the distributor yesterday.",
-    "options": {
-      "A": "delivered",
-      "B": "deliver",
-      "C": "delivers",
-      "D": "delivering"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động quá khứ đơn (were + V3/ed) với dấu hiệu 'yesterday'.",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Hơn 1.258 bộ bo mạch chủ ASUS ROG Strix đã được giao cho nhà phân phối vào ngày hôm qua.",
-    "core_vocabulary": [
-      {
-        "word": "distributor",
-        "type": "n.",
-        "meaning": "nhà phân phối"
-      },
-      {
-        "word": "deliver",
-        "type": "v.",
-        "meaning": "giao hàng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0678",
-    "question": "To prevent damage, the delicate computer cargo is securely ______ to the pallets.",
-    "options": {
-      "A": "fastened",
-      "B": "fasten",
-      "C": "fastening",
-      "D": "fastens"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (is + V3/ed).",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Để tránh hư hỏng, lô hàng máy tính nhạy cảm được buộc chặt an toàn vào pallet.",
-    "core_vocabulary": [
-      {
-        "word": "fasten",
-        "type": "v.",
-        "meaning": "buộc chặt/thắt chặt"
-      },
-      {
-        "word": "delicate",
-        "type": "adj.",
-        "meaning": "nhạy cảm/dễ vỡ"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0659",
-    "question": "Fresh produce from the United States is ______ at specific temperatures during the journey.",
-    "options": {
-      "A": "maintaining",
-      "B": "maintained",
-      "C": "maintains",
-      "D": "maintain"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (is + V3/ed).",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Nông sản tươi từ Hoa Kỳ được duy trì ở nhiệt độ cụ thể trong suốt hành trình.",
-    "core_vocabulary": [
-      {
-        "word": "maintain",
-        "type": "v.",
-        "meaning": "duy trì"
-      },
-      {
-        "word": "journey",
-        "type": "n.",
-        "meaning": "hành trình/chuyến đi"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0669",
-    "question": "The data analyst ______ a steady increase in shipping costs over the last year.",
-    "options": {
-      "A": "indicate",
-      "B": "indicating",
-      "C": "indicates",
-      "D": "has indicated"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'over the last year' (trong suốt năm qua) yêu cầu thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Nhà phân tích dữ liệu đã chỉ ra sự gia tăng đều đặn của chi phí vận chuyển trong năm qua.",
-    "core_vocabulary": [
-      {
-        "word": "indicate",
-        "type": "v.",
-        "meaning": "chỉ ra/cho thấy"
-      },
-      {
-        "word": "steady increase",
-        "type": "n.",
-        "meaning": "sự tăng trưởng đều đặn"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0657",
-    "question": "All shipping documents must be ______ carefully before the cargo leaves the port.",
-    "options": {
-      "A": "checked",
-      "B": "check",
-      "C": "checks",
-      "D": "checking"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động đi kèm động từ khuyết thiếu (must be + V3/ed).",
-    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
-    "translation": "Tất cả các chứng từ vận chuyển phải được kiểm tra cẩn thận trước khi hàng hóa rời cảng.",
-    "core_vocabulary": [
-      {
-        "word": "shipping document",
-        "type": "n.",
-        "meaning": "chứng từ vận chuyển"
-      },
-      {
-        "word": "port",
-        "type": "n.",
-        "meaning": "cảng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0668",
-    "question": "By using the bisection method, the analyst can ______ the margin of error significantly.",
-    "options": {
-      "A": "reduces",
-      "B": "reduced",
-      "C": "reduce",
-      "D": "reducing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'can' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Bằng cách sử dụng phương pháp chia đôi, nhà phân tích có thể giảm đáng kể mức sai số.",
-    "core_vocabulary": [
-      {
-        "word": "reduce",
-        "type": "v.",
-        "meaning": "giảm bớt"
-      },
-      {
-        "word": "margin of error",
-        "type": "n.",
-        "meaning": "mức sai số"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0675",
-    "question": "Employees should ______ their supervisors of any changes to the delivery schedule.",
-    "options": {
-      "A": "notifies",
-      "B": "notifying",
-      "C": "notified",
-      "D": "notify"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Nhân viên nên thông báo cho cấp trên của họ về bất kỳ thay đổi nào đối với lịch giao hàng.",
-    "core_vocabulary": [
-      {
-        "word": "notify",
-        "type": "v.",
-        "meaning": "thông báo"
-      },
-      {
-        "word": "delivery schedule",
-        "type": "n.",
-        "meaning": "lịch giao hàng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0677",
-    "question": "The warehouse staff must ______ the correct wooden pallets for the heavy electronic components.",
-    "options": {
-      "A": "selects",
-      "B": "selecting",
-      "C": "selected",
-      "D": "select"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'must' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Nhân viên kho phải chọn đúng các tấm pallet gỗ cho các linh kiện điện tử nặng.",
-    "core_vocabulary": [
-      {
-        "word": "warehouse staff",
-        "type": "n.",
-        "meaning": "nhân viên kho"
-      },
-      {
-        "word": "heavy",
-        "type": "adj.",
-        "meaning": "nặng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0671",
-    "question": "The Konel Travel agent ______ the flight tickets for the Lisbon conference already.",
-    "options": {
-      "A": "books",
-      "B": "booking",
-      "C": "book",
-      "D": "has booked"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'already' (đã... rồi) yêu cầu thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Đại lý Konel Travel đã đặt vé máy bay cho hội nghị Lisbon rồi.",
-    "core_vocabulary": [
-      {
-        "word": "flight ticket",
-        "type": "n.",
-        "meaning": "vé máy bay"
-      },
-      {
-        "word": "book",
-        "type": "v.",
-        "meaning": "đặt (chỗ/vé)"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0680",
-    "question": "The enterprise ______ fresh apples from the United States to Vietnam multiple times.",
-    "options": {
-      "A": "importing",
-      "B": "import",
-      "C": "has imported",
-      "D": "imports"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'multiple times' (nhiều lần) cho biết số lần thực hiện hành động tính tới hiện tại, yêu cầu thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Doanh nghiệp đã nhập khẩu táo tươi từ Hoa Kỳ vào Việt Nam nhiều lần.",
-    "core_vocabulary": [
-      {
-        "word": "enterprise",
-        "type": "n.",
-        "meaning": "doanh nghiệp"
-      },
-      {
-        "word": "multiple times",
-        "type": "adv.",
-        "meaning": "nhiều lần"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0672",
-    "question": "Before signing the contract, entrepreneurs must ______ all legal terms and conditions.",
-    "options": {
-      "A": "review",
-      "B": "reviews",
-      "C": "reviewing",
-      "D": "reviewed"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sau 'must' dùng động từ nguyên mẫu.",
-    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
-    "translation": "Trước khi ký hợp đồng, các doanh nhân phải xem xét tất cả các điều khoản và điều kiện pháp lý.",
-    "core_vocabulary": [
-      {
-        "word": "entrepreneur",
-        "type": "n.",
-        "meaning": "doanh nhân"
-      },
-      {
-        "word": "legal term",
-        "type": "n.",
-        "meaning": "điều khoản pháp lý"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0665",
-    "question": "The team ______ the complex project into smaller work packages successfully recently.",
-    "options": {
-      "A": "divides",
-      "B": "divide",
-      "C": "has divided",
-      "D": "dividing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'recently' (gần đây) yêu cầu thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Nhóm nghiên cứu đã chia dự án phức tạp thành các gói công việc nhỏ hơn thành công gần đây.",
-    "core_vocabulary": [
-      {
-        "word": "work package",
-        "type": "n.",
-        "meaning": "gói công việc"
-      },
-      {
-        "word": "complex",
-        "type": "adj.",
-        "meaning": "phức tạp"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0667",
-    "question": "The Newton interpolation method was ______ to predict the missing numerical values.",
-    "options": {
-      "A": "used",
-      "B": "using",
-      "C": "uses",
-      "D": "use"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed).",
-    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
-    "translation": "Phương pháp nội suy Newton đã được sử dụng để dự đoán các giá trị số còn thiếu.",
-    "core_vocabulary": [
-      {
-        "word": "numerical value",
-        "type": "n.",
-        "meaning": "giá trị số"
-      },
-      {
-        "word": "predict",
-        "type": "v.",
-        "meaning": "dự đoán"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q0673",
-    "question": "The readership of our weekly supply chain journal ______ by 15 percent since May.",
-    "options": {
-      "A": "grows",
-      "B": "growing",
-      "C": "grow",
-      "D": "has grown"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'since May' yêu cầu thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Lượng độc giả của tạp chí chuỗi cung ứng hàng tuần đã tăng 15% kể từ tháng Năm.",
-    "core_vocabulary": [
-      {
-        "word": "readership",
-        "type": "n.",
-        "meaning": "lượng độc giả"
-      },
-      {
-        "word": "journal",
-        "type": "n.",
-        "meaning": "tạp chí chuyên ngành"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0666",
-    "question": "Our logistics team ______ multiple regression charts for the monthly performance report.",
-    "options": {
-      "A": "has generated",
-      "B": "generating",
-      "C": "generate",
-      "D": "generates"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã thực hiện và có kết quả cho báo cáo hiện tại.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Đội ngũ hậu cần của chúng tôi đã tạo ra nhiều biểu đồ hồi quy cho báo cáo hiệu suất hàng tháng.",
-    "core_vocabulary": [
-      {
-        "word": "multiple",
-        "type": "adj.",
-        "meaning": "nhiều/đa dạng"
-      },
-      {
-        "word": "performance report",
-        "type": "n.",
-        "meaning": "báo cáo hiệu suất"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q0696",
-    "question": "The chief data analyst ______ a supply chain conference in Lisbon last week.",
-    "options": {
-      "A": "attend",
-      "B": "attends",
-      "C": "attended",
-      "D": "attending"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'last week' yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Trưởng phòng phân tích dữ liệu đã tham dự một hội nghị chuỗi cung ứng tại Lisbon vào tuần trước.",
-    "core_vocabulary": [
-      {
-        "word": "attend",
-        "type": "v.",
-        "meaning": "tham dự"
-      },
-      {
-        "word": "supply chain",
-        "type": "n.",
-        "meaning": "chuỗi cung ứng"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q0686",
-    "question": "Ms. Anh ______ the final project schedule to the management team yesterday.",
-    "options": {
-      "A": "submitted",
-      "B": "submitting",
-      "C": "submit",
-      "D": "submits"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
-    "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Cô Anh đã nộp lịch trình dự án cuối cùng cho ban quản lý vào ngày hôm qua.",
-    "core_vocabulary": [
-      {
-        "word": "submit",
-        "type": "v.",
-        "meaning": "nộp/đệ trình"
-      },
-      {
-        "word": "schedule",
-        "type": "n.",
-        "meaning": "lịch trình"
       }
     ],
     "difficulty": "easy"
@@ -12756,29 +8316,85 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "id": "q0701",
-    "question": "The logistics coordinator ______ the total container load capacity yesterday afternoon.",
+    "id": "q0653",
+    "question": "The new analytical software ______ the minor error rates in the numerical report yesterday.",
     "options": {
-      "A": "calculate",
-      "B": "calculated",
-      "C": "calculates",
-      "D": "calculating"
+      "A": "detects",
+      "B": "detected",
+      "C": "detect",
+      "D": "detecting"
     },
     "correct_answer": "B",
     "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'yesterday afternoon' yêu cầu thì quá khứ đơn.",
+    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
     "explanation_grammar": "Thì quá khứ đơn",
-    "translation": "Điều phối viên hậu cần đã tính toán tổng khả năng chịu tải của container vào chiều hôm qua.",
+    "translation": "Phần mềm phân tích mới đã phát hiện ra các tỷ lệ lỗi nhỏ trong báo cáo số liệu vào ngày hôm qua.",
     "core_vocabulary": [
       {
-        "word": "coordinator",
-        "type": "n.",
-        "meaning": "điều phối viên"
+        "word": "detect",
+        "type": "v.",
+        "meaning": "phát hiện"
       },
       {
-        "word": "load capacity",
+        "word": "minor error",
         "type": "n.",
-        "meaning": "khả năng chịu tải"
+        "meaning": "lỗi nhỏ"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0033",
+    "question": "The Delmar Highway Department ______ an online list of current road closures.",
+    "options": {
+      "A": "maintenance",
+      "B": "is maintained",
+      "C": "maintaining",
+      "D": "maintains"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu bày tỏ một sự thật hiển nhiên/ thói quen (Sở luôn duy trì một website). Vì Sở là 1 tổ chức (chủ ngữ số ít), cần dùng Hiện tại đơn ở thể chủ động (maintains).",
+    "explanation_grammar": "Thì hiện tại đơn diễn tả sự thật khách quan/hoạt động cố định. S + V(-s/-es).",
+    "translation": "Sở Quốc lộ Delmar luôn duy trì một danh sách trực tuyến về tình trạng phong tỏa đường bộ hiện tại.",
+    "core_vocabulary": [
+      {
+        "word": "maintain",
+        "type": "v.",
+        "meaning": "duy trì"
+      },
+      {
+        "word": "closure",
+        "type": "n.",
+        "meaning": "sự đóng cửa, phong tỏa"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0648",
+    "question": "Data analysts routinely ______ large datasets to find hidden supply chain inefficiencies.",
+    "options": {
+      "A": "examined",
+      "B": "examines",
+      "C": "examining",
+      "D": "examine"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'routinely' (thường xuyên/theo quy trình) yêu cầu thì hiện tại đơn cho chủ ngữ số nhiều.",
+    "explanation_grammar": "Thì hiện tại đơn",
+    "translation": "Các nhà phân tích dữ liệu thường xuyên kiểm tra các tập dữ liệu lớn để tìm ra những điểm không hiệu quả tiềm ẩn trong chuỗi cung ứng.",
+    "core_vocabulary": [
+      {
+        "word": "inefficiency",
+        "type": "n.",
+        "meaning": "sự không hiệu quả"
+      },
+      {
+        "word": "routinely",
+        "type": "adv.",
+        "meaning": "thường xuyên"
       }
     ],
     "difficulty": "easy"
@@ -12812,6 +8428,34 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "id": "q0589",
+    "question": "Please ______ the time estimation for these project tasks using the PERT method.",
+    "options": {
+      "A": "recalculate",
+      "B": "recalculating",
+      "C": "recalculates",
+      "D": "recalculated"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng tính toán lại thời gian ước tính cho các nhiệm vụ dự án này bằng phương pháp PERT.",
+    "core_vocabulary": [
+      {
+        "word": "estimation",
+        "type": "n.",
+        "meaning": "sự ước tính"
+      },
+      {
+        "word": "recalculate",
+        "type": "v.",
+        "meaning": "tính toán lại"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
     "id": "q0695",
     "question": "Kindly ______ the time estimation using the PERT method before the meeting starts.",
     "options": {
@@ -12835,6 +8479,62 @@ export const grammarQuestions = [
         "word": "PERT method",
         "type": "n.",
         "meaning": "phương pháp PERT"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0615",
+    "question": "Please ______ the data points using Newton interpolation to predict next month's demand.",
+    "options": {
+      "A": "calculating",
+      "B": "calculate",
+      "C": "calculated",
+      "D": "calculates"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh bắt đầu với 'Please' + V-bare.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng tính toán các điểm dữ liệu bằng phương pháp nội suy Newton để dự báo nhu cầu tháng tới.",
+    "core_vocabulary": [
+      {
+        "word": "predict",
+        "type": "v.",
+        "meaning": "dự báo/tiên đoán"
+      },
+      {
+        "word": "demand",
+        "type": "n.",
+        "meaning": "nhu cầu"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0627",
+    "question": "The manager wants to ______ the complex job into smaller, more manageable daily tasks.",
+    "options": {
+      "A": "dividing",
+      "B": "divides",
+      "C": "divided",
+      "D": "divide"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'wants to' là động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ nguyên thể có 'to'",
+    "translation": "Quản lý muốn chia công việc phức tạp thành các nhiệm vụ hàng ngày nhỏ hơn và dễ quản lý hơn.",
+    "core_vocabulary": [
+      {
+        "word": "manageable",
+        "type": "adj.",
+        "meaning": "dễ quản lý"
+      },
+      {
+        "word": "divide",
+        "type": "v.",
+        "meaning": "chia nhỏ"
       }
     ],
     "difficulty": "easy"
@@ -12868,6 +8568,286 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "id": "q0569",
+    "question": "Milldell Bus Company's service connecting the city's two airports ______ shortly.",
+    "options": {
+      "A": "will commence",
+      "B": "commenced",
+      "C": "commence",
+      "D": "commencing"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'shortly' (trong thời gian ngắn tới) chỉ tương lai.",
+    "explanation_grammar": "Thì tương lai đơn",
+    "translation": "Dịch vụ của Công ty Xe buýt Milldell kết nối hai sân bay của thành phố sẽ sớm bắt đầu hoạt động.",
+    "core_vocabulary": [
+      {
+        "word": "connect",
+        "type": "v.",
+        "meaning": "kết nối"
+      },
+      {
+        "word": "commence",
+        "type": "v.",
+        "meaning": "bắt đầu"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0631",
+    "question": "The logistics data analyst must ______ the new shipment data by the end of the day.",
+    "options": {
+      "A": "analyzing",
+      "B": "analyzes",
+      "C": "analyze",
+      "D": "analyzed"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau động từ khuyết thiếu 'must' dùng động từ nguyên mẫu không 'to'.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Nhà phân tích dữ liệu hậu cần phải phân tích dữ liệu lô hàng mới trước cuối ngày.",
+    "core_vocabulary": [
+      {
+        "word": "logistics",
+        "type": "n.",
+        "meaning": "hậu cần"
+      },
+      {
+        "word": "analyze",
+        "type": "v.",
+        "meaning": "phân tích"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0605",
+    "question": "The manager ______ a banking conference in Lisbon to discuss supply chain financing last month.",
+    "options": {
+      "A": "attend",
+      "B": "attends",
+      "C": "attended",
+      "D": "attending"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'last month' (tháng trước) yêu cầu thì quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Quản lý đã tham dự một hội nghị ngân hàng tại Lisbon để thảo luận về tài chính chuỗi cung ứng vào tháng trước.",
+    "core_vocabulary": [
+      {
+        "word": "supply chain",
+        "type": "n.",
+        "meaning": "chuỗi cung ứng"
+      },
+      {
+        "word": "financing",
+        "type": "n.",
+        "meaning": "tài trợ/tài chính"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0601",
+    "question": "The customs officers ______ the cargo of electronic components at the main port yesterday.",
+    "options": {
+      "A": "inspects",
+      "B": "inspecting",
+      "C": "inspected",
+      "D": "inspect"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'yesterday' (hôm qua) yêu cầu thì quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Các nhân viên hải quan đã kiểm tra lô hàng linh kiện điện tử tại cảng chính vào ngày hôm qua.",
+    "core_vocabulary": [
+      {
+        "word": "inspect",
+        "type": "v.",
+        "meaning": "kiểm tra/thanh tra"
+      },
+      {
+        "word": "port",
+        "type": "n.",
+        "meaning": "cảng"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0617",
+    "question": "Mr. Chen ______ an important banking conference in Lisbon to discuss trade financing.",
+    "options": {
+      "A": "attending",
+      "B": "attended",
+      "C": "attend",
+      "D": "attends"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả hành động đã xảy ra trong quá khứ liên quan đến một sự kiện cụ thể.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Ông Chen đã tham dự một hội nghị ngân hàng quan trọng tại Lisbon để thảo luận về tài trợ thương mại.",
+    "core_vocabulary": [
+      {
+        "word": "trade financing",
+        "type": "n.",
+        "meaning": "tài trợ thương mại"
+      },
+      {
+        "word": "attend",
+        "type": "v.",
+        "meaning": "tham dự"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0701",
+    "question": "The logistics coordinator ______ the total container load capacity yesterday afternoon.",
+    "options": {
+      "A": "calculate",
+      "B": "calculated",
+      "C": "calculates",
+      "D": "calculating"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'yesterday afternoon' yêu cầu thì quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Điều phối viên hậu cần đã tính toán tổng khả năng chịu tải của container vào chiều hôm qua.",
+    "core_vocabulary": [
+      {
+        "word": "coordinator",
+        "type": "n.",
+        "meaning": "điều phối viên"
+      },
+      {
+        "word": "load capacity",
+        "type": "n.",
+        "meaning": "khả năng chịu tải"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0656",
+    "question": "The customs department ______ the VNACCS system for all international shipments yesterday.",
+    "options": {
+      "A": "updated",
+      "B": "updating",
+      "C": "updates",
+      "D": "update"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Cục hải quan đã cập nhật hệ thống VNACCS cho tất cả các lô hàng quốc tế vào ngày hôm qua.",
+    "core_vocabulary": [
+      {
+        "word": "customs department",
+        "type": "n.",
+        "meaning": "cục hải quan"
+      },
+      {
+        "word": "update",
+        "type": "v.",
+        "meaning": "cập nhật"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0612",
+    "question": "The logistics coordinator ______ the Konel Travel agency to book flights for the conference.",
+    "options": {
+      "A": "contacting",
+      "B": "contacted",
+      "C": "contact",
+      "D": "contacts"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả một hành động đã xảy ra và kết thúc trong quá khứ (liên hệ để đặt vé).",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Điều phối viên hậu cần đã liên hệ với đại lý Konel Travel để đặt vé máy bay cho hội nghị.",
+    "core_vocabulary": [
+      {
+        "word": "coordinator",
+        "type": "n.",
+        "meaning": "điều phối viên"
+      },
+      {
+        "word": "agency",
+        "type": "n.",
+        "meaning": "đại lý"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0625",
+    "question": "The team ______ a detailed trendline in Google Sheets to present the sales forecast yesterday.",
+    "options": {
+      "A": "created",
+      "B": "creates",
+      "C": "creating",
+      "D": "create"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Nhóm nghiên cứu đã tạo ra một đường xu hướng chi tiết trong Google Sheets để trình bày dự báo doanh số ngày hôm qua.",
+    "core_vocabulary": [
+      {
+        "word": "sales forecast",
+        "type": "n.",
+        "meaning": "dự báo doanh số"
+      },
+      {
+        "word": "trendline",
+        "type": "n.",
+        "meaning": "đường xu hướng"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0660",
+    "question": "To calculate the container load capacity accurately, the analyst ______ a new software tool.",
+    "options": {
+      "A": "to use",
+      "B": "uses",
+      "C": "using",
+      "D": "used"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả một thói quen hoặc quy trình làm việc ở hiện tại.",
+    "explanation_grammar": "Thì hiện tại đơn",
+    "translation": "Để tính toán chính xác khả năng chịu tải của container, nhà phân tích sử dụng một công cụ phần mềm mới.",
+    "core_vocabulary": [
+      {
+        "word": "accurately",
+        "type": "adv.",
+        "meaning": "một cách chính xác"
+      },
+      {
+        "word": "load capacity",
+        "type": "n.",
+        "meaning": "khả năng chịu tải"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
     "id": "q0699",
     "question": "The exact HS codes are usually ______ on the second page of the customs form.",
     "options": {
@@ -12894,6 +8874,543 @@ export const grammarQuestions = [
       }
     ],
     "difficulty": "easy"
+  },
+  {
+    "id": "q0587",
+    "question": "Please ______ the exact HS code on the customs form to avoid any unexpected delays.",
+    "options": {
+      "A": "to provide",
+      "B": "providing",
+      "C": "provided",
+      "D": "provide"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh bắt đầu bằng 'Please' + V-bare.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng cung cấp chính xác mã HS trên tờ khai hải quan để tránh bất kỳ sự chậm trễ ngoài dự kiến nào.",
+    "core_vocabulary": [
+      {
+        "word": "HS code",
+        "type": "n.",
+        "meaning": "Mã phân loại hàng hóa"
+      },
+      {
+        "word": "delay",
+        "type": "n.",
+        "meaning": "sự chậm trễ"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0674",
+    "question": "Mr. Lee ______ an international banking conference in Lisbon to discuss trade next month.",
+    "options": {
+      "A": "attending",
+      "B": "attended",
+      "C": "attend",
+      "D": "will attend"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'next month' yêu cầu thì tương lai đơn.",
+    "explanation_grammar": "Thì tương lai đơn",
+    "translation": "Ông Lee sẽ tham dự hội nghị ngân hàng quốc tế tại Lisbon để thảo luận về thương mại vào tháng tới.",
+    "core_vocabulary": [
+      {
+        "word": "conference",
+        "type": "n.",
+        "meaning": "hội nghị"
+      },
+      {
+        "word": "trade",
+        "type": "n.",
+        "meaning": "thương mại"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0563",
+    "question": "All cargo is securely ______ before the carrier leaves the loading dock.",
+    "options": {
+      "A": "fasten",
+      "B": "fastened",
+      "C": "fastening",
+      "D": "fastens"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động (is + V3/ed) mô tả trạng thái của hàng hóa.",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Tất cả hàng hóa được buộc chặt an toàn trước khi phương tiện vận chuyển rời khỏi bến bốc hàng.",
+    "core_vocabulary": [
+      {
+        "word": "cargo",
+        "type": "n.",
+        "meaning": "hàng hóa"
+      },
+      {
+        "word": "fasten",
+        "type": "v.",
+        "meaning": "buộc chặt/thắt chặt"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0634",
+    "question": "Please ______ the Work Breakdown Structure before the main project meeting begins.",
+    "options": {
+      "A": "review",
+      "B": "reviewing",
+      "C": "reviewed",
+      "D": "reviews"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh sau 'Please' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng xem lại Cấu trúc phân chia công việc (WBS) trước khi cuộc họp dự án chính bắt đầu.",
+    "core_vocabulary": [
+      {
+        "word": "Work Breakdown Structure",
+        "type": "n.",
+        "meaning": "Cấu trúc phân chia công việc"
+      },
+      {
+        "word": "begin",
+        "type": "v.",
+        "meaning": "bắt đầu"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0679",
+    "question": "The carrier ______ the loading dock as soon as the final container is sealed tomorrow.",
+    "options": {
+      "A": "leaves",
+      "B": "leaving",
+      "C": "left",
+      "D": "will leave"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả một hành động sẽ xảy ra trong tương lai ('tomorrow').",
+    "explanation_grammar": "Thì tương lai đơn",
+    "translation": "Phương tiện vận chuyển sẽ rời bến bốc hàng ngay khi container cuối cùng được niêm phong vào ngày mai.",
+    "core_vocabulary": [
+      {
+        "word": "seal",
+        "type": "v.",
+        "meaning": "niêm phong"
+      },
+      {
+        "word": "loading dock",
+        "type": "n.",
+        "meaning": "bến bốc hàng"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0639",
+    "question": "It is crucial to ______ the iron triangle of project management during the execution phase.",
+    "options": {
+      "A": "balanced",
+      "B": "balancing",
+      "C": "balances",
+      "D": "balance"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau cấu trúc 'It is crucial to' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ nguyên thể có 'to'",
+    "translation": "Điều cốt yếu là phải cân bằng 'tam giác sắt' của quản lý dự án trong giai đoạn thực thi.",
+    "core_vocabulary": [
+      {
+        "word": "crucial",
+        "type": "adj.",
+        "meaning": "cốt yếu"
+      },
+      {
+        "word": "execution phase",
+        "type": "n.",
+        "meaning": "giai đoạn thực thi"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0670",
+    "question": "Please ______ all the necessary numerical data into the system before 3 PM.",
+    "options": {
+      "A": "enters",
+      "B": "entered",
+      "C": "enter",
+      "D": "entering"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh dùng động từ nguyên mẫu sau 'Please'.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng nhập tất cả các dữ liệu số cần thiết vào hệ thống trước 3 giờ chiều.",
+    "core_vocabulary": [
+      {
+        "word": "necessary",
+        "type": "adj.",
+        "meaning": "cần thiết"
+      },
+      {
+        "word": "enter",
+        "type": "v.",
+        "meaning": "nhập (dữ liệu)"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0590",
+    "question": "Please ______ the warehouse manager before loading the fresh produce into the cooling unit.",
+    "options": {
+      "A": "contact",
+      "B": "contacts",
+      "C": "contacting",
+      "D": "contacted"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng liên hệ với quản lý kho trước khi bốc hàng nông sản tươi vào thiết bị làm lạnh.",
+    "core_vocabulary": [
+      {
+        "word": "warehouse",
+        "type": "n.",
+        "meaning": "kho hàng"
+      },
+      {
+        "word": "cooling unit",
+        "type": "n.",
+        "meaning": "thiết bị làm lạnh"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0661",
+    "question": "The project manager should ______ the Work Breakdown Structure before assigning tasks.",
+    "options": {
+      "A": "finalized",
+      "B": "finalizes",
+      "C": "finalizing",
+      "D": "finalize"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu không 'to'.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Quản lý dự án nên hoàn thiện Cấu trúc phân chia công việc (WBS) trước khi giao nhiệm vụ.",
+    "core_vocabulary": [
+      {
+        "word": "finalize",
+        "type": "v.",
+        "meaning": "hoàn thiện/chốt"
+      },
+      {
+        "word": "assign",
+        "type": "v.",
+        "meaning": "giao phó/phân công"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0664",
+    "question": "Please ______ the linear trendlines in the spreadsheet after inserting the new data.",
+    "options": {
+      "A": "updated",
+      "B": "updates",
+      "C": "updating",
+      "D": "update"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh bắt đầu bằng 'Please' + V-bare.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng cập nhật các đường xu hướng tuyến tính trong bảng tính sau khi chèn dữ liệu mới.",
+    "core_vocabulary": [
+      {
+        "word": "spreadsheet",
+        "type": "n.",
+        "meaning": "bảng tính"
+      },
+      {
+        "word": "linear trendline",
+        "type": "n.",
+        "meaning": "đường xu hướng tuyến tính"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0678",
+    "question": "To prevent damage, the delicate computer cargo is securely ______ to the pallets.",
+    "options": {
+      "A": "fastened",
+      "B": "fasten",
+      "C": "fastening",
+      "D": "fastens"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (is + V3/ed).",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Để tránh hư hỏng, lô hàng máy tính nhạy cảm được buộc chặt an toàn vào pallet.",
+    "core_vocabulary": [
+      {
+        "word": "fasten",
+        "type": "v.",
+        "meaning": "buộc chặt/thắt chặt"
+      },
+      {
+        "word": "delicate",
+        "type": "adj.",
+        "meaning": "nhạy cảm/dễ vỡ"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0565",
+    "question": "Ms. Rodriguez will speak about a banking conference she ______ in Lisbon last month.",
+    "options": {
+      "A": "attend",
+      "B": "attended",
+      "C": "will attend",
+      "D": "attends"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'last month' cho biết hành động đã xảy ra và kết thúc trong quá khứ.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Cô Rodriguez sẽ nói về một hội nghị ngân hàng mà cô ấy đã tham dự tại Lisbon vào tháng trước.",
+    "core_vocabulary": [
+      {
+        "word": "conference",
+        "type": "n.",
+        "meaning": "hội nghị"
+      },
+      {
+        "word": "attend",
+        "type": "v.",
+        "meaning": "tham dự"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0647",
+    "question": "The travel agent ______ the hotel reservation for the logistics conference in Lisbon yesterday.",
+    "options": {
+      "A": "confirms",
+      "B": "confirming",
+      "C": "confirm",
+      "D": "confirmed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'yesterday' yêu cầu thì quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Đại lý du lịch đã xác nhận việc đặt phòng khách sạn cho hội nghị hậu cần tại Lisbon vào ngày hôm qua.",
+    "core_vocabulary": [
+      {
+        "word": "hotel reservation",
+        "type": "n.",
+        "meaning": "sự đặt phòng khách sạn"
+      },
+      {
+        "word": "conference",
+        "type": "n.",
+        "meaning": "hội nghị"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0604",
+    "question": "The carrier ______ the loading dock earlier than expected due to clear weather conditions.",
+    "options": {
+      "A": "left",
+      "B": "leave",
+      "C": "leaves",
+      "D": "leaving"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả một sự việc đã xảy ra và kết thúc trong quá khứ.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Phương tiện vận chuyển đã rời bến bốc hàng sớm hơn dự kiến do điều kiện thời tiết quang đãng.",
+    "core_vocabulary": [
+      {
+        "word": "expected",
+        "type": "adj.",
+        "meaning": "được kỳ vọng/dự kiến"
+      },
+      {
+        "word": "clear weather",
+        "type": "n.",
+        "meaning": "thời tiết quang đãng"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0035",
+    "question": "Mr. Brennel ______ positions in various areas of the company before he became president.",
+    "options": {
+      "A": "occupying",
+      "B": "occupied",
+      "C": "occupational",
+      "D": "occupation"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Mệnh đề chính trước 'before' thiếu một động từ chia thì (finite verb). Chọn động từ thể quá khứ đơn 'occupied' để hoàn chỉnh câu.",
+    "explanation_grammar": "Cần một động từ chính trong câu. Lựa chọn B là trợ động từ duy nhất có khả năng làm động từ vị ngữ.",
+    "translation": "Ông Brennel đã đảm nhiệm các vị trí ở nhiều mảng khác nhau của công ty trước khi ông trở thành chủ tịch.",
+    "core_vocabulary": [
+      {
+        "word": "occupy",
+        "type": "v.",
+        "meaning": "chiếm giữ, đảm nhiệm (vị trí)"
+      },
+      {
+        "word": "various",
+        "type": "adj.",
+        "meaning": "đa dạng, nhiều khác nhau"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0650",
+    "question": "The team ______ the bisection method to solve the complex non-linear equation successfully.",
+    "options": {
+      "A": "uses",
+      "B": "use",
+      "C": "used",
+      "D": "using"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả hành động đã xảy ra và dẫn đến kết quả thành công.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Nhóm nghiên cứu đã sử dụng phương pháp chia đôi để giải phương trình phi tuyến phức tạp một cách thành công.",
+    "core_vocabulary": [
+      {
+        "word": "successfully",
+        "type": "adv.",
+        "meaning": "thành công"
+      },
+      {
+        "word": "non-linear equation",
+        "type": "n.",
+        "meaning": "phương trình phi tuyến"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0021",
+    "question": "Mr. Guo ______ with an electrician yesterday about the rewiring project.",
+    "options": {
+      "A": "to consult",
+      "B": "consults",
+      "C": "consulted",
+      "D": "is consulting"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu nhận biết 'yesterday' (hôm qua) chỉ thời gian ở quá khứ, nên động từ phải chia ở thì Quá khứ đơn (consulted).",
+    "explanation_grammar": "Thì Quá khứ đơn (Past Simple): S + V2/ed. Dùng để diễn tả hành động đã xảy ra và chấm dứt trong quá khứ.",
+    "translation": "Ông Guo đã tham khảo ý kiến với thợ điện hôm qua về dự án đi lại đường dây điện.",
+    "core_vocabulary": [
+      {
+        "word": "consult",
+        "type": "v.",
+        "meaning": "tham khảo, hỏi ý kiến"
+      },
+      {
+        "word": "electrician",
+        "type": "n.",
+        "meaning": "thợ điện"
+      },
+      {
+        "word": "rewiring",
+        "type": "n.",
+        "meaning": "việc đi lại đường dây điện"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0651",
+    "question": "Project managers should ______ complex tasks into manageable sub-tasks for better tracking.",
+    "options": {
+      "A": "decompose",
+      "B": "decomposed",
+      "C": "decomposes",
+      "D": "decomposing"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Các quản lý dự án nên phân rã các nhiệm vụ phức tạp thành các nhiệm vụ con có thể quản lý được để theo dõi tốt hơn.",
+    "core_vocabulary": [
+      {
+        "word": "decompose",
+        "type": "v.",
+        "meaning": "phân rã/chia nhỏ"
+      },
+      {
+        "word": "tracking",
+        "type": "n.",
+        "meaning": "sự theo dõi"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0588",
+    "question": "Kindly ______ the error rates using the bisection method for our weekly numerical report.",
+    "options": {
+      "A": "checks",
+      "B": "check",
+      "C": "checked",
+      "D": "checking"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "'Kindly' tương tự 'Please', theo sau là động từ nguyên mẫu.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng kiểm tra tỷ lệ lỗi bằng phương pháp chia đôi cho báo cáo số liệu hàng tuần của chúng tôi.",
+    "core_vocabulary": [
+      {
+        "word": "error rate",
+        "type": "n.",
+        "meaning": "tỷ lệ lỗi"
+      },
+      {
+        "word": "bisection method",
+        "type": "n.",
+        "meaning": "phương pháp chia đôi"
+      }
+    ],
+    "difficulty": "medium"
   },
   {
     "id": "q0693",
@@ -12924,6 +9441,34 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
+    "id": "q0642",
+    "question": "Kindly ______ the required shipping documents to the carrier before 5 PM today.",
+    "options": {
+      "A": "submit",
+      "B": "submitting",
+      "C": "submits",
+      "D": "submitted"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "'Kindly' dùng trong yêu cầu lịch sự, theo sau là động từ nguyên mẫu.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng gửi các tài liệu vận chuyển bắt buộc cho hãng vận tải trước 5 giờ chiều nay.",
+    "core_vocabulary": [
+      {
+        "word": "submit",
+        "type": "v.",
+        "meaning": "nộp/gửi"
+      },
+      {
+        "word": "carrier",
+        "type": "n.",
+        "meaning": "hãng vận tải/người chuyên chở"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
     "id": "q0703",
     "question": "The carrier must ______ the loading dock before the heavy rain begins.",
     "options": {
@@ -12947,6 +9492,434 @@ export const grammarQuestions = [
         "word": "loading dock",
         "type": "n.",
         "meaning": "bến bốc hàng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1906",
+    "question": "The museum curator ______ the temperature and humidity levels in the ancient artifact room every four hours.",
+    "options": {
+      "A": "monitors",
+      "B": "monitoring",
+      "C": "is monitored",
+      "D": "has monitored"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'every four hours' chỉ thói quen/lịch trình, dùng Hiện tại đơn.",
+    "explanation_grammar": "Hiện tại đơn",
+    "translation": "Giám tuyển bảo tàng kiểm tra mức nhiệt độ và độ ẩm trong phòng hiện vật cổ cứ bốn giờ một lần.",
+    "core_vocabulary": [
+      {
+        "word": "artifact",
+        "type": "n.",
+        "meaning": "hiện vật"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0626",
+    "question": "The monthly error rates are automatically ______ by the newly installed software system.",
+    "options": {
+      "A": "calculates",
+      "B": "calculating",
+      "C": "calculate",
+      "D": "calculated"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Tỷ lệ lỗi hàng tháng được tính toán tự động bằng hệ thống phần mềm mới được cài đặt.",
+    "core_vocabulary": [
+      {
+        "word": "error rate",
+        "type": "n.",
+        "meaning": "tỷ lệ lỗi"
+      },
+      {
+        "word": "calculate",
+        "type": "v.",
+        "meaning": "tính toán"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0630",
+    "question": "Please ______ your travel agent immediately if there are any changes to your reservation.",
+    "options": {
+      "A": "notified",
+      "B": "notifying",
+      "C": "notify",
+      "D": "notifies"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh sau 'Please' + V-bare.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng thông báo cho đại lý du lịch của bạn ngay lập tức nếu có bất kỳ thay đổi nào liên quan đến việc đặt chỗ.",
+    "core_vocabulary": [
+      {
+        "word": "notify",
+        "type": "v.",
+        "meaning": "thông báo"
+      },
+      {
+        "word": "immediately",
+        "type": "adv.",
+        "meaning": "ngay lập tức"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0029",
+    "question": "At the next meeting, the board of directors ______ a new chairperson for the forthcoming fiscal year.",
+    "options": {
+      "A": "will be elected",
+      "B": "elected",
+      "C": "elects",
+      "D": "will elect"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cụm 'At the next meeting' (Tại cuộc họp tới) chỉ hành động trong tương lai. Ban giám đốc chủ động bầu chọn chủ tịch, do đó cần thì Tương lai đơn chủ động (will elect).",
+    "explanation_grammar": "Thì Tương lai đơn (Future Simple): S + will + V-inf.",
+    "translation": "Tại cuộc họp tiếp theo, ban giám đốc sẽ bầu một chủ tịch mới cho năm tài chính sắp tới.",
+    "core_vocabulary": [
+      {
+        "word": "elect",
+        "type": "v.",
+        "meaning": "bầu cử, bình chọn"
+      },
+      {
+        "word": "chairperson",
+        "type": "n.",
+        "meaning": "chủ tịch hội đồng"
+      },
+      {
+        "word": "forthcoming",
+        "type": "adj.",
+        "meaning": "sắp tới"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0592",
+    "question": "All 1,258 units of ASUS ROG Strix mainboards are carefully ______ onto the wooden pallets.",
+    "options": {
+      "A": "load",
+      "B": "loaded",
+      "C": "loading",
+      "D": "loads"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Tất cả 1.258 bộ bo mạch chủ ASUS ROG Strix đều được xếp cẩn thận lên các tấm pallet gỗ.",
+    "core_vocabulary": [
+      {
+        "word": "load",
+        "type": "v.",
+        "meaning": "xếp hàng/bốc hàng"
+      },
+      {
+        "word": "wooden pallet",
+        "type": "n.",
+        "meaning": "tấm pallet gỗ"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1839",
+    "question": "In the next quarterly meeting, the CEO ______ the winners of the Excellence in Innovation award.",
+    "options": {
+      "A": "announces",
+      "B": "will announce",
+      "C": "announced",
+      "D": "has announced"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'In the next quarterly meeting' chỉ tương lai, dùng Tương lai đơn (Future Simple).",
+    "explanation_grammar": "Tương lai đơn",
+    "translation": "Trong cuộc họp hàng quý tới, Giám đốc điều hành sẽ công bố những người chiến thắng giải thưởng Xuất sắc trong Đổi mới.",
+    "core_vocabulary": [
+      {
+        "word": "innovation",
+        "type": "n.",
+        "meaning": "sự đổi mới"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1856",
+    "question": "Dr. Tanaka ______ the latest medical journals every weekend to keep up with advancements in cardiology.",
+    "options": {
+      "A": "reads",
+      "B": "reading",
+      "C": "is read",
+      "D": "has read"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'every weekend' chỉ thói quen, dùng Hiện tại đơn.",
+    "explanation_grammar": "Hiện tại đơn",
+    "translation": "Tiến sĩ Tanaka đọc các tạp chí y khoa mới nhất vào mỗi cuối tuần để cập nhật những tiến bộ trong lĩnh vực tim mạch.",
+    "core_vocabulary": [
+      {
+        "word": "cardiology",
+        "type": "n.",
+        "meaning": "tim mạch học"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1903",
+    "question": "This specific species of orchid ______ only in the high-altitude forests of the northern mountain range.",
+    "options": {
+      "A": "grows",
+      "B": "growing",
+      "C": "is grown",
+      "D": "has grown"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự thật hiển nhiên, dùng Hiện tại đơn.",
+    "explanation_grammar": "Hiện tại đơn",
+    "translation": "Loài lan cụ thể này chỉ mọc ở những khu rừng có độ cao lớn thuộc dãy núi phía bắc.",
+    "core_vocabulary": [
+      {
+        "word": "high-altitude",
+        "type": "adj.",
+        "meaning": "độ cao lớn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0015",
+    "question": "Mr. Jones ______ Ms. Cheng's clients while she is on a business trip to Hong Kong.",
+    "options": {
+      "A": "will assist",
+      "B": "assisted",
+      "C": "to assist",
+      "D": "is assisted"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Mệnh đề 'while she is on a...' miêu tả lịch trình hay tính chất hiện tại/tương lai gần. Hành động 'giúp đỡ' của Mr.Jones là một sự việc sắp diễn ra tương ứng với kế hoạch công tác. Vì vậy ta chia thì Tương lai (will + V).",
+    "explanation_grammar": "Trong câu ghép, khi mệnh đề phụ dùng thời Hiện tại, mệnh đề chính có thể diễn tả hành động Tương lai đơn.",
+    "translation": "Ông Jones sẽ hỗ trợ các khách hàng của cô Cheng trong khi cô ấy đi công tác tại Hồng Kông.",
+    "core_vocabulary": [
+      {
+        "word": "assist",
+        "type": "v.",
+        "meaning": "hỗ trợ, trợ giúp"
+      },
+      {
+        "word": "client",
+        "type": "n.",
+        "meaning": "khách hàng"
+      },
+      {
+        "word": "business trip",
+        "type": "n.",
+        "meaning": "chuyến công tác"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0662",
+    "question": "Time estimation for this phase was accurately ______ using the PERT method last week.",
+    "options": {
+      "A": "calculates",
+      "B": "calculate",
+      "C": "calculated",
+      "D": "calculating"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động quá khứ đơn (was + V3/ed) với dấu hiệu 'last week'.",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Việc ước tính thời gian cho giai đoạn này đã được tính toán chính xác bằng phương pháp PERT vào tuần trước.",
+    "core_vocabulary": [
+      {
+        "word": "time estimation",
+        "type": "n.",
+        "meaning": "ước tính thời gian"
+      },
+      {
+        "word": "method",
+        "type": "n.",
+        "meaning": "phương pháp"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0574",
+    "question": "Businesses on Ellory Avenue ______ early yesterday to allow work crews to repave the street.",
+    "options": {
+      "A": "to close",
+      "B": "are closed",
+      "C": "closing",
+      "D": "closed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'yesterday' chỉ quá khứ đơn.",
+    "explanation_grammar": "Thì quá khứ đơn",
+    "translation": "Các doanh nghiệp đã đóng cửa sớm vào ngày hôm qua để công nhân lát lại đường.",
+    "core_vocabulary": [
+      {
+        "word": "work crew",
+        "type": "n.",
+        "meaning": "đội ngũ công nhân"
+      },
+      {
+        "word": "repave",
+        "type": "v.",
+        "meaning": "lát lại (đường)"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0645",
+    "question": "The overall time estimation for the project was accurately ______ using the PERT technique.",
+    "options": {
+      "A": "calculates",
+      "B": "calculate",
+      "C": "calculated",
+      "D": "calculating"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed).",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Ước tính thời gian tổng thể cho dự án đã được tính toán chính xác bằng kỹ thuật PERT.",
+    "core_vocabulary": [
+      {
+        "word": "accurately",
+        "type": "adv.",
+        "meaning": "một cách chính xác"
+      },
+      {
+        "word": "PERT technique",
+        "type": "n.",
+        "meaning": "kỹ thuật PERT"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1810",
+    "question": "Yesterday, the gallery owner ______ the collection of modern sculptures for the upcoming exhibition.",
+    "options": {
+      "A": "curated",
+      "B": "will curate",
+      "C": "was curating",
+      "D": "curates"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'Yesterday' chỉ thời gian xác định trong quá khứ, dùng thì Quá khứ đơn (Past Simple).",
+    "explanation_grammar": "Quá khứ đơn",
+    "translation": "Hôm qua, chủ phòng trưng bày đã tổ chức bộ sưu tập các tác phẩm điêu khắc hiện đại cho triển lãm sắp tới.",
+    "core_vocabulary": [
+      {
+        "word": "curate",
+        "type": "v.",
+        "meaning": "phụ trách/tổ chức (triển lãm)"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0591",
+    "question": "The new VNACCS software was successfully ______ on all company computers last weekend.",
+    "options": {
+      "A": "install",
+      "B": "installs",
+      "C": "installed",
+      "D": "installing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed).",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Phần mềm VNACCS mới đã được cài đặt thành công trên tất cả các máy tính của công ty vào cuối tuần trước.",
+    "core_vocabulary": [
+      {
+        "word": "install",
+        "type": "v.",
+        "meaning": "cài đặt"
+      },
+      {
+        "word": "successfully",
+        "type": "adv.",
+        "meaning": "một cách thành công"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0607",
+    "question": "The analytics team should ______ the new regression model before tomorrow's meeting.",
+    "options": {
+      "A": "evaluate",
+      "B": "evaluated",
+      "C": "evaluates",
+      "D": "evaluating"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu không 'to'.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Nhóm phân tích nên đánh giá mô hình hồi quy mới trước cuộc họp ngày mai.",
+    "core_vocabulary": [
+      {
+        "word": "evaluate",
+        "type": "v.",
+        "meaning": "đánh giá"
+      },
+      {
+        "word": "regression model",
+        "type": "n.",
+        "meaning": "mô hình hồi quy"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1910",
+    "question": "Last week, the Human Resources department ______ a series of workshops to improve employee mental health awareness.",
+    "options": {
+      "A": "conducted",
+      "B": "conducts",
+      "C": "will conduct",
+      "D": "was conducting"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'Last week' chỉ thời gian xác định trong quá khứ, dùng Quá khứ đơn.",
+    "explanation_grammar": "Quá khứ đơn",
+    "translation": "Tuần trước, bộ phận Nhân sự đã tổ chức một loạt hội thảo để nâng cao nhận thức về sức khỏe tâm thần của nhân viên.",
+    "core_vocabulary": [
+      {
+        "word": "awareness",
+        "type": "n.",
+        "meaning": "nhận thức"
       }
     ],
     "difficulty": "medium"
@@ -13036,29 +10009,159 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "id": "q0689",
-    "question": "The linear trendlines in the spreadsheet are ______ automatically every Monday morning.",
+    "id": "q0618",
+    "question": "All cargo must be securely ______ before the transport vehicle departs from the loading dock.",
     "options": {
-      "A": "generated",
-      "B": "generating",
-      "C": "generate",
-      "D": "generates"
+      "A": "fastening",
+      "B": "fastens",
+      "C": "fasten",
+      "D": "fastened"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu 'must be' + V3/ed.",
+    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
+    "translation": "Tất cả hàng hóa phải được buộc chặt an toàn trước khi phương tiện vận chuyển khởi hành khỏi bến bốc hàng.",
+    "core_vocabulary": [
+      {
+        "word": "depart",
+        "type": "v.",
+        "meaning": "khởi hành"
+      },
+      {
+        "word": "securely",
+        "type": "adv.",
+        "meaning": "một cách an toàn/chắc chắn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0583",
+    "question": "The customs broker will ______ the VNACCS declaration for the imported goods tomorrow.",
+    "options": {
+      "A": "submitting",
+      "B": "submit",
+      "C": "submits",
+      "D": "submitted"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau trợ động từ 'will' là động từ nguyên mẫu.",
+    "explanation_grammar": "Thì tương lai đơn",
+    "translation": "Người môi giới hải quan sẽ nộp tờ khai VNACCS cho hàng hóa nhập khẩu vào ngày mai.",
+    "core_vocabulary": [
+      {
+        "word": "customs broker",
+        "type": "n.",
+        "meaning": "người môi giới hải quan"
+      },
+      {
+        "word": "declaration",
+        "type": "n.",
+        "meaning": "tờ khai"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1885",
+    "question": "Last Tuesday, the hospital board ______ a new policy regarding the use of handheld devices during surgical procedures.",
+    "options": {
+      "A": "implemented",
+      "B": "implements",
+      "C": "will implement",
+      "D": "was implementing"
     },
     "correct_answer": "A",
     "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
-    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
-    "translation": "Các đường xu hướng tuyến tính trong bảng tính được tạo tự động vào mỗi sáng thứ Hai.",
+    "explanation_reason": "Dấu hiệu 'Last Tuesday' chỉ thời gian xác định trong quá khứ, dùng Quá khứ đơn.",
+    "explanation_grammar": "Quá khứ đơn",
+    "translation": "Thứ Ba tuần trước, hội đồng bệnh viện đã triển khai một chính sách mới liên quan đến việc sử dụng các thiết bị cầm tay trong các thủ thuật phẫu thuật.",
     "core_vocabulary": [
       {
-        "word": "linear trendline",
+        "word": "implement",
+        "type": "v.",
+        "meaning": "triển khai/thực hiện"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1806",
+    "question": "Dr. Aris ______ the medical records every morning before starting the patient consultations.",
+    "options": {
+      "A": "reviewing",
+      "B": "reviews",
+      "C": "is reviewed",
+      "D": "has reviewed"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'every morning' chỉ thói quen hiện tại, dùng thì Hiện tại đơn (Present Simple).",
+    "explanation_grammar": "Hiện tại đơn",
+    "translation": "Bác sĩ Aris kiểm tra các hồ sơ y tế mỗi buổi sáng trước khi bắt đầu tư vấn cho bệnh nhân.",
+    "core_vocabulary": [
+      {
+        "word": "consultation",
         "type": "n.",
-        "meaning": "đường xu hướng tuyến tính"
+        "meaning": "sự tư vấn/thăm khám"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0621",
+    "question": "The warehouse supervisor plans to ______ the container load capacity by Friday afternoon.",
+    "options": {
+      "A": "measures",
+      "B": "measuring",
+      "C": "measure",
+      "D": "measured"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'plans to' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ nguyên thể có 'to'",
+    "translation": "Giám sát kho hàng có kế hoạch đo đạc khả năng chịu tải của container vào chiều thứ Sáu.",
+    "core_vocabulary": [
+      {
+        "word": "supervisor",
+        "type": "n.",
+        "meaning": "người giám sát"
       },
       {
-        "word": "automatic",
-        "type": "adj.",
-        "meaning": "tự động"
+        "word": "measure",
+        "type": "v.",
+        "meaning": "đo lường/đo đạc"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0668",
+    "question": "By using the bisection method, the analyst can ______ the margin of error significantly.",
+    "options": {
+      "A": "reduces",
+      "B": "reduced",
+      "C": "reduce",
+      "D": "reducing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'can' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Bằng cách sử dụng phương pháp chia đôi, nhà phân tích có thể giảm đáng kể mức sai số.",
+    "core_vocabulary": [
+      {
+        "word": "reduce",
+        "type": "v.",
+        "meaning": "giảm bớt"
+      },
+      {
+        "word": "margin of error",
+        "type": "n.",
+        "meaning": "mức sai số"
       }
     ],
     "difficulty": "medium"
@@ -13120,29 +10223,62 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "id": "q0692",
-    "question": "The demand for ASUS ROG Strix mainboards ______ steadily over the past quarter.",
+    "id": "q0675",
+    "question": "Employees should ______ their supervisors of any changes to the delivery schedule.",
     "options": {
-      "A": "grows",
-      "B": "has grown",
-      "C": "growing",
-      "D": "grow"
+      "A": "notifies",
+      "B": "notifying",
+      "C": "notified",
+      "D": "notify"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Nhân viên nên thông báo cho cấp trên của họ về bất kỳ thay đổi nào đối với lịch giao hàng.",
+    "core_vocabulary": [
+      {
+        "word": "notify",
+        "type": "v.",
+        "meaning": "thông báo"
+      },
+      {
+        "word": "delivery schedule",
+        "type": "n.",
+        "meaning": "lịch giao hàng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0027",
+    "question": "Several staff heads ______ a better understanding of the importance of motivation and teamwork from the last workshop.",
+    "options": {
+      "A": "were gained",
+      "B": "gained",
+      "C": "gaining",
+      "D": "will gain"
     },
     "correct_answer": "B",
     "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'over the past quarter' (trong quý vừa qua) yêu cầu thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Nhu cầu đối với bo mạch chủ ASUS ROG Strix đã tăng trưởng đều đặn trong quý vừa qua.",
+    "explanation_reason": "Cụm từ 'from the last workshop' (từ hội thảo lần trước) là căn cứ để chia thể quá khứ. Chủ thể 'trưởng phòng' tự thực hiện việc hiểu (chủ động). Do đó chọn Quá khứ đơn chủ động 'gained'.",
+    "explanation_grammar": "Quá khứ đơn (Past Simple) diễn tả sự việc đã xảy ra và chấm dứt. S + V2/ed.",
+    "translation": "Một vài trưởng nhóm nhân viên đã có được hiểu biết tốt hơn về tầm quan trọng của việc tạo động lực và làm việc nhóm từ hội thảo lần trước.",
     "core_vocabulary": [
       {
-        "word": "demand",
-        "type": "n.",
-        "meaning": "nhu cầu"
+        "word": "gain",
+        "type": "v.",
+        "meaning": "thu được, đạt được"
       },
       {
-        "word": "steadily",
-        "type": "adv.",
-        "meaning": "một cách đều đặn"
+        "word": "motivation",
+        "type": "n.",
+        "meaning": "động lực"
+      },
+      {
+        "word": "workshop",
+        "type": "n.",
+        "meaning": "hội thảo"
       }
     ],
     "difficulty": "medium"
@@ -13176,6 +10312,299 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
+    "id": "q0594",
+    "question": "The project schedule is frequently ______ to balance the iron triangle of cost, schedule, and quality.",
+    "options": {
+      "A": "adjusts",
+      "B": "adjust",
+      "C": "adjusting",
+      "D": "adjusted"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (is + V3/ed).",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Lịch trình dự án được điều chỉnh thường xuyên để cân bằng 'tam giác sắt' gồm chi phí, tiến độ và chất lượng.",
+    "core_vocabulary": [
+      {
+        "word": "adjust",
+        "type": "v.",
+        "meaning": "điều chỉnh"
+      },
+      {
+        "word": "iron triangle",
+        "type": "n.",
+        "meaning": "tam giác sắt (trong QLDA)"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1831",
+    "question": "Professor Larsson ______ the course syllabus at the beginning of every semester to include the latest research findings.",
+    "options": {
+      "A": "updates",
+      "B": "updating",
+      "C": "is updated",
+      "D": "has updated"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'every semester' chỉ thói quen, dùng thì Hiện tại đơn (Present Simple).",
+    "explanation_grammar": "Hiện tại đơn",
+    "translation": "Giáo sư Larsson cập nhật đề cương khóa học vào đầu mỗi học kỳ để bao gồm những kết quả nghiên cứu mới nhất.",
+    "core_vocabulary": [
+      {
+        "word": "syllabus",
+        "type": "n.",
+        "meaning": "đề cương khóa học"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0636",
+    "question": "All electronic components are safely ______ onto the designated pallets to prevent damage.",
+    "options": {
+      "A": "loading",
+      "B": "loaded",
+      "C": "load",
+      "D": "loads"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Tất cả các linh kiện điện tử đều được bốc xếp an toàn lên các pallet được chỉ định để tránh hư hỏng.",
+    "core_vocabulary": [
+      {
+        "word": "component",
+        "type": "n.",
+        "meaning": "linh kiện"
+      },
+      {
+        "word": "designated",
+        "type": "adj.",
+        "meaning": "được chỉ định"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1881",
+    "question": "The head librarian ______ the rare manuscript collection every month to ensure the climate control system is functioning properly.",
+    "options": {
+      "A": "inspects",
+      "B": "inspecting",
+      "C": "is inspected",
+      "D": "has inspected"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'every month' chỉ thói quen, dùng Hiện tại đơn.",
+    "explanation_grammar": "Hiện tại đơn",
+    "translation": "Trưởng thư viện kiểm tra bộ sưu tập bản thảo hiếm mỗi tháng để đảm bảo hệ thống kiểm soát khí hậu hoạt động bình thường.",
+    "core_vocabulary": [
+      {
+        "word": "manuscript",
+        "type": "n.",
+        "meaning": "bản thảo"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0644",
+    "question": "The contracted shipping agency will ______ the international shipping requirements shortly.",
+    "options": {
+      "A": "confirming",
+      "B": "confirm",
+      "C": "confirms",
+      "D": "confirmed"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau trợ động từ 'will' là động từ nguyên mẫu.",
+    "explanation_grammar": "Thì tương lai đơn",
+    "translation": "Đại lý vận chuyển đã ký hợp đồng sẽ sớm xác nhận các yêu cầu vận chuyển quốc tế.",
+    "core_vocabulary": [
+      {
+        "word": "contracted",
+        "type": "adj.",
+        "meaning": "đã ký hợp đồng"
+      },
+      {
+        "word": "shortly",
+        "type": "adv.",
+        "meaning": "sớm/trong thời gian ngắn tới"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0677",
+    "question": "The warehouse staff must ______ the correct wooden pallets for the heavy electronic components.",
+    "options": {
+      "A": "selects",
+      "B": "selecting",
+      "C": "selected",
+      "D": "select"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'must' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Nhân viên kho phải chọn đúng các tấm pallet gỗ cho các linh kiện điện tử nặng.",
+    "core_vocabulary": [
+      {
+        "word": "warehouse staff",
+        "type": "n.",
+        "meaning": "nhân viên kho"
+      },
+      {
+        "word": "heavy",
+        "type": "adj.",
+        "meaning": "nặng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0611",
+    "question": "We need to ______ the bisection method to find the root of this non-linear equation.",
+    "options": {
+      "A": "applies",
+      "B": "applied",
+      "C": "applying",
+      "D": "apply"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau cấu trúc 'need to' là động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ nguyên thể có 'to'",
+    "translation": "Chúng ta cần áp dụng phương pháp chia đôi để tìm nghiệm của phương trình phi tuyến này.",
+    "core_vocabulary": [
+      {
+        "word": "root",
+        "type": "n.",
+        "meaning": "nghiệm (toán học)"
+      },
+      {
+        "word": "non-linear equation",
+        "type": "n.",
+        "meaning": "phương trình phi tuyến"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0635",
+    "question": "Customs brokers should ______ the VNACCS system guidelines thoroughly to prevent errors.",
+    "options": {
+      "A": "understanding",
+      "B": "understands",
+      "C": "understand",
+      "D": "understood"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Các nhà môi giới hải quan nên hiểu kỹ các hướng dẫn hệ thống VNACCS để tránh sai sót.",
+    "core_vocabulary": [
+      {
+        "word": "guideline",
+        "type": "n.",
+        "meaning": "hướng dẫn"
+      },
+      {
+        "word": "prevent",
+        "type": "v.",
+        "meaning": "ngăn chặn/phòng ngừa"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0585",
+    "question": "The data analyst can ______ the regression chart to identify long-term shipping trends easily.",
+    "options": {
+      "A": "updates",
+      "B": "updating",
+      "C": "update",
+      "D": "updated"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'can' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Nhà phân tích dữ liệu có thể cập nhật biểu đồ hồi quy để xác định các xu hướng vận chuyển dài hạn một cách dễ dàng.",
+    "core_vocabulary": [
+      {
+        "word": "regression chart",
+        "type": "n.",
+        "meaning": "biểu đồ hồi quy"
+      },
+      {
+        "word": "identify",
+        "type": "v.",
+        "meaning": "xác định/nhận dạng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1835",
+    "question": "Last summer, the regional tourism board ______ a new campaign to attract more international visitors to the historic district.",
+    "options": {
+      "A": "launched",
+      "B": "launches",
+      "C": "will launch",
+      "D": "was launching"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'Last summer' chỉ thời gian xác định trong quá khứ, dùng Quá khứ đơn (Past Simple).",
+    "explanation_grammar": "Quá khứ đơn",
+    "translation": "Mùa hè năm ngoái, ban du lịch khu vực đã khởi xướng một chiến dịch mới để thu hút thêm nhiều khách du lịch quốc tế đến khu di tích lịch sử.",
+    "core_vocabulary": [
+      {
+        "word": "launch",
+        "type": "v.",
+        "meaning": "khởi xướng/phát động"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0562",
+    "question": "Please ______ your Konel Travel agent of any special requests before booking your reservation.",
+    "options": {
+      "A": "inform",
+      "B": "informing",
+      "C": "informs",
+      "D": "informed"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Đây là câu mệnh lệnh bắt đầu bằng 'Please', yêu cầu động từ nguyên mẫu.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng thông báo cho đại lý du lịch Konel của bạn về bất kỳ yêu cầu đặc biệt nào trước khi đặt chỗ.",
+    "core_vocabulary": [
+      {
+        "word": "inform",
+        "type": "v.",
+        "meaning": "thông báo"
+      },
+      {
+        "word": "reservation",
+        "type": "n.",
+        "meaning": "sự đặt chỗ"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
     "id": "q0690",
     "question": "Please ______ the correct wooden pallets for the heavy electronic equipment.",
     "options": {
@@ -13204,29 +10633,625 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "id": "q0702",
-    "question": "Mr. Chen ______ multiple regression charts to visualize the monthly sales data.",
+    "id": "q1860",
+    "question": "Last night, the defense attorney ______ a compelling argument that changed the jury's perspective.",
     "options": {
-      "A": "has created",
-      "B": "create",
-      "C": "creates",
-      "D": "creating"
+      "A": "presented",
+      "B": "presents",
+      "C": "will present",
+      "D": "was presenting"
     },
     "correct_answer": "A",
     "grammar_type": "12 thì",
-    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã hoàn thành và để lại kết quả (biểu đồ đã sẵn sàng để xem).",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Ông Chen đã tạo ra nhiều biểu đồ hồi quy để trực quan hóa dữ liệu doanh số hàng tháng.",
+    "explanation_reason": "Dấu hiệu 'Last night' chỉ thời gian xác định trong quá khứ, dùng Quá khứ đơn.",
+    "explanation_grammar": "Quá khứ đơn",
+    "translation": "Tối qua, luật sư bào chữa đã đưa ra một lập luận thuyết phục làm thay đổi quan điểm của bồi thẩm đoàn.",
     "core_vocabulary": [
       {
-        "word": "visualize",
+        "word": "compelling",
+        "type": "adj.",
+        "meaning": "thuyết phục/hấp dẫn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1814",
+    "question": "In the upcoming semester, Professor Kimura ______ a series of lectures on ancient philosophy.",
+    "options": {
+      "A": "will present",
+      "B": "has presented",
+      "C": "presents",
+      "D": "presented"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'In the upcoming semester' chỉ tương lai, dùng thì Tương lai đơn (Future Simple).",
+    "explanation_grammar": "Tương lai đơn",
+    "translation": "Trong học kỳ tới, Giáo sư Kimura sẽ trình bày một loạt bài giảng về triết học cổ đại.",
+    "core_vocabulary": [
+      {
+        "word": "philosophy",
+        "type": "n.",
+        "meaning": "triết học"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0593",
+    "question": "The fresh apples from the United States are securely ______ in a temperature-controlled facility.",
+    "options": {
+      "A": "stored",
+      "B": "store",
+      "C": "storing",
+      "D": "stores"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Những quả táo tươi từ Hoa Kỳ được lưu kho an toàn trong cơ sở kiểm soát nhiệt độ.",
+    "core_vocabulary": [
+      {
+        "word": "store",
         "type": "v.",
-        "meaning": "trực quan hóa"
+        "meaning": "lưu kho/cất giữ"
       },
       {
-        "word": "regression chart",
+        "word": "facility",
         "type": "n.",
-        "meaning": "biểu đồ hồi quy"
+        "meaning": "cơ sở/tiện nghi"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0032",
+    "question": "Consumers ______ enthusiastically to the new colors developed by Sanwell Paint.",
+    "options": {
+      "A": "responding",
+      "B": "response",
+      "C": "responded",
+      "D": "responsively"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ ngữ là 'Consumers' và mệnh đề chưa có động từ chính. Dạng V-ing (A), danh từ (B) hay trạng từ (D) không thể làm động từ chính. Chọn C là động từ chia ở thì quá khứ đơn.",
+    "explanation_grammar": "Cấu trúc câu S + V + Adv + Prep + O. Cần 1 V chính.",
+    "translation": "Người tiêu dùng đã phản hồi nồng nhiệt với những màu sắc mới do Hãng sơn Sanwell phát triển.",
+    "core_vocabulary": [
+      {
+        "word": "respond",
+        "type": "v.",
+        "meaning": "phản hồi, đáp lại"
+      },
+      {
+        "word": "enthusiastically",
+        "type": "adv.",
+        "meaning": "một cách nhiệt tình"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0595",
+    "question": "The linear trendlines in Google Sheets are automatically ______ when new numerical data is entered.",
+    "options": {
+      "A": "generate",
+      "B": "generated",
+      "C": "generating",
+      "D": "generates"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động hiện tại đơn (are + V3/ed).",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Các đường xu hướng tuyến tính trong Google Sheets được tạo tự động khi dữ liệu số mới được nhập vào.",
+    "core_vocabulary": [
+      {
+        "word": "trendline",
+        "type": "n.",
+        "meaning": "đường xu hướng"
+      },
+      {
+        "word": "generate",
+        "type": "v.",
+        "meaning": "tạo ra"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1864",
+    "question": "Next Monday, the university president ______ the names of the students who won the prestigious research grant.",
+    "options": {
+      "A": "announces",
+      "B": "will announce",
+      "C": "announced",
+      "D": "has announced"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'Next Monday' chỉ tương lai, dùng Tương lai đơn.",
+    "explanation_grammar": "Tương lai đơn",
+    "translation": "Thứ Hai tới, hiệu trưởng trường đại học sẽ công bố tên của những sinh viên đã giành được học bổng nghiên cứu danh giá.",
+    "core_vocabulary": [
+      {
+        "word": "grant",
+        "type": "n.",
+        "meaning": "khoản trợ cấp/học bổng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0008",
+    "question": "Proceeds from the sale of Delcrest Corporation were equally ______ among the founder's three daughters.",
+    "options": {
+      "A": "divisions",
+      "B": "dividing",
+      "C": "divide",
+      "D": "divided"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ ngữ 'Proceeds' (Tiền thu được) phải 'được chia' chứ không tự chia (bị động). Động từ tobe 'were' đã có sẵn, ta cần V3/ed để hoàn thành cấu trúc bị động thì quá khứ đơn. (equally chỉ bổ nghĩa).",
+    "explanation_grammar": "Cấu trúc bị động cơ bản: to be + (adv) + V3/ed.",
+    "translation": "Tiền thu được từ việc bán tập đoàn Delcrest đã được chia đều cho ba cô con gái của người sáng lập.",
+    "core_vocabulary": [
+      {
+        "word": "proceeds",
+        "type": "n.",
+        "meaning": "tiền thu được (từ sự kiện, buôn bán)"
+      },
+      {
+        "word": "divide",
+        "type": "v.",
+        "meaning": "chia, phân chia"
+      },
+      {
+        "word": "founder",
+        "type": "n.",
+        "meaning": "người sáng lập"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1889",
+    "question": "In the next fiscal quarter, the university ______ a new interdisciplinary program focusing on renewable energy ethics.",
+    "options": {
+      "A": "introduces",
+      "B": "will introduce",
+      "C": "introduced",
+      "D": "has introduced"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'In the next fiscal quarter' chỉ tương lai, dùng Tương lai đơn.",
+    "explanation_grammar": "Tương lai đơn",
+    "translation": "Trong quý tài chính tới, trường đại học sẽ giới thiệu một chương trình liên ngành mới tập trung vào đạo đức năng lượng tái tạo.",
+    "core_vocabulary": [
+      {
+        "word": "interdisciplinary",
+        "type": "adj.",
+        "meaning": "liên ngành"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1914",
+    "question": "During the upcoming press conference, the spokesperson ______ the government's new initiative for public education reform.",
+    "options": {
+      "A": "announces",
+      "B": "will announce",
+      "C": "announced",
+      "D": "has announced"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'upcoming' chỉ tương lai, dùng Tương lai đơn.",
+    "explanation_grammar": "Tương lai đơn",
+    "translation": "Trong cuộc họp báo sắp tới, người phát ngôn sẽ công bố sáng kiến mới của chính phủ về cải cách giáo dục công.",
+    "core_vocabulary": [
+      {
+        "word": "initiative",
+        "type": "n.",
+        "meaning": "sáng kiến"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0036",
+    "question": "Following the visit to your production facility in Hong Kong next week, we ______ a comprehensive factory automation program to meet your company's needs.",
+    "options": {
+      "A": "will create",
+      "B": "having created",
+      "C": "was created",
+      "D": "had created"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Từ khóa 'next week' (tuần tới) ám chỉ sự việc tương lai. Do đó động từ chính phải chia thì Tương lai đơn (will create).",
+    "explanation_grammar": "Thì tương lai đơn diễn tả 1 dự định ở tương lai. S + will + V-inf.",
+    "translation": "Sau chuyến tham quan cơ sở sản xuất của bạn tại Hồng Kông vào tuần tới, chúng tôi sẽ lập ra một dự án tự động hoá nhà máy toàn diện để đáp ứng nhu cầu công ty bạn.",
+    "core_vocabulary": [
+      {
+        "word": "facility",
+        "type": "n.",
+        "meaning": "cơ sở (hạ tầng, sản xuất)"
+      },
+      {
+        "word": "comprehensive",
+        "type": "adj.",
+        "meaning": "toàn diện, bao quát"
+      },
+      {
+        "word": "automation",
+        "type": "n.",
+        "meaning": "sự tự động hóa"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0005",
+    "question": "Book fair volunteers may be asked to work longer shifts if the need ______.",
+    "options": {
+      "A": "arise",
+      "B": "arises",
+      "C": "had arisen",
+      "D": "arising"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Mệnh đề chính chứa động từ khuyết thiếu 'may be asked', chỉ ra đây là câu điều kiện loại 1 (sự việc có thể xảy ra ở hướng lai). Mệnh đề 'if' bắt buộc dùng hiện tại đơn. Chủ ngữ 'the need' (khái niệm không đếm được/ số ít), theo sau phải là động từ thêm -s/-es.",
+    "explanation_grammar": "Câu điều kiện loại 1: If + S + V(s/es), S + May/Can/Will + V.",
+    "translation": "Các tình nguyện viên hội chợ sách có thể được yêu cầu làm ca dài hơn nếu phát sinh nhu cầu.",
+    "core_vocabulary": [
+      {
+        "word": "volunteer",
+        "type": "n.",
+        "meaning": "tình nguyện viên"
+      },
+      {
+        "word": "shift",
+        "type": "n.",
+        "meaning": "ca làm việc"
+      },
+      {
+        "word": "arise",
+        "type": "v.",
+        "meaning": "nảy sinh, phát sinh"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0031",
+    "question": "None of the employees ______ that Mr. Annan planned to retire at the end of the year.",
+    "options": {
+      "A": "to know",
+      "B": "knowingly",
+      "C": "knew",
+      "D": "known"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu kết hợp mệnh đề danh ngữ (rằng ông Annan đã lên kế hoạch..). Mệnh đề chính 'None of the employees...' còn thiếu một động từ được chia (finite verb). Chỉ có C là chia thì quá khứ đơn phù hợp.",
+    "explanation_grammar": "Missing finite verb trong mệnh đề chính. 'known' là V3 cần trợ động từ, 'to know' là nguyên thể không phải finite verb.",
+    "translation": "Không nhân viên nào biết rằng ông Annan đã lên kế hoạch nghỉ hưu vào cuối năm nay.",
+    "core_vocabulary": [
+      {
+        "word": "employee",
+        "type": "n.",
+        "meaning": "nhân viên"
+      },
+      {
+        "word": "retire",
+        "type": "v.",
+        "meaning": "nghỉ hưu"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1896",
+    "question": "If the university ______ more funding for the arts, the drama department will be able to produce three additional plays.",
+    "options": {
+      "A": "receives",
+      "B": "received",
+      "C": "will receive",
+      "D": "receiving"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 1, vế If dùng Hiện tại đơn.",
+    "explanation_grammar": "Câu điều kiện loại 1",
+    "translation": "Nếu trường đại học nhận được nhiều kinh phí hơn cho nghệ thuật, khoa kịch nghệ sẽ có thể sản xuất thêm ba vở kịch bổ sung.",
+    "core_vocabulary": [
+      {
+        "word": "funding",
+        "type": "n.",
+        "meaning": "kinh phí/nguồn tiền"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1871",
+    "question": "If the court ______ the witness's testimony today, the trial will likely conclude by the end of the week.",
+    "options": {
+      "A": "accepts",
+      "B": "accepted",
+      "C": "will accept",
+      "D": "accepting"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 1, vế If dùng Hiện tại đơn.",
+    "explanation_grammar": "Câu điều kiện loại 1",
+    "translation": "Nếu tòa án chấp nhận lời khai của nhân chứng hôm nay, phiên tòa có thể sẽ kết thúc vào cuối tuần.",
+    "core_vocabulary": [
+      {
+        "word": "testimony",
+        "type": "n.",
+        "meaning": "lời khai/chứng cứ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0002",
+    "question": "While he is not enthusiastic about the suggestions, Mr. Shang ______ them.",
+    "options": {
+      "A": "considering",
+      "B": "to consider",
+      "C": "will consider",
+      "D": "consider"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Mệnh đề phụ bắt đầu bằng 'While' đang ở thì hiện tại đơn ('is not enthusiastic') miêu tả tình trạng hiện tại. Mệnh đề chính thường đi cặp với thì tương lai đơn (will + V) để chỉ hành động tiếp theo. Tùy chọn C đóng vai trò làm động từ chính đúng ngữ pháp.",
+    "explanation_grammar": "Sự phối hợp thì trong câu phức: While + S + V(hiện tại), S + will + V(nguyên mẫu).",
+    "translation": "Mặc dù ông ấy không nhiệt tình với các đề xuất, ông Shang sẽ xem xét chúng.",
+    "core_vocabulary": [
+      {
+        "word": "enthusiastic",
+        "type": "adj.",
+        "meaning": "nhiệt tình, hăng hái"
+      },
+      {
+        "word": "suggestion",
+        "type": "n.",
+        "meaning": "đề xuất, lời gợi ý"
+      },
+      {
+        "word": "consider",
+        "type": "v.",
+        "meaning": "xem xét, cân nhắc"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1821",
+    "question": "If the client ______ the legal agreement today, the project can officially begin tomorrow.",
+    "options": {
+      "A": "signed",
+      "B": "signs",
+      "C": "will sign",
+      "D": "signing"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 1 (nói về sự việc có thể xảy ra), vế If dùng Hiện tại đơn.",
+    "explanation_grammar": "Câu điều kiện loại 1",
+    "translation": "Nếu khách hàng ký hợp đồng pháp lý hôm nay, dự án có thể chính thức bắt đầu vào ngày mai.",
+    "core_vocabulary": [
+      {
+        "word": "agreement",
+        "type": "n.",
+        "meaning": "hợp đồng/thỏa thuận"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0572",
+    "question": "A number of vehicles ______ parked illegally every night despite the city's strict regulations.",
+    "options": {
+      "A": "been",
+      "B": "are",
+      "C": "being",
+      "D": "is"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc 'A number of + danh từ số nhiều + động từ số nhiều'.",
+    "explanation_grammar": "Hoà hợp chủ ngữ - động từ",
+    "translation": "Một số lượng xe cộ bị đỗ trái phép mỗi đêm bất chấp các quy định nghiêm ngặt.",
+    "core_vocabulary": [
+      {
+        "word": "illegally",
+        "type": "adv.",
+        "meaning": "trái phép"
+      },
+      {
+        "word": "strict regulation",
+        "type": "n.",
+        "meaning": "quy định nghiêm ngặt"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0623",
+    "question": "Kindly ______ the shipping requirements before exporting the goods to the European market.",
+    "options": {
+      "A": "verifying",
+      "B": "verified",
+      "C": "verifies",
+      "D": "verify"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "'Kindly' là cách yêu cầu lịch sự, theo sau là V-bare.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng xác minh các yêu cầu vận chuyển trước khi xuất khẩu hàng hóa sang thị trường Châu Âu.",
+    "core_vocabulary": [
+      {
+        "word": "verify",
+        "type": "v.",
+        "meaning": "xác minh"
+      },
+      {
+        "word": "European market",
+        "type": "n.",
+        "meaning": "thị trường Châu Âu"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0609",
+    "question": "Please ______ the correct HS code when filing the documentation for the electronic parts.",
+    "options": {
+      "A": "used",
+      "B": "uses",
+      "C": "using",
+      "D": "use"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh bắt đầu bằng 'Please' + V-bare.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng sử dụng mã HS chính xác khi nộp hồ sơ cho các bộ phận điện tử.",
+    "core_vocabulary": [
+      {
+        "word": "file documentation",
+        "type": "phr.",
+        "meaning": "nộp hồ sơ/tài liệu"
+      },
+      {
+        "word": "electronic part",
+        "type": "n.",
+        "meaning": "linh kiện điện tử"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0584",
+    "question": "To optimize shipping costs, we should ______ the correct pallet type for electronic components.",
+    "options": {
+      "A": "selecting",
+      "B": "select",
+      "C": "selected",
+      "D": "selects"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Để tối ưu hóa chi phí vận chuyển, chúng ta nên lựa chọn loại pallet chính xác cho các linh kiện điện tử.",
+    "core_vocabulary": [
+      {
+        "word": "optimize",
+        "type": "v.",
+        "meaning": "tối ưu hóa"
+      },
+      {
+        "word": "component",
+        "type": "n.",
+        "meaning": "linh kiện"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0654",
+    "question": "Please ______ that all delicate cargo is securely fastened before the truck's departure.",
+    "options": {
+      "A": "ensured",
+      "B": "ensuring",
+      "C": "ensures",
+      "D": "ensure"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu mệnh lệnh sau 'Please' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng đảm bảo rằng tất cả hàng hóa dễ vỡ đều được buộc chặt an toàn trước khi xe tải khởi hành.",
+    "core_vocabulary": [
+      {
+        "word": "delicate",
+        "type": "adj.",
+        "meaning": "dễ vỡ/nhạy cảm"
+      },
+      {
+        "word": "departure",
+        "type": "n.",
+        "meaning": "sự khởi hành"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0570",
+    "question": "The financial review board has stated that no budget proposal may ______ ten pages.",
+    "options": {
+      "A": "exceed",
+      "B": "excess",
+      "C": "excessive",
+      "D": "exceeding"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau động từ khuyết thiếu 'may' là động từ nguyên mẫu không 'to'.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Hội đồng thẩm định tài chính đã tuyên bố rằng không có đề xuất ngân sách nào được vượt quá mười trang.",
+    "core_vocabulary": [
+      {
+        "word": "state",
+        "type": "v.",
+        "meaning": "tuyên bố/phát biểu"
+      },
+      {
+        "word": "exceed",
+        "type": "v.",
+        "meaning": "vượt quá"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0672",
+    "question": "Before signing the contract, entrepreneurs must ______ all legal terms and conditions.",
+    "options": {
+      "A": "review",
+      "B": "reviews",
+      "C": "reviewing",
+      "D": "reviewed"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'must' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Trước khi ký hợp đồng, các doanh nhân phải xem xét tất cả các điều khoản và điều kiện pháp lý.",
+    "core_vocabulary": [
+      {
+        "word": "entrepreneur",
+        "type": "n.",
+        "meaning": "doanh nhân"
+      },
+      {
+        "word": "legal term",
+        "type": "n.",
+        "meaning": "điều khoản pháp lý"
       }
     ],
     "difficulty": "medium"
@@ -13260,6 +11285,1145 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
+    "id": "q1846",
+    "question": "If the marketing agency ______ the deadline today, they will receive a significant bonus for their hard work.",
+    "options": {
+      "A": "meets",
+      "B": "met",
+      "C": "will meet",
+      "D": "meeting"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 1, vế If dùng Hiện tại đơn.",
+    "explanation_grammar": "Câu điều kiện loại 1",
+    "translation": "Nếu đại lý tiếp thị đạt đúng thời hạn ngày hôm nay, họ sẽ nhận được một khoản tiền thưởng đáng kể cho sự làm việc chăm chỉ của mình.",
+    "core_vocabulary": [
+      {
+        "word": "meet the deadline",
+        "type": "phr.",
+        "meaning": "đáp ứng đúng thời hạn"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0014",
+    "question": "Unless the shipment of tiles arrives early, work on the lobby floor ______ after the holiday.",
+    "options": {
+      "A": "has commenced",
+      "B": "commencing",
+      "C": "will commence",
+      "D": "commenced"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Từ 'Unless' (Trừ khi) mang ý nghĩa 'If...not' của câu điều kiện. Mệnh đề Unless chia hiện tại đơn (arrives) cho thấy đây là điều kiện loại 1. Mệnh đề chính vì thế phải chia thì Tương lai đơn (will + V).",
+    "explanation_grammar": "Câu điều kiện loại 1 (Type 1): Unless + S + V(hiện tại), S + will/can + V(nguyên mẫu).",
+    "translation": "Trừ khi lô gạch được giao đến sớm, việc thi công sàn sảnh chính sẽ bắt đầu sau kỳ nghỉ lễ.",
+    "core_vocabulary": [
+      {
+        "word": "shipment",
+        "type": "n.",
+        "meaning": "chuyến hàng, lô hàng"
+      },
+      {
+        "word": "commence",
+        "type": "v.",
+        "meaning": "bắt đầu, khởi đầu"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1921",
+    "question": "If the client ______ the revised contract before 5:00 PM today, we can proceed with the software installation.",
+    "options": {
+      "A": "signs",
+      "B": "signed",
+      "C": "will sign",
+      "D": "signing"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 1, vế If dùng Hiện tại đơn.",
+    "explanation_grammar": "Câu điều kiện loại 1",
+    "translation": "Nếu khách hàng ký hợp đồng đã sửa đổi trước 5 giờ chiều nay, chúng ta có thể tiến hành cài đặt phần mềm.",
+    "core_vocabulary": [
+      {
+        "word": "revised",
+        "type": "adj.",
+        "meaning": "đã được sửa đổi"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0011",
+    "question": "After the lease ______, customers have the option of purchasing the car or returning it to their local dealer.",
+    "options": {
+      "A": "expired",
+      "B": "is expiring",
+      "C": "will be expiring",
+      "D": "expires"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Mệnh đề chính dùng thì hiện tại ('have the option') mô tả một quy định. Theo luật hòa hợp mệnh đề thời gian (bắt đầu bằng After), không được sử dụng thì tương lai mà chỉ được sử dụng thì Hiện tại đơn hoặc Hiện tại hoàn thành.",
+    "explanation_grammar": "Trong mệnh đề trạng ngữ chỉ thời gian (sau After/ When/ As soon as), động từ thường chia ở Hiện tại đơn.",
+    "translation": "Sau khi hợp đồng thuê hết hạn, khách hàng có quyền lựa chọn mua chiếc xe hoặc trả nó cho đại lý địa phương.",
+    "core_vocabulary": [
+      {
+        "word": "lease",
+        "type": "n.",
+        "meaning": "hợp đồng cho thuê"
+      },
+      {
+        "word": "expire",
+        "type": "v.",
+        "meaning": "hết hạn, mãn hạn"
+      },
+      {
+        "word": "dealer",
+        "type": "n.",
+        "meaning": "đại lý buôn bán"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0669",
+    "question": "The data analyst ______ a steady increase in shipping costs over the last year.",
+    "options": {
+      "A": "indicate",
+      "B": "indicating",
+      "C": "indicates",
+      "D": "has indicated"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'over the last year' (trong suốt năm qua) yêu cầu thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Nhà phân tích dữ liệu đã chỉ ra sự gia tăng đều đặn của chi phí vận chuyển trong năm qua.",
+    "core_vocabulary": [
+      {
+        "word": "indicate",
+        "type": "v.",
+        "meaning": "chỉ ra/cho thấy"
+      },
+      {
+        "word": "steady increase",
+        "type": "n.",
+        "meaning": "sự tăng trưởng đều đặn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0692",
+    "question": "The demand for ASUS ROG Strix mainboards ______ steadily over the past quarter.",
+    "options": {
+      "A": "grows",
+      "B": "has grown",
+      "C": "growing",
+      "D": "grow"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'over the past quarter' (trong quý vừa qua) yêu cầu thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Nhu cầu đối với bo mạch chủ ASUS ROG Strix đã tăng trưởng đều đặn trong quý vừa qua.",
+    "core_vocabulary": [
+      {
+        "word": "demand",
+        "type": "n.",
+        "meaning": "nhu cầu"
+      },
+      {
+        "word": "steadily",
+        "type": "adv.",
+        "meaning": "một cách đều đặn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0608",
+    "question": "Ms. Anh ______ the Work Breakdown Structure for the upcoming supply chain project.",
+    "options": {
+      "A": "has finished",
+      "B": "finish",
+      "C": "finishing",
+      "D": "finishes"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động vừa mới hoàn thành và có kết quả ở hiện tại.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Cô Anh đã hoàn thành Cấu trúc phân chia công việc (WBS) cho dự án chuỗi cung ứng sắp tới.",
+    "core_vocabulary": [
+      {
+        "word": "upcoming",
+        "type": "adj.",
+        "meaning": "sắp tới"
+      },
+      {
+        "word": "supply chain",
+        "type": "n.",
+        "meaning": "chuỗi cung ứng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0633",
+    "question": "Enterprise A ______ three batches of fresh apples from the United States this month.",
+    "options": {
+      "A": "import",
+      "B": "imports",
+      "C": "has imported",
+      "D": "importing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã xảy ra trong khoảng thời gian bao gồm hiện tại (this month).",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Doanh nghiệp A đã nhập khẩu ba đợt táo tươi từ Hoa Kỳ trong tháng này.",
+    "core_vocabulary": [
+      {
+        "word": "batch",
+        "type": "n.",
+        "meaning": "đợt/lô hàng"
+      },
+      {
+        "word": "import",
+        "type": "v.",
+        "meaning": "nhập khẩu"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0671",
+    "question": "The Konel Travel agent ______ the flight tickets for the Lisbon conference already.",
+    "options": {
+      "A": "books",
+      "B": "booking",
+      "C": "book",
+      "D": "has booked"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'already' (đã... rồi) yêu cầu thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Đại lý Konel Travel đã đặt vé máy bay cho hội nghị Lisbon rồi.",
+    "core_vocabulary": [
+      {
+        "word": "flight ticket",
+        "type": "n.",
+        "meaning": "vé máy bay"
+      },
+      {
+        "word": "book",
+        "type": "v.",
+        "meaning": "đặt (chỗ/vé)"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0596",
+    "question": "The shipping company ______ its delivery routes to optimize load capacity this year.",
+    "options": {
+      "A": "has improved",
+      "B": "improving",
+      "C": "improve",
+      "D": "improved"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành (has + V3) diễn tả một sự thay đổi/tiến bộ tính đến thời điểm hiện tại.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Công ty vận chuyển đã cải thiện các tuyến đường giao hàng để tối ưu hóa khả năng chịu tải trong năm nay.",
+    "core_vocabulary": [
+      {
+        "word": "delivery route",
+        "type": "n.",
+        "meaning": "tuyến đường giao hàng"
+      },
+      {
+        "word": "improve",
+        "type": "v.",
+        "meaning": "cải thiện"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1886",
+    "question": "While the guide ______ the history of the cathedral, a sudden rainstorm forced the tour group to seek shelter inside.",
+    "options": {
+      "A": "explain",
+      "B": "explained",
+      "C": "was explaining",
+      "D": "has explained"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra trong quá khứ (đang giải thích) thì hành động khác chen vào, dùng Quá khứ tiếp diễn.",
+    "explanation_grammar": "Quá khứ tiếp diễn",
+    "translation": "Trong khi hướng dẫn viên đang giải thích về lịch sử của nhà thờ, một trận mưa bão bất ngờ đã buộc đoàn khách du lịch phải tìm nơi trú ẩn bên trong.",
+    "core_vocabulary": [
+      {
+        "word": "cathedral",
+        "type": "n.",
+        "meaning": "nhà thờ lớn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1911",
+    "question": "While the legal consultant ______ the terms of the merger, her assistant took notes on the potential risks involved.",
+    "options": {
+      "A": "review",
+      "B": "reviewed",
+      "C": "was reviewing",
+      "D": "has reviewed"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra trong quá khứ, dùng Quá khứ tiếp diễn.",
+    "explanation_grammar": "Quá khứ tiếp diễn",
+    "translation": "Trong khi chuyên gia tư vấn pháp lý đang xem xét các điều khoản của vụ sáp nhập, trợ lý của cô đã ghi chép về các rủi ro tiềm ẩn liên quan.",
+    "core_vocabulary": [
+      {
+        "word": "merger",
+        "type": "n.",
+        "meaning": "vụ sáp nhập"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1807",
+    "question": "Currently, the legal team ______ a new contract for the software licensing agreement.",
+    "options": {
+      "A": "has drafted",
+      "B": "was drafted",
+      "C": "drafts",
+      "D": "is drafting"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'Currently' chỉ hành động đang xảy ra, dùng thì Hiện tại tiếp diễn (Present Continuous).",
+    "explanation_grammar": "Hiện tại tiếp diễn",
+    "translation": "Hiện tại, nhóm pháp lý đang soạn thảo một hợp đồng mới cho thỏa thuận cấp phép phần mềm.",
+    "core_vocabulary": [
+      {
+        "word": "draft",
+        "type": "v.",
+        "meaning": "soạn thảo"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1861",
+    "question": "While the chef ______ the signature dish, the food critic took detailed notes on the kitchen's efficiency.",
+    "options": {
+      "A": "prepare",
+      "B": "prepared",
+      "C": "was preparing",
+      "D": "has prepared"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra trong quá khứ, dùng Quá khứ tiếp diễn.",
+    "explanation_grammar": "Quá khứ tiếp diễn",
+    "translation": "Trong khi đầu bếp đang chuẩn bị món ăn đặc trưng, nhà phê bình ẩm thực đã ghi chú chi tiết về hiệu quả làm việc của bếp.",
+    "core_vocabulary": [
+      {
+        "word": "efficiency",
+        "type": "n.",
+        "meaning": "hiệu suất/hiệu quả"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0680",
+    "question": "The enterprise ______ fresh apples from the United States to Vietnam multiple times.",
+    "options": {
+      "A": "importing",
+      "B": "import",
+      "C": "has imported",
+      "D": "imports"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'multiple times' (nhiều lần) cho biết số lần thực hiện hành động tính tới hiện tại, yêu cầu thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Doanh nghiệp đã nhập khẩu táo tươi từ Hoa Kỳ vào Việt Nam nhiều lần.",
+    "core_vocabulary": [
+      {
+        "word": "enterprise",
+        "type": "n.",
+        "meaning": "doanh nghiệp"
+      },
+      {
+        "word": "multiple times",
+        "type": "adv.",
+        "meaning": "nhiều lần"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1926",
+    "question": "The marketing manager ______ to Tokyo next week to attend the international technology and innovation summit.",
+    "options": {
+      "A": "travel",
+      "B": "travels",
+      "C": "is traveling",
+      "D": "has traveled"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Kế hoạch chắc chắn trong tương lai, dùng Hiện tại tiếp diễn.",
+    "explanation_grammar": "Hiện tại tiếp diễn",
+    "translation": "Trưởng phòng tiếp thị sẽ đi Tokyo vào tuần tới để tham dự hội nghị thượng đỉnh quốc tế về công nghệ và đổi mới.",
+    "core_vocabulary": [
+      {
+        "word": "summit",
+        "type": "n.",
+        "meaning": "hội nghị thượng đỉnh"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1857",
+    "question": "Currently, the IT security team ______ the company's network against a potential cyber threat.",
+    "options": {
+      "A": "fortifies",
+      "B": "is fortifying",
+      "C": "has fortified",
+      "D": "was fortified"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'Currently' chỉ hành động đang diễn ra, dùng Hiện tại tiếp diễn.",
+    "explanation_grammar": "Hiện tại tiếp diễn",
+    "translation": "Hiện tại, nhóm an ninh mạng đang củng cố mạng lưới của công ty để chống lại mối đe dọa mạng tiềm ẩn.",
+    "core_vocabulary": [
+      {
+        "word": "fortify",
+        "type": "v.",
+        "meaning": "củng cố/làm cho vững chắc"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1811",
+    "question": "While the students ______ their final exams, the professor monitored the room for any disturbances.",
+    "options": {
+      "A": "have taken",
+      "B": "were taking",
+      "C": "take",
+      "D": "took"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra trong quá khứ (đang làm bài) thì hành động khác xảy ra, dùng Quá khứ tiếp diễn (Past Continuous).",
+    "explanation_grammar": "Quá khứ tiếp diễn",
+    "translation": "Trong khi các sinh viên đang làm bài kiểm tra cuối kỳ, giáo sư đã theo dõi căn phòng để tránh bất kỳ sự xáo trộn nào.",
+    "core_vocabulary": [
+      {
+        "word": "disturbance",
+        "type": "n.",
+        "meaning": "sự xáo trộn/làm phiền"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0586",
+    "question": "Please ______ all international shipping requirements before exporting the cargo to Lisbon.",
+    "options": {
+      "A": "reviews",
+      "B": "reviewing",
+      "C": "reviewed",
+      "D": "review"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'Please' dùng động từ nguyên mẫu để tạo câu mệnh lệnh.",
+    "explanation_grammar": "Câu mệnh lệnh / đề nghị lịch sự",
+    "translation": "Vui lòng xem lại tất cả các yêu cầu vận chuyển quốc tế trước khi xuất khẩu hàng hóa sang Lisbon.",
+    "core_vocabulary": [
+      {
+        "word": "requirement",
+        "type": "n.",
+        "meaning": "yêu cầu"
+      },
+      {
+        "word": "cargo",
+        "type": "n.",
+        "meaning": "hàng hóa/lô hàng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0619",
+    "question": "Before starting a new venture, entrepreneurs should ______ the market conditions thoroughly.",
+    "options": {
+      "A": "researching",
+      "B": "research",
+      "C": "researched",
+      "D": "researches"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'should' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Trước khi bắt đầu một dự án mới, các doanh nhân nên nghiên cứu kỹ các điều kiện thị trường.",
+    "core_vocabulary": [
+      {
+        "word": "venture",
+        "type": "n.",
+        "meaning": "dự án kinh doanh/liên doanh"
+      },
+      {
+        "word": "thoroughly",
+        "type": "adv.",
+        "meaning": "một cách kỹ lưỡng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0640",
+    "question": "The engineering team needs to ______ Newton interpolation to estimate the missing data points.",
+    "options": {
+      "A": "applied",
+      "B": "apply",
+      "C": "applies",
+      "D": "applying"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'needs to' dùng động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ nguyên thể có 'to'",
+    "translation": "Nhóm kỹ thuật cần áp dụng nội suy Newton để ước tính các điểm dữ liệu còn thiếu.",
+    "core_vocabulary": [
+      {
+        "word": "apply",
+        "type": "v.",
+        "meaning": "áp dụng"
+      },
+      {
+        "word": "missing data point",
+        "type": "n.",
+        "meaning": "điểm dữ liệu còn thiếu"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0026",
+    "question": "Soaring fuel prices have ______ to manufacturers seeking raw materials from less remote suppliers.",
+    "options": {
+      "A": "contribute",
+      "B": "contributions",
+      "C": "contributor",
+      "D": "contributed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau trợ động từ 'have' cần một Phân từ 2 (V3/ed) để hoàn thành cấu trúc thi Hiện tại hoàn thành.",
+    "explanation_grammar": "Thì Hiện tại hoàn thành: S + have/has + V3/ed + to + sth: góp phần làm điều gì.",
+    "translation": "Giá nhiên liệu tăng vọt đã góp phần khiến các nhà sản xuất tìm kiếm nguyên liệu thô từ các nhà cung cấp ít xa xôi hơn.",
+    "core_vocabulary": [
+      {
+        "word": "soar",
+        "type": "v.",
+        "meaning": "tăng vọt"
+      },
+      {
+        "word": "contribute (to)",
+        "type": "v.",
+        "meaning": "đóng góp, góp phần (vào)"
+      },
+      {
+        "word": "raw material",
+        "type": "n.",
+        "meaning": "nguyên liệu thô"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0582",
+    "question": "Project managers must ______ a detailed Work Breakdown Structure to ensure smooth execution.",
+    "options": {
+      "A": "creating",
+      "B": "to create",
+      "C": "create",
+      "D": "created"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau động từ khuyết thiếu 'must' là động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Các quản lý dự án phải tạo ra một Cấu trúc phân chia công việc (WBS) chi tiết để đảm bảo thực hiện suôn sẻ.",
+    "core_vocabulary": [
+      {
+        "word": "Work Breakdown Structure",
+        "type": "n.",
+        "meaning": "Cấu trúc phân chia công việc"
+      },
+      {
+        "word": "execution",
+        "type": "n.",
+        "meaning": "sự thực thi"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0022",
+    "question": "If you have recently ______ a digital camera and want to learn how to use it, this course is for you.",
+    "options": {
+      "A": "purchase",
+      "B": "purchasing",
+      "C": "to purchase",
+      "D": "purchased"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc 'have + trạng từ (recently) + V3/ed' cho thấy đây là thì Hiện tại hoàn thành. Động từ 'purchase' cần dạng phân từ hai là 'purchased'.",
+    "explanation_grammar": "Thì Hiện tại hoàn thành: S + have/has + (adv) + V3/ed. Often comes with 'recently', 'lately'.",
+    "translation": "Nếu bạn vừa mới mua một chiếc máy ảnh kỹ thuật số và muốn học cách sử dụng nó, khóa học này là dành cho bạn.",
+    "core_vocabulary": [
+      {
+        "word": "recently",
+        "type": "adv.",
+        "meaning": "gần đây, mới đây"
+      },
+      {
+        "word": "purchase",
+        "type": "v.",
+        "meaning": "mua, sắm"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0581",
+    "question": "The logistics team should ______ the container load capacity before dispatching the ASUS mainboards.",
+    "options": {
+      "A": "to calculate",
+      "B": "calculated",
+      "C": "calculating",
+      "D": "calculate"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau động từ khuyết thiếu 'should' là động từ nguyên mẫu không 'to'.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Đội ngũ hậu cần nên tính toán khả năng chịu tải của container trước khi gửi các bo mạch chủ ASUS.",
+    "core_vocabulary": [
+      {
+        "word": "logistics",
+        "type": "n.",
+        "meaning": "hậu cần"
+      },
+      {
+        "word": "capacity",
+        "type": "n.",
+        "meaning": "khả năng/sức chứa"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0561",
+    "question": "Before starting a business, entrepreneurs should ______ every aspect of their chosen industry.",
+    "options": {
+      "A": "understand",
+      "B": "to understand",
+      "C": "understanding",
+      "D": "are understood"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau động từ khuyết thiếu 'should' là động từ nguyên mẫu không 'to'.",
+    "explanation_grammar": "Động từ khuyết thiếu + động từ nguyên thể",
+    "translation": "Trước khi bắt đầu kinh doanh, các doanh nhân nên hiểu mọi khía cạnh của ngành công nghiệp mà họ đã chọn.",
+    "core_vocabulary": [
+      {
+        "word": "entrepreneur",
+        "type": "n.",
+        "meaning": "doanh nhân"
+      },
+      {
+        "word": "aspect",
+        "type": "n.",
+        "meaning": "khía cạnh"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0702",
+    "question": "Mr. Chen ______ multiple regression charts to visualize the monthly sales data.",
+    "options": {
+      "A": "has created",
+      "B": "create",
+      "C": "creates",
+      "D": "creating"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã hoàn thành và để lại kết quả (biểu đồ đã sẵn sàng để xem).",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Ông Chen đã tạo ra nhiều biểu đồ hồi quy để trực quan hóa dữ liệu doanh số hàng tháng.",
+    "core_vocabulary": [
+      {
+        "word": "visualize",
+        "type": "v.",
+        "meaning": "trực quan hóa"
+      },
+      {
+        "word": "regression chart",
+        "type": "n.",
+        "meaning": "biểu đồ hồi quy"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0624",
+    "question": "Enterprise A ______ several shipments of fresh apples to the warehouse in Vietnam.",
+    "options": {
+      "A": "deliver",
+      "B": "has delivered",
+      "C": "delivers",
+      "D": "delivering"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã diễn ra dẫn đến kết quả hiện tại.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Doanh nghiệp A đã giao một vài lô hàng táo tươi đến kho hàng tại Việt Nam.",
+    "core_vocabulary": [
+      {
+        "word": "deliver",
+        "type": "v.",
+        "meaning": "giao hàng"
+      },
+      {
+        "word": "shipment",
+        "type": "n.",
+        "meaning": "lô hàng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0637",
+    "question": "Ms. Trang Anh ______ a new trendline in Google Sheets for the weekly performance report.",
+    "options": {
+      "A": "create",
+      "B": "creates",
+      "C": "creating",
+      "D": "has created"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả một hành động vừa thực hiện xong và để lại kết quả.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Cô Trang Anh đã tạo một đường xu hướng mới trong Google Sheets cho báo cáo hiệu suất hàng tuần.",
+    "core_vocabulary": [
+      {
+        "word": "trendline",
+        "type": "n.",
+        "meaning": "đường xu hướng"
+      },
+      {
+        "word": "weekly performance",
+        "type": "n.",
+        "meaning": "hiệu suất hàng tuần"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0665",
+    "question": "The team ______ the complex project into smaller work packages successfully recently.",
+    "options": {
+      "A": "divides",
+      "B": "divide",
+      "C": "has divided",
+      "D": "dividing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'recently' (gần đây) yêu cầu thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Nhóm nghiên cứu đã chia dự án phức tạp thành các gói công việc nhỏ hơn thành công gần đây.",
+    "core_vocabulary": [
+      {
+        "word": "work package",
+        "type": "n.",
+        "meaning": "gói công việc"
+      },
+      {
+        "word": "complex",
+        "type": "adj.",
+        "meaning": "phức tạp"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0598",
+    "question": "The import volume of fresh produce into Vietnam ______ significantly over the past decade.",
+    "options": {
+      "A": "increases",
+      "B": "increasing",
+      "C": "has increased",
+      "D": "increase"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'over the past decade' (trong thập kỷ qua) đi với thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Khối lượng nhập khẩu nông sản tươi vào Việt Nam đã tăng đáng kể trong thập kỷ qua.",
+    "core_vocabulary": [
+      {
+        "word": "import volume",
+        "type": "n.",
+        "meaning": "khối lượng nhập khẩu"
+      },
+      {
+        "word": "significantly",
+        "type": "adv.",
+        "meaning": "một cách đáng kể"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0597",
+    "question": "Our new data analyst ______ several regression charts to track fuel consumption recently.",
+    "options": {
+      "A": "creating",
+      "B": "creates",
+      "C": "has created",
+      "D": "create"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'recently' (gần đây) là đặc trưng của thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Nhà phân tích dữ liệu mới của chúng tôi đã tạo ra một vài biểu đồ hồi quy để theo dõi mức tiêu thụ nhiên liệu gần đây.",
+    "core_vocabulary": [
+      {
+        "word": "fuel consumption",
+        "type": "n.",
+        "meaning": "mức tiêu thụ nhiên liệu"
+      },
+      {
+        "word": "track",
+        "type": "v.",
+        "meaning": "theo dõi"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0673",
+    "question": "The readership of our weekly supply chain journal ______ by 15 percent since May.",
+    "options": {
+      "A": "grows",
+      "B": "growing",
+      "C": "grow",
+      "D": "has grown"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'since May' yêu cầu thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Lượng độc giả của tạp chí chuỗi cung ứng hàng tuần đã tăng 15% kể từ tháng Năm.",
+    "core_vocabulary": [
+      {
+        "word": "readership",
+        "type": "n.",
+        "meaning": "lượng độc giả"
+      },
+      {
+        "word": "journal",
+        "type": "n.",
+        "meaning": "tạp chí chuyên ngành"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1815",
+    "question": "This time tomorrow, the surgical team ______ a complex heart procedure in the main operating room.",
+    "options": {
+      "A": "operates",
+      "B": "will be operating",
+      "C": "operated",
+      "D": "has operated"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng thì Tương lai tiếp diễn (Future Continuous).",
+    "explanation_grammar": "Tương lai tiếp diễn",
+    "translation": "Vào giờ này ngày mai, đội phẫu thuật sẽ đang thực hiện một thủ thuật tim phức tạp trong phòng mổ chính.",
+    "core_vocabulary": [
+      {
+        "word": "surgical",
+        "type": "adj.",
+        "meaning": "thuộc phẫu thuật"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1836",
+    "question": "While the journalist ______ the famous novelist, a group of fans gathered outside the television studio.",
+    "options": {
+      "A": "interview",
+      "B": "interviewed",
+      "C": "was interviewing",
+      "D": "has interviewed"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra trong quá khứ (đang phỏng vấn) thì hành động khác xảy ra, dùng Quá khứ tiếp diễn (Past Continuous).",
+    "explanation_grammar": "Quá khứ tiếp diễn",
+    "translation": "Trong khi nhà báo đang phỏng vấn tiểu thuyết gia nổi tiếng, một nhóm người hâm mộ đã tụ tập bên ngoài trường quay truyền hình.",
+    "core_vocabulary": [
+      {
+        "word": "novelist",
+        "type": "n.",
+        "meaning": "tiểu thuyết gia"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0575",
+    "question": "When Paxton Enterprises ______ its textile division, several middle managers were laid off.",
+    "options": {
+      "A": "to restructure",
+      "B": "restructures",
+      "C": "was restructuring",
+      "D": "were restructured"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả một hành động đang diễn ra trong quá khứ thì một hành động khác xen vào.",
+    "explanation_grammar": "Thì quá khứ tiếp diễn",
+    "translation": "Khi Tập đoàn Paxton đang tái cơ cấu bộ phận dệt may, một vài quản lý đã bị sa thải.",
+    "core_vocabulary": [
+      {
+        "word": "textile",
+        "type": "n.",
+        "meaning": "dệt may"
+      },
+      {
+        "word": "restructure",
+        "type": "v.",
+        "meaning": "tái cơ cấu"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1890",
+    "question": "This time next month, the archaeological team ______ the site of the ancient temple near the coastline.",
+    "options": {
+      "A": "excavates",
+      "B": "excavated",
+      "C": "will be excavating",
+      "D": "has excavated"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng Tương lai tiếp diễn.",
+    "explanation_grammar": "Tương lai tiếp diễn",
+    "translation": "Vào giờ này tháng tới, đội khảo cổ sẽ đang khai quật địa điểm của ngôi đền cổ gần đường bờ biển.",
+    "core_vocabulary": [
+      {
+        "word": "archaeological",
+        "type": "adj.",
+        "meaning": "thuộc khảo cổ học"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0012",
+    "question": "Depending on your answers to the survey, we ______ you to collect additional information.",
+    "options": {
+      "A": "may call",
+      "B": "are calling",
+      "C": "have been called",
+      "D": "must be calling"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Ngữ cảnh 'Depending on' dự đoán một khả năng có thể diễn ra trong tương lai nhưng không chắc chắn 100%. 'may call' (có thể gọi) biểu thị xác suất hợp lí và sát nghĩa nhất so với các lựa chọn khác.",
+    "explanation_grammar": "May + V-inf, biểu thị khả năng (possibility) ở tương lai/hiện tại.",
+    "translation": "Tùy thuộc vào các câu trả lời của bạn cho cuộc khảo sát, chúng tôi có thể sẽ gọi cho bạn để thu thập thông tin bổ sung.",
+    "core_vocabulary": [
+      {
+        "word": "depending on",
+        "type": "phr.",
+        "meaning": "tùy thuộc vào"
+      },
+      {
+        "word": "survey",
+        "type": "n.",
+        "meaning": "khảo sát"
+      },
+      {
+        "word": "additional",
+        "type": "adj.",
+        "meaning": "thêm, bổ sung"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1832",
+    "question": "Currently, the software engineers ______ the user interface to make it more accessible for elderly users.",
+    "options": {
+      "A": "redesign",
+      "B": "are redesigning",
+      "C": "have redesigned",
+      "D": "was redesigned"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'Currently' chỉ hành động đang xảy ra, dùng Hiện tại tiếp diễn (Present Continuous).",
+    "explanation_grammar": "Hiện tại tiếp diễn",
+    "translation": "Hiện tại, các kỹ sư phần mềm đang thiết kế lại giao diện người dùng để làm cho nó dễ tiếp cận hơn đối với người dùng cao tuổi.",
+    "core_vocabulary": [
+      {
+        "word": "accessible",
+        "type": "adj.",
+        "meaning": "có thể tiếp cận"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1865",
+    "question": "This time tomorrow, the film crew ______ an interview with the Oscar-winning actress in the hotel lobby.",
+    "options": {
+      "A": "records",
+      "B": "recorded",
+      "C": "will be recording",
+      "D": "has recorded"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng Tương lai tiếp diễn.",
+    "explanation_grammar": "Tương lai tiếp diễn",
+    "translation": "Vào giờ này ngày mai, đoàn làm phim sẽ đang ghi hình một cuộc phỏng vấn với nữ diễn viên từng đoạt giải Oscar tại sảnh khách sạn.",
+    "core_vocabulary": [
+      {
+        "word": "film crew",
+        "type": "n.",
+        "meaning": "đoàn làm phim"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1840",
+    "question": "This time next week, the catering staff ______ a gala dinner for over five hundred distinguished guests at the museum.",
+    "options": {
+      "A": "prepares",
+      "B": "prepared",
+      "C": "will be preparing",
+      "D": "has prepared"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng Tương lai tiếp diễn (Future Continuous).",
+    "explanation_grammar": "Tương lai tiếp diễn",
+    "translation": "Giờ này tuần tới, nhân viên phục vụ ăn uống sẽ đang chuẩn bị một bữa tiệc tối trang trọng cho hơn năm trăm khách mời ưu tú tại bảo tàng.",
+    "core_vocabulary": [
+      {
+        "word": "distinguished guest",
+        "type": "n.",
+        "meaning": "khách mời ưu tú/đặc biệt"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0013",
+    "question": "Mr. Volante is working at home tomorrow so he ______ the technical report without any distractions.",
+    "options": {
+      "A": "can finish",
+      "B": "would finish",
+      "C": "finished",
+      "D": "has been finishing"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Từ 'so' đóng vai trò như 'so that' dùng để chỉ mục đích. Mệnh đề đầu là dự định trương lai ('is working... tomorrow'), nên vế sau ta cần Modal verb dùng trong cấu trúc mục đích thời tương lai / hiện tại ('can/will+V').",
+    "explanation_grammar": "Cấu trúc chỉ mục đích: S + V + so (that) + S + can / will / may + V.",
+    "translation": "Ông Volante sẽ làm việc ở nhà vào ngày mai để ông ấy có thể hoàn thành báo cáo kỹ thuật mà không bị xao nhãng.",
+    "core_vocabulary": [
+      {
+        "word": "technical report",
+        "type": "n.",
+        "meaning": "báo cáo kỹ thuật"
+      },
+      {
+        "word": "distraction",
+        "type": "n.",
+        "meaning": "sự xao nhãng, điều gây mất tập trung"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1882",
+    "question": "At this moment, the web developers ______ the encryption protocols to enhance the security of the online banking portal.",
+    "options": {
+      "A": "upgrade",
+      "B": "are upgrading",
+      "C": "have upgraded",
+      "D": "was upgraded"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'At this moment' chỉ hành động đang diễn ra, dùng Hiện tại tiếp diễn.",
+    "explanation_grammar": "Hiện tại tiếp diễn",
+    "translation": "Vào lúc này, các nhà phát triển web đang nâng cấp các giao thức mã hóa để tăng cường bảo mật cho cổng thông tin ngân hàng trực tuyến.",
+    "core_vocabulary": [
+      {
+        "word": "encryption protocol",
+        "type": "n.",
+        "meaning": "giao thức mã hóa"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
     "id": "q0687",
     "question": "The new analytical software ______ the accuracy of our numerical reports recently.",
     "options": {
@@ -13283,6 +12447,258 @@ export const grammarQuestions = [
         "word": "numerical report",
         "type": "n.",
         "meaning": "báo cáo số liệu"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0646",
+    "question": "The market demand for ASUS ROG Strix mainboards ______ significantly during this quarter.",
+    "options": {
+      "A": "rising",
+      "B": "rises",
+      "C": "has risen",
+      "D": "rise"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả một sự thay đổi kéo dài trong suốt quý này.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Nhu cầu thị trường đối với bo mạch chủ ASUS ROG Strix đã tăng đáng kể trong quý này.",
+    "core_vocabulary": [
+      {
+        "word": "demand",
+        "type": "n.",
+        "meaning": "nhu cầu"
+      },
+      {
+        "word": "significantly",
+        "type": "adv.",
+        "meaning": "một cách đáng kể"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0652",
+    "question": "The national customs department ______ the new import regulations for electronic goods recently.",
+    "options": {
+      "A": "announces",
+      "B": "announce",
+      "C": "has announced",
+      "D": "announcing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'recently' yêu cầu thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Cục hải quan quốc gia đã công bố quy định nhập khẩu mới cho các mặt hàng điện tử gần đây.",
+    "core_vocabulary": [
+      {
+        "word": "regulation",
+        "type": "n.",
+        "meaning": "quy định"
+      },
+      {
+        "word": "electronic goods",
+        "type": "n.",
+        "meaning": "hàng điện tử"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0666",
+    "question": "Our logistics team ______ multiple regression charts for the monthly performance report.",
+    "options": {
+      "A": "has generated",
+      "B": "generating",
+      "C": "generate",
+      "D": "generates"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã thực hiện và có kết quả cho báo cáo hiện tại.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Đội ngũ hậu cần của chúng tôi đã tạo ra nhiều biểu đồ hồi quy cho báo cáo hiệu suất hàng tháng.",
+    "core_vocabulary": [
+      {
+        "word": "multiple",
+        "type": "adj.",
+        "meaning": "nhiều/đa dạng"
+      },
+      {
+        "word": "performance report",
+        "type": "n.",
+        "meaning": "báo cáo hiệu suất"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0643",
+    "question": "We ______ several regression charts to analyze the international delivery times effectively.",
+    "options": {
+      "A": "have generated",
+      "B": "generating",
+      "C": "generated",
+      "D": "generate"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả hành động đã làm và có kết quả giúp ích cho phân tích hiện tại.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Chúng tôi đã tạo ra một vài biểu đồ hồi quy để phân tích thời gian giao hàng quốc tế một cách hiệu quả.",
+    "core_vocabulary": [
+      {
+        "word": "generate",
+        "type": "v.",
+        "meaning": "tạo ra"
+      },
+      {
+        "word": "effectively",
+        "type": "adv.",
+        "meaning": "một cách hiệu quả"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0628",
+    "question": "The shipping company ______ its delivery times by optimizing the main transportation routes.",
+    "options": {
+      "A": "reduces",
+      "B": "reduce",
+      "C": "has reduced",
+      "D": "reducing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả kết quả của việc tối ưu hóa tính đến nay.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Công ty vận chuyển đã giảm thời gian giao hàng bằng cách tối ưu hóa các tuyến vận tải chính.",
+    "core_vocabulary": [
+      {
+        "word": "optimize",
+        "type": "v.",
+        "meaning": "tối ưu hóa"
+      },
+      {
+        "word": "delivery time",
+        "type": "n.",
+        "meaning": "thời gian giao hàng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0620",
+    "question": "The new analyst ______ her skills in numerical mathematical methods significantly this year.",
+    "options": {
+      "A": "improves",
+      "B": "improving",
+      "C": "improve",
+      "D": "has improved"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Thì hiện tại hoàn thành diễn tả kinh nghiệm hoặc sự thay đổi trong khoảng thời gian bao gồm cả hiện tại (this year).",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Nhà phân tích mới đã cải thiện đáng kể các kỹ năng của mình trong các phương pháp toán học số học trong năm nay.",
+    "core_vocabulary": [
+      {
+        "word": "numerical method",
+        "type": "n.",
+        "meaning": "phương pháp số"
+      },
+      {
+        "word": "significantly",
+        "type": "adv.",
+        "meaning": "một cách đáng kể"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0025",
+    "question": "So far, the Grantley store ______ 20 percent more mobile phones than it did last year.",
+    "options": {
+      "A": "are selling",
+      "B": "will sell",
+      "C": "was sold",
+      "D": "has sold"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cụm từ 'So far' (Cho đến nay) yêu cầu sử dụng thì Hiện tại hoàn thành. Chủ động 'cửa hàng đã bán' (has sold).",
+    "explanation_grammar": "Dấu hiệu nhận biết thì Hiện tại hoàn thành: so far, up to now, lately, recently.",
+    "translation": "Cho đến nay, cửa hàng Grantley đã bán được nhiều điện thoại di động hơn 20 phần trăm so với năm ngoái.",
+    "core_vocabulary": [
+      {
+        "word": "so far",
+        "type": "adv.",
+        "meaning": "cho đến nay"
+      },
+      {
+        "word": "mobile phone",
+        "type": "n.",
+        "meaning": "điện thoại di động"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0600",
+    "question": "We ______ the Newton interpolation method to solve these complex numerical examples efficiently.",
+    "options": {
+      "A": "apply",
+      "B": "applies",
+      "C": "applying",
+      "D": "have applied"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả một hành động đã thực hiện và để lại kết quả hoặc kinh nghiệm ở hiện tại.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Chúng tôi đã áp dụng phương pháp nội suy Newton để giải các ví dụ số phức tạp này một cách hiệu quả.",
+    "core_vocabulary": [
+      {
+        "word": "interpolation",
+        "type": "n.",
+        "meaning": "sự nội suy"
+      },
+      {
+        "word": "efficiently",
+        "type": "adv.",
+        "meaning": "một cách hiệu quả"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0613",
+    "question": "The readership of our monthly supply chain magazine ______ steadily since last January.",
+    "options": {
+      "A": "has grown",
+      "B": "grows",
+      "C": "growing",
+      "D": "grow"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'since last January' yêu cầu thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Lượng độc giả của tạp chí chuỗi cung ứng hàng tháng của chúng tôi đã tăng trưởng đều đặn kể từ tháng Giêng năm ngoái.",
+    "core_vocabulary": [
+      {
+        "word": "steadily",
+        "type": "adv.",
+        "meaning": "một cách đều đặn"
+      },
+      {
+        "word": "growth",
+        "type": "n.",
+        "meaning": "sự tăng trưởng"
       }
     ],
     "difficulty": "hard"
@@ -13316,259 +12732,75 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q0697",
-    "question": "The new delivery route ______ shipping costs significantly since its implementation.",
+    "id": "q1907",
+    "question": "At the moment, the cybersecurity experts ______ the company's internal database to patch a vulnerability in the software.",
     "options": {
-      "A": "reducing",
-      "B": "has reduced",
-      "C": "reduce",
-      "D": "reduces"
+      "A": "audit",
+      "B": "are auditing",
+      "C": "have audited",
+      "D": "was audited"
     },
     "correct_answer": "B",
     "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'since' yêu cầu thì hiện tại hoàn thành.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Tuyến đường giao hàng mới đã giảm đáng kể chi phí vận chuyển kể từ khi triển khai.",
+    "explanation_reason": "Dấu hiệu 'At the moment' chỉ hành động đang diễn ra, dùng Hiện tại tiếp diễn.",
+    "explanation_grammar": "Hiện tại tiếp diễn",
+    "translation": "Hiện tại, các chuyên gia an ninh mạng đang kiểm tra cơ sở dữ liệu nội bộ của công ty để vá một lỗ hổng trong phần mềm.",
     "core_vocabulary": [
       {
-        "word": "implementation",
+        "word": "audit",
+        "type": "v.",
+        "meaning": "kiểm toán/kiểm tra"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0571",
+    "question": "The Tyneside Recreation Department ______ suggestions for new programs until the end of this month.",
+    "options": {
+      "A": "will be accepting",
+      "B": "accepting",
+      "C": "to accept",
+      "D": "has accepted"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả hành động sẽ đang diễn ra liên tục đến một thời điểm trong tương lai.",
+    "explanation_grammar": "Thì tương lai tiếp diễn",
+    "translation": "Bộ phận Giải trí Tyneside sẽ tiếp nhận các gợi ý cho các chương trình mới cho đến cuối tháng này.",
+    "core_vocabulary": [
+      {
+        "word": "recreation",
         "type": "n.",
-        "meaning": "sự triển khai"
+        "meaning": "sự giải trí"
       },
       {
-        "word": "shipping cost",
+        "word": "suggestion",
         "type": "n.",
-        "meaning": "chi phí vận chuyển"
+        "meaning": "sự gợi ý"
       }
     ],
     "difficulty": "hard"
   },
   {
-    "id": "q1810",
-    "question": "Yesterday, the gallery owner ______ the collection of modern sculptures for the upcoming exhibition.",
+    "id": "q1915",
+    "question": "This time tomorrow, the surgical interns ______ a live demonstration of a robotic-assisted bypass surgery.",
     "options": {
-      "A": "curated",
-      "B": "will curate",
-      "C": "was curating",
-      "D": "curates"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'Yesterday' chỉ thời gian xác định trong quá khứ, dùng thì Quá khứ đơn (Past Simple).",
-    "explanation_grammar": "Quá khứ đơn",
-    "translation": "Hôm qua, chủ phòng trưng bày đã tổ chức bộ sưu tập các tác phẩm điêu khắc hiện đại cho triển lãm sắp tới.",
-    "core_vocabulary": [
-      {
-        "word": "curate",
-        "type": "v.",
-        "meaning": "phụ trách/tổ chức (triển lãm)"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1806",
-    "question": "Dr. Aris ______ the medical records every morning before starting the patient consultations.",
-    "options": {
-      "A": "reviewing",
-      "B": "reviews",
-      "C": "is reviewed",
-      "D": "has reviewed"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'every morning' chỉ thói quen hiện tại, dùng thì Hiện tại đơn (Present Simple).",
-    "explanation_grammar": "Hiện tại đơn",
-    "translation": "Bác sĩ Aris kiểm tra các hồ sơ y tế mỗi buổi sáng trước khi bắt đầu tư vấn cho bệnh nhân.",
-    "core_vocabulary": [
-      {
-        "word": "consultation",
-        "type": "n.",
-        "meaning": "sự tư vấn/thăm khám"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1819",
-    "question": "Daily breakfast ______ to all hotel guests in the dining hall from 6:00 AM to 10:00 AM.",
-    "options": {
-      "A": "is serving",
-      "B": "served",
-      "C": "is served",
-      "D": "serves"
+      "A": "observe",
+      "B": "observed",
+      "C": "will be observing",
+      "D": "has observed"
     },
     "correct_answer": "C",
     "grammar_type": "12 thì",
-    "explanation_reason": "Sự thật hiển nhiên/lịch trình ở dạng bị động, dùng Hiện tại đơn bị động.",
-    "explanation_grammar": "Hiện tại đơn bị động",
-    "translation": "Bữa sáng hàng ngày được phục vụ cho tất cả khách lưu trú tại sảnh ăn từ 6:00 sáng đến 10:00 sáng.",
-    "core_vocabulary": [
-      {
-        "word": "dining hall",
-        "type": "n.",
-        "meaning": "sảnh ăn"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1820",
-    "question": "The prestigious award ______ to the young novelist during the gala ceremony last night.",
-    "options": {
-      "A": "awards",
-      "B": "was awarding",
-      "C": "awarded",
-      "D": "was awarded"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
-    "explanation_grammar": "Quá khứ đơn bị động",
-    "translation": "Giải thưởng danh giá đã được trao cho tiểu thuyết gia trẻ tuổi trong buổi lễ gala tối qua.",
-    "core_vocabulary": [
-      {
-        "word": "prestigious",
-        "type": "adj.",
-        "meaning": "danh giá/uy tín"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1807",
-    "question": "Currently, the legal team ______ a new contract for the software licensing agreement.",
-    "options": {
-      "A": "has drafted",
-      "B": "was drafted",
-      "C": "drafts",
-      "D": "is drafting"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'Currently' chỉ hành động đang xảy ra, dùng thì Hiện tại tiếp diễn (Present Continuous).",
-    "explanation_grammar": "Hiện tại tiếp diễn",
-    "translation": "Hiện tại, nhóm pháp lý đang soạn thảo một hợp đồng mới cho thỏa thuận cấp phép phần mềm.",
-    "core_vocabulary": [
-      {
-        "word": "draft",
-        "type": "v.",
-        "meaning": "soạn thảo"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1814",
-    "question": "In the upcoming semester, Professor Kimura ______ a series of lectures on ancient philosophy.",
-    "options": {
-      "A": "will present",
-      "B": "has presented",
-      "C": "presents",
-      "D": "presented"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'In the upcoming semester' chỉ tương lai, dùng thì Tương lai đơn (Future Simple).",
-    "explanation_grammar": "Tương lai đơn",
-    "translation": "Trong học kỳ tới, Giáo sư Kimura sẽ trình bày một loạt bài giảng về triết học cổ đại.",
-    "core_vocabulary": [
-      {
-        "word": "philosophy",
-        "type": "n.",
-        "meaning": "triết học"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1824",
-    "question": "All patient data ______ on the hospital's secure cloud server starting from next month.",
-    "options": {
-      "A": "store",
-      "B": "storing",
-      "C": "will be stored",
-      "D": "will store"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động trong tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
-    "explanation_grammar": "Tương lai đơn bị động",
-    "translation": "Tất cả dữ liệu bệnh nhân sẽ được lưu trữ trên máy chủ đám mây bảo mật của bệnh viện bắt đầu từ tháng tới.",
-    "core_vocabulary": [
-      {
-        "word": "secure",
-        "type": "adj.",
-        "meaning": "an toàn/bảo mật"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1811",
-    "question": "While the students ______ their final exams, the professor monitored the room for any disturbances.",
-    "options": {
-      "A": "have taken",
-      "B": "were taking",
-      "C": "take",
-      "D": "took"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra trong quá khứ (đang làm bài) thì hành động khác xảy ra, dùng Quá khứ tiếp diễn (Past Continuous).",
-    "explanation_grammar": "Quá khứ tiếp diễn",
-    "translation": "Trong khi các sinh viên đang làm bài kiểm tra cuối kỳ, giáo sư đã theo dõi căn phòng để tránh bất kỳ sự xáo trộn nào.",
-    "core_vocabulary": [
-      {
-        "word": "disturbance",
-        "type": "n.",
-        "meaning": "sự xáo trộn/làm phiền"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1815",
-    "question": "This time tomorrow, the surgical team ______ a complex heart procedure in the main operating room.",
-    "options": {
-      "A": "operates",
-      "B": "will be operating",
-      "C": "operated",
-      "D": "has operated"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng thì Tương lai tiếp diễn (Future Continuous).",
+    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng Tương lai tiếp diễn.",
     "explanation_grammar": "Tương lai tiếp diễn",
-    "translation": "Vào giờ này ngày mai, đội phẫu thuật sẽ đang thực hiện một thủ thuật tim phức tạp trong phòng mổ chính.",
+    "translation": "Giờ này ngày mai, các thực tập sinh phẫu thuật sẽ đang quan sát một buổi trình diễn trực tiếp về phẫu thuật bắc cầu có sự hỗ trợ của robot.",
     "core_vocabulary": [
       {
-        "word": "surgical",
-        "type": "adj.",
-        "meaning": "thuộc phẫu thuật"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1818",
-    "question": "All prescription medications ______ exactly as directed by the attending physician.",
-    "options": {
-      "A": "must be taken",
-      "B": "must take",
-      "C": "must be taking",
-      "D": "must to take"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
-    "explanation_grammar": "Bị động (Passive Voice)",
-    "translation": "Tất cả các loại thuốc kê đơn phải được dùng chính xác theo chỉ dẫn của bác sĩ điều trị.",
-    "core_vocabulary": [
-      {
-        "word": "prescription",
+        "word": "intern",
         "type": "n.",
-        "meaning": "đơn thuốc"
+        "meaning": "thực tập sinh"
       }
     ],
     "difficulty": "hard"
@@ -13592,1156 +12824,6 @@ export const grammarQuestions = [
         "word": "rehearse",
         "type": "v.",
         "meaning": "tập luyện"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1821",
-    "question": "If the client ______ the legal agreement today, the project can officially begin tomorrow.",
-    "options": {
-      "A": "signed",
-      "B": "signs",
-      "C": "will sign",
-      "D": "signing"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 1 (nói về sự việc có thể xảy ra), vế If dùng Hiện tại đơn.",
-    "explanation_grammar": "Câu điều kiện loại 1",
-    "translation": "Nếu khách hàng ký hợp đồng pháp lý hôm nay, dự án có thể chính thức bắt đầu vào ngày mai.",
-    "core_vocabulary": [
-      {
-        "word": "agreement",
-        "type": "n.",
-        "meaning": "hợp đồng/thỏa thuận"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1828",
-    "question": "The mobile application ______ by the developers for the past few weeks to fix the minor bugs.",
-    "options": {
-      "A": "updated",
-      "B": "was updating",
-      "C": "updates",
-      "D": "has been being updated"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại ở dạng bị động, dùng Hiện tại hoàn thành tiếp diễn bị động (ít dùng nhưng vẫn có cấu trúc has been being V3).",
-    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn bị động",
-    "translation": "Ứng dụng di động đã và đang được cập nhật bởi các nhà phát triển trong vài tuần qua để sửa các lỗi nhỏ.",
-    "core_vocabulary": [
-      {
-        "word": "developer",
-        "type": "n.",
-        "meaning": "nhà phát triển"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1825",
-    "question": "The historic mural in the city center is currently ______ by a team of professional art restorers.",
-    "options": {
-      "A": "restored",
-      "B": "being restored",
-      "C": "to restore",
-      "D": "restoring"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động (am/is/are + being + V3/ed).",
-    "explanation_grammar": "Hiện tại tiếp diễn bị động",
-    "translation": "Bức tranh tường lịch sử ở trung tâm thành phố hiện đang được phục hồi bởi một nhóm các chuyên gia phục chế nghệ thuật.",
-    "core_vocabulary": [
-      {
-        "word": "mural",
-        "type": "n.",
-        "meaning": "tranh tường"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1808",
-    "question": "Ms. Sterling ______ as the lead violinist for the symphony orchestra since they moved to the new theater.",
-    "options": {
-      "A": "has performed",
-      "B": "had performed",
-      "C": "performs",
-      "D": "is performing"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'since' chỉ hành động bắt đầu trong quá khứ và kéo dài đến hiện tại, dùng thì Hiện tại hoàn thành (Present Perfect).",
-    "explanation_grammar": "Hiện tại hoàn thành",
-    "translation": "Cô Sterling đã biểu diễn với tư cách là nghệ sĩ vĩ cầm chính cho dàn nhạc giao hưởng kể từ khi họ chuyển đến nhà hát mới.",
-    "core_vocabulary": [
-      {
-        "word": "symphony",
-        "type": "n.",
-        "meaning": "dàn nhạc giao hưởng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1812",
-    "question": "By the time the movie started, the audience ______ all the popcorn they purchased at the counter.",
-    "options": {
-      "A": "finished",
-      "B": "have finished",
-      "C": "had finished",
-      "D": "are finishing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng thì Quá khứ hoàn thành (Past Perfect).",
-    "explanation_grammar": "Quá khứ hoàn thành",
-    "translation": "Vào thời điểm bộ phim bắt đầu, khán giả đã ăn hết số bắp rang bơ mà họ đã mua tại quầy.",
-    "core_vocabulary": [
-      {
-        "word": "purchase",
-        "type": "v.",
-        "meaning": "mua"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1822",
-    "question": "Mr. Nakamura would accept the promotion if the new position ______ based in the London office.",
-    "options": {
-      "A": "will be",
-      "B": "has been",
-      "C": "were",
-      "D": "is"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 2 (giả định không có thật ở hiện tại), vế If dùng 'were' cho mọi ngôi.",
-    "explanation_grammar": "Câu điều kiện loại 2",
-    "translation": "Ông Nakamura sẽ chấp nhận việc thăng chức nếu vị trí mới làm việc tại văn phòng London.",
-    "core_vocabulary": [
-      {
-        "word": "promotion",
-        "type": "n.",
-        "meaning": "sự thăng tiến"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1817",
-    "question": "By next October, the environmentalists ______ the coral reefs in this area for exactly ten years.",
-    "options": {
-      "A": "are studying",
-      "B": "study",
-      "C": "will study",
-      "D": "will have been studying"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng thì Tương lai hoàn thành tiếp diễn (Future Perfect Continuous).",
-    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
-    "translation": "Đến tháng 10 tới, các nhà môi trường sẽ đang nghiên cứu các rạn san hô ở khu vực này được tròn mười năm.",
-    "core_vocabulary": [
-      {
-        "word": "coral reef",
-        "type": "n.",
-        "meaning": "rạn san hô"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1826",
-    "question": "Unless the lead singer recovers from her throat infection, the concert ______.",
-    "options": {
-      "A": "postponed",
-      "B": "postpones",
-      "C": "is postponing",
-      "D": "will be postponed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc 'Unless' tương đương 'If not', vế chính dùng Tương lai đơn bị động.",
-    "explanation_grammar": "Câu điều kiện loại 1 (Bị động)",
-    "translation": "Trừ khi ca sĩ chính hồi phục sau đợt nhiễm trùng họng, buổi hòa nhạc sẽ bị trì hoãn.",
-    "core_vocabulary": [
-      {
-        "word": "postpone",
-        "type": "v.",
-        "meaning": "trì hoãn"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1830",
-    "question": "By the time the chef arrives, the kitchen assistants ______ the ingredients for four hours.",
-    "options": {
-      "A": "prepare",
-      "B": "will have been preparing",
-      "C": "have prepared",
-      "D": "is preparing"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng thì Tương lai hoàn thành tiếp diễn.",
-    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
-    "translation": "Vào thời điểm đầu bếp đến, các trợ lý bếp sẽ đang chuẩn bị nguyên liệu được bốn giờ đồng hồ.",
-    "core_vocabulary": [
-      {
-        "word": "ingredient",
-        "type": "n.",
-        "meaning": "nguyên liệu"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1816",
-    "question": "By the end of this decade, the university ______ three new research laboratories on campus.",
-    "options": {
-      "A": "will complete",
-      "B": "is completing",
-      "C": "will have completed",
-      "D": "completes"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động sẽ hoàn thành trước một thời điểm trong tương lai, dùng thì Tương lai hoàn thành (Future Perfect).",
-    "explanation_grammar": "Tương lai hoàn thành",
-    "translation": "Vào cuối thập kỷ này, trường đại học sẽ hoàn thành ba phòng thí nghiệm nghiên cứu mới trong khuôn viên trường.",
-    "core_vocabulary": [
-      {
-        "word": "decade",
-        "type": "n.",
-        "meaning": "thập kỷ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1829",
-    "question": "If I ______ the CEO of this tech company, I would invest more in artificial intelligence research.",
-    "options": {
-      "A": "were",
-      "B": "had been",
-      "C": "am",
-      "D": "will be"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 2, giả định không có thật ở hiện tại, vế If dùng 'were'.",
-    "explanation_grammar": "Câu điều kiện loại 2",
-    "translation": "Nếu tôi là CEO của công ty công nghệ này, tôi sẽ đầu tư nhiều hơn vào nghiên cứu trí tuệ nhân tạo.",
-    "core_vocabulary": [
-      {
-        "word": "invest",
-        "type": "v.",
-        "meaning": "đầu tư"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1823",
-    "question": "If the IT department ______ the server vulnerability sooner, the data breach wouldn't have occurred.",
-    "options": {
-      "A": "has identified",
-      "B": "had identified",
-      "C": "identifies",
-      "D": "identified"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 3 (giả định trái ngược với quá khứ), vế If dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Câu điều kiện loại 3",
-    "translation": "Nếu bộ phận IT xác định được lỗ hổng máy chủ sớm hơn, việc vi phạm dữ liệu đã không xảy ra.",
-    "core_vocabulary": [
-      {
-        "word": "vulnerability",
-        "type": "n.",
-        "meaning": "lỗ hổng/điểm yếu"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1827",
-    "question": "Mr. Henderson ______ several different diet plans before he finally found one that improved his health.",
-    "options": {
-      "A": "had tried",
-      "B": "tries",
-      "C": "is trying",
-      "D": "will try"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động xảy ra trước một hành động khác trong quá khứ (tìm thấy), dùng thì Quá khứ hoàn thành.",
-    "explanation_grammar": "Quá khứ hoàn thành",
-    "translation": "Ông Henderson đã thử vài chế độ ăn kiêng khác nhau trước khi cuối cùng tìm thấy một chế độ giúp cải thiện sức khỏe của mình.",
-    "core_vocabulary": [
-      {
-        "word": "diet plan",
-        "type": "n.",
-        "meaning": "chế độ ăn kiêng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1809",
-    "question": "The research scientists ______ on the vaccine trial for months before the first successful result was recorded.",
-    "options": {
-      "A": "has been working",
-      "B": "works",
-      "C": "had been working",
-      "D": "is working"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động xảy ra liên tục trước một mốc thời gian trong quá khứ, dùng thì Quá khứ hoàn thành tiếp diễn (Past Perfect Continuous).",
-    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
-    "translation": "Các nhà khoa học nghiên cứu đã đang làm việc thử nghiệm vắc-xin trong nhiều tháng trước khi kết quả thành công đầu tiên được ghi nhận.",
-    "core_vocabulary": [
-      {
-        "word": "vaccine trial",
-        "type": "n.",
-        "meaning": "thử nghiệm vắc-xin"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1839",
-    "question": "In the next quarterly meeting, the CEO ______ the winners of the Excellence in Innovation award.",
-    "options": {
-      "A": "announces",
-      "B": "will announce",
-      "C": "announced",
-      "D": "has announced"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'In the next quarterly meeting' chỉ tương lai, dùng Tương lai đơn (Future Simple).",
-    "explanation_grammar": "Tương lai đơn",
-    "translation": "Trong cuộc họp hàng quý tới, Giám đốc điều hành sẽ công bố những người chiến thắng giải thưởng Xuất sắc trong Đổi mới.",
-    "core_vocabulary": [
-      {
-        "word": "innovation",
-        "type": "n.",
-        "meaning": "sự đổi mới"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1835",
-    "question": "Last summer, the regional tourism board ______ a new campaign to attract more international visitors to the historic district.",
-    "options": {
-      "A": "launched",
-      "B": "launches",
-      "C": "will launch",
-      "D": "was launching"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'Last summer' chỉ thời gian xác định trong quá khứ, dùng Quá khứ đơn (Past Simple).",
-    "explanation_grammar": "Quá khứ đơn",
-    "translation": "Mùa hè năm ngoái, ban du lịch khu vực đã khởi xướng một chiến dịch mới để thu hút thêm nhiều khách du lịch quốc tế đến khu di tích lịch sử.",
-    "core_vocabulary": [
-      {
-        "word": "launch",
-        "type": "v.",
-        "meaning": "khởi xướng/phát động"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1831",
-    "question": "Professor Larsson ______ the course syllabus at the beginning of every semester to include the latest research findings.",
-    "options": {
-      "A": "updates",
-      "B": "updating",
-      "C": "is updated",
-      "D": "has updated"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'every semester' chỉ thói quen, dùng thì Hiện tại đơn (Present Simple).",
-    "explanation_grammar": "Hiện tại đơn",
-    "translation": "Giáo sư Larsson cập nhật đề cương khóa học vào đầu mỗi học kỳ để bao gồm những kết quả nghiên cứu mới nhất.",
-    "core_vocabulary": [
-      {
-        "word": "syllabus",
-        "type": "n.",
-        "meaning": "đề cương khóa học"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1836",
-    "question": "While the journalist ______ the famous novelist, a group of fans gathered outside the television studio.",
-    "options": {
-      "A": "interview",
-      "B": "interviewed",
-      "C": "was interviewing",
-      "D": "has interviewed"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra trong quá khứ (đang phỏng vấn) thì hành động khác xảy ra, dùng Quá khứ tiếp diễn (Past Continuous).",
-    "explanation_grammar": "Quá khứ tiếp diễn",
-    "translation": "Trong khi nhà báo đang phỏng vấn tiểu thuyết gia nổi tiếng, một nhóm người hâm mộ đã tụ tập bên ngoài trường quay truyền hình.",
-    "core_vocabulary": [
-      {
-        "word": "novelist",
-        "type": "n.",
-        "meaning": "tiểu thuyết gia"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1832",
-    "question": "Currently, the software engineers ______ the user interface to make it more accessible for elderly users.",
-    "options": {
-      "A": "redesign",
-      "B": "are redesigning",
-      "C": "have redesigned",
-      "D": "was redesigned"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'Currently' chỉ hành động đang xảy ra, dùng Hiện tại tiếp diễn (Present Continuous).",
-    "explanation_grammar": "Hiện tại tiếp diễn",
-    "translation": "Hiện tại, các kỹ sư phần mềm đang thiết kế lại giao diện người dùng để làm cho nó dễ tiếp cận hơn đối với người dùng cao tuổi.",
-    "core_vocabulary": [
-      {
-        "word": "accessible",
-        "type": "adj.",
-        "meaning": "có thể tiếp cận"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1845",
-    "question": "The museum's new modern art wing ______ by a famous Italian architect and completed earlier this year.",
-    "options": {
-      "A": "designs",
-      "B": "was designing",
-      "C": "was designed",
-      "D": "designed"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sự việc trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
-    "explanation_grammar": "Quá khứ đơn bị động",
-    "translation": "Cánh nhà triển lãm nghệ thuật hiện đại mới của bảo tàng được thiết kế bởi một kiến trúc sư nổi tiếng người Ý và hoàn thành vào đầu năm nay.",
-    "core_vocabulary": [
-      {
-        "word": "architect",
-        "type": "n.",
-        "meaning": "kiến trúc sư"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1840",
-    "question": "This time next week, the catering staff ______ a gala dinner for over five hundred distinguished guests at the museum.",
-    "options": {
-      "A": "prepares",
-      "B": "prepared",
-      "C": "will be preparing",
-      "D": "has prepared"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng Tương lai tiếp diễn (Future Continuous).",
-    "explanation_grammar": "Tương lai tiếp diễn",
-    "translation": "Giờ này tuần tới, nhân viên phục vụ ăn uống sẽ đang chuẩn bị một bữa tiệc tối trang trọng cho hơn năm trăm khách mời ưu tú tại bảo tàng.",
-    "core_vocabulary": [
-      {
-        "word": "distinguished guest",
-        "type": "n.",
-        "meaning": "khách mời ưu tú/đặc biệt"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1843",
-    "question": "The final version of the lease agreement must ______ by both parties before the office keys are handed over.",
-    "options": {
-      "A": "sign",
-      "B": "be signed",
-      "C": "signing",
-      "D": "to sign"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
-    "explanation_grammar": "Bị động",
-    "translation": "Phiên bản cuối cùng của thỏa thuận thuê nhà phải được ký kết bởi cả hai bên trước khi bàn giao chìa khóa văn phòng.",
-    "core_vocabulary": [
-      {
-        "word": "lease agreement",
-        "type": "n.",
-        "meaning": "hợp đồng thuê nhà"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1850",
-    "question": "New scholarship opportunities ______ on the university's official portal starting next academic year.",
-    "options": {
-      "A": "announce",
-      "B": "announcing",
-      "C": "will be announced",
-      "D": "will announce"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sự việc trong tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
-    "explanation_grammar": "Tương lai đơn bị động",
-    "translation": "Các cơ hội học bổng mới sẽ được công bố trên cổng thông tin chính thức của trường đại học bắt đầu từ năm học tới.",
-    "core_vocabulary": [
-      {
-        "word": "scholarship",
-        "type": "n.",
-        "meaning": "học bổng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1844",
-    "question": "Daily news updates ______ to subscribers' mobile devices every morning at 7:00 AM via the official app.",
-    "options": {
-      "A": "deliver",
-      "B": "is delivering",
-      "C": "are delivered",
-      "D": "delivered"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động lặp đi lặp lại ở dạng bị động, dùng Hiện tại đơn bị động.",
-    "explanation_grammar": "Hiện tại đơn bị động",
-    "translation": "Các cập nhật tin tức hàng ngày được chuyển đến thiết bị di động của người đăng ký vào mỗi buổi sáng lúc 7:00 sáng thông qua ứng dụng chính thức.",
-    "core_vocabulary": [
-      {
-        "word": "subscriber",
-        "type": "n.",
-        "meaning": "người đăng ký"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1846",
-    "question": "If the marketing agency ______ the deadline today, they will receive a significant bonus for their hard work.",
-    "options": {
-      "A": "meets",
-      "B": "met",
-      "C": "will meet",
-      "D": "meeting"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 1, vế If dùng Hiện tại đơn.",
-    "explanation_grammar": "Câu điều kiện loại 1",
-    "translation": "Nếu đại lý tiếp thị đạt đúng thời hạn ngày hôm nay, họ sẽ nhận được một khoản tiền thưởng đáng kể cho sự làm việc chăm chỉ của mình.",
-    "core_vocabulary": [
-      {
-        "word": "meet the deadline",
-        "type": "phr.",
-        "meaning": "đáp ứng đúng thời hạn"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1833",
-    "question": "Ms. Zhao ______ as the principal dancer for the City Ballet since she graduated from the national academy.",
-    "options": {
-      "A": "is dancing",
-      "B": "dances",
-      "C": "has danced",
-      "D": "had danced"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'since' dùng với thì Hiện tại hoàn thành (Present Perfect).",
-    "explanation_grammar": "Hiện tại hoàn thành",
-    "translation": "Cô Zhao đã khiêu vũ với tư cách là vũ công chính cho City Ballet kể từ khi cô tốt nghiệp học viện quốc gia.",
-    "core_vocabulary": [
-      {
-        "word": "principal dancer",
-        "type": "n.",
-        "meaning": "vũ công chính"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1851",
-    "question": "The local theater group ______ the new musical for three months and is finally ready for opening night.",
-    "options": {
-      "A": "rehearses",
-      "B": "is rehearsing",
-      "C": "has been rehearsing",
-      "D": "had been rehearsing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động bắt đầu trong quá khứ và kéo dài liên tục đến hiện tại, dùng Hiện tại hoàn thành tiếp diễn.",
-    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn",
-    "translation": "Nhóm kịch địa phương đã và đang tập luyện vở nhạc kịch mới trong ba tháng và cuối cùng đã sẵn sàng cho đêm khai mạc.",
-    "core_vocabulary": [
-      {
-        "word": "rehearse",
-        "type": "v.",
-        "meaning": "tập luyện"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1853",
-    "question": "The company's mobile application ______ more than one million times since its release on the App Store.",
-    "options": {
-      "A": "downloads",
-      "B": "is downloading",
-      "C": "has been downloaded",
-      "D": "was downloaded"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại ở dạng bị động, dùng Hiện tại hoàn thành bị động.",
-    "explanation_grammar": "Hiện tại hoàn thành bị động",
-    "translation": "Ứng dụng di động của công ty đã được tải xuống hơn một triệu lần kể từ khi phát hành trên App Store.",
-    "core_vocabulary": [
-      {
-        "word": "release",
-        "type": "v./n.",
-        "meaning": "phát hành"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1849",
-    "question": "The endangered species habitat in the national park is currently ______ by a team of dedicated conservationists.",
-    "options": {
-      "A": "protecting",
-      "B": "protected",
-      "C": "being protected",
-      "D": "to protect"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động.",
-    "explanation_grammar": "Hiện tại tiếp diễn bị động",
-    "translation": "Môi trường sống của các loài có nguy cơ tuyệt chủng trong vườn quốc gia hiện đang được bảo vệ bởi một nhóm các nhà bảo tồn tận tụy.",
-    "core_vocabulary": [
-      {
-        "word": "endangered species",
-        "type": "n.",
-        "meaning": "loài có nguy cơ tuyệt chủng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1841",
-    "question": "By the end of this month, the cybersecurity team ______ the new firewall across all the hospital’s internal servers.",
-    "options": {
-      "A": "installs",
-      "B": "will install",
-      "C": "is installing",
-      "D": "will have installed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động sẽ hoàn thành trước một mốc thời gian trong tương lai, dùng Tương lai hoàn thành (Future Perfect).",
-    "explanation_grammar": "Tương lai hoàn thành",
-    "translation": "Vào cuối tháng này, nhóm an ninh mạng sẽ hoàn thành việc cài đặt tường lửa mới trên tất cả các máy chủ nội bộ của bệnh viện.",
-    "core_vocabulary": [
-      {
-        "word": "cybersecurity",
-        "type": "n.",
-        "meaning": "an ninh mạng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1848",
-    "question": "If the lead surgeon ______ the internal bleeding sooner, the patient would have recovered much faster.",
-    "options": {
-      "A": "detects",
-      "B": "detected",
-      "C": "has detected",
-      "D": "had detected"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 3, giả định trái ngược quá khứ, vế If dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Câu điều kiện loại 3",
-    "translation": "Nếu bác sĩ phẫu thuật chính phát hiện ra tình trạng chảy máu trong sớm hơn, bệnh nhân sẽ hồi phục nhanh hơn nhiều.",
-    "core_vocabulary": [
-      {
-        "word": "detect",
-        "type": "v.",
-        "meaning": "phát hiện"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1847",
-    "question": "Mr. Silva would purchase the premium software subscription if the tech department ______ a larger budget this year.",
-    "options": {
-      "A": "has",
-      "B": "had",
-      "C": "will have",
-      "D": "is having"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 2, giả định không có thật ở hiện tại, vế If dùng Quá khứ đơn.",
-    "explanation_grammar": "Câu điều kiện loại 2",
-    "translation": "Ông Silva sẽ mua gói phần mềm cao cấp nếu bộ phận công nghệ có ngân sách lớn hơn trong năm nay.",
-    "core_vocabulary": [
-      {
-        "word": "subscription",
-        "type": "n.",
-        "meaning": "sự đăng ký/thuê bao"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1842",
-    "question": "By next graduation, Professor Nguyen ______ at this university for exactly twenty-five years.",
-    "options": {
-      "A": "teaches",
-      "B": "will teach",
-      "C": "is teaching",
-      "D": "will have been teaching"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng Tương lai hoàn thành tiếp diễn.",
-    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
-    "translation": "Đến kỳ tốt nghiệp tới, Giáo sư Nguyễn sẽ giảng dạy tại trường đại học này được tròn hai mươi lăm năm.",
-    "core_vocabulary": [
-      {
-        "word": "graduation",
-        "type": "n.",
-        "meaning": "sự tốt nghiệp"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1834",
-    "question": "The biologists ______ the migration patterns of rare birds for years to help protect their natural nesting grounds.",
-    "options": {
-      "A": "study",
-      "B": "is studying",
-      "C": "have been studying",
-      "D": "had been studying"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục từ quá khứ đến hiện tại, dùng Hiện tại hoàn thành tiếp diễn (Present Perfect Continuous).",
-    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn",
-    "translation": "Các nhà sinh vật học đã và đang nghiên cứu các mô hình di cư của các loài chim quý hiếm trong nhiều năm để giúp bảo vệ môi trường làm tổ tự nhiên của chúng.",
-    "core_vocabulary": [
-      {
-        "word": "migration pattern",
-        "type": "n.",
-        "meaning": "mô hình di cư"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1838",
-    "question": "Dr. Miller ______ the chemical reaction for eight hours before he realized the laboratory temperature was too high.",
-    "options": {
-      "A": "has been monitoring",
-      "B": "monitors",
-      "C": "monitored",
-      "D": "had been monitoring"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm/hành động khác trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
-    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
-    "translation": "Tiến sĩ Miller đã đang theo dõi phản ứng hóa học trong tám giờ trước khi ông nhận ra nhiệt độ phòng thí nghiệm quá cao.",
-    "core_vocabulary": [
-      {
-        "word": "monitor",
-        "type": "v.",
-        "meaning": "theo dõi/giám sát"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1837",
-    "question": "By the time the auditor arrived, the accountant ______ all the financial discrepancies in the law firm's annual report.",
-    "options": {
-      "A": "identifies",
-      "B": "has identified",
-      "C": "is identifying",
-      "D": "had identified"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành (Past Perfect).",
-    "explanation_grammar": "Quá khứ hoàn thành",
-    "translation": "Vào thời điểm kiểm toán viên đến, kế toán đã xác định được tất cả các sai lệch tài chính trong báo cáo hàng năm của công ty luật.",
-    "core_vocabulary": [
-      {
-        "word": "discrepancy",
-        "type": "n.",
-        "meaning": "sự sai lệch/khác biệt"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1855",
-    "question": "By the time the experiment concludes, the research scientists ______ data for over forty-eight hours straight.",
-    "options": {
-      "A": "collect",
-      "B": "have collected",
-      "C": "will collect",
-      "D": "will have been collecting"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng Tương lai hoàn thành tiếp diễn.",
-    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
-    "translation": "Vào thời điểm thí nghiệm kết thúc, các nhà khoa học nghiên cứu sẽ đã đang thu thập dữ liệu trong hơn bốn mươi tám giờ liên tục.",
-    "core_vocabulary": [
-      {
-        "word": "straight",
-        "type": "adv.",
-        "meaning": "liên tục"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1852",
-    "question": "The travelers ______ all their hotel reservations before they found out the international flight was canceled.",
-    "options": {
-      "A": "confirm",
-      "B": "have confirmed",
-      "C": "is confirming",
-      "D": "had confirmed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động xảy ra trước một hành động khác trong quá khứ (biết), dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Quá khứ hoàn thành",
-    "translation": "Những người du lịch đã xác nhận tất cả các đặt phòng khách sạn trước khi họ biết rằng chuyến bay quốc tế đã bị hủy.",
-    "core_vocabulary": [
-      {
-        "word": "reservation",
-        "type": "n.",
-        "meaning": "sự đặt chỗ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1854",
-    "question": "If I ______ in charge of the recruitment process, I would prioritize candidates with strong interpersonal skills.",
-    "options": {
-      "A": "am",
-      "B": "were",
-      "C": "will be",
-      "D": "had been"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were' cho mọi ngôi.",
-    "explanation_grammar": "Câu điều kiện loại 2",
-    "translation": "Nếu tôi chịu trách nhiệm về quá trình tuyển dụng, tôi sẽ ưu tiên những ứng viên có kỹ năng giao tiếp tốt.",
-    "core_vocabulary": [
-      {
-        "word": "recruitment",
-        "type": "n.",
-        "meaning": "sự tuyển dụng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1856",
-    "question": "Dr. Tanaka ______ the latest medical journals every weekend to keep up with advancements in cardiology.",
-    "options": {
-      "A": "reads",
-      "B": "reading",
-      "C": "is read",
-      "D": "has read"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'every weekend' chỉ thói quen, dùng Hiện tại đơn.",
-    "explanation_grammar": "Hiện tại đơn",
-    "translation": "Tiến sĩ Tanaka đọc các tạp chí y khoa mới nhất vào mỗi cuối tuần để cập nhật những tiến bộ trong lĩnh vực tim mạch.",
-    "core_vocabulary": [
-      {
-        "word": "cardiology",
-        "type": "n.",
-        "meaning": "tim mạch học"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1860",
-    "question": "Last night, the defense attorney ______ a compelling argument that changed the jury's perspective.",
-    "options": {
-      "A": "presented",
-      "B": "presents",
-      "C": "will present",
-      "D": "was presenting"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'Last night' chỉ thời gian xác định trong quá khứ, dùng Quá khứ đơn.",
-    "explanation_grammar": "Quá khứ đơn",
-    "translation": "Tối qua, luật sư bào chữa đã đưa ra một lập luận thuyết phục làm thay đổi quan điểm của bồi thẩm đoàn.",
-    "core_vocabulary": [
-      {
-        "word": "compelling",
-        "type": "adj.",
-        "meaning": "thuyết phục/hấp dẫn"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1861",
-    "question": "While the chef ______ the signature dish, the food critic took detailed notes on the kitchen's efficiency.",
-    "options": {
-      "A": "prepare",
-      "B": "prepared",
-      "C": "was preparing",
-      "D": "has prepared"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra trong quá khứ, dùng Quá khứ tiếp diễn.",
-    "explanation_grammar": "Quá khứ tiếp diễn",
-    "translation": "Trong khi đầu bếp đang chuẩn bị món ăn đặc trưng, nhà phê bình ẩm thực đã ghi chú chi tiết về hiệu quả làm việc của bếp.",
-    "core_vocabulary": [
-      {
-        "word": "efficiency",
-        "type": "n.",
-        "meaning": "hiệu suất/hiệu quả"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1857",
-    "question": "Currently, the IT security team ______ the company's network against a potential cyber threat.",
-    "options": {
-      "A": "fortifies",
-      "B": "is fortifying",
-      "C": "has fortified",
-      "D": "was fortified"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'Currently' chỉ hành động đang diễn ra, dùng Hiện tại tiếp diễn.",
-    "explanation_grammar": "Hiện tại tiếp diễn",
-    "translation": "Hiện tại, nhóm an ninh mạng đang củng cố mạng lưới của công ty để chống lại mối đe dọa mạng tiềm ẩn.",
-    "core_vocabulary": [
-      {
-        "word": "fortify",
-        "type": "v.",
-        "meaning": "củng cố/làm cho vững chắc"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1864",
-    "question": "Next Monday, the university president ______ the names of the students who won the prestigious research grant.",
-    "options": {
-      "A": "announces",
-      "B": "will announce",
-      "C": "announced",
-      "D": "has announced"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'Next Monday' chỉ tương lai, dùng Tương lai đơn.",
-    "explanation_grammar": "Tương lai đơn",
-    "translation": "Thứ Hai tới, hiệu trưởng trường đại học sẽ công bố tên của những sinh viên đã giành được học bổng nghiên cứu danh giá.",
-    "core_vocabulary": [
-      {
-        "word": "grant",
-        "type": "n.",
-        "meaning": "khoản trợ cấp/học bổng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1865",
-    "question": "This time tomorrow, the film crew ______ an interview with the Oscar-winning actress in the hotel lobby.",
-    "options": {
-      "A": "records",
-      "B": "recorded",
-      "C": "will be recording",
-      "D": "has recorded"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng Tương lai tiếp diễn.",
-    "explanation_grammar": "Tương lai tiếp diễn",
-    "translation": "Vào giờ này ngày mai, đoàn làm phim sẽ đang ghi hình một cuộc phỏng vấn với nữ diễn viên từng đoạt giải Oscar tại sảnh khách sạn.",
-    "core_vocabulary": [
-      {
-        "word": "film crew",
-        "type": "n.",
-        "meaning": "đoàn làm phim"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1870",
-    "question": "The new residential skyscraper ______ by an award-winning firm of architects last year.",
-    "options": {
-      "A": "designs",
-      "B": "was designing",
-      "C": "was designed",
-      "D": "designed"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sự việc trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
-    "explanation_grammar": "Quá khứ đơn bị động",
-    "translation": "Tòa nhà chọc trời dân cư mới được thiết kế bởi một công ty kiến trúc từng đoạt giải thưởng vào năm ngoái.",
-    "core_vocabulary": [
-      {
-        "word": "skyscraper",
-        "type": "n.",
-        "meaning": "tòa nhà chọc trời"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1875",
-    "question": "The winners of the short story competition ______ on the magazine's official website next Friday.",
-    "options": {
-      "A": "announce",
-      "B": "announcing",
-      "C": "will be announced",
-      "D": "will announce"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sự việc trong tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
-    "explanation_grammar": "Tương lai đơn bị động",
-    "translation": "Những người chiến thắng trong cuộc thi truyện ngắn sẽ được công bố trên trang web chính thức của tạp chí vào thứ Sáu tới.",
-    "core_vocabulary": [
-      {
-        "word": "competition",
-        "type": "n.",
-        "meaning": "cuộc thi"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1871",
-    "question": "If the court ______ the witness's testimony today, the trial will likely conclude by the end of the week.",
-    "options": {
-      "A": "accepts",
-      "B": "accepted",
-      "C": "will accept",
-      "D": "accepting"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 1, vế If dùng Hiện tại đơn.",
-    "explanation_grammar": "Câu điều kiện loại 1",
-    "translation": "Nếu tòa án chấp nhận lời khai của nhân chứng hôm nay, phiên tòa có thể sẽ kết thúc vào cuối tuần.",
-    "core_vocabulary": [
-      {
-        "word": "testimony",
-        "type": "n.",
-        "meaning": "lời khai/chứng cứ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1874",
-    "question": "The historical monument in the town square is currently ______ to prevent further weather damage.",
-    "options": {
-      "A": "cleaning",
-      "B": "cleaned",
-      "C": "being cleaned",
-      "D": "to clean"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động.",
-    "explanation_grammar": "Hiện tại tiếp diễn bị động",
-    "translation": "Đài kỷ niệm lịch sử ở quảng trường thị trấn hiện đang được làm sạch để ngăn chặn hư hại thêm do thời tiết.",
-    "core_vocabulary": [
-      {
-        "word": "prevent",
-        "type": "v.",
-        "meaning": "ngăn chặn"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1868",
-    "question": "All confidential patient information must ______ in the hospital's encrypted database at all times.",
-    "options": {
-      "A": "store",
-      "B": "be stored",
-      "C": "storing",
-      "D": "to store"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
-    "explanation_grammar": "Bị động",
-    "translation": "Tất cả thông tin mật của bệnh nhân phải được lưu trữ trong cơ sở dữ liệu mã hóa của bệnh viện mọi lúc.",
-    "core_vocabulary": [
-      {
-        "word": "encrypted",
-        "type": "adj.",
-        "meaning": "được mã hóa"
       }
     ],
     "difficulty": "hard"
@@ -14793,512 +12875,6 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q1869",
-    "question": "A wide variety of traditional appetizers ______ at the reception held in the main ballroom tonight.",
-    "options": {
-      "A": "serve",
-      "B": "is serving",
-      "C": "will be served",
-      "D": "served"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động trong tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
-    "explanation_grammar": "Tương lai đơn bị động",
-    "translation": "Rất nhiều món khai vị truyền thống sẽ được phục vụ tại buổi chiêu đãi tổ chức ở sảnh tiệc chính tối nay.",
-    "core_vocabulary": [
-      {
-        "word": "reception",
-        "type": "n.",
-        "meaning": "buổi chiêu đãi/tiệc tiếp đón"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1858",
-    "question": "Ms. Moretti ______ as the chief curator for the National Gallery since the previous director retired.",
-    "options": {
-      "A": "is serving",
-      "B": "serves",
-      "C": "has served",
-      "D": "had served"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'since' chỉ hành động kéo dài đến hiện tại, dùng Hiện tại hoàn thành.",
-    "explanation_grammar": "Hiện tại hoàn thành",
-    "translation": "Cô Moretti đã đảm nhiệm chức vụ giám tuyển trưởng cho Phòng triển lãm Quốc gia kể từ khi giám đốc tiền nhiệm nghỉ hưu.",
-    "core_vocabulary": [
-      {
-        "word": "curator",
-        "type": "n.",
-        "meaning": "giám tuyển/người quản lý bảo tàng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1859",
-    "question": "The graduate students ______ the ancient ruins for several weeks before the rainy season began.",
-    "options": {
-      "A": "have been excavating",
-      "B": "excavate",
-      "C": "is excavating",
-      "D": "had been excavating"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
-    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
-    "translation": "Các học viên cao học đã đang khai quật những tàn tích cổ đại trong vài tuần trước khi mùa mưa bắt đầu.",
-    "core_vocabulary": [
-      {
-        "word": "excavate",
-        "type": "v.",
-        "meaning": "khai quật"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1862",
-    "question": "By the time the concert started, the stagehands ______ all the sound equipment and lighting rigs.",
-    "options": {
-      "A": "install",
-      "B": "has installed",
-      "C": "is installing",
-      "D": "had installed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Quá khứ hoàn thành",
-    "translation": "Vào thời điểm buổi hòa nhạc bắt đầu, các nhân viên sân khấu đã lắp đặt xong tất cả thiết bị âm thanh và giàn đèn.",
-    "core_vocabulary": [
-      {
-        "word": "rig",
-        "type": "n.",
-        "meaning": "giàn/thiết bị"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1863",
-    "question": "The software developer ______ the complex code for ten hours before he finally spotted the syntax error.",
-    "options": {
-      "A": "has been debugging",
-      "B": "debugs",
-      "C": "debugged",
-      "D": "had been debugging"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
-    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
-    "translation": "Nhà phát triển phần mềm đã đang gỡ lỗi mã phức tạp trong mười giờ trước khi anh ấy cuối cùng phát hiện ra lỗi cú pháp.",
-    "core_vocabulary": [
-      {
-        "word": "debug",
-        "type": "v.",
-        "meaning": "gỡ lỗi"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1866",
-    "question": "By the end of this semester, the language students ______ all the required vocabulary for the advanced level.",
-    "options": {
-      "A": "master",
-      "B": "will master",
-      "C": "is mastering",
-      "D": "will have mastered"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động sẽ hoàn thành trước một thời điểm trong tương lai, dùng Tương lai hoàn thành.",
-    "explanation_grammar": "Tương lai hoàn thành",
-    "translation": "Vào cuối học kỳ này, các sinh viên ngôn ngữ sẽ hoàn thành việc nắm vững tất cả các từ vựng bắt buộc cho cấp độ nâng cao.",
-    "core_vocabulary": [
-      {
-        "word": "master",
-        "type": "v.",
-        "meaning": "nắm vững/thông thạo"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1878",
-    "question": "This classic novel ______ into more than fifty different languages since its original publication in 1920.",
-    "options": {
-      "A": "translates",
-      "B": "is translating",
-      "C": "has been translated",
-      "D": "was translated"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại ở dạng bị động, dùng Hiện tại hoàn thành bị động.",
-    "explanation_grammar": "Hiện tại hoàn thành bị động",
-    "translation": "Cuốn tiểu thuyết kinh điển này đã được dịch sang hơn năm mươi thứ tiếng khác nhau kể từ lần xuất bản đầu tiên vào năm 1920.",
-    "core_vocabulary": [
-      {
-        "word": "classic",
-        "type": "adj.",
-        "meaning": "kinh điển"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1877",
-    "question": "The museum visitors ______ all the exhibits before the security guard announced the closing time.",
-    "options": {
-      "A": "view",
-      "B": "have viewed",
-      "C": "is viewing",
-      "D": "had viewed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Quá khứ hoàn thành",
-    "translation": "Khách tham quan bảo tàng đã xem tất cả các hiện vật trước khi nhân viên bảo vệ thông báo giờ đóng cửa.",
-    "core_vocabulary": [
-      {
-        "word": "exhibit",
-        "type": "n.",
-        "meaning": "hiện vật triển lãm"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1879",
-    "question": "If I ______ the mayor of this city, I would increase the budget for public libraries and community centers.",
-    "options": {
-      "A": "am",
-      "B": "were",
-      "C": "will be",
-      "D": "had been"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were'.",
-    "explanation_grammar": "Câu điều kiện loại 2",
-    "translation": "Nếu tôi là thị trưởng của thành phố này, tôi sẽ tăng ngân sách cho các thư viện công cộng và các trung tâm cộng đồng.",
-    "core_vocabulary": [
-      {
-        "word": "mayor",
-        "type": "n.",
-        "meaning": "thị trưởng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1873",
-    "question": "If the lab technician ______ the samples correctly, the test results would have been more accurate.",
-    "options": {
-      "A": "labels",
-      "B": "labeled",
-      "C": "has labeled",
-      "D": "had labeled"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 3, giả định trái ngược quá khứ, vế If dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Câu điều kiện loại 3",
-    "translation": "Nếu kỹ thuật viên phòng thí nghiệm dán nhãn các mẫu bệnh phẩm chính xác, kết quả xét nghiệm đã chính xác hơn.",
-    "core_vocabulary": [
-      {
-        "word": "label",
-        "type": "v.",
-        "meaning": "dán nhãn"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1872",
-    "question": "Ms. Dubois would enroll in the advanced coding workshop if the tuition fee ______ more affordable.",
-    "options": {
-      "A": "is",
-      "B": "were",
-      "C": "will be",
-      "D": "has been"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were'.",
-    "explanation_grammar": "Câu điều kiện loại 2",
-    "translation": "Cô Dubois sẽ đăng ký tham gia hội thảo lập trình nâng cao nếu học phí rẻ hơn.",
-    "core_vocabulary": [
-      {
-        "word": "tuition fee",
-        "type": "n.",
-        "meaning": "học phí"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1876",
-    "question": "The wildlife photographer ______ in the Amazon rainforest for months to capture images of rare jaguars.",
-    "options": {
-      "A": "resides",
-      "B": "is residing",
-      "C": "has been residing",
-      "D": "had residing"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại, dùng Hiện tại hoàn thành tiếp diễn.",
-    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn",
-    "translation": "Nhiếp ảnh gia động vật hoang dã đã và đang cư trú trong rừng mưa Amazon trong nhiều tháng để ghi lại hình ảnh những con báo đốm hiếm gặp.",
-    "core_vocabulary": [
-      {
-        "word": "reside",
-        "type": "v.",
-        "meaning": "cư trú/trú ngụ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1903",
-    "question": "This specific species of orchid ______ only in the high-altitude forests of the northern mountain range.",
-    "options": {
-      "A": "grows",
-      "B": "growing",
-      "C": "is grown",
-      "D": "has grown"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sự thật hiển nhiên, dùng Hiện tại đơn.",
-    "explanation_grammar": "Hiện tại đơn",
-    "translation": "Loài lan cụ thể này chỉ mọc ở những khu rừng có độ cao lớn thuộc dãy núi phía bắc.",
-    "core_vocabulary": [
-      {
-        "word": "high-altitude",
-        "type": "adj.",
-        "meaning": "độ cao lớn"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1885",
-    "question": "Last Tuesday, the hospital board ______ a new policy regarding the use of handheld devices during surgical procedures.",
-    "options": {
-      "A": "implemented",
-      "B": "implements",
-      "C": "will implement",
-      "D": "was implementing"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'Last Tuesday' chỉ thời gian xác định trong quá khứ, dùng Quá khứ đơn.",
-    "explanation_grammar": "Quá khứ đơn",
-    "translation": "Thứ Ba tuần trước, hội đồng bệnh viện đã triển khai một chính sách mới liên quan đến việc sử dụng các thiết bị cầm tay trong các thủ thuật phẫu thuật.",
-    "core_vocabulary": [
-      {
-        "word": "implement",
-        "type": "v.",
-        "meaning": "triển khai/thực hiện"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1886",
-    "question": "While the guide ______ the history of the cathedral, a sudden rainstorm forced the tour group to seek shelter inside.",
-    "options": {
-      "A": "explain",
-      "B": "explained",
-      "C": "was explaining",
-      "D": "has explained"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra trong quá khứ (đang giải thích) thì hành động khác chen vào, dùng Quá khứ tiếp diễn.",
-    "explanation_grammar": "Quá khứ tiếp diễn",
-    "translation": "Trong khi hướng dẫn viên đang giải thích về lịch sử của nhà thờ, một trận mưa bão bất ngờ đã buộc đoàn khách du lịch phải tìm nơi trú ẩn bên trong.",
-    "core_vocabulary": [
-      {
-        "word": "cathedral",
-        "type": "n.",
-        "meaning": "nhà thờ lớn"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1881",
-    "question": "The head librarian ______ the rare manuscript collection every month to ensure the climate control system is functioning properly.",
-    "options": {
-      "A": "inspects",
-      "B": "inspecting",
-      "C": "is inspected",
-      "D": "has inspected"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'every month' chỉ thói quen, dùng Hiện tại đơn.",
-    "explanation_grammar": "Hiện tại đơn",
-    "translation": "Trưởng thư viện kiểm tra bộ sưu tập bản thảo hiếm mỗi tháng để đảm bảo hệ thống kiểm soát khí hậu hoạt động bình thường.",
-    "core_vocabulary": [
-      {
-        "word": "manuscript",
-        "type": "n.",
-        "meaning": "bản thảo"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1889",
-    "question": "In the next fiscal quarter, the university ______ a new interdisciplinary program focusing on renewable energy ethics.",
-    "options": {
-      "A": "introduces",
-      "B": "will introduce",
-      "C": "introduced",
-      "D": "has introduced"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'In the next fiscal quarter' chỉ tương lai, dùng Tương lai đơn.",
-    "explanation_grammar": "Tương lai đơn",
-    "translation": "Trong quý tài chính tới, trường đại học sẽ giới thiệu một chương trình liên ngành mới tập trung vào đạo đức năng lượng tái tạo.",
-    "core_vocabulary": [
-      {
-        "word": "interdisciplinary",
-        "type": "adj.",
-        "meaning": "liên ngành"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1890",
-    "question": "This time next month, the archaeological team ______ the site of the ancient temple near the coastline.",
-    "options": {
-      "A": "excavates",
-      "B": "excavated",
-      "C": "will be excavating",
-      "D": "has excavated"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng Tương lai tiếp diễn.",
-    "explanation_grammar": "Tương lai tiếp diễn",
-    "translation": "Vào giờ này tháng tới, đội khảo cổ sẽ đang khai quật địa điểm của ngôi đền cổ gần đường bờ biển.",
-    "core_vocabulary": [
-      {
-        "word": "archaeological",
-        "type": "adj.",
-        "meaning": "thuộc khảo cổ học"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1893",
-    "question": "Safety procedures ______ by all laboratory personnel to prevent accidental exposure to hazardous chemicals.",
-    "options": {
-      "A": "must follow",
-      "B": "must be followed",
-      "C": "must be following",
-      "D": "must to follow"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
-    "explanation_grammar": "Bị động",
-    "translation": "Các quy trình an toàn phải được tuân thủ bởi tất cả nhân viên phòng thí nghiệm để ngăn ngừa việc tiếp xúc vô tình với các hóa chất nguy hiểm.",
-    "core_vocabulary": [
-      {
-        "word": "hazardous",
-        "type": "adj.",
-        "meaning": "nguy hiểm"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1882",
-    "question": "At this moment, the web developers ______ the encryption protocols to enhance the security of the online banking portal.",
-    "options": {
-      "A": "upgrade",
-      "B": "are upgrading",
-      "C": "have upgraded",
-      "D": "was upgraded"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'At this moment' chỉ hành động đang diễn ra, dùng Hiện tại tiếp diễn.",
-    "explanation_grammar": "Hiện tại tiếp diễn",
-    "translation": "Vào lúc này, các nhà phát triển web đang nâng cấp các giao thức mã hóa để tăng cường bảo mật cho cổng thông tin ngân hàng trực tuyến.",
-    "core_vocabulary": [
-      {
-        "word": "encryption protocol",
-        "type": "n.",
-        "meaning": "giao thức mã hóa"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1896",
-    "question": "If the university ______ more funding for the arts, the drama department will be able to produce three additional plays.",
-    "options": {
-      "A": "receives",
-      "B": "received",
-      "C": "will receive",
-      "D": "receiving"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 1, vế If dùng Hiện tại đơn.",
-    "explanation_grammar": "Câu điều kiện loại 1",
-    "translation": "Nếu trường đại học nhận được nhiều kinh phí hơn cho nghệ thuật, khoa kịch nghệ sẽ có thể sản xuất thêm ba vở kịch bổ sung.",
-    "core_vocabulary": [
-      {
-        "word": "funding",
-        "type": "n.",
-        "meaning": "kinh phí/nguồn tiền"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1899",
-    "question": "All scholarship applications ______ on the school's digital platform starting from the next enrollment cycle.",
-    "options": {
-      "A": "will be processed",
-      "B": "process",
-      "C": "processing",
-      "D": "will process"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sự việc tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
-    "explanation_grammar": "Tương lai đơn bị động",
-    "translation": "Tất cả các đơn đăng ký học bổng sẽ được xử lý trên nền tảng kỹ thuật số của trường bắt đầu từ kỳ tuyển sinh tới.",
-    "core_vocabulary": [
-      {
-        "word": "enrollment cycle",
-        "type": "n.",
-        "meaning": "kỳ tuyển sinh"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
     "id": "q1892",
     "question": "By next summer, the residency doctor ______ at the city hospital for exactly three years.",
     "options": {
@@ -15317,29 +12893,6 @@ export const grammarQuestions = [
         "word": "residency doctor",
         "type": "n.",
         "meaning": "bác sĩ nội trú"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1894",
-    "question": "The historic opera house is currently ______ to restore its original gold-leaf ceiling and velvet seating.",
-    "options": {
-      "A": "renovating",
-      "B": "renovated",
-      "C": "being renovated",
-      "D": "to renovate"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động.",
-    "explanation_grammar": "Hiện tại tiếp diễn bị động",
-    "translation": "Nhà hát opera lịch sử hiện đang được trùng tu để khôi phục lại trần nhà dát vàng và ghế bọc nhung nguyên bản.",
-    "core_vocabulary": [
-      {
-        "word": "renovate",
-        "type": "v.",
-        "meaning": "trùng tu/cải tạo"
       }
     ],
     "difficulty": "hard"
@@ -15368,11 +12921,248 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q1883",
-    "question": "Ms. Larousse ______ as the lead set designer for the national theater company since she returned from her residency in Paris.",
+    "id": "q1851",
+    "question": "The local theater group ______ the new musical for three months and is finally ready for opening night.",
     "options": {
-      "A": "is designing",
-      "B": "designs",
+      "A": "rehearses",
+      "B": "is rehearsing",
+      "C": "has been rehearsing",
+      "D": "had been rehearsing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động bắt đầu trong quá khứ và kéo dài liên tục đến hiện tại, dùng Hiện tại hoàn thành tiếp diễn.",
+    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn",
+    "translation": "Nhóm kịch địa phương đã và đang tập luyện vở nhạc kịch mới trong ba tháng và cuối cùng đã sẵn sàng cho đêm khai mạc.",
+    "core_vocabulary": [
+      {
+        "word": "rehearse",
+        "type": "v.",
+        "meaning": "tập luyện"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0001",
+    "question": "The grocery store ______ vegetables from out of town until local prices went down last month.",
+    "options": {
+      "A": "is buying",
+      "B": "will be buying",
+      "C": "has been buying",
+      "D": "had been buying"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cụm từ 'until local prices went down last month' (cho đến khi giá nội địa giảm vào tháng trước) diễn tả một mốc thời gian trong quá khứ. Việc 'mua rau' xảy ra và kéo dài liên tục trước cột mốc đó, nên ta cần dùng thì quá khứ hoàn thành tiếp diễn (had been V-ing).",
+    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn: S + had + been + V-ing (diễn tả hành động kéo dài đến trước 1 thời điểm quá khứ).",
+    "translation": "Cửa hàng tạp hóa đã và đang mua rau từ ngoại tỉnh cho đến khi giá cả tại địa phương giảm vào tháng trước.",
+    "core_vocabulary": [
+      {
+        "word": "grocery store",
+        "type": "n.",
+        "meaning": "cửa hàng tạp hóa"
+      },
+      {
+        "word": "local",
+        "type": "adj.",
+        "meaning": "thuộc địa phương, sở tại"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0030",
+    "question": "The company ______ working on the project for the main office even before it chose the land to build on.",
+    "options": {
+      "A": "will begin",
+      "B": "has begun",
+      "C": "is beginning",
+      "D": "had begun"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Mệnh đề trạng ngữ thời gian dùng cấu trúc 'before + V(quá khứ)' (before it chose). Hành động bắt đầu làm việc diễn ra TRƯỚC một hành động khác trong quá khứ nên phải dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Sự phối hợp thì: S + had + V3/ed + before + S + V2/ed.",
+    "translation": "Công ty đã khởi công dự án cho văn phòng chính ngay cả trước khi họ chọn được khu đất để xây dựng.",
+    "core_vocabulary": [
+      {
+        "word": "begin",
+        "type": "v.",
+        "meaning": "bắt đầu"
+      },
+      {
+        "word": "land",
+        "type": "n.",
+        "meaning": "đất đai, khu đất"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1812",
+    "question": "By the time the movie started, the audience ______ all the popcorn they purchased at the counter.",
+    "options": {
+      "A": "finished",
+      "B": "have finished",
+      "C": "had finished",
+      "D": "are finishing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng thì Quá khứ hoàn thành (Past Perfect).",
+    "explanation_grammar": "Quá khứ hoàn thành",
+    "translation": "Vào thời điểm bộ phim bắt đầu, khán giả đã ăn hết số bắp rang bơ mà họ đã mua tại quầy.",
+    "core_vocabulary": [
+      {
+        "word": "purchase",
+        "type": "v.",
+        "meaning": "mua"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1859",
+    "question": "The graduate students ______ the ancient ruins for several weeks before the rainy season began.",
+    "options": {
+      "A": "have been excavating",
+      "B": "excavate",
+      "C": "is excavating",
+      "D": "had been excavating"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
+    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
+    "translation": "Các học viên cao học đã đang khai quật những tàn tích cổ đại trong vài tuần trước khi mùa mưa bắt đầu.",
+    "core_vocabulary": [
+      {
+        "word": "excavate",
+        "type": "v.",
+        "meaning": "khai quật"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0034",
+    "question": "The Oakwood Restaurant ______ a special dinner menu on Saturdays for the past decade.",
+    "options": {
+      "A": "would have been offering",
+      "B": "will be offering",
+      "C": "has been offering",
+      "D": "is offering"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "'for the past decade' (trong suốt thập kỷ qua) cho thấy một hành động bắt đầu trong quá khứ liên tục cho đến hiện tại. Hiện tại hoàn thành tiếp diễn (has been offering) nhấn mạnh tính liên tục của việc này.",
+    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn: S + have/has + been + V-ing + for/since + time.",
+    "translation": "Nhà hàng Oakwood đã và đang phục vụ một thực đơn bữa tối đặc biệt vào các ngày thứ Bảy trong suốt thập kỷ qua.",
+    "core_vocabulary": [
+      {
+        "word": "offer",
+        "type": "v.",
+        "meaning": "cung cấp, phục vụ"
+      },
+      {
+        "word": "decade",
+        "type": "n.",
+        "meaning": "thập kỷ (10 năm)"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0697",
+    "question": "The new delivery route ______ shipping costs significantly since its implementation.",
+    "options": {
+      "A": "reducing",
+      "B": "has reduced",
+      "C": "reduce",
+      "D": "reduces"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'since' yêu cầu thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Tuyến đường giao hàng mới đã giảm đáng kể chi phí vận chuyển kể từ khi triển khai.",
+    "core_vocabulary": [
+      {
+        "word": "implementation",
+        "type": "n.",
+        "meaning": "sự triển khai"
+      },
+      {
+        "word": "shipping cost",
+        "type": "n.",
+        "meaning": "chi phí vận chuyển"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0564",
+    "question": "The magazine's readership ______ almost 20 percent in three months.",
+    "options": {
+      "A": "rising",
+      "B": "has risen",
+      "C": "to rise",
+      "D": "rise"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Diễn tả một sự thay đổi/kết quả kéo dài đến hiện tại.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Số lượng độc giả của tạp chí đã tăng gần 20% trong vòng ba tháng.",
+    "core_vocabulary": [
+      {
+        "word": "readership",
+        "type": "n.",
+        "meaning": "lượng độc giả"
+      },
+      {
+        "word": "rise",
+        "type": "v.",
+        "meaning": "tăng lên"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0599",
+    "question": "Ms. Anh ______ her business English vocabulary significantly since the training program started.",
+    "options": {
+      "A": "expands",
+      "B": "expand",
+      "C": "expanding",
+      "D": "has expanded"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc 'since + quá khứ đơn', mệnh đề còn lại chia hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Cô Anh đã mở rộng đáng kể vốn từ vựng tiếng Anh thương mại của mình kể từ khi chương trình đào tạo bắt đầu.",
+    "core_vocabulary": [
+      {
+        "word": "expand",
+        "type": "v.",
+        "meaning": "mở rộng"
+      },
+      {
+        "word": "vocabulary",
+        "type": "n.",
+        "meaning": "từ vựng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1908",
+    "question": "Dr. Al-Fayed ______ as the head of the neurology department since the medical center opened its new wing.",
+    "options": {
+      "A": "is serving",
+      "B": "serves",
       "C": "has served",
       "D": "had served"
     },
@@ -15380,81 +13170,242 @@ export const grammarQuestions = [
     "grammar_type": "12 thì",
     "explanation_reason": "Dấu hiệu 'since' chỉ hành động kéo dài đến hiện tại, dùng Hiện tại hoàn thành.",
     "explanation_grammar": "Hiện tại hoàn thành",
-    "translation": "Cô Larousse đã đảm nhiệm vai trò thiết kế bối cảnh chính cho công ty kịch quốc gia kể từ khi cô trở về sau kỳ lưu trú tại Paris.",
+    "translation": "Tiến sĩ Al-Fayed đã đảm nhiệm chức vụ trưởng khoa thần kinh kể từ khi trung tâm y tế mở thêm dãy nhà mới.",
     "core_vocabulary": [
       {
-        "word": "residency",
+        "word": "neurology",
         "type": "n.",
-        "meaning": "kỳ lưu trú/nội trú"
+        "meaning": "khoa thần kinh"
       }
     ],
     "difficulty": "hard"
   },
   {
-    "id": "q1895",
-    "question": "The documentary about marine conservation ______ by several international film critics during the festival last week.",
+    "id": "q1828",
+    "question": "The mobile application ______ by the developers for the past few weeks to fix the minor bugs.",
     "options": {
-      "A": "is praised",
-      "B": "was praised",
-      "C": "praises",
-      "D": "praising"
+      "A": "updated",
+      "B": "was updating",
+      "C": "updates",
+      "D": "has been being updated"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại ở dạng bị động, dùng Hiện tại hoàn thành tiếp diễn bị động (ít dùng nhưng vẫn có cấu trúc has been being V3).",
+    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn bị động",
+    "translation": "Ứng dụng di động đã và đang được cập nhật bởi các nhà phát triển trong vài tuần qua để sửa các lỗi nhỏ.",
+    "core_vocabulary": [
+      {
+        "word": "developer",
+        "type": "n.",
+        "meaning": "nhà phát triển"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1912",
+    "question": "By the time the guest arrived at the reception desk, the hotel staff ______ the presidential suite for the VIP stay.",
+    "options": {
+      "A": "prepare",
+      "B": "has prepared",
+      "C": "is preparing",
+      "D": "had prepared"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Quá khứ hoàn thành",
+    "translation": "Vào thời điểm khách đến quầy lễ tân, nhân viên khách sạn đã chuẩn bị xong phòng tổng thống cho kỳ lưu trú của khách VIP.",
+    "core_vocabulary": [
+      {
+        "word": "presidential suite",
+        "type": "n.",
+        "meaning": "phòng tổng thống"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1862",
+    "question": "By the time the concert started, the stagehands ______ all the sound equipment and lighting rigs.",
+    "options": {
+      "A": "install",
+      "B": "has installed",
+      "C": "is installing",
+      "D": "had installed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Quá khứ hoàn thành",
+    "translation": "Vào thời điểm buổi hòa nhạc bắt đầu, các nhân viên sân khấu đã lắp đặt xong tất cả thiết bị âm thanh và giàn đèn.",
+    "core_vocabulary": [
+      {
+        "word": "rig",
+        "type": "n.",
+        "meaning": "giàn/thiết bị"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1817",
+    "question": "By next October, the environmentalists ______ the coral reefs in this area for exactly ten years.",
+    "options": {
+      "A": "are studying",
+      "B": "study",
+      "C": "will study",
+      "D": "will have been studying"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng thì Tương lai hoàn thành tiếp diễn (Future Perfect Continuous).",
+    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
+    "translation": "Đến tháng 10 tới, các nhà môi trường sẽ đang nghiên cứu các rạn san hô ở khu vực này được tròn mười năm.",
+    "core_vocabulary": [
+      {
+        "word": "coral reef",
+        "type": "n.",
+        "meaning": "rạn san hô"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1863",
+    "question": "The software developer ______ the complex code for ten hours before he finally spotted the syntax error.",
+    "options": {
+      "A": "has been debugging",
+      "B": "debugs",
+      "C": "debugged",
+      "D": "had been debugging"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
+    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
+    "translation": "Nhà phát triển phần mềm đã đang gỡ lỗi mã phức tạp trong mười giờ trước khi anh ấy cuối cùng phát hiện ra lỗi cú pháp.",
+    "core_vocabulary": [
+      {
+        "word": "debug",
+        "type": "v.",
+        "meaning": "gỡ lỗi"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1930",
+    "question": "By the time the Broadway show closes its run, the lead actress ______ the same role for over three hundred performances.",
+    "options": {
+      "A": "performs",
+      "B": "has performed",
+      "C": "will perform",
+      "D": "will have been performing"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng Tương lai hoàn thành tiếp diễn.",
+    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
+    "translation": "Vào thời điểm buổi biểu diễn Broadway kết thúc đợt diễn, nữ diễn viên chính sẽ đã đóng cùng một vai trong hơn ba trăm buổi diễn.",
+    "core_vocabulary": [
+      {
+        "word": "performance",
+        "type": "n.",
+        "meaning": "buổi biểu diễn"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1866",
+    "question": "By the end of this semester, the language students ______ all the required vocabulary for the advanced level.",
+    "options": {
+      "A": "master",
+      "B": "will master",
+      "C": "is mastering",
+      "D": "will have mastered"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động sẽ hoàn thành trước một thời điểm trong tương lai, dùng Tương lai hoàn thành.",
+    "explanation_grammar": "Tương lai hoàn thành",
+    "translation": "Vào cuối học kỳ này, các sinh viên ngôn ngữ sẽ hoàn thành việc nắm vững tất cả các từ vựng bắt buộc cho cấp độ nâng cao.",
+    "core_vocabulary": [
+      {
+        "word": "master",
+        "type": "v.",
+        "meaning": "nắm vững/thông thạo"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1830",
+    "question": "By the time the chef arrives, the kitchen assistants ______ the ingredients for four hours.",
+    "options": {
+      "A": "prepare",
+      "B": "will have been preparing",
+      "C": "have prepared",
+      "D": "is preparing"
     },
     "correct_answer": "B",
     "grammar_type": "12 thì",
-    "explanation_reason": "Sự việc trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
-    "explanation_grammar": "Quá khứ đơn bị động",
-    "translation": "Bộ phim tài liệu về bảo tồn biển đã được khen ngợi bởi nhiều nhà phê bình phim quốc tế trong suốt liên hoan phim tuần trước.",
+    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng thì Tương lai hoàn thành tiếp diễn.",
+    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
+    "translation": "Vào thời điểm đầu bếp đến, các trợ lý bếp sẽ đang chuẩn bị nguyên liệu được bốn giờ đồng hồ.",
     "core_vocabulary": [
       {
-        "word": "praise",
-        "type": "v.",
-        "meaning": "khen ngợi"
+        "word": "ingredient",
+        "type": "n.",
+        "meaning": "nguyên liệu"
       }
     ],
     "difficulty": "hard"
   },
   {
-    "id": "q1900",
-    "question": "The city's botanical garden ______ more than 2,000 species of exotic plants since it opened fifty years ago.",
+    "id": "q1917",
+    "question": "By next October, the research team ______ the long-term effects of the new therapy for exactly a decade.",
     "options": {
-      "A": "collects",
-      "B": "is collecting",
-      "C": "has collected",
-      "D": "was collected"
+      "A": "studies",
+      "B": "will study",
+      "C": "is studying",
+      "D": "will have been studying"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng Tương lai hoàn thành tiếp diễn.",
+    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
+    "translation": "Đến tháng 10 tới, nhóm nghiên cứu sẽ đang nghiên cứu các tác động lâu dài của liệu pháp mới được tròn một thập kỷ.",
+    "core_vocabulary": [
+      {
+        "word": "decade",
+        "type": "n.",
+        "meaning": "thập kỷ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1816",
+    "question": "By the end of this decade, the university ______ three new research laboratories on campus.",
+    "options": {
+      "A": "will complete",
+      "B": "is completing",
+      "C": "will have completed",
+      "D": "completes"
     },
     "correct_answer": "C",
     "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại, dùng Hiện tại hoàn thành.",
-    "explanation_grammar": "Hiện tại hoàn thành",
-    "translation": "Vườn bách thảo của thành phố đã thu thập được hơn 2.000 loài thực vật ngoại lai kể từ khi mở cửa cách đây năm mươi năm.",
+    "explanation_reason": "Hành động sẽ hoàn thành trước một thời điểm trong tương lai, dùng thì Tương lai hoàn thành (Future Perfect).",
+    "explanation_grammar": "Tương lai hoàn thành",
+    "translation": "Vào cuối thập kỷ này, trường đại học sẽ hoàn thành ba phòng thí nghiệm nghiên cứu mới trong khuôn viên trường.",
     "core_vocabulary": [
       {
-        "word": "exotic",
-        "type": "adj.",
-        "meaning": "ngoại lai/kì lạ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1904",
-    "question": "If I ______ the director of the museum, I would make the admission free for all local residents on weekends.",
-    "options": {
-      "A": "am",
-      "B": "were",
-      "C": "will be",
-      "D": "had been"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were'.",
-    "explanation_grammar": "Câu điều kiện loại 2",
-    "translation": "Nếu tôi là giám đốc bảo tàng, tôi sẽ miễn phí vé vào cửa cho tất cả người dân địa phương vào cuối tuần.",
-    "core_vocabulary": [
-      {
-        "word": "admission",
+        "word": "decade",
         "type": "n.",
-        "meaning": "vé vào cửa/sự nhận vào"
+        "meaning": "thập kỷ"
       }
     ],
     "difficulty": "hard"
@@ -15483,6 +13434,75 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
+    "id": "q1841",
+    "question": "By the end of this month, the cybersecurity team ______ the new firewall across all the hospital’s internal servers.",
+    "options": {
+      "A": "installs",
+      "B": "will install",
+      "C": "is installing",
+      "D": "will have installed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động sẽ hoàn thành trước một mốc thời gian trong tương lai, dùng Tương lai hoàn thành (Future Perfect).",
+    "explanation_grammar": "Tương lai hoàn thành",
+    "translation": "Vào cuối tháng này, nhóm an ninh mạng sẽ hoàn thành việc cài đặt tường lửa mới trên tất cả các máy chủ nội bộ của bệnh viện.",
+    "core_vocabulary": [
+      {
+        "word": "cybersecurity",
+        "type": "n.",
+        "meaning": "an ninh mạng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1877",
+    "question": "The museum visitors ______ all the exhibits before the security guard announced the closing time.",
+    "options": {
+      "A": "view",
+      "B": "have viewed",
+      "C": "is viewing",
+      "D": "had viewed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Quá khứ hoàn thành",
+    "translation": "Khách tham quan bảo tàng đã xem tất cả các hiện vật trước khi nhân viên bảo vệ thông báo giờ đóng cửa.",
+    "core_vocabulary": [
+      {
+        "word": "exhibit",
+        "type": "n.",
+        "meaning": "hiện vật triển lãm"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1842",
+    "question": "By next graduation, Professor Nguyen ______ at this university for exactly twenty-five years.",
+    "options": {
+      "A": "teaches",
+      "B": "will teach",
+      "C": "is teaching",
+      "D": "will have been teaching"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng Tương lai hoàn thành tiếp diễn.",
+    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
+    "translation": "Đến kỳ tốt nghiệp tới, Giáo sư Nguyễn sẽ giảng dạy tại trường đại học này được tròn hai mươi lăm năm.",
+    "core_vocabulary": [
+      {
+        "word": "graduation",
+        "type": "n.",
+        "meaning": "sự tốt nghiệp"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
     "id": "q1884",
     "question": "The botanists ______ the growth rates of these tropical ferns for six months to determine the impact of soil acidity.",
     "options": {
@@ -15506,6 +13526,29 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
+    "id": "q1834",
+    "question": "The biologists ______ the migration patterns of rare birds for years to help protect their natural nesting grounds.",
+    "options": {
+      "A": "study",
+      "B": "is studying",
+      "C": "have been studying",
+      "D": "had been studying"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục từ quá khứ đến hiện tại, dùng Hiện tại hoàn thành tiếp diễn (Present Perfect Continuous).",
+    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn",
+    "translation": "Các nhà sinh vật học đã và đang nghiên cứu các mô hình di cư của các loài chim quý hiếm trong nhiều năm để giúp bảo vệ môi trường làm tổ tự nhiên của chúng.",
+    "core_vocabulary": [
+      {
+        "word": "migration pattern",
+        "type": "n.",
+        "meaning": "mô hình di cư"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
     "id": "q1902",
     "question": "Mr. Vance ______ several different teaching methods before he found the one that engaged his students the most.",
     "options": {
@@ -15524,6 +13567,2584 @@ export const grammarQuestions = [
         "word": "engage",
         "type": "v.",
         "meaning": "thu hút/lôi cuốn"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1838",
+    "question": "Dr. Miller ______ the chemical reaction for eight hours before he realized the laboratory temperature was too high.",
+    "options": {
+      "A": "has been monitoring",
+      "B": "monitors",
+      "C": "monitored",
+      "D": "had been monitoring"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm/hành động khác trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
+    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
+    "translation": "Tiến sĩ Miller đã đang theo dõi phản ứng hóa học trong tám giờ trước khi ông nhận ra nhiệt độ phòng thí nghiệm quá cao.",
+    "core_vocabulary": [
+      {
+        "word": "monitor",
+        "type": "v.",
+        "meaning": "theo dõi/giám sát"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1913",
+    "question": "The software architects ______ the new cloud infrastructure for six months by the time the project was officially greenlit.",
+    "options": {
+      "A": "have been designing",
+      "B": "design",
+      "C": "designed",
+      "D": "had been designing"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
+    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
+    "translation": "Các kiến trúc sư phần mềm đã đang thiết kế cơ sở hạ tầng đám mây mới trong sáu tháng vào thời điểm dự án chính thức được phê duyệt.",
+    "core_vocabulary": [
+      {
+        "word": "infrastructure",
+        "type": "n.",
+        "meaning": "cơ sở hạ tầng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1928",
+    "question": "The local community center ______ free English literacy classes for adults since the beginning of the year.",
+    "options": {
+      "A": "is providing",
+      "B": "provides",
+      "C": "has been providing",
+      "D": "had provided"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục từ quá khứ đến hiện tại, dùng Hiện tại hoàn thành tiếp diễn.",
+    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn",
+    "translation": "Trung tâm cộng đồng địa phương đã và đang cung cấp các lớp học tiếng Anh miễn phí cho người lớn kể từ đầu năm.",
+    "core_vocabulary": [
+      {
+        "word": "literacy",
+        "type": "n.",
+        "meaning": "trình độ học vấn/sự biết chữ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1876",
+    "question": "The wildlife photographer ______ in the Amazon rainforest for months to capture images of rare jaguars.",
+    "options": {
+      "A": "resides",
+      "B": "is residing",
+      "C": "has been residing",
+      "D": "had residing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại, dùng Hiện tại hoàn thành tiếp diễn.",
+    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn",
+    "translation": "Nhiếp ảnh gia động vật hoang dã đã và đang cư trú trong rừng mưa Amazon trong nhiều tháng để ghi lại hình ảnh những con báo đốm hiếm gặp.",
+    "core_vocabulary": [
+      {
+        "word": "reside",
+        "type": "v.",
+        "meaning": "cư trú/trú ngụ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0576",
+    "question": "More university students ______ in internships in the last five years than ever before.",
+    "options": {
+      "A": "will participate",
+      "B": "participating",
+      "C": "have participated",
+      "D": "were participated"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'in the last five years' là dấu hiệu của thì hiện tại hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Nhiều sinh viên đã tham gia vào các kỳ thực tập trong 5 năm qua hơn bao giờ hết.",
+    "core_vocabulary": [
+      {
+        "word": "participate",
+        "type": "v.",
+        "meaning": "tham gia"
+      },
+      {
+        "word": "internship",
+        "type": "n.",
+        "meaning": "kỳ thực tập"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1808",
+    "question": "Ms. Sterling ______ as the lead violinist for the symphony orchestra since they moved to the new theater.",
+    "options": {
+      "A": "has performed",
+      "B": "had performed",
+      "C": "performs",
+      "D": "is performing"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'since' chỉ hành động bắt đầu trong quá khứ và kéo dài đến hiện tại, dùng thì Hiện tại hoàn thành (Present Perfect).",
+    "explanation_grammar": "Hiện tại hoàn thành",
+    "translation": "Cô Sterling đã biểu diễn với tư cách là nghệ sĩ vĩ cầm chính cho dàn nhạc giao hưởng kể từ khi họ chuyển đến nhà hát mới.",
+    "core_vocabulary": [
+      {
+        "word": "symphony",
+        "type": "n.",
+        "meaning": "dàn nhạc giao hưởng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1883",
+    "question": "Ms. Larousse ______ as the lead set designer for the national theater company since she returned from her residency in Paris.",
+    "options": {
+      "A": "is designing",
+      "B": "designs",
+      "C": "has served",
+      "D": "had served"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'since' chỉ hành động kéo dài đến hiện tại, dùng Hiện tại hoàn thành.",
+    "explanation_grammar": "Hiện tại hoàn thành",
+    "translation": "Cô Larousse đã đảm nhiệm vai trò thiết kế bối cảnh chính cho công ty kịch quốc gia kể từ khi cô trở về sau kỳ lưu trú tại Paris.",
+    "core_vocabulary": [
+      {
+        "word": "residency",
+        "type": "n.",
+        "meaning": "kỳ lưu trú/nội trú"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1833",
+    "question": "Ms. Zhao ______ as the principal dancer for the City Ballet since she graduated from the national academy.",
+    "options": {
+      "A": "is dancing",
+      "B": "dances",
+      "C": "has danced",
+      "D": "had danced"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'since' dùng với thì Hiện tại hoàn thành (Present Perfect).",
+    "explanation_grammar": "Hiện tại hoàn thành",
+    "translation": "Cô Zhao đã khiêu vũ với tư cách là vũ công chính cho City Ballet kể từ khi cô tốt nghiệp học viện quốc gia.",
+    "core_vocabulary": [
+      {
+        "word": "principal dancer",
+        "type": "n.",
+        "meaning": "vũ công chính"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1858",
+    "question": "Ms. Moretti ______ as the chief curator for the National Gallery since the previous director retired.",
+    "options": {
+      "A": "is serving",
+      "B": "serves",
+      "C": "has served",
+      "D": "had served"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Dấu hiệu 'since' chỉ hành động kéo dài đến hiện tại, dùng Hiện tại hoàn thành.",
+    "explanation_grammar": "Hiện tại hoàn thành",
+    "translation": "Cô Moretti đã đảm nhiệm chức vụ giám tuyển trưởng cho Phòng triển lãm Quốc gia kể từ khi giám đốc tiền nhiệm nghỉ hưu.",
+    "core_vocabulary": [
+      {
+        "word": "curator",
+        "type": "n.",
+        "meaning": "giám tuyển/người quản lý bảo tàng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0023",
+    "question": "Over the past ten years, Bellworth Medical Clinic ______ Atlan Protection officers for all security needs.",
+    "options": {
+      "A": "is hiring",
+      "B": "has hired",
+      "C": "were hiring",
+      "D": "was hired"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cụm 'Over the past ten years' (Trong suốt 10 năm qua) là dấu hiệu của thì Hiện tại hoàn thành, diễn tả một hành động bắt đầu trong quá khứ kéo dài đến hiện tại. Chủ ngữ số ít nên dùng 'has hired'.",
+    "explanation_grammar": "Thì Hiện tại hoàn thành với dấu hiệu 'Over/For/During + the past/last + khoảng thời gian'.",
+    "translation": "Trong mười năm qua, Phòng khám Y khoa Bellworth đã thuê các nhân viên an ninh của Atlan Protection cho mọi nhu cầu bảo vệ.",
+    "core_vocabulary": [
+      {
+        "word": "hire",
+        "type": "v.",
+        "meaning": "thuê, tuyển dụng"
+      },
+      {
+        "word": "security",
+        "type": "n.",
+        "meaning": "an ninh, bảo vệ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1927",
+    "question": "The chef ______ all the ingredients for the tasting menu before the restaurant's first guests arrived.",
+    "options": {
+      "A": "prep",
+      "B": "has prepped",
+      "C": "is prepping",
+      "D": "had prepped"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Quá khứ hoàn thành",
+    "translation": "Đầu bếp đã chuẩn bị tất cả các nguyên liệu cho thực đơn nếm thử trước khi những vị khách đầu tiên của nhà hàng đến.",
+    "core_vocabulary": [
+      {
+        "word": "tasting menu",
+        "type": "n.",
+        "meaning": "thực đơn nếm thử"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0003",
+    "question": "Ms. DeSoto ______ all employees to come to last week's budget meeting even though only officers were obligated to attend.",
+    "options": {
+      "A": "to have urged",
+      "B": "had urged",
+      "C": "will have urged",
+      "D": "was urged"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự việc 'budget meeting' mang dấu hiệu 'last week' và 'were obligated' là ở quá khứ. Việc Ms.Desoto 'hối thúc' xảy ra trước hoặc để nhấn mạnh hành động đã diễn ra hoàn tât trong quá khứ đó nên ta dùng thì quá khứ hoàn thành. (D sai vì mang nghĩa bị động, cô ấy là người chủ động hối thúc).",
+    "explanation_grammar": "Thì quá khứ hoàn thành (had + V3/ed) diễn tả một hành động xảy ra hoàn tất tại hoặc trước một thời điểm trong quá khứ.",
+    "translation": "Cô DeSoto đã thúc giục tất cả nhân viên đến dự cuộc họp ngân sách tuần trước mặc dù chỉ có các quản lý mới bắt buộc phải tham gia.",
+    "core_vocabulary": [
+      {
+        "word": "urge",
+        "type": "v.",
+        "meaning": "hối thúc, giục giã"
+      },
+      {
+        "word": "employee",
+        "type": "n.",
+        "meaning": "nhân viên"
+      },
+      {
+        "word": "obligated",
+        "type": "adj.",
+        "meaning": "bắt buộc, có nghĩa vụ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1916",
+    "question": "By the end of this fiscal year, the tech startup ______ its latest mobile operating system in thirty different languages.",
+    "options": {
+      "A": "updates",
+      "B": "will update",
+      "C": "is updating",
+      "D": "will have updated"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động sẽ hoàn thành trước một mốc thời gian tương lai, dùng Tương lai hoàn thành.",
+    "explanation_grammar": "Tương lai hoàn thành",
+    "translation": "Vào cuối năm tài chính này, công ty khởi nghiệp công nghệ sẽ hoàn thành việc cập nhật hệ điều hành di động mới nhất của mình sang ba mươi ngôn ngữ khác nhau.",
+    "core_vocabulary": [
+      {
+        "word": "fiscal year",
+        "type": "n.",
+        "meaning": "năm tài chính"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1827",
+    "question": "Mr. Henderson ______ several different diet plans before he finally found one that improved his health.",
+    "options": {
+      "A": "had tried",
+      "B": "tries",
+      "C": "is trying",
+      "D": "will try"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động xảy ra trước một hành động khác trong quá khứ (tìm thấy), dùng thì Quá khứ hoàn thành.",
+    "explanation_grammar": "Quá khứ hoàn thành",
+    "translation": "Ông Henderson đã thử vài chế độ ăn kiêng khác nhau trước khi cuối cùng tìm thấy một chế độ giúp cải thiện sức khỏe của mình.",
+    "core_vocabulary": [
+      {
+        "word": "diet plan",
+        "type": "n.",
+        "meaning": "chế độ ăn kiêng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0028",
+    "question": "The technician ______ repairs on the machinery, so production of the X220 will resume when she has finished.",
+    "options": {
+      "A": "making",
+      "B": "had made",
+      "C": "has been making",
+      "D": "will have been made"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Vế sau dùng thì tương lai (will resume) và liên kết bởi 'so' (vì vậy). Việc kỹ thuật viên 'đang thực hiện' sửa chữa diễn ra từ quá khứ và vẫn đang tiếp diễn ở hiện tại (chưa xong). Do đó dùng Hiện tại hoàn thành tiếp diễn (has been making) là phù hợp nhất.",
+    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn: S + have/has + been + V-ing.",
+    "translation": "Kỹ thuật viên hiện vẫn đang thực hiện sửa chữa trên máy móc, vì vậy việc sản xuất X220 sẽ tiếp tục lại khi cô ấy hoàn thành.",
+    "core_vocabulary": [
+      {
+        "word": "technician",
+        "type": "n.",
+        "meaning": "kỹ thuật viên"
+      },
+      {
+        "word": "resume",
+        "type": "v.",
+        "meaning": "tiếp tục lại (sau khi bị gián đoạn)"
+      },
+      {
+        "word": "machinery",
+        "type": "n.",
+        "meaning": "hệ thống máy móc"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1837",
+    "question": "By the time the auditor arrived, the accountant ______ all the financial discrepancies in the law firm's annual report.",
+    "options": {
+      "A": "identifies",
+      "B": "has identified",
+      "C": "is identifying",
+      "D": "had identified"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành (Past Perfect).",
+    "explanation_grammar": "Quá khứ hoàn thành",
+    "translation": "Vào thời điểm kiểm toán viên đến, kế toán đã xác định được tất cả các sai lệch tài chính trong báo cáo hàng năm của công ty luật.",
+    "core_vocabulary": [
+      {
+        "word": "discrepancy",
+        "type": "n.",
+        "meaning": "sự sai lệch/khác biệt"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0567",
+    "question": "By the time the merger was announced, Trexler Co. ______ operating under its new name, Trexler-Compton, Inc.",
+    "options": {
+      "A": "having begun",
+      "B": "begins",
+      "C": "will begin",
+      "D": "had begun"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc 'By the time + Past Simple, Past Perfect'. Hành động bắt đầu hoạt động dưới tên mới xảy ra trước một hành động khác trong quá khứ.",
+    "explanation_grammar": "Thì quá khứ hoàn thành",
+    "translation": "Vào thời điểm việc sáp nhập được công bố, Công ty Trexler đã bắt đầu hoạt động dưới cái tên mới.",
+    "core_vocabulary": [
+      {
+        "word": "merger",
+        "type": "n.",
+        "meaning": "sự sáp nhập"
+      },
+      {
+        "word": "announce",
+        "type": "v.",
+        "meaning": "công bố"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1855",
+    "question": "By the time the experiment concludes, the research scientists ______ data for over forty-eight hours straight.",
+    "options": {
+      "A": "collect",
+      "B": "have collected",
+      "C": "will collect",
+      "D": "will have been collecting"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng Tương lai hoàn thành tiếp diễn.",
+    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
+    "translation": "Vào thời điểm thí nghiệm kết thúc, các nhà khoa học nghiên cứu sẽ đã đang thu thập dữ liệu trong hơn bốn mươi tám giờ liên tục.",
+    "core_vocabulary": [
+      {
+        "word": "straight",
+        "type": "adv.",
+        "meaning": "liên tục"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1809",
+    "question": "The research scientists ______ on the vaccine trial for months before the first successful result was recorded.",
+    "options": {
+      "A": "has been working",
+      "B": "works",
+      "C": "had been working",
+      "D": "is working"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động xảy ra liên tục trước một mốc thời gian trong quá khứ, dùng thì Quá khứ hoàn thành tiếp diễn (Past Perfect Continuous).",
+    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
+    "translation": "Các nhà khoa học nghiên cứu đã đang làm việc thử nghiệm vắc-xin trong nhiều tháng trước khi kết quả thành công đầu tiên được ghi nhận.",
+    "core_vocabulary": [
+      {
+        "word": "vaccine trial",
+        "type": "n.",
+        "meaning": "thử nghiệm vắc-xin"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1888",
+    "question": "The programmers ______ the mobile application for five hours straight before they finally identified the source of the memory leak.",
+    "options": {
+      "A": "has been testing",
+      "B": "tests",
+      "C": "tested",
+      "D": "had been testing"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
+    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
+    "translation": "Các lập trình viên đã đang kiểm tra ứng dụng di động trong năm giờ liên tục trước khi họ cuối cùng xác định được nguồn gốc của việc rò rỉ bộ nhớ.",
+    "core_vocabulary": [
+      {
+        "word": "memory leak",
+        "type": "n.",
+        "meaning": "rò rỉ bộ nhớ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1909",
+    "question": "The environmental researchers ______ the water quality in the local lake for several months before the factory was finally inspected.",
+    "options": {
+      "A": "have been testing",
+      "B": "test",
+      "C": "is testing",
+      "D": "had been testing"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
+    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
+    "translation": "Các nhà nghiên cứu môi trường đã đang kiểm tra chất lượng nước ở hồ địa phương trong vài tháng trước khi nhà máy cuối cùng được kiểm tra.",
+    "core_vocabulary": [
+      {
+        "word": "validity",
+        "type": "n.",
+        "meaning": "tính hiệu lực/giá trị"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0566",
+    "question": "Waveby's new hair care products are being ______ to both men and women.",
+    "options": {
+      "A": "markets",
+      "B": "market",
+      "C": "marketing",
+      "D": "marketed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại tiếp diễn (are being + V3/ed).",
+    "explanation_grammar": "Thì hiện tại tiếp diễn, thể bị động",
+    "translation": "Các sản phẩm chăm sóc tóc mới của Waveby đang được tiếp thị cho cả nam và nữ.",
+    "core_vocabulary": [
+      {
+        "word": "hair care",
+        "type": "n.",
+        "meaning": "chăm sóc tóc"
+      },
+      {
+        "word": "market",
+        "type": "v.",
+        "meaning": "tiếp thị"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0632",
+    "question": "The error margin in the bisection method should be ______ carefully by the team.",
+    "options": {
+      "A": "calculating",
+      "B": "calculate",
+      "C": "calculated",
+      "D": "calculates"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động đi với động từ khuyết thiếu (should be + V3/ed).",
+    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
+    "translation": "Mức sai số trong phương pháp chia đôi nên được nhóm tính toán cẩn thận.",
+    "core_vocabulary": [
+      {
+        "word": "error margin",
+        "type": "n.",
+        "meaning": "mức sai số"
+      },
+      {
+        "word": "bisection method",
+        "type": "n.",
+        "meaning": "phương pháp chia đôi"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0641",
+    "question": "The container load capacity was ______ by the new logistics software last week.",
+    "options": {
+      "A": "optimize",
+      "B": "optimizes",
+      "C": "optimized",
+      "D": "optimizing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed) với dấu hiệu 'last week'.",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Khả năng chịu tải của container đã được tối ưu hóa bởi phần mềm hậu cần mới vào tuần trước.",
+    "core_vocabulary": [
+      {
+        "word": "optimize",
+        "type": "v.",
+        "meaning": "tối ưu hóa"
+      },
+      {
+        "word": "last week",
+        "type": "adv.",
+        "meaning": "tuần trước"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0655",
+    "question": "The updated business strategy was ______ by the board of directors last Monday morning.",
+    "options": {
+      "A": "approve",
+      "B": "approved",
+      "C": "approving",
+      "D": "approves"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed) với dấu hiệu 'last Monday morning'.",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Chiến lược kinh doanh cập nhật đã được hội đồng quản trị phê duyệt vào sáng thứ Hai tuần trước.",
+    "core_vocabulary": [
+      {
+        "word": "business strategy",
+        "type": "n.",
+        "meaning": "chiến lược kinh doanh"
+      },
+      {
+        "word": "approve",
+        "type": "v.",
+        "meaning": "phê duyệt"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q0606",
+    "question": "The imported fresh produce from the United States must be ______ carefully at the border.",
+    "options": {
+      "A": "inspect",
+      "B": "inspecting",
+      "C": "inspected",
+      "D": "inspects"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động đi kèm động từ khuyết thiếu (must be + V3/ed).",
+    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
+    "translation": "Nông sản tươi nhập khẩu từ Hoa Kỳ phải được kiểm tra cẩn thận tại biên giới.",
+    "core_vocabulary": [
+      {
+        "word": "fresh produce",
+        "type": "n.",
+        "meaning": "nông sản tươi"
+      },
+      {
+        "word": "inspect",
+        "type": "v.",
+        "meaning": "kiểm tra/thanh tra"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1819",
+    "question": "Daily breakfast ______ to all hotel guests in the dining hall from 6:00 AM to 10:00 AM.",
+    "options": {
+      "A": "is serving",
+      "B": "served",
+      "C": "is served",
+      "D": "serves"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự thật hiển nhiên/lịch trình ở dạng bị động, dùng Hiện tại đơn bị động.",
+    "explanation_grammar": "Hiện tại đơn bị động",
+    "translation": "Bữa sáng hàng ngày được phục vụ cho tất cả khách lưu trú tại sảnh ăn từ 6:00 sáng đến 10:00 sáng.",
+    "core_vocabulary": [
+      {
+        "word": "dining hall",
+        "type": "n.",
+        "meaning": "sảnh ăn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1820",
+    "question": "The prestigious award ______ to the young novelist during the gala ceremony last night.",
+    "options": {
+      "A": "awards",
+      "B": "was awarding",
+      "C": "awarded",
+      "D": "was awarded"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
+    "explanation_grammar": "Quá khứ đơn bị động",
+    "translation": "Giải thưởng danh giá đã được trao cho tiểu thuyết gia trẻ tuổi trong buổi lễ gala tối qua.",
+    "core_vocabulary": [
+      {
+        "word": "prestigious",
+        "type": "adj.",
+        "meaning": "danh giá/uy tín"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0018",
+    "question": "All four walls of the greenhouse ______ of fully tempered glass.",
+    "options": {
+      "A": "construct",
+      "B": "constructing",
+      "C": "have constructed",
+      "D": "will be constructed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "4 bức tường nhà kính ('All four walls') không thể làm chủ thể chủ động cho hành động 'xây dựng', chúng phải 'được xây dựng'. Trong các phương án chỉ duy nhất D là thể bị động (will be + V3/ed).",
+    "explanation_grammar": "Câu bị động ở thì tương lai đơn: S (vật) + will be + V3/ed.",
+    "translation": "Cả bốn bức tường của nhà kính sẽ được thiết kế/xây bằng kính cường lực toàn phần.",
+    "core_vocabulary": [
+      {
+        "word": "greenhouse",
+        "type": "n.",
+        "meaning": "nhà kính (trồng cây)"
+      },
+      {
+        "word": "construct",
+        "type": "v.",
+        "meaning": "xây dựng, thi công"
+      },
+      {
+        "word": "tempered glass",
+        "type": "n.",
+        "meaning": "kính cường lực"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0024",
+    "question": "Northeast Community Finance ______ an online system in order to shorten service lines at branch locations.",
+    "options": {
+      "A": "is implemented",
+      "B": "to have been implementing",
+      "C": "has implemented",
+      "D": "to be implementing"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu còn thiếu động từ chính (finite verb). Đáp án B và D ở dạng nguyên thể, A là bị động (sai vì tổ chức tài chính chủ động triển khai). Chỉ có C là thì Hiện tại hoàn thành chủ động phù hợp ngữ pháp và ý nghĩa.",
+    "explanation_grammar": "Một câu đơn hoàn chỉnh luôn cần một động từ chia theo thì (finite verb).",
+    "translation": "Tổ chức Tài chính Cộng đồng Northeast đã triển khai một hệ thống trực tuyến nhằm rút ngắn hàng đợi dịch vụ tại các chi nhánh.",
+    "core_vocabulary": [
+      {
+        "word": "implement",
+        "type": "v.",
+        "meaning": "thực hiện, triển khai"
+      },
+      {
+        "word": "shorten",
+        "type": "v.",
+        "meaning": "rút ngắn"
+      },
+      {
+        "word": "branch",
+        "type": "n.",
+        "meaning": "chi nhánh"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1900",
+    "question": "The city's botanical garden ______ more than 2,000 species of exotic plants since it opened fifty years ago.",
+    "options": {
+      "A": "collects",
+      "B": "is collecting",
+      "C": "has collected",
+      "D": "was collected"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại, dùng Hiện tại hoàn thành.",
+    "explanation_grammar": "Hiện tại hoàn thành",
+    "translation": "Vườn bách thảo của thành phố đã thu thập được hơn 2.000 loài thực vật ngoại lai kể từ khi mở cửa cách đây năm mươi năm.",
+    "core_vocabulary": [
+      {
+        "word": "exotic",
+        "type": "adj.",
+        "meaning": "ngoại lai/kì lạ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0577",
+    "question": "The Salisbury Nature Club's treasurer ______ and suggested revisions to the budget for the next financial quarter.",
+    "options": {
+      "A": "is examining",
+      "B": "will examine",
+      "C": "to examine",
+      "D": "has examined"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Động từ 'suggested' là quá khứ, 'has examined' phù hợp để chỉ chuỗi hành động vừa hoàn thành.",
+    "explanation_grammar": "Thì hiện tại hoàn thành",
+    "translation": "Thủ quỹ của Câu lạc bộ Salisbury đã kiểm tra và đề xuất các sửa đổi cho ngân sách.",
+    "core_vocabulary": [
+      {
+        "word": "treasurer",
+        "type": "n.",
+        "meaning": "thủ quỹ"
+      },
+      {
+        "word": "revision",
+        "type": "n.",
+        "meaning": "sự sửa đổi"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1887",
+    "question": "By the time the scholarship committee met, the applicant ______ all the necessary recommendation letters.",
+    "options": {
+      "A": "submits",
+      "B": "has submitted",
+      "C": "is submitting",
+      "D": "had submitted"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Quá khứ hoàn thành",
+    "translation": "Vào thời điểm hội đồng học bổng họp, ứng viên đã nộp tất cả các thư giới thiệu cần thiết.",
+    "core_vocabulary": [
+      {
+        "word": "recommendation letter",
+        "type": "n.",
+        "meaning": "thư giới thiệu"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1852",
+    "question": "The travelers ______ all their hotel reservations before they found out the international flight was canceled.",
+    "options": {
+      "A": "confirm",
+      "B": "have confirmed",
+      "C": "is confirming",
+      "D": "had confirmed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động xảy ra trước một hành động khác trong quá khứ (biết), dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Quá khứ hoàn thành",
+    "translation": "Những người du lịch đã xác nhận tất cả các đặt phòng khách sạn trước khi họ biết rằng chuyến bay quốc tế đã bị hủy.",
+    "core_vocabulary": [
+      {
+        "word": "reservation",
+        "type": "n.",
+        "meaning": "sự đặt chỗ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0622",
+    "question": "The time estimation for the new facility construction was ______ using the PERT method.",
+    "options": {
+      "A": "determining",
+      "B": "determined",
+      "C": "determines",
+      "D": "determine"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động quá khứ đơn (was + V3/ed).",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Việc ước tính thời gian xây dựng cơ sở mới đã được xác định bằng phương pháp PERT.",
+    "core_vocabulary": [
+      {
+        "word": "determine",
+        "type": "v.",
+        "meaning": "xác định"
+      },
+      {
+        "word": "time estimation",
+        "type": "n.",
+        "meaning": "sự ước tính thời gian"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0676",
+    "question": "Over 1,258 units of ASUS ROG Strix mainboards were ______ to the distributor yesterday.",
+    "options": {
+      "A": "delivered",
+      "B": "deliver",
+      "C": "delivers",
+      "D": "delivering"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động quá khứ đơn (were + V3/ed) với dấu hiệu 'yesterday'.",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Hơn 1.258 bộ bo mạch chủ ASUS ROG Strix đã được giao cho nhà phân phối vào ngày hôm qua.",
+    "core_vocabulary": [
+      {
+        "word": "distributor",
+        "type": "n.",
+        "meaning": "nhà phân phối"
+      },
+      {
+        "word": "deliver",
+        "type": "v.",
+        "meaning": "giao hàng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0614",
+    "question": "The project budget was ______ to maintain the balance between cost, schedule, and quality.",
+    "options": {
+      "A": "adjust",
+      "B": "adjusting",
+      "C": "adjusted",
+      "D": "adjusts"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed).",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Ngân sách dự án đã được điều chỉnh để duy trì sự cân bằng giữa chi phí, tiến độ và chất lượng.",
+    "core_vocabulary": [
+      {
+        "word": "balance",
+        "type": "n.",
+        "meaning": "sự cân bằng"
+      },
+      {
+        "word": "adjust",
+        "type": "v.",
+        "meaning": "điều chỉnh"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0659",
+    "question": "Fresh produce from the United States is ______ at specific temperatures during the journey.",
+    "options": {
+      "A": "maintaining",
+      "B": "maintained",
+      "C": "maintains",
+      "D": "maintain"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (is + V3/ed).",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Nông sản tươi từ Hoa Kỳ được duy trì ở nhiệt độ cụ thể trong suốt hành trình.",
+    "core_vocabulary": [
+      {
+        "word": "maintain",
+        "type": "v.",
+        "meaning": "duy trì"
+      },
+      {
+        "word": "journey",
+        "type": "n.",
+        "meaning": "hành trình/chuyến đi"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0016",
+    "question": "Your order cannot ______ until we have received full payment.",
+    "options": {
+      "A": "to process",
+      "B": "be processed",
+      "C": "being processed",
+      "D": "has processed"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ ngữ 'Your order' (Đơn hàng của bạn) là vật nên phải mang nghĩa bị động: 'được xử lý' thay vì tự xử lý. Phía trước có động từ khuyết thiếu 'cannot', cấu trúc là 'cannot + be + V3/ed'.",
+    "explanation_grammar": "Bị động của modal verb (can/could/may/must..): Modal + be + V3/ed.",
+    "translation": "Đơn đặt hàng của bạn không thể được xử lý cho đến khi chúng tôi nhận được toàn bộ khoản thanh toán.",
+    "core_vocabulary": [
+      {
+        "word": "order",
+        "type": "n.",
+        "meaning": "đơn đặt hàng"
+      },
+      {
+        "word": "process",
+        "type": "v.",
+        "meaning": "xử lý"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1824",
+    "question": "All patient data ______ on the hospital's secure cloud server starting from next month.",
+    "options": {
+      "A": "store",
+      "B": "storing",
+      "C": "will be stored",
+      "D": "will store"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động trong tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
+    "explanation_grammar": "Tương lai đơn bị động",
+    "translation": "Tất cả dữ liệu bệnh nhân sẽ được lưu trữ trên máy chủ đám mây bảo mật của bệnh viện bắt đầu từ tháng tới.",
+    "core_vocabulary": [
+      {
+        "word": "secure",
+        "type": "adj.",
+        "meaning": "an toàn/bảo mật"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0006",
+    "question": "A special sale on stationery ______ on the Write Things Web site yesterday.",
+    "options": {
+      "A": "was announced",
+      "B": "announced",
+      "C": "was announcing",
+      "D": "to announce"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ ngữ 'A special sale' (đợt giảm giá) là sự vật, không thể tự thực hiện hành động 'thông báo', do đó động từ phải ở thể bị động. Trạng từ 'yesterday' (hôm qua) yêu cầu chia thì quá khứ đơn bị động.",
+    "explanation_grammar": "Cấu trúc bị động thì quá khứ đơn: S (vật) + was/were + V3/ed.",
+    "translation": "Một đợt giảm giá đặc biệt cho văn phòng phẩm đã được thông báo trên trang web Write Things ngày hôm qua.",
+    "core_vocabulary": [
+      {
+        "word": "stationery",
+        "type": "n.",
+        "meaning": "văn phòng phẩm"
+      },
+      {
+        "word": "announce",
+        "type": "v.",
+        "meaning": "thông báo, loan báo"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1818",
+    "question": "All prescription medications ______ exactly as directed by the attending physician.",
+    "options": {
+      "A": "must be taken",
+      "B": "must take",
+      "C": "must be taking",
+      "D": "must to take"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
+    "explanation_grammar": "Bị động (Passive Voice)",
+    "translation": "Tất cả các loại thuốc kê đơn phải được dùng chính xác theo chỉ dẫn của bác sĩ điều trị.",
+    "core_vocabulary": [
+      {
+        "word": "prescription",
+        "type": "n.",
+        "meaning": "đơn thuốc"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0579",
+    "question": "All passengers ______ to stay seated while the bus is in motion.",
+    "options": {
+      "A": "can require",
+      "B": "are required",
+      "C": "are requiring",
+      "D": "have required"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động (được yêu cầu). Quy định chung ở hiện tại.",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Tất cả hành khách được yêu cầu ngồi yên tại chỗ khi xe buýt đang di chuyển.",
+    "core_vocabulary": [
+      {
+        "word": "stay seated",
+        "type": "v.",
+        "meaning": "ngồi yên tại chỗ"
+      },
+      {
+        "word": "in motion",
+        "type": "phr.",
+        "meaning": "đang chuyển động"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0568",
+    "question": "Laboratory conditions ______ frequently to ensure temperature stability.",
+    "options": {
+      "A": "are monitored",
+      "B": "monitor",
+      "C": "are monitoring",
+      "D": "monitored"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ ngữ là vật nên cần bị động. 'Frequently' chỉ thói quen lặp lại ở hiện tại.",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Các điều kiện trong phòng thí nghiệm được theo dõi thường xuyên để đảm bảo sự ổn định của nhiệt độ.",
+    "core_vocabulary": [
+      {
+        "word": "laboratory",
+        "type": "n.",
+        "meaning": "phòng thí nghiệm"
+      },
+      {
+        "word": "monitor",
+        "type": "v.",
+        "meaning": "theo dõi"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0573",
+    "question": "The office complex ______ on the outskirts of the pedestrian shopping area.",
+    "options": {
+      "A": "builder",
+      "B": "built",
+      "C": "will be built",
+      "D": "are building"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ ngữ là vật nên cần bị động. 'Will be built' chỉ một kế hoạch tương lai.",
+    "explanation_grammar": "Thì tương lai đơn, thể bị động",
+    "translation": "Khu phức hợp văn phòng sẽ được xây dựng ở ngoại ô khu mua sắm dành cho người đi bộ.",
+    "core_vocabulary": [
+      {
+        "word": "outskirts",
+        "type": "n.",
+        "meaning": "ngoại ô"
+      },
+      {
+        "word": "pedestrian",
+        "type": "n.",
+        "meaning": "người đi bộ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1845",
+    "question": "The museum's new modern art wing ______ by a famous Italian architect and completed earlier this year.",
+    "options": {
+      "A": "designs",
+      "B": "was designing",
+      "C": "was designed",
+      "D": "designed"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự việc trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
+    "explanation_grammar": "Quá khứ đơn bị động",
+    "translation": "Cánh nhà triển lãm nghệ thuật hiện đại mới của bảo tàng được thiết kế bởi một kiến trúc sư nổi tiếng người Ý và hoàn thành vào đầu năm nay.",
+    "core_vocabulary": [
+      {
+        "word": "architect",
+        "type": "n.",
+        "meaning": "kiến trúc sư"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1924",
+    "question": "All employee payroll records ______ on a secure, encrypted server starting from the next pay period.",
+    "options": {
+      "A": "will be stored",
+      "B": "store",
+      "C": "storing",
+      "D": "will store"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự việc tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
+    "explanation_grammar": "Tương lai đơn bị động",
+    "translation": "Tất cả hồ sơ lương của nhân viên sẽ được lưu trữ trên một máy chủ bảo mật, mã hóa bắt đầu từ kỳ lương tiếp theo.",
+    "core_vocabulary": [
+      {
+        "word": "payroll",
+        "type": "n.",
+        "meaning": "bảng lương"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1875",
+    "question": "The winners of the short story competition ______ on the magazine's official website next Friday.",
+    "options": {
+      "A": "announce",
+      "B": "announcing",
+      "C": "will be announced",
+      "D": "will announce"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự việc trong tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
+    "explanation_grammar": "Tương lai đơn bị động",
+    "translation": "Những người chiến thắng trong cuộc thi truyện ngắn sẽ được công bố trên trang web chính thức của tạp chí vào thứ Sáu tới.",
+    "core_vocabulary": [
+      {
+        "word": "competition",
+        "type": "n.",
+        "meaning": "cuộc thi"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1893",
+    "question": "Safety procedures ______ by all laboratory personnel to prevent accidental exposure to hazardous chemicals.",
+    "options": {
+      "A": "must follow",
+      "B": "must be followed",
+      "C": "must be following",
+      "D": "must to follow"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
+    "explanation_grammar": "Bị động",
+    "translation": "Các quy trình an toàn phải được tuân thủ bởi tất cả nhân viên phòng thí nghiệm để ngăn ngừa việc tiếp xúc vô tình với các hóa chất nguy hiểm.",
+    "core_vocabulary": [
+      {
+        "word": "hazardous",
+        "type": "adj.",
+        "meaning": "nguy hiểm"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1843",
+    "question": "The final version of the lease agreement must ______ by both parties before the office keys are handed over.",
+    "options": {
+      "A": "sign",
+      "B": "be signed",
+      "C": "signing",
+      "D": "to sign"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
+    "explanation_grammar": "Bị động",
+    "translation": "Phiên bản cuối cùng của thỏa thuận thuê nhà phải được ký kết bởi cả hai bên trước khi bàn giao chìa khóa văn phòng.",
+    "core_vocabulary": [
+      {
+        "word": "lease agreement",
+        "type": "n.",
+        "meaning": "hợp đồng thuê nhà"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0017",
+    "question": "The equipment-use guidelines ______ on our internal corporate Web site.",
+    "options": {
+      "A": "may find",
+      "B": "can be found",
+      "C": "have found",
+      "D": "have to find"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Vì 'guidelines' (các hướng dẫn) không thể tự 'tìm kiếm', nó là đối tượng bị hành động tác động tới (vật). Vì vậy đáp án phải mang yếu tố bị động 'có thể được tìm thấy'.",
+    "explanation_grammar": "Cấu trúc bị động động từ khuyết thiếu Can: Can + be + V3/ed.",
+    "translation": "Các hướng dẫn sử dụng thiết bị có thể được tìm thấy trên trang web nội bộ của công ty chúng tôi.",
+    "core_vocabulary": [
+      {
+        "word": "guideline",
+        "type": "n.",
+        "meaning": "đường lối, sách hướng dẫn"
+      },
+      {
+        "word": "internal",
+        "type": "adj.",
+        "meaning": "nội bộ"
+      },
+      {
+        "word": "corporate",
+        "type": "adj.",
+        "meaning": "thuộc công ty, đoàn thể"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0007",
+    "question": "Written permission must ______ before using Thavor Corporation's logo.",
+    "options": {
+      "A": "to obtain",
+      "B": "obtained",
+      "C": "be obtained",
+      "D": "obtaining"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ ngữ 'Written permission' (Sự cho phép bằng văn bản) là danh từ chỉ vật nên câu mang nghĩa bị động. Đi theo sau động từ khuyết thiếu (modal verb) 'must' sẽ là cấu trúc bị động nguyên thể: 'be + V3/ed'.",
+    "explanation_grammar": "Thể bị động của động từ khuyết thiếu (must/can/will...): Modal Verb + be + V3/ed.",
+    "translation": "Sự cho phép bằng văn bản phải được lấy (xin phép) trước khi sử dụng logo của tập đoàn Thavor.",
+    "core_vocabulary": [
+      {
+        "word": "written permission",
+        "type": "n.",
+        "meaning": "sự cho phép bằng văn bản"
+      },
+      {
+        "word": "obtain",
+        "type": "v.",
+        "meaning": "đạt được, xin được, kiếm được"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1918",
+    "question": "All laboratory protocols ______ strictly by the research assistants to ensure the validity of the experiment results.",
+    "options": {
+      "A": "must follow",
+      "B": "must be followed",
+      "C": "must be following",
+      "D": "must to follow"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
+    "explanation_grammar": "Bị động",
+    "translation": "Tất cả các quy trình phòng thí nghiệm phải được tuân thủ nghiêm ngặt bởi các trợ lý nghiên cứu để đảm bảo tính xác thực của các kết quả thí nghiệm.",
+    "core_vocabulary": [
+      {
+        "word": "protocol",
+        "type": "n.",
+        "meaning": "quy trình/nghi thức"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1874",
+    "question": "The historical monument in the town square is currently ______ to prevent further weather damage.",
+    "options": {
+      "A": "cleaning",
+      "B": "cleaned",
+      "C": "being cleaned",
+      "D": "to clean"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động.",
+    "explanation_grammar": "Hiện tại tiếp diễn bị động",
+    "translation": "Đài kỷ niệm lịch sử ở quảng trường thị trấn hiện đang được làm sạch để ngăn chặn hư hại thêm do thời tiết.",
+    "core_vocabulary": [
+      {
+        "word": "prevent",
+        "type": "v.",
+        "meaning": "ngăn chặn"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0629",
+    "question": "Over 1,000 units of the ASUS ROG Strix mainboards were ______ to the retailer this morning.",
+    "options": {
+      "A": "shipped",
+      "B": "ships",
+      "C": "shipping",
+      "D": "ship"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động quá khứ đơn (were + V3/ed).",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Hơn 1.000 bộ bo mạch chủ ASUS ROG Strix đã được vận chuyển đến nhà bán lẻ vào sáng nay.",
+    "core_vocabulary": [
+      {
+        "word": "retailer",
+        "type": "n.",
+        "meaning": "nhà bán lẻ"
+      },
+      {
+        "word": "ship",
+        "type": "v.",
+        "meaning": "vận chuyển"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0009",
+    "question": "Sookie Choi's latest children's book is being ______ by Chung-He Park.",
+    "options": {
+      "A": "illustrating",
+      "B": "illustrated",
+      "C": "illustration",
+      "D": "illustrates"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cụm 'is being' cộng với dấu hiệu 'by Chung-He Park' chỉ ra đây là câu bị động thì hiện tại tiếp diễn. Dạng từ cần điền phải là động từ ở thì Phân từ 2 (V3/ed).",
+    "explanation_grammar": "Cấu trúc bị động ở thì hiện tại tiếp diễn: S + is/am/are + being + V3/ed + (by O).",
+    "translation": "Cuốn sách thiếu nhi mới nhất của Sookie Choi đang được minh họa bởi Chung-He Park.",
+    "core_vocabulary": [
+      {
+        "word": "illustrate",
+        "type": "v.",
+        "meaning": "minh họa"
+      },
+      {
+        "word": "latest",
+        "type": "adj.",
+        "meaning": "mới nhất, gần đây nhất"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0657",
+    "question": "All shipping documents must be ______ carefully before the cargo leaves the port.",
+    "options": {
+      "A": "checked",
+      "B": "check",
+      "C": "checks",
+      "D": "checking"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động đi kèm động từ khuyết thiếu (must be + V3/ed).",
+    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
+    "translation": "Tất cả các chứng từ vận chuyển phải được kiểm tra cẩn thận trước khi hàng hóa rời cảng.",
+    "core_vocabulary": [
+      {
+        "word": "shipping document",
+        "type": "n.",
+        "meaning": "chứng từ vận chuyển"
+      },
+      {
+        "word": "port",
+        "type": "n.",
+        "meaning": "cảng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0689",
+    "question": "The linear trendlines in the spreadsheet are ______ automatically every Monday morning.",
+    "options": {
+      "A": "generated",
+      "B": "generating",
+      "C": "generate",
+      "D": "generates"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại đơn (are + V3/ed).",
+    "explanation_grammar": "Thì hiện tại đơn, thể bị động",
+    "translation": "Các đường xu hướng tuyến tính trong bảng tính được tạo tự động vào mỗi sáng thứ Hai.",
+    "core_vocabulary": [
+      {
+        "word": "linear trendline",
+        "type": "n.",
+        "meaning": "đường xu hướng tuyến tính"
+      },
+      {
+        "word": "automatic",
+        "type": "adj.",
+        "meaning": "tự động"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1870",
+    "question": "The new residential skyscraper ______ by an award-winning firm of architects last year.",
+    "options": {
+      "A": "designs",
+      "B": "was designing",
+      "C": "was designed",
+      "D": "designed"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự việc trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
+    "explanation_grammar": "Quá khứ đơn bị động",
+    "translation": "Tòa nhà chọc trời dân cư mới được thiết kế bởi một công ty kiến trúc từng đoạt giải thưởng vào năm ngoái.",
+    "core_vocabulary": [
+      {
+        "word": "skyscraper",
+        "type": "n.",
+        "meaning": "tòa nhà chọc trời"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0019",
+    "question": "Ms. Hyun is reviewing the training manual to see if updates ______.",
+    "options": {
+      "A": "need",
+      "B": "needing",
+      "C": "are needed",
+      "D": "to be needed"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ ngữ của vế 'if' là 'updates' (những bản sửa đổi / nâng cấp cập nhật). Các sửa đổi này tự chúng không thể 'need' (cần thiết cái gì khác), mà chúng phải 'được cần đến'. Do đó dùng bị động 'are needed' để tạo thành mệnh đề chuẩn.",
+    "explanation_grammar": "Câu bị động thì hiện tại đơn: S + am/is/are + V(p.p/ed).",
+    "translation": "Cô Hyun đang xem xét lại cuốn sổ tay đào tạo để xem liệu các bản cập nhật có cần thiết hay không.",
+    "core_vocabulary": [
+      {
+        "word": "review",
+        "type": "v.",
+        "meaning": "xem xét, duyệt thẩm định lại"
+      },
+      {
+        "word": "manual",
+        "type": "n.",
+        "meaning": "sổ tay hướng dẫn làm việc"
+      },
+      {
+        "word": "update",
+        "type": "n.",
+        "meaning": "sự / bản cập nhật"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0010",
+    "question": "The salmon dish at Salia's Café ______ with a brown sugar, mustard, and pepper glaze.",
+    "options": {
+      "A": "to serve",
+      "B": "will serve",
+      "C": "is served",
+      "D": "was serving"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "'The salmon dish' (món cá hồi) là vật, phải mang nghĩa bị động ('được phục vụ'). Câu diễn tả một sự thật hiển nhiên/ thói quen cố định trong menu nhà hàng, nên ta chia thì hiện tại đơn ở thể bị động.",
+    "explanation_grammar": "Hiện tại đơn bị động: S + is/am/are + V3/ed.",
+    "translation": "Món cá hồi tại Salia's Café được phục vụ với lớp men đường nâu, mù tạt và hạt tiêu.",
+    "core_vocabulary": [
+      {
+        "word": "salmon",
+        "type": "n.",
+        "meaning": "cá hồi"
+      },
+      {
+        "word": "serve",
+        "type": "v.",
+        "meaning": "phục vụ (đồ ăn, nước uống)"
+      },
+      {
+        "word": "mustard",
+        "type": "n.",
+        "meaning": "mù tạt"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1850",
+    "question": "New scholarship opportunities ______ on the university's official portal starting next academic year.",
+    "options": {
+      "A": "announce",
+      "B": "announcing",
+      "C": "will be announced",
+      "D": "will announce"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự việc trong tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
+    "explanation_grammar": "Tương lai đơn bị động",
+    "translation": "Các cơ hội học bổng mới sẽ được công bố trên cổng thông tin chính thức của trường đại học bắt đầu từ năm học tới.",
+    "core_vocabulary": [
+      {
+        "word": "scholarship",
+        "type": "n.",
+        "meaning": "học bổng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1844",
+    "question": "Daily news updates ______ to subscribers' mobile devices every morning at 7:00 AM via the official app.",
+    "options": {
+      "A": "deliver",
+      "B": "is delivering",
+      "C": "are delivered",
+      "D": "delivered"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động lặp đi lặp lại ở dạng bị động, dùng Hiện tại đơn bị động.",
+    "explanation_grammar": "Hiện tại đơn bị động",
+    "translation": "Các cập nhật tin tức hàng ngày được chuyển đến thiết bị di động của người đăng ký vào mỗi buổi sáng lúc 7:00 sáng thông qua ứng dụng chính thức.",
+    "core_vocabulary": [
+      {
+        "word": "subscriber",
+        "type": "n.",
+        "meaning": "người đăng ký"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1868",
+    "question": "All confidential patient information must ______ in the hospital's encrypted database at all times.",
+    "options": {
+      "A": "store",
+      "B": "be stored",
+      "C": "storing",
+      "D": "to store"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
+    "explanation_grammar": "Bị động",
+    "translation": "Tất cả thông tin mật của bệnh nhân phải được lưu trữ trong cơ sở dữ liệu mã hóa của bệnh viện mọi lúc.",
+    "core_vocabulary": [
+      {
+        "word": "encrypted",
+        "type": "adj.",
+        "meaning": "được mã hóa"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1899",
+    "question": "All scholarship applications ______ on the school's digital platform starting from the next enrollment cycle.",
+    "options": {
+      "A": "will be processed",
+      "B": "process",
+      "C": "processing",
+      "D": "will process"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự việc tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
+    "explanation_grammar": "Tương lai đơn bị động",
+    "translation": "Tất cả các đơn đăng ký học bổng sẽ được xử lý trên nền tảng kỹ thuật số của trường bắt đầu từ kỳ tuyển sinh tới.",
+    "core_vocabulary": [
+      {
+        "word": "enrollment cycle",
+        "type": "n.",
+        "meaning": "kỳ tuyển sinh"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1825",
+    "question": "The historic mural in the city center is currently ______ by a team of professional art restorers.",
+    "options": {
+      "A": "restored",
+      "B": "being restored",
+      "C": "to restore",
+      "D": "restoring"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động (am/is/are + being + V3/ed).",
+    "explanation_grammar": "Hiện tại tiếp diễn bị động",
+    "translation": "Bức tranh tường lịch sử ở trung tâm thành phố hiện đang được phục hồi bởi một nhóm các chuyên gia phục chế nghệ thuật.",
+    "core_vocabulary": [
+      {
+        "word": "mural",
+        "type": "n.",
+        "meaning": "tranh tường"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0039",
+    "question": "Once your payment has cleared, you ______ with a membership pass that is valid for twelve months from the purchase date.",
+    "options": {
+      "A": "have issued",
+      "B": "to be issued",
+      "C": "to issue",
+      "D": "will be issued"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Mệnh đề trạng ngữ (Once + HTHT) cho thấy sự việc chính sẽ nằm ở tương lai (will). 'You' là đối tượng tiếp nhận hành động 'cấp phát' --> bị động tương lai (will be issued).",
+    "explanation_grammar": "Phối hợp thì & bị động: Once + S + HTHT, S + tương lai đơn/dạng bị động (will be V3).",
+    "translation": "Khi khoản thanh toán của bạn đã thông qua, bạn sẽ được cấp một thẻ thành viên có giá trị trong mười hai tháng kể từ ngày mua.",
+    "core_vocabulary": [
+      {
+        "word": "clear",
+        "type": "v.",
+        "meaning": "hoàn tất, thông qua (giao dịch)"
+      },
+      {
+        "word": "issue",
+        "type": "v.",
+        "meaning": "cấp, phát hành"
+      },
+      {
+        "word": "valid",
+        "type": "adj.",
+        "meaning": "có hiệu lực"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1869",
+    "question": "A wide variety of traditional appetizers ______ at the reception held in the main ballroom tonight.",
+    "options": {
+      "A": "serve",
+      "B": "is serving",
+      "C": "will be served",
+      "D": "served"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động trong tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
+    "explanation_grammar": "Tương lai đơn bị động",
+    "translation": "Rất nhiều món khai vị truyền thống sẽ được phục vụ tại buổi chiêu đãi tổ chức ở sảnh tiệc chính tối nay.",
+    "core_vocabulary": [
+      {
+        "word": "reception",
+        "type": "n.",
+        "meaning": "buổi chiêu đãi/tiệc tiếp đón"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1894",
+    "question": "The historic opera house is currently ______ to restore its original gold-leaf ceiling and velvet seating.",
+    "options": {
+      "A": "renovating",
+      "B": "renovated",
+      "C": "being renovated",
+      "D": "to renovate"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động.",
+    "explanation_grammar": "Hiện tại tiếp diễn bị động",
+    "translation": "Nhà hát opera lịch sử hiện đang được trùng tu để khôi phục lại trần nhà dát vàng và ghế bọc nhung nguyên bản.",
+    "core_vocabulary": [
+      {
+        "word": "renovate",
+        "type": "v.",
+        "meaning": "trùng tu/cải tạo"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1853",
+    "question": "The company's mobile application ______ more than one million times since its release on the App Store.",
+    "options": {
+      "A": "downloads",
+      "B": "is downloading",
+      "C": "has been downloaded",
+      "D": "was downloaded"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại ở dạng bị động, dùng Hiện tại hoàn thành bị động.",
+    "explanation_grammar": "Hiện tại hoàn thành bị động",
+    "translation": "Ứng dụng di động của công ty đã được tải xuống hơn một triệu lần kể từ khi phát hành trên App Store.",
+    "core_vocabulary": [
+      {
+        "word": "release",
+        "type": "v./n.",
+        "meaning": "phát hành"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1919",
+    "question": "The centuries-old cathedral ceiling is currently ______ by a team of specialist art restorers from Italy.",
+    "options": {
+      "A": "painting",
+      "B": "painted",
+      "C": "being painted",
+      "D": "to paint"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang diễn ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động.",
+    "explanation_grammar": "Hiện tại tiếp diễn bị động",
+    "translation": "Trần nhà thờ hàng trăm năm tuổi hiện đang được sơn bởi một nhóm các chuyên gia phục chế nghệ thuật từ Ý.",
+    "core_vocabulary": [
+      {
+        "word": "restorer",
+        "type": "n.",
+        "meaning": "người phục chế"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1925",
+    "question": "The charity's new social media campaign ______ more than five hundred thousand times since it was launched on Monday.",
+    "options": {
+      "A": "shares",
+      "B": "is sharing",
+      "C": "has been shared",
+      "D": "was shared"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại ở dạng bị động, dùng Hiện tại hoàn thành bị động.",
+    "explanation_grammar": "Hiện tại hoàn thành bị động",
+    "translation": "Chiến dịch truyền thông xã hội mới của tổ chức từ thiện đã được chia sẻ hơn năm trăm nghìn lần kể từ khi nó được triển khai vào thứ Hai.",
+    "core_vocabulary": [
+      {
+        "word": "charity",
+        "type": "n.",
+        "meaning": "tổ chức từ thiện"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1849",
+    "question": "The endangered species habitat in the national park is currently ______ by a team of dedicated conservationists.",
+    "options": {
+      "A": "protecting",
+      "B": "protected",
+      "C": "being protected",
+      "D": "to protect"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động đang xảy ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động.",
+    "explanation_grammar": "Hiện tại tiếp diễn bị động",
+    "translation": "Môi trường sống của các loài có nguy cơ tuyệt chủng trong vườn quốc gia hiện đang được bảo vệ bởi một nhóm các nhà bảo tồn tận tụy.",
+    "core_vocabulary": [
+      {
+        "word": "endangered species",
+        "type": "n.",
+        "meaning": "loài có nguy cơ tuyệt chủng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1878",
+    "question": "This classic novel ______ into more than fifty different languages since its original publication in 1920.",
+    "options": {
+      "A": "translates",
+      "B": "is translating",
+      "C": "has been translated",
+      "D": "was translated"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại ở dạng bị động, dùng Hiện tại hoàn thành bị động.",
+    "explanation_grammar": "Hiện tại hoàn thành bị động",
+    "translation": "Cuốn tiểu thuyết kinh điển này đã được dịch sang hơn năm mươi thứ tiếng khác nhau kể từ lần xuất bản đầu tiên vào năm 1920.",
+    "core_vocabulary": [
+      {
+        "word": "classic",
+        "type": "adj.",
+        "meaning": "kinh điển"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0616",
+    "question": "It is necessary to ______ the VNACCS system early to avoid customs clearance delays.",
+    "options": {
+      "A": "access",
+      "B": "accesses",
+      "C": "accessed",
+      "D": "accessing"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau cấu trúc giả định 'It is necessary to' là động từ nguyên mẫu.",
+    "explanation_grammar": "Động từ nguyên thể có 'to'",
+    "translation": "Cần phải truy cập hệ thống VNACCS sớm để tránh sự chậm trễ trong thông quan hải quan.",
+    "core_vocabulary": [
+      {
+        "word": "access",
+        "type": "v.",
+        "meaning": "truy cập"
+      },
+      {
+        "word": "customs clearance",
+        "type": "n.",
+        "meaning": "thông quan hải quan"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0004",
+    "question": "Ms. Choi would have been at the keynote address if her train ______ on time.",
+    "options": {
+      "A": "arrives",
+      "B": "will arrive",
+      "C": "had arrived",
+      "D": "arriving"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Mệnh đề chính có dạng 'would have been' -> đây là câu điều kiện loại 3, được dùng để diễn tả một sự việc trái ngược với sự thật trong quá khứ. Do đó, mệnh đề 'if' phải chia ở thì quá khứ hoàn thành (had + V3/ed).",
+    "explanation_grammar": "Cấu trúc điều kiện loại 3: If + S + had + P.P (Phân từ 2), S + would/could + have + P.P.",
+    "translation": "Cô Choi đáng lẽ đã có mặt ở cuộc phát biểu nếu chuyến tàu của cô ấy đến đúng giờ.",
+    "core_vocabulary": [
+      {
+        "word": "keynote address",
+        "type": "n.",
+        "meaning": "bài phát biểu chính/quan trọng"
+      },
+      {
+        "word": "on time",
+        "type": "adv.",
+        "meaning": "đúng giờ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1822",
+    "question": "Mr. Nakamura would accept the promotion if the new position ______ based in the London office.",
+    "options": {
+      "A": "will be",
+      "B": "has been",
+      "C": "were",
+      "D": "is"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 2 (giả định không có thật ở hiện tại), vế If dùng 'were' cho mọi ngôi.",
+    "explanation_grammar": "Câu điều kiện loại 2",
+    "translation": "Ông Nakamura sẽ chấp nhận việc thăng chức nếu vị trí mới làm việc tại văn phòng London.",
+    "core_vocabulary": [
+      {
+        "word": "promotion",
+        "type": "n.",
+        "meaning": "sự thăng tiến"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1922",
+    "question": "Mr. Lopez would accept the position of creative director if the company ______ a more flexible remote work policy.",
+    "options": {
+      "A": "offers",
+      "B": "offered",
+      "C": "will offer",
+      "D": "has offered"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 2, vế If dùng Quá khứ đơn.",
+    "explanation_grammar": "Câu điều kiện loại 2",
+    "translation": "Ông Lopez sẽ chấp nhận vị trí giám đốc sáng tạo nếu công ty đưa ra chính sách làm việc từ xa linh hoạt hơn.",
+    "core_vocabulary": [
+      {
+        "word": "flexible",
+        "type": "adj.",
+        "meaning": "linh hoạt"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1929",
+    "question": "If I ______ in your position, I would consult with a senior attorney before making a final decision on the case.",
+    "options": {
+      "A": "am",
+      "B": "were",
+      "C": "will be",
+      "D": "had been"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were'.",
+    "explanation_grammar": "Câu điều kiện loại 2",
+    "translation": "Nếu tôi ở vị trí của bạn, tôi sẽ tham khảo ý kiến của một luật sư cao cấp trước khi đưa ra quyết định cuối cùng về vụ án.",
+    "core_vocabulary": [
+      {
+        "word": "consult",
+        "type": "v.",
+        "meaning": "tham khảo ý kiến"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0610",
+    "question": "The fragile computer mainboards are currently being ______ onto the standard wooden pallets.",
+    "options": {
+      "A": "load",
+      "B": "loaded",
+      "C": "loading",
+      "D": "loads"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì hiện tại tiếp diễn (are being + V3/ed).",
+    "explanation_grammar": "Thì hiện tại tiếp diễn, thể bị động",
+    "translation": "Các bo mạch chủ máy tính dễ vỡ hiện đang được bốc xếp lên các tấm pallet gỗ tiêu chuẩn.",
+    "core_vocabulary": [
+      {
+        "word": "fragile",
+        "type": "adj.",
+        "meaning": "dễ vỡ"
+      },
+      {
+        "word": "standard",
+        "type": "adj.",
+        "meaning": "tiêu chuẩn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0580",
+    "question": "Any requests to take a leave of absence must be ______ to a department supervisor at least two weeks in advance.",
+    "options": {
+      "A": "submitting",
+      "B": "submit",
+      "C": "submitted",
+      "D": "submission"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sau 'must be' là V3/ed trong cấu trúc bị động với động từ khuyết thiếu.",
+    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
+    "translation": "Bất kỳ yêu cầu xin nghỉ phép nào cũng phải được nộp cho giám sát bộ phận trước ít nhất hai tuần.",
+    "core_vocabulary": [
+      {
+        "word": "leave of absence",
+        "type": "n.",
+        "meaning": "sự nghỉ phép"
+      },
+      {
+        "word": "submit",
+        "type": "v.",
+        "meaning": "nộp"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0667",
+    "question": "The Newton interpolation method was ______ to predict the missing numerical values.",
+    "options": {
+      "A": "used",
+      "B": "using",
+      "C": "uses",
+      "D": "use"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động ở thì quá khứ đơn (was + V3/ed).",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Phương pháp nội suy Newton đã được sử dụng để dự đoán các giá trị số còn thiếu.",
+    "core_vocabulary": [
+      {
+        "word": "numerical value",
+        "type": "n.",
+        "meaning": "giá trị số"
+      },
+      {
+        "word": "predict",
+        "type": "v.",
+        "meaning": "dự đoán"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q0649",
+    "question": "The imported fresh produce must be ______ in a temperature-controlled storage facility.",
+    "options": {
+      "A": "keep",
+      "B": "keeps",
+      "C": "kept",
+      "D": "keeping"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc bị động đi kèm động từ khuyết thiếu (must be + V3/ed). Động từ 'keep' có dạng V3 là 'kept'.",
+    "explanation_grammar": "Thể bị động với động từ khuyết thiếu",
+    "translation": "Nông sản tươi nhập khẩu phải được cất giữ trong kho lưu trữ kiểm soát nhiệt độ.",
+    "core_vocabulary": [
+      {
+        "word": "storage facility",
+        "type": "n.",
+        "meaning": "kho bãi/cơ sở lưu trữ"
+      },
+      {
+        "word": "temperature-controlled",
+        "type": "adj.",
+        "meaning": "kiểm soát nhiệt độ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0578",
+    "question": "The technical manuals for the True Photo Printer ______ into Spanish by contractors from A-Language, Inc.",
+    "options": {
+      "A": "are translating",
+      "B": "translation",
+      "C": "were translated",
+      "D": "translator"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ ngữ là vật nên cần bị động. Diễn tả sự việc đã thực hiện xong.",
+    "explanation_grammar": "Thì quá khứ đơn, thể bị động",
+    "translation": "Sách hướng dẫn kỹ thuật cho Máy in Ảnh True đã được các nhà thầu dịch sang tiếng Tây Ban Nha.",
+    "core_vocabulary": [
+      {
+        "word": "manual",
+        "type": "n.",
+        "meaning": "sách hướng dẫn"
+      },
+      {
+        "word": "translate",
+        "type": "v.",
+        "meaning": "dịch"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0040",
+    "question": "Access to the computer terminals ______ during evening hours, so it is necessary for us to finish the work during the day.",
+    "options": {
+      "A": "is restricted",
+      "B": "has restricted",
+      "C": "restrict",
+      "D": "to restrict"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "'Access' (Sự truy cập) là danh từ trừu tượng mang tính bị động ('bị giới hạn'). Câu miêu tả quy định hiện hành nên phải dùng hiện tại đơn bị động (is restricted).",
+    "explanation_grammar": "Thể bị động (Passive voice): S + is/am/are + V3/ed.",
+    "translation": "Quyền truy cập vào các thiết bị đầu cuối máy tính bị giới hạn trong những giờ buổi tối, do đó chúng ta cần thiết phải hoàn thành công việc vào ban ngày.",
+    "core_vocabulary": [
+      {
+        "word": "restrict",
+        "type": "v.",
+        "meaning": "hạn chế, giới hạn"
+      },
+      {
+        "word": "terminal",
+        "type": "n.",
+        "meaning": "thiết bị đầu cuối, trạm kết nối"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1920",
+    "question": "The prestigious \"Researcher of the Year\" award ______ to Dr. Schmidt during the annual scientific symposium last night.",
+    "options": {
+      "A": "is presented",
+      "B": "was presented",
+      "C": "presents",
+      "D": "presenting"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự việc trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
+    "explanation_grammar": "Quá khứ đơn bị động",
+    "translation": "Giải thưởng 'Nhà nghiên cứu của năm' danh giá đã được trao cho Tiến sĩ Schmidt trong hội nghị chuyên đề khoa học hàng năm tối qua.",
+    "core_vocabulary": [
+      {
+        "word": "symposium",
+        "type": "n.",
+        "meaning": "hội nghị chuyên đề"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1895",
+    "question": "The documentary about marine conservation ______ by several international film critics during the festival last week.",
+    "options": {
+      "A": "is praised",
+      "B": "was praised",
+      "C": "praises",
+      "D": "praising"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Sự việc trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
+    "explanation_grammar": "Quá khứ đơn bị động",
+    "translation": "Bộ phim tài liệu về bảo tồn biển đã được khen ngợi bởi nhiều nhà phê bình phim quốc tế trong suốt liên hoan phim tuần trước.",
+    "core_vocabulary": [
+      {
+        "word": "praise",
+        "type": "v.",
+        "meaning": "khen ngợi"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0038",
+    "question": "The newest prototype ______ to give the engineers at Nova Enterprises a marked advantage over their competition.",
+    "options": {
+      "A": "expect",
+      "B": "had expected",
+      "C": "is expected",
+      "D": "expected"
+    },
+    "correct_answer": "C",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Chủ thể 'prototype' (nguyên mẫu) không thể tự mong đợi (expect). Do đó cần thì bị động ('được kỳ vọng'). Đáp án C (is expected) là thì hiện tại đơn bị động.",
+    "explanation_grammar": "Cấu trúc bị động chỉ một sự kỳ vọng/hy vọng: S + is expected + to V.",
+    "translation": "Nguyên mẫu mới nhất được kỳ vọng sẽ mang lại cho các kỹ sư tại Nova Enterprises một lợi thế rõ rệt so với đối thủ của họ.",
+    "core_vocabulary": [
+      {
+        "word": "prototype",
+        "type": "n.",
+        "meaning": "nguyên mẫu, sản phẩm mẫu"
+      },
+      {
+        "word": "advantage",
+        "type": "n.",
+        "meaning": "lợi thế"
+      },
+      {
+        "word": "competition",
+        "type": "n.",
+        "meaning": "sự cạnh tranh, đối thủ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1826",
+    "question": "Unless the lead singer recovers from her throat infection, the concert ______.",
+    "options": {
+      "A": "postponed",
+      "B": "postpones",
+      "C": "is postponing",
+      "D": "will be postponed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Cấu trúc 'Unless' tương đương 'If not', vế chính dùng Tương lai đơn bị động.",
+    "explanation_grammar": "Câu điều kiện loại 1 (Bị động)",
+    "translation": "Trừ khi ca sĩ chính hồi phục sau đợt nhiễm trùng họng, buổi hòa nhạc sẽ bị trì hoãn.",
+    "core_vocabulary": [
+      {
+        "word": "postpone",
+        "type": "v.",
+        "meaning": "trì hoãn"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0020",
+    "question": "The lease with The Pawlicki Group ______ if modifications to the existing offices are made.",
+    "options": {
+      "A": "had continued",
+      "B": "will be continued",
+      "C": "was continuing",
+      "D": "has been continuing"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Nhìn vào vị trí vế 'if' đang sử dụng thì hiện tại (are made) - đây là câu điều kiện loại 1. Mệnh đề chính vì thế ở thì tương lai đơn. Hợp đồng 'lease' phải mang dạng bị động (sẽ được tiếp tục).",
+    "explanation_grammar": "Công thức câu Điều kiện loại 1 với nghĩa bị động: If + Hiện tại, S + will + be + V3/ed.",
+    "translation": "Hợp đồng thuê với Tập đoàn Pawlicki sẽ được tiếp diễn nếu các sửa đổi đối với những văn phòng hiện tại được thực thi.",
+    "core_vocabulary": [
+      {
+        "word": "modification",
+        "type": "n.",
+        "meaning": "sự sửa đổi, cải biến"
+      },
+      {
+        "word": "existing",
+        "type": "adj.",
+        "meaning": "hiện tại, đang tồn tại/hiện hành"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q0037",
+    "question": "Even though construction ______ by unexpected electrical storms, the new office building was still finished in a timely manner.",
+    "options": {
+      "A": "be interrupted",
+      "B": "was interrupted",
+      "C": "to interrupt",
+      "D": "interrupts"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Mệnh đề chính dùng quá khứ đơn (was finished). Chủ ngữ phụ 'construction' (việc thi công) không tự gián đoạn mà bị bão sét gián đoạn. Vì vậy phải dùng quá khứ đơn bị động (was interrupted).",
+    "explanation_grammar": "Câu bị động thời quá khứ đơn: S + was/were + V3/ed + by O.",
+    "translation": "Mặc dù việc thi công đã bị gián đoạn bởi những cơn bão sét bất ngờ, tòa nhà văn phòng mới vẫn được hoàn thành đúng thời hạn.",
+    "core_vocabulary": [
+      {
+        "word": "interrupt",
+        "type": "v.",
+        "meaning": "gián đoạn, cắt ngang"
+      },
+      {
+        "word": "unexpected",
+        "type": "adj.",
+        "meaning": "không báo trước, bất ngờ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1901",
+    "question": "Unless the professor provides the lecture notes today, the students ______ for the midterm exam tomorrow.",
+    "options": {
+      "A": "will not be prepared",
+      "B": "do not prepare",
+      "C": "are not preparing",
+      "D": "not prepared"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 1 với 'Unless', vế chính dùng Tương lai đơn bị động.",
+    "explanation_grammar": "Câu điều kiện loại 1",
+    "translation": "Trừ khi giáo sư cung cấp ghi chú bài giảng hôm nay, các sinh viên sẽ không chuẩn bị sẵn sàng cho kỳ thi giữa kỳ vào ngày mai.",
+    "core_vocabulary": [
+      {
+        "word": "midterm exam",
+        "type": "n.",
+        "meaning": "kỳ thi giữa kỳ"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1923",
+    "question": "If the IT department ______ the system glitch earlier, the entire office network wouldn't have been offline all morning.",
+    "options": {
+      "A": "fixes",
+      "B": "fixed",
+      "C": "has fixed",
+      "D": "had fixed"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 3, vế If dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Câu điều kiện loại 3",
+    "translation": "Nếu bộ phận IT sửa được lỗi hệ thống sớm hơn, toàn bộ mạng lưới văn phòng đã không bị ngoại tuyến suốt cả buổi sáng.",
+    "core_vocabulary": [
+      {
+        "word": "glitch",
+        "type": "n.",
+        "meaning": "lỗi nhỏ (hệ thống/máy móc)"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1904",
+    "question": "If I ______ the director of the museum, I would make the admission free for all local residents on weekends.",
+    "options": {
+      "A": "am",
+      "B": "were",
+      "C": "will be",
+      "D": "had been"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were'.",
+    "explanation_grammar": "Câu điều kiện loại 2",
+    "translation": "Nếu tôi là giám đốc bảo tàng, tôi sẽ miễn phí vé vào cửa cho tất cả người dân địa phương vào cuối tuần.",
+    "core_vocabulary": [
+      {
+        "word": "admission",
+        "type": "n.",
+        "meaning": "vé vào cửa/sự nhận vào"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1848",
+    "question": "If the lead surgeon ______ the internal bleeding sooner, the patient would have recovered much faster.",
+    "options": {
+      "A": "detects",
+      "B": "detected",
+      "C": "has detected",
+      "D": "had detected"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 3, giả định trái ngược quá khứ, vế If dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Câu điều kiện loại 3",
+    "translation": "Nếu bác sĩ phẫu thuật chính phát hiện ra tình trạng chảy máu trong sớm hơn, bệnh nhân sẽ hồi phục nhanh hơn nhiều.",
+    "core_vocabulary": [
+      {
+        "word": "detect",
+        "type": "v.",
+        "meaning": "phát hiện"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1847",
+    "question": "Mr. Silva would purchase the premium software subscription if the tech department ______ a larger budget this year.",
+    "options": {
+      "A": "has",
+      "B": "had",
+      "C": "will have",
+      "D": "is having"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 2, giả định không có thật ở hiện tại, vế If dùng Quá khứ đơn.",
+    "explanation_grammar": "Câu điều kiện loại 2",
+    "translation": "Ông Silva sẽ mua gói phần mềm cao cấp nếu bộ phận công nghệ có ngân sách lớn hơn trong năm nay.",
+    "core_vocabulary": [
+      {
+        "word": "subscription",
+        "type": "n.",
+        "meaning": "sự đăng ký/thuê bao"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1879",
+    "question": "If I ______ the mayor of this city, I would increase the budget for public libraries and community centers.",
+    "options": {
+      "A": "am",
+      "B": "were",
+      "C": "will be",
+      "D": "had been"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were'.",
+    "explanation_grammar": "Câu điều kiện loại 2",
+    "translation": "Nếu tôi là thị trưởng của thành phố này, tôi sẽ tăng ngân sách cho các thư viện công cộng và các trung tâm cộng đồng.",
+    "core_vocabulary": [
+      {
+        "word": "mayor",
+        "type": "n.",
+        "meaning": "thị trưởng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1829",
+    "question": "If I ______ the CEO of this tech company, I would invest more in artificial intelligence research.",
+    "options": {
+      "A": "were",
+      "B": "had been",
+      "C": "am",
+      "D": "will be"
+    },
+    "correct_answer": "A",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 2, giả định không có thật ở hiện tại, vế If dùng 'were'.",
+    "explanation_grammar": "Câu điều kiện loại 2",
+    "translation": "Nếu tôi là CEO của công ty công nghệ này, tôi sẽ đầu tư nhiều hơn vào nghiên cứu trí tuệ nhân tạo.",
+    "core_vocabulary": [
+      {
+        "word": "invest",
+        "type": "v.",
+        "meaning": "đầu tư"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1873",
+    "question": "If the lab technician ______ the samples correctly, the test results would have been more accurate.",
+    "options": {
+      "A": "labels",
+      "B": "labeled",
+      "C": "has labeled",
+      "D": "had labeled"
+    },
+    "correct_answer": "D",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 3, giả định trái ngược quá khứ, vế If dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Câu điều kiện loại 3",
+    "translation": "Nếu kỹ thuật viên phòng thí nghiệm dán nhãn các mẫu bệnh phẩm chính xác, kết quả xét nghiệm đã chính xác hơn.",
+    "core_vocabulary": [
+      {
+        "word": "label",
+        "type": "v.",
+        "meaning": "dán nhãn"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1823",
+    "question": "If the IT department ______ the server vulnerability sooner, the data breach wouldn't have occurred.",
+    "options": {
+      "A": "has identified",
+      "B": "had identified",
+      "C": "identifies",
+      "D": "identified"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 3 (giả định trái ngược với quá khứ), vế If dùng Quá khứ hoàn thành.",
+    "explanation_grammar": "Câu điều kiện loại 3",
+    "translation": "Nếu bộ phận IT xác định được lỗ hổng máy chủ sớm hơn, việc vi phạm dữ liệu đã không xảy ra.",
+    "core_vocabulary": [
+      {
+        "word": "vulnerability",
+        "type": "n.",
+        "meaning": "lỗ hổng/điểm yếu"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1872",
+    "question": "Ms. Dubois would enroll in the advanced coding workshop if the tuition fee ______ more affordable.",
+    "options": {
+      "A": "is",
+      "B": "were",
+      "C": "will be",
+      "D": "has been"
+    },
+    "correct_answer": "B",
+    "grammar_type": "12 thì",
+    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were'.",
+    "explanation_grammar": "Câu điều kiện loại 2",
+    "translation": "Cô Dubois sẽ đăng ký tham gia hội thảo lập trình nâng cao nếu học phí rẻ hơn.",
+    "core_vocabulary": [
+      {
+        "word": "tuition fee",
+        "type": "n.",
+        "meaning": "học phí"
       }
     ],
     "difficulty": "hard"
@@ -15575,422 +16196,8 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q1887",
-    "question": "By the time the scholarship committee met, the applicant ______ all the necessary recommendation letters.",
-    "options": {
-      "A": "submits",
-      "B": "has submitted",
-      "C": "is submitting",
-      "D": "had submitted"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Quá khứ hoàn thành",
-    "translation": "Vào thời điểm hội đồng học bổng họp, ứng viên đã nộp tất cả các thư giới thiệu cần thiết.",
-    "core_vocabulary": [
-      {
-        "word": "recommendation letter",
-        "type": "n.",
-        "meaning": "thư giới thiệu"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1888",
-    "question": "The programmers ______ the mobile application for five hours straight before they finally identified the source of the memory leak.",
-    "options": {
-      "A": "has been testing",
-      "B": "tests",
-      "C": "tested",
-      "D": "had been testing"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
-    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
-    "translation": "Các lập trình viên đã đang kiểm tra ứng dụng di động trong năm giờ liên tục trước khi họ cuối cùng xác định được nguồn gốc của việc rò rỉ bộ nhớ.",
-    "core_vocabulary": [
-      {
-        "word": "memory leak",
-        "type": "n.",
-        "meaning": "rò rỉ bộ nhớ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1901",
-    "question": "Unless the professor provides the lecture notes today, the students ______ for the midterm exam tomorrow.",
-    "options": {
-      "A": "will not be prepared",
-      "B": "do not prepare",
-      "C": "are not preparing",
-      "D": "not prepared"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 1 với 'Unless', vế chính dùng Tương lai đơn bị động.",
-    "explanation_grammar": "Câu điều kiện loại 1",
-    "translation": "Trừ khi giáo sư cung cấp ghi chú bài giảng hôm nay, các sinh viên sẽ không chuẩn bị sẵn sàng cho kỳ thi giữa kỳ vào ngày mai.",
-    "core_vocabulary": [
-      {
-        "word": "midterm exam",
-        "type": "n.",
-        "meaning": "kỳ thi giữa kỳ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1906",
-    "question": "The museum curator ______ the temperature and humidity levels in the ancient artifact room every four hours.",
-    "options": {
-      "A": "monitors",
-      "B": "monitoring",
-      "C": "is monitored",
-      "D": "has monitored"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'every four hours' chỉ thói quen/lịch trình, dùng Hiện tại đơn.",
-    "explanation_grammar": "Hiện tại đơn",
-    "translation": "Giám tuyển bảo tàng kiểm tra mức nhiệt độ và độ ẩm trong phòng hiện vật cổ cứ bốn giờ một lần.",
-    "core_vocabulary": [
-      {
-        "word": "artifact",
-        "type": "n.",
-        "meaning": "hiện vật"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1910",
-    "question": "Last week, the Human Resources department ______ a series of workshops to improve employee mental health awareness.",
-    "options": {
-      "A": "conducted",
-      "B": "conducts",
-      "C": "will conduct",
-      "D": "was conducting"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'Last week' chỉ thời gian xác định trong quá khứ, dùng Quá khứ đơn.",
-    "explanation_grammar": "Quá khứ đơn",
-    "translation": "Tuần trước, bộ phận Nhân sự đã tổ chức một loạt hội thảo để nâng cao nhận thức về sức khỏe tâm thần của nhân viên.",
-    "core_vocabulary": [
-      {
-        "word": "awareness",
-        "type": "n.",
-        "meaning": "nhận thức"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1911",
-    "question": "While the legal consultant ______ the terms of the merger, her assistant took notes on the potential risks involved.",
-    "options": {
-      "A": "review",
-      "B": "reviewed",
-      "C": "was reviewing",
-      "D": "has reviewed"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra trong quá khứ, dùng Quá khứ tiếp diễn.",
-    "explanation_grammar": "Quá khứ tiếp diễn",
-    "translation": "Trong khi chuyên gia tư vấn pháp lý đang xem xét các điều khoản của vụ sáp nhập, trợ lý của cô đã ghi chép về các rủi ro tiềm ẩn liên quan.",
-    "core_vocabulary": [
-      {
-        "word": "merger",
-        "type": "n.",
-        "meaning": "vụ sáp nhập"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1926",
-    "question": "The marketing manager ______ to Tokyo next week to attend the international technology and innovation summit.",
-    "options": {
-      "A": "travel",
-      "B": "travels",
-      "C": "is traveling",
-      "D": "has traveled"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Kế hoạch chắc chắn trong tương lai, dùng Hiện tại tiếp diễn.",
-    "explanation_grammar": "Hiện tại tiếp diễn",
-    "translation": "Trưởng phòng tiếp thị sẽ đi Tokyo vào tuần tới để tham dự hội nghị thượng đỉnh quốc tế về công nghệ và đổi mới.",
-    "core_vocabulary": [
-      {
-        "word": "summit",
-        "type": "n.",
-        "meaning": "hội nghị thượng đỉnh"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1914",
-    "question": "During the upcoming press conference, the spokesperson ______ the government's new initiative for public education reform.",
-    "options": {
-      "A": "announces",
-      "B": "will announce",
-      "C": "announced",
-      "D": "has announced"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'upcoming' chỉ tương lai, dùng Tương lai đơn.",
-    "explanation_grammar": "Tương lai đơn",
-    "translation": "Trong cuộc họp báo sắp tới, người phát ngôn sẽ công bố sáng kiến mới của chính phủ về cải cách giáo dục công.",
-    "core_vocabulary": [
-      {
-        "word": "initiative",
-        "type": "n.",
-        "meaning": "sáng kiến"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1924",
-    "question": "All employee payroll records ______ on a secure, encrypted server starting from the next pay period.",
-    "options": {
-      "A": "will be stored",
-      "B": "store",
-      "C": "storing",
-      "D": "will store"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sự việc tương lai ở dạng bị động, dùng Tương lai đơn bị động.",
-    "explanation_grammar": "Tương lai đơn bị động",
-    "translation": "Tất cả hồ sơ lương của nhân viên sẽ được lưu trữ trên một máy chủ bảo mật, mã hóa bắt đầu từ kỳ lương tiếp theo.",
-    "core_vocabulary": [
-      {
-        "word": "payroll",
-        "type": "n.",
-        "meaning": "bảng lương"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1907",
-    "question": "At the moment, the cybersecurity experts ______ the company's internal database to patch a vulnerability in the software.",
-    "options": {
-      "A": "audit",
-      "B": "are auditing",
-      "C": "have audited",
-      "D": "was audited"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'At the moment' chỉ hành động đang diễn ra, dùng Hiện tại tiếp diễn.",
-    "explanation_grammar": "Hiện tại tiếp diễn",
-    "translation": "Hiện tại, các chuyên gia an ninh mạng đang kiểm tra cơ sở dữ liệu nội bộ của công ty để vá một lỗ hổng trong phần mềm.",
-    "core_vocabulary": [
-      {
-        "word": "audit",
-        "type": "v.",
-        "meaning": "kiểm toán/kiểm tra"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1915",
-    "question": "This time tomorrow, the surgical interns ______ a live demonstration of a robotic-assisted bypass surgery.",
-    "options": {
-      "A": "observe",
-      "B": "observed",
-      "C": "will be observing",
-      "D": "has observed"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang xảy ra tại một thời điểm xác định trong tương lai, dùng Tương lai tiếp diễn.",
-    "explanation_grammar": "Tương lai tiếp diễn",
-    "translation": "Giờ này ngày mai, các thực tập sinh phẫu thuật sẽ đang quan sát một buổi trình diễn trực tiếp về phẫu thuật bắc cầu có sự hỗ trợ của robot.",
-    "core_vocabulary": [
-      {
-        "word": "intern",
-        "type": "n.",
-        "meaning": "thực tập sinh"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1918",
-    "question": "All laboratory protocols ______ strictly by the research assistants to ensure the validity of the experiment results.",
-    "options": {
-      "A": "must follow",
-      "B": "must be followed",
-      "C": "must be following",
-      "D": "must to follow"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Cấu trúc bị động với động từ khuyết thiếu: must be + V3/ed.",
-    "explanation_grammar": "Bị động",
-    "translation": "Tất cả các quy trình phòng thí nghiệm phải được tuân thủ nghiêm ngặt bởi các trợ lý nghiên cứu để đảm bảo tính xác thực của các kết quả thí nghiệm.",
-    "core_vocabulary": [
-      {
-        "word": "protocol",
-        "type": "n.",
-        "meaning": "quy trình/nghi thức"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1908",
-    "question": "Dr. Al-Fayed ______ as the head of the neurology department since the medical center opened its new wing.",
-    "options": {
-      "A": "is serving",
-      "B": "serves",
-      "C": "has served",
-      "D": "had served"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Dấu hiệu 'since' chỉ hành động kéo dài đến hiện tại, dùng Hiện tại hoàn thành.",
-    "explanation_grammar": "Hiện tại hoàn thành",
-    "translation": "Tiến sĩ Al-Fayed đã đảm nhiệm chức vụ trưởng khoa thần kinh kể từ khi trung tâm y tế mở thêm dãy nhà mới.",
-    "core_vocabulary": [
-      {
-        "word": "neurology",
-        "type": "n.",
-        "meaning": "khoa thần kinh"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1920",
-    "question": "The prestigious \"Researcher of the Year\" award ______ to Dr. Schmidt during the annual scientific symposium last night.",
-    "options": {
-      "A": "is presented",
-      "B": "was presented",
-      "C": "presents",
-      "D": "presenting"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Sự việc trong quá khứ ở dạng bị động, dùng Quá khứ đơn bị động.",
-    "explanation_grammar": "Quá khứ đơn bị động",
-    "translation": "Giải thưởng 'Nhà nghiên cứu của năm' danh giá đã được trao cho Tiến sĩ Schmidt trong hội nghị chuyên đề khoa học hàng năm tối qua.",
-    "core_vocabulary": [
-      {
-        "word": "symposium",
-        "type": "n.",
-        "meaning": "hội nghị chuyên đề"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1922",
-    "question": "Mr. Lopez would accept the position of creative director if the company ______ a more flexible remote work policy.",
-    "options": {
-      "A": "offers",
-      "B": "offered",
-      "C": "will offer",
-      "D": "has offered"
-    },
-    "correct_answer": "B",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 2, vế If dùng Quá khứ đơn.",
-    "explanation_grammar": "Câu điều kiện loại 2",
-    "translation": "Ông Lopez sẽ chấp nhận vị trí giám đốc sáng tạo nếu công ty đưa ra chính sách làm việc từ xa linh hoạt hơn.",
-    "core_vocabulary": [
-      {
-        "word": "flexible",
-        "type": "adj.",
-        "meaning": "linh hoạt"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1921",
-    "question": "If the client ______ the revised contract before 5:00 PM today, we can proceed with the software installation.",
-    "options": {
-      "A": "signs",
-      "B": "signed",
-      "C": "will sign",
-      "D": "signing"
-    },
-    "correct_answer": "A",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 1, vế If dùng Hiện tại đơn.",
-    "explanation_grammar": "Câu điều kiện loại 1",
-    "translation": "Nếu khách hàng ký hợp đồng đã sửa đổi trước 5 giờ chiều nay, chúng ta có thể tiến hành cài đặt phần mềm.",
-    "core_vocabulary": [
-      {
-        "word": "revised",
-        "type": "adj.",
-        "meaning": "đã được sửa đổi"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1919",
-    "question": "The centuries-old cathedral ceiling is currently ______ by a team of specialist art restorers from Italy.",
-    "options": {
-      "A": "painting",
-      "B": "painted",
-      "C": "being painted",
-      "D": "to paint"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động đang diễn ra ở dạng bị động, dùng Hiện tại tiếp diễn bị động.",
-    "explanation_grammar": "Hiện tại tiếp diễn bị động",
-    "translation": "Trần nhà thờ hàng trăm năm tuổi hiện đang được sơn bởi một nhóm các chuyên gia phục chế nghệ thuật từ Ý.",
-    "core_vocabulary": [
-      {
-        "word": "restorer",
-        "type": "n.",
-        "meaning": "người phục chế"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1912",
-    "question": "By the time the guest arrived at the reception desk, the hotel staff ______ the presidential suite for the VIP stay.",
-    "options": {
-      "A": "prepare",
-      "B": "has prepared",
-      "C": "is preparing",
-      "D": "had prepared"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Quá khứ hoàn thành",
-    "translation": "Vào thời điểm khách đến quầy lễ tân, nhân viên khách sạn đã chuẩn bị xong phòng tổng thống cho kỳ lưu trú của khách VIP.",
-    "core_vocabulary": [
-      {
-        "word": "presidential suite",
-        "type": "n.",
-        "meaning": "phòng tổng thống"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1929",
-    "question": "If I ______ in your position, I would consult with a senior attorney before making a final decision on the case.",
+    "id": "q1854",
+    "question": "If I ______ in charge of the recruitment process, I would prioritize candidates with strong interpersonal skills.",
     "options": {
       "A": "am",
       "B": "were",
@@ -15999,221 +16206,14 @@ export const grammarQuestions = [
     },
     "correct_answer": "B",
     "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were'.",
+    "explanation_reason": "Câu điều kiện loại 2, vế If dùng 'were' cho mọi ngôi.",
     "explanation_grammar": "Câu điều kiện loại 2",
-    "translation": "Nếu tôi ở vị trí của bạn, tôi sẽ tham khảo ý kiến của một luật sư cao cấp trước khi đưa ra quyết định cuối cùng về vụ án.",
+    "translation": "Nếu tôi chịu trách nhiệm về quá trình tuyển dụng, tôi sẽ ưu tiên những ứng viên có kỹ năng giao tiếp tốt.",
     "core_vocabulary": [
       {
-        "word": "consult",
-        "type": "v.",
-        "meaning": "tham khảo ý kiến"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1925",
-    "question": "The charity's new social media campaign ______ more than five hundred thousand times since it was launched on Monday.",
-    "options": {
-      "A": "shares",
-      "B": "is sharing",
-      "C": "has been shared",
-      "D": "was shared"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài từ quá khứ đến hiện tại ở dạng bị động, dùng Hiện tại hoàn thành bị động.",
-    "explanation_grammar": "Hiện tại hoàn thành bị động",
-    "translation": "Chiến dịch truyền thông xã hội mới của tổ chức từ thiện đã được chia sẻ hơn năm trăm nghìn lần kể từ khi nó được triển khai vào thứ Hai.",
-    "core_vocabulary": [
-      {
-        "word": "charity",
+        "word": "recruitment",
         "type": "n.",
-        "meaning": "tổ chức từ thiện"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1930",
-    "question": "By the time the Broadway show closes its run, the lead actress ______ the same role for over three hundred performances.",
-    "options": {
-      "A": "performs",
-      "B": "has performed",
-      "C": "will perform",
-      "D": "will have been performing"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng Tương lai hoàn thành tiếp diễn.",
-    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
-    "translation": "Vào thời điểm buổi biểu diễn Broadway kết thúc đợt diễn, nữ diễn viên chính sẽ đã đóng cùng một vai trong hơn ba trăm buổi diễn.",
-    "core_vocabulary": [
-      {
-        "word": "performance",
-        "type": "n.",
-        "meaning": "buổi biểu diễn"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1923",
-    "question": "If the IT department ______ the system glitch earlier, the entire office network wouldn't have been offline all morning.",
-    "options": {
-      "A": "fixes",
-      "B": "fixed",
-      "C": "has fixed",
-      "D": "had fixed"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Câu điều kiện loại 3, vế If dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Câu điều kiện loại 3",
-    "translation": "Nếu bộ phận IT sửa được lỗi hệ thống sớm hơn, toàn bộ mạng lưới văn phòng đã không bị ngoại tuyến suốt cả buổi sáng.",
-    "core_vocabulary": [
-      {
-        "word": "glitch",
-        "type": "n.",
-        "meaning": "lỗi nhỏ (hệ thống/máy móc)"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1917",
-    "question": "By next October, the research team ______ the long-term effects of the new therapy for exactly a decade.",
-    "options": {
-      "A": "studies",
-      "B": "will study",
-      "C": "is studying",
-      "D": "will have been studying"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục đến một thời điểm trong tương lai, dùng Tương lai hoàn thành tiếp diễn.",
-    "explanation_grammar": "Tương lai hoàn thành tiếp diễn",
-    "translation": "Đến tháng 10 tới, nhóm nghiên cứu sẽ đang nghiên cứu các tác động lâu dài của liệu pháp mới được tròn một thập kỷ.",
-    "core_vocabulary": [
-      {
-        "word": "decade",
-        "type": "n.",
-        "meaning": "thập kỷ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1927",
-    "question": "The chef ______ all the ingredients for the tasting menu before the restaurant's first guests arrived.",
-    "options": {
-      "A": "prep",
-      "B": "has prepped",
-      "C": "is prepping",
-      "D": "had prepped"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động hoàn thành trước một hành động khác trong quá khứ, dùng Quá khứ hoàn thành.",
-    "explanation_grammar": "Quá khứ hoàn thành",
-    "translation": "Đầu bếp đã chuẩn bị tất cả các nguyên liệu cho thực đơn nếm thử trước khi những vị khách đầu tiên của nhà hàng đến.",
-    "core_vocabulary": [
-      {
-        "word": "tasting menu",
-        "type": "n.",
-        "meaning": "thực đơn nếm thử"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1913",
-    "question": "The software architects ______ the new cloud infrastructure for six months by the time the project was officially greenlit.",
-    "options": {
-      "A": "have been designing",
-      "B": "design",
-      "C": "designed",
-      "D": "had been designing"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
-    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
-    "translation": "Các kiến trúc sư phần mềm đã đang thiết kế cơ sở hạ tầng đám mây mới trong sáu tháng vào thời điểm dự án chính thức được phê duyệt.",
-    "core_vocabulary": [
-      {
-        "word": "infrastructure",
-        "type": "n.",
-        "meaning": "cơ sở hạ tầng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1916",
-    "question": "By the end of this fiscal year, the tech startup ______ its latest mobile operating system in thirty different languages.",
-    "options": {
-      "A": "updates",
-      "B": "will update",
-      "C": "is updating",
-      "D": "will have updated"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động sẽ hoàn thành trước một mốc thời gian tương lai, dùng Tương lai hoàn thành.",
-    "explanation_grammar": "Tương lai hoàn thành",
-    "translation": "Vào cuối năm tài chính này, công ty khởi nghiệp công nghệ sẽ hoàn thành việc cập nhật hệ điều hành di động mới nhất của mình sang ba mươi ngôn ngữ khác nhau.",
-    "core_vocabulary": [
-      {
-        "word": "fiscal year",
-        "type": "n.",
-        "meaning": "năm tài chính"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1928",
-    "question": "The local community center ______ free English literacy classes for adults since the beginning of the year.",
-    "options": {
-      "A": "is providing",
-      "B": "provides",
-      "C": "has been providing",
-      "D": "had provided"
-    },
-    "correct_answer": "C",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục từ quá khứ đến hiện tại, dùng Hiện tại hoàn thành tiếp diễn.",
-    "explanation_grammar": "Hiện tại hoàn thành tiếp diễn",
-    "translation": "Trung tâm cộng đồng địa phương đã và đang cung cấp các lớp học tiếng Anh miễn phí cho người lớn kể từ đầu năm.",
-    "core_vocabulary": [
-      {
-        "word": "literacy",
-        "type": "n.",
-        "meaning": "trình độ học vấn/sự biết chữ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1909",
-    "question": "The environmental researchers ______ the water quality in the local lake for several months before the factory was finally inspected.",
-    "options": {
-      "A": "have been testing",
-      "B": "test",
-      "C": "is testing",
-      "D": "had been testing"
-    },
-    "correct_answer": "D",
-    "grammar_type": "12 thì",
-    "explanation_reason": "Hành động kéo dài liên tục trước một thời điểm trong quá khứ, dùng Quá khứ hoàn thành tiếp diễn.",
-    "explanation_grammar": "Quá khứ hoàn thành tiếp diễn",
-    "translation": "Các nhà nghiên cứu môi trường đã đang kiểm tra chất lượng nước ở hồ địa phương trong vài tháng trước khi nhà máy cuối cùng được kiểm tra.",
-    "core_vocabulary": [
-      {
-        "word": "validity",
-        "type": "n.",
-        "meaning": "tính hiệu lực/giá trị"
+        "meaning": "sự tuyển dụng"
       }
     ],
     "difficulty": "hard"

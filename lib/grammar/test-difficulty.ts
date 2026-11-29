@@ -47,6 +47,9 @@ export const TEST_DIFFICULTY: Record<string, Difficulty[]> = (() => {
     means.push({ topicId: topic.id, values });
   }
 
+  // Thẻ `ramped` vẫn góp điểm vào rổ phân vị này: bỏ ra thì ngưỡng xê dịch và
+  // nhãn của 15 thẻ còn lại đổi theo, mà việc rải lại một thẻ thì không có lý
+  // gì đổi nhãn các thẻ khác.
   const all = means.flatMap((m) => m.values).sort((a, b) => a - b);
   const at = (f: number) => all[Math.floor(f * (all.length - 1))] ?? 0;
   const easyMax = at(1 / 3);
@@ -54,6 +57,22 @@ export const TEST_DIFFICULTY: Record<string, Difficulty[]> = (() => {
 
   const out: Record<string, Difficulty[]> = {};
   for (const { topicId, values } of means) {
+    const topic = TOPICS.find((t) => t.id === topicId);
+
+    /**
+     * Thẻ đã rải lại: nhãn lấy theo VỊ TRÍ ĐỀ, chia ba phần đều nhau.
+     *
+     * Điểm trung bình không dùng được ở đây vì nó đo độ dài câu và từ vựng lạ
+     * nhiều hơn là đo dạng ngữ pháp, nên nó không đi theo đường tăng của bậc
+     * thì: đề 5 ra "Khó" rồi đề 6 lại "Trung bình". Với thẻ `ramped` thì thứ
+     * tự đề chính là thứ tự độ khó, nên vị trí mới là số đo đúng.
+     */
+    if (topic?.ramped) {
+      const n = values.length;
+      out[topicId] = values.map((_, i) => (i < n / 3 ? "easy" : i < (2 * n) / 3 ? "medium" : "hard"));
+      continue;
+    }
+
     out[topicId] = values.map((v) => (v <= easyMax ? "easy" : v <= mediumMax ? "medium" : "hard"));
   }
   return out;
