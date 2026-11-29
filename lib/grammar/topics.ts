@@ -13,6 +13,7 @@ export const TOPICS: TopicConfig[] = [
     id: "12 thì",
     slug: "12-thi",
     name: "12 Thì",
+    ramped: true,
     testSizes: [20, 20, 20, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25],
     emoji: "⏱️",
     color: "#3b82f6",

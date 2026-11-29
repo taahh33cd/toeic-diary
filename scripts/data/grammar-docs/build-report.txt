@@ -4,6 +4,48 @@ Loại từ: 3435 mục thiếu -> điền 2700, còn trống 735 · chuẩn ho�
 Ngưỡng nhãn (phân vị toàn bank): Dễ <= 4.26 < TB <= 5.62 < Khó
   Dễ 1335 · TB 1328 · Khó 1328
 
+--- 12 Thì: rải lại 13 test cho độ khó tăng dần ---
+  Bậc thì trong thẻ:
+    1 · be (là/thì)                    1
+    1 · hiện tại đơn                   28
+    1 · quá khứ đơn                    36
+    1 · thì đơn (V/V-s/V-ed)           51
+    1 · tương lai đơn                  13
+    2 · hiện tại hoàn thành            39
+    2 · khuyết thiếu                   2
+    2 · tiếp diễn                      12
+    2 · tương lai tiếp diễn            6
+    3 · hiện tại hoàn thành tiếp diễn  7
+    3 · quá khứ hoàn thành             13
+    3 · quá khứ hoàn thành tiếp diễn   9
+    3 · tương lai hoàn thành           5
+    3 · tương lai hoàn thành tiếp diễn 10
+    4 · bị động (mảnh be V3)           4
+    4 · bị động (mảnh being V3)        5
+    4 · bị động (ô trống là V3)        17
+    4 · bị động hoàn thành             3
+    4 · bị động khuyết thiếu           4
+    4 · bị động tương lai              12
+    4 · bị động đơn                    16
+    5 · điều kiện loại 2/3/hỗn hợp     16
+    5 · đảo ngữ / giả định             1
+  Test      n   bậc TB   điểm TB   Dễ/TB/Khó   bậc có mặt   dạng/lặp nhiều nhất
+  Test 1    20     1.00      2.56   20/ 0/ 0      1            4 dạng, 9× quá khứ đơn
+  Test 2    20     1.00      3.53   18/ 2/ 0      1            4 dạng, 7× quá khứ đơn
+  Test 3    20     1.00      4.06    6/14/ 0      1            4 dạng, 6× quá khứ đơn
+  Test 4    25     1.00      4.69    3/22/ 0      1            3 dạng, 9× quá khứ đơn
+  Test 5    25     1.00      5.60    0/12/13      1            5 dạng, 7× thì đơn (V/V-s/V-ed)
+  Test 6    25     1.56      5.48    0/21/ 4      1,2          5 dạng, 7× thì đơn (V/V-s/V-ed)
+  Test 7    25     1.68      5.81    0/ 9/16      1,2          5 dạng, 8× thì đơn (V/V-s/V-ed)
+  Test 8    25     2.44      6.45    0/ 0/25      2,3          7 dạng, 11× hiện tại hoàn thành
+  Test 9    25     2.80      7.42    0/ 0/25      2,3          6 dạng, 5× hiện tại hoàn thành
+  Test 10   25     3.08      6.64    4/ 4/17      2,3,4        9 dạng, 6× hiện tại hoàn thành
+  Test 11   25     3.68      6.15    0/ 6/19      2,3,4        8 dạng, 4× bị động (ô trống là V3)
+  Test 12   25     4.20      6.48    0/ 5/20      4,5          8 dạng, 4× bị động (ô trống là V3)
+  Test 13   25     4.48      7.36    0/ 3/22      4,5          4 dạng, 12× điều kiện loại 2/3/hỗn hợp
+  Đổi chỗ: 286/310 câu sang test khác
+  bậc TB tăng đơn điệu từ test 1 đến test cuối
+
 --- Số test & số câu mỗi topic (dùng để cập nhật testSizes) ---
   Cấu trúc câu: 13 test, 305 câu
     testSizes: [15, 15, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25],
