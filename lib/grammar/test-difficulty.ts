@@ -47,18 +47,26 @@ export const TEST_DIFFICULTY: Record<string, Difficulty[]> = (() => {
     means.push({ topicId: topic.id, values });
   }
 
-  // Thẻ `ramped` vẫn góp điểm vào rổ phân vị này: bỏ ra thì ngưỡng xê dịch và
-  // nhãn của 15 thẻ còn lại đổi theo, mà việc rải lại một thẻ thì không có lý
-  // gì đổi nhãn các thẻ khác.
-  const all = means.flatMap((m) => m.values).sort((a, b) => a - b);
+  // Thẻ `ramped` không góp điểm vào rổ phân vị: nhãn từng câu của nó tính theo
+  // đường bậc chứ không theo phân vị toàn bank, nên điểm trung bình của nó
+  // không còn cùng thước đo với các thẻ khác.
+  //
+  // Bỏ ra thì rổ còn 176 giá trị và ngưỡng từ 0,800/1,320 thành 0,800/1,300,
+  // kéo theo 2 đề của thẻ khác đổi nhãn (Hoà hợp S-V đề 4, MĐQH đề 12, đều
+  // M -> H) vì điểm của hai đề đó rơi đúng giữa 1,300 và 1,320. Đã đo cách
+  // ngược lại: để thẻ ramped trong rổ còn xáo nhiều hơn — 4 thẻ đổi, trong đó
+  // Part 5 tổng hợp đổi 3 đề.
+  const rampedIds = new Set(TOPICS.filter((t) => t.ramped).map((t) => t.id));
+  const all = means
+    .filter((m) => !rampedIds.has(m.topicId))
+    .flatMap((m) => m.values)
+    .sort((a, b) => a - b);
   const at = (f: number) => all[Math.floor(f * (all.length - 1))] ?? 0;
   const easyMax = at(1 / 3);
   const mediumMax = at(2 / 3);
 
   const out: Record<string, Difficulty[]> = {};
   for (const { topicId, values } of means) {
-    const topic = TOPICS.find((t) => t.id === topicId);
-
     /**
      * Thẻ đã rải lại: nhãn lấy theo VỊ TRÍ ĐỀ, chia ba phần đều nhau.
      *
@@ -67,7 +75,7 @@ export const TEST_DIFFICULTY: Record<string, Difficulty[]> = (() => {
      * thì: đề 5 ra "Khó" rồi đề 6 lại "Trung bình". Với thẻ `ramped` thì thứ
      * tự đề chính là thứ tự độ khó, nên vị trí mới là số đo đúng.
      */
-    if (topic?.ramped) {
+    if (rampedIds.has(topicId)) {
       const n = values.length;
       out[topicId] = values.map((_, i) => (i < n / 3 ? "easy" : i < (2 * n) / 3 ? "medium" : "hard"));
       continue;

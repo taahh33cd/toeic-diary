@@ -592,6 +592,21 @@ const tenseKey = (q) => {
   return t.tier * 100 + (scoreById.get(q)?.total ?? 0);
 };
 
+/**
+ * Nhãn Dễ/TB/Khó của TỪNG CÂU trong thẻ `ramped`, xếp hạng theo đúng khoá đã
+ * dùng để rải rồi chia ba phần đều trong nội bộ thẻ.
+ *
+ * Không dùng nhãn phân vị toàn bank cho thẻ này được: nó đo độ dài câu và từ
+ * vựng lạ nhiều hơn đo dạng ngữ pháp, nên badge của câu cãi nhau với badge của
+ * đề — đề 13 "Khó" mà câu "are currently being ______" lại hiện "Trung bình".
+ *
+ * Cũng không map thẳng bậc -> nhãn (bậc 1 = Dễ, 2-3 = TB, 4-5 = Khó) được: bậc
+ * 1 có tới 146/310 câu nên đề 6 "Trung bình" sẽ có cả 25 câu hiện "Dễ" — vẫn
+ * cãi nhau, chỉ đổi chỗ. Xếp hạng rồi chia ba thì badge câu và thứ tự đề không
+ * thể mâu thuẫn, vì cả hai cùng đọc một thứ tự.
+ */
+const rampBandById = new Map();
+
 const reordered = [];
 for (const topic of topics) {
   if (!topic.ramped) continue;
@@ -600,6 +615,13 @@ for (const topic of topics) {
   for (const t of tests) for (const q of t.questions) tierById.set(q, tenseTier(q));
   const before = tests.map((t) => t.questions.map((q) => q.id));
   redistributeTests(tests, tenseKey, (q) => tierById.get(q).form);
+
+  const ranked = tests.flatMap((t) => t.questions).sort((a, b) => tenseKey(a) - tenseKey(b));
+  ranked.forEach((q, i) => {
+    const f = i / ranked.length;
+    rampBandById.set(q, f < 1 / 3 ? "easy" : f < 2 / 3 ? "medium" : "hard");
+  });
+
   reordered.push({ topic, tests, before });
 }
 
@@ -615,7 +637,7 @@ for (const test of allTests) {
     : [...withOrder].sort((a, b) => a.total - b.total || a.oldIdx - b.oldIdx);
 
   ordered.forEach((item, i) => {
-    const band = bandOf(item.total);
+    const band = rampBandById.get(item.q) ?? bandOf(item.total);
     // Chỉ `difficulty` đi lên web. Điểm chi tiết và nhãn gốc từ Docs nằm ở
     // difficulty-report.csv và parsed.json, không nhồi vào bundle.
     const out = { ...item.q, difficulty: band };
@@ -685,8 +707,10 @@ if (reordered.length) {
       const tiers = t.questions.map((q) => tierById.get(q).tier);
       const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
       const tierMean = tiers.reduce((a, b) => a + b, 0) / tiers.length;
+      // Đếm đúng nhãn sẽ đi lên web, tức nhãn theo đường bậc, chứ không đếm
+      // lại theo điểm — nếu không thì báo cáo nói một đằng web hiện một nẻo.
       const b = { easy: 0, medium: 0, hard: 0 };
-      for (const sc of scores) b[sc <= T_EASY ? "easy" : sc <= T_HARD ? "medium" : "hard"]++;
+      for (const q of t.questions) b[rampBandById.get(q)]++;
       const seen = [...new Set(tiers)].sort().join(",");
       const forms = new Map();
       for (const q of t.questions) {

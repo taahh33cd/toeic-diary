@@ -8,7 +8,13 @@ export interface GrammarQuestion {
   explanation_grammar: string;
   translation: string;
   core_vocabulary: Array<{ word: string; type: string; meaning: string }>;
-  /** Bậc khó theo phân vị toàn bank, do scripts/grammar/build-questions.mjs gán. */
+  /**
+   * Bậc khó do scripts/grammar/build-questions.mjs gán, theo phân vị toàn bank.
+   *
+   * Trừ thẻ bật `ramped`: thẻ đó xếp hạng câu theo bậc ngữ pháp rồi chia ba
+   * phần đều TRONG NỘI BỘ THẺ, để nhãn của câu không cãi nhau với thứ tự đề.
+   * Nghĩa là nhãn của thẻ ramped không so sánh được với nhãn của thẻ khác.
+   */
   difficulty?: "easy" | "medium" | "hard";
   // Allow extra fields present in raw data
   [key: string]: unknown;
