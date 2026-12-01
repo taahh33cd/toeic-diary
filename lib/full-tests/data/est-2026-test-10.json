@@ -8645,7 +8645,9 @@
     }
    ],
    "image": "/images/full-tests/est-2026/test-10/p7-191-195.jpg",
-   "imagePassages": 2
+   "extraImages": [
+    "/images/full-tests/est-2026/test-10/p7-191-195-2.jpg"
+   ]
   },
   {
    "part": 7,
