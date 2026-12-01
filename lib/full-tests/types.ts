@@ -54,7 +54,9 @@ export interface FullTestGroup {
   /** Part 6/7 */
   intro?: string;
   passages?: Passage[];
-  /** Part 7: số bài đọc đầu tiên đã nằm trong `image`; các bài sau vẫn hiện chữ. Thiếu = ảnh có đủ */
+  /** Part 7: ảnh các bài đọc tiếp theo (bài kép/ba), hiện ngay sau `image` */
+  extraImages?: string[];
+  /** Part 7: số bài đọc đầu tiên đã nằm trong các ảnh; các bài sau vẫn hiện chữ. Thiếu = ảnh có đủ */
   imagePassages?: number;
   questions: FullTestQuestion[];
 }

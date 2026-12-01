@@ -506,15 +506,16 @@ function ReviewGroup({
           {group.audio && (
             <audio src={`${audioBase}/${group.audio}`} controls preload="none" style={{ width: "100%", height: 36, marginBottom: "0.7rem" }} />
           )}
-          {group.image && (
+          {[group.image, ...(group.extraImages ?? [])].map((src) => src && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={group.image}
+              key={src}
+              src={src}
               alt=""
-              onClick={() => setZoomed(group.image!)}
+              onClick={() => setZoomed(src)}
               style={{ width: "100%", maxWidth: scanned ? 760 : 460, display: "block", borderRadius: 8, border: `1px solid ${P.border}`, background: "#fff", marginBottom: "0.7rem", cursor: "zoom-in" }}
             />
-          )}
+          ))}
           {scanned && (
             <button
               type="button"

@@ -923,15 +923,16 @@ function MediaBlock({
 
       {!real && g.audio && <AudioRow P={P} src={`${audioBase}/${g.audio}`} speed={speed} setSpeed={setSpeed} />}
 
-      {g.image && (
+      {[g.image, ...(g.extraImages ?? [])].map((src, i) => src && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={g.image}
-          alt={`Hình ${rangeLabel(g)}`}
-          onClick={() => onZoom(g.image!)}
+          key={src}
+          src={src}
+          alt={`Hình ${rangeLabel(g)}${i > 0 ? ` (${i + 1})` : ""}`}
+          onClick={() => onZoom(src)}
           style={{ width: "100%", maxWidth: g.imageWidth, height: "auto", display: "block", borderRadius: 8, border: `1px solid ${P.border}`, background: "#fff", cursor: "zoom-in", marginBottom: "0.8rem" }}
         />
-      )}
+      ))}
 
       {/* Part 7 có ảnh scan bài đọc ⇒ chỉ hiện ảnh; văn bản dành cho phần giải thích.
           Bài đọc chưa có trong ảnh (imagePassages) vẫn hiện chữ. */}

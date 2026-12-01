@@ -8516,7 +8516,9 @@
     }
    ],
    "image": "/images/full-tests/est-2026/test-9/p7-186-190.jpg",
-   "imagePassages": 2
+   "extraImages": [
+    "/images/full-tests/est-2026/test-9/p7-186-190-3.jpg"
+   ]
   },
   {
    "part": 7,
@@ -8730,7 +8732,9 @@
     }
    ],
    "image": "/images/full-tests/est-2026/test-9/p7-191-195.jpg",
-   "imagePassages": 2
+   "extraImages": [
+    "/images/full-tests/est-2026/test-9/p7-191-195-3.jpg"
+   ]
   },
   {
    "part": 7,
@@ -8944,7 +8948,9 @@
     }
    ],
    "image": "/images/full-tests/est-2026/test-9/p7-196-200.jpg",
-   "imagePassages": 2
+   "extraImages": [
+    "/images/full-tests/est-2026/test-9/p7-196-200-2.jpg"
+   ]
   }
  ],
  "warnings": []
