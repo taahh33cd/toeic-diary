@@ -119,7 +119,10 @@ export function ShadowSection(input: ShadowInput) {
     return base.map((w, i) => {
       const tm = timings[i];
       if (!tm?.length) return w;
-      return { start: Math.max(0, tm[0].start - LEAD_IN), end: tm[tm.length - 1].end + WORD_TAIL, repaired: false };
+      // `WORD_TAIL` đã là phần đuôi của cửa sổ này rồi, nên `playUntil` bằng luôn
+      // `end` — khu shadow vốn dừng ở `end` chứ không cộng thêm đệm như dictation.
+      const end = tm[tm.length - 1].end + WORD_TAIL;
+      return { start: Math.max(0, tm[0].start - LEAD_IN), end, playUntil: end, repaired: false };
     });
   }, [sentences, audioDuration, timings]);
   const { stars } = useMemo(() => shadowPlan(input), [input]);
