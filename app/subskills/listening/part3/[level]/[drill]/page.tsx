@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { PART3_LEVELS, getPart3Level } from "@/lib/subskills/part3";
 import Part3DrillClient from "@/components/subskills/Part3DrillClient";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
@@ -28,10 +28,7 @@ export default async function Part3DrillPage({ params }: Props) {
   if (drillIndex === -1) notFound();
   const d = lv.drills[drillIndex];
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   return (
     <div

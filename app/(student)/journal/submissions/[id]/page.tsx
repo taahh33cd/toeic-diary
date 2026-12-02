@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { STATUS_LABEL, scaleFor, type SubmissionFeedback, type SubmissionItem, type SubmissionStatus } from "@/lib/submissions";
 import { GradedView } from "./_graded-view";
@@ -24,8 +24,7 @@ export const metadata = { title: "Xem lại bài làm" };
 export default async function SubmissionDetailPage({ params }: Props) {
   const { id } = await params;
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect(`/auth/login?next=/journal/submissions/${id}`);
 
   const submission = await prisma.skillSubmission.findFirst({ where: { id, userId: user.id } });

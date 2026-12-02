@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Star } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { VERB_GROUPS, VERBS } from "@/lib/subskills/verbs";
 import { groupToPartKey } from "@/lib/subskills/verbs/types";
@@ -13,8 +13,7 @@ const LEVEL_SLUGS = ["l1", "l2", "l3", "l4", "l5", "l6"] as const;
 const TOTAL_LEVELS = LEVEL_SLUGS.length;
 
 export default async function VerbsGroupListPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const attempts = user
     ? await prisma.subskillAttempt

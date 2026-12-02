@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { getGroupConfig, isLevelUnlocked } from "@/lib/subskills/connectors";
 import { groupToPartKey, type LevelSlug, type BestScore } from "@/lib/subskills/connectors/types";
@@ -34,8 +34,7 @@ export default async function ConnectorLevelPage({ params }: Props) {
   const levelSlug = level as LevelSlug;
   const levelConfig = config.levels.find((l) => l.slug === levelSlug);
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect(`/auth/login?next=/subskills/reading/connectors/${group}/${level}`);
 
   const profile = await prisma.profile

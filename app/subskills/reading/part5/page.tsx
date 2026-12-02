@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Star } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { TENSES } from "@/lib/subskills/reading";
 import { tenseToPartKey } from "@/lib/subskills/reading/types";
@@ -13,8 +13,7 @@ const LEVEL_SLUGS = ["l1", "l2", "l3", "l4", "l5", "l6"] as const;
 const TOTAL_LEVELS = LEVEL_SLUGS.length;
 
 export default async function Part5TenseListPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   // Fetch all r5-* attempts for this user in one query
   const attempts = user

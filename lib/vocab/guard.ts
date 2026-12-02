@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 
 /**
@@ -18,10 +18,7 @@ export type VocabGate =
  * được nhận ownerId từ body của client.
  */
 export async function requireVocabUser(): Promise<VocabGate> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return { ok: false, error: "Chưa đăng nhập", status: 401 };
 
   const profile = await prisma.profile.findUnique({

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -23,10 +23,7 @@ function getTestNumber(topic: (typeof TOPICS)[number], questionId: string): numb
 }
 
 export default async function GrammarReviewPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/grammar/review");
 
   const attempts = await prisma.grammarAttempt

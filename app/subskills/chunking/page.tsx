@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import {
   attemptPart,
   BRANCHES,
@@ -14,10 +14,7 @@ import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 export const metadata: Metadata = { title: "Chunking — Subskills" };
 
 export default async function ChunkingPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   // Điểm cao nhất của mỗi cấp, khoá là "<part>:<level slug>"
   const best: Record<string, { score: number; passed: boolean }> = {};

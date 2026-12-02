@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { unstable_cache } from "next/cache";
 import Link from "next/link";
@@ -133,8 +133,7 @@ const CERTS = [
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default async function HomePage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const isLoggedIn = !!user;
 
   let lessonCount = 0;

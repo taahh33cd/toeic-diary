@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 
 export interface SmartSuggestion {
   kind: "review_lesson" | "weak_part" | "first_lesson";
@@ -18,8 +18,7 @@ export interface SmartSuggestion {
  *   3. Nếu chưa có lesson nào → gợi ý bắt đầu Part 1
  */
 export async function getSmartSuggestions(): Promise<SmartSuggestion[]> {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return [];
 
   const completed = await prisma.userProgress.findMany({

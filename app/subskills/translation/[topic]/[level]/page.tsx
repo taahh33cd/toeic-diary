@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { getTopicConfig, isLevelUnlocked } from "@/lib/subskills/translation";
 import {
@@ -36,10 +36,7 @@ export default async function TranslationLevelPage({ params }: Props) {
   const levelConfig = config.levels.find((l) => l.slug === levelSlug);
   if (!levelConfig) notFound();
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect(`/auth/login?next=/subskills/translation/${topic}/${level}`);
 
   const profile = await prisma.profile

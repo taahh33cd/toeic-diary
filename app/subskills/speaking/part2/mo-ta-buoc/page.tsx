@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import {
   STEPS_SKILL,
   getStepTests,
@@ -27,8 +27,7 @@ function buildBest(list: { questionWord: string; score: number; passed: boolean 
 export default async function SpeakingP2StepsPage() {
   const tests = getStepTests();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const profile = user
     ? await prisma.profile.findUnique({ where: { id: user.id }, select: { studentCode: true } }).catch(() => null)

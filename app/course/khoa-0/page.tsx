@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
@@ -16,10 +16,7 @@ const TERRA = "#C4622D";
 const SERIF = "var(--font-display,'Lora',Georgia,serif)";
 
 export default async function Khoa0CheckoutPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   // Must be logged in — course access is tied to a Profile.
   if (!user) redirect("/auth/login?next=/course/khoa-0");

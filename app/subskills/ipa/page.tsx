@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { PhonemicChart } from "@/components/subskills/ipa/PhonemicChart";
 import { ipaSectionTotal } from "@/lib/subskills/ipa";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
@@ -15,8 +15,7 @@ const SECTIONS = [
 ];
 
 export default async function IpaPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   type Row = { section: string; difficulty: string; exerciseIndex: number; passed: boolean };
   const attempts: Row[] = user

@@ -1,14 +1,13 @@
 import { redirect } from "next/navigation";
 import { PageHeading } from "@/components/journal/paper/PageHeading";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { ACHIEVEMENTS } from "@/lib/achievements";
 import { computeUnlocked } from "@/lib/achievement-check";
 
 export const metadata = { title: "Thành tựu" };
 
 export default async function AchievementsPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/journal/achievements");
 
   const { ids: unlocked, progress } = await computeUnlocked(user.id);

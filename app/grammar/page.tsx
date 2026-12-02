@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import Link from "next/link";
 import { TOPICS } from "@/lib/grammar/topics";
@@ -68,10 +68,7 @@ function calcStreak(dates: string[]): number {
 }
 
 export default async function GrammarPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return null; // layout handles redirect
 
   const [profile, attempts] = await Promise.all([

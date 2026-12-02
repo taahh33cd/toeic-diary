@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import PublicDeck from "@/components/vocab/PublicDeck";
 
 export const dynamic = "force-dynamic";
@@ -60,10 +60,7 @@ export default async function PublicDeckPage({ params }: Props) {
   // Người đã đăng nhập mở link của người khác thì vẫn ghi tiến độ thật vào tài
   // khoản họ: tiến độ gắn theo TỪ chứ không theo bộ, nên học từ bộ của ai cũng
   // được tính. Đẩy vào localStorage là vứt công ôn của họ đi.
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   return (
     <PublicDeck

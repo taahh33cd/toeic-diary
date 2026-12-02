@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { MonthStrip } from "@/components/roadmap/MonthStrip";
 import { ReplanButton } from "@/components/roadmap/ReplanButton";
 import { ScoreChart } from "@/components/roadmap/ScoreChart";
@@ -17,10 +17,7 @@ import type { MonthGoal } from "@/lib/roadmap/types";
 export const metadata = { title: "Lộ trình học" };
 
 export default async function RoadmapPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/roadmap");
 
   const profile = await prisma.profile

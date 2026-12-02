@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { STATUS_LABEL, type SubmissionStatus } from "@/lib/submissions";
 import { PageHeading } from "@/components/journal/paper/PageHeading";
@@ -19,8 +19,7 @@ function fmt(d: Date | null): string {
 }
 
 export default async function SubmissionsPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/journal/submissions");
 
   const submissions = await prisma.skillSubmission.findMany({

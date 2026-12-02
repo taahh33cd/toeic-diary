@@ -17,7 +17,7 @@ import { SPEAKING_TEST_DIRECTIONS, buildSpeakingMock } from "@/lib/skills/speaki
 import { buildWritingMock } from "@/lib/skills/writing-mock";
 import { WritingMockClient } from "@/components/skills/WritingMockClient";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { isUsageExempt } from "@/lib/access";
 
 type Props = {
@@ -94,8 +94,7 @@ export default async function SkillTestPage({ params, searchParams }: Props) {
     const m = getMockUnit(skill);
     if (!m) notFound();
 
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     const profile = user
       ? await prisma.profile
           .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
@@ -152,8 +151,7 @@ export default async function SkillTestPage({ params, searchParams }: Props) {
 
   // Speaking Q1-2 / Q5-7 / Q11 — cùng một khung làm bài, khác data và nhịp thời gian
   if (f.kind === "speaking-q1-2" || f.kind === "speaking-q5-7" || f.kind === "speaking-q11") {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     const profile = user
       ? await prisma.profile
           .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
@@ -254,8 +252,7 @@ export default async function SkillTestPage({ params, searchParams }: Props) {
   }
 
   if (f.kind === "speaking-q34") {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     const profile = user
       ? await prisma.profile
           .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
@@ -276,8 +273,7 @@ export default async function SkillTestPage({ params, searchParams }: Props) {
   }
 
   if (f.kind === "speaking-q810") {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     const profile = user
       ? await prisma.profile
           .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
@@ -299,8 +295,7 @@ export default async function SkillTestPage({ params, searchParams }: Props) {
     );
   }
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const profile = user
     ? await prisma.profile
         .findUnique({
