@@ -211,7 +211,7 @@ export function GrammarDashboard({
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
               {(["weak", "mid", "strong", "none"] as Level[]).map((l) => (
                 <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.68rem", color: "var(--text-secondary)" }}>
-                  <span style={{ width: 9, height: 9, borderRadius: 3, background: l === "none" ? "var(--bg-secondary)" : LEVEL_COLOR[l], border: l === "none" ? "1px solid var(--border)" : "none" }} />
+                  <span style={{ width: 9, height: 9, borderRadius: 3, background: l === "none" ? "transparent" : LEVEL_COLOR[l], border: l === "none" ? "1px dashed var(--text-muted)" : "none" }} />
                   {LEVEL_LABEL[l]}
                   {l === "weak" ? " <50%" : l === "mid" ? " 50–79%" : l === "strong" ? " ≥80%" : ""}
                 </span>
@@ -237,8 +237,8 @@ export function GrammarDashboard({
                   padding: "0.65rem 0.75rem",
                   borderRadius: "var(--radius-md)",
                   textDecoration: "none",
-                  background: none ? "var(--bg-secondary)" : tint(color, 14),
-                  border: `1px solid ${none ? "var(--border)" : tint(color, 40)}`,
+                  background: none ? "transparent" : tint(color, 14),
+                  border: none ? "1px dashed var(--text-muted)" : `1px solid ${tint(color, 40)}`,
                 }}
               >
                 <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--text-primary)", lineHeight: 1.3 }}>{t.topic.name}</span>
