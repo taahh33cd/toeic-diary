@@ -27,6 +27,12 @@ function fmtTime(s: number) {
   return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, "0")}`;
 }
 
+/** dd/mm · hh:mm — tự ghép vì "vi-VN" ở vài trình duyệt ra "02-12" */
+function fmtStamp(d: Date) {
+  const p2 = (n: number) => n.toString().padStart(2, "0");
+  return `${p2(d.getDate())}/${p2(d.getMonth() + 1)} · ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+}
+
 function parseMd(text: string) {
   return text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
 }
@@ -133,7 +139,7 @@ export function QuizResult({
         <div style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: MUTED }}>
           Kết quả
           {submittedAt &&
-            ` · ${submittedAt.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" })} · ${submittedAt.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}`}
+            ` · ${fmtStamp(submittedAt)}`}
         </div>
         <h1 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-primary)", margin: "0.3rem 0 0.5rem", lineHeight: 1.35 }}>{title}</h1>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginBottom: "1rem" }}>
