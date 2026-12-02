@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Lock, CheckCircle2, Star } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { getGroupConfig, buildLevelMeta, isLevelUnlocked } from "@/lib/subskills/connectors";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
@@ -43,8 +43,7 @@ export default async function ConnectorGroupPage({ params }: Props) {
   const config = getGroupConfig(group);
   if (!config) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const profile = user
     ? await prisma.profile

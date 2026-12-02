@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { BRANCHES, SPRINT_LEVELS, TOPICS, attemptPart } from "@/lib/subskills/sentence-sprint";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 
 export const metadata: Metadata = { title: "Đặt câu nhanh — Subskills" };
 
 export default async function SentenceSprintPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   // Đếm số cấp đã qua ở mỗi bộ, khoá "<part>:<level>"
   const passed = new Set<string>();

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { STEPS_SKILL, getFreeItems } from "@/lib/subskills/speaking-p2-steps";
 import FreePracticeClient from "@/components/subskills/speaking/FreePracticeClient";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
@@ -11,8 +11,7 @@ export const metadata: Metadata = { title: "Luyện tự do — Mô tả tranh 3
 export default async function FreePracticePage() {
   const items = getFreeItems();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const rows = user
     ? await prisma.pictureNote

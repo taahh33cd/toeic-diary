@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { redirect, notFound } from "next/navigation";
 import { getTopicBySlug } from "@/lib/grammar/topics";
@@ -29,10 +29,7 @@ export default async function GrammarReviewQuizPage({
   const topicConfig = getTopicBySlug(topic);
   if (!topicConfig) notFound();
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect(`/auth/login?next=/grammar/review/${topic}`);
 
   // Câu chưa từng đúng của thẻ này. Lấy hết lượt của user (không lọc theo thẻ)

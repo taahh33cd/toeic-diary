@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { PART4_BANDS, SPEAKING_P4_SKILLS } from "@/lib/subskills/speaking-part4";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 
@@ -14,8 +14,7 @@ const BAND_COLOR: Record<string, string> = {
 };
 
 export default async function SpeakingPart4Page() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const attempts = user
     ? await prisma.subskillAttempt

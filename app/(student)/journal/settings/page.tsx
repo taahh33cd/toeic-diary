@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/journal/paper/PageHeading";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { ThemePickerModal } from "@/components/journal/ThemePickerModal";
 import { PushTestButton } from "./_push-test";
@@ -8,8 +8,7 @@ import { PushTestButton } from "./_push-test";
 export const metadata: Metadata = { title: "Cài đặt" };
 
 export default async function SettingsPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const profile = user
     ? await prisma.profile.findUnique({ where: { id: user.id }, select: { studentCode: true } })
     : null;

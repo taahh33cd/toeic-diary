@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { WRITING_P2_SKILLS, P2_BANDS, countTestsP2 } from "@/lib/subskills/writing-part2";
 import { countPhrases } from "@/lib/subskills/writing-part2/theory";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
@@ -9,8 +9,7 @@ import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 export const metadata: Metadata = { title: "Writing Part 2 — Subskills TOEIC" };
 
 export default async function WritingPart2Page() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const attempts = user
     ? await prisma.subskillAttempt

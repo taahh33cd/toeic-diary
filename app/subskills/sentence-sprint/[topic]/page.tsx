@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { BRANCHES, TOPICS, attemptPart, getTopic, levelsOf } from "@/lib/subskills/sentence-sprint";
 import type { BestScore } from "@/lib/subskills/sentence-sprint/types";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
@@ -24,10 +24,7 @@ export default async function SentenceSprintTopicPage({ params }: Props) {
   const t = getTopic(topic);
   if (!t) notFound();
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const best: Record<string, BestScore> = {};
   if (user) {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, Sparkles } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { TOPIC_METAS } from "@/lib/subskills/translation";
 import { TOPIC_VOCAB } from "@/lib/subskills/translation/vocab";
@@ -28,10 +28,7 @@ function buildIndex(): Map<string, VocabEntry> {
 }
 
 export default async function TranslationVocabReviewPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/subskills/translation/on-tap");
 
   const rows = await prisma.translationVocabProgress

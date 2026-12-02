@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import {
   getPart4SkillMeta,
   getPart4SkillTests,
@@ -45,8 +45,7 @@ export default async function SpeakingPart4SkillPage({ params }: Props) {
   const tests = getPart4SkillTests(skillId);
   if (!tests) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const [easyRaw, mediumRaw, hardRaw] = user
     ? await Promise.all(

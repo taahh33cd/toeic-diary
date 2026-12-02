@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { loadAttemptDetail } from "@/lib/journal/attempts";
 import { AttemptReviewClient } from "./_review-client";
@@ -12,8 +12,7 @@ export const metadata: Metadata = { title: "Xem lại bài đã làm" };
 export default async function AttemptDetailPage({ params }: Props) {
   const { id } = await params;
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect(`/auth/login?next=/journal/attempts/${id}`);
 
   // Chỉ lấy được lượt của chính mình — loadAttemptDetail lọc theo userId.

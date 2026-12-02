@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { SPEAKING_SKILLS } from "@/lib/subskills/speaking";
 import { SPEAKING_P2_SKILLS } from "@/lib/subskills/speaking-part2";
 import { SPEAKING_P4_SKILLS } from "@/lib/subskills/speaking-part4";
@@ -14,8 +14,7 @@ const P2_TESTS_PER_SKILL = 5;
 const P4_TESTS_PER_SKILL = 3;
 
 export default async function SpeakingPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const [p1Attempts, p2Attempts, p4Attempts, recordingRows] = user
     ? await Promise.all([

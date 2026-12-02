@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 
 export interface DictationStats {
   todayLessons: number;
@@ -21,8 +21,7 @@ const startOfDay = (d: Date) => {
 };
 
 export async function getDictationStats(): Promise<DictationStats | null> {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return null;
 
   const now = new Date();

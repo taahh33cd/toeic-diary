@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import {
   BRANCHES,
   SPRINT_LEVELS,
@@ -67,10 +67,7 @@ export default async function SentenceSprintLevelPage({ params }: Props) {
   const lv = getLevel(branch as Branch, level);
   if (!t || !lv) notFound();
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const signedIn = !!user;
 
   const partKey = attemptPart(t.slug, lv.branch);

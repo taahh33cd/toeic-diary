@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { canUseRoadmap, ROADMAP_CLOSED_MESSAGE } from "@/lib/roadmap/access";
 import { findBaselineAttempt } from "@/lib/roadmap/persist";
 
@@ -10,10 +10,7 @@ import { StartClient } from "./_start-client";
 export const metadata = { title: "Tạo lộ trình" };
 
 export default async function RoadmapStartPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/roadmap/start");
 
   const profile = await prisma.profile

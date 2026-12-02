@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { xpToNextLevel } from "@/lib/xp";
 import DashboardClient from "./_dashboard-client";
@@ -25,8 +25,7 @@ export default async function JournalDashboardPage() {
   let swWork: SwWorkStats | null = null;
   let onlineLatest: OnlineLatest | null = null;
   try {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     if (user) {
       const [submissions, latest, lastFull] = await Promise.all([
         prisma.skillSubmission.groupBy({

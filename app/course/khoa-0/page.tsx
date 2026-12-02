@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
@@ -24,10 +24,7 @@ export default async function Khoa0CheckoutPage({
   const { plan: planParam } = await searchParams;
   const initialPlan = getPlan(planParam)?.months ?? DEFAULT_PLAN;
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   // Must be logged in — access is tied to a Profile. Most buyers are new, so
   // send guests to sign-up (it links to login and keeps `next`).

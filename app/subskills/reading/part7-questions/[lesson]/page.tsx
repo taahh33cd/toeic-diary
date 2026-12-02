@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { findItem, getLesson, REVIEW_SLUG, TYPE_CARDS } from "@/lib/subskills/part7-questions";
 import { GUIDES, MIXED_EXAMPLE, MIXED_TABLE } from "@/lib/subskills/part7-questions/guides";
 import { getP7QProgress } from "@/lib/subskills/part7-questions/progress";
@@ -21,8 +21,7 @@ export default async function Part7QuestionsLessonPage({ params }: Props) {
   const lesson = slug === REVIEW_SLUG ? null : getLesson(slug);
   if (slug !== REVIEW_SLUG && !lesson) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect(`/auth/login?next=/subskills/reading/part7-questions/${slug}`);
 
   const progress = await getP7QProgress(user.id);

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { getIpaSet, isIpaSection, IPA_DIFFICULTIES } from "@/lib/subskills/ipa";
 import { IpaSectionClient, type ExerciseProgress, type ExerciseDraft } from "@/components/subskills/ipa/IpaSectionClient";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
@@ -28,8 +28,7 @@ export default async function IpaSectionPage({ params, searchParams }: Props) {
   const difficulty = d === "hard" ? "hard" : d === "medium" ? "medium" : "easy";
   const set = getIpaSet(section, difficulty);
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   // TEST account unlocks all difficulties.
   const profile = user

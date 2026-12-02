@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { getAllVocab } from "@/lib/subskills/speaking-p2-vocab";
 import VocabClient from "@/components/subskills/speaking/vocab/VocabClient";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
@@ -8,8 +8,7 @@ import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 export const metadata: Metadata = { title: "Phản xạ từ vựng — Speaking Part 2" };
 
 export default async function VocabPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   return (
     <div

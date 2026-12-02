@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { LESSONS, REVIEW_SLUG, TYPE_ORDER } from "@/lib/subskills/part7-questions";
 import { getP7QProgress, type P7QProgress } from "@/lib/subskills/part7-questions/progress";
 import {
@@ -32,8 +32,7 @@ const sectionTitle = {
 } as const;
 
 export default async function Part7QuestionsPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const progress = user ? await getP7QProgress(user.id) : null;
 
   const typedLessons = TYPE_ORDER.map((type) => ({

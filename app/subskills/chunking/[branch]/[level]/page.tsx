@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import {
   BRANCHES,
   CHUNKING_LEVELS,
@@ -47,10 +47,7 @@ export default async function ChunkingLevelPage({ params }: Props) {
   const lv = getLevel(branch, level);
   if (!lv) notFound();
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const signedIn = !!user;
 
   const listenPassages = lv.sources

@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { recordXp, type RecordXpResult } from "@/lib/xp";
 
 interface SaveProgressInput {
@@ -14,8 +14,7 @@ interface SaveProgressInput {
 }
 
 export async function saveProgress(input: SaveProgressInput) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) throw new Error("Unauthorized");
 
   // Ensure profile exists (auto-create if first time)

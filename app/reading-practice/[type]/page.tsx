@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 
 const VALID_TYPES = ["single", "double", "triple"] as const;
 type PassageType = (typeof VALID_TYPES)[number];
@@ -31,8 +31,7 @@ export default async function ReadingTypeListPage({
   const { type } = await params;
   if (!VALID_TYPES.includes(type as PassageType)) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const [passages, attempts] = await Promise.all([
     prisma.readingPassage.findMany({

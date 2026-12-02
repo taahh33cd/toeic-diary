@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { getPart2Set, getPart2MediumSet, getPart2HardSet } from "@/lib/subskills";
 import ExerciseClient from "@/components/subskills/ExerciseClient";
 import DifficultyTabs from "@/components/subskills/DifficultyTabs";
@@ -27,8 +27,7 @@ export default async function ListeningPart2ExercisePage({ params, searchParams 
   const mediumSet = getPart2MediumSet(questionWord);
   const hardSet   = getPart2HardSet(questionWord);
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   // Check if this is the TEST account (always unlock all difficulties)
   const profile = user

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { describeAttemptGroups, loadAttemptHistory, toClientAttempt } from "@/lib/journal/attempts";
 import { ScoresClient } from "./_scores-client";
 import type { ClientAttempt, GroupMeta } from "@/components/results/ResultsParts";
@@ -24,8 +24,7 @@ export default async function ScoresPage({
   let attemptsError = false;
 
   if (needAttempts) {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     if (!user) redirect("/auth/login?next=/journal/scores");
 
     try {

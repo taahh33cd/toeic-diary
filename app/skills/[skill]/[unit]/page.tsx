@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMockUnit, getUnit } from "@/lib/skills/structure";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { SkillComingSoon } from "@/components/skills/SkillComingSoon";
 import { WritingSentenceClient } from "@/components/skills/WritingSentenceClient";
 import { McqExamClient } from "@/components/skills/exam/McqExamClient";
@@ -49,8 +49,7 @@ export default async function SkillUnitPage({ params }: Props) {
     const m = getMockUnit(skill);
     if (!m) notFound();
 
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     const profile = user
       ? await prisma.profile
           .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
@@ -86,8 +85,7 @@ export default async function SkillUnitPage({ params }: Props) {
   // Listening Part 1-4 đã có bộ đề thật → danh sách test
   const listeningPart = skill === "listening" ? /^part([1-4])$/.exec(unit) : null;
   if (listeningPart) {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     const profile = user
       ? await prisma.profile
           .findUnique({
@@ -208,8 +206,7 @@ export default async function SkillUnitPage({ params }: Props) {
 
   // Speaking Q8-10 — 50 bộ đề chia theo loại bảng thông tin
   if (skill === "speaking" && unit === "q8-10") {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     const profile = user
       ? await prisma.profile
           .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
@@ -221,8 +218,7 @@ export default async function SkillUnitPage({ params }: Props) {
 
   // Speaking Q1-2 / Q5-7 / Q11 — danh sách bộ đề chữ + audio, chọn chế độ ở đầu trang
   if (skill === "speaking" && (unit === "q1-2" || unit === "q5-7" || unit === "q11")) {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
     const profile = user
       ? await prisma.profile
           .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
@@ -264,8 +260,7 @@ export default async function SkillUnitPage({ params }: Props) {
 
   // Writing Q1-5 đã có bài tập thật → render trang làm bài
   if (skill === "writing" && unit === "q1-5") {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
 
     const profile = user
       ? await prisma.profile
@@ -302,8 +297,7 @@ export default async function SkillUnitPage({ params }: Props) {
 
   // Writing Q6-7 — 15 đề e-mail chia 3 mức, tự chấm bằng Model Answer + checklist
   if (skill === "writing" && unit === "q6-7") {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
 
     const profile = user
       ? await prisma.profile
@@ -342,8 +336,7 @@ export default async function SkillUnitPage({ params }: Props) {
 
   // Writing Q8 — 24 đề luận, chấm bằng AI theo rubric ETS 0-5
   if (skill === "writing" && unit === "q8") {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await getCurrentUser();
 
     const profile = user
       ? await prisma.profile

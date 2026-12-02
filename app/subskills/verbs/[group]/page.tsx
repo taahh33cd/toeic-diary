@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Lock, CheckCircle2, Star } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { getVerbGroup, buildLevelMeta, isLevelUnlocked } from "@/lib/subskills/verbs";
 import { groupToPartKey, type LevelSlug, type BestScore } from "@/lib/subskills/verbs/types";
@@ -29,8 +29,7 @@ export default async function VerbGroupPage({ params }: Props) {
   const config = getVerbGroup(group);
   if (!config) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const profile = user
     ? await prisma.profile.findUnique({ where: { id: user.id }, select: { studentCode: true } }).catch(() => null)

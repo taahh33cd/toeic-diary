@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { getLevel3Feedback, getLevel4Feedback, Level3Feedback, Level4Feedback } from "@/lib/ai/gemini";
 import { saveProgress } from "./saveProgress";
 
@@ -25,8 +25,7 @@ interface Level4Input {
 type Input = Level3Input | Level4Input;
 
 export async function getAiFeedback(input: Input): Promise<Level3Feedback | Level4Feedback> {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) throw new Error("Unauthorized");
 
   // Ensure profile exists before any FK writes

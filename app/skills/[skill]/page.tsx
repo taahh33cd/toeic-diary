@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getSkill } from "@/lib/skills/structure";
 import { SkillUnitList } from "@/components/skills/SkillUnitList";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 
 type Props = { params: Promise<{ skill: string }> };
 
@@ -21,8 +21,7 @@ export default async function SkillHubPage({ params }: Props) {
   // Mỗi kỹ năng có một thứ lưu lại được → hiện lối vào sổ tay để xem lại:
   // Speaking/Writing là bài đã nộp, Listening/Reading là lượt làm đã chấm.
   let savedCount = 0;
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (user) {
     savedCount = s.family === "lr"
       ? await prisma.partPracticeAttempt
