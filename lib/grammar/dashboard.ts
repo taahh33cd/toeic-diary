@@ -10,7 +10,8 @@
  * không khớp đề hiện tại là đề trước khi thẻ được xếp lại thứ tự ("đề cũ").
  *
  * Câu bỏ trống (userAnswer "") không tính là sai: không vào ngân hàng câu sai,
- * không vào % đúng. Lượt nộp mà không trả lời câu nào bị bỏ qua hẳn.
+ * không vào % đúng. Lượt bỏ trống quá nửa đề không tính là một lần làm đề
+ * (câu đã trả lời trong đó vẫn vào ngân hàng câu sai).
  *
  * % đúng và xu hướng của thẻ chỉ lấy LẦN ĐẦU làm mỗi đề: học viên hay nộp lại
  * cùng đề ngay sau đó và được ~100%, tính cả lần đó thì mũi tên luôn đi lên.
@@ -219,7 +220,9 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
     if (!exact && rows.length < MIN_TEST_SIZE) continue; // ôn câu sai kiểu cũ
     const correct = rows.filter((r) => r.isCorrect).length;
     const answered = rows.filter((r) => r.userAnswer !== "").length;
-    if (answered === 0) continue; // nộp trắng
+    // Nộp trắng, hoặc bỏ trống quá nửa đề: không coi là một lần làm đề (nếu
+    // không, lượt 1/25 câu thành "lần đầu" và lần làm thật thành "làm lại")
+    if (answered * 2 < rows.length) continue;
     const session: Session = {
       topic,
       testNumber: exact ? s0!.testNumber : null,
