@@ -133,7 +133,7 @@ export function QuizResult({
         <div style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: MUTED }}>
           Kết quả
           {submittedAt &&
-            ` · ${submittedAt.toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}`}
+            ` · ${submittedAt.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" })} · ${submittedAt.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}`}
         </div>
         <h1 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-primary)", margin: "0.3rem 0 0.5rem", lineHeight: 1.35 }}>{title}</h1>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginBottom: "1rem" }}>

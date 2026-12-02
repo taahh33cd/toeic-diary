@@ -244,7 +244,9 @@ export function GrammarDashboard({
                 <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--text-primary)", lineHeight: 1.3 }}>{t.topic.name}</span>
                 <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 4 }}>
                   {none ? (
-                    <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Chưa làm</span>
+                    <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>
+                      {t.sessions > 0 || t.openWrong > 0 ? "Mới làm vài câu" : "Chưa làm"}
+                    </span>
                   ) : (
                     <>
                       <span style={{ display: "inline-flex", alignItems: "baseline", gap: 5 }}>

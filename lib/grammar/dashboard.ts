@@ -285,7 +285,7 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
     const topicCorrect = ss.reduce((n, s) => n + s.correct, 0);
     const topicAnswered = ss.reduce((n, s) => n + s.answered, 0);
 
-    if (ss.length > 0) {
+    if (ss.length > 0 && topicAnswered >= MIN_ANSWERED) {
       accuracy = pct(topicCorrect, topicAnswered);
       if (ss.length >= 2) {
         // 2 đề mới nhất so với các đề trước; ít đề thì 1 so với phần còn lại
@@ -297,7 +297,7 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
         trendDelta = rp - bp;
         trend = trendDelta >= TREND_THRESHOLD ? "up" : trendDelta <= -TREND_THRESHOLD ? "down" : "flat";
       }
-    } else {
+    } else if (ss.length === 0) {
       const v = allByTopic.get(topic.slug);
       if (v && v.t >= MIN_ANSWERED) accuracy = pct(v.c, v.t);
     }
