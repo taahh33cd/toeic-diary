@@ -63,7 +63,7 @@ export default async function PracticePage() {
   if (!user) redirect("/auth/login?next=/practice");
 
   const profile = await prisma.profile
-    .findUnique({ where: { id: user.id }, select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true } })
+    .findUnique({ where: { id: user.id }, select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true } })
     .catch(() => null);
 
   return (

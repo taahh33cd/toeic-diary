@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { notifyAdmins } from "@/lib/push";
+import { hasTeacherSupport } from "@/lib/access";
 import { sanitizeFeedback, type AnnotationReply } from "@/lib/submissions";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -108,6 +109,18 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if (!submission) return NextResponse.json({ error: "Not found" }, { status: 404 });
   if (submission.status !== "graded" || sanitizeFeedback(submission.feedback).by !== "ai") {
     return NextResponse.json({ error: "Bài này đang do giáo viên chấm rồi" }, { status: 409 });
+  }
+
+  // Gói Tự luyện không có giáo viên chấm tay.
+  const access = await prisma.profile.findUnique({
+    where: { id: user.id },
+    select: { role: true, studentCode: true, enrolledCourses: true },
+  });
+  if (!hasTeacherSupport(access)) {
+    return NextResponse.json(
+      { error: "Xin giáo viên chấm lại chỉ có trong khoá học có giáo viên." },
+      { status: 403 },
+    );
   }
 
   await prisma.skillSubmission.update({

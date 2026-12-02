@@ -148,6 +148,7 @@ model Profile {
   // ── Course access ──
   enrolledCourses          Int[]     @default([]) @map("enrolled_courses") // courses 0-3 the user is enrolled in
   courseUnlockCelebratedAt DateTime? @map("course_unlock_celebrated_at") // when the user saw the "unlocked" celebration
+  premiumUntil             DateTime? @map("premium_until") // Gói Tự luyện (Khoá 0 thuê bao) hết hạn lúc này; lifetime owners have 0 in enrolledCourses instead
 
   // ── Freemium usage ──
   freeUsageSeconds Int @default(0) @map("free_usage_seconds") // cumulative usage for free-tier users (limit: 7200 = 120 min)
@@ -198,18 +199,24 @@ model Profile {
 }
 
 model CoursePurchase {
-  id          String    @id @default(cuid())
-  userId      String    @map("user_id")
-  email       String? // buyer email, captured for the admin panel
-  courseId    Int       @map("course_id") // course 0-3 being purchased (only 0 sold online)
-  code        String    @unique // transfer note the admin uses to match the payment
-  amount      Int // price in VND
-  status      String    @default("pending") // "pending" | "submitted" | "paid" | "rejected"
-  provider    String    @default("manual")
-  submittedAt DateTime? @map("submitted_at") // when the buyer clicked "I have transferred"
-  paidAt      DateTime? @map("paid_at") // when an admin approved
-  approvedBy  String?   @map("approved_by") // admin Profile.id who approved
-  createdAt   DateTime  @default(now()) @map("created_at")
+  id              String    @id @default(cuid())
+  userId          String    @map("user_id")
+  email           String? // buyer email, captured for the admin panel
+  courseId        Int       @map("course_id") // course 0-3 being purchased (only 0 sold online)
+  code            String    @unique // transfer note the admin uses to match the payment
+  amount          Int // price in VND
+  status          String    @default("pending") // "pending" | "submitted" | "paid" | "rejected" | "cancelled"
+  provider        String    @default("manual")
+  submittedAt     DateTime? @map("submitted_at") // when the buyer clicked "I have transferred"
+  paidAt          DateTime? @map("paid_at") // when an admin approved
+  approvedBy      String?   @map("approved_by") // admin Profile.id who approved, or "payos" for auto-reconciled
+  planMonths      Int?      @map("plan_months") // 1 | 6 | 12; null = legacy lifetime order
+  orderCode       BigInt?   @unique @map("order_code") // payOS numeric order code
+  checkoutUrl     String?   @map("checkout_url") // payOS hosted checkout page
+  qrBankBin       String?   @map("qr_bank_bin") // payOS receiving account (for re-rendering the QR)
+  qrAccountNumber String?   @map("qr_account_number")
+  qrAccountName   String?   @map("qr_account_name")
+  createdAt       DateTime  @default(now()) @map("created_at")
 
   user Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
 

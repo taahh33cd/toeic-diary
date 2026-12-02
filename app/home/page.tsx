@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db/prisma";
 import Link from "next/link";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
+import { TuLuyenPlans, tuLuyenStatus, type TuLuyenStatus } from "@/components/course/TuLuyenPlans";
 import {
   Headphones, GraduationCap, BookOpen, NotebookPen,
   Image, MessageSquare, Users, Megaphone,
@@ -118,12 +119,19 @@ export default async function HomePage() {
 
   let lessonCount = 0;
   let seriesCount = 0;
+  let planStatus: TuLuyenStatus = { kind: "none" };
 
   try {
-    [lessonCount, seriesCount] = await Promise.all([
+    const [lc, sc, profile] = await Promise.all([
       prisma.lesson.count(),
       prisma.testSeries.count(),
+      user
+        ? prisma.profile.findUnique({ where: { id: user.id }, select: { enrolledCourses: true, premiumUntil: true } })
+        : null,
     ]);
+    lessonCount = lc;
+    seriesCount = sc;
+    planStatus = tuLuyenStatus(profile);
   } catch { /* silently continue */ }
 
   return (
@@ -161,7 +169,7 @@ export default async function HomePage() {
 
           <p style={{ fontSize: "clamp(0.88rem,2vw,1.05rem)", color: SEPIA, maxWidth: 500, margin: "0 auto 2rem", lineHeight: 1.75, padding: "0 0.5rem" }}>
             Dictation chủ động, ngữ pháp có tracking, đọc hiểu theo dạng bài thực tế.
-            Tất cả trong một ứng dụng. Hoàn toàn miễn phí.
+            Dùng thử miễn phí 120 phút — sau đó chỉ từ 25k/tháng.
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, width: "100%", maxWidth: 320, margin: "0 auto" }}>
@@ -178,8 +186,19 @@ export default async function HomePage() {
               Bắt đầu học miễn phí →
             </Link>
             <Link
+              href="#goi-tu-luyen"
+              style={{
+                display: "block", width: "100%", textAlign: "center",
+                padding: "11px 24px", borderRadius: 8,
+                border: `2px solid ${TERRA}`, background: "#FAE8DB", color: TERRA,
+                fontWeight: 700, fontSize: "0.9rem", textDecoration: "none",
+              }}
+            >
+              ☕ Gói Tự luyện · chỉ từ 25k/tháng
+            </Link>
+            <Link
               href="/auth/login"
-              style={{ display: "block", width: "100%", textAlign: "center", padding: "11px 24px", borderRadius: 8, border: `1.5px solid ${SEPIA}60`, color: SEPIA, fontWeight: 500, fontSize: "0.88rem", textDecoration: "none" }}
+              style={{ display: "block", width: "100%", textAlign: "center", padding: "6px 24px", color: SEPIA, fontWeight: 500, fontSize: "0.85rem", textDecoration: "none" }}
             >
               Đã có tài khoản
             </Link>
@@ -190,6 +209,20 @@ export default async function HomePage() {
               🎓 Muốn học có giáo viên? Xem khoá học →
             </Link>
           </div>
+        </section>
+
+        {/* ── Gói Tự luyện — the product to push (docs/marketing.md) ─────────── */}
+        <section
+          id="goi-tu-luyen"
+          style={{
+            background: `${GRAIN_BG}, ${BEIGE}`,
+            backgroundBlendMode: "multiply",
+            borderBottom: `1px solid ${BORDER}`,
+            padding: "clamp(2.5rem,6vw,4rem) clamp(1rem,4vw,2rem)",
+            scrollMarginTop: 64,
+          }}
+        >
+          <TuLuyenPlans status={planStatus} />
         </section>
 
         {/* ── Ornament ──────────────────────────────────────────────────────── */}
@@ -208,7 +241,7 @@ export default async function HomePage() {
             <Stamp value={`${seriesCount}+`}  label="Bộ đề ETS" />
             <Stamp value={`${lessonCount}+`}  label="Bài nghe" />
             <Stamp value="1,200+"            label="Câu ngữ pháp" />
-            <Stamp value="Free"              label="Miễn phí" />
+            <Stamp value="25k"               label="Mỗi tháng" />
           </div>
         </section>
 
@@ -443,7 +476,8 @@ export default async function HomePage() {
             Sẵn sàng nâng điểm TOEIC?
           </h2>
           <p style={{ fontSize: "0.9rem", color: `${CREAM}99`, maxWidth: 400, margin: "0 auto 2rem", lineHeight: 1.75 }}>
-            Tạo tài khoản trong 30 giây. Miễn phí hoàn toàn.
+            Tạo tài khoản trong 30 giây, dùng thử miễn phí 120 phút.<br />
+            Thích thì mở khoá Gói Tự luyện — chỉ từ 25k/tháng.
           </p>
 
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 12 }}>
@@ -457,6 +491,16 @@ export default async function HomePage() {
               }}
             >
               Đăng ký miễn phí →
+            </Link>
+            <Link
+              href="#goi-tu-luyen"
+              style={{
+                padding: "12px 28px", borderRadius: 8,
+                background: CREAM, color: TERRA,
+                fontWeight: 700, fontSize: "0.9rem", textDecoration: "none",
+              }}
+            >
+              ☕ Xem Gói Tự luyện
             </Link>
             {isLoggedIn && (
               <Link

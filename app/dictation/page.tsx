@@ -31,7 +31,7 @@ export default async function DictationPage() {
     const [profileData, seriesData, progressCounts] = await Promise.all([
       prisma.profile.findUnique({
         where: { id: user.id },
-        select: { displayName: true, currentStreak: true, role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true },
+        select: { displayName: true, currentStreak: true, role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true },
       }),
       prisma.testSeries.findMany({
         orderBy: { orderIndex: "asc" },

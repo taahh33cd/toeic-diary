@@ -93,12 +93,12 @@ export function UsageGate({ initialSeconds, isExempt }: Props) {
             }}
           >
             Bạn đã sử dụng hết <strong>120 phút</strong> trải nghiệm miễn phí.
-            Đăng ký khoá học để tiếp tục học không giới hạn.
+            Mở khoá <strong>Gói Tự luyện</strong> — chỉ từ 25k/tháng — để luyện tiếp không giới hạn.
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
             <Link
-              href="/course"
+              href="/course/khoa-0?plan=12"
               style={{
                 display: "block",
                 padding: "12px 24px",
@@ -110,7 +110,13 @@ export function UsageGate({ initialSeconds, isExempt }: Props) {
                 textDecoration: "none",
               }}
             >
-              Xem khoá học →
+              Mở khoá Gói Tự luyện →
+            </Link>
+            <Link
+              href="/course"
+              style={{ display: "block", padding: "6px", fontSize: "0.82rem", color: "#9A8672", textDecoration: "none" }}
+            >
+              Xem các khoá học có giáo viên
             </Link>
 
             <Link
@@ -171,7 +177,7 @@ export function UsageGate({ initialSeconds, isExempt }: Props) {
             Còn {formatRemaining(remaining)} dùng thử miễn phí
           </p>
           <p style={{ color: "#94a3b8", fontSize: 11.5 }}>
-            Đăng ký khoá học để học không giới hạn.
+            Gói Tự luyện chỉ từ 25k/tháng để học không giới hạn.
           </p>
         </div>
       </div>

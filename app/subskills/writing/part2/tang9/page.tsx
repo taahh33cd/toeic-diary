@@ -17,7 +17,7 @@ export default async function WritingP2Tang9Page() {
 
   const profile = user
     ? await prisma.profile
-        .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
+        .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
         .catch(() => null)
     : null;
 

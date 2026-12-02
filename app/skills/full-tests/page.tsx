@@ -25,7 +25,7 @@ export default async function FullTestsLanding() {
     ? await prisma.profile
         .findUnique({
           where: { id: user.id },
-          select: { role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true },
+          select: { role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true },
         })
         .catch(() => null)
     : null;

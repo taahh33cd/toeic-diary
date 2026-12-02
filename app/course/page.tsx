@@ -2,6 +2,8 @@ import { createClient } from "@/lib/supabase/server";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
 import { CourseCards } from "@/components/course/CourseCards";
+import { tuLuyenStatus } from "@/components/course/TuLuyenPlans";
+import { prisma } from "@/lib/db/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +19,11 @@ export default async function CoursePage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const isLoggedIn = !!user;
+  const profile = user
+    ? await prisma.profile
+        .findUnique({ where: { id: user.id }, select: { enrolledCourses: true, premiumUntil: true } })
+        .catch(() => null)
+    : null;
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: CREAM, color: INK }}>
@@ -69,14 +76,14 @@ export default async function CoursePage() {
               lineHeight: 1.8,
             }}
           >
-            4 hình thức học — tự luyện online, 1-1 cá nhân, tự học có hướng dẫn, và nhóm nhỏ offline.
+            Gói Tự luyện online từ 25k/tháng, hoặc học có giáo viên: 1-1 cá nhân, tự học có hướng dẫn, nhóm nhỏ offline.
             <br />
             Chọn cái phù hợp với lịch và mục tiêu của bạn.
           </p>
         </section>
 
         {/* Course cards + shared benefits + contact modal */}
-        <CourseCards />
+        <CourseCards planStatus={tuLuyenStatus(profile)} />
 
       </main>
 

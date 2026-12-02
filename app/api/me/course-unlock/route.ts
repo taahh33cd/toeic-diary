@@ -7,9 +7,10 @@ export const dynamic = "force-dynamic";
 
 /**
  * GET /api/me/course-unlock
- * Tells the client whether to show the "course unlocked" celebration popup:
- * the user owns Khoá 0 but hasn't seen the celebration yet. Covers both admin
- * approval and manual DB upgrades (both set enrolledCourses).
+ * Tells the client whether to show the "unlocked" celebration popup:
+ * - legacy lifetime Khoá 0 owner who hasn't seen it yet, or
+ * - a Gói Tự luyện order paid after the last time they saw it (so every
+ *   purchase/renewal gets its moment).
  */
 export async function GET() {
   const supabase = await createClient();
@@ -20,20 +21,30 @@ export async function GET() {
 
   const profile = await prisma.profile.findUnique({
     where: { id: user.id },
-    select: { enrolledCourses: true, courseUnlockCelebratedAt: true },
+    select: { enrolledCourses: true, courseUnlockCelebratedAt: true, premiumUntil: true },
   });
+  if (!profile) return NextResponse.json({ celebrate: false });
 
-  const celebrate =
-    !!profile &&
-    profile.enrolledCourses.includes(KHOA0_COURSE_ID) &&
-    profile.courseUnlockCelebratedAt === null;
+  const seen = profile.courseUnlockCelebratedAt;
+  if (profile.enrolledCourses.includes(KHOA0_COURSE_ID)) {
+    return NextResponse.json({ celebrate: seen === null });
+  }
 
-  return NextResponse.json({ celebrate });
+  if (!profile.premiumUntil || profile.premiumUntil.getTime() <= Date.now()) {
+    return NextResponse.json({ celebrate: false });
+  }
+  const latest = await prisma.coursePurchase.findFirst({
+    where: { userId: user.id, courseId: KHOA0_COURSE_ID, status: "paid" },
+    orderBy: { paidAt: "desc" },
+    select: { paidAt: true },
+  });
+  const celebrate = !!latest?.paidAt && (seen === null || latest.paidAt > seen);
+  return NextResponse.json({ celebrate, premiumUntil: profile.premiumUntil });
 }
 
 /**
  * POST /api/me/course-unlock
- * Marks the celebration as seen so it never shows again for this account.
+ * Marks the celebration as seen (until the next paid order).
  */
 export async function POST() {
   const supabase = await createClient();
@@ -42,8 +53,8 @@ export async function POST() {
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  await prisma.profile.updateMany({
-    where: { id: user.id, courseUnlockCelebratedAt: null },
+  await prisma.profile.update({
+    where: { id: user.id },
     data: { courseUnlockCelebratedAt: new Date() },
   });
 

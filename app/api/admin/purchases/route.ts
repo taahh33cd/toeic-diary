@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
-import { sendPushToUser } from "@/lib/push";
+import { grantPurchase } from "@/lib/payment/grant";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +38,8 @@ export async function GET() {
       status: true,
       submittedAt: true,
       createdAt: true,
+      planMonths: true,
+      provider: true,
     },
   });
 
@@ -75,33 +77,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ status: "rejected" });
   }
 
-  // Approve: mark paid + grant course access.
-  await prisma.$transaction(async (tx) => {
-    await tx.coursePurchase.update({
-      where: { id },
-      data: { status: "paid", paidAt: new Date(), approvedBy: gate.user!.id },
-    });
-
-    const profile = await tx.profile.findUnique({
-      where: { id: purchase.userId },
-      select: { enrolledCourses: true },
-    });
-    const current = profile?.enrolledCourses ?? [];
-    if (!current.includes(purchase.courseId)) {
-      await tx.profile.update({
-        where: { id: purchase.userId },
-        data: { enrolledCourses: { set: [...current, purchase.courseId] } },
-      });
-    }
-  });
-
-  // Notify the buyer their account was upgraded (best-effort; the in-app
-  // celebration popup covers users who don't have push enabled).
-  await sendPushToUser(purchase.userId, {
-    title: "🎉 Bạn đã được mở khoá!",
-    body: "Khoá 0 đã kích hoạt — toàn bộ bài luyện nghe, ngữ pháp và đọc hiểu giờ đã mở khoá không giới hạn.",
-    url: "/dictation",
-  }).catch((e) => console.error("[admin/purchases] sendPushToUser failed:", e));
+  // Approve: mark paid + grant access (extends the subscription for plan
+  // orders, adds the course for legacy lifetime orders). Sends the push.
+  await grantPurchase(id, gate.user!.id);
 
   return NextResponse.json({ status: "paid" });
 }

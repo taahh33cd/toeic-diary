@@ -53,7 +53,7 @@ export default async function SkillUnitPage({ params }: Props) {
     const { data: { user } } = await supabase.auth.getUser();
     const profile = user
       ? await prisma.profile
-          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
+          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
           .catch(() => null)
       : null;
 
@@ -92,7 +92,7 @@ export default async function SkillUnitPage({ params }: Props) {
       ? await prisma.profile
           .findUnique({
             where: { id: user.id },
-            select: { role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true },
+            select: { role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true },
           })
           .catch(() => null)
       : null;
@@ -212,7 +212,7 @@ export default async function SkillUnitPage({ params }: Props) {
     const { data: { user } } = await supabase.auth.getUser();
     const profile = user
       ? await prisma.profile
-          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
+          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
           .catch(() => null)
       : null;
 
@@ -225,7 +225,7 @@ export default async function SkillUnitPage({ params }: Props) {
     const { data: { user } } = await supabase.auth.getUser();
     const profile = user
       ? await prisma.profile
-          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
+          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
           .catch(() => null)
       : null;
 
@@ -269,7 +269,7 @@ export default async function SkillUnitPage({ params }: Props) {
 
     const profile = user
       ? await prisma.profile
-          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
+          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
           .catch(() => null)
       : null;
     const isTestUser = profile?.studentCode?.toUpperCase() === "TEST";
@@ -307,7 +307,7 @@ export default async function SkillUnitPage({ params }: Props) {
 
     const profile = user
       ? await prisma.profile
-          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
+          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
           .catch(() => null)
       : null;
     const isTestUser = profile?.studentCode?.toUpperCase() === "TEST";
@@ -347,7 +347,7 @@ export default async function SkillUnitPage({ params }: Props) {
 
     const profile = user
       ? await prisma.profile
-          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
+          .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
           .catch(() => null)
       : null;
     const isTestUser = profile?.studentCode?.toUpperCase() === "TEST";

@@ -73,7 +73,7 @@ export default async function PartPracticePage({
   if (!user) redirect(`/auth/login?next=/practice/${part}`);
 
   const profile = await prisma.profile
-    .findUnique({ where: { id: user.id }, select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true } })
+    .findUnique({ where: { id: user.id }, select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true } })
     .catch(() => null);
 
   // All lessons for this part with timestamps (exclude part2-practice sets)

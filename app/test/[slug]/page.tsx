@@ -82,7 +82,7 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
 
   const profile = await prisma.profile.findUnique({
     where: { id: user.id },
-    select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true },
+    select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true },
   });
 
   const totalLessons = lessonIds.length;
