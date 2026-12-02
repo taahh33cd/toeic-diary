@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { redirect } from "next/navigation";
 import { TOPICS } from "@/lib/grammar/topics";
-import { grammarQuestions } from "@/lib/grammar/questions";
+import { grammarQuestionIndex } from "@/lib/grammar/question-index.generated";
 
 export const metadata: Metadata = { title: "Tiến độ — Ngữ pháp" };
 
@@ -41,7 +41,7 @@ export default async function GrammarProgressPage() {
   const correctSet = new Set(attempts.filter((a) => a.isCorrect).map((a) => a.questionId));
   const totalSeen = seenSet.size;
   const totalCorrect = correctSet.size;
-  const totalQs = grammarQuestions.length;
+  const totalQs = grammarQuestionIndex.length;
   const accuracy = totalSeen > 0 ? Math.round((totalCorrect / totalSeen) * 100) : 0;
 
   // Streak
@@ -58,7 +58,7 @@ export default async function GrammarProgressPage() {
   }
   const topicStats = TOPICS.map((topic) => {
     const data = topicMap[topic.slug];
-    const topicTotal = grammarQuestions.filter((q) => q.grammar_type === topic.id).length;
+    const topicTotal = grammarQuestionIndex.filter((q) => q.grammar_type === topic.id).length;
     const seen = data?.seen.size ?? 0;
     const correct = data?.correct.size ?? 0;
     const pct = seen > 0 ? Math.round((correct / seen) * 100) : null;

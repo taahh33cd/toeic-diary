@@ -7,6 +7,7 @@ import { useVocabWords } from "@/hooks/useVocabWords";
 import { saveForgottenWords, loadForgottenWords } from "@/lib/firebase/helpers";
 import { quickAddWord, deleteWord, wordIsDue, type WordRow } from "@/lib/vocab/client";
 import { recordVocabReview } from "@/lib/vocab/review-client";
+import { fetchTtsBase64 } from "@/lib/tts";
 import { useLocale } from "@/hooks/useLocale";
 import { PageHeading } from "@/components/journal/paper/PageHeading";
 import { useVocabQueue } from "@/hooks/useVocabQueue";
@@ -68,22 +69,14 @@ async function playWord(word: string, audioUrl?: string) {
     return;
   }
   // 2. Try Google TTS via our API route (high quality, 0.85x speed)
-  try {
-    const res = await fetch("/api/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: word }),
-    });
-    if (res.ok) {
-      const { audioContent } = (await res.json()) as { audioContent?: string };
-      if (audioContent) {
-        const audio = new Audio(`data:audio/mp3;base64,${audioContent}`);
-        await audio.play();
-        return;
-      }
+  const audioContent = await fetchTtsBase64(word);
+  if (audioContent) {
+    try {
+      await new Audio(`data:audio/mp3;base64,${audioContent}`).play();
+      return;
+    } catch {
+      // fall through
     }
-  } catch {
-    // fall through
   }
   // 3. Fallback: browser Web Speech API
   playWebSpeech(word);

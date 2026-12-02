@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import Link from "next/link";
 import { TOPICS } from "@/lib/grammar/topics";
-import { grammarQuestions } from "@/lib/grammar/questions";
+import { grammarQuestionIndex } from "@/lib/grammar/question-index.generated";
 import { TEST_DIFFICULTY, DIFFICULTY_LABEL, type Difficulty } from "@/lib/grammar/test-difficulty";
 import { ChevronRight, BookMarked, Flame, BookCheck } from "lucide-react";
 
@@ -17,7 +17,7 @@ const DIFFICULTY_COLOR: Record<Difficulty, string> = {
 
 function buildTopicStats(correctSet: Set<string>, seenSet: Set<string>) {
   return TOPICS.map((topic) => {
-    const topicQs = grammarQuestions.filter((q) => q.grammar_type === topic.id);
+    const topicQs = grammarQuestionIndex.filter((q) => q.grammar_type === topic.id);
     const tests: {
       testNumber: number;
       size: number;
@@ -95,7 +95,7 @@ export default async function GrammarPage() {
   const streak = calcStreak(sortedDates);
 
   const topicStats = buildTopicStats(correctSet, seenSet);
-  const totalQs = grammarQuestions.length;
+  const totalQs = grammarQuestionIndex.length;
   const totalCorrect = correctSet.size;
 
   // Completed tests = tests where every question has been seen

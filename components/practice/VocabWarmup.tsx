@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Volume2, Loader2, ArrowRight, RotateCcw, CheckCircle2, XCircle } from "lucide-react";
 import type { VocabItem } from "./TranscriptVocabModal";
+import { fetchTtsBase64 } from "@/lib/tts";
 
 // ─── TTS ─────────────────────────────────────────────────────────────────────
 
@@ -15,20 +16,13 @@ function useTTS() {
     if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
     setLoading(true);
     try {
-      const res = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-      });
-      if (res.ok) {
-        const { audioContent } = await res.json() as { audioContent?: string };
-        if (audioContent) {
-          const audio = new Audio(`data:audio/mp3;base64,${audioContent}`);
-          audioRef.current = audio;
-          await audio.play();
-          audio.onended = () => { audioRef.current = null; };
-          return;
-        }
+      const audioContent = await fetchTtsBase64(text);
+      if (audioContent) {
+        const audio = new Audio(`data:audio/mp3;base64,${audioContent}`);
+        audioRef.current = audio;
+        await audio.play();
+        audio.onended = () => { audioRef.current = null; };
+        return;
       }
     } catch { /* fall through */ } finally {
       setLoading(false);

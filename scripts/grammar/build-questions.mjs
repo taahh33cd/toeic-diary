@@ -16,6 +16,7 @@ import path from "node:path";
 
 const DATA = path.join(process.cwd(), "scripts/data/grammar-docs");
 const QUESTIONS_TS = path.join(process.cwd(), "lib/grammar/questions.ts");
+const QUESTION_INDEX_TS = path.join(process.cwd(), "lib/grammar/question-index.generated.ts");
 const TOPICS_TS = path.join(process.cwd(), "lib/grammar/topics.ts");
 const WRITE = process.argv.includes("--write");
 
@@ -797,6 +798,22 @@ if (WRITE) {
     "utf8"
   );
   console.log(`\n-> đã ghi ${QUESTIONS_TS}`);
+
+  // Bản gọn chỉ gồm id + grammar_type, cùng THỨ TỰ với questions.ts.
+  // /grammar và /grammar/progress chỉ cần hai trường này để đếm và chia đề;
+  // import cả 4,1 MB làm mỗi cold start của Lambda tốn thêm ~70 ms CPU.
+  const indexRows = output.map((q) => ({ id: q.id, grammar_type: q.grammar_type }));
+  fs.writeFileSync(
+    QUESTION_INDEX_TS,
+    "﻿// AUTO-GENERATED bởi scripts/grammar/build-questions.mjs — ĐỪNG SỬA TAY.\n" +
+      "// Bản gọn của questions.ts, chỉ id + grammar_type, THỨ TỰ PHẢI KHỚP vì\n" +
+      "// getTestSlice chia đề theo vị trí.\n\n" +
+      "import type { GrammarQuestionIndex } from './types';\n\n" +
+      "// prettier-ignore\n" +
+      `export const grammarQuestionIndex: GrammarQuestionIndex[] = ${JSON.stringify(indexRows, null, 2)};\n`,
+    "utf8"
+  );
+  console.log(`-> đã ghi ${QUESTION_INDEX_TS} (${indexRows.length} câu)`);
 } else {
   console.log("\n(chạy lại với --write để ghi lib/grammar/questions.ts)");
 }

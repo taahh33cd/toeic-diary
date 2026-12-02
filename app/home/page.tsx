@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
+import { unstable_cache } from "next/cache";
 import Link from "next/link";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
@@ -8,7 +9,27 @@ import {
   Image, MessageSquare, Users, Megaphone,
 } from "lucide-react";
 
-export const dynamic = "force-dynamic";
+// Trang vẫn render động vì phải đọc cookie để biết đã đăng nhập chưa — nhưng
+// không khai force-dynamic nữa, để hai con số dưới đây còn dùng được data cache.
+
+/**
+ * Hai con số khoe ở hero gần như không đổi, trước đây vẫn hỏi DB mỗi lượt xem
+ * (kể cả lượt của bot crawl, vì /home mở cho mọi người). Cache 1 tiếng.
+ *
+ * Ghi chú: Next 16 khuyến nghị thay unstable_cache bằng directive `use cache`,
+ * nhưng cái đó cần bật cờ cacheComponents cho cả app — để dành một lần khác.
+ */
+const getLandingCounts = unstable_cache(
+  async () => {
+    const [lessonCount, seriesCount] = await Promise.all([
+      prisma.lesson.count(),
+      prisma.testSeries.count(),
+    ]);
+    return { lessonCount, seriesCount };
+  },
+  ["landing-counts"],
+  { revalidate: 3600, tags: ["landing-counts"] },
+);
 
 // ── Design tokens ────────────────────────────────────────────────────────────
 const CREAM  = "#FFFDF6";
@@ -120,10 +141,7 @@ export default async function HomePage() {
   let seriesCount = 0;
 
   try {
-    [lessonCount, seriesCount] = await Promise.all([
-      prisma.lesson.count(),
-      prisma.testSeries.count(),
-    ]);
+    ({ lessonCount, seriesCount } = await getLandingCounts());
   } catch { /* silently continue */ }
 
   return (

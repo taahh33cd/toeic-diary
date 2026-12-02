@@ -56,6 +56,14 @@ type SaveBody = {
 };
 
 const SAVE_DEBOUNCE_MS = 4000;
+/**
+ * Hai lần PATCH lên server cách nhau tối thiểu ngần này. ExamScreen gọi save()
+ * mỗi 20 giây để giữ đồng hồ (và mỗi lần đổi đáp án), nên một đề 2 tiếng từng
+ * đẻ ra ~360 lượt PATCH — phần lớn chẳng có gì mới. Bản sao localStorage vẫn
+ * ghi mỗi lần save() nên làm dở vẫn khôi phục đủ; lúc ẩn tab / nộp bài thì
+ * `now` vượt rào này để gửi ngay.
+ */
+const MIN_SERVER_GAP_MS = 60_000;
 /** Chưa có lượt trên server thì thử tạo lại, không dồn dập hơn mức này */
 const RECREATE_EVERY_MS = 15000;
 
@@ -110,6 +118,7 @@ export function useAttempt({
   const config = useRef<AttemptConfig | null>(null);
   const lastCreateTry = useRef(0);
   const pending = useRef<SaveBody | null>(null);
+  const lastFlushAt = useRef(0);
 
   /** Lượt đang làm dở trên server, kèm đáp án mới hơn từ bản sao cục bộ nếu có. */
   const fetchInProgress = useCallback(async (): Promise<AttemptRow | null> => {
@@ -186,6 +195,7 @@ export function useAttempt({
     const body = pending.current;
     if (!id || !body) return;
     pending.current = null;
+    lastFlushAt.current = Date.now();
     setSaveState("saving");
     try {
       const r = await fetch(`${basePath}/${id}`, {
@@ -239,6 +249,7 @@ export function useAttempt({
       if (opts?.now) {
         const body = pending.current;
         pending.current = null;
+        lastFlushAt.current = Date.now();
         fetch(`${basePath}/${attemptId}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -247,7 +258,11 @@ export function useAttempt({
         }).catch(() => {});
         return;
       }
-      timer.current = setTimeout(() => void flush(), SAVE_DEBOUNCE_MS);
+      // Chờ hết debounce, nhưng không gửi sớm hơn MIN_SERVER_GAP_MS kể từ lần
+      // gửi trước: lần save() kế tiếp sẽ dời hẹn giờ đi, bản mới nhất vẫn đi lên.
+      const sinceLast = Date.now() - lastFlushAt.current;
+      const wait = Math.max(SAVE_DEBOUNCE_MS, MIN_SERVER_GAP_MS - sinceLast);
+      timer.current = setTimeout(() => void flush(), wait);
     },
     [attemptId, basePath, mirrorKey, flush, identity, testSlug],
   );
@@ -311,9 +326,20 @@ export function useAttempt({
     return () => document.removeEventListener("visibilitychange", onHide);
   }, [attemptId, basePath]);
 
+  // Rời trang bằng điều hướng trong app (không có visibilitychange): đẩy nốt
+  // bản đang chờ. Cần thiết vì MIN_SERVER_GAP_MS có thể đang giữ nó lại tới 1 phút.
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
-  }, []);
+    const body = pending.current;
+    if (!attemptId || !body) return;
+    pending.current = null;
+    fetch(`${basePath}/${attemptId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      keepalive: true,
+    }).catch(() => {});
+  }, [attemptId, basePath]);
 
   return { attemptId, setAttemptId, saveState, fetchInProgress, start, save, submit };
 }

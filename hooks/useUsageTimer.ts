@@ -7,6 +7,14 @@ const WARN_THRESHOLD = 600;    // show warning toast when ≤ 10 min remain
 const SYNC_EVERY = 300;        // sync to server after every 300 accumulated seconds
 const LEADER_KEY = "usage_leader";
 const SHARED_KEY = "usage_seconds";
+/**
+ * Số giây đã đếm mà chưa đẩy lên server. Giữ ở localStorage để sống qua lần
+ * unmount: UsageGate được gắn ở từng trang (không phải layout) nên mỗi lần
+ * chuyển trang trong app là hook này dựng lại từ đầu. Trước đây lúc unmount
+ * phải bắn một POST /api/usage/ping cho khỏi mất giây đã đếm — mỗi cú chuyển
+ * trang một lượt gọi. Nay phần dư nằm đây, chờ gom đủ SYNC_EVERY mới gửi.
+ */
+const PENDING_KEY = "usage_pending";
 const LEADER_TTL = 15_000;     // leader token expires after 15s
 
 export interface UsageTimerState {
@@ -41,6 +49,10 @@ export function useUsageTimer(
 
   useEffect(() => {
     if (isExempt) return;
+
+    // ── Nhận lại phần dư chưa gửi của lần mount trước ─────────────────────
+    const pendingRaw = Number(localStorage.getItem(PENDING_KEY) ?? 0);
+    if (!isNaN(pendingRaw) && pendingRaw > 0) accRef.current = pendingRaw;
 
     // ── Initialise from localStorage (may be newer than server) ──────────
     const storedRaw = localStorage.getItem(SHARED_KEY);
@@ -87,6 +99,7 @@ export function useUsageTimer(
       const delta = accRef.current;
       if (delta <= 0) return;
       accRef.current = 0;
+      localStorage.removeItem(PENDING_KEY);
 
       const body = JSON.stringify({ delta });
       if (useBeacon && typeof navigator.sendBeacon === "function") {
@@ -121,6 +134,7 @@ export function useUsageTimer(
       accRef.current++;
       totalRef.current++;
       localStorage.setItem(SHARED_KEY, String(totalRef.current));
+      localStorage.setItem(PENDING_KEY, String(accRef.current));
       setTotal(totalRef.current);
 
       // Sync when enough has accumulated, or immediately at the limit
@@ -160,8 +174,8 @@ export function useUsageTimer(
       clearInterval(heartbeat);
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("beforeunload", onUnload);
-      // SPA navigation (component unmount) — sync with regular fetch
-      if (isLeader.current) doSync(false);
+      // Chuyển trang trong app: KHÔNG gọi server. Phần dư đã nằm ở PENDING_KEY,
+      // lần mount sau nhặt lại rồi gửi khi gom đủ.
       // Release leader token so the next tab can claim immediately
       const l = getLeader();
       if (l?.id === tabId.current) localStorage.removeItem(LEADER_KEY);

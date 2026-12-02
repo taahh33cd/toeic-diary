@@ -4,6 +4,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import type { SpeakingTestData, SpeakingExercise } from "@/lib/subskills/speaking";
 import { checkMcqAnswer, checkEssayAnswer, PASS_THRESHOLD } from "@/lib/subskills/speaking";
 import { RecordingPanel } from "@/components/subskills/speaking/RecordingPanel";
+import { fetchTtsBase64 } from "@/lib/tts";
 import { FS } from "@/lib/ui/scale";
 
 // ─────────────────────────────────────
@@ -27,13 +28,8 @@ function useTTS() {
     if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
     setLoading(true);
     try {
-      const res = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-      });
-      if (res.ok) {
-        const { audioContent } = await res.json();
+      const audioContent = await fetchTtsBase64(text);
+      if (audioContent) {
         const audio = new Audio(`data:audio/mp3;base64,${audioContent}`);
         audioRef.current = audio;
         audio.play();
