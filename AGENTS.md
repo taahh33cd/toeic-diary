@@ -11,3 +11,7 @@ Test account: log in via the "Mã học viên" tab with student code `TEST` (no 
 # Deploy
 
 Always deploy once a goal is done and verified: push straight to `main` — no PR, no waiting for a preview build (the owner approved this). Vercel deploys `main` to production at https://toeic-dictation-diary.vercel.app; a failed build keeps the previous version live. Then check the change live with the `TEST` account.
+
+# Marketing
+
+Before writing any marketing copy, Facebook post, or home-page promo, read `docs/marketing.md` (Khoá 0 subscription is the product to push).
