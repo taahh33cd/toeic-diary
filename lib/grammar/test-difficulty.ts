@@ -1,6 +1,6 @@
 import { TOPICS } from "./topics";
 import { grammarQuestionIndex } from "./question-index.generated";
-import type { GrammarQuestion } from "./types";
+import type { GrammarQuestionIndex } from "./types";
 
 export type Difficulty = "easy" | "medium" | "hard";
 
@@ -23,7 +23,7 @@ export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
  */
 const WEIGHT: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
 
-function meanWeight(slice: GrammarQuestion[]): number {
+function meanWeight(slice: GrammarQuestionIndex[]): number {
   if (!slice.length) return 0;
   let sum = 0;
   for (const q of slice) sum += WEIGHT[(q.difficulty ?? "medium") as Difficulty];

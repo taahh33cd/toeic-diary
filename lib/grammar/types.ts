@@ -74,4 +74,6 @@ export interface QuizHistory {
 export interface GrammarQuestionIndex {
   id: string;
   grammar_type: string;
+  /** Cần cho test-difficulty.ts tính nhãn độ khó cả đề */
+  difficulty?: "easy" | "medium" | "hard";
 }
