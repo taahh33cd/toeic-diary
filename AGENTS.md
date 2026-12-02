@@ -14,4 +14,4 @@ Always deploy once a goal is done and verified: push straight to `main` — no P
 
 # Marketing
 
-Before writing any marketing copy, Facebook post, or home-page promo, read `docs/marketing.md` (Khoá 0 subscription is the product to push).
+Before writing any marketing copy, Facebook post, or home-page promo, read `docs/marketing.md` (Khoá 0 subscription is the product to push). Subscription spec: `docs/khoa0-subscription.md`.
