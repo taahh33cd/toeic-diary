@@ -40,7 +40,7 @@ export default async function GrammarReviewQuizPage({
   const attempts = await prisma.grammarAttempt
     .findMany({
       where: { userId: user.id },
-      select: { questionId: true, topicSlug: true, isCorrect: true, createdAt: true, kind: true },
+      select: { questionId: true, topicSlug: true, isCorrect: true, userAnswer: true, createdAt: true, kind: true },
     })
     .catch(() => []);
 
@@ -62,6 +62,7 @@ export default async function GrammarReviewQuizPage({
       testIndex={-1}
       testNumber={0}
       mode="review"
+      history={{ bankOpen: ids.length }}
     />
   );
 }

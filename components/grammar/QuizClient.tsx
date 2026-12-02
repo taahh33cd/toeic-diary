@@ -6,14 +6,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  ArrowLeft,
   CheckCircle2,
   XCircle,
-  RotateCcw,
   BookOpen,
   X,
 } from "lucide-react";
-import type { GrammarQuestion } from "@/lib/grammar/types";
+import type { GrammarQuestion, QuizHistory } from "@/lib/grammar/types";
+import { QuizResult, DIFFICULTY } from "./QuizResult";
 import { buildGlossary } from "@/lib/grammar/glossary";
 import { GlossaryScreen } from "./GlossaryScreen";
 import { FS, CONTAINER, PAD_X, STRIP_H, FILL_SCREEN } from "./scale";
@@ -26,14 +25,9 @@ interface Props {
   testNumber: number;
   /** "review" = ôn từ ngân hàng câu sai: không glossary, không lưu dở, không có "Test N" */
   mode?: "test" | "review";
+  /** Lịch sử cho màn hình kết quả (so lần trước, % chủ điểm…) */
+  history?: QuizHistory;
 }
-
-/** Nhãn độ khó — ngưỡng tính trên toàn bank nên "Khó" ở test nào cũng cùng nghĩa. */
-const DIFFICULTY = {
-  easy: { label: "Dễ", color: "#2E7D32", bg: "rgba(46,125,50,0.10)" },
-  medium: { label: "Trung bình", color: "#B26A00", bg: "rgba(178,106,0,0.10)" },
-  hard: { label: "Khó", color: "#C0392B", bg: "rgba(192,57,43,0.10)" },
-} as const;
 
 const resumeKey = (slug: string, idx: number) => `grammar-resume-${slug}-${idx}`;
 const glossarySeenKey = (slug: string, idx: number) => `grammar-glossary-seen-${slug}-${idx}`;
@@ -44,7 +38,7 @@ function formatTime(s: number) {
   return `${m}:${sec.toString().padStart(2, "0")}`;
 }
 
-export function QuizClient({ questions, topicSlug, topicName, testIndex, testNumber, mode = "test" }: Props) {
+export function QuizClient({ questions, topicSlug, topicName, testIndex, testNumber, mode = "test", history }: Props) {
   const isReview = mode === "review";
   const [activeQs, setActiveQs] = useState<GrammarQuestion[]>(questions);
   // null = chưa biết vào glossary hay vào thẳng bài (đọc localStorage ở effect dưới)
@@ -55,6 +49,8 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
   const [saving, setSaving] = useState(false);
   const [modalQ, setModalQ] = useState<GrammarQuestion | null>(null);
   const [isMiniQuiz, setIsMiniQuiz] = useState(isReview);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [submittedAt, setSubmittedAt] = useState<Date | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const glossary = useMemo(() => buildGlossary(questions), [questions]);
@@ -109,6 +105,10 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
   }, [answers, elapsed, screen, topicSlug, testIndex, isMiniQuiz]);
 
   const submit = useCallback(async () => {
+    // Nộp trắng không được (nút đã chặn, đây là chốt cuối)
+    if (!activeQs.some((q) => answers[q.id])) return;
+    setConfirmOpen(false);
+    setSubmittedAt(new Date());
     if (timerRef.current) clearInterval(timerRef.current);
     setSaving(true);
     const results = activeQs.map((q) => ({
@@ -146,8 +146,6 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
   const answeredCount = Object.keys(answers).filter((id) =>
     activeQs.some((q) => q.id === id)
   ).length;
-  const correctCount = activeQs.filter((q) => answers[q.id] === q.correct_answer).length;
-  const score = activeQs.length > 0 ? Math.round((correctCount / activeQs.length) * 100) : 0;
 
   // Chưa đọc xong localStorage — tránh nháy nhầm màn hình
   if (screen === null) return null;
@@ -168,82 +166,21 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
 
   // ── Result screen ──────────────────────────────────────────────────
   if (screen === "result") {
-    const wrongQs = activeQs.filter((q) => answers[q.id] !== q.correct_answer);
-    const scoreColor =
-      score >= 80 ? "var(--accent-green)" : score >= 60 ? "var(--accent-yellow)" : "var(--accent-red)";
-
     return (
       <>
-        <div className="max-w-[700px] mx-auto px-4 py-8 animate-slide-up">
-          {/* Score card */}
-          <div className="card p-8 text-center mb-6">
-            <div className="text-5xl font-bold mb-1" style={{ color: scoreColor }}>
-              {score}%
-            </div>
-            <div className="text-sm mb-4" style={{ color: "var(--text-muted)" }}>
-              {correctCount}/{activeQs.length} câu đúng &nbsp;·&nbsp; {formatTime(elapsed)}
-            </div>
-            <div className="progress-bar mb-6 mx-auto max-w-[300px]">
-              <div
-                className="progress-bar-fill"
-                style={{ width: `${score}%`, background: scoreColor }}
-              />
-            </div>
-            <div className="flex flex-wrap gap-3 justify-center">
-              <Link href="/grammar" className="btn btn-secondary">
-                <ArrowLeft size={15} /> {isReview ? "Dashboard" : "Danh sách đề"}
-              </Link>
-              {wrongQs.length > 0 && !isMiniQuiz && (
-                <button className="btn btn-primary" onClick={startWrongOnly}>
-                  <RotateCcw size={15} /> Ôn {wrongQs.length} câu sai
-                </button>
-              )}
-              {isReview ? (
-                // <a> để tải lại trang: server tính lại các câu còn sai
-                <a href={`/grammar/review/${topicSlug}`} className="btn btn-secondary">
-                  Ôn tiếp
-                </a>
-              ) : (
-                <Link
-                  href={`/grammar/${topicSlug}/${testNumber}`}
-                  className="btn btn-secondary"
-                >
-                  Làm lại
-                </Link>
-              )}
-            </div>
-          </div>
-
-          {/* Per-question review grid */}
-          <div className="card p-5">
-            <div className="section-label mb-4">Xem lại từng câu</div>
-            <div className="grid grid-cols-5 sm:grid-cols-8 gap-2">
-              {activeQs.map((q, i) => {
-                const correct = answers[q.id] === q.correct_answer;
-                return (
-                  <button
-                    key={q.id}
-                    onClick={() => setModalQ(q)}
-                    title={`Câu ${i + 1}`}
-                    className="w-10 h-10 text-xs font-semibold rounded-lg flex items-center justify-center transition-transform hover:scale-110"
-                    style={{
-                      background: correct
-                        ? "rgba(16,185,129,0.15)"
-                        : "rgba(239,68,68,0.12)",
-                      color: correct ? "var(--accent-green)" : "var(--accent-red)",
-                      border: `1px solid ${correct ? "rgba(16,185,129,0.3)" : "rgba(239,68,68,0.25)"}`,
-                    }}
-                  >
-                    {i + 1}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="text-xs mt-3" style={{ color: "var(--text-muted)" }}>
-              Bấm vào số câu để xem giải thích.
-            </p>
-          </div>
-        </div>
+        <QuizResult
+          questions={activeQs}
+          answers={answers}
+          elapsed={elapsed}
+          submittedAt={submittedAt}
+          topicSlug={topicSlug}
+          topicName={topicName}
+          testNumber={testNumber}
+          mode={isReview ? "review" : isMiniQuiz ? "retry" : "test"}
+          history={history}
+          onRetryWrong={startWrongOnly}
+          onOpenQuestion={setModalQ}
+        />
 
         {/* Explanation modal */}
         {modalQ && (
@@ -347,7 +284,7 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
             {formatTime(elapsed)}
           </span>
           <button
-            onClick={submit}
+            onClick={() => (answeredCount < activeQs.length ? setConfirmOpen(true) : submit())}
             disabled={saving}
             style={{
               padding: "0.45rem 1.2rem",
@@ -609,6 +546,80 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
         >
           Câu sau <ChevronRight size={14} />
         </button>
+      </div>
+
+      {confirmOpen && (
+        <SubmitConfirm
+          answered={answeredCount}
+          total={activeQs.length}
+          saving={saving}
+          onContinue={() => {
+            const first = activeQs.findIndex((x) => !answers[x.id]);
+            if (first >= 0) setCurrentIdx(first);
+            setConfirmOpen(false);
+          }}
+          onSubmit={submit}
+        />
+      )}
+    </div>
+  );
+}
+
+// ── Xác nhận nộp khi còn câu bỏ trống ─────────────────────────────────────────
+function SubmitConfirm({
+  answered,
+  total,
+  saving,
+  onContinue,
+  onSubmit,
+}: {
+  answered: number;
+  total: number;
+  saving: boolean;
+  onContinue: () => void;
+  onSubmit: () => void;
+}) {
+  const left = total - answered;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onContinue(); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onContinue]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ background: "rgba(0,0,0,0.5)" }}
+      onClick={(e) => { if (e.target === e.currentTarget) onContinue(); }}
+      role="dialog"
+      aria-modal="true"
+    >
+      <div className="card w-full max-w-sm p-5 animate-scale-in" style={{ background: "var(--bg-elevated)" }}>
+        {answered === 0 ? (
+          <>
+            <h2 className="font-semibold mb-2" style={{ color: "var(--text-primary)" }}>Bạn chưa trả lời câu nào</h2>
+            <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>
+              Bài trắng không nộp được. Làm ít nhất một câu nhé.
+            </p>
+            <div className="flex flex-wrap gap-2 justify-end">
+              <Link href="/grammar" className="btn btn-secondary">Về danh sách đề</Link>
+              <button className="btn btn-primary" onClick={onContinue}>Làm bài</button>
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 className="font-semibold mb-2" style={{ color: "var(--text-primary)" }}>Còn {left} câu chưa làm</h2>
+            <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>
+              Bạn đã làm {answered}/{total} câu. Câu bỏ trống không được tính điểm chủ điểm và không vào ngân hàng câu sai.
+            </p>
+            <div className="flex flex-wrap gap-2 justify-end">
+              <button className="btn btn-secondary" onClick={onSubmit} disabled={saving}>
+                {saving ? "Đang lưu…" : "Vẫn nộp bài"}
+              </button>
+              <button className="btn btn-primary" onClick={onContinue}>Làm tiếp câu còn trống</button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

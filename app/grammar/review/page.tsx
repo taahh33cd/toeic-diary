@@ -33,7 +33,7 @@ export default async function GrammarReviewPage() {
   const attempts = await prisma.grammarAttempt
     .findMany({
       where: { userId: user.id },
-      select: { questionId: true, isCorrect: true, topicSlug: true, createdAt: true, kind: true },
+      select: { questionId: true, isCorrect: true, topicSlug: true, userAnswer: true, createdAt: true, kind: true },
     })
     .catch(() => []);
 
@@ -42,6 +42,7 @@ export default async function GrammarReviewPage() {
   const seenTopicSlug: Record<string, string> = {};
 
   for (const a of attempts) {
+    if (a.userAnswer === "") continue; // bỏ trống không phải câu sai
     if (a.isCorrect) everCorrect.add(a.questionId);
     if (!seenTopicSlug[a.questionId]) seenTopicSlug[a.questionId] = a.topicSlug;
   }
@@ -70,6 +71,7 @@ export default async function GrammarReviewPage() {
   // Per-topic accuracy from all attempts
   const topicAcc: Record<string, { correct: number; total: number }> = {};
   for (const a of attempts) {
+    if (a.userAnswer === "") continue;
     if (!topicAcc[a.topicSlug]) topicAcc[a.topicSlug] = { correct: 0, total: 0 };
     topicAcc[a.topicSlug].total++;
     if (a.isCorrect) topicAcc[a.topicSlug].correct++;

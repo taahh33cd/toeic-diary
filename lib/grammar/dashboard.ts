@@ -9,6 +9,9 @@
  * Dữ liệu cũ (trước cột kind): lô < 10 câu là ôn câu sai sau khi nộp đề; lô
  * không khớp đề hiện tại là đề trước khi thẻ được xếp lại thứ tự ("đề cũ").
  *
+ * Câu bỏ trống (userAnswer "") không tính là sai: không vào ngân hàng câu sai,
+ * không vào % đúng. Lượt nộp mà không trả lời câu nào bị bỏ qua hẳn.
+ *
  * % đúng và xu hướng của thẻ chỉ lấy LẦN ĐẦU làm mỗi đề: học viên hay nộp lại
  * cùng đề ngay sau đó và được ~100%, tính cả lần đó thì mũi tên luôn đi lên.
  */
@@ -20,6 +23,7 @@ export interface AttemptRow {
   questionId: string;
   topicSlug: string;
   isCorrect: boolean;
+  userAnswer: string;
   createdAt: Date;
   kind: string | null;
 }
@@ -61,7 +65,10 @@ export interface Session {
   /** null = đề cũ, không khớp đề nào hiện tại */
   testNumber: number | null;
   correct: number;
+  /** Số câu có trả lời (không tính bỏ trống) */
+  answered: number;
   total: number;
+  /** % trên tổng số câu của lượt, giống điểm hiện lúc nộp bài */
   pct: number;
   at: Date;
   /** % lần làm trước của cùng đề, để so tiến bộ */
@@ -78,7 +85,11 @@ export interface TopicInsight {
   sessions: number;
   /** Số đề khác nhau đã nộp — mẫu của % đúng và xu hướng */
   testsTaken: number;
+  /** % đúng trên câu có trả lời, lần đầu làm mỗi đề */
   accuracy: number | null;
+  /** Tử và mẫu của accuracy (0 nếu thẻ chưa có lượt làm đề) */
+  topicCorrect: number;
+  topicAnswered: number;
   level: Level;
   trend: Trend | null;
   trendDelta: number | null;
@@ -90,6 +101,8 @@ export interface TopicInsight {
 
 export interface GrammarDashboard {
   topics: TopicInsight[];
+  /** Mọi lượt làm đề, cũ → mới */
+  sessions: Session[];
   /** Mới nhất trước */
   recentSessions: Session[];
   openWrongTotal: number;
@@ -152,6 +165,7 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
   const firstTopic = new Map<string, string>();
   const lastWrongAt = new Map<string, number>();
   for (const a of sorted) {
+    if (a.userAnswer === "") continue; // bỏ trống
     seen.add(a.questionId);
     if (!firstTopic.has(a.questionId)) firstTopic.set(a.questionId, a.topicSlug);
     if (a.isCorrect) {
@@ -204,10 +218,13 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
       });
     if (!exact && rows.length < MIN_TEST_SIZE) continue; // ôn câu sai kiểu cũ
     const correct = rows.filter((r) => r.isCorrect).length;
+    const answered = rows.filter((r) => r.userAnswer !== "").length;
+    if (answered === 0) continue; // nộp trắng
     const session: Session = {
       topic,
       testNumber: exact ? s0!.testNumber : null,
       correct,
+      answered,
       total: rows.length,
       pct: pct(correct, rows.length),
       at: first.createdAt,
@@ -241,6 +258,7 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
   // Câu đã làm theo thẻ — dùng khi thẻ chưa có lượt làm đề nào đủ chuẩn
   const allByTopic = new Map<string, { c: number; t: number }>();
   for (const a of attempts) {
+    if (a.userAnswer === "") continue;
     const v = allByTopic.get(a.topicSlug) ?? { c: 0, t: 0 };
     v.t++;
     if (a.isCorrect) v.c++;
@@ -264,18 +282,18 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
     let accuracy: number | null = null;
     let trend: Trend | null = null;
     let trendDelta: number | null = null;
+    const topicCorrect = ss.reduce((n, s) => n + s.correct, 0);
+    const topicAnswered = ss.reduce((n, s) => n + s.answered, 0);
 
     if (ss.length > 0) {
-      const c = ss.reduce((n, s) => n + s.correct, 0);
-      const t = ss.reduce((n, s) => n + s.total, 0);
-      accuracy = pct(c, t);
+      accuracy = pct(topicCorrect, topicAnswered);
       if (ss.length >= 2) {
         // 2 đề mới nhất so với các đề trước; ít đề thì 1 so với phần còn lại
         const k = ss.length >= 4 ? 2 : 1;
         const recent = ss.slice(-k);
         const before = ss.slice(0, -k);
-        const rp = pct(recent.reduce((n, s) => n + s.correct, 0), recent.reduce((n, s) => n + s.total, 0));
-        const bp = pct(before.reduce((n, s) => n + s.correct, 0), before.reduce((n, s) => n + s.total, 0));
+        const rp = pct(recent.reduce((n, s) => n + s.correct, 0), recent.reduce((n, s) => n + s.answered, 0));
+        const bp = pct(before.reduce((n, s) => n + s.correct, 0), before.reduce((n, s) => n + s.answered, 0));
         trendDelta = rp - bp;
         trend = trendDelta >= TREND_THRESHOLD ? "up" : trendDelta <= -TREND_THRESHOLD ? "down" : "flat";
       }
@@ -291,6 +309,8 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
       sessions: all.length,
       testsTaken: ss.length,
       accuracy,
+      topicCorrect,
+      topicAnswered,
       level: levelOf(accuracy),
       trend,
       trendDelta,
@@ -302,6 +322,7 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
 
   return {
     topics,
+    sessions,
     recentSessions: sessions.slice(-5).reverse(),
     openWrongTotal: Object.values(openWrongByTopic).reduce((n, ids) => n + ids.length, 0),
     fixedTotal: fixedIds.size,

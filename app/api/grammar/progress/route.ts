@@ -42,6 +42,11 @@ export async function POST(req: Request) {
   };
   const kind = body.kind === "retry" || body.kind === "review" ? body.kind : null;
 
+  // Nộp trắng không lưu: 15 "câu sai" giả kéo % chủ điểm về 0
+  if (body.results.every((r) => !r.userAnswer)) {
+    return NextResponse.json({ ok: true, saved: 0 });
+  }
+
   if (!Array.isArray(body.results) || body.results.length === 0) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
   }

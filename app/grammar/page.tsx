@@ -65,7 +65,7 @@ export default async function GrammarPage() {
     prisma.grammarAttempt
       .findMany({
         where: { userId: user.id },
-        select: { questionId: true, isCorrect: true, topicSlug: true, createdAt: true, kind: true },
+        select: { questionId: true, isCorrect: true, topicSlug: true, userAnswer: true, createdAt: true, kind: true },
       })
       .catch(() => []),
   ]);
@@ -84,7 +84,7 @@ export default async function GrammarPage() {
   // Completed tests = tests where every question has been seen
   const completedTests = dash.topics.reduce((sum, t) => sum + t.testsDone, 0);
 
-  const activity = last28Days(attempts);
+  const activity = last28Days(attempts.filter((a) => a.userAnswer !== ""));
 
   const displayName =
     profile?.displayName ?? user.email?.split("@")[0] ?? "bạn";
