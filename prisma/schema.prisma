@@ -372,6 +372,8 @@ model GrammarAttempt {
   topicSlug  String   @map("topic_slug")
   isCorrect  Boolean  @map("is_correct")
   userAnswer String   @map("user_answer")
+  /// null = làm cả đề; "retry" | "review" = lượt ôn câu sai (021_grammar_attempt_kind.sql)
+  kind       String?
   createdAt  DateTime @default(now()) @map("created_at")
 
   profile Profile @relation(fields: [userId], references: [id], onDelete: Cascade)

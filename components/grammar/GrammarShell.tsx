@@ -7,7 +7,6 @@ import {
   Menu,
   X,
   LayoutGrid,
-  BarChart2,
   BookX,
   BookOpen,
   NotebookPen,
@@ -29,7 +28,6 @@ const TEXT_EXTERNAL = "rgba(255,214,107,0.45)";
 
 const NAV_INTERNAL = [
   { href: "/grammar",          label: "Tổng quan", icon: LayoutGrid, exact: true },
-  { href: "/grammar/progress", label: "Tiến độ",   icon: BarChart2 },
   { href: "/grammar/review",   label: "Câu sai",   icon: BookX },
 ];
 

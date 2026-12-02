@@ -37,7 +37,10 @@ export async function POST(req: Request) {
 
   const body = await req.json() as {
     results: { questionId: string; topicSlug: string; isCorrect: boolean; userAnswer: string }[];
+    /** Lượt ôn câu sai — xem prisma/manual-migrations/021_grammar_attempt_kind.sql */
+    kind?: "retry" | "review";
   };
+  const kind = body.kind === "retry" || body.kind === "review" ? body.kind : null;
 
   if (!Array.isArray(body.results) || body.results.length === 0) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
@@ -50,6 +53,7 @@ export async function POST(req: Request) {
       topicSlug: r.topicSlug,
       isCorrect: r.isCorrect,
       userAnswer: r.userAnswer,
+      kind,
     })),
   });
 

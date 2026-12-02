@@ -24,6 +24,8 @@ interface Props {
   topicName: string;
   testIndex: number;
   testNumber: number;
+  /** "review" = ôn từ ngân hàng câu sai: không glossary, không lưu dở, không có "Test N" */
+  mode?: "test" | "review";
 }
 
 /** Nhãn độ khó — ngưỡng tính trên toàn bank nên "Khó" ở test nào cũng cùng nghĩa. */
@@ -42,7 +44,8 @@ function formatTime(s: number) {
   return `${m}:${sec.toString().padStart(2, "0")}`;
 }
 
-export function QuizClient({ questions, topicSlug, topicName, testIndex, testNumber }: Props) {
+export function QuizClient({ questions, topicSlug, topicName, testIndex, testNumber, mode = "test" }: Props) {
+  const isReview = mode === "review";
   const [activeQs, setActiveQs] = useState<GrammarQuestion[]>(questions);
   // null = chưa biết vào glossary hay vào thẳng bài (đọc localStorage ở effect dưới)
   const [screen, setScreen] = useState<"glossary" | "quiz" | "result" | null>(null);
@@ -51,13 +54,17 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
   const [elapsed, setElapsed] = useState(0);
   const [saving, setSaving] = useState(false);
   const [modalQ, setModalQ] = useState<GrammarQuestion | null>(null);
-  const [isMiniQuiz, setIsMiniQuiz] = useState(false);
+  const [isMiniQuiz, setIsMiniQuiz] = useState(isReview);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const glossary = useMemo(() => buildGlossary(questions), [questions]);
 
   // Restore resume from localStorage + quyết định màn hình đầu tiên
   useEffect(() => {
+    if (isReview) {
+      setScreen("quiz");
+      return;
+    }
     if (isMiniQuiz) return;
     try {
       const saved = localStorage.getItem(resumeKey(topicSlug, testIndex));
@@ -114,13 +121,16 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
       await fetch("/api/grammar/progress", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ results }),
+        body: JSON.stringify({
+          results,
+          ...(isReview ? { kind: "review" } : isMiniQuiz ? { kind: "retry" } : {}),
+        }),
       });
       if (!isMiniQuiz) localStorage.removeItem(resumeKey(topicSlug, testIndex));
     } catch {}
     setSaving(false);
     setScreen("result");
-  }, [activeQs, answers, topicSlug, testIndex, isMiniQuiz]);
+  }, [activeQs, answers, topicSlug, testIndex, isMiniQuiz, isReview]);
 
   const startWrongOnly = () => {
     const wrong = activeQs.filter((q) => answers[q.id] !== q.correct_answer);
@@ -181,19 +191,26 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
             </div>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/grammar" className="btn btn-secondary">
-                <ArrowLeft size={15} /> Danh sách đề
+                <ArrowLeft size={15} /> {isReview ? "Dashboard" : "Danh sách đề"}
               </Link>
               {wrongQs.length > 0 && !isMiniQuiz && (
                 <button className="btn btn-primary" onClick={startWrongOnly}>
                   <RotateCcw size={15} /> Ôn {wrongQs.length} câu sai
                 </button>
               )}
-              <Link
-                href={`/grammar/${topicSlug}/${testNumber}`}
-                className="btn btn-secondary"
-              >
-                Làm lại
-              </Link>
+              {isReview ? (
+                // <a> để tải lại trang: server tính lại các câu còn sai
+                <a href={`/grammar/review/${topicSlug}`} className="btn btn-secondary">
+                  Ôn tiếp
+                </a>
+              ) : (
+                <Link
+                  href={`/grammar/${topicSlug}/${testNumber}`}
+                  className="btn btn-secondary"
+                >
+                  Làm lại
+                </Link>
+              )}
             </div>
           </div>
 
@@ -299,7 +316,7 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
             textOverflow: "ellipsis",
           }}
         >
-          Part 5 &nbsp;·&nbsp; {isMiniQuiz ? "Ôn câu sai" : `${topicName} — Test ${testNumber}`}
+          Part 5 &nbsp;·&nbsp; {isReview ? `Ôn câu sai — ${topicName}` : isMiniQuiz ? "Ôn câu sai" : `${topicName} — Test ${testNumber}`}
         </span>
         <div
           style={{

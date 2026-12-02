@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { TOPICS } from "@/lib/grammar/topics";
 import { grammarQuestions } from "@/lib/grammar/questions";
-import { ArrowLeft, CheckCircle2, ChevronRight } from "lucide-react";
+import { buildGrammarDashboard } from "@/lib/grammar/dashboard";
+import { ArrowLeft, CheckCircle2, ChevronRight, RotateCcw } from "lucide-react";
 
 export const metadata: Metadata = { title: "Ngân hàng câu sai — Ngữ pháp" };
 
@@ -32,7 +33,7 @@ export default async function GrammarReviewPage() {
   const attempts = await prisma.grammarAttempt
     .findMany({
       where: { userId: user.id },
-      select: { questionId: true, isCorrect: true, topicSlug: true },
+      select: { questionId: true, isCorrect: true, topicSlug: true, createdAt: true, kind: true },
     })
     .catch(() => []);
 
@@ -46,6 +47,8 @@ export default async function GrammarReviewPage() {
   }
 
   const wrongIds = Object.keys(seenTopicSlug).filter((id) => !everCorrect.has(id));
+  const dash = buildGrammarDashboard(attempts);
+  const fixedBySlug = Object.fromEntries(dash.topics.map((t) => [t.topic.slug, t.fixed]));
 
   if (wrongIds.length === 0) {
     return (
@@ -99,7 +102,14 @@ export default async function GrammarReviewPage() {
           Ngân hàng câu sai
         </h1>
         <p style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-          {wrongIds.length} câu chưa trả lời đúng lần nào
+          <b style={{ color: "var(--accent-red)" }}>{wrongIds.length}</b> câu chưa trả lời đúng lần nào
+          {dash.fixedTotal > 0 && (
+            <>
+              {" · "}
+              <b style={{ color: "var(--accent-green)" }}>{dash.fixedTotal}</b> câu đã sửa được
+            </>
+          )}
+          {" · "}bấm <b>Ôn</b> để làm lại các câu sai của từng chủ điểm
         </p>
       </div>
 
@@ -107,7 +117,7 @@ export default async function GrammarReviewPage() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(480px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(480px, 100%), 1fr))",
           gap: "0.75rem",
           alignItems: "start",
         }}
@@ -171,6 +181,11 @@ export default async function GrammarReviewPage() {
                   >
                     {qs.length} câu sai
                   </span>
+                  {(fixedBySlug[topic.slug] ?? 0) > 0 && (
+                    <span style={{ fontSize: "0.65rem", fontWeight: 700, color: "var(--accent-green)" }}>
+                      đã sửa {fixedBySlug[topic.slug]}
+                    </span>
+                  )}
                   {pct !== null && (
                     <span style={{ fontSize: "0.65rem", fontWeight: 700, color: pctColor }}>
                       {pct}% đúng
@@ -178,6 +193,25 @@ export default async function GrammarReviewPage() {
                   )}
                 </div>
 
+                <Link
+                  href={`/grammar/review/${topic.slug}`}
+                  title={`Ôn ${Math.min(qs.length, 20)} câu sai của ${topic.name}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.3rem",
+                    fontSize: "0.72rem",
+                    fontWeight: 600,
+                    color: "#fff",
+                    background: "#4DA86A",
+                    padding: "0.35rem 0.7rem",
+                    borderRadius: "var(--radius-sm)",
+                    textDecoration: "none",
+                    flexShrink: 0,
+                  }}
+                >
+                  <RotateCcw size={12} /> Ôn
+                </Link>
                 <ChevronRight
                   size={15}
                   style={{ color: "var(--text-muted)", flexShrink: 0, transition: "transform 0.2s ease" }}

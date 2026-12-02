@@ -5,7 +5,10 @@ import Link from "next/link";
 import { TOPICS } from "@/lib/grammar/topics";
 import { grammarQuestions } from "@/lib/grammar/questions";
 import { TEST_DIFFICULTY, DIFFICULTY_LABEL, type Difficulty } from "@/lib/grammar/test-difficulty";
-import { ChevronRight, BookMarked, Flame, BookCheck } from "lucide-react";
+import { buildGrammarDashboard } from "@/lib/grammar/dashboard";
+import { GrammarDashboard, LevelChip, TrendMark } from "@/components/grammar/GrammarDashboard";
+import { OpenTopicOnHash } from "@/components/grammar/OpenTopicOnHash";
+import { ChevronRight, Flame, BookCheck, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = { title: "Ngữ pháp" };
 
@@ -15,39 +18,20 @@ const DIFFICULTY_COLOR: Record<Difficulty, string> = {
   hard: "var(--accent-red)",
 };
 
-function buildTopicStats(correctSet: Set<string>, seenSet: Set<string>) {
-  return TOPICS.map((topic) => {
-    const topicQs = grammarQuestions.filter((q) => q.grammar_type === topic.id);
-    const tests: {
-      testNumber: number;
-      size: number;
-      correctCount: number;
-      done: boolean;
-      difficulty: Difficulty;
-    }[] = [];
+/** Ngày theo giờ Việt Nam, dạng YYYY-MM-DD */
+const vnDay = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
 
-    let cursor = 0;
-    for (let i = 0; i < topic.testSizes.length; i++) {
-      const size = topic.testSizes[i];
-      const slice = topicQs.slice(cursor, cursor + size);
-      if (slice.length === 0) break;
-      const sliceIds = slice.map((q) => q.id);
-      const sliceCorrect = sliceIds.filter((id) => correctSet.has(id)).length;
-      const sliceSeen = sliceIds.filter((id) => seenSet.has(id)).length;
-      tests.push({
-        testNumber: i + 1,
-        size: slice.length,
-        correctCount: sliceCorrect,
-        done: sliceSeen === slice.length,
-        difficulty: TEST_DIFFICULTY[topic.id]?.[i] ?? "medium",
-      });
-      cursor += size;
-    }
-
-    const totalQs = topicQs.length;
-    const topicCorrect = topicQs.filter((q) => correctSet.has(q.id)).length;
-
-    return { topic, tests, totalQs, topicCorrect };
+/** Số câu đã làm mỗi ngày trong 28 ngày gần nhất, cũ → mới */
+function last28Days(attempts: { createdAt: Date }[]) {
+  const byDay: Record<string, number> = {};
+  for (const a of attempts) {
+    const day = vnDay(a.createdAt);
+    byDay[day] = (byDay[day] || 0) + 1;
+  }
+  const now = Date.now();
+  return Array.from({ length: 28 }, (_, i) => {
+    const key = vnDay(new Date(now - (27 - i) * 86400000));
+    return { key, count: byDay[key] ?? 0 };
   });
 }
 
@@ -81,12 +65,11 @@ export default async function GrammarPage() {
     prisma.grammarAttempt
       .findMany({
         where: { userId: user.id },
-        select: { questionId: true, isCorrect: true, createdAt: true },
+        select: { questionId: true, isCorrect: true, topicSlug: true, createdAt: true, kind: true },
       })
       .catch(() => []),
   ]);
 
-  const seenSet = new Set(attempts.map((a) => a.questionId));
   const correctSet = new Set(attempts.filter((a) => a.isCorrect).map((a) => a.questionId));
 
   // Streak
@@ -94,15 +77,14 @@ export default async function GrammarPage() {
   const sortedDates = [...dateSet].sort().reverse();
   const streak = calcStreak(sortedDates);
 
-  const topicStats = buildTopicStats(correctSet, seenSet);
+  const dash = buildGrammarDashboard(attempts);
   const totalQs = grammarQuestions.length;
   const totalCorrect = correctSet.size;
 
   // Completed tests = tests where every question has been seen
-  const completedTests = topicStats.reduce(
-    (sum, { tests }) => sum + tests.filter((t) => t.done).length,
-    0
-  );
+  const completedTests = dash.topics.reduce((sum, t) => sum + t.testsDone, 0);
+
+  const activity = last28Days(attempts);
 
   const displayName =
     profile?.displayName ?? user.email?.split("@")[0] ?? "bạn";
@@ -152,89 +134,44 @@ export default async function GrammarPage() {
         </div>
       </section>
 
-      {/* Page heading */}
-      <div style={{ marginBottom: "1.5rem" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.35rem" }}>
-          <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)", letterSpacing: "-0.01em" }}>
-            Tổng quan chủ đề
-          </h2>
-          <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>{TOPICS.length} chủ đề</span>
-        </div>
+      <OpenTopicOnHash />
 
-        {/* Stats strip */}
-        {seenSet.size > 0 && (
-          <div
-            style={{
-              marginTop: "1rem",
-              display: "flex",
-              alignItems: "center",
-              gap: "1.5rem",
-              padding: "0.75rem 1rem",
-              background: "var(--bg-elevated)",
-              borderRadius: "var(--radius-md)",
-              border: "1px solid var(--border)",
-              boxShadow: "var(--shadow-sm)",
-            }}
-          >
-            <div>
-              <div
-                style={{
-                  fontSize: "1.4rem",
-                  fontWeight: 700,
-                  color: "var(--accent-primary)",
-                  lineHeight: 1,
-                }}
-              >
-                {Math.round((totalCorrect / totalQs) * 100)}%
-              </div>
-              <div style={{ fontSize: "0.65rem", color: "var(--text-muted)", marginTop: 2 }}>
-                TỔNG ĐÚNG
-              </div>
-            </div>
-            <div
-              style={{
-                width: 1,
-                height: 32,
-                background: "var(--border)",
-              }}
-            />
-            <div>
-              <div
-                style={{
-                  fontSize: "1rem",
-                  fontWeight: 600,
-                  color: "var(--text-primary)",
-                  lineHeight: 1,
-                }}
-              >
-                {totalCorrect.toLocaleString()}
-                <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 400 }}>
-                  /{totalQs.toLocaleString()}
-                </span>
-              </div>
-              <div style={{ fontSize: "0.65rem", color: "var(--text-muted)", marginTop: 2 }}>
-                CÂU ĐÃ ĐÚNG
-              </div>
-            </div>
-            <div style={{ marginLeft: "auto" }}>
-              <Link
-                href="/grammar/review"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.35rem",
-                  fontSize: "0.75rem",
-                  color: "var(--accent-primary)",
-                  textDecoration: "none",
-                  fontWeight: 500,
-                }}
-              >
-                <BookMarked size={13} />
-                Ngân hàng câu sai
-              </Link>
-            </div>
-          </div>
-        )}
+      {attempts.length > 0 ? (
+        <GrammarDashboard dash={dash} activity={activity} />
+      ) : (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.75rem",
+            padding: "1rem 1.1rem",
+            marginBottom: "2rem",
+            background: "var(--bg-elevated)",
+            border: "1px solid var(--border)",
+            borderRadius: "var(--radius-md)",
+            boxShadow: "var(--shadow-sm)",
+          }}
+        >
+          <Sparkles size={20} style={{ color: "#4DA86A", flexShrink: 0 }} />
+          <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
+            Làm đề đầu tiên để xem bạn mạnh, yếu chủ điểm nào và nên ôn gì tiếp.
+          </p>
+        </div>
+      )}
+
+      {/* Page heading */}
+      <div style={{ marginBottom: "1rem", display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap" }}>
+        <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)", letterSpacing: "-0.01em" }}>
+          Danh sách đề
+        </h2>
+        <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
+          {TOPICS.length} chủ điểm
+          {totalCorrect > 0 && (
+            <>
+              {" · "}đã làm đúng {totalCorrect.toLocaleString()}/{totalQs.toLocaleString()} câu
+            </>
+          )}
+        </span>
       </div>
 
       {/* Topic list */}
@@ -246,15 +183,14 @@ export default async function GrammarPage() {
           alignItems: "start",
         }}
       >
-        {topicStats.map(({ topic, tests, totalQs: tQs, topicCorrect }) => {
-          const pct = tQs > 0 ? Math.round((topicCorrect / tQs) * 100) : 0;
-          const hasProgress = topicCorrect > 0;
-          const scoreColor =
-            pct >= 80
-              ? "var(--accent-green)"
-              : pct >= 50
-              ? "var(--accent-yellow)"
-              : "var(--accent-red)";
+        {dash.topics.map(({ topic, tests: cells, testsDone, accuracy, level, trend, trendDelta }) => {
+          const tQs = cells.reduce((n, c) => n + c.size, 0);
+          const tests = cells.map((c) => ({
+            ...c,
+            difficulty: (TEST_DIFFICULTY[topic.id]?.[c.testNumber - 1] ?? "medium") as Difficulty,
+          }));
+          const hasProgress = level !== "none" || testsDone > 0;
+          const donePct = cells.length > 0 ? Math.round((testsDone / cells.length) * 100) : 0;
 
           return (
             <details
@@ -321,39 +257,34 @@ export default async function GrammarPage() {
                     >
                       {tests.length} đề · {tQs} câu
                     </span>
-                    {hasProgress && (
-                      <span
-                        style={{
-                          fontSize: "0.65rem",
-                          fontWeight: 700,
-                          color: scoreColor,
-                        }}
-                      >
-                        {pct}%
-                      </span>
-                    )}
+                    {level !== "none" && <LevelChip level={level} pct={accuracy} />}
+                    <TrendMark trend={trend} delta={trendDelta} />
                   </div>
 
                   {hasProgress && (
-                    <div
-                      style={{
-                        marginTop: 6,
-                        height: 3,
-                        background: "var(--bg-secondary)",
-                        borderRadius: 999,
-                        maxWidth: 200,
-                        overflow: "hidden",
-                      }}
-                    >
+                    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginTop: 6 }}>
                       <div
                         style={{
-                          height: "100%",
-                          width: `${pct}%`,
-                          background: scoreColor,
+                          flex: "0 1 200px",
+                          height: 3,
+                          background: "var(--bg-secondary)",
                           borderRadius: 999,
-                          transition: "width 0.6s ease",
+                          overflow: "hidden",
                         }}
-                      />
+                      >
+                        <div
+                          style={{
+                            height: "100%",
+                            width: `${donePct}%`,
+                            background: "#4DA86A",
+                            borderRadius: 999,
+                            transition: "width 0.6s ease",
+                          }}
+                        />
+                      </div>
+                      <span style={{ fontSize: "0.65rem", color: "var(--text-muted)", whiteSpace: "nowrap" }}>
+                        đã làm {testsDone}/{tests.length} đề
+                      </span>
                     </div>
                   )}
                 </div>
