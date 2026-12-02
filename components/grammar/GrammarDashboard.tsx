@@ -108,7 +108,8 @@ function ActionLink({ href, primary, children, plain }: { href: string; primary?
 }
 
 function fmtDate(d: Date) {
-  return d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", timeZone: "Asia/Ho_Chi_Minh" });
+  // en-GB cho ra dd/mm ở mọi môi trường; "vi-VN" trên Node ra "02-12"
+  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", timeZone: "Asia/Ho_Chi_Minh" });
 }
 
 export function GrammarDashboard({
@@ -253,7 +254,9 @@ export function GrammarDashboard({
                         <span style={{ fontSize: "1.15rem", fontWeight: 800, color, lineHeight: 1 }}>{t.accuracy}%</span>
                         <TrendMark trend={t.trend} delta={t.trendDelta} />
                       </span>
-                      <span style={{ fontSize: "0.65rem", color: "var(--text-muted)", whiteSpace: "nowrap" }}>{t.sessions} lượt</span>
+                      {t.sessions > 0 && (
+                        <span style={{ fontSize: "0.65rem", color: "var(--text-muted)", whiteSpace: "nowrap" }}>{t.sessions} lượt</span>
+                      )}
                     </>
                   )}
                 </span>
