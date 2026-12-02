@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { ExerciseItem } from "./exercises";
+import { fetchTtsBase64 } from "@/lib/tts";
 
 type Props = {
   items:        ExerciseItem[];
@@ -25,20 +26,13 @@ async function playWord(word: string, audioUrl?: string) {
       return;
     } catch { /* fall through */ }
   }
-  try {
-    const res = await fetch("/api/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: word }),
-    });
-    if (res.ok) {
-      const { audioContent } = (await res.json()) as { audioContent?: string };
-      if (audioContent) {
-        await new Audio(`data:audio/mp3;base64,${audioContent}`).play();
-        return;
-      }
-    }
-  } catch { /* fall through */ }
+  const audioContent = await fetchTtsBase64(word);
+  if (audioContent) {
+    try {
+      await new Audio(`data:audio/mp3;base64,${audioContent}`).play();
+      return;
+    } catch { /* fall through */ }
+  }
   if (typeof window !== "undefined" && "speechSynthesis" in window) {
     const utt = new SpeechSynthesisUtterance(word);
     utt.lang = "en-US";

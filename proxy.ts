@@ -37,6 +37,12 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(new URL('/not-found', request.url))
   }
 
+  // ── Trang giới thiệu: không cần biết là ai ───────────────────────────────────
+  // /home mở cho tất cả, kể cả admin đã đăng nhập (xem isPublicForAdmin ở cuối).
+  // Mọi nhánh bên dưới đều không đụng tới /home, nên gọi getUser() ở đây chỉ tổ
+  // tốn một lượt hỏi Supabase Auth cho mỗi lượt khách lạ và mỗi lượt bot crawl.
+  if (pathname === "/home") return NextResponse.next({ request });
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(

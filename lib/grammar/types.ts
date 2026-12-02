@@ -66,3 +66,12 @@ export interface QuizHistory {
   /** Chế độ ôn: số câu còn trong ngân hàng của chủ điểm trước lượt này */
   bankOpen?: number;
 }
+
+/**
+ * Bản gọn của một câu hỏi — chỉ hai trường cần để đếm và chia đề.
+ * Dùng cho các trang chỉ thống kê (xem question-index.generated.ts).
+ */
+export interface GrammarQuestionIndex {
+  id: string;
+  grammar_type: string;
+}

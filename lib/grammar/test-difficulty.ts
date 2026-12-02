@@ -1,5 +1,5 @@
 import { TOPICS } from "./topics";
-import { grammarQuestions } from "./questions";
+import { grammarQuestionIndex } from "./question-index.generated";
 import type { GrammarQuestion } from "./types";
 
 export type Difficulty = "easy" | "medium" | "hard";
@@ -35,7 +35,7 @@ export const TEST_DIFFICULTY: Record<string, Difficulty[]> = (() => {
   const means: { topicId: string; values: number[] }[] = [];
 
   for (const topic of TOPICS) {
-    const topicQs = grammarQuestions.filter((q) => q.grammar_type === topic.id);
+    const topicQs = grammarQuestionIndex.filter((q) => q.grammar_type === topic.id);
     const values: number[] = [];
     let cursor = 0;
     for (const size of topic.testSizes) {

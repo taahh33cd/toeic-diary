@@ -17,7 +17,7 @@
  * cùng đề ngay sau đó và được ~100%, tính cả lần đó thì mũi tên luôn đi lên.
  */
 import { TOPICS } from "./topics";
-import { grammarQuestions } from "./questions";
+import { grammarQuestionIndex } from "./question-index.generated";
 import type { TopicConfig } from "./types";
 
 export interface AttemptRow {
@@ -135,7 +135,7 @@ function buildIndex() {
   const slots = new Map<string, QuestionSlot>();
   const tests = new Map<string, { testNumber: number; ids: string[] }[]>();
   for (const topic of TOPICS) {
-    const topicQs = grammarQuestions.filter((q) => q.grammar_type === topic.id);
+    const topicQs = grammarQuestionIndex.filter((q) => q.grammar_type === topic.id);
     const list: { testNumber: number; ids: string[] }[] = [];
     let cursor = 0;
     for (let i = 0; i < topic.testSizes.length; i++) {
