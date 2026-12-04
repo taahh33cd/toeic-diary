@@ -13,6 +13,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { tierOf } from "./tiers.mjs";
 
 const DATA = path.join(process.cwd(), "scripts/data/grammar-docs");
 const QUESTIONS_TS = path.join(process.cwd(), "lib/grammar/questions.ts");
@@ -179,91 +180,7 @@ function buildScorer(questions) {
  * hay giới từ.
  */
 
-/**
- * Bậc dạng thì, 1 (dễ) -> 5 (khó), dò theo DẠNG CỦA ĐÁP ÁN ĐÚNG chứ không theo
- * từ khoá tiếng Việt trong lời giải: lời giải viết tự do ("Bị động", "Thể bị
- * động của động từ khuyết thiếu", "Hiện tại tiếp diễn bị động") nên dò chữ thì
- * 10 câu rơi ra ngoài, còn dạng đáp án thì phủ đủ 310/310 câu.
- *
- *   1  thì đơn thuần: hiện tại / quá khứ / tương lai đơn
- *   2  tiếp diễn, hiện tại hoàn thành, khuyết thiếu
- *   3  quá khứ / tương lai hoàn thành, hoàn thành tiếp diễn
- *   4  thì + bị động
- *   5  thì + điều kiện loại 2/3, đảo ngữ, giả định cách
- *
- * Mỗi luật là [bậc, tên dạng, regex trên đáp án, regex trên lời giải]. Luật có
- * cả hai regex thì phải khớp cả hai. Xét từ trên xuống, khớp cái đầu tiên.
- *
- * Trợ động từ hay nằm sẵn trong câu nên đáp án nhiều khi chỉ còn mảnh
- * ("be obtained", "being cleaned") — phải nhận cả mảnh, và `not` chen giữa
- * ("will not be prepared") cũng vẫn là bị động.
- */
-const TENSE_FORMS = [
-  [5, "điều kiện loại 2/3/hỗn hợp", null, /loại 2|loại 3|loại hỗn hợp|ước ở hiện tại/i],
-  [5, "đảo ngữ / giả định", null, /đảo ngữ|giả định|subjunctive/i],
-  [5, "would have + V3", /^would\s+have\s+/i, null],
-
-  // `been/be + V-ing` là tiếp diễn CHỦ ĐỘNG (have been studying), `been/be + V3`
-  // mới là bị động (has been translated). Phải loại -ing ở đây, không thì luật
-  // bị động chặn trước luật hoàn thành tiếp diễn bên dưới và 27 câu chủ động bị
-  // gắn nhãn bị động.
-  [4, "bị động (mảnh been V3)", /^been\s+(?!\w+ing)\w+/i, null],
-  [4, "bị động (mảnh being V3)", /^being\s+\w+/i, null],
-  [4, "bị động (mảnh be V3)", /^be\s+(?!\w+ing)\w+/i, null],
-  [4, "bị động hoàn thành", /^(?:will\s+)?(?:have|has|had)\s+(?:not\s+)?been\s+(?!\w+ing)\w+/i, null],
-  [4, "bị động tiếp diễn", /^(?:is|are|am|was|were)\s+being\s+\w+/i, null],
-  [4, "bị động tương lai", /^will\s+(?:not\s+)?be\s+(?!\w+ing)\w+/i, null],
-  [4, "bị động khuyết thiếu", /^(?:can|could|should|must|may|might)\s+(?:not\s+)?be\s+(?!\w+ing)\w+/i, null],
-  [4, "bị động đơn", /^(?:is|are|am|was|were)\s+(?:not\s+)?[a-z]+(?:ed|en|n|t|d)$/i, null],
-
-  [3, "tương lai hoàn thành tiếp diễn", /^will\s+have\s+been\s+\w+ing$/i, null],
-  [3, "hiện tại hoàn thành tiếp diễn", /^(?:have|has)\s+been\s+\w+ing$/i, null],
-  [3, "quá khứ hoàn thành tiếp diễn", /^had\s+been\s+\w+ing$/i, null],
-  [3, "tiếp diễn (mảnh been V-ing)", /^been\s+\w+ing$/i, null],
-  [3, "tương lai hoàn thành", /^will\s+have\s+\w+/i, null],
-  [3, "quá khứ hoàn thành", /^had\s+\w+/i, null],
-
-  [2, "hiện tại hoàn thành", /^(?:have|has)\s+\w+/i, null],
-  [2, "tương lai tiếp diễn", /^will\s+be\s+\w+ing$/i, null],
-  [2, "tiếp diễn", /^(?:is|are|am|was|were)\s+\w+ing$/i, null],
-
-  [1, "tương lai đơn", /^(?:will|shall)\s+\w+$/i, null],
-  [1, "be (là/thì)", /^(?:is|are|am|was|were)$/i, null],
-];
-
-/** `{ tier, form }` của một câu. Không có luật nào khớp -> ném, đừng gán bừa bậc 1. */
-function tenseTier(q) {
-  const ans = String(q.options?.[q.correct_answer] ?? "").trim();
-  const hay = `${q.explanation_grammar ?? ""} ${q.explanation_reason ?? ""}`;
-
-  for (const [tier, form, reAns, reHay] of TENSE_FORMS) {
-    if (reAns && reHay) {
-      if (reAns.test(ans) && reHay.test(hay)) return { tier, form };
-      continue;
-    }
-    if (reAns && reAns.test(ans)) return { tier, form };
-    if (!reAns && reHay && reHay.test(hay)) return { tier, form };
-  }
-
-  // Đáp án một từ: V / V-s / V-ed / V-ing / to V.
-  //
-  // Nhưng be đứng sẵn ngay trước ô trống ("are being ______", "should be
-  // ______") thì ô trống chính là V3 của câu bị động, dù đáp án chỉ một từ —
-  // học viên vẫn phải nhận ra khung bị động, nên không được tính là thì đơn.
-  // Đáp án -ing thì khung đó là tiếp diễn chủ động, để rơi xuống luật V-ing.
-  if (/^[\w'-]+$/.test(ans) && !/ing$/i.test(ans) && /\b(?:is|are|am|was|were|be|been|being)\s+(?:not\s+)?_{2,}/i.test(q.question))
-    return { tier: 4, form: "bị động (ô trống là V3)" };
-
-  if (/^to\s+\w+$/i.test(ans)) return { tier: 1, form: "nguyên thể (to V)" };
-  if (/^\w+ing$/i.test(ans)) return { tier: 2, form: "V-ing" };
-  if (/^(?:can|could|should|must|may|might|would)\s+/i.test(ans)) return { tier: 2, form: "khuyết thiếu" };
-  if (/^[\w'-]+$/.test(ans)) {
-    if (/quá khứ đơn/i.test(hay)) return { tier: 1, form: "quá khứ đơn" };
-    if (/hiện tại đơn/i.test(hay)) return { tier: 1, form: "hiện tại đơn" };
-    return { tier: 1, form: "thì đơn (V/V-s/V-ed)" };
-  }
-  throw new Error(`Không phân được bậc thì cho ${q.id}: đáp án ${JSON.stringify(ans)}`);
-}
+// Bảng bậc của MỌI thẻ nằm ở scripts/grammar/tiers.mjs.
 
 /**
  * Rải lại các test của một thẻ cho độ khó tăng dần từ test 1 đến test cuối,
@@ -293,9 +210,13 @@ function redistributeTests(tests, keyOf, formOf) {
     const size = test.questions.length;
     const picked = [];
     const used = new Map();
+    // Ô cửa không được rộng hơn chính test đang xếp, nếu không thì ở thẻ có
+    // test ngắn (So sánh: 8 test 25 câu rồi 5 test 10 câu) nó nhìn xa hơn hai
+    // test liền và kéo câu dễ xuống test cuối — bậc TB tụt ở đúng test 13.
+    const look = Math.min(LOOKAHEAD, size);
 
     for (let n = 0; n < size; n++) {
-      const windowEnd = Math.min(remaining.length, size - n + LOOKAHEAD);
+      const windowEnd = Math.min(remaining.length, size - n + look);
       let bestIdx = 0;
       let bestUsed = Infinity;
       for (let i = 0; i < windowEnd; i++) {
@@ -613,7 +534,7 @@ for (const topic of topics) {
   if (!topic.ramped) continue;
   const tests = allTests.filter((t) => t.topicId === topic.id);
   if (!tests.length) continue;
-  for (const t of tests) for (const q of t.questions) tierById.set(q, tenseTier(q));
+  for (const t of tests) for (const q of t.questions) tierById.set(q, tierOf(q));
   const before = tests.map((t) => t.questions.map((q) => q.id));
   redistributeTests(tests, tenseKey, (q) => tierById.get(q).form);
 
@@ -799,15 +720,17 @@ if (WRITE) {
   );
   console.log(`\n-> đã ghi ${QUESTIONS_TS}`);
 
-  // Bản gọn chỉ gồm id + grammar_type, cùng THỨ TỰ với questions.ts.
-  // /grammar và /grammar/progress chỉ cần hai trường này để đếm và chia đề;
-  // import cả 4,1 MB làm mỗi cold start của Lambda tốn thêm ~70 ms CPU.
+  // Bản gọn chỉ gồm id + grammar_type + difficulty, cùng THỨ TỰ với
+  // questions.ts. /grammar và /grammar/progress chỉ cần bấy nhiêu để đếm và
+  // chia đề; import cả 4,1 MB làm mỗi cold start của Lambda tốn thêm ~70 ms CPU.
+  // `difficulty` phải có: test-difficulty.ts tính nhãn đề từ nó, mà type khai
+  // optional nên thiếu trường thì tsc im lặng còn nhãn thì sai hết.
   const indexRows = output.map((q) => ({ id: q.id, grammar_type: q.grammar_type, difficulty: q.difficulty }));
   fs.writeFileSync(
     QUESTION_INDEX_TS,
     "﻿// AUTO-GENERATED bởi scripts/grammar/build-questions.mjs — ĐỪNG SỬA TAY.\n" +
-      "// Bản gọn của questions.ts, chỉ id + grammar_type, THỨ TỰ PHẢI KHỚP vì\n" +
-      "// getTestSlice chia đề theo vị trí.\n\n" +
+      "// Bản gọn của questions.ts, chỉ id + grammar_type + difficulty, THỨ TỰ\n" +
+      "// PHẢI KHỚP vì getTestSlice chia đề theo vị trí.\n\n" +
       "import type { GrammarQuestionIndex } from './types';\n\n" +
       "// prettier-ignore\n" +
       `export const grammarQuestionIndex = ${JSON.stringify(indexRows, null, 2)} as any[] as GrammarQuestionIndex[];\n`,
