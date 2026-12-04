@@ -210,10 +210,10 @@ function redistributeTests(tests, keyOf, formOf) {
     const size = test.questions.length;
     const picked = [];
     const used = new Map();
-    // Ô cửa không được rộng hơn chính test đang xếp, nếu không thì ở thẻ có
-    // test ngắn (So sánh: 8 test 25 câu rồi 5 test 10 câu) nó nhìn xa hơn hai
-    // test liền và kéo câu dễ xuống test cuối — bậc TB tụt ở đúng test 13.
-    const look = Math.min(LOOKAHEAD, size);
+    // Ô cửa không được rộng quá NỬA test đang xếp. Rộng bằng cả test thì ở thẻ
+    // có test 10 câu (Mệnh đề danh ngữ, Part 5 tổng hợp) nó nhìn trọn sang test
+    // sau và kéo câu dễ về, làm bậc TB tụt — đã gặp ở đúng hai thẻ đó.
+    const look = Math.min(LOOKAHEAD, Math.ceil(size / 2));
 
     for (let n = 0; n < size; n++) {
       const windowEnd = Math.min(remaining.length, size - n + look);

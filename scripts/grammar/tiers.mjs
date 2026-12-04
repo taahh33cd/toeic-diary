@@ -137,7 +137,7 @@ const CAU_TRUC_CAU = [
  */
 const CAU_BI_DONG = [
   [5, "sai khiến / bị động kép", /sai khiến|have .*done|get .*done|bị động kép|hai tân ngữ|double/i],
-  [5, "bị động của mệnh đề", /mệnh đề (?!quan hệ)|it is said|be said to|be believed/i],
+  [5, "bị động của mệnh đề", /bị động của mệnh đề|it is said|be said to|be believed/i],
   [5, "bị động trong điều kiện đảo ngữ", /đảo ngữ|had \+ s|were \+ s/i],
   // Đuôi dài của thẻ này: 57 câu, mỗi câu một kiểu lời giải riêng, nhưng gom
   // lại đúng 4 nhóm. Không gom thì chúng rơi hết vào fallback và nằm lẫn giữa
@@ -182,7 +182,9 @@ const CAU_BI_DONG = [
  * (either/neither, there is, đại từ bất định...) nên dò chữ được.
  */
 const HOA_HOP_SV = [
-  [5, "either/neither, not only", (a, q, hay) => /either|neither|not only|or\s+(?:the|a)\b/i.test(q) || /tương quan|either|neither/i.test(hay)],
+  // KHÔNG dò `or the` / `or a` trong câu hỏi: mọi câu tiếng Anh có chữ "or"
+  // đều dính, mà luật này ở bậc 5 nên nó nuốt sạch (đã mắc: 40 câu Part 5).
+  [5, "either/neither, not only", (a, q, hay) => /\b(?:either|neither)\b|not only/i.test(q) || /tương quan|\beither\b|\bneither\b/i.test(hay)],
   [5, "đảo ngữ / there is-are", (a, q, hay) => /^\s*(?:there|here)\b/i.test(q) || /đảo ngữ|there (?:is|are)/i.test(hay)],
   [4, "mệnh đề quan hệ xen giữa", (a, q, hay) => /\b(?:who|which|that)\b/i.test(q) && /mệnh đề quan hệ/i.test(hay)],
   [4, "danh động từ / mệnh đề làm chủ ngữ", (a, q, hay) => /danh động từ|v-ing làm chủ ngữ|mệnh đề danh ngữ/i.test(hay)],
@@ -223,8 +225,11 @@ const DANH_TU_DAI_TU = [
  * tính từ ("a carefully written report") thì phải phân tích cả cụm.
  */
 const TINH_TU_TRANG_TU = [
-  [5, "trạng từ bổ nghĩa cho phân từ / cả câu", /phân từ|cả câu|mệnh đề|đầu câu/i],
-  [5, "vị trí đặc biệt / trật tự tính từ", /trật tự|vị trí đặc biệt|enough|too .*to/i],
+  // Dò "bổ nghĩa cho phân từ" chứ không dò trống chữ "phân từ": lời giải nào
+  // nhắc tới phân từ cũng dính, mà ở Part 5 tổng hợp thì rất nhiều câu chỉ là
+  // chọn interested/interesting — không phải dạng bậc 5.
+  [5, "trạng từ bổ nghĩa cho phân từ / cả câu", /bổ nghĩa cho phân từ|phân từ làm tính từ|bổ nghĩa cho cả câu|đứng đầu câu/i],
+  [5, "vị trí đặc biệt / trật tự tính từ", /trật tự tính từ|vị trí đặc biệt|enough/i],
   [4, "trạng từ bổ nghĩa cho tính từ / trạng từ khác", /bổ nghĩa cho tính từ|bổ nghĩa cho trạng từ|bổ nghĩa cho một tính từ/i],
   [4, "trạng từ chỉ mức độ / tần suất", /mức độ|tần suất/i],
   [3, "tính từ sau động từ nối", /động từ nối|linking verb|sau động từ nối/i],
@@ -292,7 +297,7 @@ const SO_SANH = [
   [4, "so sánh nhất", /so sánh nhất|superlative|nhất/i],
   [3, "so sánh hơn kém", /kém hơn|less .*than|not as/i],
   [2, "so sánh hơn", /so sánh hơn|comparative|hơn/i],
-  [1, "so sánh bằng", /so sánh bằng|as.*as|bằng/i],
+  [1, "so sánh bằng", /so sánh bằng|as \w+ as/i],
 ];
 
 /* ------------------------------------------------------- Nhận dạng hậu tố */
@@ -332,6 +337,67 @@ function suffixTier(question) {
   return 0;
 }
 
+/* ------------------------------------------------- Động từ khuyết thiếu */
+
+/**
+ * Cả 50 câu lời giải ghi y hệt "Động từ khuyết thiếu" nên không có tín hiệu
+ * nào ở đó — bậc đo bằng CHÍNH MODAL trong đáp án.
+ *
+ * Thang: modal cơ bản -> modal sắc thái -> thể phủ định dễ nhầm (mustn't là
+ * cấm, needn't là không cần) -> modal hoàn thành (suy đoán về quá khứ) ->
+ * cấu trúc gần modal (had better, would rather, be able to thay could).
+ */
+const KHUYET_THIEU = [
+  [5, "cấu trúc gần modal", (a, q, hay) => /had better|would rather|used to|ought to|be able to|was able to|were able to/i.test(a + " " + hay)],
+  [4, "modal hoàn thành", (a) => /\b(?:should|must|could|might|would|may|can't|couldn't)\s+have\b/i.test(a)],
+  [3, "modal phủ định dễ nhầm", (a) => /\b(?:mustn't|needn't|can't|couldn't|shouldn't|don't have to|doesn't have to)\b/i.test(a)],
+  [2, "modal sắc thái", (a) => /\b(?:may|might|could|would|have to|has to|need to)\b/i.test(a)],
+  [1, "modal cơ bản", (a) => /\b(?:can|will|must|should|shall)\b/i.test(a)],
+];
+
+/* ------------------------------------------- Danh động từ & Nguyên thể */
+
+/**
+ * Cũng không có tín hiệu trong lời giải — bậc đo bằng DẠNG của đáp án, có đối
+ * chiếu thêm lý do cho hai nhóm bẫy (cặp đổi nghĩa, V-ing sau giới từ).
+ */
+const DANH_DONG_TU = [
+  [5, "cặp đổi nghĩa (remember/stop/try…)", (a, q, hay) => /remember|forget|stop|try|regret|đổi nghĩa|khác nghĩa/i.test(hay)],
+  [5, "to + V-ing (look forward to, be used to)", (a, q, hay) => /look forward to|be used to|get used to|object to|contribute to/i.test(q + " " + hay)],
+  [4, "V-ing sau giới từ", (a, q, hay) => /^\w+ing$/i.test(a) && /giới từ|preposition/i.test(hay)],
+  [3, "nguyên mẫu không 'to'", (a, q, hay) => /^[a-z]+$/i.test(a) && !/^\w+ing$/i.test(a) && /nguyên mẫu không to|bare|make|let|help|modal/i.test(hay)],
+  [2, "danh động từ (V-ing)", (a) => /^\w+ing$/i.test(a)],
+  [1, "nguyên thể có 'to'", (a) => /^to\s+\w+/i.test(a)],
+];
+
+/* --------------------------------------------------- Mệnh đề danh ngữ */
+
+/**
+ * Bậc đo bằng TỪ NỐI trong đáp án. `whether`/`if` xếp cao hơn nhóm wh- vì đó
+ * là bẫy quen của Part 5 (whether đứng trước `or not`, đứng sau giới từ, làm
+ * chủ ngữ — còn `if` thì không).
+ */
+const MENH_DE_DANH_NGU = [
+  [5, "đại từ bất định quan hệ / giả định", (a, q, hay) => /whoever|whatever|whichever|whenever|wherever/i.test(a) || /giả định|subjunctive/i.test(hay)],
+  [4, "whether / if", (a) => /^(?:whether|if)\b/i.test(a)],
+  [3, "từ để hỏi wh-", (a) => /^(?:when|where|how|why)\b/i.test(a)],
+  [2, "what / who", (a) => /^(?:what|who|whom)\b/i.test(a)],
+  [1, "that", (a) => /^that\b/i.test(a)],
+];
+
+/* --------------------------------------------------------- Câu điều kiện */
+
+const CAU_DIEU_KIEN = [
+  [5, "điều kiện đảo ngữ", /đảo ngữ|were \+ s|had \+ s|should \+ s/i],
+  [5, "câu ước với 'wish' / 'as if'", /wish|as if|as though|câu ước|ước gì/i],
+  [4, "điều kiện hỗn hợp", /hỗn hợp/i],
+  [4, "điều kiện loại 3", /loại 3/i],
+  [3, "điều kiện loại 2", /loại 2/i],
+  [3, "điều kiện với 'unless' / biến thể", /unless|provided|as long as|in case|otherwise/i],
+  [2, "điều kiện loại 1", /loại 1/i],
+  [1, "điều kiện loại 0", /loại 0/i],
+];
+
 /* ------------------------------------------------------------------ đăng ký */
 
 /**
@@ -350,6 +416,52 @@ export const TIER_TABLES = {
   MĐQH: { rules: MDQH, fallback: [2, "mệnh đề quan hệ (chưa rõ vai trò)"] },
   "So sánh": { rules: SO_SANH, fallback: [2, "so sánh (chưa rõ loại)"] },
   "Nhận dạng hậu tố": { rules: NHAN_DANG_HAU_TO },
+  "Động từ khuyết thiếu": { rules: KHUYET_THIEU, fallback: [2, "modal (chưa rõ loại)"] },
+  "Danh động từ & Nguyên thể": { rules: DANH_DONG_TU, fallback: [3, "nguyên mẫu không 'to'"] },
+  "Mệnh đề danh ngữ": { rules: MENH_DE_DANH_NGU, fallback: [2, "từ nối (chưa rõ loại)"] },
+  "Câu điều kiện": { rules: CAU_DIEU_KIEN, fallback: [3, "điều kiện (chưa rõ loại)"] },
+};
+
+/* --------------------------------------------------------- Part 5 tổng hợp */
+
+/**
+ * Thẻ này đề trộn nhiều chủ điểm, và cả 766 câu `explanation_grammar` đều ghi
+ * đúng chữ "Part 5 tổng hợp" — không có tín hiệu riêng nào. Nhưng
+ * `explanation_reason` thì nêu rõ điểm ngữ pháp ("bị động của thì hiện tại tiếp
+ * diễn", "thì quá khứ đơn"), nên không cần bảng mới: gộp luật của các thẻ kia
+ * lại, XẾP THEO BẬC GIẢM DẦN, câu chạm dạng khó nhất thì tính theo dạng đó.
+ *
+ * Xếp giảm dần là có chủ ý: trong một đề trộn, câu dính rút gọn mệnh đề quan
+ * hệ là câu khó, bất kể nó còn dính gì khác. Luật chung chung (bậc 1-2) chỉ
+ * được xét sau khi mọi luật nâng cao đã trượt.
+ *
+ * Hai thẻ bị loại khỏi danh sách gộp:
+ *   Nhận dạng hậu tố  — tín hiệu của nó là câu hỏi dạng "Từ 'X' thuộc từ loại
+ *                       gì?", không tồn tại trong Part 5, mà luật chốt của nó
+ *                       là `() => true` nên gộp vào là nuốt sạch mọi câu.
+ *   Hoà hợp S-V bậc 1 — cũng là `() => true`.
+ */
+function part5Rules() {
+  const sources = [
+    "Câu điều kiện", "MĐQH", "Câu bị động", "So sánh", "Mệnh đề danh ngữ",
+    "Danh động từ & Nguyên thể", "Động từ khuyết thiếu", "Liên từ", "Giới từ",
+    "Hoà hợp S-V", "Tính từ & Trạng từ", "Danh từ & Đại từ", "Cấu trúc câu",
+  ];
+  const flat = [];
+  for (const id of sources) {
+    for (const [tier, form, sign] of TIER_TABLES[id].rules) {
+      if (id === "Hoà hợp S-V" && tier === 1) continue; // luật chốt `() => true`
+      flat.push([tier, `${id} · ${form}`, sign]);
+    }
+  }
+  // Sắp xếp ổn định theo bậc giảm dần: cùng bậc thì giữ thứ tự thẻ ở trên.
+  return flat.map((r, i) => ({ r, i })).sort((a, b) => b.r[0] - a.r[0] || a.i - b.i).map((x) => x.r);
+}
+
+// Gán SAU khi TIER_TABLES đã dựng xong, vì part5Rules() đọc lại chính nó.
+TIER_TABLES["Part 5 tổng hợp"] = {
+  rules: part5Rules(),
+  fallback: [3, "tổng hợp (chưa dò được chủ điểm)"],
 };
 
 /** `{ tier, form }` của một câu theo bảng bậc của thẻ nó thuộc về. */

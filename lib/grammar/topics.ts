@@ -41,6 +41,7 @@ export const TOPICS: TopicConfig[] = [
     id: "Động từ khuyết thiếu",
     slug: "dong-tu-khuyet-thieu",
     name: "Động từ khuyết thiếu",
+    ramped: true,
     testSizes: [10, 10, 10, 10, 10],
     emoji: "🛠️",
     color: "#a855f7",
@@ -49,6 +50,7 @@ export const TOPICS: TopicConfig[] = [
     id: "Danh động từ & Nguyên thể",
     slug: "danh-dong-tu-nguyen-the",
     name: "Danh động từ & Nguyên thể",
+    ramped: true,
     testSizes: [10, 10, 10, 10, 10],
     emoji: "🌱",
     color: "#22c55e",
@@ -102,6 +104,7 @@ export const TOPICS: TopicConfig[] = [
     id: "Mệnh đề danh ngữ",
     slug: "menh-de-danh-ngu",
     name: "Mệnh đề danh ngữ",
+    ramped: true,
     testSizes: [10, 10, 10, 10, 10],
     emoji: "🧩",
     color: "#d946ef",
@@ -110,6 +113,7 @@ export const TOPICS: TopicConfig[] = [
     id: "Câu điều kiện",
     slug: "cau-dieu-kien",
     name: "Câu điều kiện",
+    ramped: true,
     testSizes: [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
     emoji: "❓",
     color: "#ef4444",
@@ -139,6 +143,7 @@ export const TOPICS: TopicConfig[] = [
     name: "Part 5 tổng hợp",
     // Hai thẻ "PART 5 TỔNG HỢP" trong Docs: đề trộn nhiều chủ điểm, giữ đúng
     // số câu mỗi Test như bản gốc (xem scripts/data/grammar-docs/).
+    ramped: true,
     testSizes: [
       10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 30,
       28, 29, 30, 29, 30, 30, 30, 30, 30, 20, 30, 30, 30, 30, 30, 30,
