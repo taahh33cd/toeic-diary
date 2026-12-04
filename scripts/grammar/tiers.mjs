@@ -136,9 +136,12 @@ const CAU_TRUC_CAU = [
  * bị động kép và sai khiến.
  */
 const CAU_BI_DONG = [
-  [5, "sai khiến / bị động kép", /sai khiến|have .*done|get .*done|bị động kép|hai tân ngữ|double/i],
+  // `have .*done` với `.*` tham lam vắt qua cả lời giải, và `double` cắn vào
+  // "doubled" — thắt lại thành đúng cụm sai khiến.
+  [5, "sai khiến / bị động kép", /sai khiến|\b(?:have|has|had|get|got)\s+\w+\s+done\b|bị động kép|hai tân ngữ/i],
   [5, "bị động của mệnh đề", /bị động của mệnh đề|it is said|be said to|be believed/i],
-  [5, "bị động trong điều kiện đảo ngữ", /đảo ngữ|had \+ s|were \+ s/i],
+  // `were \+ s` khớp cả "was/were + sent" — bỏ, chữ "đảo ngữ" đã đủ riêng.
+  [5, "bị động trong điều kiện đảo ngữ", /đảo ngữ/i],
   // Đuôi dài của thẻ này: 57 câu, mỗi câu một kiểu lời giải riêng, nhưng gom
   // lại đúng 4 nhóm. Không gom thì chúng rơi hết vào fallback và nằm lẫn giữa
   // đề, trong khi đây toàn là dạng nâng cao.
@@ -164,8 +167,8 @@ const CAU_BI_DONG = [
   [4, "bị động hoàn thành tiếp diễn", /hoàn thành tiếp diễn/i],
   [3, "bị động tiếp diễn", /tiếp diễn/i],
   [3, "bị động hiện tại hoàn thành", /hiện tại hoàn thành/i],
-  [2, "bị động khuyết thiếu", /khuyết thiếu|modal|can be|must be|should be/i],
-  [2, "bị động tương lai đơn", /tương lai đơn|will be/i],
+  [2, "bị động khuyết thiếu", /khuyết thiếu|modal|\b(?:can|must|should|may|might)\s+be\b/i],
+  [2, "bị động tương lai đơn", /tương lai đơn|\bwill\s+be\b/i],
   [1, "bị động quá khứ đơn", /quá khứ đơn|was\/were/i],
   [1, "bị động hiện tại đơn", /hiện tại đơn|am\/is\/are/i],
 ];
@@ -208,7 +211,7 @@ const DANH_TU_DAI_TU = [
   [5, "đại từ bất định / chỉ định", /bất định|chỉ định|another|the other|each other|one another/i],
   [5, "danh từ đếm được và không đếm được", /đếm được|không đếm|much\/many|few\/little/i],
   [4, "đại từ phản thân", /phản thân|reflexive|myself|yourself|himself|herself|itself|themselves/i],
-  [4, "đại từ sở hữu", /đại từ sở hữu|possessive pronoun|mine|yours|hers|theirs|ours/i],
+  [4, "đại từ sở hữu", /đại từ sở hữu|possessive pronoun|\b(?:mine|yours|hers|theirs|ours)\b/i],
   [3, "tính từ sở hữu", /tính từ sở hữu|possessive adjective/i],
   [3, "đại từ nhân xưng", /đại từ nhân xưng|nhân xưng|chủ ngữ \(đại từ\)|tân ngữ \(đại từ\)/i],
   [3, "đại từ (chưa rõ loại)", /đại từ/i],
@@ -267,12 +270,15 @@ const GIOI_TU = [
 const LIEN_TU = [
   [5, "liên từ tương quan", /tương quan|both .*and|not only|either .*or|neither .*nor/i],
   [5, "trạng từ liên kết / liên từ trang trọng", /trạng từ liên kết|however|therefore|nevertheless|moreover|whereas/i],
-  [4, "liên từ chỉ nhượng bộ", /nhượng bộ|although|though|even though/i],
+  [4, "liên từ chỉ nhượng bộ", /nhượng bộ|\b(?:although|though)\b/i],
   [4, "liên từ chỉ mục đích / kết quả", /mục đích|kết quả|so that|in order that/i],
   [3, "liên từ chỉ điều kiện", /điều kiện|unless|provided/i],
-  [3, "liên từ chỉ nguyên nhân", /nguyên nhân|because|since|as a result/i],
-  [2, "liên từ chỉ thời gian", /thời gian|when|while|before|after|until/i],
-  [1, "liên từ kết hợp", /kết hợp|đẳng lập|and|but|or/i],
+  [3, "liên từ chỉ nguyên nhân", /nguyên nhân|\b(?:because|since)\b|as a result/i],
+  [2, "liên từ chỉ thời gian", /thời gian|\b(?:when|while|before|after|until)\b/i],
+  // Dò liên từ tiếng Anh trong DẤU NHÁY, vì lời giải luôn trích chúng như
+  // 'and' / 'but'. Dò trơ `and|but|or` là cắn vào door, horses, works,
+  // standard… — 926/3.991 câu dính, nhiều nhất trong cả bộ luật.
+  [1, "liên từ kết hợp", /liên từ kết hợp|đẳng lập|['"](?:and|but|or|nor|yet|so)['"]/i],
 ];
 
 /* ----------------------------------------------------------------- MĐQH */
@@ -283,8 +289,8 @@ const MDQH = [
   [4, "giới từ + đại từ quan hệ", /giới từ \+|in which|of which|for which|to whom|with whom/i],
   [4, "mệnh đề quan hệ không xác định", /không xác định|non-defining|dấu phẩy/i],
   [3, "đại từ quan hệ sở hữu", /sở hữu|whose/i],
-  [3, "trạng từ quan hệ", /trạng từ quan hệ|where|when|why/i],
-  [2, "đại từ quan hệ làm tân ngữ", /làm tân ngữ|whom/i],
+  [3, "trạng từ quan hệ", /trạng từ quan hệ|\b(?:where|when|why)\b/i],
+  [2, "đại từ quan hệ làm tân ngữ", /làm tân ngữ|\bwhom\b/i],
   [1, "đại từ quan hệ làm chủ ngữ", /làm chủ ngữ|đại từ quan hệ|quan hệ/i],
 ];
 
@@ -293,7 +299,7 @@ const MDQH = [
 const SO_SANH = [
   [5, "so sánh có đảo ngữ / the + comparative", /đảo ngữ|the more .*the more|càng.*càng/i],
   [5, "so sánh kép / bội", /so sánh kép|bội|twice as|three times as|gấp/i],
-  [4, "so sánh bất quy tắc", /bất quy tắc|better|worse|farther|further|elder/i],
+  [4, "so sánh bất quy tắc", /bất quy tắc|\b(?:better|worse|farther|further|elder)\b/i],
   [4, "so sánh nhất", /so sánh nhất|superlative|nhất/i],
   [3, "so sánh hơn kém", /kém hơn|less .*than|not as/i],
   [2, "so sánh hơn", /so sánh hơn|comparative|hơn/i],
@@ -388,7 +394,7 @@ const MENH_DE_DANH_NGU = [
 /* --------------------------------------------------------- Câu điều kiện */
 
 const CAU_DIEU_KIEN = [
-  [5, "điều kiện đảo ngữ", /đảo ngữ|were \+ s|had \+ s|should \+ s/i],
+  [5, "điều kiện đảo ngữ", /đảo ngữ/i],
   [5, "câu ước với 'wish' / 'as if'", /wish|as if|as though|câu ước|ước gì/i],
   [4, "điều kiện hỗn hợp", /hỗn hợp/i],
   [4, "điều kiện loại 3", /loại 3/i],

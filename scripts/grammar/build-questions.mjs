@@ -210,13 +210,21 @@ function redistributeTests(tests, keyOf, formOf) {
     const size = test.questions.length;
     const picked = [];
     const used = new Map();
-    // Ô cửa không được rộng quá NỬA test đang xếp. Rộng bằng cả test thì ở thẻ
-    // có test 10 câu (Mệnh đề danh ngữ, Part 5 tổng hợp) nó nhìn trọn sang test
-    // sau và kéo câu dễ về, làm bậc TB tụt — đã gặp ở đúng hai thẻ đó.
     const look = Math.min(LOOKAHEAD, Math.ceil(size / 2));
 
     for (let n = 0; n < size; n++) {
-      const windowEnd = Math.min(remaining.length, size - n + look);
+      // Ô cửa DỪNG ở chỗ đổi bậc. Cho nó nhìn sang bậc khác là có lúc nó kéo
+      // một câu bậc thấp vượt lên trên câu bậc cao, và bậc TB của test tụt so
+      // với test trước (đã gặp ở So sánh đề 13, Mệnh đề danh ngữ đề 5, Part 5
+      // đề 21 — nắn số ô cửa chỉ đẩy chỗ tụt sang đề khác chứ không hết).
+      // Chặn ở biên bậc thì dãy bậc đúng bằng dãy đã sắp, đơn điệu là chắc
+      // chắn; biến thiên vẫn còn vì trong một bậc có nhiều dạng.
+      const tier = Math.floor(keyOf(remaining[0]) / 100);
+      let windowEnd = Math.min(remaining.length, size - n + look);
+      for (let i = 0; i < windowEnd; i++) {
+        if (Math.floor(keyOf(remaining[i]) / 100) !== tier) { windowEnd = i; break; }
+      }
+
       let bestIdx = 0;
       let bestUsed = Infinity;
       for (let i = 0; i < windowEnd; i++) {
