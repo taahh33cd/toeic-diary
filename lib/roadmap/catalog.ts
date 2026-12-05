@@ -57,12 +57,15 @@ export type CatalogFilter = {
    * hỏng hẳn.
    */
   ignoreBandMax?: boolean;
+  /** Ngày lập lộ trình ("YYYY-MM-DD"): bỏ mục có `addedOn` sau ngày này. */
+  planCreatedOn?: string;
 };
 
 export function filterCatalog(f: CatalogFilter): CatalogItem[] {
   const completed = f.completed ?? new Set<string>();
   return CATALOG_ITEMS.filter((item) => {
     if (f.exclude?.has(item.id)) return false;
+    if (f.planCreatedOn && item.addedOn && item.addedOn > f.planCreatedOn) return false;
     if (f.band !== undefined && item.bandMin > f.band) return false;
     if (f.band !== undefined && !f.ignoreBandMax && item.bandMax < f.band)
       return false;

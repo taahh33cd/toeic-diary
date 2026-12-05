@@ -43,6 +43,15 @@ import { SPEAKING_Q34_TESTS } from "../../lib/skills/speaking-q3-4";
 import { Q57_TESTS } from "../../lib/skills/speaking-q5-7";
 import { SPEAKING_Q810_TESTS } from "../../lib/skills/speaking-q8-10";
 import { Q11_TESTS } from "../../lib/skills/speaking-q11";
+import { LESSONS as P7Q_LESSONS } from "../../lib/subskills/part7-questions/index";
+import { P7Q_PART, P7Q_PASS } from "../../lib/subskills/part7-questions/types";
+import { TOPICS as SPRINT_TOPICS, levelsOf as sprintLevelsOf, attemptPart as sprintPartKey } from "../../lib/subskills/sentence-sprint/index";
+import { SPEAKING_SKILLS, getSkillTests as sp1Tests, dbPart as sp1Part } from "../../lib/subskills/speaking/index";
+import { SPEAKING_P2_SKILLS, getPart2SkillTests, dbPart2 } from "../../lib/subskills/speaking-part2/index";
+import { SPEAKING_P4_SKILLS, getPart4SkillTests, dbPart4 } from "../../lib/subskills/speaking-part4/index";
+import { WRITING_P1_SKILLS, getSkillTests as wp1Tests, dbPartW1 } from "../../lib/subskills/writing-part1/index";
+import { WRITING_P2_SKILLS, getSkillTestsP2, dbPartW2 } from "../../lib/subskills/writing-part2/index";
+import { WRITING_P3_SKILLS, getSkillTestsP3, dbPartW3 } from "../../lib/subskills/writing-part3/index";
 
 import {
   AREA_META,
@@ -52,6 +61,7 @@ import {
   GRAMMAR_MIN_ACCURACY,
   SHADOW_TASK_SENTENCES,
   LEVEL_BANDS,
+  NEW_AREAS_ADDED_ON,
   PART3_LEVEL_BANDS,
   grammarMinutes,
   partPracticeMinutes,
@@ -598,6 +608,129 @@ function bandFrom(
       repeatable: true,
       evidence: { source: "submission", skill: "writing", unit: u.unit },
     });
+  }
+}
+
+// ── Part 7 · dạng câu hỏi (từ 2026-12-05, chỉ lộ trình mới) ───────────────
+{
+  const m = AREA_META.part7Questions;
+  for (const l of P7Q_LESSONS) {
+    if (!l.items?.length) { skipped.push(`p7q ${l.slug}: rỗng`); continue; }
+    const adv = l.level === "nang-cao";
+    push({
+      id: `sub.p7q.${l.slug}`,
+      title: `Part 7 dạng câu hỏi · ${l.title}`,
+      href: `/subskills/reading/part7-questions/${l.slug}`,
+      kind: "subskill",
+      parts: m.parts,
+      skill: m.skill,
+      tags: m.tags,
+      bandMin: adv ? 500 : 300,
+      bandMax: 990,
+      estMinutes: m.estMinutes,
+      rank: adv ? 2 : 1,
+      prereq: adv ? [`sub.p7q.${l.type}-co-ban`].filter((id) => P7Q_LESSONS.some((x) => `sub.p7q.${x.slug}` === id)) : [],
+      addedOn: NEW_AREAS_ADDED_ON,
+      evidence: { source: "subskill", part: P7Q_PART, questionWord: l.slug, minScore: P7Q_PASS, minExercises: 1 },
+    });
+  }
+}
+
+// ── Đặt câu nhanh · chủ đề × nhánh × cấp (kho Nói/Viết) ────────────────────
+{
+  const m = AREA_META.sentenceSprint;
+  for (const t of SPRINT_TOPICS) {
+    for (const branch of ["viet", "noi"] as const) {
+      for (const lv of sprintLevelsOf(branch)) {
+        const rank = Number(lv.slug.replace("l", "")) || 1;
+        push({
+          id: `sub.sprint.${t.slug}.${branch}.${lv.slug}`,
+          title: `Đặt câu nhanh · ${t.name} · ${branch === "viet" ? "Viết" : "Nói"} — ${lv.name}`,
+          href: `/subskills/sentence-sprint/${t.slug}/${branch}/${lv.slug}`,
+          kind: "subskill",
+          parts: m.parts,
+          skill: branch === "viet" ? "writing" : "speaking",
+          tags: m.tags,
+          bandMin: 10,
+          bandMax: 990,
+          estMinutes: m.estMinutes,
+          rank,
+          prereq: rank > 1 ? [`sub.sprint.${t.slug}.${branch}.l${rank - 1}`] : [],
+          addedOn: NEW_AREAS_ADDED_ON,
+          evidence: { source: "subskill", part: sprintPartKey(t.slug, branch), questionWord: lv.slug, minScore: lv.passThreshold, minExercises: 1 },
+        });
+      }
+    }
+  }
+}
+
+// ── Chunking · nhánh Nói (kho Nói/Viết) ────────────────────────────────────
+{
+  const m = AREA_META.chunkingSpeak;
+  for (const lv of levelsOf("noi") as unknown as { slug: string; title?: string; name?: string; passThreshold?: number }[]) {
+    const rank = Number(lv.slug.replace("l", "")) || 1;
+    push({
+      id: `sub.chunking.noi.${lv.slug}`,
+      title: `Chunking nói · ${lv.title ?? lv.name ?? lv.slug}`,
+      href: `/subskills/chunking/noi/${lv.slug}`,
+      kind: "subskill",
+      parts: m.parts,
+      skill: m.skill,
+      tags: m.tags,
+      bandMin: 10,
+      bandMax: 990,
+      estMinutes: m.estMinutes,
+      rank,
+      prereq: rank > 1 ? [`sub.chunking.noi.l${rank - 1}`] : [],
+      addedOn: NEW_AREAS_ADDED_ON,
+      evidence: { source: "subskill", part: chunkPartKey("noi"), questionWord: lv.slug, minScore: lv.passThreshold ?? m.minScore, minExercises: 1 },
+    });
+  }
+}
+
+// ── Subskill Nói/Viết · mỗi kỹ năng × 3 cấp, bộ 1 (kho Nói/Viết) ──────────
+//
+// Chỉ bộ 1 của mỗi cấp: đủ để planner giao "luyện kỹ năng X" mà kho không phình.
+// `finalOnly`: Writing P1 lưu cả bản ghi từng câu (item_idx ≠ null), không được tính là xong bài.
+{
+  const m = AREA_META.swSubskill;
+  const DIFFS = ["easy", "medium", "hard"] as const;
+  const VI = { easy: "Dễ", medium: "Trung bình", hard: "Khó" } as const;
+  const groups: {
+    key: string; label: string; route: string; skill: "speaking" | "writing"; band: [number, number];
+    skills: { id: string; labelVi: string; active?: boolean }[];
+    tests: (id: string) => unknown[] | undefined;
+    part: (id: string, d: (typeof DIFFS)[number]) => string;
+  }[] = [
+    { key: "sp1", label: "Speaking P1", route: "/subskills/speaking/part1", skill: "speaking", band: [10, 990], skills: SPEAKING_SKILLS, tests: sp1Tests, part: sp1Part },
+    { key: "sp2", label: "Speaking P2", route: "/subskills/speaking/part2", skill: "speaking", band: [10, 990], skills: SPEAKING_P2_SKILLS, tests: getPart2SkillTests, part: dbPart2 },
+    { key: "sp4", label: "Speaking P4", route: "/subskills/speaking/part4", skill: "speaking", band: [300, 990], skills: SPEAKING_P4_SKILLS, tests: getPart4SkillTests, part: dbPart4 },
+    { key: "wp1", label: "Writing P1", route: "/subskills/writing/part1", skill: "writing", band: [10, 990], skills: WRITING_P1_SKILLS, tests: wp1Tests, part: dbPartW1 },
+    { key: "wp2", label: "Writing P2", route: "/subskills/writing/part2", skill: "writing", band: [300, 990], skills: WRITING_P2_SKILLS, tests: getSkillTestsP2, part: dbPartW2 },
+    { key: "wp3", label: "Writing P3", route: "/subskills/writing/part3", skill: "writing", band: [400, 990], skills: WRITING_P3_SKILLS, tests: getSkillTestsP3, part: dbPartW3 },
+  ];
+  for (const g of groups) {
+    for (const sk of g.skills) {
+      if (sk.active === false || !g.tests(sk.id)?.length) { skipped.push(`${g.key} ${sk.id}: chưa có bộ`); continue; }
+      DIFFS.forEach((d, i) => {
+        push({
+          id: `sub.${g.key}.${sk.id}.${d}`,
+          title: `${g.label} · ${sk.labelVi} — ${VI[d]}`,
+          href: `${g.route}/${sk.id}`,
+          kind: "subskill",
+          parts: m.parts,
+          skill: g.skill,
+          tags: m.tags,
+          bandMin: g.band[0],
+          bandMax: g.band[1],
+          estMinutes: m.estMinutes,
+          rank: i + 1,
+          prereq: i ? [`sub.${g.key}.${sk.id}.${DIFFS[i - 1]}`] : [],
+          addedOn: NEW_AREAS_ADDED_ON,
+          evidence: { source: "subskill", part: g.part(sk.id, d), questionWord: "1", minScore: m.minScore, minExercises: 1, finalOnly: true },
+        });
+      });
+    }
   }
 }
 

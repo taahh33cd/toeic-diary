@@ -72,6 +72,9 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
     Dải Part 3 hết lệch: nhãn cấp lấy từ `PART3_LEVEL_BANDS` của catalog (bỏ "100-300…900+" trong data).
 14. **Speaking P2 lặp câu**: bỏ 76 câu trùng (cùng đề + đáp án) — Vị trí 52, Bối cảnh 18, Suy luận 6; Vị trí chia đều lại
     còn 20–22 câu/bộ. Vẫn 5 bộ nên tiến độ đã lưu giữ nguyên. Miêu tả vật đo lại không còn trùng (số cũ đo trước khi khôi phục đề bộ 5).
+15. **Catalog lộ trình** thêm 208 mục: Part 7 dạng câu hỏi, Đặt câu nhanh, Chunking Nói, subskill Speaking P1/P2/P4 và
+    Writing P1–3 (bộ 1 × 3 cấp). Mang `addedOn` = 2026-12-05: chỉ lộ trình lập từ ngày đó mới được giao (lộ trình cũ giữ nguyên).
+    Subskill Nói/Viết vào kho Nói/Viết (chỉ khi học viên chọn luyện S&W); bằng chứng chỉ tính lượt làm xong (`finalOnly`).
 
 ## 3. Còn tồn, cần anh/chị quyết
 
@@ -79,7 +82,6 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 |---|---|---|---|
 | 1 | **Part 2 Medium, bài 4 "Nghe và chọn" có nhiều đáp án đúng.** Ví dụ "Should we discuss the budget today or wait for the full report?" — cả 4 phương án đều trả lời được. Hỏng gần hết: Yes/No, câu hỏi đuôi, câu hỏi lựa chọn, When, Why; hỏng một phần: Where (#3,4,5,10,12), Which (#3,4,6,7,10,11,13), What (#2,7,9,11), How (#4,6,12), Who (#2). Khoảng 100/140 câu. Bộ Hard cùng dạng thì chuẩn ETS (phương án nhiễu lặp từ, sai loại câu hỏi). Bài Ghép Yes/No Medium #0 cũng có 2 đáp án đúng. | Cao | **Đã viết lại chữ** trên nhánh `claude/zen-cannon-zktf1p` (mục 2.7). Còn: chạy `node scripts/subskills/build-part2-audio.mjs` (cần `AZURE_SPEECH_KEY`), commit `part2-audio.json`, rồi mới đưa lên main — chưa có audio mới thì audio sẽ đọc phương án cũ. |
 | 4 | Đáp án dài nhất còn cao ở Speaking P4 (52%) và Writing P1 (42%) — ngoài phạm vi đợt này. | Thấp | Sửa khi viết thêm câu; audit in tỉ lệ này cho từng khu. |
-| 7 | Catalog lộ trình chưa có Đặt câu nhanh, Part 7 dạng câu hỏi, Chunking nhánh Nói, Speaking/Writing subskill — planner chưa giao được các bài này (hub và dashboard thì đã có, qua registry). | Trung bình | Thêm khu vào `build-catalog` kèm nguồn chấm hoàn thành trong `evidence.ts`. |
 
 ## 4. Chạy lại
 

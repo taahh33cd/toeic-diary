@@ -171,6 +171,42 @@ export const AREA_META = {
     minScore: 0,
   },
 
+  /** Part 7 theo dạng câu hỏi — biết mỗi dạng cần quét chỗ nào. */
+  part7Questions: {
+    parts: [7] as PartNumber[],
+    skill: "reading" as const,
+    tags: ["reading-strategy"],
+    estMinutes: 15,
+    minScore: 80,
+  },
+
+  /** Đặt câu nhanh — có từ mà không bật ra câu. Vào kho Nói/Viết (tag "sw"). */
+  sentenceSprint: {
+    parts: [] as PartNumber[],
+    skill: "writing" as const,
+    tags: ["sw", "sentence-sprint"],
+    estMinutes: 10,
+    minScore: 70,
+  },
+
+  /** Chunking nhánh Nói — ngắt nghỉ khi đọc to. */
+  chunkingSpeak: {
+    parts: [] as PartNumber[],
+    skill: "speaking" as const,
+    tags: ["sw", "speaking"],
+    estMinutes: 15,
+    minScore: 75,
+  },
+
+  /** Subskill Speaking P1/P2/P4, Writing P1–3 — bài luyện tự chấm theo bộ × cấp. */
+  swSubskill: {
+    parts: [] as PartNumber[],
+    skill: "speaking" as const,
+    tags: ["sw", "sw-subskill"],
+    estMinutes: 15,
+    minScore: 80,
+  },
+
   /** Full test — mốc kiểm tra cuối tháng. */
   fullTest: {
     parts: [1, 2, 3, 4, 5, 6, 7] as PartNumber[],
@@ -216,3 +252,9 @@ export const EXAM_STYLE_MIN_ACCURACY = 0.6;
 /** Số câu Shadow đạt cần có cho một việc "Shadow N câu Part X" (~10 phút). */
 export const SHADOW_TASK_SENTENCES = 10;
 export const GRAMMAR_MIN_ACCURACY = 0.6;
+
+/**
+ * Ngày các khu trên vào catalog. Chủ dự án chốt: khu mới chỉ giao cho lộ trình
+ * lập từ ngày này — lộ trình cũ xếp lại tuần vẫn như trước.
+ */
+export const NEW_AREAS_ADDED_ON = "2026-12-05";
