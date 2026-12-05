@@ -33,7 +33,7 @@
           "correct_answers": [
             "D"
           ],
-          "explanation": "Đáp án đúng là: A man is reading a book on the train.\nDịch nghĩa: Một người đàn ông đang đọc sách trên tàu.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A man»; Làm gì: «reading a book»; Ở đâu: «on the train». Câu đúng «A man is reading a book on the train.» (Một người đàn ông đang đọc sách trên tàu) khớp tất cả các ý. Các câu còn lại: «A man is reading a newspaper on the bus.» sai Làm gì («reading a newspaper», ảnh là «reading a book») và sai Ở đâu («on the bus», ảnh là «on the train»); «A man is writing a book on the train.» sai Làm gì («writing a book», ảnh là «reading a book»); «A man is sleeping on the train.» sai Làm gì («sleeping», ảnh là «reading a book»).",
           "image_query": "man reading book on train",
           "image_path": "images/writing_part1/tang5/w1_t5_e01.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=man%20reading%20book%20on%20train"
@@ -66,7 +66,7 @@
           "correct_answers": [
             "D"
           ],
-          "explanation": "Đáp án đúng là: A woman is writing in a notebook at a desk.\nDịch nghĩa: Một người phụ nữ đang viết vào sổ tay trên bàn.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A woman»; Làm gì: «writing in a notebook»; Ở đâu: «at a desk». Câu đúng «A woman is writing in a notebook at a desk.» (Một người phụ nữ đang viết vào sổ tay trên bàn) khớp tất cả các ý. Các câu còn lại: «A woman is drawing on the wall.» sai Làm gì («drawing», ảnh là «writing in a notebook») và sai Ở đâu («on the wall», ảnh là «at a desk»); «A woman is typing on a laptop at a desk.» sai Làm gì («typing on a laptop», ảnh là «writing in a notebook»); «A woman is reading a notebook at a desk.» sai Làm gì («reading a notebook», ảnh là «writing in a notebook»).",
           "image_query": "woman writing in notebook at desk",
           "image_path": "images/writing_part1/tang5/w1_t5_e02.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=woman%20writing%20in%20notebook%20at%20desk"
@@ -99,7 +99,7 @@
           "correct_answers": [
             "D"
           ],
-          "explanation": "Đáp án đúng là: Two people are drinking coffee at an outdoor cafe.\nDịch nghĩa: Hai người đang uống cà phê ở quán cà phê ngoài trời.",
+          "explanation": "Tách ảnh thành các ý — Ai: «Two people»; Làm gì: «drinking coffee»; Ở đâu: «at an outdoor cafe». Câu đúng «Two people are drinking coffee at an outdoor cafe.» (Hai người đang uống cà phê ở quán cà phê ngoài trời) khớp tất cả các ý. Các câu còn lại: «Two people are drinking water at an indoor cafe.» sai Làm gì («drinking water», ảnh là «drinking coffee»); «Two people are eating pizza at an outdoor cafe.» sai Làm gì («eating pizza», ảnh là «drinking coffee»); «Two people are making coffee at an outdoor cafe.» sai Làm gì («making coffee», ảnh là «drinking coffee»).",
           "image_query": "two people drinking coffee outdoor cafe",
           "image_path": "images/writing_part1/tang5/w1_t5_e03.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=two%20people%20drinking%20coffee%20outdoor%20cafe"
@@ -132,7 +132,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Đáp án đúng là: A boy is flying a kite in the park.\nDịch nghĩa: Một cậu bé đang thả diều trong công viên.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A boy»; Làm gì: «flying a kite»; Ở đâu: «in the park». Câu đúng «A boy is flying a kite in the park.» (Một cậu bé đang thả diều trong công viên) khớp tất cả các ý. Các câu còn lại: «A boy is flying a balloon in the park.» sai Làm gì («flying a balloon», ảnh là «flying a kite»); «A boy is riding a bicycle in the park.» sai Làm gì («riding a bicycle», ảnh là «flying a kite»); «A girl is flying a kite in the park.» sai Ai («A girl», ảnh là «A boy»).",
           "image_query": "boy flying kite in park",
           "image_path": "images/writing_part1/tang5/w1_t5_e04.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=boy%20flying%20kite%20in%20park"
@@ -165,7 +165,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Đáp án đúng là: A mechanic is repairing a bicycle in the garage.\nDịch nghĩa: Một người thợ đang sửa xe đạp trong gara.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A mechanic»; Làm gì: «repairing a bicycle»; Ở đâu: «in the garage». Câu đúng «A mechanic is repairing a bicycle in the garage.» (Một người thợ đang sửa xe đạp trong gara) khớp tất cả các ý. Các câu còn lại: «A mechanic is painting a bicycle in the garage.» sai Làm gì («painting a bicycle», ảnh là «repairing a bicycle»); «A mechanic is washing a car in the garage.» sai Làm gì («washing a car», ảnh là «repairing a bicycle»); «A driver is repairing a bicycle on the street.» sai Ai («A driver», ảnh là «A mechanic») và sai Ở đâu («on the street», ảnh là «in the garage»).",
           "image_query": "mechanic repairing bicycle in garage",
           "image_path": "images/writing_part1/tang5/w1_t5_e05.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=mechanic%20repairing%20bicycle%20in%20garage"
@@ -198,7 +198,7 @@
           "correct_answers": [
             "A"
           ],
-          "explanation": "Đáp án đúng là: A teacher is pointing at the board in the classroom.\nDịch nghĩa: Một giáo viên đang chỉ vào bảng trong lớp học.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A teacher»; Làm gì: «pointing at the board»; Ở đâu: «in the classroom». Câu đúng «A teacher is pointing at the board in the classroom.» (Một giáo viên đang chỉ vào bảng trong lớp học) khớp tất cả các ý. Các câu còn lại: «A teacher is writing on the board in the classroom.» sai Làm gì («writing on the board», ảnh là «pointing at the board»); «A student is pointing at the board in the classroom.» sai Ai («A student», ảnh là «A teacher»); «A teacher is erasing the board in the classroom.» sai Làm gì («erasing the board», ảnh là «pointing at the board»).",
           "image_query": "teacher pointing at board in classroom",
           "image_path": "images/writing_part1/tang5/w1_t5_e06.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=teacher%20pointing%20at%20board%20in%20classroom"
@@ -231,7 +231,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Đáp án đúng là: A girl is walking her dog along the beach.\nDịch nghĩa: Một cô gái đang dắt chó đi dạo dọc bờ biển.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A girl»; Làm gì: «walking her dog»; Ở đâu: «along the beach». Câu đúng «A girl is walking her dog along the beach.» (Một cô gái đang dắt chó đi dạo dọc bờ biển) khớp tất cả các ý. Các câu còn lại: «A girl is walking her cat along the beach.» sai Làm gì («walking her cat», ảnh là «walking her dog»); «A boy is walking his dog along the beach.» sai Ai («A boy», ảnh là «A girl») và sai Làm gì («walking his dog», ảnh là «walking her dog»); «A girl is running with her dog in the park.» sai Làm gì («running with her dog», ảnh là «walking her dog») và sai Ở đâu («in the park», ảnh là «along the beach»).",
           "image_query": "girl walking dog along beach",
           "image_path": "images/writing_part1/tang5/w1_t5_e07.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=girl%20walking%20dog%20along%20beach"
@@ -264,7 +264,7 @@
           "correct_answers": [
             "A"
           ],
-          "explanation": "Đáp án đúng là: A couple is having dinner at a restaurant.\nDịch nghĩa: Một cặp đôi đang ăn tối tại nhà hàng.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A couple»; Làm gì: «having dinner»; Ở đâu: «at a restaurant». Câu đúng «A couple is having dinner at a restaurant.» (Một cặp đôi đang ăn tối tại nhà hàng) khớp tất cả các ý. Các câu còn lại: «A couple is cooking dinner at a restaurant.» sai Làm gì («cooking dinner», ảnh là «having dinner»); «A couple is having breakfast at home.» sai Làm gì («having breakfast», ảnh là «having dinner») và sai Ở đâu («at home», ảnh là «at a restaurant»); «A family is having dinner at a restaurant.» sai Ai («A family», ảnh là «A couple»).",
           "image_query": "couple having dinner at restaurant",
           "image_path": "images/writing_part1/tang5/w1_t5_e08.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=couple%20having%20dinner%20at%20restaurant"
@@ -297,7 +297,7 @@
           "correct_answers": [
             "A"
           ],
-          "explanation": "Đáp án đúng là: A worker is carrying a box into the warehouse.\nDịch nghĩa: Một công nhân đang mang hộp vào nhà kho.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A worker»; Làm gì: «carrying a box»; Ở đâu: «into the warehouse». Câu đúng «A worker is carrying a box into the warehouse.» (Một công nhân đang mang hộp vào nhà kho) khớp tất cả các ý. Các câu còn lại: «A customer is carrying a box out of the store.» sai Ai («A customer», ảnh là «A worker») và sai Làm gì («carrying a box out of the store», ảnh là «carrying a box»); «A worker is opening a box in the warehouse.» sai Làm gì («opening a box», ảnh là «carrying a box»); «A worker is carrying a bag into the warehouse.» sai Làm gì («carrying a bag», ảnh là «carrying a box»).",
           "image_query": "worker carrying box warehouse",
           "image_path": "images/writing_part1/tang5/w1_t5_e09.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=worker%20carrying%20box%20warehouse"
@@ -330,7 +330,7 @@
           "correct_answers": [
             "A"
           ],
-          "explanation": "Đáp án đúng là: A man is painting a wall outside the house.\nDịch nghĩa: Một người đàn ông đang sơn tường ngoài nhà.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A man»; Làm gì: «painting a wall»; Ở đâu: «outside the house». Câu đúng «A man is painting a wall outside the house.» (Một người đàn ông đang sơn tường ngoài nhà) khớp tất cả các ý. Các câu còn lại: «A man is cleaning a window outside the house.» sai Làm gì («cleaning a window», ảnh là «painting a wall»); «A man is painting a door inside the house.» sai Làm gì («painting a door», ảnh là «painting a wall»); «A woman is painting a wall outside the house.» sai Ai («A woman», ảnh là «A man»).",
           "image_query": "man painting wall outside house",
           "image_path": "images/writing_part1/tang5/w1_t5_e10.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=man%20painting%20wall%20outside%20house"
@@ -363,7 +363,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Đáp án đúng là: Many passengers are waiting for a bus at the bus stop.\nDịch nghĩa: Nhiều hành khách đang chờ xe buýt tại trạm dừng.",
+          "explanation": "Tách ảnh thành các ý — Ai: «Many passengers»; Làm gì: «waiting for a bus»; Ở đâu: «at the bus stop». Câu đúng «Many passengers are waiting for a bus at the bus stop.» (Nhiều hành khách đang chờ xe buýt tại trạm dừng) khớp tất cả các ý. Các câu còn lại: «Many passengers are boarding a train at the station.» sai Làm gì («boarding a train», ảnh là «waiting for a bus») và sai Ở đâu («at the station», ảnh là «at the bus stop»); «One passenger is waiting for a taxi.» sai Ai («One passenger», ảnh là «Many passengers») và sai Làm gì («waiting for a taxi», ảnh là «waiting for a bus»); «Many passengers are getting off a bus at the bus stop.» sai Làm gì («getting off a bus», ảnh là «waiting for a bus»).",
           "image_query": "passengers waiting at bus stop",
           "image_path": "images/writing_part1/tang5/w1_t5_e11.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=passengers%20waiting%20at%20bus%20stop"
@@ -396,7 +396,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Đáp án đúng là: A doctor is talking to a patient in the clinic.\nDịch nghĩa: Một bác sĩ đang nói chuyện với bệnh nhân trong phòng khám.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A doctor»; Làm gì: «talking to a patient»; Ở đâu: «in the clinic». Câu đúng «A doctor is talking to a patient in the clinic.» (Một bác sĩ đang nói chuyện với bệnh nhân trong phòng khám) khớp tất cả các ý. Các câu còn lại: «A nurse is talking to a doctor in the clinic.» sai Ai («A nurse», ảnh là «A doctor») và sai Làm gì («talking to a doctor», ảnh là «talking to a patient»); «A doctor is reading a book in the clinic.» sai Làm gì («reading a book», ảnh là «talking to a patient»); «A doctor is examining a patient in the hospital.» sai Làm gì («examining a patient», ảnh là «talking to a patient») và sai Ở đâu («in the hospital», ảnh là «in the clinic»).",
           "image_query": "doctor talking to patient in clinic",
           "image_path": "images/writing_part1/tang5/w1_t5_e12.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=doctor%20talking%20to%20patient%20in%20clinic"
@@ -429,7 +429,7 @@
           "correct_answers": [
             "A"
           ],
-          "explanation": "Đáp án đúng là: A woman is buying fruits at the supermarket.\nDịch nghĩa: Một phụ nữ đang mua trái cây tại siêu thị.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A woman»; Làm gì: «buying fruits»; Ở đâu: «at the supermarket». Câu đúng «A woman is buying fruits at the supermarket.» (Một phụ nữ đang mua trái cây tại siêu thị) khớp tất cả các ý. Các câu còn lại: «A woman is selling fruits at the supermarket.» sai Làm gì («selling fruits», ảnh là «buying fruits»); «A woman is buying vegetables at the market.» sai Làm gì («buying vegetables», ảnh là «buying fruits») và sai Ở đâu («at the market», ảnh là «at the supermarket»); «A man is buying fruits at the supermarket.» sai Ai («A man», ảnh là «A woman»).",
           "image_query": "woman buying fruits at supermarket",
           "image_path": "images/writing_part1/tang5/w1_t5_e13.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=woman%20buying%20fruits%20at%20supermarket"
@@ -462,7 +462,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Đáp án đúng là: Two children are playing on the swings on the playground.\nDịch nghĩa: Hai đứa trẻ đang chơi xích đu trên sân chơi.",
+          "explanation": "Tách ảnh thành các ý — Ai: «Two children»; Làm gì: «playing on the swings»; Ở đâu: «on the playground». Câu đúng «Two children are playing on the swings on the playground.» (Hai đứa trẻ đang chơi xích đu trên sân chơi) khớp tất cả các ý. Các câu còn lại: «Two children are playing on the slide on the playground.» sai Làm gì («playing on the slide», ảnh là «playing on the swings»); «Two adults are sitting on the swings.» sai Ai («Two adults», ảnh là «Two children») và sai Làm gì («sitting», ảnh là «playing on the swings») và sai Ở đâu («on the swings», ảnh là «on the playground»); «Three children are running on the playground.» sai Ai («Three children», ảnh là «Two children») và sai Làm gì («running», ảnh là «playing on the swings»).",
           "image_query": "two children playing on swings playground",
           "image_path": "images/writing_part1/tang5/w1_t5_e14.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=two%20children%20playing%20on%20swings%20playground"
@@ -495,7 +495,7 @@
           "correct_answers": [
             "B"
           ],
-          "explanation": "Đáp án đúng là: A man is washing his car on the driveway.\nDịch nghĩa: Một người đàn ông đang rửa xe trên đường lái xe.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A man»; Làm gì: «washing his car»; Ở đâu: «on the driveway». Câu đúng «A man is washing his car on the driveway.» (Một người đàn ông đang rửa xe trên đường lái xe) khớp tất cả các ý. Các câu còn lại: «A man is driving his car on the street.» sai Làm gì («driving his car», ảnh là «washing his car») và sai Ở đâu («on the street», ảnh là «on the driveway»); «A man is repairing his car in the garage.» sai Làm gì («repairing his car», ảnh là «washing his car») và sai Ở đâu («in the garage», ảnh là «on the driveway»); «A woman is washing her car on the driveway.» sai Ai («A woman», ảnh là «A man») và sai Làm gì («washing her car», ảnh là «washing his car»).",
           "image_query": "man washing car on driveway",
           "image_path": "images/writing_part1/tang5/w1_t5_e15.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=man%20washing%20car%20on%20driveway"
@@ -528,7 +528,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Đáp án đúng là: A student is using a laptop in the library.\nDịch nghĩa: Một sinh viên đang sử dụng máy tính xách tay trong thư viện.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A student»; Làm gì: «using a laptop»; Ở đâu: «in the library». Câu đúng «A student is using a laptop in the library.» (Một sinh viên đang sử dụng máy tính xách tay trong thư viện) khớp tất cả các ý. Các câu còn lại: «A student is sleeping in the library.» sai Làm gì («sleeping», ảnh là «using a laptop»); «A student is reading a book in the library.» sai Làm gì («reading a book», ảnh là «using a laptop»); «A teacher is using a desktop computer in the office.» sai Ai («A teacher», ảnh là «A student») và sai Làm gì («using a desktop computer», ảnh là «using a laptop») và sai Ở đâu («in the office», ảnh là «in the library»).",
           "image_query": "student using laptop in library",
           "image_path": "images/writing_part1/tang5/w1_t5_e16.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=student%20using%20laptop%20in%20library"
@@ -561,7 +561,7 @@
           "correct_answers": [
             "B"
           ],
-          "explanation": "Đáp án đúng là: A chef is cooking soup in the kitchen.\nDịch nghĩa: Một đầu bếp đang nấu súp trong bếp.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A chef»; Làm gì: «cooking soup»; Ở đâu: «in the kitchen». Câu đúng «A chef is cooking soup in the kitchen.» (Một đầu bếp đang nấu súp trong bếp) khớp tất cả các ý. Các câu còn lại: «A chef is washing dishes in the kitchen.» sai Làm gì («washing dishes», ảnh là «cooking soup»); «A chef is baking a cake in the kitchen.» sai Làm gì («baking a cake», ảnh là «cooking soup»); «A waiter is serving soup in the restaurant.» sai Ai («A waiter», ảnh là «A chef») và sai Làm gì («serving soup», ảnh là «cooking soup») và sai Ở đâu («in the restaurant», ảnh là «in the kitchen»).",
           "image_query": "chef cooking soup in kitchen",
           "image_path": "images/writing_part1/tang5/w1_t5_e17.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=chef%20cooking%20soup%20in%20kitchen"
@@ -594,7 +594,7 @@
           "correct_answers": [
             "A"
           ],
-          "explanation": "Đáp án đúng là: A singer is singing on the stage.\nDịch nghĩa: Một ca sĩ đang hát trên sân khấu.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A singer»; Làm gì: «singing»; Ở đâu: «on the stage». Câu đúng «A singer is singing on the stage.» (Một ca sĩ đang hát trên sân khấu) khớp tất cả các ý. Các câu còn lại: «An actor is speaking on the stage.» sai Ai («An actor», ảnh là «A singer») và sai Làm gì («speaking», ảnh là «singing»); «A singer is dancing on the stage.» sai Làm gì («dancing», ảnh là «singing»); «A singer is resting off the stage.» sai Làm gì («resting off the stage», ảnh là «singing»).",
           "image_query": "singer singing on stage",
           "image_path": "images/writing_part1/tang5/w1_t5_e18.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=singer%20singing%20on%20stage"
@@ -627,7 +627,7 @@
           "correct_answers": [
             "D"
           ],
-          "explanation": "Đáp án đúng là: A security guard is standing at the entrance.\nDịch nghĩa: Một nhân viên bảo vệ đang đứng ở lối vào.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A security guard»; Làm gì: «standing»; Ở đâu: «at the entrance». Câu đúng «A security guard is standing at the entrance.» (Một nhân viên bảo vệ đang đứng ở lối vào) khớp tất cả các ý. Các câu còn lại: «A security guard is sitting at the desk.» sai Làm gì («sitting», ảnh là «standing») và sai Ở đâu («at the desk», ảnh là «at the entrance»); «A security guard is walking down the hall.» sai Làm gì («walking», ảnh là «standing») và sai Ở đâu («down the hall», ảnh là «at the entrance»); «A customer is standing at the entrance.» sai Ai («A customer», ảnh là «A security guard»).",
           "image_query": "security guard standing at entrance",
           "image_path": "images/writing_part1/tang5/w1_t5_e19.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=security%20guard%20standing%20at%20entrance"
@@ -660,7 +660,7 @@
           "correct_answers": [
             "D"
           ],
-          "explanation": "Đáp án đúng là: A gardener is watering plants in the backyard.\nDịch nghĩa: Một người làm vườn đang tưới cây ở sân sau.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A gardener»; Làm gì: «watering plants»; Ở đâu: «in the backyard». Câu đúng «A gardener is watering plants in the backyard.» (Một người làm vườn đang tưới cây ở sân sau) khớp tất cả các ý. Các câu còn lại: «A gardener is harvesting vegetables.» sai Làm gì («harvesting vegetables», ảnh là «watering plants»); «A homeowner is planting flowers in the backyard.» sai Ai («A homeowner», ảnh là «A gardener») và sai Làm gì («planting flowers», ảnh là «watering plants»); «A gardener is cutting grass in the front yard.» sai Làm gì («cutting grass», ảnh là «watering plants») và sai Ở đâu («in the front yard», ảnh là «in the backyard»).",
           "image_query": "gardener watering plants in backyard",
           "image_path": "images/writing_part1/tang5/w1_t5_e20.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=gardener%20watering%20plants%20in%20backyard"
@@ -693,7 +693,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Đáp án đúng là: A driver is driving a taxi on a busy street.\nDịch nghĩa: Một tài xế đang lái taxi trên phố đông đúc.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A driver»; Làm gì: «driving a taxi»; Ở đâu: «on a busy street». Câu đúng «A driver is driving a taxi on a busy street.» (Một tài xế đang lái taxi trên phố đông đúc) khớp tất cả các ý. Các câu còn lại: «A driver is parking a taxi on a quiet street.» sai Làm gì («parking a taxi», ảnh là «driving a taxi»); «A passenger is hailing a taxi on a busy street.» sai Ai («A passenger», ảnh là «A driver») và sai Làm gì («hailing a taxi», ảnh là «driving a taxi»); «A driver is washing a bus.» sai Làm gì («washing a bus», ảnh là «driving a taxi»).",
           "image_query": "driver driving taxi on busy street",
           "image_path": "images/writing_part1/tang5/w1_t5_e21.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=driver%20driving%20taxi%20on%20busy%20street"
@@ -726,7 +726,7 @@
           "correct_answers": [
             "D"
           ],
-          "explanation": "Đáp án đúng là: A photographer is taking pictures in the forest.\nDịch nghĩa: Một nhiếp ảnh gia đang chụp ảnh trong rừng.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A photographer»; Làm gì: «taking pictures»; Ở đâu: «in the forest». Câu đúng «A photographer is taking pictures in the forest.» (Một nhiếp ảnh gia đang chụp ảnh trong rừng) khớp tất cả các ý. Các câu còn lại: «A photographer is painting a picture in the forest.» sai Làm gì («painting a picture», ảnh là «taking pictures»); «A photographer is recording a video in the city.» sai Làm gì («recording a video», ảnh là «taking pictures») và sai Ở đâu («in the city», ảnh là «in the forest»); «A tourist is looking at pictures in the forest.» sai Ai («A tourist», ảnh là «A photographer») và sai Làm gì («looking at pictures», ảnh là «taking pictures»).",
           "image_query": "photographer taking pictures in forest",
           "image_path": "images/writing_part1/tang5/w1_t5_e22.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=photographer%20taking%20pictures%20in%20forest"
@@ -759,7 +759,7 @@
           "correct_answers": [
             "D"
           ],
-          "explanation": "Đáp án đúng là: A farmer is harvesting rice in the field.\nDịch nghĩa: Một nông dân đang thu hoạch lúa trên cánh đồng.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A farmer»; Làm gì: «harvesting rice»; Ở đâu: «in the field». Câu đúng «A farmer is harvesting rice in the field.» (Một nông dân đang thu hoạch lúa trên cánh đồng) khớp tất cả các ý. Các câu còn lại: «A farmer is planting corn in the field.» sai Làm gì («planting corn», ảnh là «harvesting rice»); «A worker is watering plants in the greenhouse.» sai Ai («A worker», ảnh là «A farmer») và sai Làm gì («watering plants», ảnh là «harvesting rice») và sai Ở đâu («in the greenhouse», ảnh là «in the field»); «A farmer is driving a tractor on the road.» sai Làm gì («driving a tractor», ảnh là «harvesting rice») và sai Ở đâu («on the road», ảnh là «in the field»).",
           "image_query": "farmer harvesting rice in field",
           "image_path": "images/writing_part1/tang5/w1_t5_e23.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=farmer%20harvesting%20rice%20in%20field"
@@ -792,7 +792,7 @@
           "correct_answers": [
             "A"
           ],
-          "explanation": "Đáp án đúng là: An athlete is running on the track.\nDịch nghĩa: Một vận động viên đang chạy trên đường đua.",
+          "explanation": "Tách ảnh thành các ý — Ai: «An athlete»; Làm gì: «running»; Ở đâu: «on the track». Câu đúng «An athlete is running on the track.» (Một vận động viên đang chạy trên đường đua) khớp tất cả các ý. Các câu còn lại: «A coach is running on the grass.» sai Ai («A coach», ảnh là «An athlete») và sai Ở đâu («on the grass», ảnh là «on the track»); «An athlete is jumping over a hurdle on the track.» sai Làm gì («jumping over a hurdle», ảnh là «running»); «An athlete is resting on the bench.» sai Làm gì («resting», ảnh là «running») và sai Ở đâu («on the bench», ảnh là «on the track»).",
           "image_query": "athlete running on track",
           "image_path": "images/writing_part1/tang5/w1_t5_e24.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=athlete%20running%20on%20track"
@@ -825,7 +825,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Đáp án đúng là: A family is camping near the lake.\nDịch nghĩa: Một gia đình đang cắm trại gần hồ.",
+          "explanation": "Tách ảnh thành các ý — Ai: «A family»; Làm gì: «camping»; Ở đâu: «near the lake». Câu đúng «A family is camping near the lake.» (Một gia đình đang cắm trại gần hồ) khớp tất cả các ý. Các câu còn lại: «A group of friends is swimming in the lake.» sai Ai («A group of friends», ảnh là «A family») và sai Làm gì («swimming», ảnh là «camping»); «A family is having a picnic in the park.» sai Làm gì («having a picnic», ảnh là «camping») và sai Ở đâu («in the park», ảnh là «near the lake»); «A family is hiking in the mountains.» sai Làm gì («hiking», ảnh là «camping») và sai Ở đâu («in the mountains», ảnh là «near the lake»).",
           "image_query": "family camping near lake",
           "image_path": "images/writing_part1/tang5/w1_t5_e25.jpg",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=family%20camping%20near%20lake"

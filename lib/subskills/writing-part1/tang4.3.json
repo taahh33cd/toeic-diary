@@ -18,7 +18,7 @@
             "path"
           ],
           "answer": "path",
-          "explanation": "Đáp án đúng là \"path\". Dựa vào bối cảnh: Một nhóm người tản bộ trên con đường mòn trong rừng.",
+          "explanation": "Chỗ trống đứng sau «forest» nên cần một danh từ — loại các từ chỉ hành động: read. Trong các từ còn lại, «path» (lối đi) là từ hợp nghĩa (ảnh: một nhóm người tản bộ trên con đường mòn trong rừng). bicycle (xe đạp), tree (cây), document (tài liệu), clerk (nhân viên) không hợp nghĩa.",
           "id": "w1_t4_e22",
           "image_path": "images/writing_part1/tang4/w1_t4_e22.jpg",
           "image_query": "people walking on forest path",
@@ -70,7 +70,7 @@
             "point"
           ],
           "answer": "ladder",
-          "explanation": "Đáp án đúng là \"ladder\". Dựa vào bối cảnh: Một người đàn ông đang bước lên những bậc thang của một chiếc thang nhôm.",
+          "explanation": "Chỗ trống đứng sau «metal» nên cần một danh từ — loại các từ chỉ hành động: ride, point, run. Trong các từ còn lại, «ladder» (cái thang) là từ hợp nghĩa (ảnh: một người đàn ông đang bước lên những bậc thang của một chiếc thang nhôm). stack (chồng đồ), box (hộp) không hợp nghĩa.",
           "id": "w1_t4_e10",
           "image_path": "images/writing_part1/tang4/w1_t4_e10.jpg",
           "image_query": "man climbing aluminum ladder",
@@ -122,7 +122,7 @@
             "walk"
           ],
           "answer": "clerk",
-          "explanation": "Đáp án đúng là \"clerk\". Dựa vào bối cảnh: Một nhân viên bán hàng nam mỉm cười thân thiện với khách.",
+          "explanation": "Chỗ trống đứng sau «male» nên cần một danh từ — loại các từ chỉ hành động: lift, walk, sit. Trong các từ còn lại, «clerk» (nhân viên) là từ hợp nghĩa (ảnh: một nhân viên bán hàng nam mỉm cười thân thiện với khách). copier (máy photocopy), stand (quầy, giá đỡ) không hợp nghĩa.",
           "id": "w1_t4_e15",
           "image_path": "images/writing_part1/tang4/w1_t4_e15.jpg",
           "image_query": "male sales clerk smiling",
@@ -174,7 +174,7 @@
             "hold"
           ],
           "answer": "box",
-          "explanation": "Đáp án đúng là \"box\". Dựa vào bối cảnh: Một người đàn ông mặc áo bảo hộ đang bê một thùng carton lớn.",
+          "explanation": "Chỗ trống đứng sau «heavy» nên cần một danh từ — loại các từ chỉ hành động: hold, carry. Trong các từ còn lại, «box» (hộp) là từ hợp nghĩa (ảnh: một người đàn ông mặc áo bảo hộ đang bê một thùng carton lớn). stack (chồng đồ), ladder (cái thang), menu (thực đơn) không hợp nghĩa.",
           "id": "w1_t4_e07",
           "image_path": "images/writing_part1/tang4/w1_t4_e07.jpg",
           "image_query": "worker carrying large cardboard box",
@@ -226,7 +226,7 @@
             "examine"
           ],
           "answer": "type",
-          "explanation": "Đáp án đúng là \"type\". Dựa vào bối cảnh: Một người đang đánh máy văn bản trên máy tính.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: tree. Trong các từ còn lại, «type» (gõ phím) là từ hợp nghĩa (ảnh: một người đang đánh máy văn bản trên máy tính). examine (xem xét kỹ), wear (mặc, đội), order (gọi món), carry (mang, vác) không hợp nghĩa.",
           "id": "w1_t4_e25",
           "image_path": "images/writing_part1/tang4/w1_t4_e25.jpg",
           "image_query": "person typing on computer keyboard",
@@ -278,7 +278,7 @@
             "carry"
           ],
           "answer": "helmet",
-          "explanation": "Đáp án đúng là \"helmet\". Dựa vào bối cảnh: Công nhân xây dựng đội mũ bảo hộ màu vàng trên đầu.",
+          "explanation": "Chỗ trống đứng sau «yellow» nên cần một danh từ — loại các từ chỉ hành động: carry, wait, walk. Trong các từ còn lại, «helmet» (mũ bảo hộ) là từ hợp nghĩa (ảnh: công nhân xây dựng đội mũ bảo hộ màu vàng trên đầu). box (hộp), order (đơn hàng) không hợp nghĩa.",
           "id": "w1_t4_e08",
           "image_path": "images/writing_part1/tang4/w1_t4_e08.jpg",
           "image_query": "construction worker wearing yellow helmet",
@@ -330,7 +330,7 @@
             "plant"
           ],
           "answer": "tree",
-          "explanation": "Đáp án đúng là \"tree\". Dựa vào bối cảnh: Hình ảnh một cái cây lớn, nhiều lá xanh trong công viên.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: wait. Trong các từ còn lại, «tree» (cây) là từ hợp nghĩa (ảnh: hình ảnh một cái cây lớn, nhiều lá xanh trong công viên). forklift (xe nâng), plant (cây trồng), keyboard (bàn phím), tool (dụng cụ) không hợp nghĩa.",
           "id": "w1_t4_e19",
           "image_path": "images/writing_part1/tang4/w1_t4_e19.jpg",
           "image_query": "large green tree in park",
@@ -382,7 +382,7 @@
             "serve"
           ],
           "answer": "menu",
-          "explanation": "Đáp án đúng là \"menu\". Dựa vào bối cảnh: Hai người ngồi ở nhà hàng đang xem thực đơn trên tay.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: walk, serve, sit. Trong các từ còn lại, «menu» (thực đơn) là từ hợp nghĩa (ảnh: hai người ngồi ở nhà hàng đang xem thực đơn trên tay). plant (cây trồng), counter (quầy) không hợp nghĩa.",
           "id": "w1_t4_e16",
           "image_path": "images/writing_part1/tang4/w1_t4_e16.jpg",
           "image_query": "two people reading restaurant menu",
@@ -434,7 +434,7 @@
             "run"
           ],
           "answer": "bag",
-          "explanation": "Đáp án đúng là \"bag\". Dựa vào bối cảnh: Một người phụ nữ mang theo một chiếc túi xách tay đi trên phố.",
+          "explanation": "Chỗ trống đứng sau «dark» nên cần một danh từ — loại các từ chỉ hành động: run, lift. Trong các từ còn lại, «bag» (túi) là từ hợp nghĩa (ảnh: một người phụ nữ mang theo một chiếc túi xách tay đi trên phố). copier (máy photocopy), water (nước) không hợp nghĩa. «hand» lặp lại ý đã có sẵn trong câu.",
           "id": "w1_t4_e17",
           "image_path": "images/writing_part1/tang4/w1_t4_e17.jpg",
           "image_query": "woman walking carrying black bag",
@@ -486,7 +486,7 @@
             "rest"
           ],
           "answer": "counter",
-          "explanation": "Đáp án đúng là \"counter\". Dựa vào bối cảnh: Nhân viên lễ tân đứng sau quầy tiếp đón khách.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: push. Trong các từ còn lại, «counter» (quầy) là từ hợp nghĩa (ảnh: nhân viên lễ tân đứng sau quầy tiếp đón khách). tree (cây), menu (thực đơn), rest (phần còn lại), path (lối đi) không hợp nghĩa.",
           "id": "w1_t4_e13",
           "image_path": "images/writing_part1/tang4/w1_t4_e13.jpg",
           "image_query": "receptionist standing behind counter",
@@ -538,7 +538,7 @@
             "copier"
           ],
           "answer": "monitor",
-          "explanation": "Đáp án đúng là \"monitor\". Dựa vào bối cảnh: Một người đàn ông ngồi ở bàn làm việc, nhìn chằm chằm vào màn hình máy tính.",
+          "explanation": "Chỗ trống đứng sau «large» nên cần một danh từ — loại các từ chỉ hành động: run, walk. Trong các từ còn lại, «monitor» (màn hình) là từ hợp nghĩa (ảnh: một người đàn ông ngồi ở bàn làm việc, nhìn chằm chằm vào màn hình máy tính). stand (quầy, giá đỡ), chair (ghế), copier (máy photocopy) không hợp nghĩa.",
           "id": "w1_t4_e01",
           "image_path": "images/writing_part1/tang4/w1_t4_e01.jpg",
           "image_query": "man looking at computer monitor desk",
@@ -590,7 +590,7 @@
             "sit"
           ],
           "answer": "desk",
-          "explanation": "Đáp án đúng là \"desk\". Dựa vào bối cảnh: Một người phụ nữ đang ngồi làm việc tại bàn của mình trong văn phòng.",
+          "explanation": "Chỗ trống đứng sau «The» nên cần một danh từ — loại các từ chỉ hành động: build, sit. Trong các từ còn lại, «desk» (bàn làm việc) là từ hợp nghĩa (ảnh: một người phụ nữ đang ngồi làm việc tại bàn của mình trong văn phòng). water (nước), helmet (mũ bảo hộ), money (tiền) không hợp nghĩa.",
           "id": "w1_t4_e04",
           "image_path": "images/writing_part1/tang4/w1_t4_e04.jpg",
           "image_query": "woman sitting at office desk",
@@ -642,7 +642,7 @@
             "grass"
           ],
           "answer": "money",
-          "explanation": "Đáp án đúng là \"money\". Dựa vào bối cảnh: Khách hàng đưa tiền mặt cho người bán hàng.",
+          "explanation": "Chỗ trống đứng sau «The» nên cần một danh từ — loại các từ chỉ hành động: sit, walk. Trong các từ còn lại, «money» (tiền) là từ hợp nghĩa (ảnh: khách hàng đưa tiền mặt cho người bán hàng). box (hộp), stack (chồng đồ), grass (cỏ) không hợp nghĩa.",
           "id": "w1_t4_e18",
           "image_path": "images/writing_part1/tang4/w1_t4_e18.jpg",
           "image_query": "customer handing money to cashier",
@@ -694,7 +694,7 @@
             "stand"
           ],
           "answer": "copier",
-          "explanation": "Đáp án đúng là \"copier\". Dựa vào bối cảnh: Một người đàn ông đang đứng cạnh và thao tác với máy photocopy.",
+          "explanation": "Chỗ trống đứng sau «office» nên cần một danh từ — loại các từ chỉ hành động: wear. Trong các từ còn lại, «copier» (máy photocopy) là từ hợp nghĩa (ảnh: một người đàn ông đang đứng cạnh và thao tác với máy photocopy). document (tài liệu), stand (quầy, giá đỡ), path (lối đi), tree (cây) không hợp nghĩa.",
           "id": "w1_t4_e06",
           "image_path": "images/writing_part1/tang4/w1_t4_e06.jpg",
           "image_query": "man using office copier machine",
@@ -746,7 +746,7 @@
             "walk"
           ],
           "answer": "grass",
-          "explanation": "Đáp án đúng là \"grass\". Dựa vào bối cảnh: Một gia đình đang tổ chức dã ngoại, ngồi trên thảm cỏ xanh.",
+          "explanation": "Chỗ trống đứng sau «soft» nên cần một danh từ — loại các từ chỉ hành động: push, walk. Trong các từ còn lại, «grass» (cỏ) là từ hợp nghĩa (ảnh: một gia đình đang tổ chức dã ngoại, ngồi trên thảm cỏ xanh). menu (thực đơn), ladder (cái thang), bench (ghế băng) không hợp nghĩa.",
           "id": "w1_t4_e23",
           "image_path": "images/writing_part1/tang4/w1_t4_e23.jpg",
           "image_query": "family picnicking on green grass",
@@ -798,7 +798,7 @@
             "brick"
           ],
           "answer": "brick",
-          "explanation": "Đáp án đúng là \"brick\". Dựa vào bối cảnh: Công nhân xây dựng đang xếp gạch thành một bức tường.",
+          "explanation": "Chỗ trống đứng sau «single» nên cần một danh từ — loại các từ chỉ hành động: carry, wait, walk. Trong các từ còn lại, «brick» (gạch) là từ hợp nghĩa (ảnh: công nhân xây dựng đang xếp gạch thành một bức tường). order (đơn hàng), monitor (màn hình) không hợp nghĩa.",
           "id": "w1_t4_e11",
           "image_path": "images/writing_part1/tang4/w1_t4_e11.jpg",
           "image_query": "construction worker building brick wall",
@@ -850,7 +850,7 @@
             "tree"
           ],
           "answer": "keyboard",
-          "explanation": "Đáp án đúng là \"keyboard\". Dựa vào bối cảnh: Bàn tay của một người đang gõ trên bàn phím máy tính.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: type, point. Trong các từ còn lại, «keyboard» (bàn phím) là từ hợp nghĩa (ảnh: bàn tay của một người đang gõ trên bàn phím máy tính). tree (cây), sky (bầu trời), grass (cỏ) không hợp nghĩa.",
           "id": "w1_t4_e03",
           "image_path": "images/writing_part1/tang4/w1_t4_e03.jpg",
           "image_query": "hands typing on computer keyboard",
@@ -902,7 +902,7 @@
             "desk"
           ],
           "answer": "customer",
-          "explanation": "Đáp án đúng là \"customer\". Dựa vào bối cảnh: Một người phụ nữ đưa tiền cho nhân viên thu ngân.",
+          "explanation": "Chỗ trống đứng sau «happy» nên cần một danh từ — loại các từ chỉ hành động: read. Trong các từ còn lại, «customer» (khách hàng) là từ hợp nghĩa (ảnh: một người phụ nữ đưa tiền cho nhân viên thu ngân). bicycle (xe đạp), menu (thực đơn), desk (bàn làm việc), order (đơn hàng) không hợp nghĩa.",
           "id": "w1_t4_e14",
           "image_path": "images/writing_part1/tang4/w1_t4_e14.jpg",
           "image_query": "customer paying cashier at counter",
@@ -954,7 +954,7 @@
             "lift"
           ],
           "answer": "tool",
-          "explanation": "Đáp án đúng là \"tool\". Dựa vào bối cảnh: Thợ mộc đang cầm một dụng cụ cầm tay (như búa hoặc cờ lê).",
+          "explanation": "Chỗ trống đứng sau «hand» nên cần một danh từ — loại các từ chỉ hành động: ride, lift, push. Trong các từ còn lại, «tool» (dụng cụ) là từ hợp nghĩa (ảnh: thợ mộc đang cầm một dụng cụ cầm tay (như búa hoặc cờ lê)). helmet (mũ bảo hộ), tree (cây) không hợp nghĩa.",
           "id": "w1_t4_e09",
           "image_path": "images/writing_part1/tang4/w1_t4_e09.jpg",
           "image_query": "carpenter holding hand tool",
@@ -1006,7 +1006,7 @@
             "stack"
           ],
           "answer": "forklift",
-          "explanation": "Đáp án đúng là \"forklift\". Dựa vào bối cảnh: Một người đàn ông đang điều khiển xe nâng hàng trong kho.",
+          "explanation": "Chỗ trống đứng sau «yellow» nên cần một danh từ. Trong các từ còn lại, «forklift» (xe nâng) là từ hợp nghĩa (ảnh: một người đàn ông đang điều khiển xe nâng hàng trong kho). chair (ghế), bench (ghế băng), monitor (màn hình), rest (phần còn lại), stack (chồng đồ) không hợp nghĩa.",
           "id": "w1_t4_e12",
           "image_path": "images/writing_part1/tang4/w1_t4_e12.jpg",
           "image_query": "man driving forklift in warehouse",
@@ -1058,7 +1058,7 @@
             "document"
           ],
           "answer": "document",
-          "explanation": "Đáp án đúng là \"document\". Dựa vào bối cảnh: Hai người phụ nữ đang cùng xem một tập giấy tờ trên tay.",
+          "explanation": "Chỗ trống đứng sau «paper» nên cần một danh từ — loại các từ chỉ hành động: wait, push. Trong các từ còn lại, «document» (tài liệu) là từ hợp nghĩa (ảnh: hai người phụ nữ đang cùng xem một tập giấy tờ trên tay). water (nước), stand (quầy, giá đỡ), hand (bàn tay) không hợp nghĩa.",
           "id": "w1_t4_e02",
           "image_path": "images/writing_part1/tang4/w1_t4_e02.jpg",
           "image_query": "two women reading document together",
@@ -1110,7 +1110,7 @@
             "menu"
           ],
           "answer": "sky",
-          "explanation": "Đáp án đúng là \"sky\". Dựa vào bối cảnh: Khung cảnh bầu trời xanh ngắt không gợn mây.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: push. Trong các từ còn lại, «sky» (bầu trời) là từ hợp nghĩa (ảnh: khung cảnh bầu trời xanh ngắt không gợn mây). menu (thực đơn), customer (khách hàng), bag (túi), hand (bàn tay) không hợp nghĩa.",
           "id": "w1_t4_e24",
           "image_path": "images/writing_part1/tang4/w1_t4_e24.jpg",
           "image_query": "clear blue sky no clouds",
@@ -1162,7 +1162,7 @@
             "walk"
           ],
           "answer": "chair",
-          "explanation": "Đáp án đúng là \"chair\". Dựa vào bối cảnh: Một chiếc ghế không có người ngồi trong phòng họp.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: carry, type, pay, walk. Trong các từ còn lại, «chair» (ghế) là từ hợp nghĩa (ảnh: một chiếc ghế không có người ngồi trong phòng họp). helmet (mũ bảo hộ) không hợp nghĩa.",
           "id": "w1_t4_e05",
           "image_path": "images/writing_part1/tang4/w1_t4_e05.jpg",
           "image_query": "empty chair in meeting room",
@@ -1214,7 +1214,7 @@
             "wait"
           ],
           "answer": "bicycle",
-          "explanation": "Đáp án đúng là \"bicycle\". Dựa vào bối cảnh: Một bé gái đang đạp xe đạp trên đường nhỏ.",
+          "explanation": "Chỗ trống đứng sau «her» nên cần một danh từ — loại các từ chỉ hành động: wait, build, lift. Trong các từ còn lại, «bicycle» (xe đạp) là từ hợp nghĩa (ảnh: một bé gái đang đạp xe đạp trên đường nhỏ). box (hộp), stack (chồng đồ) không hợp nghĩa.",
           "id": "w1_t4_e21",
           "image_path": "images/writing_part1/tang4/w1_t4_e21.jpg",
           "image_query": "little girl riding bicycle",
@@ -1266,7 +1266,7 @@
             "helmet"
           ],
           "answer": "bench",
-          "explanation": "Đáp án đúng là \"bench\". Dựa vào bối cảnh: Một đôi bạn trẻ đang ngồi trò chuyện trên ghế đá công viên.",
+          "explanation": "Chỗ trống đứng sau «park» nên cần một danh từ — loại các từ chỉ hành động: hold. Trong các từ còn lại, «bench» (ghế băng) là từ hợp nghĩa (ảnh: một đôi bạn trẻ đang ngồi trò chuyện trên ghế đá công viên). copier (máy photocopy), path (lối đi), hand (bàn tay), helmet (mũ bảo hộ) không hợp nghĩa.",
           "id": "w1_t4_e20",
           "image_path": "images/writing_part1/tang4/w1_t4_e20.jpg",
           "image_query": "couple sitting on park bench",
@@ -1323,7 +1323,7 @@
             "path"
           ],
           "answer": "read",
-          "explanation": "Đáp án đúng là \"read\". Dựa vào bối cảnh: Người đàn ông ngồi trên sô-pha, mắt nhìn vào cuốn tạp chí đang mở.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: helmet, desk, path, ladder. Trong các từ còn lại, «read» (đọc) là từ hợp nghĩa (ảnh: người đàn ông ngồi trên sô-pha, mắt nhìn vào cuốn tạp chí đang mở). serve (phục vụ, bưng ra) không hợp nghĩa.",
           "id": "w1_t4_e26",
           "image_path": "images/writing_part1/tang4/w1_t4_e26.jpg",
           "image_query": "man reading magazine in waiting room",
@@ -1375,7 +1375,7 @@
             "tool"
           ],
           "answer": "stand",
-          "explanation": "Đáp án đúng là \"stand\". Dựa vào bối cảnh: Hành khách đứng dọc theo sân ga, nhìn về phía đường tàu.",
+          "explanation": "Chỗ trống đứng sau «passengers» nên cần một danh từ — loại các từ chỉ hành động: carry, wait. Trong các từ còn lại, «stand» (quầy, giá đỡ) là từ hợp nghĩa (ảnh: hành khách đứng dọc theo sân ga, nhìn về phía đường tàu). grass (cỏ), helmet (mũ bảo hộ), tool (dụng cụ) không hợp nghĩa.",
           "id": "w1_t4_e40",
           "image_path": "images/writing_part1/tang4/w1_t4_e40.jpg",
           "image_query": "passengers standing at train station",
@@ -1427,7 +1427,7 @@
             "counter"
           ],
           "answer": "serve",
-          "explanation": "Đáp án đúng là \"serve\". Dựa vào bối cảnh: Nhân viên nhà hàng bưng khay đồ uống đặt lên bàn cho khách.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: counter, tree. Trong các từ còn lại, «serve» (phục vụ, bưng ra) là từ hợp nghĩa (ảnh: nhân viên nhà hàng bưng khay đồ uống đặt lên bàn cho khách). sit (ngồi), wear (mặc, đội), plant (trồng) không hợp nghĩa.",
           "id": "w1_t4_e39",
           "image_path": "images/writing_part1/tang4/w1_t4_e39.jpg",
           "image_query": "waiter serving drinks to customers",
@@ -1479,7 +1479,7 @@
             "walk"
           ],
           "answer": "hand",
-          "explanation": "Đáp án đúng là \"hand\". Dựa vào bối cảnh: Nhân viên bưu điện đưa hộp hàng cho một người phụ nữ tại cửa nhà.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: box. Trong các từ còn lại, «hand» (trao, đưa) là từ hợp nghĩa (ảnh: nhân viên bưu điện đưa hộp hàng cho một người phụ nữ tại cửa nhà). run (chạy), push (đẩy), serve (phục vụ, bưng ra), walk (đi bộ) không hợp nghĩa.",
           "id": "w1_t4_e42",
           "image_path": "images/writing_part1/tang4/w1_t4_e42.jpg",
           "image_query": "delivery man handing package to woman",
@@ -1531,7 +1531,7 @@
             "stand"
           ],
           "answer": "wear",
-          "explanation": "Đáp án đúng là \"wear\". Dựa vào bối cảnh: Một nhóm người đi dạo phố, ai cũng mặc áo khoác dày.",
+          "explanation": "Chỗ trống đứng ngay sau chủ ngữ «The pedestrians» nên cần động từ chính (hiện tại đơn). Trong các từ còn lại, «wear» (mặc, đội) là từ hợp nghĩa (ảnh: một nhóm người đi dạo phố, ai cũng mặc áo khoác dày). serve (phục vụ, bưng ra), stand (đứng), examine (xem xét kỹ), point (chỉ tay), water (tưới nước) không hợp nghĩa.",
           "id": "w1_t4_e34",
           "image_path": "images/writing_part1/tang4/w1_t4_e34.jpg",
           "image_query": "group of people wearing winter coats",
@@ -1583,7 +1583,7 @@
             "water"
           ],
           "answer": "order",
-          "explanation": "Đáp án đúng là \"order\". Dựa vào bối cảnh: Hai người khách đang chỉ tay vào thực đơn và nói chuyện với bồi bàn.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: desk, money, chair. Trong các từ còn lại, «order» (gọi món) là từ hợp nghĩa (ảnh: hai người khách đang chỉ tay vào thực đơn và nói chuyện với bồi bàn). water (tưới nước), lift (nâng, nhấc) không hợp nghĩa.",
           "id": "w1_t4_e38",
           "image_path": "images/writing_part1/tang4/w1_t4_e38.jpg",
           "image_query": "couple ordering dessert from waiter",
@@ -1635,7 +1635,7 @@
             "bicycle"
           ],
           "answer": "ride",
-          "explanation": "Đáp án đúng là \"ride\". Dựa vào bối cảnh: Những người tập thể dục đang đạp xe trên con đường ven hồ.",
+          "explanation": "Chỗ trống đứng ngay sau chủ ngữ «Many locals» nên cần động từ chính (hiện tại đơn) — loại các danh từ: grass, tree, bicycle. Trong các từ còn lại, «ride» (đạp (xe), cưỡi) là từ hợp nghĩa (ảnh: những người tập thể dục đang đạp xe trên con đường ven hồ). build (xây), stack (xếp chồng) không hợp nghĩa.",
           "id": "w1_t4_e45",
           "image_path": "images/writing_part1/tang4/w1_t4_e45.jpg",
           "image_query": "people riding bicycles near lake",
@@ -1687,7 +1687,7 @@
             "bag"
           ],
           "answer": "push",
-          "explanation": "Đáp án đúng là \"push\". Dựa vào bối cảnh: Khách hàng đang đẩy xe đựng đầy hàng hóa trong siêu thị.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: bag, keyboard, ladder. Trong các từ còn lại, «push» (đẩy) là từ hợp nghĩa (ảnh: khách hàng đang đẩy xe đựng đầy hàng hóa trong siêu thị). water (tưới nước), examine (xem xét kỹ) không hợp nghĩa.",
           "id": "w1_t4_e35",
           "image_path": "images/writing_part1/tang4/w1_t4_e35.jpg",
           "image_query": "customer pushing shopping cart in supermarket",
@@ -1739,7 +1739,7 @@
             "wear"
           ],
           "answer": "walk",
-          "explanation": "Đáp án đúng là \"walk\". Dựa vào bối cảnh: Một cặp đôi đi bộ trên bãi cát, cạnh mép nước biển.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: counter, keyboard. Trong các từ còn lại, «walk» (đi bộ) là từ hợp nghĩa (ảnh: một cặp đôi đi bộ trên bãi cát, cạnh mép nước biển). wear (mặc, đội), order (gọi món), ride (đạp (xe), cưỡi) không hợp nghĩa.",
           "id": "w1_t4_e43",
           "image_path": "images/writing_part1/tang4/w1_t4_e43.jpg",
           "image_query": "couple walking on sandy beach",
@@ -1791,7 +1791,7 @@
             "stack"
           ],
           "answer": "document",
-          "explanation": "Đáp án đúng là \"document\". Dựa vào bối cảnh: Một người đang xếp các tệp tài liệu vào trong tủ kéo.",
+          "explanation": "Chỗ trống đứng sau «official» nên cần một danh từ — loại các từ chỉ hành động: examine, run. Trong các từ còn lại, «document» (tài liệu) là từ hợp nghĩa (ảnh: một người đang xếp các tệp tài liệu vào trong tủ kéo). stack (chồng đồ), stand (quầy, giá đỡ), money (tiền) không hợp nghĩa.",
           "id": "w1_t4_e49",
           "image_path": "images/writing_part1/tang4/w1_t4_e49.jpg",
           "image_query": "person putting documents in file cabinet",
@@ -1843,7 +1843,7 @@
             "lift"
           ],
           "answer": "monitor",
-          "explanation": "Đáp án đúng là \"monitor\". Dựa vào bối cảnh: Nhóm người đang tập trung nhìn vào một màn hình TV lớn treo trên tường.",
+          "explanation": "Chỗ trống đứng sau «wide» nên cần một danh từ — loại các từ chỉ hành động: wear, lift. Trong các từ còn lại, «monitor» (màn hình) là từ hợp nghĩa (ảnh: nhóm người đang tập trung nhìn vào một màn hình TV lớn treo trên tường). customer (khách hàng), order (đơn hàng), helmet (mũ bảo hộ) không hợp nghĩa.",
           "id": "w1_t4_e50",
           "image_path": "images/writing_part1/tang4/w1_t4_e50.jpg",
           "image_query": "group of people looking at large tv monitor",
@@ -1895,7 +1895,7 @@
             "ride"
           ],
           "answer": "water",
-          "explanation": "Đáp án đúng là \"water\". Dựa vào bối cảnh: Một người lớn tuổi dùng vòi phun nước tưới cho khu vườn rau xanh.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: path, counter, document, customer. Trong các từ còn lại, «water» (tưới nước) là từ hợp nghĩa (ảnh: một người lớn tuổi dùng vòi phun nước tưới cho khu vườn rau xanh). ride (đạp (xe), cưỡi) không hợp nghĩa.",
           "id": "w1_t4_e48",
           "image_path": "images/writing_part1/tang4/w1_t4_e48.jpg",
           "image_query": "old man watering vegetable garden",
@@ -1947,7 +1947,7 @@
             "bicycle"
           ],
           "answer": "stack",
-          "explanation": "Đáp án đúng là \"stack\". Dựa vào bối cảnh: Nhiều chiếc ghế nhựa được xếp chồng cao gọn gàng trong góc phòng.",
+          "explanation": "Chỗ trống đứng sau «They» nên cần một danh từ — loại các từ chỉ hành động: hold, sit, read. Trong các từ còn lại, «stack» (chồng đồ) là từ hợp nghĩa (ảnh: nhiều chiếc ghế nhựa được xếp chồng cao gọn gàng trong góc phòng). bicycle (xe đạp), tool (dụng cụ) không hợp nghĩa.",
           "id": "w1_t4_e33",
           "image_path": "images/writing_part1/tang4/w1_t4_e33.jpg",
           "image_query": "plastic chairs stacked in corner",
@@ -1999,7 +1999,7 @@
             "carry"
           ],
           "answer": "carry",
-          "explanation": "Đáp án đúng là \"carry\". Dựa vào bối cảnh: Một người đàn ông vác một chiếc túi du lịch lớn trên vai.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: ladder, keyboard, clerk. Trong các từ còn lại, «carry» (mang, vác) là từ hợp nghĩa (ảnh: một người đàn ông vác một chiếc túi du lịch lớn trên vai). hold (cầm), type (gõ phím) không hợp nghĩa.",
           "id": "w1_t4_e32",
           "image_path": "images/writing_part1/tang4/w1_t4_e32.jpg",
           "image_query": "man carrying large travel bag on shoulder",
@@ -2051,7 +2051,7 @@
             "read"
           ],
           "answer": "rest",
-          "explanation": "Đáp án đúng là \"rest\". Dựa vào bối cảnh: Nhóm bạn đang ngả lưng thư giãn dưới một gốc cây lớn.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: path, keyboard. Trong các từ còn lại, «rest» (nghỉ ngơi) là từ hợp nghĩa (ảnh: nhóm bạn đang ngả lưng thư giãn dưới một gốc cây lớn). read (đọc), push (đẩy), stand (đứng) không hợp nghĩa.",
           "id": "w1_t4_e47",
           "image_path": "images/writing_part1/tang4/w1_t4_e47.jpg",
           "image_query": "friends resting under large tree",
@@ -2103,7 +2103,7 @@
             "chair"
           ],
           "answer": "pay",
-          "explanation": "Đáp án đúng là \"pay\". Dựa vào bối cảnh: Một người đàn ông đưa thẻ tín dụng cho bồi bàn sau bữa ăn.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: bicycle, chair, box. Trong các từ còn lại, «pay» (trả tiền) là từ hợp nghĩa (ảnh: một người đàn ông đưa thẻ tín dụng cho bồi bàn sau bữa ăn). point (chỉ tay), wear (mặc, đội) không hợp nghĩa.",
           "id": "w1_t4_e37",
           "image_path": "images/writing_part1/tang4/w1_t4_e37.jpg",
           "image_query": "man paying with credit card at restaurant",
@@ -2155,7 +2155,7 @@
             "brick"
           ],
           "answer": "examine",
-          "explanation": "Đáp án đúng là \"examine\". Dựa vào bối cảnh: Bác sĩ giơ tấm phim X-quang lên trước ánh sáng để xem xét.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: menu, document, bench, brick. Trong các từ còn lại, «examine» (xem xét kỹ) là từ hợp nghĩa (ảnh: bác sĩ giơ tấm phim X-quang lên trước ánh sáng để xem xét). point (chỉ tay) không hợp nghĩa.",
           "id": "w1_t4_e27",
           "image_path": "images/writing_part1/tang4/w1_t4_e27.jpg",
           "image_query": "doctor examining x-ray film",
@@ -2207,7 +2207,7 @@
             "lift"
           ],
           "answer": "lift",
-          "explanation": "Đáp án đúng là \"lift\". Dựa vào bối cảnh: Một nhân viên giao hàng đang cúi xuống nhấc thùng carton lên.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: bag, brick, copier. Trong các từ còn lại, «lift» (nâng, nhấc) là từ hợp nghĩa (ảnh: một nhân viên giao hàng đang cúi xuống nhấc thùng carton lên). serve (phục vụ, bưng ra), wear (mặc, đội) không hợp nghĩa.",
           "id": "w1_t4_e31",
           "image_path": "images/writing_part1/tang4/w1_t4_e31.jpg",
           "image_query": "delivery man lifting heavy cardboard box",
@@ -2259,7 +2259,7 @@
             "ride"
           ],
           "answer": "point",
-          "explanation": "Đáp án đúng là \"point\". Dựa vào bối cảnh: Giáo viên dùng tay chỉ vào một quốc gia trên bản đồ thế giới.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: menu, clerk, path. Trong các từ còn lại, «point» (chỉ tay) là từ hợp nghĩa (ảnh: giáo viên dùng tay chỉ vào một quốc gia trên bản đồ thế giới). hand (trao, đưa), ride (đạp (xe), cưỡi) không hợp nghĩa.",
           "id": "w1_t4_e28",
           "image_path": "images/writing_part1/tang4/w1_t4_e28.jpg",
           "image_query": "teacher pointing at world map",
@@ -2311,7 +2311,7 @@
             "point"
           ],
           "answer": "run",
-          "explanation": "Đáp án đúng là \"run\". Dựa vào bối cảnh: Chú chó đang chạy nước rút đuổi theo quả bóng trên cỏ.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: chair, keyboard. Trong các từ còn lại, «run» (chạy) là từ hợp nghĩa (ảnh: chú chó đang chạy nước rút đuổi theo quả bóng trên cỏ). wear (mặc, đội), point (chỉ tay), read (đọc) không hợp nghĩa.",
           "id": "w1_t4_e44",
           "image_path": "images/writing_part1/tang4/w1_t4_e44.jpg",
           "image_query": "dog running on green grass",
@@ -2363,7 +2363,7 @@
             "clerk"
           ],
           "answer": "wait",
-          "explanation": "Đáp án đúng là \"wait\". Dựa vào bối cảnh: Một cô gái đứng cạnh biển báo điểm dừng xe buýt, thỉnh thoảng nhìn đồng hồ.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: clerk, sky. Trong các từ còn lại, «wait» (chờ) là từ hợp nghĩa (ảnh: một cô gái đứng cạnh biển báo điểm dừng xe buýt, thỉnh thoảng nhìn đồng hồ). serve (phục vụ, bưng ra), hand (trao, đưa), water (tưới nước) không hợp nghĩa.",
           "id": "w1_t4_e41",
           "image_path": "images/writing_part1/tang4/w1_t4_e41.jpg",
           "image_query": "girl waiting at bus stop",
@@ -2415,7 +2415,7 @@
             "bicycle"
           ],
           "answer": "plant",
-          "explanation": "Đáp án đúng là \"plant\". Dựa vào bối cảnh: Một người đang dùng xẻng nhỏ đào đất và đặt cây hoa vào chậu.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: document, bicycle. Trong các từ còn lại, «plant» (trồng) là từ hợp nghĩa (ảnh: một người đang dùng xẻng nhỏ đào đất và đặt cây hoa vào chậu). build (xây), read (đọc), water (tưới nước) không hợp nghĩa.",
           "id": "w1_t4_e46",
           "image_path": "images/writing_part1/tang4/w1_t4_e46.jpg",
           "image_query": "gardener planting flowers in pot",
@@ -2467,7 +2467,7 @@
             "hold"
           ],
           "answer": "hold",
-          "explanation": "Đáp án đúng là \"hold\". Dựa vào bối cảnh: Một nam thanh niên đứng nói chuyện, tay phải cầm ly cà phê giấy.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: ladder, copier, menu. Trong các từ còn lại, «hold» (cầm) là từ hợp nghĩa (ảnh: một nam thanh niên đứng nói chuyện, tay phải cầm ly cà phê giấy). rest (nghỉ ngơi), wait (chờ) không hợp nghĩa.",
           "id": "w1_t4_e29",
           "image_path": "images/writing_part1/tang4/w1_t4_e29.jpg",
           "image_query": "man holding paper coffee cup",
@@ -2519,7 +2519,7 @@
             "bicycle"
           ],
           "answer": "build",
-          "explanation": "Đáp án đúng là \"build\". Dựa vào bối cảnh: Những người thợ xây đang làm việc tại công trường một ngôi nhà đang thi công.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: bicycle, customer, menu. Trong các từ còn lại, «build» (xây) là từ hợp nghĩa (ảnh: những người thợ xây đang làm việc tại công trường một ngôi nhà đang thi công). push (đẩy), carry (mang, vác) không hợp nghĩa.",
           "id": "w1_t4_e36",
           "image_path": "images/writing_part1/tang4/w1_t4_e36.jpg",
           "image_query": "construction workers building new house",
@@ -2571,7 +2571,7 @@
             "money"
           ],
           "answer": "sit",
-          "explanation": "Đáp án đúng là \"sit\". Dựa vào bối cảnh: Nhóm 4 người đang ngồi làm việc quanh một chiếc bàn tròn nhỏ.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: keyboard, bicycle, money. Trong các từ còn lại, «sit» (ngồi) là từ hợp nghĩa (ảnh: nhóm 4 người đang ngồi làm việc quanh một chiếc bàn tròn nhỏ). plant (trồng), carry (mang, vác) không hợp nghĩa.",
           "id": "w1_t4_e30",
           "image_path": "images/writing_part1/tang4/w1_t4_e30.jpg",
           "image_query": "four people sitting around round table",
@@ -2628,7 +2628,7 @@
             "tree"
           ],
           "answer": "tree",
-          "explanation": "Đáp án đúng là \"tree\". Dựa vào bối cảnh: Một cái cây lớn với những chiếc lá vàng đang rơi lả tả xuống sân gạch.",
+          "explanation": "Chỗ trống đứng sau «old» nên cần một danh từ. Trong các từ còn lại, «tree» (cây) là từ hợp nghĩa (ảnh: một cái cây lớn với những chiếc lá vàng đang rơi lả tả xuống sân gạch). ladder (cái thang), sky (bầu trời), bicycle (xe đạp), brick (gạch), money (tiền) không hợp nghĩa.",
           "id": "w1_t4_e67",
           "image_path": "images/writing_part1/tang4/w1_t4_e67.jpg",
           "image_query": "large tree with yellow leaves falling",
@@ -2680,7 +2680,7 @@
             "customer"
           ],
           "answer": "customer",
-          "explanation": "Đáp án đúng là \"customer\". Dựa vào bối cảnh: Một hàng dài người đang đứng đợi trước quầy thanh toán của siêu thị.",
+          "explanation": "Chỗ trống đứng sau «Each» nên cần một danh từ — loại các từ chỉ hành động: pay, serve, ride. Trong các từ còn lại, «customer» (khách hàng) là từ hợp nghĩa (ảnh: một hàng dài người đang đứng đợi trước quầy thanh toán của siêu thị). brick (gạch), stack (chồng đồ) không hợp nghĩa.",
           "id": "w1_t4_e62",
           "image_path": "images/writing_part1/tang4/w1_t4_e62.jpg",
           "image_query": "customers waiting in line at supermarket checkout",
@@ -2732,7 +2732,7 @@
             "examine"
           ],
           "answer": "examine",
-          "explanation": "Đáp án đúng là \"examine\". Dựa vào bối cảnh: Cán bộ hải quan đang mở một vali lớn và kiểm tra các vật dụng bên trong.",
+          "explanation": "Sau «must» cần động từ nguyên mẫu — loại các danh từ: tree, brick, path, helmet. Trong các từ còn lại, «examine» (xem xét kỹ) là từ hợp nghĩa (ảnh: cán bộ hải quan đang mở một vali lớn và kiểm tra các vật dụng bên trong). push (đẩy) không hợp nghĩa.",
           "id": "w1_t4_e75",
           "image_path": "images/writing_part1/tang4/w1_t4_e75.jpg",
           "image_query": "customs officer examining large suitcase",
@@ -2784,7 +2784,7 @@
             "stack"
           ],
           "answer": "clerk",
-          "explanation": "Đáp án đúng là \"clerk\". Dựa vào bối cảnh: Nhân viên cửa hàng đang dùng giấy màu và ruy băng để gói một hộp quà.",
+          "explanation": "Chỗ trống đứng sau «retail» nên cần một danh từ — loại các từ chỉ hành động: pay. Trong các từ còn lại, «clerk» (nhân viên) là từ hợp nghĩa (ảnh: nhân viên cửa hàng đang dùng giấy màu và ruy băng để gói một hộp quà). copier (máy photocopy), path (lối đi), stack (chồng đồ), ladder (cái thang) không hợp nghĩa.",
           "id": "w1_t4_e63",
           "image_path": "images/writing_part1/tang4/w1_t4_e63.jpg",
           "image_query": "clerk wrapping gift box with ribbon",
@@ -2836,7 +2836,7 @@
             "copier"
           ],
           "answer": "tool",
-          "explanation": "Đáp án đúng là \"tool\". Dựa vào bối cảnh: Người thợ máy đang lục lọi trong hộp đồ nghề bằng kim loại.",
+          "explanation": "Chỗ trống đứng sau «metal» nên cần một danh từ — loại các từ chỉ hành động: wait, type. Trong các từ còn lại, «tool» (dụng cụ) là từ hợp nghĩa (ảnh: người thợ máy đang lục lọi trong hộp đồ nghề bằng kim loại). path (lối đi), copier (máy photocopy), bicycle (xe đạp) không hợp nghĩa.",
           "id": "w1_t4_e57",
           "image_path": "images/writing_part1/tang4/w1_t4_e57.jpg",
           "image_query": "mechanic searching in metal tool box",
@@ -2888,7 +2888,7 @@
             "chair"
           ],
           "answer": "chair",
-          "explanation": "Đáp án đúng là \"chair\". Dựa vào bối cảnh: Người đàn ông mặc vest đang di chuyển một chiếc ghế xoay để ngồi xuống.",
+          "explanation": "Chỗ trống đứng sau «rolling» nên cần một danh từ — loại các từ chỉ hành động: lift, build, hold. Trong các từ còn lại, «chair» (ghế) là từ hợp nghĩa (ảnh: người đàn ông mặc vest đang di chuyển một chiếc ghế xoay để ngồi xuống). rest (phần còn lại), tree (cây) không hợp nghĩa.",
           "id": "w1_t4_e53",
           "image_path": "images/writing_part1/tang4/w1_t4_e53.jpg",
           "image_query": "man moving swivel chair in meeting room",
@@ -2940,7 +2940,7 @@
             "carry"
           ],
           "answer": "menu",
-          "explanation": "Đáp án đúng là \"menu\". Dựa vào bối cảnh: Tấm bảng đen nhỏ đặt trên bàn ghi dòng chữ Special Menu với các món mới.",
+          "explanation": "Chỗ trống đứng sau «chalkboard» nên cần một danh từ — loại các từ chỉ hành động: carry, walk. Trong các từ còn lại, «menu» (thực đơn) là từ hợp nghĩa (ảnh: tấm bảng đen nhỏ đặt trên bàn ghi dòng chữ Special Menu với các món mới). bag (túi), money (tiền), path (lối đi) không hợp nghĩa.",
           "id": "w1_t4_e64",
           "image_path": "images/writing_part1/tang4/w1_t4_e64.jpg",
           "image_query": "restaurant special menu on blackboard",
@@ -2992,7 +2992,7 @@
             "wait"
           ],
           "answer": "grass",
-          "explanation": "Đáp án đúng là \"grass\". Dựa vào bối cảnh: Một người đàn ông đang đẩy chiếc máy cắt cỏ màu đỏ trên bãi cỏ xanh mướt.",
+          "explanation": "Chỗ trống đứng sau «cut» nên cần một danh từ — loại các từ chỉ hành động: wait, point. Trong các từ còn lại, «grass» (cỏ) là từ hợp nghĩa (ảnh: một người đàn ông đang đẩy chiếc máy cắt cỏ màu đỏ trên bãi cỏ xanh mướt). stack (chồng đồ), counter (quầy), brick (gạch) không hợp nghĩa.",
           "id": "w1_t4_e71",
           "image_path": "images/writing_part1/tang4/w1_t4_e71.jpg",
           "image_query": "man pushing red lawnmower on green grass",
@@ -3044,7 +3044,7 @@
             "copier"
           ],
           "answer": "copier",
-          "explanation": "Đáp án đúng là \"copier\". Dựa vào bối cảnh: Một người đang mở nắp máy photocopy và dùng đèn pin soi vào trong.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: build, carry. Trong các từ còn lại, «copier» (máy photocopy) là từ hợp nghĩa (ảnh: một người đang mở nắp máy photocopy và dùng đèn pin soi vào trong). ladder (cái thang), path (lối đi), bag (túi) không hợp nghĩa.",
           "id": "w1_t4_e54",
           "image_path": "images/writing_part1/tang4/w1_t4_e54.jpg",
           "image_query": "technician checking inside copier machine",
@@ -3096,7 +3096,7 @@
             "ladder"
           ],
           "answer": "ladder",
-          "explanation": "Đáp án đúng là \"ladder\". Dựa vào bối cảnh: Một người thợ cầm cọ sơn đang vươn tay sơn trần nhà khi đứng trên thang.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: lift. Trong các từ còn lại, «ladder» (cái thang) là từ hợp nghĩa (ảnh: một người thợ cầm cọ sơn đang vươn tay sơn trần nhà khi đứng trên thang). copier (máy photocopy), forklift (xe nâng), tool (dụng cụ), brick (gạch) không hợp nghĩa.",
           "id": "w1_t4_e58",
           "image_path": "images/writing_part1/tang4/w1_t4_e58.jpg",
           "image_query": "painter standing on ladder painting ceiling",
@@ -3148,7 +3148,7 @@
             "clerk"
           ],
           "answer": "read",
-          "explanation": "Đáp án đúng là \"read\". Dựa vào bối cảnh: Giám đốc đang cầm bút bi dò theo từng dòng chữ trên trang giấy.",
+          "explanation": "Sau «to» cần động từ nguyên mẫu — loại các danh từ: customer, helmet, clerk, document, bag. Trong các từ còn lại, «read» (đọc) là từ hợp nghĩa (ảnh: giám đốc đang cầm bút bi dò theo từng dòng chữ trên trang giấy).",
           "id": "w1_t4_e74",
           "image_path": "images/writing_part1/tang4/w1_t4_e74.jpg",
           "image_query": "director reading long contract document",
@@ -3200,7 +3200,7 @@
             "grass"
           ],
           "answer": "box",
-          "explanation": "Đáp án đúng là \"box\". Dựa vào bối cảnh: Hàng chục thùng carton bọc nilon được đặt trên các tấm pallet gỗ trong kho.",
+          "explanation": "Chỗ trống đứng sau «cardboard» nên cần một danh từ — loại các từ chỉ hành động: walk, hold. Trong các từ còn lại, «box» (hộp) là từ hợp nghĩa (ảnh: hàng chục thùng carton bọc nilon được đặt trên các tấm pallet gỗ trong kho). grass (cỏ), bench (ghế băng), path (lối đi) không hợp nghĩa.",
           "id": "w1_t4_e55",
           "image_path": "images/writing_part1/tang4/w1_t4_e55.jpg",
           "image_query": "boxes stacked on wooden pallets in warehouse",
@@ -3252,7 +3252,7 @@
             "helmet"
           ],
           "answer": "brick",
-          "explanation": "Đáp án đúng là \"brick\". Dựa vào bối cảnh: Cận cảnh một bức tường rào đang xây dở với các viên gạch nung đỏ.",
+          "explanation": "Chỗ trống đứng sau «each» nên cần một danh từ — loại các từ chỉ hành động: run. Trong các từ còn lại, «brick» (gạch) là từ hợp nghĩa (ảnh: cận cảnh một bức tường rào đang xây dở với các viên gạch nung đỏ). copier (máy photocopy), path (lối đi), money (tiền), helmet (mũ bảo hộ) không hợp nghĩa.",
           "id": "w1_t4_e59",
           "image_path": "images/writing_part1/tang4/w1_t4_e59.jpg",
           "image_query": "brick wall construction",
@@ -3304,7 +3304,7 @@
             "forklift"
           ],
           "answer": "money",
-          "explanation": "Đáp án đúng là \"money\". Dựa vào bối cảnh: Một người đang đếm một xấp tiền giấy dày trên tay.",
+          "explanation": "Chỗ trống đứng sau «paper» nên cần một danh từ — loại các từ chỉ hành động: hold. Trong các từ còn lại, «money» (tiền) là từ hợp nghĩa (ảnh: một người đang đếm một xấp tiền giấy dày trên tay). sky (bầu trời), rest (phần còn lại), forklift (xe nâng), hand (bàn tay) không hợp nghĩa.",
           "id": "w1_t4_e66",
           "image_path": "images/writing_part1/tang4/w1_t4_e66.jpg",
           "image_query": "person counting thick stack of paper money",
@@ -3356,7 +3356,7 @@
             "copier"
           ],
           "answer": "path",
-          "explanation": "Đáp án đúng là \"path\". Dựa vào bối cảnh: Hai công nhân môi trường đang dùng chổi quét lá trên lối đi lát đá.",
+          "explanation": "Chỗ trống đứng sau «stone» nên cần một danh từ — loại các từ chỉ hành động: run, hold. Trong các từ còn lại, «path» (lối đi) là từ hợp nghĩa (ảnh: hai công nhân môi trường đang dùng chổi quét lá trên lối đi lát đá). ladder (cái thang), brick (gạch), copier (máy photocopy) không hợp nghĩa.",
           "id": "w1_t4_e70",
           "image_path": "images/writing_part1/tang4/w1_t4_e70.jpg",
           "image_query": "cleaners sweeping leaves on paved path",
@@ -3408,7 +3408,7 @@
             "water"
           ],
           "answer": "bench",
-          "explanation": "Đáp án đúng là \"bench\". Dựa vào bối cảnh: Băng ghế đá công viên mới được sơn lại trông rất bóng bẩy và sạch sẽ.",
+          "explanation": "Chỗ trống đứng sau «public» nên cần một danh từ — loại các từ chỉ hành động: run, push, serve. Trong các từ còn lại, «bench» (ghế băng) là từ hợp nghĩa (ảnh: băng ghế đá công viên mới được sơn lại trông rất bóng bẩy và sạch sẽ). water (nước), document (tài liệu) không hợp nghĩa.",
           "id": "w1_t4_e68",
           "image_path": "images/writing_part1/tang4/w1_t4_e68.jpg",
           "image_query": "newly painted green park bench",
@@ -3460,7 +3460,7 @@
             "clerk"
           ],
           "answer": "keyboard",
-          "explanation": "Đáp án đúng là \"keyboard\". Dựa vào bối cảnh: Người phụ nữ dùng khăn lau cẩn thận từng phím bấm trên bàn phím.",
+          "explanation": "Chỗ trống đứng sau «computer» nên cần một danh từ — loại các từ chỉ hành động: serve. Trong các từ còn lại, «keyboard» (bàn phím) là từ hợp nghĩa (ảnh: người phụ nữ dùng khăn lau cẩn thận từng phím bấm trên bàn phím). bench (ghế băng), document (tài liệu), clerk (nhân viên), rest (phần còn lại) không hợp nghĩa.",
           "id": "w1_t4_e52",
           "image_path": "images/writing_part1/tang4/w1_t4_e52.jpg",
           "image_query": "woman cleaning computer keyboard",
@@ -3512,7 +3512,7 @@
             "grass"
           ],
           "answer": "forklift",
-          "explanation": "Đáp án đúng là \"forklift\". Dựa vào bối cảnh: Một chiếc xe nâng đang nâng một pallet hàng lớn chạy qua lại trong nhà kho.",
+          "explanation": "Chỗ trống đứng sau «motorized» nên cần một danh từ — loại các từ chỉ hành động: examine, walk. Trong các từ còn lại, «forklift» (xe nâng) là từ hợp nghĩa (ảnh: một chiếc xe nâng đang nâng một pallet hàng lớn chạy qua lại trong nhà kho). bicycle (xe đạp), grass (cỏ), order (đơn hàng) không hợp nghĩa.",
           "id": "w1_t4_e60",
           "image_path": "images/writing_part1/tang4/w1_t4_e60.jpg",
           "image_query": "forklift moving pallet in warehouse",
@@ -3564,7 +3564,7 @@
             "bicycle"
           ],
           "answer": "counter",
-          "explanation": "Đáp án đúng là \"counter\". Dựa vào bối cảnh: Nhân viên cửa hàng tiện lợi đang vuốt phẳng các tờ tiền trong ngăn kéo tại quầy.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: build. Trong các từ còn lại, «counter» (quầy) là từ hợp nghĩa (ảnh: nhân viên cửa hàng tiện lợi đang vuốt phẳng các tờ tiền trong ngăn kéo tại quầy). desk (bàn làm việc), bicycle (xe đạp), tree (cây), path (lối đi) không hợp nghĩa.",
           "id": "w1_t4_e61",
           "image_path": "images/writing_part1/tang4/w1_t4_e61.jpg",
           "image_query": "cashier organizing money in register counter",
@@ -3616,7 +3616,7 @@
             "type"
           ],
           "answer": "type",
-          "explanation": "Đáp án đúng là \"type\". Dựa vào bối cảnh: Một người phụ nữ đang đeo tai nghe và đánh máy với tốc độ cao.",
+          "explanation": "Sau «can» cần động từ nguyên mẫu — loại các danh từ: bicycle, forklift, desk. Trong các từ còn lại, «type» (gõ phím) là từ hợp nghĩa (ảnh: một người phụ nữ đang đeo tai nghe và đánh máy với tốc độ cao). serve (phục vụ, bưng ra), sit (ngồi) không hợp nghĩa.",
           "id": "w1_t4_e73",
           "image_path": "images/writing_part1/tang4/w1_t4_e73.jpg",
           "image_query": "secretary typing fast with headphones",
@@ -3668,7 +3668,7 @@
             "type"
           ],
           "answer": "bicycle",
-          "explanation": "Đáp án đúng là \"bicycle\". Dựa vào bối cảnh: Chiếc xe đạp đua màu đỏ được dựng dựa vào một bức tường gạch cũ.",
+          "explanation": "Chỗ trống đứng sau «racing» nên cần một danh từ — loại các từ chỉ hành động: serve, wait, type. Trong các từ còn lại, «bicycle» (xe đạp) là từ hợp nghĩa (ảnh: chiếc xe đạp đua màu đỏ được dựng dựa vào một bức tường gạch cũ). monitor (màn hình), clerk (nhân viên) không hợp nghĩa.",
           "id": "w1_t4_e69",
           "image_path": "images/writing_part1/tang4/w1_t4_e69.jpg",
           "image_query": "red racing bicycle leaning against brick wall",
@@ -3720,7 +3720,7 @@
             "point"
           ],
           "answer": "bag",
-          "explanation": "Đáp án đúng là \"bag\". Dựa vào bối cảnh: Một người đang lục tìm thứ gì đó trong túi xách tay ở sân bay.",
+          "explanation": "Chỗ trống đứng sau «carry-on» nên cần một danh từ — loại các từ chỉ hành động: point, type, examine. Trong các từ còn lại, «bag» (túi) là từ hợp nghĩa (ảnh: một người đang lục tìm thứ gì đó trong túi xách tay ở sân bay). tool (dụng cụ), monitor (màn hình) không hợp nghĩa.",
           "id": "w1_t4_e65",
           "image_path": "images/writing_part1/tang4/w1_t4_e65.jpg",
           "image_query": "passenger searching in hand bag at airport",
@@ -3772,7 +3772,7 @@
             "brick"
           ],
           "answer": "helmet",
-          "explanation": "Đáp án đúng là \"helmet\". Dựa vào bối cảnh: Một nhóm công nhân đang cài quai mũ bảo hộ màu cam trước khi vào công trường.",
+          "explanation": "Chỗ trống đứng sau «safety» nên cần một danh từ — loại các từ chỉ hành động: sit, hold. Trong các từ còn lại, «helmet» (mũ bảo hộ) là từ hợp nghĩa (ảnh: một nhóm công nhân đang cài quai mũ bảo hộ màu cam trước khi vào công trường). bag (túi), clerk (nhân viên), brick (gạch) không hợp nghĩa.",
           "id": "w1_t4_e56",
           "image_path": "images/writing_part1/tang4/w1_t4_e56.jpg",
           "image_query": "workers wearing orange helmets at construction site",
@@ -3824,7 +3824,7 @@
             "hand"
           ],
           "answer": "desk",
-          "explanation": "Đáp án đúng là \"desk\". Dựa vào bối cảnh: Người thợ đang quỳ dưới sàn nhà, sửa ổ điện cạnh bàn làm việc.",
+          "explanation": "Chỗ trống đứng sau «the» nên cần một danh từ — loại các từ chỉ hành động: hold, ride, push. Trong các từ còn lại, «desk» (bàn làm việc) là từ hợp nghĩa (ảnh: người thợ đang quỳ dưới sàn nhà, sửa ổ điện cạnh bàn làm việc). hand (bàn tay), keyboard (bàn phím) không hợp nghĩa.",
           "id": "w1_t4_e51",
           "image_path": "images/writing_part1/tang4/w1_t4_e51.jpg",
           "image_query": "electrician repairing outlet under desk",
@@ -3876,7 +3876,7 @@
             "counter"
           ],
           "answer": "sky",
-          "explanation": "Đáp án đúng là \"sky\". Dựa vào bối cảnh: Bầu trời xám xịt với những đám mây đen vần vũ, báo hiệu sắp có mưa lớn.",
+          "explanation": "Chỗ trống đứng sau «darkening» nên cần một danh từ — loại các từ chỉ hành động: build, read. Trong các từ còn lại, «sky» (bầu trời) là từ hợp nghĩa (ảnh: bầu trời xám xịt với những đám mây đen vần vũ, báo hiệu sắp có mưa lớn). customer (khách hàng), counter (quầy), chair (ghế) không hợp nghĩa.",
           "id": "w1_t4_e72",
           "image_path": "images/writing_part1/tang4/w1_t4_e72.jpg",
           "image_query": "dark stormy clouds in sky",
