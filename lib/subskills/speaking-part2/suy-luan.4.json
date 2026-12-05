@@ -190,36 +190,6 @@
           "explanation": "Cầm bản đồ và nhìn quanh là dấu hiệu của việc có thể bị lạc hoặc tìm đường."
         },
         {
-          "id": "p2_s5_t4_e07",
-          "type": "multiple_choice",
-          "instruction": "Ảnh: Nhiều người đang xếp hàng. Chọn cảm nhận đúng.",
-          "image_path": "images/part2/s5/test4/p2_s5_t4_e07.jpg",
-          "image_query": "people waiting in line counter",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=people+waiting+in+line+counter",
-          "options": [
-            {
-              "id": "A",
-              "text": "They seem to be cooking."
-            },
-            {
-              "id": "B",
-              "text": "They seem to be running."
-            },
-            {
-              "id": "C",
-              "text": "They seem to be sleeping."
-            },
-            {
-              "id": "D",
-              "text": "They seem to be waiting."
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Xếp hàng thường có nghĩa là đang chờ đợi."
-        },
-        {
           "id": "p2_s5_t4_e08",
           "type": "multiple_choice",
           "instruction": "Ảnh: Một người nhìn màn hình máy tính chăm chú. Chọn cảm nhận đúng.",
@@ -1648,22 +1618,6 @@
           "explanation": "Khi đứng ở quầy, người đó có thể là nhân viên thu ngân hoặc khách."
         },
         {
-          "id": "p2_s5_t4_h09",
-          "type": "essay_typing",
-          "instruction": "Tình huống: Một người đang chỉ vào màn hình trong buổi họp. Viết 1 câu suy luận.",
-          "image_path": "images/part2/s5/test4/p2_s5_t4_h09.jpg",
-          "image_query": "person pointing at screen meeting",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=person+pointing+at+screen+meeting",
-          "content": "Write one sentence.",
-          "options": [],
-          "correct_answers": [
-            "He is probably explaining something."
-          ],
-          "sample_answer": "He is probably explaining something.",
-          "answer_criteria": "Câu dùng probably/might be và động từ liên quan đến thuyết trình, giải thích (explaining, presenting).",
-          "explanation": "Chỉ vào màn hình thường là hành động giải thích thông tin."
-        },
-        {
           "id": "p2_s5_t4_h10",
           "type": "essay_typing",
           "instruction": "Tình huống: Một người đang ngồi trong phòng chờ với vali. Viết 1 câu suy luận.",
@@ -1728,22 +1682,6 @@
           "explanation": "Có laptop ở quán cà phê là hình ảnh quen thuộc của việc làm việc tự do."
         },
         {
-          "id": "p2_s5_t4_h14",
-          "type": "essay_typing",
-          "instruction": "Tình huống: Hai người mặc áo blouse trắng trong phòng thí nghiệm. Viết 1 câu suy luận.",
-          "image_path": "images/part2/s5/test4/p2_s5_t4_h14.jpg",
-          "image_query": "scientists lab coats laboratory",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=scientists+lab+coats+laboratory",
-          "content": "Write one sentence.",
-          "options": [],
-          "correct_answers": [
-            "They might be scientists."
-          ],
-          "sample_answer": "They might be scientists.",
-          "answer_criteria": "Câu dự đoán vai trò hợp lý (scientists, researchers, doctors).",
-          "explanation": "Áo blouse trắng và bối cảnh phòng thí nghiệm gợi ý rõ về nhà khoa học."
-        },
-        {
           "id": "p2_s5_t4_h15",
           "type": "essay_typing",
           "instruction": "Tình huống: Một nhóm người làm việc cùng nhau. Viết 1 câu diễn đạt \"Có vẻ như...\".",
@@ -1758,22 +1696,6 @@
           "sample_answer": "It seems like they are working together.",
           "answer_criteria": "Câu bắt đầu bằng It seems like hoặc They seem to be, liên quan đến làm việc nhóm.",
           "explanation": "Dùng It seems like + mệnh đề để nhận xét về một nhóm đang tương tác."
-        },
-        {
-          "id": "p2_s5_t4_h16",
-          "type": "essay_typing",
-          "instruction": "Tình huống: Một người đọc biển chỉ dẫn trong tòa nhà. Viết 1 câu suy luận.",
-          "image_path": "images/part2/s5/test4/p2_s5_t4_h16.jpg",
-          "image_query": "person reading direction sign building",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=person+reading+direction+sign+building",
-          "content": "Write one sentence.",
-          "options": [],
-          "correct_answers": [
-            "He might be looking for a room."
-          ],
-          "sample_answer": "He might be looking for a room.",
-          "answer_criteria": "Liên quan đến việc tìm kiếm thông tin, tìm đường hoặc tìm phòng.",
-          "explanation": "Đọc biển báo hướng dẫn thường là để tìm đường đi bên trong tòa nhà."
         },
         {
           "id": "p2_s5_t4_h17",
@@ -1854,22 +1776,6 @@
           "sample_answer": "It seems to be a lobby.",
           "answer_criteria": "Sử dụng It seems to be / It looks like + một địa điểm chung (lobby, hall, building).",
           "explanation": "Khi không chắc chắn về địa điểm, It seems to be là cấu trúc phỏng đoán an toàn."
-        },
-        {
-          "id": "p2_s5_t4_h22",
-          "type": "essay_typing",
-          "instruction": "Tình huống: Một người cầm micro trước nhiều người. Viết 1 câu suy luận.",
-          "image_path": "images/part2/s5/test4/p2_s5_t4_h22.jpg",
-          "image_query": "person holding microphone audience",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=person+holding+microphone+audience",
-          "content": "Write one sentence.",
-          "options": [],
-          "correct_answers": [
-            "She is probably speaking to an audience."
-          ],
-          "sample_answer": "She is probably speaking to an audience.",
-          "answer_criteria": "Chỉ ra việc phát biểu, nói chuyện trước đám đông (speaking, presenting).",
-          "explanation": "Cầm micro đối diện đám đông là hành động phát biểu hoặc thuyết trình."
         },
         {
           "id": "p2_s5_t4_h23",
