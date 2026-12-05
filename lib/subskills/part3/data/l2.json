@@ -1,6 +1,5 @@
 {
  "level": "l2",
- "band": "300-500",
  "title": "Bắt tín hiệu",
  "goal": "Phân biệt đủ 8 nhóm câu hỏi, đoán vị trí trong bộ 3 câu, và tập dự đoán nội dung từ câu mở đầu — kỹ năng bù cho 3 giây ít ỏi khi thi trên máy.",
  "passThreshold": 70,

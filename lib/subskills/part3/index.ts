@@ -7,6 +7,8 @@
 // Mọi dạng bài đều là trắc nghiệm, khác nhau ở phần hiển thị kèm theo
 // (audio / khối ngữ cảnh / transcript), nên chỉ cần một trình chạy chung.
 
+import { PART3_LEVEL_BANDS } from "@/lib/roadmap/catalog.meta";
+import { bandLabel } from "@/lib/subskills/registry";
 import l1 from "@/lib/subskills/part3/data/l1.json";
 import l2 from "@/lib/subskills/part3/data/l2.json";
 import l3 from "@/lib/subskills/part3/data/l3.json";
@@ -76,7 +78,11 @@ export type Part3Level = {
   drills: Drill[];
 };
 
-export const PART3_LEVELS = [l1, l2, l3, l4, l5] as unknown as Part3Level[];
+/** Dải điểm lấy từ catalog lộ trình — một nguồn cho cả trang luyện và planner. */
+export const PART3_LEVELS = ([l1, l2, l3, l4, l5] as unknown as Omit<Part3Level, "band">[]).map((l) => {
+  const [bandMin, bandMax] = PART3_LEVEL_BANDS[l.level];
+  return { ...l, band: bandLabel({ bandMin, bandMax }) };
+}) as Part3Level[];
 
 export function getPart3Level(level: string): Part3Level | undefined {
   return PART3_LEVELS.find((l) => l.level === level);

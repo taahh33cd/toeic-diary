@@ -5,6 +5,7 @@
   "scripts": {
     "postinstall": "prisma generate",
     "dev": "next dev",
+    "prebuild": "tsx scripts/subskills/check-registry.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

@@ -1,6 +1,5 @@
 {
  "level": "l4",
- "band": "700-900",
  "title": "Tốc độ & bẫy",
  "goal": "Hai nhóm câu khó nhất là hàm ý câu nói và nhìn bảng biểu — cả hai gần như không bao giờ rơi vào câu đầu (1.7% và 0.4%), nên biết trước là chúng chờ ở câu 2 và câu 3.",
  "passThreshold": 70,

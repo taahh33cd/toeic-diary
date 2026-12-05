@@ -67,6 +67,9 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 12. **Writing P1 lời giải** (500 câu trắc nghiệm): tầng 4 (điền từ) giải thích chỗ trống cần loại từ gì → loại từ sai loại →
     vì sao đáp án hợp ảnh; tầng 5 (chọn câu) tách Ai – Làm gì – Ở đâu và chỉ ý sai của từng câu nhiễu. Kèm sửa 52 câu tầng 4
     có đáp án «is + động từ nguyên mẫu» (vd «is ___» → «push») thành V-ing / V3.
+13. **Registry** `lib/subskills/registry.ts`: 18 subskill × 9 triệu chứng, nguồn của hub `/subskills` (giờ nhóm theo triệu chứng).
+    `npm run build` chạy `scripts/subskills/check-registry.ts` trước: fail nếu route chưa khai, href chết, hoặc catalog lệch dải.
+    Dải Part 3 hết lệch: nhãn cấp lấy từ `PART3_LEVEL_BANDS` của catalog (bỏ "100-300…900+" trong data).
 
 ## 3. Còn tồn, cần anh/chị quyết
 
@@ -75,7 +78,7 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 | 1 | **Part 2 Medium, bài 4 "Nghe và chọn" có nhiều đáp án đúng.** Ví dụ "Should we discuss the budget today or wait for the full report?" — cả 4 phương án đều trả lời được. Hỏng gần hết: Yes/No, câu hỏi đuôi, câu hỏi lựa chọn, When, Why; hỏng một phần: Where (#3,4,5,10,12), Which (#3,4,6,7,10,11,13), What (#2,7,9,11), How (#4,6,12), Who (#2). Khoảng 100/140 câu. Bộ Hard cùng dạng thì chuẩn ETS (phương án nhiễu lặp từ, sai loại câu hỏi). Bài Ghép Yes/No Medium #0 cũng có 2 đáp án đúng. | Cao | **Đã viết lại chữ** trên nhánh `claude/zen-cannon-zktf1p` (mục 2.7). Còn: chạy `node scripts/subskills/build-part2-audio.mjs` (cần `AZURE_SPEECH_KEY`), commit `part2-audio.json`, rồi mới đưa lên main — chưa có audio mới thì audio sẽ đọc phương án cũ. |
 | 3 | **Speaking P2 · Vị trí lặp 36%**: 5 bộ × 75 câu nhưng chỉ 240 câu khác nhau (bộ 2–5 phần lớn là bộ 1 thêm tiền tố «Chọn đáp án đúng nhất:»). Tương tự Miêu tả vật: 311/375. | Trung bình | Gom bộ như Speaking P1 (kèm chuyển tiến độ), hoặc viết thêm câu mới. |
 | 4 | Đáp án dài nhất còn cao ở Speaking P4 (52%) và Writing P1 (42%) — ngoài phạm vi đợt này. | Thấp | Sửa khi viết thêm câu; audit in tỉ lệ này cho từng khu. |
-| 7 | Dải điểm khai ở hai nơi lệch nhau (Part 3 L5: dữ liệu ghi "900+", catalog ghi 600–990). Catalog lộ trình chưa có Đặt câu nhanh, Part 7 dạng câu hỏi, Chunking nhánh Nói, và các subskill Speaking/Writing. | Trung bình | Phase 2: registry là nguồn duy nhất cho cả hub, dashboard và lộ trình. |
+| 7 | Catalog lộ trình chưa có Đặt câu nhanh, Part 7 dạng câu hỏi, Chunking nhánh Nói, Speaking/Writing subskill — planner chưa giao được các bài này (hub và dashboard thì đã có, qua registry). | Trung bình | Thêm khu vào `build-catalog` kèm nguồn chấm hoàn thành trong `evidence.ts`. |
 
 ## 4. Chạy lại
 
