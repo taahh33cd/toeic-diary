@@ -160,6 +160,7 @@ export async function replanWeek(
     weekStart,
     completed,
     used,
+    planCreatedOn: vnDateKey(plan.createdAt),
     monthCheckpoint: isMonthBoundary(months, weekStart, addDays(weekStart, 6)),
     adjustment: {
       bandBoost: adjustment.bandBoost,
@@ -331,6 +332,7 @@ export async function replanAfterTest(
     weekStart: vnDateKey(week.startDate),
     completed,
     used,
+    planCreatedOn: vnDateKey(plan.createdAt),
   });
 
   const rows = fresh.days
