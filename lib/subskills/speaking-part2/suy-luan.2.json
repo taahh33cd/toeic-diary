@@ -1455,36 +1455,6 @@
           "explanation": "Vali và phòng chờ gợi ý cô ấy đang chờ chuyến đi."
         },
         {
-          "id": "p2_s5_t2_m11",
-          "type": "multiple_choice",
-          "instruction": "Chọn câu có ngữ pháp đúng.",
-          "image_path": "images/part2/s5/test2/p2_s5_t2_m11.jpg",
-          "image_query": "people relaxed cafe",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=people+relaxed+cafe",
-          "options": [
-            {
-              "id": "A",
-              "text": "They seems relaxed."
-            },
-            {
-              "id": "B",
-              "text": "They seem relaxed."
-            },
-            {
-              "id": "C",
-              "text": "They seem a restaurant."
-            },
-            {
-              "id": "D",
-              "text": "They might relaxed."
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "They đi với seem, sau seem dùng tính từ relaxed."
-        },
-        {
           "id": "p2_s5_t2_m12",
           "type": "multiple_choice",
           "instruction": "Chọn câu chốt bài phù hợp cho ảnh siêu thị đông người.",

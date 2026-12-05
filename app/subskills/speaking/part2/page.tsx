@@ -78,7 +78,7 @@ export default async function SpeakingPart2Page() {
           Mô tả ảnh — 6 kỹ năng
         </h1>
         <p style={{ marginTop: "0.5rem", fontSize: FS.sm, color: "var(--text-secondary)", lineHeight: 1.6 }}>
-          5 kỹ năng ngữ pháp — mỗi kỹ năng 5 bộ test × 3 cấp độ (Easy → Medium → Hard), 25 câu/cấp.
+          5 kỹ năng ngữ pháp — mỗi kỹ năng 5 bộ test × 3 cấp độ (Easy → Medium → Hard), 20–25 câu/cấp.
           Riêng <b>Mô tả tranh theo 3 bước</b> luyện quy trình mô tả hoàn chỉnh trên 47 bức ảnh thật, có ghi âm.
         </p>
       </div>

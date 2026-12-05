@@ -177,18 +177,6 @@
           "explanation": "In/at a cafe."
         },
         {
-          "id": "p2_s1_t5_e2",
-          "type": "essay_typing",
-          "instruction": "Chợ ngoài trời.",
-          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Market",
-          "image_path": "images/part2/s1/market.jpg",
-          "content": "This picture was taken at an outdoor ______.",
-          "correct_answers": [
-            "market"
-          ],
-          "explanation": "Market."
-        },
-        {
           "id": "p2_s1_t5_e25",
           "type": "multiple_choice",
           "instruction": "Một căn phòng.",
@@ -746,35 +734,6 @@
           "explanation": "Pharmacy."
         },
         {
-          "id": "p2_s1_t5_m13",
-          "type": "multiple_choice",
-          "instruction": "Tiệm làm tóc.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Salon",
-          "image_path": "images/part2/s1/salon.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "hair salon"
-            },
-            {
-              "id": "B",
-              "text": "nail salon"
-            },
-            {
-              "id": "C",
-              "text": "massage salon"
-            },
-            {
-              "id": "D",
-              "text": "tanning salon"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Hair salon."
-        },
-        {
           "id": "p2_s1_t5_m23",
           "type": "multiple_choice",
           "instruction": "Quầy tiếp tân.",
@@ -804,35 +763,6 @@
           "explanation": "Reception desk."
         },
         {
-          "id": "p2_s1_t5_m22",
-          "type": "multiple_choice",
-          "instruction": "Trạm xăng.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Gas",
-          "image_path": "images/part2/s1/gas.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "police station"
-            },
-            {
-              "id": "B",
-              "text": "train station"
-            },
-            {
-              "id": "C",
-              "text": "gas station"
-            },
-            {
-              "id": "D",
-              "text": "fire station"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Gas station."
-        },
-        {
           "id": "p2_s1_t5_m21",
           "type": "essay_typing",
           "instruction": "Tiệm cơ khí.",
@@ -857,47 +787,6 @@
           ],
           "explanation": "Storage facility.",
           "content": "This is a storage ______."
-        },
-        {
-          "id": "p2_s1_t5_m11",
-          "type": "essay_typing",
-          "instruction": "Dòng sông.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=River",
-          "image_path": "images/part2/s1/river.jpg",
-          "correct_answers": [
-            "river"
-          ],
-          "explanation": "River.",
-          "content": "This is a picture of a ______."
-        },
-        {
-          "id": "p2_s1_t5_m17",
-          "type": "multiple_choice",
-          "instruction": "Phòng chờ.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Waiting",
-          "image_path": "images/part2/s1/waiting.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "sleeping room"
-            },
-            {
-              "id": "B",
-              "text": "playing room"
-            },
-            {
-              "id": "C",
-              "text": "working room"
-            },
-            {
-              "id": "D",
-              "text": "waiting room"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Waiting room."
         },
         {
           "id": "p2_s1_t5_m18",
@@ -929,77 +818,6 @@
           "explanation": "Patient's room."
         },
         {
-          "id": "p2_s1_t5_m15",
-          "type": "multiple_choice",
-          "instruction": "Trên nông trại.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Farmer",
-          "image_path": "images/part2/s1/farmer.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "in a city"
-            },
-            {
-              "id": "B",
-              "text": "on a farm"
-            },
-            {
-              "id": "C",
-              "text": "on a mountain"
-            },
-            {
-              "id": "D",
-              "text": "in a forest"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "On a farm."
-        },
-        {
-          "id": "p2_s1_t5_m20",
-          "type": "multiple_choice",
-          "instruction": "Hành lang.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Hallway",
-          "image_path": "images/part2/s1/hallway.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "bathroom"
-            },
-            {
-              "id": "B",
-              "text": "bedroom"
-            },
-            {
-              "id": "C",
-              "text": "corridor"
-            },
-            {
-              "id": "D",
-              "text": "kitchen"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Corridor."
-        },
-        {
-          "id": "p2_s1_t5_m6",
-          "type": "essay_typing",
-          "instruction": "Chủ thể chính.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Focus+Phrase",
-          "image_path": "images/part2/s1/focus_phrase.jpg",
-          "content": "The main ______ of the picture is...",
-          "correct_answers": [
-            "subject",
-            "focus"
-          ],
-          "explanation": "Subject / focus."
-        },
-        {
           "id": "p2_s1_t5_m8",
           "type": "essay_typing",
           "instruction": "Bên ngoài.",
@@ -1011,18 +829,6 @@
             "outdoors"
           ],
           "explanation": "Outside."
-        },
-        {
-          "id": "p2_s1_t5_m16",
-          "type": "essay_typing",
-          "instruction": "Bãi biển.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Beach",
-          "image_path": "images/part2/s1/beach.jpg",
-          "content": "This picture was taken on a ______.",
-          "correct_answers": [
-            "beach"
-          ],
-          "explanation": "Beach."
         },
         {
           "id": "p2_s1_t5_m4",
@@ -1052,64 +858,6 @@
             "site"
           ],
           "explanation": "Construction site."
-        },
-        {
-          "id": "p2_s1_t5_h12",
-          "type": "multiple_choice",
-          "instruction": "Sự kiện ngoài trời.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=Event",
-          "image_path": "images/part2/s1/event.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "virtual event"
-            },
-            {
-              "id": "B",
-              "text": "indoor event"
-            },
-            {
-              "id": "C",
-              "text": "online event"
-            },
-            {
-              "id": "D",
-              "text": "outdoor event"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Outdoor event."
-        },
-        {
-          "id": "p2_s1_t5_h5",
-          "type": "multiple_choice",
-          "instruction": "Dây chuyền lắp ráp.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=Assembly",
-          "image_path": "images/part2/s1/assembly.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "assembly line"
-            },
-            {
-              "id": "B",
-              "text": "finish line"
-            },
-            {
-              "id": "C",
-              "text": "start line"
-            },
-            {
-              "id": "D",
-              "text": "dead line"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Assembly line."
         },
         {
           "id": "p2_s1_t5_h19",
@@ -1209,35 +957,6 @@
           "explanation": "Walkway."
         },
         {
-          "id": "p2_s1_t5_h2",
-          "type": "multiple_choice",
-          "instruction": "Thanh bình.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=Peaceful",
-          "image_path": "images/part2/s1/peaceful.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "scary"
-            },
-            {
-              "id": "B",
-              "text": "stressful"
-            },
-            {
-              "id": "C",
-              "text": "dangerous"
-            },
-            {
-              "id": "D",
-              "text": "peaceful"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Peaceful."
-        },
-        {
           "id": "p2_s1_t5_h25",
           "type": "essay_typing",
           "instruction": "Quầy thanh toán.",
@@ -1248,35 +967,6 @@
           ],
           "explanation": "Checkout counter.",
           "content": "This is a ______ counter."
-        },
-        {
-          "id": "p2_s1_t5_h14",
-          "type": "multiple_choice",
-          "instruction": "Tụ tập.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=Gathered",
-          "image_path": "images/part2/s1/gathered.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "gathered"
-            },
-            {
-              "id": "B",
-              "text": "dispersed"
-            },
-            {
-              "id": "C",
-              "text": "spread"
-            },
-            {
-              "id": "D",
-              "text": "lost"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Gathered."
         },
         {
           "id": "p2_s1_t5_h13",
@@ -1347,35 +1037,6 @@
           "explanation": "University campus."
         },
         {
-          "id": "p2_s1_t5_h9",
-          "type": "multiple_choice",
-          "instruction": "Sảnh.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=Lobby",
-          "image_path": "images/part2/s1/lobby.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "basement"
-            },
-            {
-              "id": "B",
-              "text": "attic"
-            },
-            {
-              "id": "C",
-              "text": "lobby"
-            },
-            {
-              "id": "D",
-              "text": "roof"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Lobby."
-        },
-        {
           "id": "p2_s1_t5_h11",
           "type": "multiple_choice",
           "instruction": "Hội thảo.",
@@ -1432,18 +1093,6 @@
           "explanation": "Snowy day."
         },
         {
-          "id": "p2_s1_t5_h15",
-          "type": "essay_typing",
-          "instruction": "Khu dân cư.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=Residential",
-          "image_path": "images/part2/s1/residential.jpg",
-          "correct_answers": [
-            "residential"
-          ],
-          "explanation": "Residential area.",
-          "content": "This is a ______ area."
-        },
-        {
           "id": "p2_s1_t5_h20",
           "type": "essay_typing",
           "instruction": "Trên xe.",
@@ -1454,93 +1103,6 @@
             "on"
           ],
           "explanation": "On a bus."
-        },
-        {
-          "id": "p2_s1_t5_h6",
-          "type": "multiple_choice",
-          "instruction": "Vạch qua đường.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=Crosswalk",
-          "image_path": "images/part2/s1/crosswalk.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "pedestrian crossing"
-            },
-            {
-              "id": "B",
-              "text": "animal crossing"
-            },
-            {
-              "id": "C",
-              "text": "bicycle crossing"
-            },
-            {
-              "id": "D",
-              "text": "vehicle crossing"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Pedestrian crossing."
-        },
-        {
-          "id": "p2_s1_t5_h8",
-          "type": "multiple_choice",
-          "instruction": "Phòng chứa đồ.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=Storage",
-          "image_path": "images/part2/s1/storage.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "conference room"
-            },
-            {
-              "id": "B",
-              "text": "storage room"
-            },
-            {
-              "id": "C",
-              "text": "break room"
-            },
-            {
-              "id": "D",
-              "text": "restroom"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Storage room."
-        },
-        {
-          "id": "p2_s1_t5_h16",
-          "type": "multiple_choice",
-          "instruction": "Khu thương mại.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=Commercial",
-          "image_path": "images/part2/s1/commercial.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "desert area"
-            },
-            {
-              "id": "B",
-              "text": "rural area"
-            },
-            {
-              "id": "C",
-              "text": "commercial area"
-            },
-            {
-              "id": "D",
-              "text": "mountain area"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Commercial area."
         },
         {
           "id": "p2_s1_t5_h4",
