@@ -3,14 +3,172 @@
   "skill": {
     "id": "skill_4",
     "name": "Kỹ năng Trọng âm câu (Sentence Stress)",
-    "description": "75 bài tập tập trung vào việc xác định Từ Nội Dung (đọc to, rõ) và Từ Chức Năng (đọc lướt, nhỏ) trong câu."
+    "description": "70 bài tập tập trung vào việc xác định Từ Nội Dung (đọc to, rõ) và Từ Chức Năng (đọc lướt, nhỏ) trong câu."
   },
   "levels": [
     {
       "level": "Easy",
       "exercises": [
         {
-          "id": "s4_t6_e1",
+          "id": "trong-am-6-e01",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các TỪ NỘI DUNG.",
+          "content": "I like sweet tea.",
+          "tts_text": "I like sweet tea.",
+          "options": [],
+          "correct_answers": [
+            "like, sweet, tea",
+            "like,sweet,tea"
+          ],
+          "explanation": "like, sweet, tea."
+        },
+        {
+          "id": "trong-am-6-e02",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các TỪ NỘI DUNG.",
+          "content": "The dog is running.",
+          "tts_text": "The dog is running.",
+          "options": [],
+          "correct_answers": [
+            "dog, running",
+            "dog,running"
+          ],
+          "explanation": "dog, running."
+        },
+        {
+          "id": "trong-am-6-e03",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các TỪ CHỨC NĂNG (Bị đọc lướt).",
+          "content": "We need water.",
+          "tts_text": "We need water.",
+          "options": [],
+          "correct_answers": [
+            "We",
+            "we"
+          ],
+          "explanation": "We."
+        },
+        {
+          "id": "trong-am-6-e04",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các TỪ CHỨC NĂNG.",
+          "content": "He drives a black car.",
+          "tts_text": "He drives a black car.",
+          "options": [],
+          "correct_answers": [
+            "He, a",
+            "He,a",
+            "he, a"
+          ],
+          "explanation": "He, a."
+        },
+        {
+          "id": "trong-am-6-e05",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các TỪ CHỨC NĂNG.",
+          "content": "They play tennis.",
+          "tts_text": "They play tennis.",
+          "options": [],
+          "correct_answers": [
+            "They",
+            "they"
+          ],
+          "explanation": "They."
+        },
+        {
+          "id": "trong-am-6-e06",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các TỪ CHỨC NĂNG.",
+          "content": "I like sweet tea.",
+          "tts_text": "I like sweet tea.",
+          "options": [],
+          "correct_answers": [
+            "I",
+            "i"
+          ],
+          "explanation": "I."
+        },
+        {
+          "id": "trong-am-6-e07",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các TỪ CHỨC NĂNG.",
+          "content": "The dog is running.",
+          "tts_text": "The dog is running.",
+          "options": [],
+          "correct_answers": [
+            "The, is",
+            "The,is",
+            "the, is"
+          ],
+          "explanation": "The, is."
+        },
+        {
+          "id": "trong-am-6-e08",
+          "type": "essay_typing",
+          "instruction": "Nhấn mạnh các TỪ NỘI DUNG bằng cách VIẾT HOA TOÀN BỘ.",
+          "content": "We drink milk.",
+          "tts_text": "We drink milk.",
+          "options": [],
+          "correct_answers": [
+            "We DRINK MILK.",
+            "We DRINK MILK"
+          ],
+          "explanation": "drink, milk."
+        },
+        {
+          "id": "trong-am-6-e09",
+          "type": "essay_typing",
+          "instruction": "Nhấn mạnh các TỪ NỘI DUNG bằng cách VIẾT HOA TOÀN BỘ.",
+          "content": "Look at the sky.",
+          "tts_text": "Look at the sky.",
+          "options": [],
+          "correct_answers": [
+            "LOOK at the SKY.",
+            "LOOK at the SKY"
+          ],
+          "explanation": "Look, sky."
+        },
+        {
+          "id": "trong-am-6-e10",
+          "type": "essay_typing",
+          "instruction": "Nhấn mạnh các TỪ NỘI DUNG bằng cách VIẾT HOA TOÀN BỘ.",
+          "content": "It is hot outside.",
+          "tts_text": "It is hot outside.",
+          "options": [],
+          "correct_answers": [
+            "It is HOT OUTSIDE.",
+            "It is HOT OUTSIDE"
+          ],
+          "explanation": "hot, outside."
+        },
+        {
+          "id": "trong-am-6-e11",
+          "type": "essay_typing",
+          "instruction": "Nhấn mạnh các TỪ NỘI DUNG bằng cách VIẾT HOA TOÀN BỘ.",
+          "content": "He walks fast.",
+          "tts_text": "He walks fast.",
+          "options": [],
+          "correct_answers": [
+            "He WALKS FAST.",
+            "He WALKS FAST"
+          ],
+          "explanation": "walks, fast."
+        },
+        {
+          "id": "trong-am-6-e12",
+          "type": "essay_typing",
+          "instruction": "Nhấn mạnh các TỪ NỘI DUNG bằng cách VIẾT HOA TOÀN BỘ.",
+          "content": "I saw them today.",
+          "tts_text": "I saw them today.",
+          "options": [],
+          "correct_answers": [
+            "I SAW them TODAY.",
+            "I SAW them TODAY"
+          ],
+          "explanation": "saw, today."
+        },
+        {
+          "id": "trong-am-6-e13",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
           "tts_text": "",
@@ -38,7 +196,7 @@
           "explanation": "Trạng từ bổ nghĩa → nhấn."
         },
         {
-          "id": "s4_t6_e2",
+          "id": "trong-am-6-e14",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
           "tts_text": "",
@@ -66,7 +224,7 @@
           "explanation": "Danh từ mang nghĩa chính → nhấn."
         },
         {
-          "id": "s4_t6_e3",
+          "id": "trong-am-6-e15",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
           "tts_text": "",
@@ -94,7 +252,7 @@
           "explanation": "Trợ động từ (khẳng định) thường đọc lướt."
         },
         {
-          "id": "s4_t6_e4",
+          "id": "trong-am-6-e16",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
           "tts_text": "",
@@ -122,7 +280,7 @@
           "explanation": "Giới từ là từ chức năng, đọc lướt."
         },
         {
-          "id": "s4_t6_e5",
+          "id": "trong-am-6-e17",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
           "tts_text": "",
@@ -150,7 +308,7 @@
           "explanation": "Mạo từ là từ chức năng, đọc lướt."
         },
         {
-          "id": "s4_t6_e6",
+          "id": "trong-am-6-e18",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
           "tts_text": "",
@@ -178,7 +336,7 @@
           "explanation": "Tính từ miêu tả → nhấn."
         },
         {
-          "id": "s4_t6_e7",
+          "id": "trong-am-6-e19",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
           "tts_text": "",
@@ -206,7 +364,7 @@
           "explanation": "Động từ chính mang nghĩa → nhấn."
         },
         {
-          "id": "s4_t6_e8",
+          "id": "trong-am-6-e20",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
           "tts_text": "",
@@ -234,7 +392,7 @@
           "explanation": "Đại từ nhân xưng là từ chức năng, thường đọc lướt."
         },
         {
-          "id": "s4_t6_e9",
+          "id": "trong-am-6-e21",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
           "tts_text": "",
@@ -262,7 +420,7 @@
           "explanation": "Phủ định LUÔN được nhấn để làm rõ nghĩa."
         },
         {
-          "id": "s4_t6_e10",
+          "id": "trong-am-6-e22",
           "type": "multiple_choice",
           "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
           "tts_text": "",
@@ -288,426 +446,6 @@
             "B"
           ],
           "explanation": "Liên từ chỉ nối câu, đọc lướt."
-        },
-        {
-          "id": "s4_t6_e11",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Trạng từ (Adverb)"
-            },
-            {
-              "id": "B",
-              "text": "Liên từ (but)"
-            },
-            {
-              "id": "C",
-              "text": "Mạo từ (the)"
-            },
-            {
-              "id": "D",
-              "text": "Giới từ (at)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Trạng từ bổ nghĩa → nhấn."
-        },
-        {
-          "id": "s4_t6_e12",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Danh từ (Noun)"
-            },
-            {
-              "id": "B",
-              "text": "Mạo từ (the)"
-            },
-            {
-              "id": "C",
-              "text": "Đại từ (it)"
-            },
-            {
-              "id": "D",
-              "text": "Giới từ (in)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Danh từ mang nghĩa chính → nhấn."
-        },
-        {
-          "id": "s4_t6_e13",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Danh từ"
-            },
-            {
-              "id": "B",
-              "text": "Trợ động từ (do, does, is)"
-            },
-            {
-              "id": "C",
-              "text": "Tính từ"
-            },
-            {
-              "id": "D",
-              "text": "Động từ chính"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Trợ động từ (khẳng định) thường đọc lướt."
-        },
-        {
-          "id": "s4_t6_e14",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Động từ (Verb)"
-            },
-            {
-              "id": "B",
-              "text": "Trạng từ (Adverb)"
-            },
-            {
-              "id": "C",
-              "text": "Danh từ (Noun)"
-            },
-            {
-              "id": "D",
-              "text": "Giới từ (in, on, at...)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Giới từ là từ chức năng, đọc lướt."
-        },
-        {
-          "id": "s4_t6_e15",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Động từ"
-            },
-            {
-              "id": "B",
-              "text": "Mạo từ (a, an, the)"
-            },
-            {
-              "id": "C",
-              "text": "Danh từ"
-            },
-            {
-              "id": "D",
-              "text": "Tính từ"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Mạo từ là từ chức năng, đọc lướt."
-        },
-        {
-          "id": "s4_t6_e16",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Đại từ (he)"
-            },
-            {
-              "id": "B",
-              "text": "Tính từ (Adjective)"
-            },
-            {
-              "id": "C",
-              "text": "Mạo từ (a)"
-            },
-            {
-              "id": "D",
-              "text": "Giới từ (of)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Tính từ miêu tả → nhấn."
-        },
-        {
-          "id": "s4_t6_e17",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Liên từ (and)"
-            },
-            {
-              "id": "B",
-              "text": "Động từ chính (Main Verb)"
-            },
-            {
-              "id": "C",
-              "text": "Giới từ (on)"
-            },
-            {
-              "id": "D",
-              "text": "Trợ động từ (do)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Động từ chính mang nghĩa → nhấn."
-        },
-        {
-          "id": "s4_t6_e18",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Động từ chính (Main Verb)"
-            },
-            {
-              "id": "B",
-              "text": "Danh từ (Noun)"
-            },
-            {
-              "id": "C",
-              "text": "Tính từ (Adjective)"
-            },
-            {
-              "id": "D",
-              "text": "Đại từ nhân xưng (he, she, it...)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Đại từ nhân xưng là từ chức năng, thường đọc lướt."
-        },
-        {
-          "id": "s4_t6_e19",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Trợ động từ phủ định (don't, can't)"
-            },
-            {
-              "id": "B",
-              "text": "Mạo từ"
-            },
-            {
-              "id": "C",
-              "text": "Trợ động từ khẳng định (do)"
-            },
-            {
-              "id": "D",
-              "text": "Giới từ"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Phủ định LUÔN được nhấn để làm rõ nghĩa."
-        },
-        {
-          "id": "s4_t6_e20",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Trạng từ"
-            },
-            {
-              "id": "B",
-              "text": "Danh từ"
-            },
-            {
-              "id": "C",
-              "text": "Động từ chính"
-            },
-            {
-              "id": "D",
-              "text": "Liên từ (and, but, or)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Liên từ chỉ nối câu, đọc lướt."
-        },
-        {
-          "id": "s4_t6_e21",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Mạo từ (the)"
-            },
-            {
-              "id": "B",
-              "text": "Liên từ (but)"
-            },
-            {
-              "id": "C",
-              "text": "Trạng từ (Adverb)"
-            },
-            {
-              "id": "D",
-              "text": "Giới từ (at)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Trạng từ bổ nghĩa → nhấn."
-        },
-        {
-          "id": "s4_t6_e22",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây cần được ĐỌC NHẤN MẠNH?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Danh từ (Noun)"
-            },
-            {
-              "id": "B",
-              "text": "Giới từ (in)"
-            },
-            {
-              "id": "C",
-              "text": "Mạo từ (the)"
-            },
-            {
-              "id": "D",
-              "text": "Đại từ (it)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Danh từ mang nghĩa chính → nhấn."
-        },
-        {
-          "id": "s4_t6_e23",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Trợ động từ (do, does, is)"
-            },
-            {
-              "id": "B",
-              "text": "Tính từ"
-            },
-            {
-              "id": "C",
-              "text": "Danh từ"
-            },
-            {
-              "id": "D",
-              "text": "Động từ chính"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Trợ động từ (khẳng định) thường đọc lướt."
-        },
-        {
-          "id": "s4_t6_e24",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Giới từ (in, on, at...)"
-            },
-            {
-              "id": "B",
-              "text": "Trạng từ (Adverb)"
-            },
-            {
-              "id": "C",
-              "text": "Động từ (Verb)"
-            },
-            {
-              "id": "D",
-              "text": "Danh từ (Noun)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Giới từ là từ chức năng, đọc lướt."
-        },
-        {
-          "id": "s4_t6_e25",
-          "type": "multiple_choice",
-          "instruction": "Loại từ nào sau đây thường BỊ ĐỌC LƯỚT (nhỏ, nhanh)?",
-          "tts_text": "",
-          "options": [
-            {
-              "id": "A",
-              "text": "Tính từ"
-            },
-            {
-              "id": "B",
-              "text": "Danh từ"
-            },
-            {
-              "id": "C",
-              "text": "Động từ"
-            },
-            {
-              "id": "D",
-              "text": "Mạo từ (a, an, the)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Mạo từ là từ chức năng, đọc lướt."
         }
       ]
     },
@@ -715,35 +453,7 @@
       "level": "Medium",
       "exercises": [
         {
-          "id": "s4_t6_m1",
-          "type": "multiple_choice",
-          "instruction": "Trong câu 'The report is on the desk.', những từ nào CẦN NHẤN MẠNH?",
-          "tts_text": "The report is on the desk.",
-          "options": [
-            {
-              "id": "A",
-              "text": "report, desk"
-            },
-            {
-              "id": "B",
-              "text": "desk"
-            },
-            {
-              "id": "C",
-              "text": "report"
-            },
-            {
-              "id": "D",
-              "text": "report, the, desk"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Từ nội dung: report, desk. Các từ chức năng còn lại đọc lướt."
-        },
-        {
-          "id": "s4_t6_m2",
+          "id": "trong-am-6-m01",
           "type": "multiple_choice",
           "instruction": "Trong câu 'I will call you tomorrow.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "I will call you tomorrow.",
@@ -771,7 +481,7 @@
           "explanation": "Từ nội dung: call, tomorrow. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m3",
+          "id": "trong-am-6-m02",
           "type": "multiple_choice",
           "instruction": "Trong câu 'She doesn't like coffee.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "She doesn't like coffee.",
@@ -799,7 +509,7 @@
           "explanation": "Từ nội dung: doesn't, like, coffee. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m4",
+          "id": "trong-am-6-m03",
           "type": "multiple_choice",
           "instruction": "Trong câu 'We need more time.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "We need more time.",
@@ -827,7 +537,7 @@
           "explanation": "Từ nội dung: need, more, time. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m5",
+          "id": "trong-am-6-m04",
           "type": "multiple_choice",
           "instruction": "Trong câu 'The manager wants the report.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "The manager wants the report.",
@@ -855,7 +565,7 @@
           "explanation": "Từ nội dung: manager, wants, report. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m6",
+          "id": "trong-am-6-m05",
           "type": "multiple_choice",
           "instruction": "Trong câu 'They bought a new car.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "They bought a new car.",
@@ -883,7 +593,7 @@
           "explanation": "Từ nội dung: bought, new, car. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m7",
+          "id": "trong-am-6-m06",
           "type": "multiple_choice",
           "instruction": "Trong câu 'He works in the city.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "He works in the city.",
@@ -911,7 +621,7 @@
           "explanation": "Từ nội dung: works, city. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m8",
+          "id": "trong-am-6-m07",
           "type": "multiple_choice",
           "instruction": "Trong câu 'Please close the window.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "Please close the window.",
@@ -939,7 +649,7 @@
           "explanation": "Từ nội dung: Please, close, window. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m9",
+          "id": "trong-am-6-m08",
           "type": "multiple_choice",
           "instruction": "Trong câu 'The meeting starts at noon.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "The meeting starts at noon.",
@@ -967,7 +677,7 @@
           "explanation": "Từ nội dung: meeting, starts, noon. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m10",
+          "id": "trong-am-6-m09",
           "type": "multiple_choice",
           "instruction": "Trong câu 'I can't find my keys.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "I can't find my keys.",
@@ -995,7 +705,7 @@
           "explanation": "Từ nội dung: can't, find, keys. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m11",
+          "id": "trong-am-6-m10",
           "type": "multiple_choice",
           "instruction": "Trong câu 'The train arrives at six.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "The train arrives at six.",
@@ -1023,7 +733,7 @@
           "explanation": "Từ nội dung: train, arrives, six. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m12",
+          "id": "trong-am-6-m11",
           "type": "multiple_choice",
           "instruction": "Trong câu 'She teaches English well.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "She teaches English well.",
@@ -1051,7 +761,7 @@
           "explanation": "Từ nội dung: teaches, English, well. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m13",
+          "id": "trong-am-6-m12",
           "type": "multiple_choice",
           "instruction": "Trong câu 'We finished the project early.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "We finished the project early.",
@@ -1079,7 +789,7 @@
           "explanation": "Từ nội dung: finished, project, early. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m14",
+          "id": "trong-am-6-m13",
           "type": "multiple_choice",
           "instruction": "Trong câu 'The store sells fresh bread.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "The store sells fresh bread.",
@@ -1107,7 +817,7 @@
           "explanation": "Từ nội dung: store, sells, fresh, bread. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m15",
+          "id": "trong-am-6-m14",
           "type": "multiple_choice",
           "instruction": "Trong câu 'He never eats meat.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "He never eats meat.",
@@ -1135,7 +845,7 @@
           "explanation": "Từ nội dung: never, eats, meat. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m16",
+          "id": "trong-am-6-m15",
           "type": "multiple_choice",
           "instruction": "Trong câu 'They visited the museum.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "They visited the museum.",
@@ -1163,7 +873,7 @@
           "explanation": "Từ nội dung: visited, museum. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m17",
+          "id": "trong-am-6-m16",
           "type": "multiple_choice",
           "instruction": "Trong câu 'The children played outside.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "The children played outside.",
@@ -1191,7 +901,7 @@
           "explanation": "Từ nội dung: children, played, outside. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m18",
+          "id": "trong-am-6-m17",
           "type": "multiple_choice",
           "instruction": "Trong câu 'I bought some flowers.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "I bought some flowers.",
@@ -1219,7 +929,7 @@
           "explanation": "Từ nội dung: bought, some, flowers. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m19",
+          "id": "trong-am-6-m18",
           "type": "multiple_choice",
           "instruction": "Trong câu 'The doctor helped the patient.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "The doctor helped the patient.",
@@ -1247,7 +957,7 @@
           "explanation": "Từ nội dung: doctor, helped, patient. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m20",
+          "id": "trong-am-6-m19",
           "type": "multiple_choice",
           "instruction": "Trong câu 'We watched a good movie.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "We watched a good movie.",
@@ -1275,7 +985,7 @@
           "explanation": "Từ nội dung: watched, good, movie. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m21",
+          "id": "trong-am-6-m20",
           "type": "multiple_choice",
           "instruction": "Trong câu 'The company hired new staff.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "The company hired new staff.",
@@ -1303,7 +1013,7 @@
           "explanation": "Từ nội dung: company, hired, new, staff. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m22",
+          "id": "trong-am-6-m21",
           "type": "multiple_choice",
           "instruction": "Trong câu 'She wrote a long letter.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "She wrote a long letter.",
@@ -1331,7 +1041,7 @@
           "explanation": "Từ nội dung: wrote, long, letter. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m23",
+          "id": "trong-am-6-m22",
           "type": "multiple_choice",
           "instruction": "Trong câu 'The garden looks beautiful.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "The garden looks beautiful.",
@@ -1359,7 +1069,7 @@
           "explanation": "Từ nội dung: garden, looks, beautiful. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m24",
+          "id": "trong-am-6-m23",
           "type": "multiple_choice",
           "instruction": "Trong câu 'He fixed the broken chair.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "He fixed the broken chair.",
@@ -1387,7 +1097,7 @@
           "explanation": "Từ nội dung: fixed, broken, chair. Các từ chức năng còn lại đọc lướt."
         },
         {
-          "id": "s4_t6_m25",
+          "id": "trong-am-6-m24",
           "type": "multiple_choice",
           "instruction": "Trong câu 'They ordered pizza tonight.', những từ nào CẦN NHẤN MẠNH?",
           "tts_text": "They ordered pizza tonight.",
@@ -1420,35 +1130,7 @@
       "level": "Hard",
       "exercises": [
         {
-          "id": "s4_t6_h1",
-          "type": "multiple_choice",
-          "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
-          "tts_text": "The report is on the desk.",
-          "options": [
-            {
-              "id": "A",
-              "text": "the REPORT is on the DESK."
-            },
-            {
-              "id": "B",
-              "text": "THE REPORT IS ON THE DESK."
-            },
-            {
-              "id": "C",
-              "text": "THE report IS on THE desk."
-            },
-            {
-              "id": "D",
-              "text": "THE report IS ON THE desk."
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Nhấn các từ nội dung: report, desk."
-        },
-        {
-          "id": "s4_t6_h2",
+          "id": "trong-am-6-h01",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "I will call you tomorrow.",
@@ -1476,7 +1158,7 @@
           "explanation": "Nhấn các từ nội dung: call, tomorrow."
         },
         {
-          "id": "s4_t6_h3",
+          "id": "trong-am-6-h02",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "She doesn't like coffee.",
@@ -1504,7 +1186,7 @@
           "explanation": "Nhấn các từ nội dung: doesn't, like, coffee."
         },
         {
-          "id": "s4_t6_h4",
+          "id": "trong-am-6-h03",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "We need more time.",
@@ -1532,7 +1214,7 @@
           "explanation": "Nhấn các từ nội dung: need, more, time."
         },
         {
-          "id": "s4_t6_h5",
+          "id": "trong-am-6-h04",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "The manager wants the report.",
@@ -1560,7 +1242,7 @@
           "explanation": "Nhấn các từ nội dung: manager, wants, report."
         },
         {
-          "id": "s4_t6_h6",
+          "id": "trong-am-6-h05",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "They bought a new car.",
@@ -1588,7 +1270,7 @@
           "explanation": "Nhấn các từ nội dung: bought, new, car."
         },
         {
-          "id": "s4_t6_h7",
+          "id": "trong-am-6-h06",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "He works in the city.",
@@ -1616,7 +1298,7 @@
           "explanation": "Nhấn các từ nội dung: works, city."
         },
         {
-          "id": "s4_t6_h8",
+          "id": "trong-am-6-h07",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "Please close the window.",
@@ -1644,7 +1326,7 @@
           "explanation": "Nhấn các từ nội dung: Please, close, window."
         },
         {
-          "id": "s4_t6_h9",
+          "id": "trong-am-6-h08",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "The meeting starts at noon.",
@@ -1672,7 +1354,7 @@
           "explanation": "Nhấn các từ nội dung: meeting, starts, noon."
         },
         {
-          "id": "s4_t6_h10",
+          "id": "trong-am-6-h09",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "I can't find my keys.",
@@ -1700,7 +1382,7 @@
           "explanation": "Nhấn các từ nội dung: can't, find, keys."
         },
         {
-          "id": "s4_t6_h11",
+          "id": "trong-am-6-h10",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "The train arrives at six.",
@@ -1728,7 +1410,7 @@
           "explanation": "Nhấn các từ nội dung: train, arrives, six."
         },
         {
-          "id": "s4_t6_h12",
+          "id": "trong-am-6-h11",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "She teaches English well.",
@@ -1756,7 +1438,7 @@
           "explanation": "Nhấn các từ nội dung: teaches, English, well."
         },
         {
-          "id": "s4_t6_h13",
+          "id": "trong-am-6-h12",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "We finished the project early.",
@@ -1784,7 +1466,7 @@
           "explanation": "Nhấn các từ nội dung: finished, project, early."
         },
         {
-          "id": "s4_t6_h14",
+          "id": "trong-am-6-h13",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "The store sells fresh bread.",
@@ -1812,7 +1494,7 @@
           "explanation": "Nhấn các từ nội dung: store, sells, fresh, bread."
         },
         {
-          "id": "s4_t6_h15",
+          "id": "trong-am-6-h14",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "He never eats meat.",
@@ -1840,7 +1522,7 @@
           "explanation": "Nhấn các từ nội dung: never, eats, meat."
         },
         {
-          "id": "s4_t6_h16",
+          "id": "trong-am-6-h15",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "They visited the museum.",
@@ -1868,7 +1550,7 @@
           "explanation": "Nhấn các từ nội dung: visited, museum."
         },
         {
-          "id": "s4_t6_h17",
+          "id": "trong-am-6-h16",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "The children played outside.",
@@ -1896,7 +1578,7 @@
           "explanation": "Nhấn các từ nội dung: children, played, outside."
         },
         {
-          "id": "s4_t6_h18",
+          "id": "trong-am-6-h17",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "I bought some flowers.",
@@ -1924,7 +1606,7 @@
           "explanation": "Nhấn các từ nội dung: bought, some, flowers."
         },
         {
-          "id": "s4_t6_h19",
+          "id": "trong-am-6-h18",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "The doctor helped the patient.",
@@ -1952,7 +1634,7 @@
           "explanation": "Nhấn các từ nội dung: doctor, helped, patient."
         },
         {
-          "id": "s4_t6_h20",
+          "id": "trong-am-6-h19",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "We watched a good movie.",
@@ -1980,7 +1662,7 @@
           "explanation": "Nhấn các từ nội dung: watched, good, movie."
         },
         {
-          "id": "s4_t6_h21",
+          "id": "trong-am-6-h20",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "The company hired new staff.",
@@ -2008,7 +1690,7 @@
           "explanation": "Nhấn các từ nội dung: company, hired, new, staff."
         },
         {
-          "id": "s4_t6_h22",
+          "id": "trong-am-6-h21",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "She wrote a long letter.",
@@ -2036,7 +1718,7 @@
           "explanation": "Nhấn các từ nội dung: wrote, long, letter."
         },
         {
-          "id": "s4_t6_h23",
+          "id": "trong-am-6-h22",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "The garden looks beautiful.",
@@ -2064,7 +1746,7 @@
           "explanation": "Nhấn các từ nội dung: garden, looks, beautiful."
         },
         {
-          "id": "s4_t6_h24",
+          "id": "trong-am-6-h23",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "He fixed the broken chair.",
@@ -2092,7 +1774,7 @@
           "explanation": "Nhấn các từ nội dung: fixed, broken, chair."
         },
         {
-          "id": "s4_t6_h25",
+          "id": "trong-am-6-h24",
           "type": "multiple_choice",
           "instruction": "Câu nào có nhịp điệu ĐÚNG NHẤT? (Chữ IN HOA là từ được nhấn)",
           "tts_text": "They ordered pizza tonight.",

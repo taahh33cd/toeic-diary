@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import type { SpeakingTestData, SpeakingExercise } from "@/lib/subskills/speaking";
-import { checkMcqAnswer, checkEssayAnswer, PASS_THRESHOLD } from "@/lib/subskills/speaking";
+import { checkMcqAnswer, checkEssayAnswer, checkPauseAnswer, PASS_THRESHOLD } from "@/lib/subskills/speaking";
 import { RecordingPanel } from "@/components/subskills/speaking/RecordingPanel";
 import { fetchTtsBase64 } from "@/lib/tts";
 import { FS } from "@/lib/ui/scale";
@@ -13,7 +13,9 @@ import { FS } from "@/lib/ui/scale";
 
 type BestMap = Record<string, { score: number; passed: boolean }>;
 type DraftEntry = { idx: number; correctCount: number; diff: "easy" | "medium" | "hard" };
-type DraftsMap = Record<number, DraftEntry>; // keyed by testNum 1-5
+type DraftsMap = Record<number, DraftEntry>; // keyed by testNum
+/** v2: bộ đã gom lại (12/2026) — nháp cũ trỏ tới câu khác nên bỏ. */
+const DRAFT_KEY = (skillId: string, t: number) => `ss_sp2_${skillId}_${t}`;
 
 // ─────────────────────────────────────
 // TTS hook
@@ -141,6 +143,83 @@ function EssayPanel({
               <span style={{ fontSize: FS.xs, color: "var(--text-muted)", display: "block", marginBottom: 4 }}>ĐÁP ÁN CHẤP NHẬN</span>
               <strong style={{ color: "var(--text-primary)" }}>{exercise.correct_answers[0]}</strong>
             </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type PauseEx = Extract<SpeakingExercise, { type: "pause_marking" }>;
+
+/** Câu tách từ; bấm khoảng trống giữa hai từ để thêm/bỏ dấu ngắt. */
+function PausePanel({
+  exercise, marked, submitted, onToggle,
+}: {
+  exercise: PauseEx; marked: number[]; submitted: boolean; onToggle: (gap: number) => void;
+}) {
+  const words = exercise.content.split(/\s+/);
+  const req = new Set(exercise.pauses.required);
+  const opt = new Set(exercise.pauses.optional);
+  const set = new Set(marked);
+  const result = submitted ? checkPauseAnswer(exercise, marked) : null;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", rowGap: 10, padding: "14px 12px", borderRadius: 10, background: "var(--bg-secondary)", fontSize: FS.md, lineHeight: 1.4 }}>
+        {words.map((w, i) => {
+          const last = i === words.length - 1;
+          const on = set.has(i);
+          // trạng thái sau khi chấm
+          let mark = on ? "/" : "", color = "var(--accent-primary)", title = on ? "Bỏ dấu ngắt" : "Ngắt ở đây";
+          let border = on ? "var(--accent-primary)" : "transparent", bg = on ? "rgba(59,130,246,0.10)" : "transparent";
+          if (submitted) {
+            if (req.has(i)) {
+              mark = "/"; title = on ? "Đúng chỗ ngắt" : "Thiếu chỗ ngắt này";
+              color = on ? "rgb(34,197,94)" : "rgb(239,68,68)"; border = color; bg = on ? "rgba(34,197,94,0.10)" : "rgba(239,68,68,0.08)";
+            } else if (opt.has(i)) {
+              mark = on ? "/" : "(/)"; title = "Ngắt hay không đều được"; color = "var(--text-muted)"; border = "var(--border)"; bg = "transparent";
+            } else if (on) {
+              title = "Không nên ngắt ở đây"; color = "rgb(239,68,68)"; border = color; bg = "rgba(239,68,68,0.08)";
+            }
+          }
+          return (
+            <span key={i} style={{ display: "inline-flex", alignItems: "center" }}>
+              <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>{w}</span>
+              {!last && (
+                <button
+                  type="button"
+                  aria-label={`${title} — sau “${w}”`}
+                  title={title}
+                  disabled={submitted}
+                  onClick={() => onToggle(i)}
+                  style={{
+                    minWidth: 26, height: 30, margin: "0 3px", padding: "0 4px", borderRadius: 6,
+                    border: `1.5px ${submitted && req.has(i) && !on ? "dashed" : "solid"} ${border}`, background: bg,
+                    color, fontWeight: 800, fontSize: FS.md, cursor: submitted ? "default" : "pointer",
+                    textDecoration: submitted && on && !req.has(i) && !opt.has(i) ? "line-through" : "none",
+                  }}
+                >
+                  {mark || <span style={{ opacity: 0.25 }}>·</span>}
+                </button>
+              )}
+            </span>
+          );
+        })}
+      </div>
+      {!submitted && (
+        <p style={{ margin: 0, fontSize: FS.xs, color: "var(--text-muted)" }}>
+          Bấm dấu · giữa hai từ để đặt dấu ngắt (/). Câu ngắn có thể không cần ngắt chỗ nào — khi đó bấm Kiểm tra luôn.
+        </p>
+      )}
+      {result && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <ResultBadge correct={result.correct} />
+          {!result.correct && (
+            <span style={{ fontSize: FS.xs, color: "var(--text-muted)" }}>
+              {result.missed.length > 0 && `Thiếu ${result.missed.length} chỗ ngắt (khung đứt màu đỏ). `}
+              {result.wrong.length > 0 && `Ngắt sai ${result.wrong.length} chỗ (gạch đỏ). `}
+              Dấu (/) xám: ngắt hay không đều được.
+            </span>
           )}
         </div>
       )}
@@ -340,7 +419,7 @@ export default function SpeakingExerciseClient({
     const loaded: DraftsMap = {};
     for (let t = 1; t <= allTests.length; t++) {
       try {
-        const raw = localStorage.getItem(`ss_sp_${skillId}_${t}`);
+        const raw = localStorage.getItem(DRAFT_KEY(skillId, t));
         if (!raw) continue;
         const d = JSON.parse(raw) as unknown;
         if (d !== null && typeof d === "object") {
@@ -362,6 +441,7 @@ export default function SpeakingExerciseClient({
   const [disabledIds, setDisabled]= useState<string[]>([]);
   const [mcqSelected, setMcq]     = useState<string | null>(null);
   const [essayInput, setEssay]    = useState("");
+  const [pauseMarks, setPauses]   = useState<number[]>([]);
   const [correctCount, setCorrect]= useState(0);
   const [score, setScore]         = useState(0);
 
@@ -389,12 +469,12 @@ export default function SpeakingExerciseClient({
   // ── Draft helpers ─────────────────────────────────────────────────
   function saveDraft(currentIdx: number, currentCorrect: number, diff: "easy" | "medium" | "hard") {
     const entry: DraftEntry = { idx: currentIdx, correctCount: currentCorrect, diff };
-    try { localStorage.setItem(`ss_sp_${skillId}_${testNum}`, JSON.stringify(entry)); } catch {}
+    try { localStorage.setItem(DRAFT_KEY(skillId, testNum), JSON.stringify(entry)); } catch {}
     setDrafts(prev => ({ ...prev, [testNum]: entry }));
   }
 
   function clearDraft(num: number) {
-    try { localStorage.removeItem(`ss_sp_${skillId}_${num}`); } catch {}
+    try { localStorage.removeItem(DRAFT_KEY(skillId, num)); } catch {}
     setDrafts(prev => { const n = { ...prev }; delete n[num]; return n; });
   }
 
@@ -422,6 +502,7 @@ export default function SpeakingExerciseClient({
     setDisabled([]);
     setMcq(null);
     setEssay("");
+    setPauses([]);
   }
 
   // ── Scoring multiplier ────────────────────────────────────────────
@@ -460,6 +541,19 @@ export default function SpeakingExerciseClient({
           setSubmitted(true);
           saveProgress(correctCount);
         }
+      }
+    } else if (ex.type === "pause_marking") {
+      const { correct } = checkPauseAnswer(ex, pauseMarks);
+      if (correct) {
+        const newCorrect = correctCount + mult;
+        setCorrect(newCorrect);
+        setSubmitted(true);
+        saveProgress(newCorrect);
+      } else if (retryCount < MAX_RETRIES) {
+        setRetry((r) => r + 1); // giữ các dấu đã đặt để sửa
+      } else {
+        setSubmitted(true);
+        saveProgress(correctCount);
       }
     } else {
       if (!essayInput.trim()) return;
@@ -521,7 +615,8 @@ export default function SpeakingExerciseClient({
   // ── Can submit? ───────────────────────────────────────────────────
   const canCheck = !submitted && ex && (
     (ex.type === "multiple_choice" && mcqSelected !== null) ||
-    (ex.type === "essay_typing"    && essayInput.trim().length > 0)
+    (ex.type === "essay_typing"    && essayInput.trim().length > 0) ||
+    ex.type === "pause_marking"
   );
 
   // ─────────────────────────────────────
@@ -568,6 +663,7 @@ export default function SpeakingExerciseClient({
   const progressPct  = ((idx + 1) / total) * 100;
   const isMcq        = ex.type === "multiple_choice";
   const isEssay      = ex.type === "essay_typing";
+  const pauseEx      = ex.type === "pause_marking" ? ex : null;
   const essayEx      = isEssay ? ex as Extract<SpeakingExercise, { type: "essay_typing" }> : null;
   const isEssayCorrect = essayEx ? (submitted && checkEssayAnswer(essayEx, essayInput)) : false;
 
@@ -641,7 +737,7 @@ export default function SpeakingExerciseClient({
       </div>
 
       {/* TTS + content */}
-      <div style={{ padding: "14px 18px", background: "var(--bg-secondary)", borderRadius: 10, borderLeft: "3px solid var(--accent-primary)", display: "flex", alignItems: "flex-start", gap: 10 }}>
+      {!pauseEx && <div style={{ padding: "14px 18px", background: "var(--bg-secondary)", borderRadius: 10, borderLeft: "3px solid var(--accent-primary)", display: "flex", alignItems: "flex-start", gap: 10 }}>
         <div style={{ flex: 1 }}>
           {isEssay && essayEx?.content && (
             <p style={{ margin: 0, fontSize: FS.md, fontWeight: 600, color: "var(--text-primary)" }}>{essayEx.content}</p>
@@ -651,13 +747,24 @@ export default function SpeakingExerciseClient({
           )}
         </div>
         <TtsButton text={ex.tts_text} speak={speak} loading={ttsLoading} />
-      </div>
+      </div>}
+      {pauseEx && (
+        <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: -12 }}>
+          {submitted && <TtsButton text={ex.tts_text} speak={speak} loading={ttsLoading} />}
+        </div>
+      )}
 
       {/* Exercise body */}
       {isMcq && (
         <McqPanel
           exercise={ex as Extract<SpeakingExercise, { type: "multiple_choice" }>}
           selected={mcqSelected} submitted={submitted} disabledIds={disabledIds} onSelect={setMcq}
+        />
+      )}
+      {pauseEx && (
+        <PausePanel
+          exercise={pauseEx} marked={pauseMarks} submitted={submitted}
+          onToggle={(g) => setPauses((m) => (m.includes(g) ? m.filter((x) => x !== g) : [...m, g]))}
         />
       )}
       {isEssay && essayEx && (
