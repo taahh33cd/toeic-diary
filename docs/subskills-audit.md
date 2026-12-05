@@ -64,6 +64,10 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 11. **Speaking P2 · Vị trí bộ 5**: 39 câu mất đề (chỉ còn «Câu nào miêu tả đúng nhất?») → khôi phục đề từ bộ 1–4. Câu phản chiếu
     (5 bộ) có đáp án «Cả A và C…» trỏ sai chữ cái sau khi cân vị trí → đổi đáp án thành câu đúng, bỏ tham chiếu chữ cái.
 
+12. **Writing P1 lời giải** (500 câu trắc nghiệm): tầng 4 (điền từ) giải thích chỗ trống cần loại từ gì → loại từ sai loại →
+    vì sao đáp án hợp ảnh; tầng 5 (chọn câu) tách Ai – Làm gì – Ở đâu và chỉ ý sai của từng câu nhiễu. Kèm sửa 52 câu tầng 4
+    có đáp án «is + động từ nguyên mẫu» (vd «is ___» → «push») thành V-ing / V3.
+
 ## 3. Còn tồn, cần anh/chị quyết
 
 | # | Vấn đề | Mức | Đề xuất |
@@ -72,7 +76,6 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 | 3 | **Speaking P2 · Vị trí lặp 36%**: 5 bộ × 75 câu nhưng chỉ 240 câu khác nhau (bộ 2–5 phần lớn là bộ 1 thêm tiền tố «Chọn đáp án đúng nhất:»). Tương tự Miêu tả vật: 311/375. | Trung bình | Gom bộ như Speaking P1 (kèm chuyển tiến độ), hoặc viết thêm câu mới. |
 | 4 | Đáp án dài nhất còn cao ở Speaking P4 (52%) và Writing P1 (42%) — ngoài phạm vi đợt này. | Thấp | Sửa khi viết thêm câu; audit in tỉ lệ này cho từng khu. |
 | 7 | Dải điểm khai ở hai nơi lệch nhau (Part 3 L5: dữ liệu ghi "900+", catalog ghi 600–990). Catalog lộ trình chưa có Đặt câu nhanh, Part 7 dạng câu hỏi, Chunking nhánh Nói, và các subskill Speaking/Writing. | Trung bình | Phase 2: registry là nguồn duy nhất cho cả hub, dashboard và lộ trình. |
-| 8 | Writing P1: lời giải chỉ chép lại đáp án + bản dịch, không giải thích vì sao phương án khác sai. | Thấp | Bổ sung dần. |
 
 ## 4. Chạy lại
 
