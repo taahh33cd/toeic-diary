@@ -8,7 +8,7 @@ import { isUsageExempt } from "@/lib/access";
 import { UsageGate } from "@/components/shared/UsageGate";
 import { FS } from "@/lib/ui/scale";
 import { loadDictationDashboard, type DictationDashboard as Data } from "@/lib/dictation/dashboard-server";
-import DictationDashboard, { ContinueCard } from "@/components/dictation/DictationDashboard";
+import { ContinueCard, MistakeCard, ProgressCard } from "@/components/dictation/DictationDashboard";
 import PartBrowser from "@/components/dictation/PartBrowser";
 
 const h2 = { fontSize: FS.lg, fontWeight: 700, color: "var(--text-primary)", margin: "0 0 0.9rem" } as const;
@@ -39,7 +39,7 @@ export default async function DictationPage() {
       <UsageGate initialSeconds={profile?.freeUsageSeconds ?? 0} isExempt={exempt} />
       <Header userEmail={user.email} userDisplayName={profile?.displayName} />
 
-      <main className="flex-1 max-w-[1120px] mx-auto w-full px-4 md:px-6 py-6 md:py-10" style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
+      <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 md:px-8 py-6 md:py-10" style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
         <section>
           <p style={{ margin: "0 0 0.3rem", fontSize: FS.xs, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--skill-listening)" }}>
             Nghe chép chính tả
@@ -53,17 +53,21 @@ export default async function DictationPage() {
         </section>
 
         {data ? (
-          <>
-            <ContinueCard target={data.continueTo} />
-            <section>
-              <h2 style={h2}>Tổng quan</h2>
-              <DictationDashboard data={data} locked={!exempt} />
-            </section>
-            <section>
+          // ≥1024px: cột trái dính (tiếp tục + tiến độ + lỗi nghe), cột phải chọn bài. Nhỏ hơn: xếp chồng.
+          <div className="flex flex-col gap-7 lg:grid lg:grid-cols-[minmax(320px,380px)_minmax(0,1fr)] lg:gap-8 lg:items-start">
+            <aside
+              aria-label="Tiến độ nghe chép"
+              className="flex flex-col gap-4 lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-100px)] lg:overflow-y-auto lg:pr-1"
+            >
+              <ContinueCard target={data.continueTo} />
+              <ProgressCard parts={data.parts} />
+              <MistakeCard data={data} locked={!exempt} />
+            </aside>
+            <section className="min-w-0">
               <h2 style={h2}>Chọn bài theo Part</h2>
               <PartBrowser parts={data.parts} />
             </section>
-          </>
+          </div>
         ) : (
           <section style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             {[1, 2, 3, 4].map((p) => (

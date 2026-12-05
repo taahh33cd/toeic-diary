@@ -1,9 +1,13 @@
 # /dictation — dashboard nghe chép
 
-Chốt với chủ web (05/12/2026):
+Chốt với chủ web (05/12/2026, chỉnh lại cùng ngày):
 - Đo: tiến độ + lỗi nghe.
 - Màu: theo loại bài (level).
-- Bố cục: Tiếp tục → Tổng quan → tab Part.
+- Bố cục: trang rộng tối đa 1440px.
+  - Từ 1024px trở lên: cột trái dính khi cuộn (Tiếp tục, Đã đạt theo Part/level, Hay nghe sai), cột phải là tab Part + lưới bài.
+  - Màn hình nhỏ hơn: xếp chồng.
+  - Không có ô "7 ngày qua" hay streak (đã có ở Nhật ký/Tiến độ).
+  - Tên bài không bao giờ bị cắt.
 - Quyền xem: tiến độ ai cũng xem được, phần "lỗi nghe" chỉ dành cho Khoá 0.
 
 ## Dữ liệu

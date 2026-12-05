@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, Flame, Clock, CheckCircle2 } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowRight } from "lucide-react";
 import { FS } from "@/lib/ui/scale";
 import { getSubskill } from "@/lib/subskills/registry";
 import { MIN_ATTEMPTS, MIN_TOTAL, type MistakeSummary } from "@/lib/dictation/mistakes";
@@ -25,12 +25,12 @@ const btn = (bg: string): CSSProperties => ({
 export function ContinueCard({ target }: { target: Data["continueTo"] }) {
   if (!target) {
     return (
-      <section style={{ ...card, flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", background: listenTint(8), borderColor: listenTint(28) }}>
+      <section style={{ ...card, background: listenTint(8), borderColor: listenTint(28) }}>
         <div>
           <p style={{ ...h3, fontSize: FS.md }}>Bắt đầu buổi nghe chép đầu tiên</p>
           <p style={sub}>Part 1 ngắn nhất: 6 câu mô tả tranh, mỗi bài chỉ vài phút.</p>
         </div>
-        <Link href="/practice/part-1" style={btn(LISTEN)}>Vào Part 1 <ArrowRight size={16} aria-hidden /></Link>
+        <Link href="/practice/part-1" style={{ ...btn(LISTEN), alignSelf: "flex-start" }}>Vào Part 1 <ArrowRight size={16} aria-hidden /></Link>
       </section>
     );
   }
@@ -38,7 +38,7 @@ export function ContinueCard({ target }: { target: Data["continueTo"] }) {
   return (
     <section
       style={{
-        ...card, flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.9rem",
+        ...card, gap: "0.9rem",
         background: stepTint(k, 10), border: `1px solid ${stepTint(k, 30)}`, borderLeft: `5px solid ${stepColor(k)}`,
       }}
     >
@@ -52,7 +52,7 @@ export function ContinueCard({ target }: { target: Data["continueTo"] }) {
           {target.sub}
         </span>
       </div>
-      <Link href={target.href} style={btn(stepColor(k))}>
+      <Link href={target.href} style={{ ...btn(stepColor(k)), alignSelf: "flex-start" }}>
         {target.resume ? "Làm tiếp" : "Bắt đầu"} <ArrowRight size={16} aria-hidden />
       </Link>
     </section>
@@ -72,57 +72,9 @@ export function LevelPill({ kind, label }: { kind: Parameters<typeof stepColor>[
   );
 }
 
-// ── Tuần này ────────────────────────────────────────────────────────────────
-
-function Stat({ icon, value, label }: { icon: ReactNode; value: string; label: string }) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-      <span style={{ fontSize: FS.lg, fontWeight: 800, color: "var(--text-primary)", lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>{value}</span>
-      <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: FS.xs, color: "var(--text-secondary)", whiteSpace: "nowrap" }}>
-        {icon}
-        {label}
-      </span>
-    </div>
-  );
-}
-
-function WeekCard({ week }: { week: Data["week"] }) {
-  const wd = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
-  const activeCount = week.days.filter((d) => d.active).length;
-  return (
-    <section style={card}>
-      <h3 style={h3}>7 ngày qua</h3>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.6rem" }}>
-        <Stat icon={<Clock size={14} color={LISTEN} aria-hidden />} value={`${week.minutes}`} label="phút luyện" />
-        <Stat icon={<CheckCircle2 size={14} color={LISTEN} aria-hidden />} value={`${week.lessonsDone}`} label="bài đạt ≥70" />
-        <Stat icon={<Flame size={14} color={LISTEN} aria-hidden />} value={`${week.streak}`} label="ngày liền" />
-      </div>
-      <div>
-        <div role="img" aria-label={`Có luyện ${activeCount} trên 14 ngày gần nhất`} style={{ display: "grid", gridTemplateColumns: "repeat(14, minmax(0, 1fr))", gap: 4 }}>
-          {week.days.map((d) => (
-            <span
-              key={d.key}
-              title={d.key}
-              style={{ aspectRatio: "1", borderRadius: 5, background: d.active ? LISTEN : listenTint(12), border: `1px solid ${listenTint(26)}` }}
-            />
-          ))}
-        </div>
-        <div aria-hidden style={{ display: "grid", gridTemplateColumns: "repeat(14, minmax(0, 1fr))", gap: 4, marginTop: 3 }}>
-          {week.days.map((d, i) => (
-            <span key={d.key} style={{ fontSize: "0.62rem", color: "var(--text-muted)", textAlign: "center" }}>
-              {i % 2 === 1 ? wd[new Date(`${d.key}T00:00:00Z`).getUTCDay()] : ""}
-            </span>
-          ))}
-        </div>
-        <p style={{ ...sub, marginTop: "0.3rem" }}>14 ngày gần nhất · ô đậm là ngày có luyện.</p>
-      </div>
-    </section>
-  );
-}
-
 // ── Tiến độ theo Part × level ───────────────────────────────────────────────
 
-function ProgressCard({ parts }: { parts: PartBlock[] }) {
+export function ProgressCard({ parts }: { parts: PartBlock[] }) {
   return (
     <section style={card}>
       <h3 style={h3}>Đã đạt theo Part và level</h3>
@@ -227,7 +179,7 @@ const SAMPLE: MistakeSummary = {
   ],
 };
 
-function MistakeCard({ data, locked }: { data: Data; locked: boolean }) {
+export function MistakeCard({ data, locked }: { data: Data; locked: boolean }) {
   const title = <h3 style={h3}>Hay nghe sai ở đâu</h3>;
   if (locked) {
     return (
@@ -293,17 +245,5 @@ function MistakeCard({ data, locked }: { data: Data; locked: boolean }) {
         </div>
       )}
     </section>
-  );
-}
-
-export default function DictationDashboard({ data, locked }: { data: Data; locked: boolean }) {
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))", gap: "1rem", alignItems: "start" }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: "1rem", minWidth: 0 }}>
-        <WeekCard week={data.week} />
-        <ProgressCard parts={data.parts} />
-      </div>
-      <MistakeCard data={data} locked={locked} />
-    </div>
   );
 }

@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/db/prisma";
-import { addDays, vnDateKey } from "@/lib/roadmap/vn-date";
 import { PASS, stepOf, stepsOf, type LevelStep } from "./levels";
 import { MIN_ATTEMPTS, MIN_TOTAL, summarizeMistakes, type MistakeSummary } from "./mistakes";
 
@@ -17,7 +16,6 @@ export type PartBlock = { part: number; steps: StepCount[]; series: SeriesBlock[
 export type ContinueTarget = { href: string; title: string; sub: string; part: number; step: LevelStep; resume: boolean };
 
 export type DictationDashboard = {
-  week: { minutes: number; lessonsDone: number; streak: number; days: { key: string; active: boolean }[] };
   continueTo: ContinueTarget | null;
   parts: PartBlock[];
   /** null = chưa đủ dữ liệu lần đầu (xem MIN_*). */
@@ -54,12 +52,9 @@ const lessonSelect = {
 } as const;
 
 export async function loadDictationDashboard(userId: string, now = new Date()): Promise<DictationDashboard> {
-  const today = vnDateKey(now);
-  const since14 = new Date(now.getTime() - 14 * DAY);
-  const since7 = new Date(now.getTime() - 7 * DAY);
   const sinceMistakes = new Date(now.getTime() - MISTAKE_WINDOW_DAYS * DAY);
 
-  const [timed, p2practice, progress, attempts, profile] = await Promise.all([
+  const [timed, p2practice, progress, attempts] = await Promise.all([
     // Giống trang Part: chỉ bài đã có mốc thời gian câu.
     prisma.lesson.findMany({
       where: {
@@ -74,31 +69,17 @@ export async function loadDictationDashboard(userId: string, now = new Date()): 
     }),
     prisma.userProgress.findMany({
       where: { userId },
-      select: { lessonId: true, level: true, bestScore: true, status: true, timeSpentSeconds: true, completedAt: true, updatedAt: true },
+      select: { lessonId: true, level: true, bestScore: true, updatedAt: true },
     }),
     prisma.dictationAttempt.findMany({
       where: { userId, createdAt: { gte: sinceMistakes } },
-      select: { attemptNo: true, total: true, mistakes: true, timeSpentSeconds: true, createdAt: true },
+      select: { attemptNo: true, total: true, mistakes: true },
     }),
-    prisma.profile.findUnique({ where: { id: userId }, select: { currentStreak: true } }),
   ]);
 
   const lessons: LessonRow[] = [...timed, ...p2practice];
   const lessonById = new Map(lessons.map((l) => [l.id, l]));
   const passed = new Set(progress.filter((p) => p.bestScore >= PASS).map((p) => `${p.lessonId}:${p.level}`));
-
-  // ── Tuần này ──────────────────────────────────────────────────────────────
-  const activeDays = new Set<string>();
-  for (const p of progress) if (p.updatedAt >= since14) activeDays.add(vnDateKey(p.updatedAt));
-  for (const a of attempts) if (a.createdAt >= since14) activeDays.add(vnDateKey(a.createdAt));
-  const days = Array.from({ length: 14 }, (_, i) => {
-    const key = addDays(today, i - 13);
-    return { key, active: activeDays.has(key) };
-  });
-  // user_progress chỉ giữ thời gian lần nộp cuối; nhật ký lần nộp đầy đủ hơn — lấy số lớn hơn.
-  const secFromProgress = progress.filter((p) => p.updatedAt >= since7).reduce((s, p) => s + (p.timeSpentSeconds ?? 0), 0);
-  const secFromLog = attempts.filter((a) => a.createdAt >= since7).reduce((s, a) => s + (a.timeSpentSeconds ?? 0), 0);
-  const lessonsDone = progress.filter((p) => p.bestScore >= PASS && p.completedAt && p.completedAt >= since7).length;
 
   // ── Tiến độ Part × level + lưới bộ đề ────────────────────────────────────
   const parts: PartBlock[] = [1, 2, 3, 4].map((part) => {
@@ -143,7 +124,6 @@ export async function loadDictationDashboard(userId: string, now = new Date()): 
   const enough = summary.attempts >= MIN_ATTEMPTS && summary.total >= MIN_TOTAL;
 
   return {
-    week: { minutes: Math.round(Math.max(secFromProgress, secFromLog) / 60), lessonsDone, streak: profile?.currentStreak ?? 0, days },
     continueTo,
     parts,
     mistakes: enough ? { ...summary, firstTry: summary.total ? 1 - summary.wrong / summary.total : 0 } : null,
