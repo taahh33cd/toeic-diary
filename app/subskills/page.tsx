@@ -6,28 +6,23 @@ import { PART2_SETS } from "@/lib/subskills";
 import { isUsageExempt } from "@/lib/access";
 import { loadWeaknesses } from "@/lib/subskills/weakness-server";
 import WeaknessPanel from "@/components/subskills/WeaknessPanel";
-import { SYMPTOMS, subskillsBySymptom, partsLabel, bandLabel } from "@/lib/subskills/registry";
+import SymptomBrowser from "@/components/subskills/SymptomBrowser";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 
 export const metadata: Metadata = { title: "Subskills — TOEIC" };
 
 /** Lối vào cũ theo kỹ năng — giữ cho ai quen đường. */
 const SKILL_LINKS = [
-  { label: "🔤 IPA", href: "/subskills/ipa" },
-  { label: "🎧 Listening", href: "/subskills/listening" },
-  { label: "✂️ Chunking", href: "/subskills/chunking" },
-  { label: "📖 Reading", href: "/subskills/reading" },
-  { label: "🌐 Dịch", href: "/subskills/translation" },
-  { label: "🔁 Động từ BQT", href: "/subskills/verbs" },
-  { label: "⚡ Đặt câu nhanh", href: "/subskills/sentence-sprint" },
-  { label: "🗣 Speaking", href: "/subskills/speaking" },
-  { label: "✍️ Writing", href: "/subskills/writing" },
+  { label: "IPA", href: "/subskills/ipa" },
+  { label: "Listening", href: "/subskills/listening" },
+  { label: "Chunking", href: "/subskills/chunking" },
+  { label: "Reading", href: "/subskills/reading" },
+  { label: "Dịch Anh–Việt", href: "/subskills/translation" },
+  { label: "Động từ BQT", href: "/subskills/verbs" },
+  { label: "Đặt câu nhanh", href: "/subskills/sentence-sprint" },
+  { label: "Speaking", href: "/subskills/speaking" },
+  { label: "Writing", href: "/subskills/writing" },
 ];
-
-const chip: React.CSSProperties = {
-  fontSize: FS.xs, color: "var(--text-secondary)", background: "var(--bg-secondary)",
-  border: "1px solid var(--border)", borderRadius: 999, padding: "1px 8px", whiteSpace: "nowrap",
-};
 
 export default async function SubskillsPage() {
   const user = await getCurrentUser();
@@ -123,7 +118,7 @@ export default async function SubskillsPage() {
             lineHeight: 1.2,
             marginBottom: "0.4rem",
           }}>
-            Xin chào, {displayName}! 👋
+            Xin chào, {displayName}!
           </h1>
           <p style={{ fontSize: FS.sm, color: "rgba(255,255,255,0.75)", lineHeight: 1.6 }}>
             Chọn đúng vấn đề bạn đang gặp — mỗi nhóm là các bài chữa đúng chỗ đó.
@@ -158,69 +153,27 @@ export default async function SubskillsPage() {
 
       <WeaknessPanel result={weakness} locked={!exempt} />
 
-      {/* Theo triệu chứng */}
-      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "var(--text-muted)", marginBottom: "1.25rem" }}>
-        <div style={{ flex: 1, height: 1, background: "var(--border)" }} />
-        <span style={{ fontSize: FS.xs, letterSpacing: "0.15em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
-          Bạn đang gặp vấn đề gì?
-        </span>
-        <div style={{ flex: 1, height: 1, background: "var(--border)" }} />
-      </div>
-
-      <nav style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginBottom: "1.5rem" }}>
-        {SYMPTOMS.map((sym) => (
-          <a key={sym.id} href={`#${sym.id}`} style={{ ...chip, textDecoration: "none", padding: "4px 10px" }}>
-            {sym.emoji} {sym.label}
-          </a>
-        ))}
-      </nav>
-
-      <div style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
-        {SYMPTOMS.map((sym) => (
-          <section key={sym.id} id={sym.id} style={{ scrollMarginTop: "4.5rem" }}>
-            <h2 style={{ fontSize: FS.md, fontWeight: 700, color: "var(--text-primary)", margin: "0 0 0.6rem", display: "flex", alignItems: "baseline", gap: "0.5rem", flexWrap: "wrap" }}>
-              <span>{sym.emoji} {sym.label}</span>
-              <span style={{ fontSize: FS.xs, fontWeight: 500, color: "var(--text-muted)" }}>{sym.hint}</span>
-            </h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: "0.75rem" }}>
-              {subskillsBySymptom(sym.id).map((sk) => (
-                <Link
-                  key={sk.id}
-                  href={sk.href}
-                  className="skill-card-link"
-                  style={{
-                    display: "flex", flexDirection: "column", gap: "0.4rem", padding: "1rem 1.1rem",
-                    borderRadius: "var(--radius-lg, 12px)", border: "1px solid var(--border)",
-                    background: "var(--bg-elevated)", boxShadow: "var(--shadow-sm)", textDecoration: "none",
-                    transition: "border-color 0.15s, box-shadow 0.15s",
-                  }}
-                >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
-                    <span style={{ fontSize: FS.sm, fontWeight: 700, color: "var(--text-primary)" }}>{sk.emoji} {sk.title}</span>
-                    <span style={{ fontSize: FS.sm, color: "var(--accent-primary)" }}>→</span>
-                  </div>
-                  <span style={{ fontSize: FS.xs, color: "var(--text-muted)", lineHeight: 1.5 }}>{sk.benefit}</span>
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: "auto" }}>
-                    <span style={chip}>{partsLabel(sk.parts)}</span>
-                    <span style={chip}>{bandLabel(sk)}</span>
-                  </div>
-                  {sk.id === "part2" && (
-                    <span style={{ fontSize: FS.xs, color: "var(--text-secondary)", paddingTop: "0.4rem", borderTop: "1px solid var(--border)" }}>
-                      Easy: {part2PassedSets}/{PART2_SETS.length} nhóm pass · {part2DoneExercises}/{part2TotalExercises} bài (E+M+H)
-                    </span>
-                  )}
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
+      <h2 style={{ fontSize: FS.lg, fontWeight: 700, color: "var(--text-primary)", margin: "0 0 0.75rem" }}>
+        Bạn đang gặp vấn đề gì?
+      </h2>
+      <SymptomBrowser
+        extra={{
+          part2: (
+            <span style={{ fontSize: FS.xs, color: "var(--text-secondary)", paddingTop: "0.4rem", borderTop: "1px solid var(--border)" }}>
+              Easy: {part2PassedSets}/{PART2_SETS.length} nhóm pass · {part2DoneExercises}/{part2TotalExercises} bài (E+M+H)
+            </span>
+          ),
+        }}
+      />
 
       {/* Theo kỹ năng */}
       <div style={{ marginTop: "2.25rem", display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
         <span style={{ fontSize: FS.xs, color: "var(--text-muted)", marginRight: "0.25rem" }}>Hoặc xem theo kỹ năng:</span>
-        {SKILL_LINKS.map((l) => (
-          <Link key={l.href} href={l.href} style={{ ...chip, textDecoration: "none", padding: "4px 12px" }}>{l.label}</Link>
+        {SKILL_LINKS.map((l, i) => (
+          <span key={l.href} style={{ fontSize: FS.xs, color: "var(--text-muted)" }}>
+            {i > 0 && "· "}
+            <Link href={l.href} style={{ color: "var(--accent-primary)", textDecoration: "none" }}>{l.label}</Link>
+          </span>
         ))}
       </div>
 

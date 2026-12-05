@@ -7,7 +7,7 @@
  */
 import { diagnose } from "@/lib/roadmap/diagnose";
 import type { PartNumber } from "@/lib/roadmap/types";
-import { SYMPTOMS, getSubskill, type Subskill, type Symptom, type SymptomId } from "./registry";
+import { SYMPTOMS, getSubskill, type SkillFamily, type Subskill, type Symptom, type SymptomId } from "./registry";
 
 export type LrRun = { part: PartNumber; correct: number; gradable: number; at: Date };
 /** Một bài S&W đã chấm: điểm trung bình các câu / thang rubric của unit. */
@@ -24,9 +24,14 @@ export type WeaknessInput = {
   latestTotal: number | null;
 };
 
+/** Một thanh trên dashboard: tỉ lệ đúng/điểm của một part, kèm vạch mặt bằng của học viên. */
+export type WeaknessBar = { label: string; value: number; avg: number; detail: string };
+
 export type WeaknessItem = {
   key: string;
+  family: SkillFamily;
   symptom: Symptom;
+  bars: WeaknessBar[];
   /** "Part 2", "Speaking Q3–4"… */
   area: string;
   evidence: string;
@@ -126,7 +131,9 @@ export function rankWeaknesses(input: WeaknessInput, limit = 5): WeaknessResult 
       const sub = getSubskill(map.sub)!;
       const imp = improving(input.practice, sub.id, a.last);
       const prev = bySymptom.get(map.symptom);
+      const bar: WeaknessBar = { label: `Part ${d.part}`, value: d.accuracy, avg: report.overallAccuracy, detail: `${a.c}/${a.g} câu` };
       if (prev) {
+        prev.bars.push(bar);
         prev.area += ` · Part ${d.part}`;
         prev.evidence += `; ${evidence}`;
         prev.gainPoints += gain;
@@ -134,7 +141,8 @@ export function rankWeaknesses(input: WeaknessInput, limit = 5): WeaknessResult 
         continue;
       }
       bySymptom.set(map.symptom, {
-        key: `lr:${map.symptom}`, symptom: symptomOf(map.symptom), area: `Part ${d.part}`, evidence,
+        key: `lr:${map.symptom}`, family: d.part <= 4 ? "listening" : "reading", symptom: symptomOf(map.symptom),
+        bars: [bar], area: `Part ${d.part}`, evidence,
         gainPoints: gain, gainText: "", subskill: sub, alt: getSubskill(map.alt) ?? null,
         improving: imp, priority: d.priority,
       });
@@ -172,7 +180,8 @@ export function rankWeaknesses(input: WeaknessInput, limit = 5): WeaknessResult 
       const gain = round5((target - ratio) * 200 * m.weight);
       const sub = getSubskill(m.sub)!;
       items.push({
-        key: `sw:${key}`, symptom: symptomOf(m.symptom), area: m.label,
+        key: `sw:${key}`, family: skill, symptom: symptomOf(m.symptom), area: m.label,
+        bars: [{ label: m.label.split(" (")[0].replace(/^(Speaking|Writing) /, ""), value: ratio, avg: overall, detail: `${(u.sumAvg / u.n).toFixed(1)}/${u.scale}` }],
         evidence: `${m.label}: trung bình ${(u.sumAvg / u.n).toFixed(1)}/${u.scale} (${u.n} bài đã chấm)`,
         gainPoints: gain, gainText: `≈ +${gain} điểm ${skill === "speaking" ? "Speaking" : "Writing"}`,
         subskill: sub, alt: m.alt ? getSubskill(m.alt) ?? null : null,

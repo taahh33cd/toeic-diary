@@ -8,6 +8,12 @@
    Palette: Sky blue #4DA8DA · Teal #80D8C3 · Gold #FFD66B
 ───────────────────────────────────────────────────────── */
 :root {
+  /* Màu 4 kỹ năng — CHỈ để phân loại (vạch thẻ, nhãn, thanh), không dùng cho nút.
+     Đậm đủ cho chữ nhãn nhỏ trên nền sáng (≥ 4.5:1). */
+  --skill-listening: #2569A6;
+  --skill-reading:   #187F5E;
+  --skill-speaking:  #B4621A;
+  --skill-writing:   #6A4BB5;
   /* Backgrounds */
   --bg-primary: #FFFFFF;      /* trắng — nền trang */
   --bg-secondary: #FFFBEE;    /* cream ấm — hover / alternate (harmonizes với #FFD66B) */
@@ -67,6 +73,10 @@
    DESIGN TOKENS — DARK MODE
 ───────────────────────────────────────────────────────── */
 .dark {
+  --skill-listening: #6CB4F0;
+  --skill-reading:   #4CC79A;
+  --skill-speaking:  #F0A458;
+  --skill-writing:   #B29AF0;
   --bg-primary: #0C1B26;      /* dark navy */
   --bg-secondary: #0D2820;    /* dark teal */
   --bg-elevated: #122332;     /* dark elevated */
