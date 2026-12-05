@@ -78,7 +78,7 @@
           "question": "Mission cuối cùng ('make ONE offer') là loại gì?",
           "options": [
             { "id": "A", "text": "Đặt câu hỏi cho khách" },
-            { "id": "B", "text": "Cung cấp thông tin về thực đơn" },
+            { "id": "B", "text": "Cung cấp thêm thông tin về thực đơn mới của nhà hàng" },
             { "id": "C", "text": "Từ chối khiếu nại" },
             { "id": "D", "text": "Đề nghị bồi thường / ưu đãi cho khách" }
           ],
@@ -120,7 +120,7 @@
           "question": "Directions yêu cầu bạn làm gì ngoài việc cung cấp thông tin khách hỏi?",
           "options": [
             { "id": "A", "text": "Hỏi khách hai câu" },
-            { "id": "B", "text": "Xin lỗi vì quảng cáo sai" },
+            { "id": "B", "text": "Xin lỗi vì quảng cáo trên website ghi sai giá" },
             { "id": "C", "text": "Đưa ra một lời khuyên / khuyến nghị" },
             { "id": "D", "text": "Từ chối nhận hội viên mới" }
           ],
@@ -133,9 +133,9 @@
           "emailRef": "C",
           "question": "Loại mission chính của e-mail trả lời này là gì?",
           "options": [
-            { "id": "A", "text": "Xin lỗi (apologizing)" },
-            { "id": "B", "text": "Phàn nàn (complaining)" },
-            { "id": "C", "text": "Đặt hàng (ordering)" },
+            { "id": "A", "text": "Xin lỗi khách (apologizing)" },
+            { "id": "B", "text": "Phàn nàn về chất lượng dịch vụ (complaining)" },
+            { "id": "C", "text": "Đặt thêm hàng (ordering)" },
             { "id": "D", "text": "Cung cấp thông tin (providing information)" }
           ],
           "correctAnswers": ["D"],
@@ -163,7 +163,7 @@
           "options": [
             { "id": "A", "text": "Vị trí bàn làm việc mới của bạn" },
             { "id": "B", "text": "Một món đồ cần được xử lý đặc biệt khi chuyển văn phòng" },
-            { "id": "C", "text": "Lý do bạn không muốn chuyển văn phòng" },
+            { "id": "C", "text": "Lý do bạn không muốn chuyển sang văn phòng mới vào tuần tới" },
             { "id": "D", "text": "Toàn bộ đồ đạc cá nhân của bạn" }
           ],
           "correctAnswers": ["B"],
@@ -183,7 +183,7 @@
             { "id": "A", "text": "Laura Benson — khách hàng" },
             { "id": "B", "text": "Nhân viên phục vụ bàn" },
             { "id": "C", "text": "Quản lý nhà hàng The Copper Kettle" },
-            { "id": "D", "text": "Đầu bếp của nhà hàng" }
+            { "id": "D", "text": "Đầu bếp chính của nhà hàng The Copper Kettle" }
           ],
           "correctAnswers": ["C"],
           "explanation": "'as if you were the manager'. Vai quản lý nên bạn xưng 'we' thay mặt nhà hàng và có quyền đưa ra ưu đãi bồi thường."
@@ -278,9 +278,9 @@
           "emailRef": "D",
           "question": "E-mail đề không ký tên cá nhân, chỉ ghi 'Facilities Management'. Nên xưng hô thế nào?",
           "options": [
-            { "id": "A", "text": "Dear Mr. Facilities," },
+            { "id": "A", "text": "Dear Mr. Facilities Management," },
             { "id": "B", "text": "Dear Facilities Management Team," },
-            { "id": "C", "text": "Hi guys," },
+            { "id": "C", "text": "Hi guys at Facilities Management," },
             { "id": "D", "text": "Dear Sir," }
           ],
           "correctAnswers": ["B"],
@@ -342,7 +342,7 @@
           "question": "E-mail đề viết: 'If April 12 is not convenient, let us know'. Với vai được giao, bạn xử lý câu này thế nào?",
           "options": [
             { "id": "A", "text": "Phải xin dời ngày, vì e-mail đề đã đề nghị như vậy" },
-            { "id": "B", "text": "Phải vừa chấp nhận vừa xin dời để chắc ăn" },
+            { "id": "B", "text": "Phải vừa chấp nhận vừa xin dời sang ngày khác để chắc ăn hơn" },
             { "id": "C", "text": "Phải hỏi lại xem có ngày nào khác không" },
             { "id": "D", "text": "Bỏ qua — Directions bảo CHẤP NHẬN, nên bạn xác nhận đi được ngày 12" }
           ],
@@ -369,7 +369,7 @@
           "emailRef": "C",
           "question": "Khuyến nghị nào phù hợp nhất với hoàn cảnh cụ thể của khách?",
           "options": [
-            { "id": "A", "text": "I recommend that you visit our centre before seven o'clock." },
+            { "id": "A", "text": "I recommend that you visit our centre before seven o'clock in the morning on weekdays." },
             { "id": "B", "text": "I recommend our premium plan, which gives you full pool access after work." },
             { "id": "C", "text": "I recommend that you read our newspaper advertisement again." },
             { "id": "D", "text": "I recommend that you cancel your plan to join." }

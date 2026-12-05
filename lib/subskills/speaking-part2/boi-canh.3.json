@@ -72,7 +72,7 @@
           "options": [
             {
               "id": "A",
-              "text": "medical center"
+              "text": "medical facility"
             },
             {
               "id": "B",
@@ -407,7 +407,7 @@
             },
             {
               "id": "B",
-              "text": "This is a restaurant."
+              "text": "This is a restaurant, and it is a nice place to eat."
             },
             {
               "id": "C",
@@ -415,7 +415,7 @@
             },
             {
               "id": "D",
-              "text": "I see a restaurant and people."
+              "text": "I see a restaurant and people, and the people are there."
             }
           ],
           "correct_answers": [
@@ -478,7 +478,7 @@
             },
             {
               "id": "B",
-              "text": "This picture was taken outdoors."
+              "text": "This picture was taken outdoors in a large empty field."
             },
             {
               "id": "C",
@@ -678,11 +678,11 @@
             },
             {
               "id": "B",
-              "text": "sick room"
+              "text": "sick room / ill room"
             },
             {
               "id": "C",
-              "text": "doctor's room"
+              "text": "doctor's room / doctor's office"
             },
             {
               "id": "D",
@@ -711,7 +711,7 @@
             },
             {
               "id": "C",
-              "text": "balcony"
+              "text": "sidewalk"
             },
             {
               "id": "D",
@@ -1189,7 +1189,7 @@
           "options": [
             {
               "id": "A",
-              "text": "highway"
+              "text": "highway / motorway"
             },
             {
               "id": "B",
@@ -1297,7 +1297,7 @@
             },
             {
               "id": "C",
-              "text": "concert"
+              "text": "concert / recital"
             },
             {
               "id": "D",
@@ -1372,7 +1372,7 @@
           "options": [
             {
               "id": "A",
-              "text": "housing area"
+              "text": "residential housing area"
             },
             {
               "id": "B",
@@ -1405,7 +1405,7 @@
             },
             {
               "id": "B",
-              "text": "living room"
+              "text": "living room / sitting room"
             },
             {
               "id": "C",
@@ -1430,7 +1430,7 @@
           "options": [
             {
               "id": "A",
-              "text": "busy"
+              "text": "busy / hectic"
             },
             {
               "id": "B",
@@ -1555,7 +1555,7 @@
           "options": [
             {
               "id": "A",
-              "text": "office"
+              "text": "office / business center"
             },
             {
               "id": "B",
@@ -1563,7 +1563,7 @@
             },
             {
               "id": "C",
-              "text": "supermarket"
+              "text": "supermarket / retail store"
             },
             {
               "id": "D",

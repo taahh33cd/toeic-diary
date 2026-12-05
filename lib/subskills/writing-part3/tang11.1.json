@@ -52,7 +52,7 @@
           "options": [
             { "id": "A", "text": "This is a really good thing for the company." },
             { "id": "B", "text": "This arrangement benefits the company in several concrete ways." },
-            { "id": "C", "text": "This is a very very good thing for the company." },
+            { "id": "C", "text": "This is a very, very good thing for the company and its staff." },
             { "id": "D", "text": "This is a beneficial thing for the company." }
           ],
           "correctAnswers": ["B"],

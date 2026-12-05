@@ -41,10 +41,10 @@
           "passageRef": "p1",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Travel is one of the great pleasures of modern life." },
+            { "id": "A", "text": "Travel is one of the great pleasures of modern life, and more people can afford to do it now than ever before." },
             { "id": "B", "text": "I agree, because a week in a place teaches you what a chapter about it cannot: how ordinary things are done there." },
             { "id": "C", "text": "Travelling to another country teaches a person more than any book can." },
-            { "id": "D", "text": "Books and travel each teach different things and both are valuable." }
+            { "id": "D", "text": "Books and travel each teach different things, and both are valuable in their own way for any curious person." }
           ],
           "correctAnswers": ["B"],
           "explanation": "C chép nguyên câu đề. A khen du lịch nhưng không đụng tới phép so sánh với sách. D là kiểu «cả hai đều hay» — không chọn. B đồng ý VÀ nói rõ điều gì sách không dạy được, tức là đã đụng vào đúng vế so sánh mà đề đưa ra."
@@ -55,10 +55,10 @@
           "passageRef": "p2",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Planning ahead is safer, but improvising is more exciting." },
+            { "id": "A", "text": "Planning ahead is safer, but improvising is more exciting, so each way of travelling has its own advantages." },
             { "id": "B", "text": "I prefer to plan the first two days and leave the rest open." },
             { "id": "C", "text": "I prefer to plan a holiday in advance, because the hours saved at the start are hours spent somewhere better later." },
-            { "id": "D", "text": "Some travellers enjoy surprises while others hate them." }
+            { "id": "D", "text": "Some travellers enjoy surprises on holiday while others hate them, so there is no single right answer." }
           ],
           "correctAnswers": ["C"],
           "explanation": "B nghe khôn ngoan nhưng thực chất là chọn cả hai — với dạng chọn-1-trong-2 thì đó là né. A và D chỉ mô tả hai bên. C chọn rõ và kèm sẵn một lý do đo được bằng thời gian, nên thân bài có chỗ bám."
@@ -70,7 +70,7 @@
           "question": "Câu mở bài nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Visitor limits are unfair to people who cannot book months ahead." },
-            { "id": "B", "text": "A visitor limit is a cap on how many people may enter a place in one day." },
+            { "id": "B", "text": "A visitor limit is a cap on how many people may enter a famous place in one day, and it is usually set by the local authority." },
             { "id": "C", "text": "Every famous place should introduce a daily limit as soon as possible." },
             { "id": "D", "text": "Limiting visitor numbers protects the places people travel to see, and it also changes who gets to see them." }
           ],
@@ -83,7 +83,7 @@
           "passageRef": "p4",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "A museum about local history would be interesting for both visitors and residents." },
+            { "id": "A", "text": "A museum about local history would be interesting for both visitors and residents of all ages in the town." },
             { "id": "B", "text": "Of the three projects, the riverside path would bring the most visitors back a second time." },
             { "id": "C", "text": "The town should spend its money wisely on the right project." },
             { "id": "D", "text": "All three projects would make the town more attractive to visitors." }
@@ -98,8 +98,8 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "More countries should charge this fee, because the costs of tourism fall on residents while the income does not." },
-            { "id": "B", "text": "Tourists already spend a lot of money when they visit a country." },
-            { "id": "C", "text": "A daily fee would be a small amount for most travellers." },
+            { "id": "B", "text": "Tourists already spend a lot of money on hotels, food, transport and tickets when they visit a foreign country." },
+            { "id": "C", "text": "A daily fee of a few dollars would be a very small amount for most international travellers." },
             { "id": "D", "text": "Tourism is important for the economy of many countries." }
           ],
           "correctAnswers": ["A"],

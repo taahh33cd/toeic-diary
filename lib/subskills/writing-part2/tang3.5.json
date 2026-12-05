@@ -23,7 +23,7 @@
           "question": "Câu nào là câu chào hỏi mở đầu của thư CẢM ƠN khách vừa mua hàng?",
           "options": [
             { "id": "A", "text": "An early reply would be greatly appreciated." },
-            { "id": "B", "text": "I am writing to complain about the monitor." },
+            { "id": "B", "text": "I am writing to complain about the monitor I bought from your store." },
             { "id": "C", "text": "We are currently out of stock for that item." },
             { "id": "D", "text": "Thank you for your recent purchase of a 19-inch LCD monitor." }
           ],
@@ -48,9 +48,9 @@
           "id": "t3-5-e4",
           "question": "Trong thư trả lời cấp trên, câu kết nào thể hiện sự chủ động tốt nhất?",
           "options": [
-            { "id": "A", "text": "Hope to hear from you soon." },
+            { "id": "A", "text": "Hope to hear from you soon about the report." },
             { "id": "B", "text": "I will submit the report before the end of the month." },
-            { "id": "C", "text": "Please contact me if you want." },
+            { "id": "C", "text": "Please contact me if you want to discuss anything." },
             { "id": "D", "text": "Thanks a lot!" }
           ],
           "correctAnswers": ["B"],
@@ -74,8 +74,8 @@
           "id": "t3-5-e6",
           "question": "Bạn phải báo tin không vui (dời lịch, từ chối). Câu mở đầu nào làm dịu tin xấu?",
           "options": [
-            { "id": "A", "text": "Forget about the meeting." },
-            { "id": "B", "text": "Our meeting is cancelled." },
+            { "id": "A", "text": "Forget about the meeting, it is not happening." },
+            { "id": "B", "text": "Our meeting is cancelled, so please do not come." },
             { "id": "C", "text": "I will not come." },
             { "id": "D", "text": "I am afraid I have to reschedule our meeting." }
           ],
@@ -103,7 +103,7 @@
             { "id": "A", "text": "Dear Sir," },
             { "id": "B", "text": "Dear Sir or Madam," },
             { "id": "C", "text": "Hi there," },
-            { "id": "D", "text": "Dear Someone," }
+            { "id": "D", "text": "Dear Someone Important," }
           ],
           "correctAnswers": ["B"],
           "explanation": "«Dear Sir or Madam» và «To Whom It May Concern» là hai lựa chọn an toàn. Nhớ kết thư bằng «Yours faithfully» cho khớp."

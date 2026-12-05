@@ -10,7 +10,7 @@
           "question": "Câu này thuộc nhóm chức năng nào? «I'd like to give you information on our summer programs.»",
           "options": [
             { "id": "A", "text": "Cung cấp thông tin" },
-            { "id": "B", "text": "Hỏi thông tin" },
+            { "id": "B", "text": "Hỏi thêm thông tin" },
             { "id": "C", "text": "Xin lỗi" },
             { "id": "D", "text": "Câu kết" }
           ],
@@ -23,9 +23,9 @@
           "question": "Câu này thuộc nhóm chức năng nào? «In my opinion, it would be good to start with the basic level.»",
           "options": [
             { "id": "A", "text": "Đề nghị / gợi ý" },
-            { "id": "B", "text": "Phàn nàn" },
-            { "id": "C", "text": "Xin lỗi" },
-            { "id": "D", "text": "Xưng hô" }
+            { "id": "B", "text": "Phàn nàn / khiếu nại" },
+            { "id": "C", "text": "Xin lỗi / nhận lỗi" },
+            { "id": "D", "text": "Xưng hô người nhận" }
           ],
           "correctAnswers": ["A"],
           "explanation": "Khuôn C của mục Đề nghị/Gợi ý: «In my opinion, it would be good to…»"
@@ -48,10 +48,10 @@
           "id": "t4-2-e4",
           "question": "Directions ghi «describe TWO problems». Bạn nên tách chúng thế nào?",
           "options": [
-            { "id": "A", "text": "Gộp cả hai vào một câu dài duy nhất" },
+            { "id": "A", "text": "Gộp cả hai vấn đề vào một câu dài duy nhất bằng «and»" },
             { "id": "B", "text": "Hai câu riêng, nối bằng «Unfortunately…» và «In addition…»" },
             { "id": "C", "text": "Chỉ nêu vấn đề nghiêm trọng hơn" },
-            { "id": "D", "text": "Nêu ở hai đoạn cách xa nhau trong thư" }
+            { "id": "D", "text": "Nêu ở hai đoạn cách xa nhau, một ở đầu và một ở cuối thư" }
           ],
           "correctAnswers": ["B"],
           "explanation": "Tách rõ hai câu để giám khảo đếm được 2 mission. Gộp thành một câu dài rất dễ bị tính là 1."
@@ -88,8 +88,8 @@
           "question": "Directions ghi «explain why the problem happened». Câu nào hoàn thành mission này?",
           "options": [
             { "id": "A", "text": "Our computer showed that there was one book left, but that turned out to be wrong." },
-            { "id": "B", "text": "I would like to apologize for the problem." },
-            { "id": "C", "text": "Would you like a refund?" },
+            { "id": "B", "text": "I would like to apologize for the problem with your recent book order." },
+            { "id": "C", "text": "Would you like a full refund or a replacement copy of the book?" },
             { "id": "D", "text": "Sincerely yours," }
           ],
           "correctAnswers": ["A"],

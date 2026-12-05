@@ -23,8 +23,8 @@
           "question": "Bạn trả lời một thư gửi cho «All Staff» và ký «Human Resources Department». Xưng hô nào đúng?",
           "options": [
             { "id": "A", "text": "Hi everyone," },
-            { "id": "B", "text": "Dear All Staff," },
-            { "id": "C", "text": "Dear Human," },
+            { "id": "B", "text": "Dear All Staff Members," },
+            { "id": "C", "text": "Dear Mr. Human Resources," },
             { "id": "D", "text": "Dear Human Resources Team," }
           ],
           "correctAnswers": ["D"],
@@ -50,7 +50,7 @@
           "options": [
             { "id": "A", "text": "I am writing to complain about your service." },
             { "id": "B", "text": "I was very concerned to learn about the problem you have had." },
-            { "id": "C", "text": "I am writing to inquire about your order." },
+            { "id": "C", "text": "I am writing to inquire about the order you placed last week." },
             { "id": "D", "text": "I suggest that you should be more careful." }
           ],
           "correctAnswers": ["B"],

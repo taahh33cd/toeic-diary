@@ -147,7 +147,7 @@
           "question": "Câu sau có lỗi gì? «The report which I sent you last week were reviewed by the manager who have already approved it.»",
           "options": [
             { "id": "A", "text": "Hai lỗi chia động từ: «were» phải là «was», «have» phải là «has»" },
-            { "id": "B", "text": "Chỉ sai «were» — «have» đúng vì đi với «who»" },
+            { "id": "B", "text": "Chỉ sai «were» — còn «have» vẫn đúng vì đi với đại từ «who»" },
             { "id": "C", "text": "Không sai gì, chỉ hơi dài" },
             { "id": "D", "text": "Sai «which», phải dùng «that»" }
           ],
@@ -214,7 +214,7 @@
             { "id": "A", "text": "Được cộng điểm vì viết nhiều hơn yêu cầu" },
             { "id": "B", "text": "Không được cộng điểm mission, và nếu hai câu đó có lỗi thì bị trừ" },
             { "id": "C", "text": "Bị trừ điểm ngay lập tức vì viết thừa" },
-            { "id": "D", "text": "Không ảnh hưởng gì cả, giám khảo chỉ đọc câu đầu" }
+            { "id": "D", "text": "Không ảnh hưởng gì cả, vì giám khảo chỉ đọc câu đầu tiên của mỗi mission" }
           ],
           "correctAnswers": ["B"],
           "explanation": "Viết thừa không bị phạt riêng — nhưng cũng không được thưởng. Cái nguy là phần thừa vẫn nằm trong bài và vẫn bị soi ngữ pháp.\n(C) sai — không có luật trừ điểm vì dài.\n(D) sai — giám khảo đọc cả thư.\nNói cách khác: viết thêm là cá cược một chiều, thắng không được gì mà thua thì mất điểm."
@@ -225,7 +225,7 @@
           "question": "Câu hỏi tự soi nào nên đặt ra cho TỪNG câu trước khi nộp bài Q6-7?",
           "options": [
             { "id": "A", "text": "«Câu này phục vụ mission nào trong Directions?» — không trả lời được thì xoá" },
-            { "id": "B", "text": "«Câu này đã đủ dài chưa?» — chưa đủ thì thêm mệnh đề" },
+            { "id": "B", "text": "«Câu này đã đủ dài chưa?» — nếu chưa đủ thì thêm một mệnh đề phụ cho bài dài hơn" },
             { "id": "C", "text": "«Câu này có từ vựng khó không?» — chưa có thì thay từ khó vào" },
             { "id": "D", "text": "«Câu này nghe có giống người bản xứ không?»" }
           ],

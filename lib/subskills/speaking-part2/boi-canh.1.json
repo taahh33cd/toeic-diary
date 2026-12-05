@@ -73,7 +73,7 @@
             },
             {
               "id": "D",
-              "text": "I am looking at an office."
+              "text": "I am looking at an office with some people now."
             }
           ],
           "correct_answers": [
@@ -570,7 +570,7 @@
           "options": [
             {
               "id": "A",
-              "text": "This is a picture taken in a meeting room, there are people."
+              "text": "This is a picture taken in a meeting room, there are some people."
             },
             {
               "id": "B",
@@ -662,7 +662,7 @@
             },
             {
               "id": "B",
-              "text": "There is a man."
+              "text": "There is a man in this picture, and he is in an office."
             },
             {
               "id": "C",
@@ -670,7 +670,7 @@
             },
             {
               "id": "D",
-              "text": "The office has a man."
+              "text": "The office has a man. The man is the main thing in it."
             }
           ],
           "correct_answers": [
@@ -758,7 +758,7 @@
             },
             {
               "id": "D",
-              "text": "on a warehouse"
+              "text": "into a warehouse area"
             }
           ],
           "correct_answers": [
@@ -846,7 +846,7 @@
             },
             {
               "id": "D",
-              "text": "in a hair cutting"
+              "text": "in a hair cutting place for men"
             }
           ],
           "correct_answers": [
@@ -877,7 +877,7 @@
           "options": [
             {
               "id": "A",
-              "text": "supermarket"
+              "text": "supermarket / grocery store"
             },
             {
               "id": "B",
@@ -885,7 +885,7 @@
             },
             {
               "id": "C",
-              "text": "shopping mall"
+              "text": "shopping mall / department store"
             },
             {
               "id": "D",
@@ -923,7 +923,7 @@
             },
             {
               "id": "B",
-              "text": "This picture is airport and waiting area."
+              "text": "This picture is airport, and the place is waiting area for people."
             },
             {
               "id": "C",
@@ -931,7 +931,7 @@
             },
             {
               "id": "D",
-              "text": "This picture shows airport waiting."
+              "text": "At an airport, this picture is waiting area specifically."
             }
           ],
           "correct_answers": [
@@ -1010,11 +1010,11 @@
             },
             {
               "id": "B",
-              "text": "car market"
+              "text": "car market / car showroom"
             },
             {
               "id": "C",
-              "text": "vehicle house"
+              "text": "vehicle house / car home"
             },
             {
               "id": "D",
@@ -1048,7 +1048,7 @@
           "options": [
             {
               "id": "A",
-              "text": "hotel room"
+              "text": "hotel room / guest room"
             },
             {
               "id": "B",
@@ -1060,7 +1060,7 @@
             },
             {
               "id": "D",
-              "text": "manager office"
+              "text": "manager office / back office"
             }
           ],
           "correct_answers": [
@@ -1124,7 +1124,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The market is a crowded picture."
+              "text": "The market is a crowded picture, and it looks very bustling."
             },
             {
               "id": "B",
@@ -1132,7 +1132,7 @@
             },
             {
               "id": "C",
-              "text": "Many people in the market so it is crowded."
+              "text": "Many people in the market so it is crowded and very bustling now."
             },
             {
               "id": "D",
@@ -1173,7 +1173,7 @@
             },
             {
               "id": "B",
-              "text": "I don't know this place."
+              "text": "I don't know this place, but there are some desks in it."
             },
             {
               "id": "C",
@@ -1181,7 +1181,7 @@
             },
             {
               "id": "D",
-              "text": "Maybe it is somewhere."
+              "text": "Maybe it is somewhere, but I am not really sure where."
             }
           ],
           "correct_answers": [
@@ -1219,7 +1219,7 @@
             },
             {
               "id": "C",
-              "text": "at a construction site"
+              "text": "at a construction site for new houses"
             },
             {
               "id": "D",
@@ -1301,7 +1301,7 @@
             },
             {
               "id": "B",
-              "text": "in the living room"
+              "text": "in the living room of a house"
             },
             {
               "id": "C",
@@ -1345,11 +1345,11 @@
             },
             {
               "id": "B",
-              "text": "This is a seminar taken picture."
+              "text": "This is a seminar taken picture with many people listening."
             },
             {
               "id": "C",
-              "text": "I see a seminar."
+              "text": "I see a seminar, and I see many people in the room."
             },
             {
               "id": "D",
@@ -1473,11 +1473,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The picture is rainy street."
+              "text": "The picture is rainy street, and people are holding umbrellas."
             },
             {
               "id": "B",
-              "text": "This is a street and it rains."
+              "text": "This is a street and it rains, so people hold umbrellas."
             },
             {
               "id": "C",
@@ -1519,7 +1519,7 @@
             },
             {
               "id": "B",
-              "text": "This picture was taken in the street."
+              "text": "This picture was taken in the street, next to a bus stop."
             },
             {
               "id": "C",
@@ -1527,7 +1527,7 @@
             },
             {
               "id": "D",
-              "text": "This is a transport."
+              "text": "This is a transport, and many passengers are inside."
             }
           ],
           "correct_answers": [
@@ -1601,7 +1601,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Overall picture is an outdoor market."
+              "text": "Overall picture is an outdoor market, and it is very busy."
             },
             {
               "id": "B",
@@ -1609,7 +1609,7 @@
             },
             {
               "id": "C",
-              "text": "Look the picture, it is an outdoor market."
+              "text": "Look the picture, we can see it is a busy outdoor market."
             },
             {
               "id": "D",

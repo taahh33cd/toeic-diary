@@ -58,12 +58,19 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 9. **Ngắt nghỉ**: đổi sang dạng "chạm đánh dấu mọi chỗ ngắt" (chấm theo chỗ bắt buộc + chỗ "cũng được"). Đọc lại cả
    433 câu, sửa khoá ngắt sai (tách động từ khỏi tân ngữ ở câu ngắn, ngắt thừa).
 
+10. **"Đáp án đúng là phương án dài nhất"** (mẹo đoán): kéo dài phương án nhiễu (vẫn sai) ở ~330 câu. Tỉ lệ đáp án dài nhất:
+    Writing P3 75→38%, Writing P2 63→40%, Speaking P1 64→39%, Speaking P2 58→40%. Nối âm: bỏ đuôi «(co-min)» chỉ có ở đáp án —
+    4 câu trong đó còn có 2 đáp án đúng (vd «tur - nit» và «tur - nit (tur-nit)»).
+11. **Speaking P2 · Vị trí bộ 5**: 39 câu mất đề (chỉ còn «Câu nào miêu tả đúng nhất?») → khôi phục đề từ bộ 1–4. Câu phản chiếu
+    (5 bộ) có đáp án «Cả A và C…» trỏ sai chữ cái sau khi cân vị trí → đổi đáp án thành câu đúng, bỏ tham chiếu chữ cái.
+
 ## 3. Còn tồn, cần anh/chị quyết
 
 | # | Vấn đề | Mức | Đề xuất |
 |---|---|---|---|
 | 1 | **Part 2 Medium, bài 4 "Nghe và chọn" có nhiều đáp án đúng.** Ví dụ "Should we discuss the budget today or wait for the full report?" — cả 4 phương án đều trả lời được. Hỏng gần hết: Yes/No, câu hỏi đuôi, câu hỏi lựa chọn, When, Why; hỏng một phần: Where (#3,4,5,10,12), Which (#3,4,6,7,10,11,13), What (#2,7,9,11), How (#4,6,12), Who (#2). Khoảng 100/140 câu. Bộ Hard cùng dạng thì chuẩn ETS (phương án nhiễu lặp từ, sai loại câu hỏi). Bài Ghép Yes/No Medium #0 cũng có 2 đáp án đúng. | Cao | **Đã viết lại chữ** trên nhánh `claude/zen-cannon-zktf1p` (mục 2.7). Còn: chạy `node scripts/subskills/build-part2-audio.mjs` (cần `AZURE_SPEECH_KEY`), commit `part2-audio.json`, rồi mới đưa lên main — chưa có audio mới thì audio sẽ đọc phương án cũ. |
-| 3 | **"Đáp án đúng là phương án dài nhất"**: Writing P3 75%, Speaking P1 64%, Writing P2 63%, Speaking P2 58% (ngẫu nhiên chỉ ~25%). Đây là mẹo đoán được. | Trung bình | Khi viết thêm câu, cho phương án nhiễu dài tương đương. Audit đã in tỉ lệ này cho từng khu để theo dõi. |
+| 3 | **Speaking P2 · Vị trí lặp 36%**: 5 bộ × 75 câu nhưng chỉ 240 câu khác nhau (bộ 2–5 phần lớn là bộ 1 thêm tiền tố «Chọn đáp án đúng nhất:»). Tương tự Miêu tả vật: 311/375. | Trung bình | Gom bộ như Speaking P1 (kèm chuyển tiến độ), hoặc viết thêm câu mới. |
+| 4 | Đáp án dài nhất còn cao ở Speaking P4 (52%) và Writing P1 (42%) — ngoài phạm vi đợt này. | Thấp | Sửa khi viết thêm câu; audit in tỉ lệ này cho từng khu. |
 | 7 | Dải điểm khai ở hai nơi lệch nhau (Part 3 L5: dữ liệu ghi "900+", catalog ghi 600–990). Catalog lộ trình chưa có Đặt câu nhanh, Part 7 dạng câu hỏi, Chunking nhánh Nói, và các subskill Speaking/Writing. | Trung bình | Phase 2: registry là nguồn duy nhất cho cả hub, dashboard và lộ trình. |
 | 8 | Writing P1: lời giải chỉ chép lại đáp án + bản dịch, không giải thích vì sao phương án khác sai. | Thấp | Bổ sung dần. |
 

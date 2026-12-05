@@ -49,8 +49,8 @@
           "question": "Câu nào phù hợp để trả lời câu hỏi của khách bằng SỐ LIỆU CỤ THỂ?",
           "options": [
             { "id": "A", "text": "Please ask at our reception." },
-            { "id": "B", "text": "Our fee is quite reasonable." },
-            { "id": "C", "text": "The fee depends on many things." },
+            { "id": "B", "text": "Our fee is quite reasonable compared to other gyms in the area." },
+            { "id": "C", "text": "The fee depends on many things, such as your schedule." },
             { "id": "D", "text": "Our annual membership fee is 540 dollars, or 50 dollars per month." }
           ],
           "correctAnswers": ["D"],
@@ -87,10 +87,10 @@
           "id": "t4-3-e7",
           "question": "Bạn cần từ chối nhưng vẫn giữ được khách. Cách viết nào tốt nhất?",
           "options": [
-            { "id": "A", "text": "Không nhắc gì đến tin xấu" },
+            { "id": "A", "text": "Không nhắc gì đến tin xấu để khách khỏi phật ý" },
             { "id": "B", "text": "Chỉ nêu tin xấu rồi kết thúc thư" },
             { "id": "C", "text": "Nêu tin xấu, rồi ngay sau đó đưa ra phương án thay thế" },
-            { "id": "D", "text": "Đổ lỗi cho khách hàng" }
+            { "id": "D", "text": "Đổ lỗi cho khách hàng vì đã không đọc kỹ điều kiện" }
           ],
           "correctAnswers": ["C"],
           "explanation": "Kỹ thuật «tin xấu → However/Alternatively → phương án thay thế». Ví dụ: hết bảo hành, NHƯNG có thể tra cứu qua đăng ký online."
@@ -102,7 +102,7 @@
           "options": [
             { "id": "A", "text": "Breakfast included?" },
             { "id": "B", "text": "Is breakfast included?" },
-            { "id": "C", "text": "Tell me if breakfast is included." },
+            { "id": "C", "text": "Tell me right now if breakfast is included or not." },
             { "id": "D", "text": "Could you tell me whether breakfast is included?" }
           ],
           "correctAnswers": ["D"],

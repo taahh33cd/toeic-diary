@@ -734,7 +734,7 @@
             },
             {
               "id": "B",
-              "text": "The shop's name is printing in bold letters."
+              "text": "The shop's name is printing in bold letters on the sign above the door."
             },
             {
               "id": "C",
@@ -898,7 +898,7 @@
           "options": [
             {
               "id": "A",
-              "text": "There are the night skyline ablaze with lights."
+              "text": "There are the night skyline ablaze with the lights of many tall buildings."
             },
             {
               "id": "B",
@@ -983,7 +983,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The waiting room is equipping with rows of seats."
+              "text": "The waiting room is equipping with rows of seats and a small coffee table."
             },
             {
               "id": "B",
@@ -1034,7 +1034,7 @@
             },
             {
               "id": "C",
-              "text": "Snow is blanketing the driveway at the moment."
+              "text": "Snow is blanketing the driveway at the moment, falling from the sky."
             },
             {
               "id": "D",
@@ -1073,11 +1073,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Someone is positioning a waste bin near the entrance."
+              "text": "Someone is positioning a waste bin near the office entrance for convenience."
             },
             {
               "id": "B",
-              "text": "A waste bin is positioning near the office entrance."
+              "text": "A waste bin is positioning near the office entrance for the convenience."
             },
             {
               "id": "C",
@@ -1167,7 +1167,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is bracing steel scaffolding against the building."
+              "text": "Someone is bracing steel scaffolding against the exterior of the building under renovation."
             },
             {
               "id": "D",
@@ -1201,7 +1201,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The overpass is engineering to channel traffic."
+              "text": "The overpass is engineering to channel traffic flow across multiple lanes."
             },
             {
               "id": "B",
@@ -1209,7 +1209,7 @@
             },
             {
               "id": "C",
-              "text": "Traffic is engineering the overpass."
+              "text": "Traffic is engineering the overpass across multiple intersecting lanes."
             },
             {
               "id": "D",
@@ -1333,7 +1333,7 @@
             },
             {
               "id": "B",
-              "text": "The tarmac is dotting with aircraft in various stages."
+              "text": "The tarmac is dotting with aircraft in various stages of preparation."
             },
             {
               "id": "C",
@@ -1341,7 +1341,7 @@
             },
             {
               "id": "D",
-              "text": "There are aircraft dotted at the tarmac."
+              "text": "There are aircraft dotted at the tarmac, preparing for their departure."
             }
           ],
           "correct_answers": [
@@ -1508,7 +1508,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is cramming antique treasures into the shop."
+              "text": "Someone is cramming an eclectic assortment of antique treasures into the shop."
             },
             {
               "id": "D",
@@ -1585,7 +1585,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Commuters are bustling the station concourse."
+              "text": "Commuters are bustling the station concourse, arriving and departing."
             },
             {
               "id": "B",
@@ -1597,7 +1597,7 @@
             },
             {
               "id": "D",
-              "text": "There is commuters bustling at the station."
+              "text": "There is commuters bustling at the station concourse, arriving and leaving."
             }
           ],
           "correct_answers": [

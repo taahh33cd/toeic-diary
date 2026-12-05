@@ -113,7 +113,7 @@
           "options": [
             {
               "id": "A",
-              "text": "cooking room"
+              "text": "home cooking room"
             },
             {
               "id": "B",
@@ -121,11 +121,11 @@
             },
             {
               "id": "C",
-              "text": "food factory"
+              "text": "food-making factory"
             },
             {
               "id": "D",
-              "text": "meal house"
+              "text": "meal-serving building"
             }
           ],
           "correct_answers": [

@@ -147,7 +147,7 @@
           "id": "t6-1-h3",
           "question": "Đoạn nào có mạch nối tốt hơn?",
           "options": [
-            { "id": "A", "text": "Free transport cuts car use. Also it helps poor people. Also it is good for air quality. Also the city becomes quieter." },
+            { "id": "A", "text": "Free transport cuts car use. Also it helps poor people who pay a lot every month. Also it is good for air quality in the city. Also the city becomes quieter at night and at the weekend." },
             { "id": "B", "text": "Free transport cuts car use. More importantly, it reaches the households that struggle most with monthly costs. The cleaner air that follows is a benefit the whole city shares." },
             { "id": "C", "text": "Free transport cuts car use, it helps poor people, it is good for air quality, the city becomes quieter." },
             { "id": "D", "text": "Free transport cuts car use. Because it helps poor people. Because it is good for air quality." }

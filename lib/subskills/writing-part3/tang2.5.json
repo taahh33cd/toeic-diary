@@ -42,7 +42,7 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "The environment is one of the greatest challenges facing the world today." },
-            { "id": "B", "text": "Both governments and individuals have a role to play in protecting the environment." },
+            { "id": "B", "text": "Both governments and individuals have an important role to play in protecting the environment for future generations." },
             { "id": "C", "text": "I disagree, because the decisions that add up to an environmental problem are made one household at a time." },
             { "id": "D", "text": "Governments have more power than individuals to change things quickly." }
           ],
@@ -70,8 +70,8 @@
           "question": "Câu mở bài nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Sharing a drill between forty households saves money and space, and it also means the drill is never there on the morning you need it." },
-            { "id": "B", "text": "A tool library is a place where people borrow tools instead of buying them." },
-            { "id": "C", "text": "Tool libraries are a wonderful idea that every neighbourhood should copy." },
+            { "id": "B", "text": "A tool library is a place where people borrow tools such as drills and ladders instead of buying them, usually for a small yearly fee." },
+            { "id": "C", "text": "Tool libraries are a wonderful idea that every neighbourhood in the country should copy as soon as it possibly can." },
             { "id": "D", "text": "These schemes rarely last more than a year in practice." }
           ],
           "correctAnswers": ["A"],
@@ -85,8 +85,8 @@
           "options": [
             { "id": "A", "text": "Planting trees would make the main street far more pleasant to walk down." },
             { "id": "B", "text": "Of the three projects, the repair workshops would change the most habits, because they teach something that outlasts the funding." },
-            { "id": "C", "text": "The community group should discuss the options carefully before deciding." },
-            { "id": "D", "text": "All three projects would benefit the neighbourhood in different ways." }
+            { "id": "C", "text": "The community group should discuss the three options carefully with residents before deciding on any of them." },
+            { "id": "D", "text": "All three projects would benefit the neighbourhood in different ways, so it is hard to choose only one of them over the other two." }
           ],
           "correctAnswers": ["B"],
           "explanation": "B chọn rõ, nhắc ba phương án, và nêu tiêu chí «tồn tại lâu hơn khoản tài trợ» — tiêu chí này sắc vì nó tự loại được hai phương án kia mà chưa cần thêm câu nào. A chọn nhưng lờ hai phương án; C và D không chọn."
@@ -98,9 +98,9 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Modern products break far more easily than they used to." },
-            { "id": "B", "text": "Repairing things is better for the environment than replacing them." },
+            { "id": "B", "text": "Repairing things is better for the environment than replacing them, and it often saves people money too." },
             { "id": "C", "text": "All countries should introduce this requirement, because a product that cannot be opened was designed to be thrown away." },
-            { "id": "D", "text": "Manufacturers would find this requirement expensive to meet." }
+            { "id": "D", "text": "Manufacturers would find this requirement expensive to meet, and some might raise their prices for customers as a result." }
           ],
           "correctAnswers": ["C"],
           "explanation": "A và B đúng nhưng không trả lời «có nên bắt buộc không». D là một phản biện. C trả lời dứt khoát và lý do của nó nói về Ý ĐỒ THIẾT KẾ chứ không phải hậu quả môi trường — góc nhìn hẹp hơn nên dễ chống đỡ bằng ví dụ hơn."

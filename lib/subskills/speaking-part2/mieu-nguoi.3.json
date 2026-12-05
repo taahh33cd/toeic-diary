@@ -1349,7 +1349,7 @@
           "options": [
             {
               "id": "A",
-              "text": "One person is hiding a document."
+              "text": "One person is hiding a document from the other individual."
             },
             {
               "id": "B",
@@ -1393,7 +1393,7 @@
             },
             {
               "id": "B",
-              "text": "They are waving flags in the air."
+              "text": "They are waving small flags in the air to cheer."
             },
             {
               "id": "C",

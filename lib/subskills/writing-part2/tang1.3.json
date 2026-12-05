@@ -78,9 +78,9 @@
           "question": "Mission 2 yêu cầu bạn làm gì?",
           "options": [
             { "id": "A", "text": "Giải thích lý do xảy ra sự cố" },
-            { "id": "B", "text": "Hứa sẽ hoàn tiền" },
+            { "id": "B", "text": "Hứa sẽ hoàn tiền toàn bộ cho khách" },
             { "id": "C", "text": "Từ chối trách nhiệm" },
-            { "id": "D", "text": "Hỏi khách hai câu" }
+            { "id": "D", "text": "Hỏi khách hai câu về đơn hàng" }
           ],
           "correctAnswers": ["A"],
           "explanation": "'explain why the problem happened'. Bạn được phép TỰ NGHĨ RA lý do hợp lý — ví dụ lỗi khâu đóng gói hoặc hư hỏng trong quá trình vận chuyển."
@@ -105,10 +105,10 @@
           "emailRef": "B",
           "question": "'Provide the information requested' — e-mail đề đang xin thông tin gì ở bạn?",
           "options": [
-            { "id": "A", "text": "Số điện thoại liên lạc" },
+            { "id": "A", "text": "Số điện thoại liên lạc (contact number)" },
             { "id": "B", "text": "Số người đi cùng" },
             { "id": "C", "text": "Yêu cầu về chế độ ăn (dietary requirements)" },
-            { "id": "D", "text": "Địa chỉ nhận tài liệu" }
+            { "id": "D", "text": "Địa chỉ nhận tài liệu (mailing address)" }
           ],
           "correctAnswers": ["C"],
           "explanation": "'please let us know if you have any dietary requirements'. Đây là yêu cầu duy nhất trong thân thư — phải nêu rõ bạn ăn chay, dị ứng, hoặc không có yêu cầu gì."
@@ -195,9 +195,9 @@
           "question": "E-mail đề mở bằng 'Dear Sir or Madam' và kết bằng 'Yours faithfully'. Cặp này cho biết điều gì?",
           "options": [
             { "id": "A", "text": "Đây là cặp mở–kết chuẩn của tiếng Anh-Anh khi không biết tên người nhận" },
-            { "id": "B", "text": "Người viết đang tức giận" },
+            { "id": "B", "text": "Người viết đang tức giận nên cố tình viết thật trang trọng" },
             { "id": "C", "text": "Người viết là cấp trên" },
-            { "id": "D", "text": "Đây là e-mail cá nhân, không phải công việc" }
+            { "id": "D", "text": "Đây là e-mail cá nhân giữa bạn bè, không phải thư công việc" }
           ],
           "correctAnswers": ["A"],
           "explanation": "Quy tắc Anh-Anh: 'Dear Sir or Madam' → 'Yours faithfully'. Nếu mở bằng tên cụ thể ('Dear Mr. Nowak') thì kết bằng 'Yours sincerely'."
@@ -279,7 +279,7 @@
           "question": "Với vai nhân viên Customer Care, giọng văn nào phù hợp nhất?",
           "options": [
             { "id": "A", "text": "Ngắn gọn và cứng rắn, nêu thẳng quy định" },
-            { "id": "B", "text": "Thân mật như bạn bè để khách thấy dễ chịu" },
+            { "id": "B", "text": "Thân mật như bạn bè lâu năm để khách thấy dễ chịu hơn" },
             { "id": "C", "text": "Lịch sự, chủ động hỗ trợ, xưng 'we' thay mặt công ty" },
             { "id": "D", "text": "Xin lỗi liên tục trong mọi câu" }
           ],
@@ -299,7 +299,7 @@
           "options": [
             { "id": "A", "text": "Have you ordered from us before?" },
             { "id": "B", "text": "How many boxes did you order in total?" },
-            { "id": "C", "text": "Why did you not check the boxes on arrival?" },
+            { "id": "C", "text": "Why did you not check the boxes carefully when they first arrived?" },
             { "id": "D", "text": "Would you like us to send replacements or issue a credit note?" }
           ],
           "correctAnswers": ["D"],
@@ -312,7 +312,7 @@
           "question": "Khách viết 'This is the second time this has happened'. Chi tiết này ảnh hưởng thế nào tới thư trả lời?",
           "options": [
             { "id": "A", "text": "Lời xin lỗi phải nặng hơn và nên hứa biện pháp ngăn tái diễn" },
-            { "id": "B", "text": "Không ảnh hưởng gì, cứ viết như lần đầu" },
+            { "id": "B", "text": "Không ảnh hưởng gì, cứ viết như lần đầu khách khiếu nại với bạn" },
             { "id": "C", "text": "Bạn nên yêu cầu khách chứng minh lần trước" },
             { "id": "D", "text": "Bạn nên từ chối vì khách hay khiếu nại" }
           ],
@@ -371,7 +371,7 @@
           "options": [
             { "id": "A", "text": "Yêu cầu khách gọi lại lần nữa" },
             { "id": "B", "text": "Thừa nhận và xin lỗi cụ thể về việc không phản hồi cuộc gọi thứ Sáu" },
-            { "id": "C", "text": "Giải thích rằng khách đã gọi nhầm số" },
+            { "id": "C", "text": "Giải thích rằng khách đã gọi nhầm số của bộ phận kỹ thuật vào thứ Sáu" },
             { "id": "D", "text": "Không cần đề cập vì Directions không nhắc tới" }
           ],
           "correctAnswers": ["B"],
@@ -386,7 +386,7 @@
             { "id": "A", "text": "Không quan trọng, chỉ là thông tin nền" },
             { "id": "B", "text": "Nó cho biết khách là khách quen" },
             { "id": "C", "text": "Nó quyết định câu trả lời cho câu hỏi về bảo hành" },
-            { "id": "D", "text": "Nó cho biết máy đã hết hạn sử dụng" }
+            { "id": "D", "text": "Nó cho biết chiếc máy đã hết hạn sử dụng theo nhà sản xuất" }
           ],
           "correctAnswers": ["C"],
           "explanation": "Bảo hành thường 12 tháng → 14 tháng là đã quá hạn. Bạn phải trả lời dứt khoát (còn/hết bảo hành) rồi mới gợi ý phương án. Bỏ qua con số này là trả lời trống rỗng."
@@ -397,9 +397,9 @@
           "emailRef": "D",
           "question": "Khách nói không còn hoá đơn giấy nhưng đã thanh toán bằng thẻ và đăng ký sản phẩm online. Bạn nên xử lý thế nào?",
           "options": [
-            { "id": "A", "text": "Từ chối hỗ trợ vì không có hoá đơn" },
+            { "id": "A", "text": "Từ chối hỗ trợ vì chính sách bảo hành bắt buộc phải có hoá đơn giấy" },
             { "id": "B", "text": "Bỏ qua chi tiết này vì Directions không nhắc" },
-            { "id": "C", "text": "Yêu cầu khách tới cửa hàng xin cấp lại hoá đơn" },
+            { "id": "C", "text": "Yêu cầu khách quay lại cửa hàng xin cấp lại hoá đơn rồi mới xử lý" },
             { "id": "D", "text": "Cho biết bản đăng ký online đủ để tra cứu, khách không cần hoá đơn giấy" }
           ],
           "correctAnswers": ["D"],

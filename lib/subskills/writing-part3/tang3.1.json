@@ -86,7 +86,7 @@
           "options": [
             { "id": "A", "text": "This is because small companies are better places for new employees to learn." },
             { "id": "B", "text": "Small companies are an important part of every national economy." },
-            { "id": "C", "text": "Many young people today are looking for jobs in small companies." },
+            { "id": "C", "text": "Many young people today are looking for jobs in small companies, because they hope to learn many different skills there." },
             { "id": "D", "text": "In my first job at a firm of nine people, I answered the phone, wrote invoices and met clients in the same week." }
           ],
           "correctAnswers": ["D"],
@@ -104,9 +104,9 @@
           "question": "Câu nào là ví dụ CỤ THỂ, không phải câu khái quát thứ hai?",
           "options": [
             { "id": "A", "text": "When Tallinn stopped charging residents for buses, car traffic in the centre fell noticeably within the first year." },
-            { "id": "B", "text": "As a result, fewer people choose to drive their cars into the city centre." },
+            { "id": "B", "text": "As a result, fewer people choose to drive their cars into the city centre during the busy morning hours." },
             { "id": "C", "text": "Traffic is one of the most serious problems facing cities today." },
-            { "id": "D", "text": "This shows that free transport really does reduce the number of cars." }
+            { "id": "D", "text": "This shows that free transport really does reduce the number of cars on the roads of a busy city like ours." }
           ],
           "correctAnswers": ["A"],
           "explanation": "B và D đều chỉ nói lại luận điểm — D còn nguy hiểm hơn vì nó mở đầu bằng «This shows that», khiến người viết tưởng mình vừa chứng minh xong. C là câu dẫn nhập chung. Chỉ A có một nơi chốn và một khoảng thời gian."
@@ -117,7 +117,7 @@
           "passageRef": "claim3",
           "question": "Câu nào là ví dụ CỤ THỂ, không phải câu khái quát thứ hai?",
           "options": [
-            { "id": "A", "text": "Managing a team becomes more complicated when everyone follows a different schedule." },
+            { "id": "A", "text": "Managing a team becomes much more complicated when everyone follows a different schedule from week to week." },
             { "id": "B", "text": "Last quarter my manager needed eleven days to find a two-hour slot when all six of us were free." },
             { "id": "C", "text": "Companies need to think carefully before introducing flexible working hours." },
             { "id": "D", "text": "It is difficult for managers to organise their teams under such conditions." }
@@ -132,9 +132,9 @@
           "question": "Câu nào là ví dụ CỤ THỂ, không phải câu khái quát thứ hai?",
           "options": [
             { "id": "A", "text": "Studying alone can be discouraging over a long period." },
-            { "id": "B", "text": "Motivation is the key to success in any kind of learning." },
+            { "id": "B", "text": "Motivation is the key to success in any kind of learning, whether it is a language, a sport or an instrument." },
             { "id": "C", "text": "I gave up learning Japanese twice on my own, then finished a whole textbook with two classmates who met me every Tuesday." },
-            { "id": "D", "text": "That is why learning in a group is more effective than learning by yourself." }
+            { "id": "D", "text": "That is why learning in a group is more effective than learning by yourself, especially for busy adults with jobs." }
           ],
           "correctAnswers": ["C"],
           "explanation": "C mạnh vì nó có ĐỐI CHIẾU: hai lần bỏ cuộc một mình so với một quyển sách học xong cùng bạn. Cấu trúc «tôi đã thất bại theo cách A, rồi thành công theo cách B» tự nó là một lập luận, không cần câu kết luận nào thêm."
@@ -145,10 +145,10 @@
           "passageRef": "claim5",
           "question": "Câu nào là ví dụ CỤ THỂ, không phải câu khái quát thứ hai?",
           "options": [
-            { "id": "A", "text": "Knowing too much about a film in advance takes away the pleasure of watching it." },
+            { "id": "A", "text": "Knowing too much about a film in advance takes away the pleasure of watching it and of being surprised by the story." },
             { "id": "B", "text": "A review I read last summer mentioned the ending in its second paragraph, and I spent the whole film waiting for something I already knew." },
             { "id": "C", "text": "Film reviews are written by critics who watch films professionally." },
-            { "id": "D", "text": "For this reason, many people prefer not to read reviews before going to the cinema." }
+            { "id": "D", "text": "For this reason, many people prefer not to read any reviews at all before going to the cinema with their friends or family at the weekend." }
           ],
           "correctAnswers": ["B"],
           "explanation": "A là chính luận điểm viết lại. C là thông tin nền không phục vụ gì. D nói người khác làm gì, không chứng minh việc đó có hại. B kể đúng một lần đã xảy ra, và đó là tất cả những gì cần."
@@ -160,7 +160,7 @@
           "options": [
             { "id": "A", "text": "Ví dụ cụ thể → luận điểm → lời khuyên" },
             { "id": "B", "text": "Câu hỏi tu từ → luận điểm → câu hỏi tu từ khác" },
-            { "id": "C", "text": "Câu chủ đề → hai ba câu khái quát nữa cho dài → câu kết" },
+            { "id": "C", "text": "Câu chủ đề → hai ba câu khái quát nữa cho đủ độ dài → câu kết lại ý" },
             { "id": "D", "text": "Câu chủ đề nêu lý do → giải thích vì sao lý do đó đúng → ví dụ cụ thể" }
           ],
           "correctAnswers": ["D"],

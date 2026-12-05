@@ -413,7 +413,7 @@
             },
             {
               "id": "B",
-              "text": "They seem angry at each other."
+              "text": "They seem angry at each other during the conversation."
             },
             {
               "id": "C",
@@ -932,7 +932,7 @@
             },
             {
               "id": "C",
-              "text": "seems"
+              "text": "apparent"
             },
             {
               "id": "D",
@@ -1112,7 +1112,7 @@
             },
             {
               "id": "C",
-              "text": "It might be an empty library."
+              "text": "It might be an empty library late in the evening."
             },
             {
               "id": "D",
@@ -1228,7 +1228,7 @@
             },
             {
               "id": "B",
-              "text": "He seems to be washing dishes."
+              "text": "He seems to be washing dishes in the building kitchen."
             },
             {
               "id": "C",
@@ -1262,7 +1262,7 @@
             },
             {
               "id": "C",
-              "text": "They might be studying a map."
+              "text": "They might be studying a map of the city together."
             },
             {
               "id": "D",
@@ -1378,7 +1378,7 @@
             },
             {
               "id": "B",
-              "text": "It is definitely a hospital."
+              "text": "It is definitely a hospital, without any doubt at all."
             },
             {
               "id": "C",

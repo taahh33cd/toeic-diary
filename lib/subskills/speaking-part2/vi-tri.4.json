@@ -314,11 +314,11 @@
             },
             {
               "id": "B",
-              "text": "Bên cạnh"
+              "text": "Bên cạnh (đứng sát một bên)"
             },
             {
               "id": "C",
-              "text": "Đằng sau"
+              "text": "Đằng sau (bị vật phía trước che khuất)"
             },
             {
               "id": "D",
@@ -1068,7 +1068,7 @@
             },
             {
               "id": "B",
-              "text": "In addition..."
+              "text": "In addition to the background..."
             },
             {
               "id": "C",
@@ -1076,7 +1076,7 @@
             },
             {
               "id": "D",
-              "text": "Look back..."
+              "text": "Looking back again at the background..."
             }
           ],
           "correct_answers": [
@@ -1140,7 +1140,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Left side has a man. He wears blue. He takes a book from the top."
+              "text": "Left side has a man. He wears a blue shirt. He takes a book from the top shelf."
             },
             {
               "id": "B",
@@ -1366,7 +1366,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Cars are at both sides."
+              "text": "Cars are at both sides of the street in parking."
             },
             {
               "id": "B",
@@ -1378,7 +1378,7 @@
             },
             {
               "id": "D",
-              "text": "Cars parked parallel."
+              "text": "Cars parked parallel on the two street sides."
             }
           ],
           "correct_answers": [
@@ -1432,15 +1432,15 @@
             },
             {
               "id": "C",
-              "text": "Cả A và C đều tốt nhưng A tự nhiên hơn."
+              "text": "The building is reflecting the water."
             },
             {
               "id": "D",
-              "text": "The water has building's reflection."
+              "text": "The water has the building's reflection."
             }
           ],
           "correct_answers": [
-            "C"
+            "A"
           ],
           "explanation": "is reflected in the water (được phản chiếu dưới nước).",
           "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H13",
@@ -1532,7 +1532,7 @@
             },
             {
               "id": "C",
-              "text": "Chỉ vị trí bên phải."
+              "text": "Chỉ vị trí bên phải (right) của vật thể."
             },
             {
               "id": "D",
@@ -1594,13 +1594,13 @@
             },
             {
               "id": "D",
-              "text": "Tất cả đều đúng, nhưng 'spanning' hoặc 'crossing' mang tính mô tả hành động tĩnh rất chuyên nghiệp."
+              "text": "Cả ba câu còn lại đều đúng"
             }
           ],
           "correct_answers": [
             "D"
           ],
-          "explanation": "spanning / crossing (bắc qua / vắt ngang qua).",
+          "explanation": "Cả ba câu đều đúng. 'spanning' / 'crossing' (bắc qua, vắt ngang qua) là cách tả trạng thái tĩnh nghe chuyên nghiệp hơn 'is over'.",
           "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H19",
           "image_path": "images/part2/s2/p2_s2_h19.jpg"
         },
@@ -1640,7 +1640,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Buildings are near each other."
+              "text": "Buildings are near each other, and they are making a sky line."
             },
             {
               "id": "B",
@@ -1648,7 +1648,7 @@
             },
             {
               "id": "C",
-              "text": "Many buildings are tall."
+              "text": "Many buildings are tall, and they are standing in the sky."
             },
             {
               "id": "D",
@@ -1698,7 +1698,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A is front, B is back."
+              "text": "A is front, B is back, and B is behind A in picture."
             },
             {
               "id": "B",
@@ -1706,7 +1706,7 @@
             },
             {
               "id": "C",
-              "text": "Here is A, there is B."
+              "text": "Here is A, and over there, far away, there is B."
             },
             {
               "id": "D",
@@ -1756,7 +1756,7 @@
           "options": [
             {
               "id": "A",
-              "text": "covers everywhere"
+              "text": "covers everywhere / is all over the place"
             },
             {
               "id": "B",
@@ -1764,7 +1764,7 @@
             },
             {
               "id": "C",
-              "text": "looks large in the picture"
+              "text": "looks large in the picture / is very big in its size"
             },
             {
               "id": "D",

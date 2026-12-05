@@ -226,7 +226,7 @@
           "options": [
             {
               "id": "A",
-              "text": "sa - vit (sa-vit)"
+              "text": "sa - vit"
             },
             {
               "id": "B",
@@ -254,7 +254,7 @@
           "options": [
             {
               "id": "A",
-              "text": "loo - kup (loo-kup)"
+              "text": "loo - kup"
             },
             {
               "id": "B",
@@ -286,7 +286,7 @@
             },
             {
               "id": "B",
-              "text": "fa - dout (fa-dout)"
+              "text": "fa - dout"
             },
             {
               "id": "C",
@@ -314,7 +314,7 @@
             },
             {
               "id": "B",
-              "text": "li - von (li-von)"
+              "text": "li - von"
             },
             {
               "id": "C",
@@ -338,7 +338,7 @@
           "options": [
             {
               "id": "A",
-              "text": "cu - tit (cu-tit)"
+              "text": "cu - tit"
             },
             {
               "id": "B",
@@ -370,11 +370,11 @@
             },
             {
               "id": "B",
-              "text": "ru - nout"
+              "text": "ru - n - out"
             },
             {
               "id": "C",
-              "text": "ru - nout (ru-nout)"
+              "text": "ru - nout"
             },
             {
               "id": "D",
@@ -394,7 +394,7 @@
           "options": [
             {
               "id": "A",
-              "text": "spea - kup (spea-kup)"
+              "text": "spea - kup"
             },
             {
               "id": "B",
@@ -430,7 +430,7 @@
             },
             {
               "id": "C",
-              "text": "tou - tchit (tou-tchit)"
+              "text": "tou - tchit"
             },
             {
               "id": "D",
@@ -450,7 +450,7 @@
           "options": [
             {
               "id": "A",
-              "text": "le - tup (le-tup)"
+              "text": "le - tup"
             },
             {
               "id": "B",
@@ -486,7 +486,7 @@
             },
             {
               "id": "C",
-              "text": "ba - ckout (ba-ckout)"
+              "text": "ba - ckout"
             },
             {
               "id": "D",

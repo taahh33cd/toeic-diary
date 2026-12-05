@@ -23,7 +23,7 @@
           "question": "E-mail đề không ghi tên người gửi, chỉ ghi «Customer Service Department». Xưng hô nào đúng?",
           "options": [
             { "id": "A", "text": "Dear Sir," },
-            { "id": "B", "text": "Dear Mr. Customer Service," },
+            { "id": "B", "text": "Dear Mr. Customer Service Department," },
             { "id": "C", "text": "Hi Customer Service," },
             { "id": "D", "text": "To the Customer Service Department," }
           ],
@@ -36,8 +36,8 @@
           "question": "Bạn viết thư gửi một công ty mà hoàn toàn không biết ai sẽ đọc. Xưng hô nào phù hợp nhất?",
           "options": [
             { "id": "A", "text": "To Whom It May Concern," },
-            { "id": "B", "text": "Dear Friend," },
-            { "id": "C", "text": "Hello there," },
+            { "id": "B", "text": "Dear Friend at the Company," },
+            { "id": "C", "text": "Hello there, whoever reads this," },
             { "id": "D", "text": "Dear Company," }
           ],
           "correctAnswers": ["A"],
@@ -61,10 +61,10 @@
           "id": "t3-1-e5",
           "question": "Câu nào là câu chào hỏi mở đầu LỊCH SỰ, dùng được trong bài thi?",
           "options": [
-            { "id": "A", "text": "Good morning, buddy." },
+            { "id": "A", "text": "Good morning, buddy, hope you are doing well." },
             { "id": "B", "text": "Hi! What's up?" },
             { "id": "C", "text": "Thank you for your e-mail dated August 29." },
-            { "id": "D", "text": "Long time no see!" }
+            { "id": "D", "text": "Long time no see! How have you been lately?" }
           ],
           "correctAnswers": ["C"],
           "explanation": "Câu chào lịch sự luôn nhắc lại ngày hoặc chủ đề e-mail của họ. Ba đáp án còn lại thuộc mức suồng sã, không dùng trong e-mail công việc."
@@ -103,7 +103,7 @@
             { "id": "A", "text": "Best regards," },
             { "id": "B", "text": "Talk to you later!" },
             { "id": "C", "text": "Sincerely," },
-            { "id": "D", "text": "Yours truly," }
+            { "id": "D", "text": "Yours very truly," }
           ],
           "correctAnswers": ["B"],
           "explanation": "«Talk to you later!» nằm ở đầu casual của thang trang trọng, chỉ dùng với bạn bè. Ba đáp án còn lại đều an toàn trong e-mail công việc."

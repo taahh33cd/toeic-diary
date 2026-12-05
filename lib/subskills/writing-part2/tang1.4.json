@@ -77,10 +77,10 @@
           "emailRef": "A",
           "question": "'Make ONE alternative offer' nghĩa là gì?",
           "options": [
-            { "id": "A", "text": "Xin lỗi thêm một lần nữa" },
+            { "id": "A", "text": "Xin lỗi khách thêm một lần nữa ở cuối thư" },
             { "id": "B", "text": "Đề nghị một phương án thay thế cho khách" },
             { "id": "C", "text": "Hỏi khách một câu" },
-            { "id": "D", "text": "Từ chối hoàn tiền" }
+            { "id": "D", "text": "Từ chối hoàn tiền và giải thích chính sách" }
           ],
           "correctAnswers": ["B"],
           "explanation": "'alternative' = phương án thay thế. Ví dụ: chuyển sang lớp khác, giữ tiền làm tín dụng học phí, hoặc học lớp online."
@@ -135,7 +135,7 @@
           "options": [
             { "id": "A", "text": "Có huỷ toàn bộ chuyến đi hay không" },
             { "id": "B", "text": "Chấp nhận giờ bay mới, hay bay sớm hơn một ngày" },
-            { "id": "C", "text": "Đổi khách sạn hay giữ nguyên" },
+            { "id": "C", "text": "Đổi sang khách sạn khác hay giữ nguyên đặt phòng" },
             { "id": "D", "text": "Có mua bảo hiểm du lịch hay không" }
           ],
           "correctAnswers": ["B"],
@@ -209,9 +209,9 @@
           "question": "Quan hệ giữa hai bên là gì?",
           "options": [
             { "id": "A", "text": "Doanh nghiệp ↔ khách hàng" },
-            { "id": "B", "text": "Nhà cung cấp ↔ đại lý" },
+            { "id": "B", "text": "Nhà cung cấp ↔ đại lý (hai công ty)" },
             { "id": "C", "text": "Đồng nghiệp trong cùng công ty (nội bộ)" },
-            { "id": "D", "text": "Nhà tuyển dụng ↔ ứng viên" }
+            { "id": "D", "text": "Nhà tuyển dụng ↔ ứng viên xin việc" }
           ],
           "correctAnswers": ["C"],
           "explanation": "'Dear colleagues' và 'All Staff' cho biết đây là e-mail nội bộ. Mức trang trọng vừa phải — vẫn dùng 'Dear Mr. Barrett' và 'Best regards'."
@@ -250,7 +250,7 @@
           "emailRef": "C",
           "question": "Với vai khách hàng bị đổi giờ bay, giọng văn nào phù hợp nhất?",
           "options": [
-            { "id": "A", "text": "Giận dữ, đòi bồi thường ngay lập tức" },
+            { "id": "A", "text": "Giận dữ, đòi công ty du lịch bồi thường ngay lập tức" },
             { "id": "B", "text": "Lịch sự, nêu rõ quyết định và hỏi thêm thông tin" },
             { "id": "C", "text": "Xin lỗi vì đã làm phiền công ty du lịch" },
             { "id": "D", "text": "Suồng sã vì đã quen nhân viên tư vấn" }
@@ -299,7 +299,7 @@
           "options": [
             { "id": "A", "text": "Khi nào khách nhận lại được tiền" },
             { "id": "B", "text": "Vì sao khoá học bị huỷ" },
-            { "id": "C", "text": "Có khoá học nào khác không" },
+            { "id": "C", "text": "Có khoá học nào khác để thay thế cho khoá bị huỷ không" },
             { "id": "D", "text": "Học phí là bao nhiêu" }
           ],
           "correctAnswers": ["A"],
@@ -343,7 +343,7 @@
             { "id": "A", "text": "Có — bạn phải liệt kê 5 mật khẩu cũ của mình" },
             { "id": "B", "text": "Có — bạn phải hỏi lại 5 mật khẩu đó là gì" },
             { "id": "C", "text": "Không — đây là quy định, chỉ cần tuân theo, không cần phản hồi" },
-            { "id": "D", "text": "Không — nhưng bạn phải phản đối vì quy định vô lý" }
+            { "id": "D", "text": "Không — nhưng bạn nên phản đối vì quy định này vô lý và bất tiện" }
           ],
           "correctAnswers": ["C"],
           "explanation": "Phân biệt QUY ĐỊNH với YÊU CẦU PHẢN HỒI. Chỉ câu 'Please reply once you have completed the reset' mới tạo mission."

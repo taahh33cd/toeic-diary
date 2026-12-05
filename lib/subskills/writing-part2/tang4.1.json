@@ -36,9 +36,9 @@
           "question": "Câu này thuộc nhóm chức năng nào? «One thing I can recommend is our weekend class.»",
           "options": [
             { "id": "A", "text": "Đề nghị / gợi ý" },
-            { "id": "B", "text": "Xin lỗi" },
-            { "id": "C", "text": "Câu kết" },
-            { "id": "D", "text": "Xưng hô" }
+            { "id": "B", "text": "Xin lỗi / nhận lỗi" },
+            { "id": "C", "text": "Câu kết thư" },
+            { "id": "D", "text": "Xưng hô người nhận" }
           ],
           "correctAnswers": ["A"],
           "explanation": "«One thing I can recommend is…» là khuôn D trong mục Đề nghị/Gợi ý. Dùng khi Directions ghi «make a suggestion/recommendation»."
@@ -62,8 +62,8 @@
           "question": "Directions ghi «make an apology». Câu nào hoàn thành mission này?",
           "options": [
             { "id": "A", "text": "On behalf of my store, I would like to apologize for the problem with your book." },
-            { "id": "B", "text": "Could you tell me when you placed the order?" },
-            { "id": "C", "text": "I am attaching some information on our products." },
+            { "id": "B", "text": "Could you tell me exactly when you placed the order for this book?" },
+            { "id": "C", "text": "I am attaching some information on our newest products for your reference." },
             { "id": "D", "text": "Thank you for your e-mail dated June 5." }
           ],
           "correctAnswers": ["A"],
@@ -74,9 +74,9 @@
           "id": "t4-1-e6",
           "question": "Directions ghi «ask ONE question». Câu nào hoàn thành mission này?",
           "options": [
-            { "id": "A", "text": "We are very sorry for the delay." },
+            { "id": "A", "text": "We are very sorry for the delay in shipping your order." },
             { "id": "B", "text": "Would you give us a call or visit if you would like a refund?" },
-            { "id": "C", "text": "We will replace the item free of charge." },
+            { "id": "C", "text": "We will replace the damaged item free of charge next week." },
             { "id": "D", "text": "Sincerely yours," }
           ],
           "correctAnswers": ["B"],

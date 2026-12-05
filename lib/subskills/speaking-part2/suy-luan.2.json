@@ -319,7 +319,7 @@
           "options": [
             {
               "id": "A",
-              "text": "phone"
+              "text": "smartphone"
             },
             {
               "id": "B",
@@ -439,7 +439,7 @@
           "options": [
             {
               "id": "A",
-              "text": "She seems noisy."
+              "text": "She seems nervous."
             },
             {
               "id": "B",
@@ -679,7 +679,7 @@
           "options": [
             {
               "id": "A",
-              "text": "tired"
+              "text": "exhausted"
             },
             {
               "id": "B",
@@ -864,7 +864,7 @@
           "options": [
             {
               "id": "A",
-              "text": "He might be washing dishes."
+              "text": "He might be washing the dirty dishes."
             },
             {
               "id": "B",
@@ -1048,7 +1048,7 @@
             },
             {
               "id": "B",
-              "text": "She is probably washing clothes."
+              "text": "She is probably washing her clothes at home."
             },
             {
               "id": "C",
@@ -1086,7 +1086,7 @@
             },
             {
               "id": "D",
-              "text": "He might be teaching a class."
+              "text": "He might be teaching a math class."
             }
           ],
           "correct_answers": [
@@ -1146,7 +1146,7 @@
             },
             {
               "id": "D",
-              "text": "She seems asleep."
+              "text": "She seems annoyed."
             }
           ],
           "correct_answers": [
@@ -1408,7 +1408,7 @@
             },
             {
               "id": "B",
-              "text": "He is probably buying groceries."
+              "text": "He is probably buying some groceries."
             },
             {
               "id": "C",
@@ -1506,7 +1506,7 @@
             },
             {
               "id": "D",
-              "text": "Overall, it seems like a hospital room."
+              "text": "Overall, it seems like a hospital waiting room."
             }
           ],
           "correct_answers": [

@@ -663,7 +663,7 @@
             },
             {
               "id": "B",
-              "text": "A large aircraft is parking on the tarmac."
+              "text": "A large aircraft is parking on the tarmac near the terminal building."
             },
             {
               "id": "C",
@@ -705,7 +705,7 @@
             },
             {
               "id": "B",
-              "text": "Workstations are separating by partitions."
+              "text": "Workstations are separating by tall partitions in the open office."
             },
             {
               "id": "C",
@@ -948,7 +948,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Colorful flowers are in full blooming."
+              "text": "Colorful flowers are in full blooming in the garden bed."
             },
             {
               "id": "B",
@@ -1097,7 +1097,7 @@
             },
             {
               "id": "B",
-              "text": "Traffic signals are visibly clear at the crossing."
+              "text": "Traffic signals are visibly clear at the crossing, and road markings too."
             },
             {
               "id": "C",
@@ -1105,7 +1105,7 @@
             },
             {
               "id": "D",
-              "text": "There is traffic signals and markings visible."
+              "text": "There is traffic signals and road markings visible at the busy crossing."
             }
           ],
           "correct_answers": [
@@ -1135,7 +1135,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The surrounding landscape is reflecting the lake surface."
+              "text": "The surrounding landscape is reflecting the mirror-like surface of the lake perfectly."
             },
             {
               "id": "B",
@@ -1181,7 +1181,7 @@
             },
             {
               "id": "B",
-              "text": "Assorted antiques are densely packing into every space."
+              "text": "Assorted antiques and collectibles are densely packing into every available space."
             },
             {
               "id": "C",
@@ -1345,11 +1345,11 @@
           "options": [
             {
               "id": "A",
-              "text": "There is freight containers stacked in the yard."
+              "text": "There is freight containers stacked in towering columns in the shipping yard."
             },
             {
               "id": "B",
-              "text": "Freight containers are stacking in towering columns."
+              "text": "Freight containers are stacking in towering columns throughout the yard."
             },
             {
               "id": "C",
@@ -1391,11 +1391,11 @@
             },
             {
               "id": "B",
-              "text": "The corridor is characterizing by symmetry and arches."
+              "text": "The corridor is characterizing by perfect symmetry and evenly spaced arches."
             },
             {
               "id": "C",
-              "text": "There are a corridor characterized by symmetry."
+              "text": "There are a corridor characterized by perfect symmetry and architectural arches."
             },
             {
               "id": "D",
@@ -1479,11 +1479,11 @@
             },
             {
               "id": "C",
-              "text": "Someone is setting props on the stage."
+              "text": "Someone is setting props and scenery on the stage behind the curtain."
             },
             {
               "id": "D",
-              "text": "There are a stage set with props."
+              "text": "There are a stage set with elaborate props and scenery behind the curtain."
             }
           ],
           "correct_answers": [
@@ -1517,7 +1517,7 @@
             },
             {
               "id": "B",
-              "text": "Colorful canopies are stretching over the market stalls."
+              "text": "Colorful canopies are stretching over the market stalls to provide shade."
             },
             {
               "id": "C",
@@ -1525,7 +1525,7 @@
             },
             {
               "id": "D",
-              "text": "There is canopies stretched over the market."
+              "text": "There is colorful canopies and awnings stretched over the market stalls."
             }
           ],
           "correct_answers": [

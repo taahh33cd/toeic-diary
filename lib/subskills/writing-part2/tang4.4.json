@@ -36,9 +36,9 @@
           "question": "Directions ghi «answer the customer's questions». Bạn nên sắp xếp câu trả lời thế nào?",
           "options": [
             { "id": "A", "text": "Trả lời theo thứ tự ngược lại" },
-            { "id": "B", "text": "Gộp tất cả vào một đoạn dài" },
+            { "id": "B", "text": "Gộp tất cả câu trả lời vào một đoạn dài cho gọn" },
             { "id": "C", "text": "Mỗi câu trả lời một câu riêng, theo đúng thứ tự khách đã hỏi" },
-            { "id": "D", "text": "Chỉ trả lời câu quan trọng nhất" }
+            { "id": "D", "text": "Chỉ trả lời câu hỏi quan trọng nhất, bỏ qua các câu khác" }
           ],
           "correctAnswers": ["C"],
           "explanation": "Giám khảo dò theo thứ tự câu hỏi trong đề. Giữ đúng thứ tự và tách câu là cách chắc chắn nhất để không bị tính sót mission."
@@ -48,9 +48,9 @@
           "id": "t4-4-e4",
           "question": "Câu nào phù hợp để mở đầu một PHƯƠNG ÁN THAY THẾ?",
           "options": [
-            { "id": "A", "text": "For example, our summer program." },
-            { "id": "B", "text": "In addition, the screen flickers." },
-            { "id": "C", "text": "Therefore, we closed the store." },
+            { "id": "A", "text": "For example, our summer program starts in June." },
+            { "id": "B", "text": "In addition, the screen flickers when it is turned on." },
+            { "id": "C", "text": "Therefore, we closed the store earlier than usual." },
             { "id": "D", "text": "Alternatively, we can transfer the amount to our February course." }
           ],
           "correctAnswers": ["D"],
@@ -87,10 +87,10 @@
           "id": "t4-4-e7",
           "question": "Câu hỏi nào KHÔNG nên đặt vì đề đã trả lời rồi?",
           "options": [
-            { "id": "A", "text": "Hỏi có tài liệu gửi trước không" },
+            { "id": "A", "text": "Hỏi có tài liệu nào được gửi trước buổi họp không" },
             { "id": "B", "text": "Hỏi có cần mang laptop không" },
             { "id": "C", "text": "Hỏi lại địa điểm khi e-mail đề đã ghi «Conference Room B»" },
-            { "id": "D", "text": "Hỏi có chỗ đỗ xe không" }
+            { "id": "D", "text": "Hỏi toà nhà có chỗ đỗ xe cho khách bên ngoài không" }
           ],
           "correctAnswers": ["C"],
           "explanation": "Hỏi lại điều đề đã nêu là lỗi nặng — chứng tỏ bạn đọc lướt. Luôn rà lại e-mail đề trước khi chọn câu hỏi."
