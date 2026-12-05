@@ -4,6 +4,9 @@ import { hienTaiDonLevels } from "./data/hien-tai-don";
 import { hienTaiTiepDienLevels } from "./data/hien-tai-tiep-dien";
 import { quaKhuDonLevels } from "./data/qua-khu-don";
 import { tuongLaiDonLevels } from "./data/tuong-lai-don";
+import { quaKhuTiepDienLevels } from "./data/qua-khu-tiep-dien";
+import { quaKhuHoanThanhLevels } from "./data/qua-khu-hoan-thanh";
+import { tuongLaiHoanThanhLevels } from "./data/tuong-lai-hoan-thanh";
 
 // ── Level metadata template (same for all tenses) ────────────────────────────
 
@@ -170,7 +173,7 @@ export const TENSES: Part5TenseConfig[] = [
     ],
     contrastWith: "qua-khu-don",
     importance: 2,
-    levels: [],
+    levels: quaKhuTiepDienLevels,
   },
   {
     slug: "qua-khu-hoan-thanh",
@@ -185,7 +188,7 @@ export const TENSES: Part5TenseConfig[] = [
     ],
     contrastWith: "qua-khu-don",
     importance: 2,
-    levels: [],
+    levels: quaKhuHoanThanhLevels,
   },
   {
     slug: "qua-khu-hoan-thanh-tiep-dien",
@@ -243,7 +246,7 @@ export const TENSES: Part5TenseConfig[] = [
     ],
     contrastWith: "tuong-lai-don",
     importance: 2,
-    levels: [],
+    levels: tuongLaiHoanThanhLevels,
   },
   {
     slug: "tuong-lai-hoan-thanh-tiep-dien",

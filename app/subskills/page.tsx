@@ -3,6 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { PART2_SETS } from "@/lib/subskills";
+import { TENSES } from "@/lib/subskills/reading";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 
 export const metadata: Metadata = { title: "Subskills — TOEIC" };
@@ -21,7 +22,7 @@ const SKILLS = [
     emoji: "🎧",
     label: "Listening",
     href: "/subskills/listening",
-    description: "Part 2 đang mở · Part 3, 4 sắp ra",
+    description: "Part 2 theo loại câu hỏi · Part 3, 4: drill câu hỏi + nghe sâu đoạn hội thoại",
     comingSoon: false,
   },
   {
@@ -38,7 +39,7 @@ const SKILLS = [
     emoji: "📖",
     label: "Reading",
     href: "/subskills/reading",
-    description: "Part 5 đang mở · 12 thì, 6 levels mỗi thì",
+    description: `Part 5: ${TENSES.filter((t) => t.levels.length > 0).length}/${TENSES.length} thì có bài, 6 levels mỗi thì · Từ nối · Part 7 đọc & dịch, đọc câu hỏi`,
     comingSoon: false,
   },
   {
@@ -71,7 +72,7 @@ const SKILLS = [
     emoji: "🗣",
     label: "Speaking",
     href: "/subskills/speaking",
-    description: "Part 1 đang mở · Part 2, 3 sắp ra",
+    description: "Part 1 phát âm–ngữ điệu · Part 2 miêu tả ảnh · Part 4 bảng biểu",
     comingSoon: false,
   },
   {
@@ -79,7 +80,7 @@ const SKILLS = [
     emoji: "✍️",
     label: "Writing",
     href: "/subskills/writing",
-    description: "Luyện kỹ năng mô tả ảnh và hoàn thành câu",
+    description: "Part 1 câu tả ảnh · Part 2 e-mail · Part 3 bài luận",
     comingSoon: false,
   },
 ];
