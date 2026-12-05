@@ -64,11 +64,11 @@
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
             { "id": "A", "text": "2 mission" },
-            { "id": "B", "text": "3 mission" },
-            { "id": "C", "text": "4 mission" },
+            { "id": "B", "text": "4 mission" },
+            { "id": "C", "text": "3 mission" },
             { "id": "D", "text": "1 mission" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'make TWO apologies' = 2 mission + 'make ONE offer' = 1 mission. Tổng 3. Hai lời xin lỗi phải là hai lỗi KHÁC NHAU, không phải nói lại một lỗi hai lần."
         },
         {
@@ -78,11 +78,11 @@
           "question": "Mission cuối cùng ('make ONE offer') là loại gì?",
           "options": [
             { "id": "A", "text": "Đặt câu hỏi cho khách" },
-            { "id": "B", "text": "Đề nghị bồi thường / ưu đãi cho khách" },
+            { "id": "B", "text": "Cung cấp thông tin về thực đơn" },
             { "id": "C", "text": "Từ chối khiếu nại" },
-            { "id": "D", "text": "Cung cấp thông tin về thực đơn" }
+            { "id": "D", "text": "Đề nghị bồi thường / ưu đãi cho khách" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'offer' ở đây là đưa ra một đề nghị bù đắp: giảm giá, mời bữa ăn miễn phí, tặng voucher. Đây là phần bắt buộc sau khi xin lỗi."
         },
         {
@@ -91,12 +91,12 @@
           "emailRef": "B",
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
-            { "id": "A", "text": "1 mission" },
+            { "id": "A", "text": "3 mission" },
             { "id": "B", "text": "2 mission" },
-            { "id": "C", "text": "3 mission" },
+            { "id": "C", "text": "1 mission" },
             { "id": "D", "text": "4 mission" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["A"],
           "explanation": "'accept the invitation' = 1 + 'ask TWO questions' = 2. Tổng 3 mission."
         },
         {
@@ -119,12 +119,12 @@
           "emailRef": "C",
           "question": "Directions yêu cầu bạn làm gì ngoài việc cung cấp thông tin khách hỏi?",
           "options": [
-            { "id": "A", "text": "Đưa ra một lời khuyên / khuyến nghị" },
+            { "id": "A", "text": "Hỏi khách hai câu" },
             { "id": "B", "text": "Xin lỗi vì quảng cáo sai" },
-            { "id": "C", "text": "Hỏi khách hai câu" },
+            { "id": "C", "text": "Đưa ra một lời khuyên / khuyến nghị" },
             { "id": "D", "text": "Từ chối nhận hội viên mới" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "'make ONE recommendation' = đưa ra một khuyến nghị. Ví dụ: khuyên khách chọn gói premium, hoặc khuyên đến tập sau 7 giờ tối vì ít người."
         },
         {
@@ -135,10 +135,10 @@
           "options": [
             { "id": "A", "text": "Xin lỗi (apologizing)" },
             { "id": "B", "text": "Phàn nàn (complaining)" },
-            { "id": "C", "text": "Cung cấp thông tin (providing information)" },
-            { "id": "D", "text": "Đặt hàng (ordering)" }
+            { "id": "C", "text": "Đặt hàng (ordering)" },
+            { "id": "D", "text": "Cung cấp thông tin (providing information)" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["D"],
           "explanation": "'provide the information the customer asked for'. Bạn nên mở đầu bằng khuôn cung cấp thông tin: 'I am writing to let you know about...' hoặc 'I'd like to give you information on...'."
         },
         {
@@ -147,12 +147,12 @@
           "emailRef": "D",
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
-            { "id": "A", "text": "2 mission" },
-            { "id": "B", "text": "3 mission" },
+            { "id": "A", "text": "3 mission" },
+            { "id": "B", "text": "2 mission" },
             { "id": "C", "text": "4 mission" },
             { "id": "D", "text": "5 mission" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'describe ONE item' = 1 + 'ask TWO questions' = 2. Tổng 3 mission."
         },
         {
@@ -181,11 +181,11 @@
           "question": "Bạn đóng vai ai trong e-mail trả lời?",
           "options": [
             { "id": "A", "text": "Laura Benson — khách hàng" },
-            { "id": "B", "text": "Quản lý nhà hàng The Copper Kettle" },
-            { "id": "C", "text": "Nhân viên phục vụ bàn" },
+            { "id": "B", "text": "Nhân viên phục vụ bàn" },
+            { "id": "C", "text": "Quản lý nhà hàng The Copper Kettle" },
             { "id": "D", "text": "Đầu bếp của nhà hàng" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'as if you were the manager'. Vai quản lý nên bạn xưng 'we' thay mặt nhà hàng và có quyền đưa ra ưu đãi bồi thường."
         },
         {
@@ -195,11 +195,11 @@
           "question": "Xưng hô nào phù hợp nhất?",
           "options": [
             { "id": "A", "text": "Dear Manager," },
-            { "id": "B", "text": "Dear Ms. Benson," },
+            { "id": "B", "text": "To Whom It May Concern," },
             { "id": "C", "text": "Hi Laura," },
-            { "id": "D", "text": "To Whom It May Concern," }
+            { "id": "D", "text": "Dear Ms. Benson," }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'Benson' là họ của khách. 'Dear Manager' là cách khách gọi BẠN, không phải cách bạn gọi khách — bẫy rất hay gặp."
         },
         {
@@ -237,11 +237,11 @@
           "question": "E-mail đề mở đầu bằng 'To Whom It May Concern'. Điều đó cho biết gì?",
           "options": [
             { "id": "A", "text": "Người gửi rất tức giận" },
-            { "id": "B", "text": "Người gửi không biết tên người sẽ đọc thư" },
-            { "id": "C", "text": "Người gửi là cấp trên của người nhận" },
+            { "id": "B", "text": "Người gửi là cấp trên của người nhận" },
+            { "id": "C", "text": "Người gửi không biết tên người sẽ đọc thư" },
             { "id": "D", "text": "Đây là e-mail nội bộ trong công ty" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'To Whom It May Concern' dùng khi gửi cho một cơ quan mà không rõ ai đọc. Nhưng KHI TRẢ LỜI, bạn đã biết tên khách (Marcus Feld) nên phải dùng 'Dear Mr. Feld'."
         },
         {
@@ -251,11 +251,11 @@
           "question": "Bạn đóng vai nhân viên phòng tập. Đại từ nào nên dùng khi nói về phòng tập?",
           "options": [
             { "id": "A", "text": "I — vì bạn viết với tư cách cá nhân" },
-            { "id": "B", "text": "We / our — vì bạn nói thay mặt phòng tập" },
+            { "id": "B", "text": "You — vì bạn đang nói với khách" },
             { "id": "C", "text": "They — vì phòng tập là bên thứ ba" },
-            { "id": "D", "text": "You — vì bạn đang nói với khách" }
+            { "id": "D", "text": "We / our — vì bạn nói thay mặt phòng tập" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "Khi sắm vai nhân viên của một tổ chức, dùng 'we/our' cho tổ chức ('Our annual fee is...') và 'I' cho hành động cá nhân ('I am attaching a brochure')."
         },
         {
@@ -264,12 +264,12 @@
           "emailRef": "D",
           "question": "Bạn đóng vai ai và viết cho ai?",
           "options": [
-            { "id": "A", "text": "Nhân viên Facilities viết cho toàn thể nhân viên" },
-            { "id": "B", "text": "Một nhân viên viết cho phòng Facilities Management" },
+            { "id": "A", "text": "Một nhân viên viết cho phòng Facilities Management" },
+            { "id": "B", "text": "Nhân viên Facilities viết cho toàn thể nhân viên" },
             { "id": "C", "text": "Giám đốc viết cho phòng Facilities" },
             { "id": "D", "text": "Chủ toà nhà Vernon viết cho công ty" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'as if you were an employee' — bạn là người nhận thông báo. Xưng hô hợp lý: 'Dear Facilities Management Team,' vì không có tên người cụ thể."
         },
         {
@@ -313,11 +313,11 @@
           "question": "Câu nào trong e-mail đề là chi tiết KHÔNG tạo mission, nhưng bạn NÊN nhắc lại để thư có sức thuyết phục?",
           "options": [
             { "id": "A", "text": "Two of the dishes we ordered arrived cold." },
-            { "id": "B", "text": "We have been coming to your restaurant for years." },
-            { "id": "C", "text": "I booked a table for six people." },
+            { "id": "B", "text": "I booked a table for six people." },
+            { "id": "C", "text": "We have been coming to your restaurant for years." },
             { "id": "D", "text": "I would appreciate it if you could look into this matter." }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'Khách quen nhiều năm' không phải mission, nhưng nhắc lại ('As a valued customer of many years...') thể hiện bạn đã đọc kỹ và làm lời xin lỗi chân thành hơn."
         },
         {
@@ -342,11 +342,11 @@
           "question": "E-mail đề viết: 'If April 12 is not convenient, let us know'. Với vai được giao, bạn xử lý câu này thế nào?",
           "options": [
             { "id": "A", "text": "Phải xin dời ngày, vì e-mail đề đã đề nghị như vậy" },
-            { "id": "B", "text": "Bỏ qua — Directions bảo CHẤP NHẬN, nên bạn xác nhận đi được ngày 12" },
+            { "id": "B", "text": "Phải vừa chấp nhận vừa xin dời để chắc ăn" },
             { "id": "C", "text": "Phải hỏi lại xem có ngày nào khác không" },
-            { "id": "D", "text": "Phải vừa chấp nhận vừa xin dời để chắc ăn" }
+            { "id": "D", "text": "Bỏ qua — Directions bảo CHẤP NHẬN, nên bạn xác nhận đi được ngày 12" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "Nguyên tắc vàng: khi e-mail đề và Directions mâu thuẫn, LUÔN nghe Directions. Câu 'if not convenient' chỉ áp dụng nếu bạn từ chối — mà Directions bảo bạn chấp nhận."
         },
         {
@@ -355,12 +355,12 @@
           "emailRef": "C",
           "question": "Trong thân e-mail C, khách hỏi bao nhiêu điều mà bạn phải trả lời?",
           "options": [
-            { "id": "A", "text": "1 điều" },
+            { "id": "A", "text": "3 điều" },
             { "id": "B", "text": "2 điều" },
-            { "id": "C", "text": "3 điều" },
+            { "id": "C", "text": "1 điều" },
             { "id": "D", "text": "4 điều" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["A"],
           "explanation": "Phí hội viên năm · Bể bơi mở cho mọi hội viên hay chỉ gói premium · Giờ mở cửa. Điều thứ ba không có dấu hỏi — khách chỉ nói 'your opening hours matter to me' — nhưng vẫn là thông tin bắt buộc phải cung cấp."
         },
         {
@@ -398,12 +398,12 @@
           "emailRef": "D",
           "question": "E-mail đề viết: 'Further details about parking will be announced at a later date.' Bạn có nên hỏi về chỗ đỗ xe không?",
           "options": [
-            { "id": "A", "text": "Không — họ đã nói sẽ thông báo sau, hỏi lại là thừa" },
+            { "id": "A", "text": "Có — nhưng phải hỏi hai lần cho chắc" },
             { "id": "B", "text": "Có — vì đó là thông tin quan trọng nhất" },
-            { "id": "C", "text": "Có — nhưng phải hỏi hai lần cho chắc" },
+            { "id": "C", "text": "Không — họ đã nói sẽ thông báo sau, hỏi lại là thừa" },
             { "id": "D", "text": "Không — vì chỗ đỗ xe không liên quan đến văn phòng" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Khi e-mail đề đã hứa 'sẽ thông báo sau', hỏi lại chứng tỏ bạn không đọc kỹ. Hãy chọn hai câu hỏi về những gì đề CHƯA đề cập."
         }
       ]

@@ -9,12 +9,12 @@
           "id": "t3-4-e1",
           "question": "Bạn trả lời một thư ký tên «Prof. Marcus Feld». Xưng hô nào đúng?",
           "options": [
-            { "id": "A", "text": "Dear Prof. Feld," },
+            { "id": "A", "text": "Dear Professor Marcus," },
             { "id": "B", "text": "Dear Mr. Marcus," },
-            { "id": "C", "text": "Dear Professor Marcus," },
+            { "id": "C", "text": "Dear Prof. Feld," },
             { "id": "D", "text": "Dear Feld," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Học vị thay cho Mr./Ms., nhưng vẫn đi với HỌ. Không bao giờ dùng họ trần trụi («Dear Feld») trong e-mail lịch sự."
         },
         {
@@ -22,12 +22,12 @@
           "id": "t3-4-e2",
           "question": "Thư đề ký «Bookings Team — Ridgeway Community Centre». Xưng hô nào tốt nhất?",
           "options": [
-            { "id": "A", "text": "Dear Bookings Team," },
+            { "id": "A", "text": "Hello Bookings," },
             { "id": "B", "text": "Dear Ridgeway," },
             { "id": "C", "text": "Dear Mr. Bookings," },
-            { "id": "D", "text": "Hello Bookings," }
+            { "id": "D", "text": "Dear Bookings Team," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "Gọi đúng tên bộ phận đã ký. Không rút gọn thành tên tổ chức, cũng không biến tên bộ phận thành tên người."
         },
         {
@@ -48,12 +48,12 @@
           "id": "t3-4-e4",
           "question": "Sau lời chào cuối «Sincerely,», dòng tiếp theo phải là gì?",
           "options": [
-            { "id": "A", "text": "Tên bạn (và chức danh nếu có)" },
-            { "id": "B", "text": "Câu kết của thư" },
+            { "id": "A", "text": "Câu kết của thư" },
+            { "id": "B", "text": "Tên bạn (và chức danh nếu có)" },
             { "id": "C", "text": "Xưng hô người nhận" },
             { "id": "D", "text": "Ngày tháng" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Cấu trúc cuối thư: câu kết → lời chào cuối → tên (+ chức danh). Trong bài thi, nhớ ký tên đúng vai được giao."
         },
         {
@@ -61,12 +61,12 @@
           "id": "t3-4-e5",
           "question": "Bạn đóng vai nhân viên khách sạn. Bạn nên ký tên thế nào?",
           "options": [
-            { "id": "A", "text": "Sincerely, / Riverside Grand Hotel" },
+            { "id": "A", "text": "Sincerely, / Me" },
             { "id": "B", "text": "Sincerely, / Daniel Ortiz (tên khách)" },
-            { "id": "C", "text": "Sincerely, / Me" },
+            { "id": "C", "text": "Sincerely, / Riverside Grand Hotel" },
             { "id": "D", "text": "Không cần ký tên" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Ký tên phải khớp VAI được giao. Ký tên khách hàng là lỗi nghiêm trọng — chứng tỏ bạn nhầm vai suốt cả bài."
         },
         {
@@ -74,13 +74,13 @@
           "id": "t3-4-e6",
           "question": "Câu nào nên đặt NGAY sau xưng hô trong thư trả lời khiếu nại?",
           "options": [
-            { "id": "A", "text": "Thank you for taking the time to write to us about your order." },
+            { "id": "A", "text": "Would you give us a call or visit our store?" },
             { "id": "B", "text": "Sincerely yours," },
             { "id": "C", "text": "We have full assurance that it will not happen again." },
-            { "id": "D", "text": "Would you give us a call or visit our store?" }
+            { "id": "D", "text": "Thank you for taking the time to write to us about your order." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "Câu thứ hai luôn là câu cảm ơn kèm tóm tắt vấn đề. C là câu kết, D là mission ở giữa thư, B là lời chào cuối."
+          "correctAnswers": ["D"],
+          "explanation": "Câu thứ hai luôn là câu cảm ơn kèm tóm tắt vấn đề. C là câu kết, A là mission ở giữa thư, B là lời chào cuối."
         },
         {
           "type": "mcq",
@@ -100,12 +100,12 @@
           "id": "t3-4-e8",
           "question": "E-mail của bạn có hạn chót cần khách trả lời. Câu kết nào phù hợp nhất?",
           "options": [
-            { "id": "A", "text": "Please send your response by the end of November." },
-            { "id": "B", "text": "Hope to hear from you soon." },
+            { "id": "A", "text": "Hope to hear from you soon." },
+            { "id": "B", "text": "Please send your response by the end of November." },
             { "id": "C", "text": "Thank you for pointing this matter out to us." },
             { "id": "D", "text": "We have full assurance that it will not happen again." }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Khi có hạn chót, phải nêu MỐC CỤ THỂ. «Hope to hear from you soon» quá mơ hồ, khách không biết bao giờ là muộn."
         }
       ]

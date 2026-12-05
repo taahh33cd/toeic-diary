@@ -42,12 +42,12 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Employers should pay for their staff to join a gym." },
-            { "id": "B", "text": "Health is one of the most important issues in modern working life." },
-            { "id": "C", "text": "I disagree that employers should pay for gym membership, because the money reaches only the staff who were already active." },
+            { "id": "B", "text": "I disagree that employers should pay for gym membership, because the money reaches only the staff who were already active." },
+            { "id": "C", "text": "Health is one of the most important issues in modern working life." },
             { "id": "D", "text": "Gym membership can be helpful for some employees but useless for others." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "A chép nguyên câu đề. B nói về sức khoẻ nói chung, không cho biết bạn nghĩ gì. D đứng giữa. C vừa nêu lập trường vừa hé sẵn lý do — và lý do đó đủ sắc để cả bài có hướng đi ngay từ mở bài."
+          "correctAnswers": ["B"],
+          "explanation": "A chép nguyên câu đề. C nói về sức khoẻ nói chung, không cho biết bạn nghĩ gì. D đứng giữa. B vừa nêu lập trường vừa hé sẵn lý do — và lý do đó đủ sắc để cả bài có hướng đi ngay từ mở bài."
         },
         {
           "type": "mcq",
@@ -70,12 +70,12 @@
           "question": "Câu mở bài nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Night work is clearly harmful and should be avoided wherever possible." },
-            { "id": "B", "text": "Night shifts keep hospitals and factories running, and they change the lives of the people who staff them in ways that are not all bad or all good." },
+            { "id": "B", "text": "Night work means working while most other people are asleep." },
             { "id": "C", "text": "I believe night work is worth doing if the pay is high enough." },
-            { "id": "D", "text": "Night work means working while most other people are asleep." }
+            { "id": "D", "text": "Night shifts keep hospitals and factories running, and they change the lives of the people who staff them in ways that are not all bad or all good." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "Đây là dạng ưu–nhược nên A và C đều hỏng vì chọn phe ngay. D chỉ định nghĩa lại khái niệm — người chấm đã biết ca đêm là gì. B báo trước bài sẽ đi cả hai chiều mà vẫn có nội dung riêng."
+          "correctAnswers": ["D"],
+          "explanation": "Đây là dạng ưu–nhược nên A và C đều hỏng vì chọn phe ngay. B chỉ định nghĩa lại khái niệm — người chấm đã biết ca đêm là gì. D báo trước bài sẽ đi cả hai chiều mà vẫn có nội dung riêng."
         },
         {
           "type": "mcq",
@@ -83,13 +83,13 @@
           "passageRef": "p4",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "A subsidised canteen would make lunchtime much more pleasant for everyone." },
+            { "id": "A", "text": "Of the three benefits, the extra hour for exercise would reach the most people, because it costs staff nothing and fits any schedule." },
             { "id": "B", "text": "All three benefits would improve the health of the staff in different ways." },
-            { "id": "C", "text": "Of the three benefits, the extra hour for exercise would reach the most people, because it costs staff nothing and fits any schedule." },
+            { "id": "C", "text": "A subsidised canteen would make lunchtime much more pleasant for everyone." },
             { "id": "D", "text": "Companies should think carefully about the health of their employees." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "C là câu duy nhất vừa chọn, vừa cho thấy bạn biết đề có ba phương án, vừa nêu sẵn tiêu chí «reach the most people» để cả bài đo theo. A chọn nhưng nói như thể chỉ có một phương án. B không chọn. D né hẳn."
+          "correctAnswers": ["A"],
+          "explanation": "A là câu duy nhất vừa chọn, vừa cho thấy bạn biết đề có ba phương án, vừa nêu sẵn tiêu chí «reach the most people» để cả bài đo theo. C chọn nhưng nói như thể chỉ có một phương án. B không chọn. D né hẳn."
         },
         {
           "type": "mcq",
@@ -98,12 +98,12 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Smoking is bad for health and everyone knows this." },
-            { "id": "B", "text": "Yes, other cities should do it, because smoking is unpleasant." },
-            { "id": "C", "text": "Other cities should introduce the same ban, because outdoor seating is shared space and the cost of one person's habit lands on everyone at the next table." },
+            { "id": "B", "text": "Other cities should introduce the same ban, because outdoor seating is shared space and the cost of one person's habit lands on everyone at the next table." },
+            { "id": "C", "text": "Yes, other cities should do it, because smoking is unpleasant." },
             { "id": "D", "text": "Restaurants would lose customers if smoking were banned outdoors." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "A đúng nhưng đề không hỏi thuốc lá có hại không. B có trả lời nhưng «unpleasant» quá mỏng để chống đỡ cả bài. D là một lý do phản đối, không phải một luận điểm. C trả lời dứt khoát và nêu sẵn nguyên tắc — không gian chung — đủ sức đỡ hai đoạn thân bài."
+          "correctAnswers": ["B"],
+          "explanation": "A đúng nhưng đề không hỏi thuốc lá có hại không. C có trả lời nhưng «unpleasant» quá mỏng để chống đỡ cả bài. D là một lý do phản đối, không phải một luận điểm. B trả lời dứt khoát và nêu sẵn nguyên tắc — không gian chung — đủ sức đỡ hai đoạn thân bài."
         }
       ]
     },

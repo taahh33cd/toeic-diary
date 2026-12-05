@@ -284,10 +284,8 @@
               "text": "Please sign / at the bottom."
             }
           ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Ngắt trước cụm giới từ."
+          "correct_answers": ["D"],
+          "explanation": "Ngắt trước cụm giới từ chỉ vị trí 'at the bottom'. Không tách giới từ 'at' khỏi danh từ đi sau nó."
         },
         {
           "id": "s2_t14_e11",
@@ -620,10 +618,8 @@
               "text": "The package / will arrive tomorrow."
             }
           ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Ngắt trước phần vị ngữ."
+          "correct_answers": ["D"],
+          "explanation": "Ngắt sau chủ ngữ 'The package'. Không tách trợ động từ 'will' khỏi động từ chính 'arrive'."
         },
         {
           "id": "s2_t14_e23",
@@ -648,10 +644,8 @@
               "text": "Please check / your email regularly."
             }
           ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Ngắt trước cụm tân ngữ."
+          "correct_answers": ["B"],
+          "explanation": "Đọc liền cụm 'check your email', ngắt trước trạng từ 'regularly'. Không tách 'your' khỏi danh từ của nó."
         },
         {
           "id": "s2_t14_e24",
@@ -782,7 +776,7 @@
             },
             {
               "id": "B",
-              "text": "The new employees will start their / training next week."
+              "text": "The new employees / will start their training next week."
             },
             {
               "id": "C",
@@ -796,7 +790,7 @@
           "correct_answers": [
             "B"
           ],
-          "explanation": "Ngắt sau tân ngữ, trước trạng ngữ thời gian."
+          "explanation": "Ngắt sau cụm chủ ngữ 'The new employees'. Không tách 'their' khỏi 'training' — từ hạn định luôn đi liền danh từ."
         },
         {
           "id": "s2_t14_m4",
@@ -1118,7 +1112,7 @@
             },
             {
               "id": "B",
-              "text": "The instructions are printed on / the back of the box."
+              "text": "The instructions are printed / on the back of the box."
             },
             {
               "id": "C",
@@ -1132,7 +1126,7 @@
           "correct_answers": [
             "B"
           ],
-          "explanation": "Ngắt trước cụm giới từ chỉ vị trí."
+          "explanation": "Ngắt trước cụm giới từ 'on the back of the box'. Không tách 'on' khỏi phần còn lại của cụm."
         },
         {
           "id": "s2_t14_m16",
@@ -1142,7 +1136,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Employees are encouraged to / take regular breaks."
+              "text": "Employees are encouraged / to take regular breaks."
             },
             {
               "id": "B",
@@ -1160,7 +1154,7 @@
           "correct_answers": [
             "A"
           ],
-          "explanation": "Ngắt trước mệnh đề bị động chỉ mục đích."
+          "explanation": "Ngắt trước cụm 'to + V' ('to take regular breaks'). Không tách 'to' khỏi động từ đi sau nó."
         },
         {
           "id": "s2_t14_m17",
@@ -1290,7 +1284,7 @@
             },
             {
               "id": "C",
-              "text": "The speaker thanked the / audience for their attention."
+              "text": "The speaker thanked the audience / for their attention."
             },
             {
               "id": "D",
@@ -1300,7 +1294,7 @@
           "correct_answers": [
             "C"
           ],
-          "explanation": "Ngắt trước cụm giới từ."
+          "explanation": "Đọc liền 'thanked the audience', ngắt trước cụm giới từ 'for their attention'. Không tách 'the' khỏi danh từ."
         },
         {
           "id": "s2_t14_m22",
@@ -1342,7 +1336,7 @@
             },
             {
               "id": "B",
-              "text": "The factory produces thousands of / units every day."
+              "text": "The factory produces thousands of units / every day."
             },
             {
               "id": "C",
@@ -1356,7 +1350,7 @@
           "correct_answers": [
             "B"
           ],
-          "explanation": "Ngắt trước trạng ngữ thời gian."
+          "explanation": "Đọc liền cụm 'thousands of units', ngắt trước cụm chỉ thời gian 'every day'. Không tách 'of' khỏi danh từ đi sau."
         },
         {
           "id": "s2_t14_m24",
@@ -1539,7 +1533,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The committee, after / much deliberation, reached a final decision."
+              "text": "The committee, / after much deliberation, / reached a final decision."
             },
             {
               "id": "B",
@@ -1554,10 +1548,8 @@
               "text": "The committee, / after much deliberation, reached a final decision."
             }
           ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Ngắt trước cụm chêm giữa hai dấu phẩy."
+          "correct_answers": ["A"],
+          "explanation": "Cụm chêm 'after much deliberation' nằm giữa hai dấu phẩy: ngắt ở cả hai dấu phẩy và đọc liền cả cụm chêm. Không ngắt bên trong cụm."
         },
         {
           "id": "s2_t14_h6",
@@ -1707,7 +1699,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The building, which / was constructed in 1920, is now a museum."
+              "text": "The building, / which was constructed in 1920, / is now a museum."
             },
             {
               "id": "B",
@@ -1722,10 +1714,8 @@
               "text": "The building, which was / constructed in 1920, is now a museum."
             }
           ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Ngắt trước mệnh đề quan hệ không xác định."
+          "correct_answers": ["A"],
+          "explanation": "Mệnh đề quan hệ không xác định 'which was constructed in 1920' đọc liền một hơi, ngắt ở hai dấu phẩy bao quanh nó. Không tách 'which' khỏi động từ của nó."
         },
         {
           "id": "s2_t14_h12",
@@ -1803,13 +1793,11 @@
             },
             {
               "id": "D",
-              "text": "The proposal, if / approved by the board, will take effect immediately."
+              "text": "The proposal, / if approved by the board, / will take effect immediately."
             }
           ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Ngắt trước mệnh đề điều kiện chêm giữa."
+          "correct_answers": ["D"],
+          "explanation": "Mệnh đề điều kiện chêm giữa 'if approved by the board' đọc liền, ngắt ở hai dấu phẩy bao quanh nó. Không tách 'if' khỏi phần còn lại."
         },
         {
           "id": "s2_t14_h15",
@@ -1887,13 +1875,11 @@
             },
             {
               "id": "D",
-              "text": "Since the market is changing / rapidly, we must adapt our strategy."
+              "text": "Since the market is changing rapidly, / we must adapt our strategy."
             }
           ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Ngắt sau mệnh đề chỉ lý do."
+          "correct_answers": ["D"],
+          "explanation": "Ngắt ở dấu phẩy, sau trọn mệnh đề chỉ lý do 'Since the market is changing rapidly'. Tách 'changing' khỏi 'rapidly' là cắt đôi một cụm nghĩa."
         },
         {
           "id": "s2_t14_h18",
@@ -1903,7 +1889,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The award, presented / annually to top performers, recognizes excellence."
+              "text": "The award, / presented annually to top performers, / recognizes excellence."
             },
             {
               "id": "B",
@@ -1918,10 +1904,8 @@
               "text": "The award, presented annually / to top performers, recognizes excellence."
             }
           ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Ngắt trước cụm phân từ chêm giữa."
+          "correct_answers": ["A"],
+          "explanation": "Cụm phân từ chêm 'presented annually to top performers' đọc liền một hơi, ngắt ở hai dấu phẩy bao quanh nó. Không ngắt giữa cụm."
         },
         {
           "id": "s2_t14_h19",
@@ -1987,7 +1971,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The new regulations, which / take effect next month, affect all departments."
+              "text": "The new regulations, / which take effect next month, / affect all departments."
             },
             {
               "id": "B",
@@ -2002,10 +1986,8 @@
               "text": "The new / regulations, which take effect next month, affect all departments."
             }
           ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Ngắt trước mệnh đề quan hệ chêm giữa."
+          "correct_answers": ["A"],
+          "explanation": "Mệnh đề quan hệ chêm 'which take effect next month' đọc liền, ngắt ở hai dấu phẩy bao quanh nó. Không tách 'which' khỏi động từ của nó."
         },
         {
           "id": "s2_t14_h22",
@@ -2083,13 +2065,11 @@
             },
             {
               "id": "D",
-              "text": "The seminar, hosted / by industry experts, attracted hundreds of participants."
+              "text": "The seminar, / hosted by industry experts, / attracted hundreds of participants."
             }
           ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Ngắt trước cụm phân từ chêm giữa."
+          "correct_answers": ["D"],
+          "explanation": "Cụm phân từ chêm 'hosted by industry experts' đọc liền, ngắt ở hai dấu phẩy bao quanh nó."
         },
         {
           "id": "s2_t14_h25",

@@ -58,12 +58,12 @@
           "id": "t6-1-m1",
           "question": "Chọn cách viết ĐÚNG NGỮ PHÁP.",
           "options": [
-            { "id": "A", "text": "Despite the office was noisy, I finished the report." },
-            { "id": "B", "text": "Despite the noise in the office, I finished the report." },
+            { "id": "A", "text": "Despite the noise in the office, I finished the report." },
+            { "id": "B", "text": "Despite the office was noisy, I finished the report." },
             { "id": "C", "text": "Despite of the noise in the office, I finished the report." },
             { "id": "D", "text": "Despite that the office was noisy, I finished the report." }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "«Despite» là giới từ nên theo sau phải là danh từ hoặc V-ing, không phải mệnh đề. Và nó KHÔNG có «of» — «in spite of» mới có. Muốn giữ mệnh đề thì đổi sang «Although the office was noisy». Đây là cặp bẫy kinh điển của TOEIC, và nó cũng làm hỏng nhiều bài luận."
         },
         {
@@ -85,11 +85,11 @@
           "question": "Chọn câu chấm câu ĐÚNG.",
           "options": [
             { "id": "A", "text": "Rent is cheaper in a small town, however the choice of jobs is smaller." },
-            { "id": "B", "text": "Rent is cheaper in a small town. However, the choice of jobs is smaller." },
-            { "id": "C", "text": "Rent is cheaper in a small town however, the choice of jobs is smaller." },
+            { "id": "B", "text": "Rent is cheaper in a small town however, the choice of jobs is smaller." },
+            { "id": "C", "text": "Rent is cheaper in a small town. However, the choice of jobs is smaller." },
             { "id": "D", "text": "Rent is cheaper in a small town, however, the choice of jobs is smaller." }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "«However» là trạng từ nối, không phải liên từ, nên nó KHÔNG nối được hai mệnh đề bằng dấu phẩy. Phải có dấu chấm hoặc chấm phẩy trước nó. Bản A và D là lỗi nối câu bằng dấu phẩy — lỗi này xuất hiện dày đặc trong bài luận và kéo tụt trục độ chính xác."
         },
         {
@@ -98,12 +98,12 @@
           "passageRef": "para1",
           "question": "Cặp từ nối nào điền đúng vào hai chỗ trống trong đoạn trên?",
           "options": [
-            { "id": "A", "text": "For example … Since" },
+            { "id": "A", "text": "Therefore … Despite" },
             { "id": "B", "text": "However … Although" },
             { "id": "C", "text": "In contrast … Because of" },
-            { "id": "D", "text": "Therefore … Despite" }
+            { "id": "D", "text": "For example … Since" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "Chỗ đầu dẫn vào ví dụ minh hoạ cho câu trước, nên «For example». Chỗ sau nêu mốc thời gian kiêm nguyên nhân trước một mệnh đề đầy đủ, nên «Since». Các phương án còn lại đều báo sai quan hệ, và người chấm đọc từ nối để lần theo mạch bài — báo sai quan hệ là làm mạch bài rối."
         },
         {
@@ -111,13 +111,13 @@
           "id": "t6-1-m5",
           "question": "Câu nào nối ĐOẠN mới với đoạn trước tốt nhất, khi đoạn trước vừa nói về lợi ích tiết kiệm tiền?",
           "options": [
-            { "id": "A", "text": "Another thing is about the neighbours in a small town." },
-            { "id": "B", "text": "The second advantage is harder to measure but matters more." },
+            { "id": "A", "text": "The second advantage is harder to measure but matters more." },
+            { "id": "B", "text": "Another thing is about the neighbours in a small town." },
             { "id": "C", "text": "Also, small towns have friendly neighbours." },
             { "id": "D", "text": "Moreover, I want to talk about neighbours now." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "Câu chủ đề tốt vừa đánh số vừa cho biết quan hệ với ý trước — «the second», và «harder to measure but matters more» đặt nó cạnh lợi ích tiền bạc vừa nói. A và C nối bằng từ nối rời rạc, còn D thì tự thuật về việc mình sắp viết gì, kiểu «I want to talk about» nên tránh trong bài luận."
+          "correctAnswers": ["A"],
+          "explanation": "Câu chủ đề tốt vừa đánh số vừa cho biết quan hệ với ý trước — «the second», và «harder to measure but matters more» đặt nó cạnh lợi ích tiền bạc vừa nói. B và C nối bằng từ nối rời rạc, còn D thì tự thuật về việc mình sắp viết gì, kiểu «I want to talk about» nên tránh trong bài luận."
         }
       ]
     },

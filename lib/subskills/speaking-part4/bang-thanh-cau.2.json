@@ -27,12 +27,12 @@
           "type": "multiple_choice",
           "instruction": "Phiên 10:30 – 11:30 là “Dental Floss Brands by Thickness (Lecture)”. Nói thành câu thế nào?",
           "options": [
-            { "id": "A", "text": "From ten thirty to eleven thirty, there's a lecture on dental floss brands by thickness." },
-            { "id": "B", "text": "In ten thirty until eleven thirty is lecture dental floss." },
+            { "id": "A", "text": "In ten thirty until eleven thirty is lecture dental floss." },
+            { "id": "B", "text": "From ten thirty to eleven thirty, there's a lecture on dental floss brands by thickness." },
             { "id": "C", "text": "Ten thirty eleven thirty dental floss brands lecture." },
             { "id": "D", "text": "There's a lecture at ten thirty to eleven thirty." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "Khoảng giờ mở đầu câu: “From … to …, there's a …”. Cách này giúp bạn liệt kê nhiều dòng liên tiếp mà không lặp cấu trúc."
         },
         {
@@ -41,11 +41,11 @@
           "instruction": "Ô Leader của dòng LUNCH BREAK ghi “N/A”. Nói thế nào?",
           "options": [
             { "id": "A", "text": "The leader is N slash A." },
-            { "id": "B", "text": "There's no leader for the lunch break." },
-            { "id": "C", "text": "The lunch break has N A leader." },
+            { "id": "B", "text": "The lunch break has N A leader." },
+            { "id": "C", "text": "There's no leader for the lunch break." },
             { "id": "D", "text": "Nobody is the lunch break." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "“N/A” là ký hiệu, không đọc thành lời. Diễn đạt lại thành “there's no … listed” hoặc “there's no leader for …”."
         },
         {
@@ -53,12 +53,12 @@
           "type": "multiple_choice",
           "instruction": "Bảng ghi hai mức phí: $70 (Regular) và $50 (Dental Association Member). Câu nào đúng?",
           "options": [
-            { "id": "A", "text": "It's seventy dollars, or fifty dollars if you're a member of the Dental Association." },
+            { "id": "A", "text": "The price is seventy fifty dollars." },
             { "id": "B", "text": "It's seventy dollars regular and fifty dollars member." },
             { "id": "C", "text": "Seventy dollars or fifty dollars for the dental association members people." },
-            { "id": "D", "text": "The price is seventy fifty dollars." }
+            { "id": "D", "text": "It's seventy dollars, or fifty dollars if you're a member of the Dental Association." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "Hai mức giá nối bằng “or”, kèm mệnh đề điều kiện “if you're a …”. Đây là khuôn dùng lại được cho mọi bảng có giá ưu đãi."
         },
         {

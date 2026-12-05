@@ -200,12 +200,12 @@
           "question": "Bài đang thừa 40 từ và cần cắt. Nên cắt câu nào TRƯỚC?",
           "options": [
             { "id": "A", "text": "Một ví dụ cụ thể ở đoạn thân bài thứ hai." },
-            { "id": "B", "text": "Câu mở bài kiểu «Ngày nay xã hội phát triển rất nhanh»." },
-            { "id": "C", "text": "Câu nhượng bộ ở kết bài." },
+            { "id": "B", "text": "Câu nhượng bộ ở kết bài." },
+            { "id": "C", "text": "Câu mở bài kiểu «Ngày nay xã hội phát triển rất nhanh»." },
             { "id": "D", "text": "Câu chủ đề của đoạn thân bài thứ nhất." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "Thứ tự cắt luôn là: câu sáo rỗng trước, rồi câu lặp, rồi câu lạc ý, và ví dụ thì cắt sau cùng. A, C, D đều đang được chấm điểm — ví dụ ăn điểm ở trục triển khai ý, nhượng bộ và câu chủ đề ăn điểm ở trục mạch bài. Câu B thì không ăn điểm ở đâu cả."
+          "correctAnswers": ["C"],
+          "explanation": "Thứ tự cắt luôn là: câu sáo rỗng trước, rồi câu lặp, rồi câu lạc ý, và ví dụ thì cắt sau cùng. A, B, D đều đang được chấm điểm — ví dụ ăn điểm ở trục triển khai ý, nhượng bộ và câu chủ đề ăn điểm ở trục mạch bài. Câu C thì không ăn điểm ở đâu cả."
         },
         {
           "type": "trim",
@@ -267,12 +267,12 @@
           "question": "Câu nào dưới đây là LẶP Ý chứ không phải triển khai?",
           "options": [
             { "id": "A", "text": "Luận điểm: Small towns are cheaper. → Tiếp: My cousin pays half my rent for twice the space." },
-            { "id": "B", "text": "Luận điểm: Small towns are cheaper. → Tiếp: Living costs less outside big cities." },
+            { "id": "B", "text": "Luận điểm: Small towns are cheaper. → Tiếp: The money saved covers a holiday every year." },
             { "id": "C", "text": "Luận điểm: Small towns are cheaper. → Tiếp: Housing is the largest bill most young people pay." },
-            { "id": "D", "text": "Luận điểm: Small towns are cheaper. → Tiếp: The money saved covers a holiday every year." }
+            { "id": "D", "text": "Luận điểm: Small towns are cheaper. → Tiếp: Living costs less outside big cities." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "B đổi chữ nhưng không thêm thông tin nào — đó là định nghĩa của lặp ý. A là ví dụ, C là giải thích vì sao chênh lệch đó quan trọng, D là hệ quả. Thử nghiệm nhanh: câu sau có nói điều gì mà câu trước chưa nói không? Nếu không, xoá."
+          "correctAnswers": ["D"],
+          "explanation": "D đổi chữ nhưng không thêm thông tin nào — đó là định nghĩa của lặp ý. A là ví dụ, C là giải thích vì sao chênh lệch đó quan trọng, B là hệ quả. Thử nghiệm nhanh: câu sau có nói điều gì mà câu trước chưa nói không? Nếu không, xoá."
         }
       ]
     }

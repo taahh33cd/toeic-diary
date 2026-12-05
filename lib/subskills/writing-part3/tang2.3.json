@@ -71,11 +71,11 @@
           "options": [
             { "id": "A", "text": "Visitor limits are unfair to people who cannot book months ahead." },
             { "id": "B", "text": "A visitor limit is a cap on how many people may enter a place in one day." },
-            { "id": "C", "text": "Limiting visitor numbers protects the places people travel to see, and it also changes who gets to see them." },
-            { "id": "D", "text": "Every famous place should introduce a daily limit as soon as possible." }
+            { "id": "C", "text": "Every famous place should introduce a daily limit as soon as possible." },
+            { "id": "D", "text": "Limiting visitor numbers protects the places people travel to see, and it also changes who gets to see them." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "A và D chọn phe ngay ở hai hướng ngược nhau — cả hai đều sai dạng. B định nghĩa lại khái niệm mà ai cũng hiểu. C báo trước hai chiều bằng đúng một câu, và vế sau «changes who gets to see them» đã hé sẵn phần nhược."
+          "correctAnswers": ["D"],
+          "explanation": "A và C chọn phe ngay ở hai hướng ngược nhau — cả hai đều sai dạng. B định nghĩa lại khái niệm mà ai cũng hiểu. D báo trước hai chiều bằng đúng một câu, và vế sau «changes who gets to see them» đã hé sẵn phần nhược."
         },
         {
           "type": "mcq",
@@ -97,13 +97,13 @@
           "passageRef": "p5",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Tourists already spend a lot of money when they visit a country." },
-            { "id": "B", "text": "More countries should charge this fee, because the costs of tourism fall on residents while the income does not." },
+            { "id": "A", "text": "More countries should charge this fee, because the costs of tourism fall on residents while the income does not." },
+            { "id": "B", "text": "Tourists already spend a lot of money when they visit a country." },
             { "id": "C", "text": "A daily fee would be a small amount for most travellers." },
             { "id": "D", "text": "Tourism is important for the economy of many countries." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "A, C, D đều là nhận định đúng về du lịch nhưng không trả lời «có nên thu phí không». B trả lời dứt khoát và nêu ngay nguyên tắc phân bổ chi phí — đó là kiểu lý do làm dày được một bài chính sách, vì nó tự chỉ ra các bên liên quan."
+          "correctAnswers": ["A"],
+          "explanation": "B, C, D đều là nhận định đúng về du lịch nhưng không trả lời «có nên thu phí không». A trả lời dứt khoát và nêu ngay nguyên tắc phân bổ chi phí — đó là kiểu lý do làm dày được một bài chính sách, vì nó tự chỉ ra các bên liên quan."
         }
       ]
     },

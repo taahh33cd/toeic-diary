@@ -9,12 +9,12 @@
           "id": "t3-5-e1",
           "question": "Thư đề ký «Sofia Marchetti». Bạn là quản lý xưởng in. Xưng hô nào đúng?",
           "options": [
-            { "id": "A", "text": "Dear Ms. Marchetti," },
+            { "id": "A", "text": "Dear Ms. Sofia," },
             { "id": "B", "text": "Dear Sofia Marchetti," },
-            { "id": "C", "text": "Dear Ms. Sofia," },
+            { "id": "C", "text": "Dear Ms. Marchetti," },
             { "id": "D", "text": "Dear Customer," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "«Marchetti» là họ. Dùng «Dear + họ tên đầy đủ» hoặc «Dear Customer» đều kém trang trọng hơn hẳn."
         },
         {
@@ -22,12 +22,12 @@
           "id": "t3-5-e2",
           "question": "Câu nào là câu chào hỏi mở đầu của thư CẢM ƠN khách vừa mua hàng?",
           "options": [
-            { "id": "A", "text": "Thank you for your recent purchase of a 19-inch LCD monitor." },
+            { "id": "A", "text": "An early reply would be greatly appreciated." },
             { "id": "B", "text": "I am writing to complain about the monitor." },
             { "id": "C", "text": "We are currently out of stock for that item." },
-            { "id": "D", "text": "An early reply would be greatly appreciated." }
+            { "id": "D", "text": "Thank you for your recent purchase of a 19-inch LCD monitor." }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "Doanh nghiệp mở thư cảm ơn khách bằng «Thank you for your recent purchase of + sản phẩm». Nhắc rõ tên sản phẩm để khách biết ngay thư nói về đơn nào."
         },
         {
@@ -48,12 +48,12 @@
           "id": "t3-5-e4",
           "question": "Trong thư trả lời cấp trên, câu kết nào thể hiện sự chủ động tốt nhất?",
           "options": [
-            { "id": "A", "text": "I will submit the report before the end of the month." },
-            { "id": "B", "text": "Hope to hear from you soon." },
+            { "id": "A", "text": "Hope to hear from you soon." },
+            { "id": "B", "text": "I will submit the report before the end of the month." },
             { "id": "C", "text": "Please contact me if you want." },
             { "id": "D", "text": "Thanks a lot!" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Với cấp trên, câu kết là một CAM KẾT có mốc thời gian sẽ tốt hơn câu chờ hồi âm — thể hiện bạn đã nắm việc."
         },
         {
@@ -61,12 +61,12 @@
           "id": "t3-5-e5",
           "question": "Câu nào KHÔNG dùng được để mở đầu thư trả lời (vì bạn đang là người viết trước)?",
           "options": [
-            { "id": "A", "text": "I saw your advertisement in yesterday's newspaper." },
+            { "id": "A", "text": "I've just received your e-mail regarding the delay." },
             { "id": "B", "text": "Thank you for your e-mail dated June 5." },
-            { "id": "C", "text": "I've just received your e-mail regarding the delay." },
+            { "id": "C", "text": "I saw your advertisement in yesterday's newspaper." },
             { "id": "D", "text": "I just got your e-mail about the order." }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "«I saw your advertisement…» dùng khi bạn CHỦ ĐỘNG viết trước. Ba câu còn lại đều giả định bạn vừa nhận được thư — dùng khi trả lời."
         },
         {
@@ -74,12 +74,12 @@
           "id": "t3-5-e6",
           "question": "Bạn phải báo tin không vui (dời lịch, từ chối). Câu mở đầu nào làm dịu tin xấu?",
           "options": [
-            { "id": "A", "text": "I am afraid I have to reschedule our meeting." },
+            { "id": "A", "text": "Forget about the meeting." },
             { "id": "B", "text": "Our meeting is cancelled." },
             { "id": "C", "text": "I will not come." },
-            { "id": "D", "text": "Forget about the meeting." }
+            { "id": "D", "text": "I am afraid I have to reschedule our meeting." }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "«I am afraid…» là đệm lịch sự trước tin xấu. Ba đáp án còn lại cộc lốc, sai văn phong e-mail công việc."
         },
         {
@@ -100,12 +100,12 @@
           "id": "t3-5-e8",
           "question": "Xưng hô nào an toàn nhất khi bạn KHÔNG chắc người nhận là ai?",
           "options": [
-            { "id": "A", "text": "Dear Sir or Madam," },
-            { "id": "B", "text": "Dear Sir," },
+            { "id": "A", "text": "Dear Sir," },
+            { "id": "B", "text": "Dear Sir or Madam," },
             { "id": "C", "text": "Hi there," },
             { "id": "D", "text": "Dear Someone," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "«Dear Sir or Madam» và «To Whom It May Concern» là hai lựa chọn an toàn. Nhớ kết thư bằng «Yours faithfully» cho khớp."
         }
       ]

@@ -222,13 +222,13 @@
           "passageRef": "p6",
           "question": "Bài nào trả lời ĐÚNG việc đề giao?",
           "options": [
-            { "id": "A", "text": "Một bài mô tả tác hại của rác thải nhựa đối với biển và động vật." },
-            { "id": "B", "text": "Một bài lập luận rằng mọi quốc gia nên thu phí, xét tác động lên người mua hàng và lên cửa hàng, kèm ví dụ." },
+            { "id": "A", "text": "Một bài lập luận rằng mọi quốc gia nên thu phí, xét tác động lên người mua hàng và lên cửa hàng, kèm ví dụ." },
+            { "id": "B", "text": "Một bài mô tả tác hại của rác thải nhựa đối với biển và động vật." },
             { "id": "C", "text": "Một bài so sánh túi giấy với túi vải về độ bền." },
             { "id": "D", "text": "Một bài kể lại việc gia đình mình đã giảm dùng túi ni lông ra sao." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "A là bài mà rất nhiều người sẽ viết, và nó chỉ chứng minh rằng nhựa có hại — điều đề không hỏi. Đề hỏi có nên THU PHÍ ở mọi quốc gia không. D có thể là một ví dụ tốt bên trong bài B, nhưng tự nó không phải một bài luận trả lời đúng đề."
+          "correctAnswers": ["A"],
+          "explanation": "B là bài mà rất nhiều người sẽ viết, và nó chỉ chứng minh rằng nhựa có hại — điều đề không hỏi. Đề hỏi có nên THU PHÍ ở mọi quốc gia không. D có thể là một ví dụ tốt bên trong bài A, nhưng tự nó không phải một bài luận trả lời đúng đề."
         }
       ]
     },

@@ -15,12 +15,12 @@
           "instruction": "Nghe câu hỏi 8. Hai thông tin được hỏi là gì?",
           "audio_url": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/speaking/q8-10/meeting-1/q8.mp3",
           "options": [
-            { "id": "A", "text": "Địa điểm họp và ai bắt buộc phải dự" },
+            { "id": "A", "text": "Chủ đề họp và người chủ trì" },
             { "id": "B", "text": "Giờ họp và thời lượng" },
-            { "id": "C", "text": "Chủ đề họp và người chủ trì" },
+            { "id": "C", "text": "Địa điểm họp và ai bắt buộc phải dự" },
             { "id": "D", "text": "Địa điểm họp và chi phí" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "“Where the meeting will be held” + “who is required to attend”. Vế thứ hai nằm ở dòng chú thích cuối bảng: “Mandatory Participation for All Managers”."
         },
         {
@@ -30,11 +30,11 @@
           "audio_url": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/speaking/q8-10/meeting-1/q9.mp3",
           "options": [
             { "id": "A", "text": "Jeanne Harris" },
-            { "id": "B", "text": "Gene Harris" },
+            { "id": "B", "text": "Adam Jackson" },
             { "id": "C", "text": "Josh Garcia" },
-            { "id": "D", "text": "Adam Jackson" }
+            { "id": "D", "text": "Gene Harris" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Bẫy tên gần giống: bảng có “Jeanne Harris” nhưng người gọi nói “Gene Harris”. Nghe câu 9 phải bắt đúng tên — nghe loáng thoáng là đối chiếu nhầm dòng ngay."
         },
         {
@@ -43,12 +43,12 @@
           "instruction": "Nghe câu hỏi 10. Người gọi lọc thông tin theo tiêu chí nào?",
           "audio_url": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/speaking/q8-10/meeting-1/q10.mp3",
           "options": [
-            { "id": "A", "text": "Theo khung giờ" },
-            { "id": "B", "text": "Theo người trình bày" },
+            { "id": "A", "text": "Theo người trình bày" },
+            { "id": "B", "text": "Theo khung giờ" },
             { "id": "C", "text": "Theo địa điểm" },
             { "id": "D", "text": "Theo mức độ ưu tiên" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "Câu 10 hỏi các phiên do Becky Fields dẫn. Ba tiêu chí lọc thường gặp: theo NGÀY, theo NGƯỜI, theo CHỦ ĐỀ — nhận ra tiêu chí là biết phải quét cột nào."
         },
         {
@@ -57,12 +57,12 @@
           "instruction": "Nghe lời dẫn. Người gọi là ai?",
           "audio_url": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/speaking/q8-10/meeting-1/intro.mp3",
           "options": [
-            { "id": "A", "text": "Một quản lý phải dự cuộc họp" },
-            { "id": "B", "text": "Một khách hàng của công ty" },
+            { "id": "A", "text": "Một khách hàng của công ty" },
+            { "id": "B", "text": "Một quản lý phải dự cuộc họp" },
             { "id": "C", "text": "Một nhân viên mới vào" },
             { "id": "D", "text": "Một diễn giả được mời" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "“I am a manager who needs to attend…”. Biết vai người gọi thì trả lời mới đúng giọng — ở đây là đồng nghiệp nói với đồng nghiệp."
         },
         {

@@ -39,15 +39,15 @@
             },
             {
               "id": "C",
-              "text": "under ______ ______, two people are shaking hands."
+              "text": "In the middle ______ ______, two people are shaking hands."
             },
             {
               "id": "D",
-              "text": "In the middle ______ ______, two people are shaking hands."
+              "text": "under ______ ______, two people are shaking hands."
             }
           ],
           "correct_answers": [
-            "D"
+            "C"
           ],
           "explanation": "In the middle (of the picture) = ở chính giữa."
         },
@@ -81,15 +81,15 @@
             },
             {
               "id": "C",
-              "text": "On the right side of the picture, there is a car."
+              "text": "On the behind side of the picture, there is a car."
             },
             {
               "id": "D",
-              "text": "On the behind side of the picture, there is a car."
+              "text": "On the right side of the picture, there is a car."
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "On the right side."
         },
@@ -115,11 +115,11 @@
           "options": [
             {
               "id": "A",
-              "text": "There is a chair next to to the table."
+              "text": "There is a chair next to the table."
             },
             {
               "id": "B",
-              "text": "There is a chair next to the table."
+              "text": "There is a chair next to to the table."
             },
             {
               "id": "C",
@@ -131,7 +131,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "next to = bên cạnh."
         },
@@ -161,11 +161,11 @@
             },
             {
               "id": "B",
-              "text": "In the at of the picture, a man is standing."
+              "text": "In the center of the picture, a man is standing."
             },
             {
               "id": "C",
-              "text": "In the center of the picture, a man is standing."
+              "text": "In the at of the picture, a man is standing."
             },
             {
               "id": "D",
@@ -173,7 +173,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "In the center / middle of the picture."
         },
@@ -199,7 +199,7 @@
           "options": [
             {
               "id": "A",
-              "text": "There is a painting on the wall."
+              "text": "There is a painting at the wall."
             },
             {
               "id": "B",
@@ -207,7 +207,7 @@
             },
             {
               "id": "C",
-              "text": "There is a painting at the wall."
+              "text": "There is a painting on the wall."
             },
             {
               "id": "D",
@@ -215,7 +215,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Dùng 'on' cho bề mặt (tường, bàn, sàn nhà)."
         },
@@ -245,7 +245,7 @@
             },
             {
               "id": "B",
-              "text": "A dog is sleeping under the table."
+              "text": "A dog is sleeping at the table."
             },
             {
               "id": "C",
@@ -253,11 +253,11 @@
             },
             {
               "id": "D",
-              "text": "A dog is sleeping at the table."
+              "text": "A dog is sleeping under the table."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Under (bên dưới)."
         },
@@ -310,7 +310,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Ở giữa"
+              "text": "Phía trước (che lấp vật phía sau)"
             },
             {
               "id": "B",
@@ -322,11 +322,11 @@
             },
             {
               "id": "D",
-              "text": "Phía trước (che lấp vật phía sau)"
+              "text": "Ở giữa"
             }
           ],
           "correct_answers": [
-            "D"
+            "A"
           ],
           "explanation": "In front of (phía trước một vật khác).",
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Front",
@@ -387,7 +387,7 @@
             },
             {
               "id": "B",
-              "text": "A cup of coffee is placed in front of the table."
+              "text": "A cup of coffee is placed on the table."
             },
             {
               "id": "C",
@@ -395,11 +395,11 @@
             },
             {
               "id": "D",
-              "text": "A cup of coffee is placed on the table."
+              "text": "A cup of coffee is placed in front of the table."
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "on (trên bề mặt)."
         },
@@ -410,7 +410,7 @@
           "options": [
             {
               "id": "A",
-              "text": "In the background, there are mountains."
+              "text": "By the background, there are mountains."
             },
             {
               "id": "B",
@@ -418,7 +418,7 @@
             },
             {
               "id": "C",
-              "text": "By the background, there are mountains."
+              "text": "In the background, there are mountains."
             },
             {
               "id": "D",
@@ -426,7 +426,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Luôn dùng 'In the background / In the foreground'.",
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Bg+Grammar",
@@ -441,7 +441,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Flowers are planted along the path."
+              "text": "Flowers are planted in front of the path."
             },
             {
               "id": "B",
@@ -453,11 +453,11 @@
             },
             {
               "id": "D",
-              "text": "Flowers are planted in front of the path."
+              "text": "Flowers are planted along the path."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "along (dọc theo)."
         },
@@ -483,7 +483,7 @@
           "options": [
             {
               "id": "A",
-              "text": "They are sitting in front of a round table."
+              "text": "They are sitting around a round table."
             },
             {
               "id": "B",
@@ -495,11 +495,11 @@
             },
             {
               "id": "D",
-              "text": "They are sitting around a round table."
+              "text": "They are sitting in front of a round table."
             }
           ],
           "correct_answers": [
-            "D"
+            "A"
           ],
           "explanation": "sitting around (ngồi quanh)."
         },
@@ -589,11 +589,11 @@
             },
             {
               "id": "B",
-              "text": "beside ______ ______ bottom right corner, there is a logo."
+              "text": "In the ______ ______ bottom right corner, there is a logo."
             },
             {
               "id": "C",
-              "text": "In the ______ ______ bottom right corner, there is a logo."
+              "text": "beside ______ ______ bottom right corner, there is a logo."
             },
             {
               "id": "D",
@@ -601,7 +601,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "In the bottom right corner. Điền 'In the' hoặc 'In the bottom' tùy cách gõ, chuẩn là 'In the'."
         },
@@ -631,11 +631,11 @@
             },
             {
               "id": "B",
-              "text": "Some books are stacked on the table."
+              "text": "Some books are near on the table."
             },
             {
               "id": "C",
-              "text": "Some books are near on the table."
+              "text": "Some books are stacked on the table."
             },
             {
               "id": "D",
@@ -643,7 +643,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "stacked (được xếp chồng)."
         },
@@ -669,7 +669,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A bicycle is leaning against the fence."
+              "text": "A bicycle is leaning next to the fence."
             },
             {
               "id": "B",
@@ -681,11 +681,11 @@
             },
             {
               "id": "D",
-              "text": "A bicycle is leaning next to the fence."
+              "text": "A bicycle is leaning against the fence."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "leaning against."
         },
@@ -711,7 +711,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A painting is behind on the wall."
+              "text": "A painting is hanging on the wall."
             },
             {
               "id": "B",
@@ -723,11 +723,11 @@
             },
             {
               "id": "D",
-              "text": "A painting is hanging on the wall."
+              "text": "A painting is behind on the wall."
             }
           ],
           "correct_answers": [
-            "D"
+            "A"
           ],
           "explanation": "hanging on the wall."
         },
@@ -742,11 +742,11 @@
             },
             {
               "id": "B",
-              "text": "Across from = ở bên dưới"
+              "text": "Across from = ở đối diện"
             },
             {
               "id": "C",
-              "text": "Across from = ở đối diện"
+              "text": "Across from = ở bên dưới"
             },
             {
               "id": "D",
@@ -754,7 +754,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "Across from = đối diện (thường bị ngăn cách bởi bàn/đường).",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Across+Diff",
@@ -769,7 +769,7 @@
           "options": [
             {
               "id": "A",
-              "text": "They are sitting opposite each other at the table."
+              "text": "They are sitting next to each other at the table."
             },
             {
               "id": "B",
@@ -777,7 +777,7 @@
             },
             {
               "id": "C",
-              "text": "They are sitting next to each other at the table."
+              "text": "They are sitting opposite each other at the table."
             },
             {
               "id": "D",
@@ -785,7 +785,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "opposite = đối diện."
         },
@@ -815,7 +815,7 @@
             },
             {
               "id": "B",
-              "text": "The chairs are arranged in a row."
+              "text": "The chairs are arranged in a above."
             },
             {
               "id": "C",
@@ -823,11 +823,11 @@
             },
             {
               "id": "D",
-              "text": "The chairs are arranged in a above."
+              "text": "The chairs are arranged in a row."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "in a row (thành một hàng)."
         },
@@ -853,11 +853,11 @@
           "options": [
             {
               "id": "A",
-              "text": "A boat is in front of on the water."
+              "text": "A boat is floating on the water."
             },
             {
               "id": "B",
-              "text": "A boat is floating on the water."
+              "text": "A boat is in front of on the water."
             },
             {
               "id": "C",
@@ -869,7 +869,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "floating (nổi / lơ lửng trên mặt nước)."
         },
@@ -899,7 +899,7 @@
             },
             {
               "id": "B",
-              "text": "Papers are under all over the desk."
+              "text": "Papers are scattered all over the desk."
             },
             {
               "id": "C",
@@ -907,11 +907,11 @@
             },
             {
               "id": "D",
-              "text": "Papers are scattered all over the desk."
+              "text": "Papers are under all over the desk."
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "scattered (vương vãi / rải rác)."
         },
@@ -926,11 +926,11 @@
             },
             {
               "id": "B",
-              "text": "On the left is A, while on the right is B."
+              "text": "On the left is A, if on the right is B."
             },
             {
               "id": "C",
-              "text": "On the left is A, if on the right is B."
+              "text": "On the left is A, while on the right is B."
             },
             {
               "id": "D",
@@ -938,7 +938,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "Dùng 'while/meanwhile' để đối chiếu 2 phía của bức tranh.",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=While",
@@ -1037,11 +1037,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The lake is surrounded by tall trees."
+              "text": "The lake is at by tall trees."
             },
             {
               "id": "B",
-              "text": "The lake is at by tall trees."
+              "text": "The lake is surrounded by tall trees."
             },
             {
               "id": "C",
@@ -1053,7 +1053,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "surrounded by."
         },
@@ -1072,15 +1072,15 @@
             },
             {
               "id": "C",
-              "text": "Look back..."
+              "text": "Moving to the front of the picture..."
             },
             {
               "id": "D",
-              "text": "Moving to the front of the picture..."
+              "text": "Look back..."
             }
           ],
           "correct_answers": [
-            "D"
+            "C"
           ],
           "explanation": "'Moving to the front...' là cụm từ chỉ hướng nhìn của mắt.",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Transition",
@@ -1095,7 +1095,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Moving to the right side, we can see a dog."
+              "text": "near to the right side, we can see a dog."
             },
             {
               "id": "B",
@@ -1107,11 +1107,11 @@
             },
             {
               "id": "D",
-              "text": "near to the right side, we can see a dog."
+              "text": "Moving to the right side, we can see a dog."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Moving / Looking to the right."
         },
@@ -1213,11 +1213,11 @@
           "options": [
             {
               "id": "A",
-              "text": "In the distance, I can see some mountains."
+              "text": "In the beside, I can see some mountains."
             },
             {
               "id": "B",
-              "text": "In the beside, I can see some mountains."
+              "text": "In the distance, I can see some mountains."
             },
             {
               "id": "C",
@@ -1229,7 +1229,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "in the distance."
         },
@@ -1370,11 +1370,11 @@
             },
             {
               "id": "B",
-              "text": "Cars are parked in two lines."
+              "text": "Cars are parked on both sides of the street."
             },
             {
               "id": "C",
-              "text": "Cars are parked on both sides of the street."
+              "text": "Cars are parked in two lines."
             },
             {
               "id": "D",
@@ -1382,7 +1382,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "on both sides of the street (ở cả hai bên đường).",
           "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H11",
@@ -1455,7 +1455,7 @@
           "options": [
             {
               "id": "A",
-              "text": "We can see the tree's reflection in the lake."
+              "text": "We can see the tree's above in the lake."
             },
             {
               "id": "B",
@@ -1467,11 +1467,11 @@
             },
             {
               "id": "D",
-              "text": "We can see the tree's above in the lake."
+              "text": "We can see the tree's reflection in the lake."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "reflection (hình bóng phản chiếu)."
         },
@@ -1524,11 +1524,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Nhấn mạnh khoảng cách cực kỳ gần."
+              "text": "Không có ý nghĩa đặc biệt."
             },
             {
               "id": "B",
-              "text": "Không có ý nghĩa đặc biệt."
+              "text": "Nhấn mạnh khoảng cách cực kỳ gần."
             },
             {
               "id": "C",
@@ -1540,7 +1540,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Right next to' nhấn mạnh sự tiếp xúc gần gũi (ngay sát bên cạnh).",
           "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H17",
@@ -1563,15 +1563,15 @@
             },
             {
               "id": "C",
-              "text": "The cafe is on next to the post office."
+              "text": "The cafe is right next to the post office."
             },
             {
               "id": "D",
-              "text": "The cafe is right next to the post office."
+              "text": "The cafe is on next to the post office."
             }
           ],
           "correct_answers": [
-            "D"
+            "C"
           ],
           "explanation": "right next to / just next to."
         },
@@ -1675,11 +1675,11 @@
             },
             {
               "id": "B",
-              "text": "The houses are packed closely together."
+              "text": "The houses are under closely together."
             },
             {
               "id": "C",
-              "text": "The houses are under closely together."
+              "text": "The houses are packed closely together."
             },
             {
               "id": "D",
@@ -1687,7 +1687,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "packed closely."
         },
@@ -1698,7 +1698,7 @@
           "options": [
             {
               "id": "A",
-              "text": "In the foreground is A. Further back, we can spot B."
+              "text": "A is front, B is back."
             },
             {
               "id": "B",
@@ -1710,11 +1710,11 @@
             },
             {
               "id": "D",
-              "text": "A is front, B is back."
+              "text": "In the foreground is A. Further back, we can spot B."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'Further back, we can spot...' (Xa hơn một chút về phía sau, ta có thể thấy...) là cấu trúc ăn điểm cực mạnh.",
           "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H23",
@@ -1760,7 +1760,7 @@
             },
             {
               "id": "B",
-              "text": "is very big"
+              "text": "takes up most of the space / dominates the picture"
             },
             {
               "id": "C",
@@ -1768,11 +1768,11 @@
             },
             {
               "id": "D",
-              "text": "takes up most of the space / dominates the picture"
+              "text": "is very big"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "dominates the picture (chiếm thế chủ đạo / chiếm phần lớn không gian).",
           "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H25",

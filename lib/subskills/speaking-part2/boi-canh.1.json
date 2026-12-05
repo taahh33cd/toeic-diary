@@ -155,15 +155,15 @@
             },
             {
               "id": "C",
-              "text": "This is a picture taken at an airport terminal."
+              "text": "We can see an airport."
             },
             {
               "id": "D",
-              "text": "We can see an airport."
+              "text": "This is a picture taken at an airport terminal."
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "'This is a picture taken at an airport terminal' tuân thủ đúng template ghi điểm."
         },
@@ -191,11 +191,11 @@
           "options": [
             {
               "id": "A",
-              "text": "in"
+              "text": "at"
             },
             {
               "id": "B",
-              "text": "at"
+              "text": "in"
             },
             {
               "id": "C",
@@ -207,7 +207,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Dùng 'at a construction site' để chỉ địa điểm làm việc/công trình."
         },
@@ -324,7 +324,7 @@
             },
             {
               "id": "B",
-              "text": "This is a picture taken in a clothing store."
+              "text": "The store has bright lights."
             },
             {
               "id": "C",
@@ -332,11 +332,11 @@
             },
             {
               "id": "D",
-              "text": "The store has bright lights."
+              "text": "This is a picture taken in a clothing store."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Câu mở bài phải bao quát không gian chung trước (clothing store), không được đi ngay vào chi tiết (red shirt, bright lights)."
         },
@@ -410,11 +410,11 @@
             },
             {
               "id": "B",
-              "text": "on"
+              "text": "at"
             },
             {
               "id": "C",
-              "text": "at"
+              "text": "on"
             },
             {
               "id": "D",
@@ -422,7 +422,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "Một điểm dừng nhỏ (point) dùng 'at' (at a bus stop)."
         },
@@ -498,7 +498,7 @@
             },
             {
               "id": "B",
-              "text": "This picture was taken outdoors."
+              "text": "This picture was taken on outdoors."
             },
             {
               "id": "C",
@@ -506,11 +506,11 @@
             },
             {
               "id": "D",
-              "text": "This picture was taken on outdoors."
+              "text": "This picture was taken outdoors."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'outdoors' là trạng từ, không đi kèm giới từ (taken outdoors)."
         },
@@ -662,11 +662,11 @@
             },
             {
               "id": "B",
-              "text": "This picture was taken in an office. The main focus is on a man."
+              "text": "There is a man."
             },
             {
               "id": "C",
-              "text": "There is a man."
+              "text": "This picture was taken in an office. The main focus is on a man."
             },
             {
               "id": "D",
@@ -674,9 +674,9 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
-          "explanation": "Câu B rất chuyên nghiệp vì giới thiệu cảnh chung rồi lập tức xác định tiêu điểm (The main focus is on...)."
+          "explanation": "Câu C rất chuyên nghiệp vì giới thiệu cảnh chung rồi lập tức xác định tiêu điểm (The main focus is on...)."
         },
         {
           "id": "p2_s1_m6",
@@ -709,15 +709,15 @@
             },
             {
               "id": "C",
-              "text": "at an intersection"
+              "text": "over an intersection"
             },
             {
               "id": "D",
-              "text": "over an intersection"
+              "text": "at an intersection"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "at an intersection (tại một ngã tư - điểm tụ)."
         },
@@ -790,11 +790,11 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture was taken in the water."
+              "text": "This picture was taken near a river."
             },
             {
               "id": "B",
-              "text": "This picture was taken near a river."
+              "text": "This picture was taken in the water."
             },
             {
               "id": "C",
@@ -806,7 +806,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "taken near a river / by a lake (gần sông/hồ)."
         },
@@ -881,11 +881,11 @@
             },
             {
               "id": "B",
-              "text": "shopping mall"
+              "text": "outdoor market / farmer's market"
             },
             {
               "id": "C",
-              "text": "outdoor market / farmer's market"
+              "text": "shopping mall"
             },
             {
               "id": "D",
@@ -893,7 +893,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "outdoor market."
         },
@@ -919,7 +919,7 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture was taken at an airport, specifically in a waiting area."
+              "text": "At an airport is waiting area."
             },
             {
               "id": "B",
@@ -927,7 +927,7 @@
             },
             {
               "id": "C",
-              "text": "At an airport is waiting area."
+              "text": "This picture was taken at an airport, specifically in a waiting area."
             },
             {
               "id": "D",
@@ -935,7 +935,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Sử dụng 'specifically in...' để làm rõ hơn vị trí cụ thể bên trong bối cảnh lớn."
         },
@@ -971,15 +971,15 @@
             },
             {
               "id": "C",
-              "text": "aisle"
+              "text": "line"
             },
             {
               "id": "D",
-              "text": "line"
+              "text": "aisle"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "aisle /aɪl/ (lối đi giữa các kệ/ghế)."
         },
@@ -1090,7 +1090,7 @@
           "options": [
             {
               "id": "A",
-              "text": "at a baggage claim area"
+              "text": "at a boarding gate"
             },
             {
               "id": "B",
@@ -1098,7 +1098,7 @@
             },
             {
               "id": "C",
-              "text": "at a boarding gate"
+              "text": "at a baggage claim area"
             },
             {
               "id": "D",
@@ -1106,7 +1106,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "baggage claim area (khu vực lấy hành lý)."
         }
@@ -1124,7 +1124,7 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture was taken in a market. It looks very crowded and bustling."
+              "text": "The market is a crowded picture."
             },
             {
               "id": "B",
@@ -1136,11 +1136,11 @@
             },
             {
               "id": "D",
-              "text": "The market is a crowded picture."
+              "text": "This picture was taken in a market. It looks very crowded and bustling."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Level Hard: Nhận định ngay ấn tượng chung (crowded, busy, peaceful) sau khi nêu địa điểm để kéo dài và làm hay câu mở đầu."
         },
@@ -1169,11 +1169,11 @@
           "options": [
             {
               "id": "A",
-              "text": "I don't know this place."
+              "text": "This picture seems to be taken in a corporate office."
             },
             {
               "id": "B",
-              "text": "This picture seems to be taken in a corporate office."
+              "text": "I don't know this place."
             },
             {
               "id": "C",
@@ -1185,7 +1185,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Sử dụng 'seems to be taken' (có vẻ như được chụp ở) cho thấy sự linh hoạt và tự nhiên trong giao tiếp."
         },
@@ -1211,11 +1211,11 @@
           "options": [
             {
               "id": "A",
-              "text": "on an assembly line in a factory"
+              "text": "in a car parking"
             },
             {
               "id": "B",
-              "text": "in a car parking"
+              "text": "on an assembly line in a factory"
             },
             {
               "id": "C",
@@ -1227,7 +1227,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "assembly line (dây chuyền lắp ráp)."
         },
@@ -1254,7 +1254,7 @@
           "options": [
             {
               "id": "A",
-              "text": "at a harbor / port"
+              "text": "at an airport"
             },
             {
               "id": "B",
@@ -1262,7 +1262,7 @@
             },
             {
               "id": "C",
-              "text": "at an airport"
+              "text": "at a harbor / port"
             },
             {
               "id": "D",
@@ -1270,7 +1270,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "harbor / port (cảng, bến tàu)."
         },
@@ -1297,7 +1297,7 @@
           "options": [
             {
               "id": "A",
-              "text": "in the lobby of a building"
+              "text": "at a counter"
             },
             {
               "id": "B",
@@ -1309,11 +1309,11 @@
             },
             {
               "id": "D",
-              "text": "at a counter"
+              "text": "in the lobby of a building"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "lobby (sảnh)."
         },
@@ -1429,7 +1429,7 @@
           "options": [
             {
               "id": "A",
-              "text": "in a residential area"
+              "text": "in an industrial zone"
             },
             {
               "id": "B",
@@ -1437,7 +1437,7 @@
             },
             {
               "id": "C",
-              "text": "in an industrial zone"
+              "text": "in a residential area"
             },
             {
               "id": "D",
@@ -1445,7 +1445,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "residential area (khu dân cư)."
         },
@@ -1473,7 +1473,7 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture was taken on a street on a rainy day."
+              "text": "The picture is rainy street."
             },
             {
               "id": "B",
@@ -1485,11 +1485,11 @@
             },
             {
               "id": "D",
-              "text": "The picture is rainy street."
+              "text": "This picture was taken on a street on a rainy day."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "on a street + on a rainy day."
         },
@@ -1601,11 +1601,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Looking at the overall picture, we can see a busy outdoor market."
+              "text": "Overall picture is an outdoor market."
             },
             {
               "id": "B",
-              "text": "Overall picture is an outdoor market."
+              "text": "Looking at the overall picture, we can see a busy outdoor market."
             },
             {
               "id": "C",
@@ -1617,7 +1617,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Looking at the overall picture, we can see...' là một cụm từ kéo dài thời gian suy nghĩ cực kỳ hữu ích."
         },
@@ -1644,7 +1644,7 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture was taken at a checkout counter in a store."
+              "text": "This is a picture in a checkout counter."
             },
             {
               "id": "B",
@@ -1652,7 +1652,7 @@
             },
             {
               "id": "C",
-              "text": "This is a picture in a checkout counter."
+              "text": "This picture was taken at a checkout counter in a store."
             },
             {
               "id": "D",
@@ -1660,7 +1660,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "at a checkout counter (tại quầy thanh toán)."
         }

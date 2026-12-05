@@ -80,15 +80,15 @@
             },
             {
               "id": "C",
-              "text": "clinic"
+              "text": "Tất cả đều đúng"
             },
             {
               "id": "D",
-              "text": "Tất cả đều đúng"
+              "text": "clinic"
             }
           ],
           "correct_answers": [
-            "D"
+            "C"
           ],
           "explanation": "Cả 3 từ đều có thể dùng thay cho Hospital."
         },
@@ -101,7 +101,7 @@
           "options": [
             {
               "id": "A",
-              "text": "I can see a bus stop."
+              "text": "The picture takes at a bus stop."
             },
             {
               "id": "B",
@@ -113,13 +113,13 @@
             },
             {
               "id": "D",
-              "text": "The picture takes at a bus stop."
+              "text": "I can see a bus stop."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
-          "explanation": "Câu A đúng. Các câu kia sai lỗi ngữ pháp (thừa at, dùng taking/takes)."
+          "explanation": "Câu D đúng. Các câu kia sai lỗi ngữ pháp (thừa at, dùng taking/takes)."
         },
         {
           "id": "p2_s1_t3_e13",
@@ -163,7 +163,7 @@
             },
             {
               "id": "B",
-              "text": "sports club"
+              "text": "Tất cả đều đúng"
             },
             {
               "id": "C",
@@ -171,11 +171,11 @@
             },
             {
               "id": "D",
-              "text": "Tất cả đều đúng"
+              "text": "sports club"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "Tất cả các từ trên đều có thể thay thế cho gym."
         },
@@ -188,7 +188,7 @@
           "options": [
             {
               "id": "A",
-              "text": "workplace"
+              "text": "job place"
             },
             {
               "id": "B",
@@ -196,7 +196,7 @@
             },
             {
               "id": "C",
-              "text": "job place"
+              "text": "workplace"
             },
             {
               "id": "D",
@@ -204,7 +204,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Workplace (nơi làm việc) là một danh từ rất hay dùng trong TOEIC."
         },
@@ -253,7 +253,7 @@
           "options": [
             {
               "id": "A",
-              "text": "hotel reception"
+              "text": "hotel office"
             },
             {
               "id": "B",
@@ -265,11 +265,11 @@
             },
             {
               "id": "D",
-              "text": "hotel office"
+              "text": "hotel reception"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Hotel reception (quầy tiếp tân)."
         },
@@ -336,11 +336,11 @@
           "options": [
             {
               "id": "A",
-              "text": "photograph"
+              "text": "painting"
             },
             {
               "id": "B",
-              "text": "painting"
+              "text": "photograph"
             },
             {
               "id": "C",
@@ -352,7 +352,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Photograph (bức ảnh chụp) là một từ thay thế xuất sắc."
         },
@@ -403,7 +403,7 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture shows some people dining in a restaurant."
+              "text": "The restaurant has people."
             },
             {
               "id": "B",
@@ -411,7 +411,7 @@
             },
             {
               "id": "C",
-              "text": "The restaurant has people."
+              "text": "This picture shows some people dining in a restaurant."
             },
             {
               "id": "D",
@@ -419,7 +419,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Cấu trúc 'shows [ai đó] doing [gì đó] in/at [đâu đó]' luôn mang lại điểm tối đa."
         },
@@ -432,7 +432,7 @@
           "options": [
             {
               "id": "A",
-              "text": "retail store"
+              "text": "warehouse"
             },
             {
               "id": "B",
@@ -444,11 +444,11 @@
             },
             {
               "id": "D",
-              "text": "warehouse"
+              "text": "retail store"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Retail store (cửa hàng bán lẻ)."
         },
@@ -587,11 +587,11 @@
           "options": [
             {
               "id": "A",
-              "text": "passengers"
+              "text": "customers"
             },
             {
               "id": "B",
-              "text": "customers"
+              "text": "passengers"
             },
             {
               "id": "C",
@@ -603,7 +603,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Passengers."
         },
@@ -616,7 +616,7 @@
           "options": [
             {
               "id": "A",
-              "text": "groceries"
+              "text": "goods"
             },
             {
               "id": "B",
@@ -624,7 +624,7 @@
             },
             {
               "id": "C",
-              "text": "goods"
+              "text": "groceries"
             },
             {
               "id": "D",
@@ -632,7 +632,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Groceries (hàng tạp hóa)."
         },
@@ -645,7 +645,7 @@
           "options": [
             {
               "id": "A",
-              "text": "beauty salon"
+              "text": "style shop"
             },
             {
               "id": "B",
@@ -657,11 +657,11 @@
             },
             {
               "id": "D",
-              "text": "style shop"
+              "text": "beauty salon"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Beauty salon."
         },
@@ -703,11 +703,11 @@
           "options": [
             {
               "id": "A",
-              "text": "corridor"
+              "text": "avenue"
             },
             {
               "id": "B",
-              "text": "avenue"
+              "text": "corridor"
             },
             {
               "id": "C",
@@ -719,7 +719,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Corridor (hành lang)."
         },
@@ -770,7 +770,7 @@
           "options": [
             {
               "id": "A",
-              "text": "pumping gas"
+              "text": "pouring gas"
             },
             {
               "id": "B",
@@ -778,7 +778,7 @@
             },
             {
               "id": "C",
-              "text": "pouring gas"
+              "text": "pumping gas"
             },
             {
               "id": "D",
@@ -786,7 +786,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Pumping gas (đổ xăng)."
         },
@@ -824,7 +824,7 @@
           "options": [
             {
               "id": "A",
-              "text": "front desk"
+              "text": "entry desk"
             },
             {
               "id": "B",
@@ -836,11 +836,11 @@
             },
             {
               "id": "D",
-              "text": "entry desk"
+              "text": "front desk"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Front desk (quầy lễ tân/quầy tiếp đón)."
         },
@@ -951,11 +951,11 @@
           "options": [
             {
               "id": "A",
-              "text": "agriculture"
+              "text": "industry"
             },
             {
               "id": "B",
-              "text": "industry"
+              "text": "agriculture"
             },
             {
               "id": "C",
@@ -967,7 +967,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Agriculture."
         },
@@ -992,7 +992,7 @@
           "options": [
             {
               "id": "A",
-              "text": "baggage carousel"
+              "text": "baggage line"
             },
             {
               "id": "B",
@@ -1000,7 +1000,7 @@
             },
             {
               "id": "C",
-              "text": "baggage line"
+              "text": "baggage carousel"
             },
             {
               "id": "D",
@@ -1008,7 +1008,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Baggage carousel."
         },
@@ -1052,7 +1052,7 @@
           "options": [
             {
               "id": "A",
-              "text": "storage room"
+              "text": "workshop"
             },
             {
               "id": "B",
@@ -1064,11 +1064,11 @@
             },
             {
               "id": "D",
-              "text": "workshop"
+              "text": "storage room"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Storage room (nhỏ hơn warehouse)."
         },
@@ -1189,11 +1189,11 @@
           "options": [
             {
               "id": "A",
-              "text": "path / walkway"
+              "text": "highway"
             },
             {
               "id": "B",
-              "text": "highway"
+              "text": "path / walkway"
             },
             {
               "id": "C",
@@ -1205,7 +1205,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Path / walkway."
         },
@@ -1218,7 +1218,7 @@
           "options": [
             {
               "id": "A",
-              "text": "people are gathered"
+              "text": "people are separated"
             },
             {
               "id": "B",
@@ -1226,7 +1226,7 @@
             },
             {
               "id": "C",
-              "text": "people are separated"
+              "text": "people are gathered"
             },
             {
               "id": "D",
@@ -1234,7 +1234,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Gathered."
         },
@@ -1289,7 +1289,7 @@
           "options": [
             {
               "id": "A",
-              "text": "seminar / workshop"
+              "text": "exhibition"
             },
             {
               "id": "B",
@@ -1301,11 +1301,11 @@
             },
             {
               "id": "D",
-              "text": "exhibition"
+              "text": "seminar / workshop"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Seminar / workshop."
         },
@@ -1372,11 +1372,11 @@
           "options": [
             {
               "id": "A",
-              "text": "shopping district"
+              "text": "housing area"
             },
             {
               "id": "B",
-              "text": "housing area"
+              "text": "shopping district"
             },
             {
               "id": "C",
@@ -1388,7 +1388,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Shopping district."
         },
@@ -1401,7 +1401,7 @@
           "options": [
             {
               "id": "A",
-              "text": "lobby / reception area"
+              "text": "waiting room"
             },
             {
               "id": "B",
@@ -1409,7 +1409,7 @@
             },
             {
               "id": "C",
-              "text": "waiting room"
+              "text": "lobby / reception area"
             },
             {
               "id": "D",
@@ -1417,7 +1417,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Lobby."
         },
@@ -1430,7 +1430,7 @@
           "options": [
             {
               "id": "A",
-              "text": "tranquil / serene"
+              "text": "busy"
             },
             {
               "id": "B",
@@ -1442,11 +1442,11 @@
             },
             {
               "id": "D",
-              "text": "busy"
+              "text": "tranquil / serene"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Tranquil / serene."
         },
@@ -1555,11 +1555,11 @@
           "options": [
             {
               "id": "A",
-              "text": "factory / manufacturing plant"
+              "text": "office"
             },
             {
               "id": "B",
-              "text": "office"
+              "text": "factory / manufacturing plant"
             },
             {
               "id": "C",
@@ -1571,7 +1571,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Factory / manufacturing plant."
         }

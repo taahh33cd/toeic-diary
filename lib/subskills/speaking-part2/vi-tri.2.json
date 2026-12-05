@@ -31,7 +31,7 @@
           "options": [
             {
               "id": "A",
-              "text": "In the middle"
+              "text": "at"
             },
             {
               "id": "B",
@@ -39,7 +39,7 @@
             },
             {
               "id": "C",
-              "text": "at"
+              "text": "In the middle"
             },
             {
               "id": "D",
@@ -47,7 +47,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "In the middle (of the picture) = ở chính giữa."
         },
@@ -73,7 +73,7 @@
           "options": [
             {
               "id": "A",
-              "text": "right"
+              "text": "in front of"
             },
             {
               "id": "B",
@@ -85,11 +85,11 @@
             },
             {
               "id": "D",
-              "text": "in front of"
+              "text": "right"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "On the right side."
         },
@@ -157,11 +157,11 @@
           "options": [
             {
               "id": "A",
-              "text": "center"
+              "text": "at"
             },
             {
               "id": "B",
-              "text": "at"
+              "text": "center"
             },
             {
               "id": "C",
@@ -173,7 +173,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "In the center / middle of the picture."
         },
@@ -199,7 +199,7 @@
           "options": [
             {
               "id": "A",
-              "text": "on"
+              "text": "in front of"
             },
             {
               "id": "B",
@@ -207,7 +207,7 @@
             },
             {
               "id": "C",
-              "text": "in front of"
+              "text": "on"
             },
             {
               "id": "D",
@@ -215,7 +215,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Dùng 'on' cho bề mặt (tường, bàn, sàn nhà)."
         },
@@ -283,7 +283,7 @@
           "options": [
             {
               "id": "A",
-              "text": "next to"
+              "text": "near"
             },
             {
               "id": "B",
@@ -295,11 +295,11 @@
             },
             {
               "id": "D",
-              "text": "near"
+              "text": "next to"
             }
           ],
           "correct_answers": [
-            "D"
+            "A"
           ],
           "explanation": "Near (gần)."
         },
@@ -314,7 +314,7 @@
             },
             {
               "id": "B",
-              "text": "Bên cạnh"
+              "text": "Phía trước (che lấp vật phía sau)"
             },
             {
               "id": "C",
@@ -322,11 +322,11 @@
             },
             {
               "id": "D",
-              "text": "Phía trước (che lấp vật phía sau)"
+              "text": "Bên cạnh"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "In front of (phía trước một vật khác).",
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Front",
@@ -391,15 +391,15 @@
             },
             {
               "id": "C",
-              "text": "on"
+              "text": "next to"
             },
             {
               "id": "D",
-              "text": "next to"
+              "text": "on"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "on (trên bề mặt)."
         },
@@ -445,7 +445,7 @@
             },
             {
               "id": "B",
-              "text": "next to"
+              "text": "along"
             },
             {
               "id": "C",
@@ -453,11 +453,11 @@
             },
             {
               "id": "D",
-              "text": "along"
+              "text": "next to"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "along (dọc theo)."
         },
@@ -487,11 +487,11 @@
             },
             {
               "id": "B",
-              "text": "around"
+              "text": "next to"
             },
             {
               "id": "C",
-              "text": "next to"
+              "text": "around"
             },
             {
               "id": "D",
@@ -499,7 +499,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "sitting around (ngồi quanh)."
         },
@@ -585,11 +585,11 @@
           "options": [
             {
               "id": "A",
-              "text": "next to"
+              "text": "In the"
             },
             {
               "id": "B",
-              "text": "In the"
+              "text": "next to"
             },
             {
               "id": "C",
@@ -601,7 +601,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "In the bottom right corner. Điền 'In the' hoặc 'In the bottom' tùy cách gõ, chuẩn là 'In the'."
         },
@@ -631,7 +631,7 @@
             },
             {
               "id": "B",
-              "text": "in front of"
+              "text": "stacked"
             },
             {
               "id": "C",
@@ -639,11 +639,11 @@
             },
             {
               "id": "D",
-              "text": "stacked"
+              "text": "in front of"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "stacked (được xếp chồng)."
         },
@@ -669,7 +669,7 @@
           "options": [
             {
               "id": "A",
-              "text": "against"
+              "text": "next to"
             },
             {
               "id": "B",
@@ -677,7 +677,7 @@
             },
             {
               "id": "C",
-              "text": "next to"
+              "text": "against"
             },
             {
               "id": "D",
@@ -685,7 +685,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "leaning against."
         },
@@ -711,7 +711,7 @@
           "options": [
             {
               "id": "A",
-              "text": "hanging"
+              "text": "beside"
             },
             {
               "id": "B",
@@ -723,11 +723,11 @@
             },
             {
               "id": "D",
-              "text": "beside"
+              "text": "hanging"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "hanging on the wall."
         },
@@ -738,7 +738,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Across from = ở bên cạnh"
+              "text": "Across from = ở đối diện"
             },
             {
               "id": "B",
@@ -746,7 +746,7 @@
             },
             {
               "id": "C",
-              "text": "Across from = ở đối diện"
+              "text": "Across from = ở bên cạnh"
             },
             {
               "id": "D",
@@ -754,7 +754,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "A"
           ],
           "explanation": "Across from = đối diện (thường bị ngăn cách bởi bàn/đường).",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Across+Diff",
@@ -773,11 +773,11 @@
             },
             {
               "id": "B",
-              "text": "in front of"
+              "text": "opposite"
             },
             {
               "id": "C",
-              "text": "opposite"
+              "text": "in front of"
             },
             {
               "id": "D",
@@ -785,7 +785,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "opposite = đối diện."
         },
@@ -811,7 +811,7 @@
           "options": [
             {
               "id": "A",
-              "text": "row"
+              "text": "in front of"
             },
             {
               "id": "B",
@@ -819,7 +819,7 @@
             },
             {
               "id": "C",
-              "text": "in front of"
+              "text": "row"
             },
             {
               "id": "D",
@@ -827,7 +827,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "in a row (thành một hàng)."
         },
@@ -853,7 +853,7 @@
           "options": [
             {
               "id": "A",
-              "text": "floating"
+              "text": "in"
             },
             {
               "id": "B",
@@ -865,11 +865,11 @@
             },
             {
               "id": "D",
-              "text": "in"
+              "text": "floating"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "floating (nổi / lơ lửng trên mặt nước)."
         },
@@ -895,11 +895,11 @@
           "options": [
             {
               "id": "A",
-              "text": "above"
+              "text": "scattered"
             },
             {
               "id": "B",
-              "text": "scattered"
+              "text": "above"
             },
             {
               "id": "C",
@@ -911,7 +911,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "scattered (vương vãi / rải rác)."
         },
@@ -922,11 +922,11 @@
           "options": [
             {
               "id": "A",
-              "text": "On the left is A, while on the right is B."
+              "text": "On the left is A, if on the right is B."
             },
             {
               "id": "B",
-              "text": "On the left is A, if on the right is B."
+              "text": "On the left is A, while on the right is B."
             },
             {
               "id": "C",
@@ -938,7 +938,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Dùng 'while/meanwhile' để đối chiếu 2 phía của bức tranh.",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=While",
@@ -999,7 +999,7 @@
             },
             {
               "id": "B",
-              "text": "hidden"
+              "text": "behind"
             },
             {
               "id": "C",
@@ -1007,11 +1007,11 @@
             },
             {
               "id": "D",
-              "text": "behind"
+              "text": "hidden"
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "hidden / blocked."
         },
@@ -1037,7 +1037,7 @@
           "options": [
             {
               "id": "A",
-              "text": "on"
+              "text": "surrounded"
             },
             {
               "id": "B",
@@ -1049,11 +1049,11 @@
             },
             {
               "id": "D",
-              "text": "surrounded"
+              "text": "on"
             }
           ],
           "correct_answers": [
-            "D"
+            "A"
           ],
           "explanation": "surrounded by."
         },
@@ -1068,11 +1068,11 @@
             },
             {
               "id": "B",
-              "text": "In addition..."
+              "text": "Moving to the front of the picture..."
             },
             {
               "id": "C",
-              "text": "Moving to the front of the picture..."
+              "text": "In addition..."
             },
             {
               "id": "D",
@@ -1080,7 +1080,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "'Moving to the front...' là cụm từ chỉ hướng nhìn của mắt.",
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Transition",
@@ -1171,7 +1171,7 @@
           "options": [
             {
               "id": "A",
-              "text": "reaching"
+              "text": "in"
             },
             {
               "id": "B",
@@ -1183,11 +1183,11 @@
             },
             {
               "id": "D",
-              "text": "in"
+              "text": "reaching"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "reaching for (vươn tay lấy)."
         },
@@ -1213,7 +1213,7 @@
           "options": [
             {
               "id": "A",
-              "text": "in"
+              "text": "distance"
             },
             {
               "id": "B",
@@ -1225,11 +1225,11 @@
             },
             {
               "id": "D",
-              "text": "distance"
+              "text": "in"
             }
           ],
           "correct_answers": [
-            "D"
+            "A"
           ],
           "explanation": "in the distance."
         },
@@ -1259,11 +1259,11 @@
             },
             {
               "id": "B",
-              "text": "next to"
+              "text": "casting"
             },
             {
               "id": "C",
-              "text": "casting"
+              "text": "next to"
             },
             {
               "id": "D",
@@ -1271,7 +1271,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "casting."
         },
@@ -1305,15 +1305,15 @@
             },
             {
               "id": "C",
-              "text": "in"
+              "text": "along"
             },
             {
               "id": "D",
-              "text": "along"
+              "text": "in"
             }
           ],
           "correct_answers": [
-            "D"
+            "C"
           ],
           "explanation": "along / down."
         },
@@ -1347,15 +1347,15 @@
             },
             {
               "id": "C",
-              "text": "overhead"
+              "text": "next to"
             },
             {
               "id": "D",
-              "text": "next to"
+              "text": "overhead"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "overhead."
         },
@@ -1366,11 +1366,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Cars are at both sides."
+              "text": "Cars are parked on both sides of the street."
             },
             {
               "id": "B",
-              "text": "Cars are parked on both sides of the street."
+              "text": "Cars are at both sides."
             },
             {
               "id": "C",
@@ -1382,7 +1382,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "on both sides of the street (ở cả hai bên đường).",
           "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H11",
@@ -1401,7 +1401,7 @@
             },
             {
               "id": "B",
-              "text": "behind"
+              "text": "parked"
             },
             {
               "id": "C",
@@ -1409,11 +1409,11 @@
             },
             {
               "id": "D",
-              "text": "parked"
+              "text": "behind"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "parked."
         },
@@ -1455,7 +1455,7 @@
           "options": [
             {
               "id": "A",
-              "text": "reflection"
+              "text": "at"
             },
             {
               "id": "B",
@@ -1463,7 +1463,7 @@
             },
             {
               "id": "C",
-              "text": "at"
+              "text": "reflection"
             },
             {
               "id": "D",
@@ -1471,7 +1471,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "reflection (hình bóng phản chiếu)."
         },
@@ -1505,15 +1505,15 @@
             },
             {
               "id": "C",
-              "text": "pile"
+              "text": "on"
             },
             {
               "id": "D",
-              "text": "on"
+              "text": "pile"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "pile / stack."
         },
@@ -1559,7 +1559,7 @@
             },
             {
               "id": "B",
-              "text": "near"
+              "text": "right"
             },
             {
               "id": "C",
@@ -1567,11 +1567,11 @@
             },
             {
               "id": "D",
-              "text": "right"
+              "text": "near"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "right next to / just next to."
         },
@@ -1582,7 +1582,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Tất cả đều đúng, nhưng 'spanning' hoặc 'crossing' mang tính mô tả hành động tĩnh rất chuyên nghiệp."
+              "text": "A bridge crosses the river."
             },
             {
               "id": "B",
@@ -1590,7 +1590,7 @@
             },
             {
               "id": "C",
-              "text": "A bridge crosses the river."
+              "text": "Tất cả đều đúng, nhưng 'spanning' hoặc 'crossing' mang tính mô tả hành động tĩnh rất chuyên nghiệp."
             },
             {
               "id": "D",
@@ -1598,7 +1598,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "spanning / crossing (bắc qua / vắt ngang qua).",
           "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H19",
@@ -1621,15 +1621,15 @@
             },
             {
               "id": "C",
-              "text": "spanning"
+              "text": "under"
             },
             {
               "id": "D",
-              "text": "under"
+              "text": "spanning"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "spanning / crossing."
         },
@@ -1729,7 +1729,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Further"
+              "text": "near"
             },
             {
               "id": "B",
@@ -1741,11 +1741,11 @@
             },
             {
               "id": "D",
-              "text": "near"
+              "text": "Further"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Further back / Farther back."
         },

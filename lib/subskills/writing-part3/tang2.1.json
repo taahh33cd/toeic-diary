@@ -41,13 +41,13 @@
           "passageRef": "p1",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Some managers believe that employees work better when they choose their own working hours." },
+            { "id": "A", "text": "I agree that employees work better when they can choose their own working hours." },
             { "id": "B", "text": "There are many things to say about working hours in modern companies." },
-            { "id": "C", "text": "I agree that employees work better when they can choose their own working hours." },
+            { "id": "C", "text": "Some managers believe that employees work better when they choose their own working hours." },
             { "id": "D", "text": "Flexible working hours can be good for some people and bad for others." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "A chép lại nguyên câu đề — tốn chữ mà không nêu lập trường nào. B nói suông, không cho biết bạn nghĩ gì. D đứng giữa hai phe, tức là chưa trả lời. Chỉ C nói rõ «tôi đồng ý» và nhắc lại nội dung để người chấm thấy bạn hiểu đúng đề."
+          "correctAnswers": ["A"],
+          "explanation": "C chép lại nguyên câu đề — tốn chữ mà không nêu lập trường nào. B nói suông, không cho biết bạn nghĩ gì. D đứng giữa hai phe, tức là chưa trả lời. Chỉ A nói rõ «tôi đồng ý» và nhắc lại nội dung để người chấm thấy bạn hiểu đúng đề."
         },
         {
           "type": "mcq",
@@ -70,12 +70,12 @@
           "question": "Câu mở bài nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Working from home is clearly the better arrangement, and companies should adopt it everywhere." },
-            { "id": "B", "text": "Working from home has become common, and it brings both real benefits and real difficulties." },
-            { "id": "C", "text": "I disagree with the idea that people should be allowed to work from home." },
+            { "id": "B", "text": "I disagree with the idea that people should be allowed to work from home." },
+            { "id": "C", "text": "Working from home has become common, and it brings both real benefits and real difficulties." },
             { "id": "D", "text": "Working from home means doing your job in your house instead of in an office." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "Đây là dạng ưu–nhược, KHÔNG đòi chọn phe ở mở bài. A và C đều chọn phe ngay, thế là nửa còn lại của đề bị bỏ. D chỉ định nghĩa lại khái niệm, không đưa được bài đi đâu. B báo trước rằng bài sẽ đi cả hai chiều — đúng thứ đề giao."
+          "correctAnswers": ["C"],
+          "explanation": "Đây là dạng ưu–nhược, KHÔNG đòi chọn phe ở mở bài. A và B đều chọn phe ngay, thế là nửa còn lại của đề bị bỏ. D chỉ định nghĩa lại khái niệm, không đưa được bài đi đâu. C báo trước rằng bài sẽ đi cả hai chiều — đúng thứ đề giao."
         },
         {
           "type": "mcq",
@@ -84,12 +84,12 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "New chairs and desks would make the office much more comfortable for everyone." },
-            { "id": "B", "text": "Of the three options, I believe the company should create a quiet room for focused work." },
+            { "id": "B", "text": "The company should think carefully before spending money on the office." },
             { "id": "C", "text": "All three options would improve the office in different ways." },
-            { "id": "D", "text": "The company should think carefully before spending money on the office." }
+            { "id": "D", "text": "Of the three options, I believe the company should create a quiet room for focused work." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "B là câu duy nhất vừa chọn, vừa cho thấy người viết biết có ba phương án — cụm «Of the three options» chính là tín hiệu bạn đã đọc kỹ đề. A có chọn nhưng nói như thể chỉ có một phương án tồn tại. C không chọn. D né hẳn câu hỏi."
+          "correctAnswers": ["D"],
+          "explanation": "D là câu duy nhất vừa chọn, vừa cho thấy người viết biết có ba phương án — cụm «Of the three options» chính là tín hiệu bạn đã đọc kỹ đề. A có chọn nhưng nói như thể chỉ có một phương án tồn tại. C không chọn. B né hẳn câu hỏi."
         },
         {
           "type": "mcq",
@@ -97,13 +97,13 @@
           "passageRef": "p5",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Free public transport is an interesting idea that many cities are discussing today." },
+            { "id": "A", "text": "Other cities should indeed make public transport free, because the benefits reach residents, businesses and the environment alike." },
             { "id": "B", "text": "Public transport in my city is often crowded and arrives late." },
             { "id": "C", "text": "Yes, I think so, because it is good for everyone." },
-            { "id": "D", "text": "Other cities should indeed make public transport free, because the benefits reach residents, businesses and the environment alike." }
+            { "id": "D", "text": "Free public transport is an interesting idea that many cities are discussing today." }
           ],
-          "correctAnswers": ["D"],
-          "explanation": "C tuy có trả lời nhưng «good for everyone» rỗng tới mức không chứng minh được gì. A và B lạc khỏi câu hỏi «có nên hay không». D vừa trả lời dứt khoát, vừa nêu ba bên chịu tác động — đó là cách làm dày một bài dạng chính sách, thay vì chỉ nói cảm nghĩ cá nhân."
+          "correctAnswers": ["A"],
+          "explanation": "C tuy có trả lời nhưng «good for everyone» rỗng tới mức không chứng minh được gì. D và B lạc khỏi câu hỏi «có nên hay không». A vừa trả lời dứt khoát, vừa nêu ba bên chịu tác động — đó là cách làm dày một bài dạng chính sách, thay vì chỉ nói cảm nghĩ cá nhân."
         }
       ]
     },

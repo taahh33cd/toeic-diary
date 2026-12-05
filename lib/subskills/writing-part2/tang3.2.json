@@ -9,12 +9,12 @@
           "id": "t3-2-e1",
           "question": "E-mail đề ký «Dr. Elena Sousa». Xưng hô nào đúng nhất?",
           "options": [
-            { "id": "A", "text": "Dear Dr. Sousa," },
+            { "id": "A", "text": "Dear Elena Sousa Madam," },
             { "id": "B", "text": "Dear Ms. Elena," },
-            { "id": "C", "text": "Dear Elena Sousa Madam," },
+            { "id": "C", "text": "Dear Dr. Sousa," },
             { "id": "D", "text": "Dear Doctor," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Khi người gửi có học hàm học vị (Dr., Prof.), dùng học vị đó thay cho Mr./Ms. — vẫn theo công thức: học vị + HỌ."
         },
         {
@@ -22,12 +22,12 @@
           "id": "t3-2-e2",
           "question": "Bạn trả lời một thư gửi cho «All Staff» và ký «Human Resources Department». Xưng hô nào đúng?",
           "options": [
-            { "id": "A", "text": "Dear Human Resources Team," },
+            { "id": "A", "text": "Hi everyone," },
             { "id": "B", "text": "Dear All Staff," },
             { "id": "C", "text": "Dear Human," },
-            { "id": "D", "text": "Hi everyone," }
+            { "id": "D", "text": "Dear Human Resources Team," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "«Dear All Staff» là cách họ gọi bạn. Khi trả lời, bạn phải gọi ĐÚNG bên gửi — tức phòng Nhân sự."
         },
         {
@@ -48,38 +48,38 @@
           "id": "t3-2-e4",
           "question": "Bạn đóng vai nhân viên trả lời khách hàng khiếu nại. Câu mở đầu nào phù hợp nhất?",
           "options": [
-            { "id": "A", "text": "I was very concerned to learn about the problem you have had." },
-            { "id": "B", "text": "I am writing to complain about your service." },
+            { "id": "A", "text": "I am writing to complain about your service." },
+            { "id": "B", "text": "I was very concerned to learn about the problem you have had." },
             { "id": "C", "text": "I am writing to inquire about your order." },
             { "id": "D", "text": "I suggest that you should be more careful." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "Vai nhân viên thì phải thể hiện sự quan tâm và xin lỗi, không phải phàn nàn ngược lại. B là câu của khách hàng, D là trách móc khách."
+          "correctAnswers": ["B"],
+          "explanation": "Vai nhân viên thì phải thể hiện sự quan tâm và xin lỗi, không phải phàn nàn ngược lại. A là câu của khách hàng, D là trách móc khách."
         },
         {
           "type": "mcq",
           "id": "t3-2-e5",
           "question": "Bạn đóng vai khách hàng bị giao hàng hỏng. Câu mở đầu nào phù hợp nhất?",
           "options": [
-            { "id": "A", "text": "I am writing to complain about the damaged items in my order." },
+            { "id": "A", "text": "Thank you for pointing this matter out to us." },
             { "id": "B", "text": "I would like to apologize for the damaged items." },
-            { "id": "C", "text": "Thank you for pointing this matter out to us." },
+            { "id": "C", "text": "I am writing to complain about the damaged items in my order." },
             { "id": "D", "text": "We have full assurance that it will not happen again." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "Vai khách hàng thì PHÀN NÀN. B, C, D đều là câu của bên bán hàng — chọn nhầm là sai vai ngay từ dòng đầu."
+          "correctAnswers": ["C"],
+          "explanation": "Vai khách hàng thì PHÀN NÀN. B, A, D đều là câu của bên bán hàng — chọn nhầm là sai vai ngay từ dòng đầu."
         },
         {
           "type": "mcq",
           "id": "t3-2-e6",
           "question": "Câu kết nào phù hợp với e-mail đang CHỜ HỒI ÂM?",
           "options": [
-            { "id": "A", "text": "An early reply would be greatly appreciated." },
+            { "id": "A", "text": "To compensate for the inconvenience, we would like to offer you a discount." },
             { "id": "B", "text": "We will replace ordered items or give you a full refund." },
             { "id": "C", "text": "We have full assurance that it will not happen again." },
-            { "id": "D", "text": "To compensate for the inconvenience, we would like to offer you a discount." }
+            { "id": "D", "text": "An early reply would be greatly appreciated." }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "Nhóm câu kết chờ hồi âm: «Hope to hear from you soon», «An early reply would be greatly appreciated». Ba đáp án còn lại thuộc nhóm xin lỗi–bồi thường."
         },
         {
@@ -100,12 +100,12 @@
           "id": "t3-2-e8",
           "question": "Thứ tự đúng của các khối cuối thư là gì?",
           "options": [
-            { "id": "A", "text": "Câu kết → Lời chào cuối → Ký tên" },
-            { "id": "B", "text": "Lời chào cuối → Câu kết → Ký tên" },
+            { "id": "A", "text": "Lời chào cuối → Câu kết → Ký tên" },
+            { "id": "B", "text": "Câu kết → Lời chào cuối → Ký tên" },
             { "id": "C", "text": "Ký tên → Câu kết → Lời chào cuối" },
             { "id": "D", "text": "Câu kết → Ký tên → Lời chào cuối" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Câu kết («I look forward to hearing from you.») là câu văn cuối cùng, rồi mới đến lời chào («Sincerely,») và cuối cùng là tên bạn."
         }
       ]

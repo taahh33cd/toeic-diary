@@ -223,12 +223,12 @@
           "question": "Bài nào trả lời ĐÚNG việc đề giao?",
           "options": [
             { "id": "A", "text": "Một bài mô tả một phố đi bộ nổi tiếng và không khí ở đó vào cuối tuần." },
-            { "id": "B", "text": "Một bài nêu hai lợi ích kèm ví dụ, hai bất lợi kèm ví dụ, rồi ngả về một bên ở kết bài." },
+            { "id": "B", "text": "Một bài giải thích lịch sử của việc quy hoạch đường phố." },
             { "id": "C", "text": "Một bài lập luận rằng mọi thành phố nên cấm xe ở trung tâm." },
-            { "id": "D", "text": "Một bài giải thích lịch sử của việc quy hoạch đường phố." }
+            { "id": "D", "text": "Một bài nêu hai lợi ích kèm ví dụ, hai bất lợi kèm ví dụ, rồi ngả về một bên ở kết bài." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "C là bài hay nhưng trả lời sai dạng — nó biến ưu–nhược thành chính sách. A và D đúng chủ đề mà không đụng tới ưu hay nhược. Ba bài sai này minh hoạ ba kiểu lệch việc khác nhau: lệch dạng, lệch sang mô tả, và lệch sang kể chuyện nền."
+          "correctAnswers": ["D"],
+          "explanation": "C là bài hay nhưng trả lời sai dạng — nó biến ưu–nhược thành chính sách. A và B đúng chủ đề mà không đụng tới ưu hay nhược. Ba bài sai này minh hoạ ba kiểu lệch việc khác nhau: lệch dạng, lệch sang mô tả, và lệch sang kể chuyện nền."
         }
       ]
     },

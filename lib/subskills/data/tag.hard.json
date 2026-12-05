@@ -462,8 +462,8 @@
             "You're correct, the appraisals have all been completed and filed.",
             "That's true, the revised schedule was sent to all teams last night."
           ],
-          "correct": 4,
-          "explanation": "Câu hỏi đuôi phủ định về việc chưa phân phối lịch trình — 'Đó là sự thật, lịch trình sửa đổi đã được gửi cho tất cả các nhóm tối qua.' Mâu thuẫn với giả định trong câu hỏi — đây là cách đáp án tag question thường hoạt động."
+          "correct": 0,
+          "explanation": "Người hỏi đoán lịch trình CHƯA được gửi. “That's right, the team lead is still compiling the final sections” đồng ý và nêu lý do: trưởng nhóm còn đang soạn nốt. Bẫy là “That's true, the revised schedule was sent…”: mở đầu bằng 'That's true' (đồng ý là chưa gửi) rồi lại nói đã gửi — tự mâu thuẫn."
         }
       ]
     },

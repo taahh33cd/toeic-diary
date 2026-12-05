@@ -9,12 +9,12 @@
           "id": "t4-1-e1",
           "question": "Câu này thuộc nhóm chức năng nào? «I would like to apologize for the inconvenience.»",
           "options": [
-            { "id": "A", "text": "Xin lỗi" },
+            { "id": "A", "text": "Đề nghị / gợi ý" },
             { "id": "B", "text": "Cung cấp thông tin" },
-            { "id": "C", "text": "Đề nghị / gợi ý" },
+            { "id": "C", "text": "Xin lỗi" },
             { "id": "D", "text": "Hỏi thông tin" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "«apologize for» là dấu hiệu rõ nhất của mission xin lỗi. Dùng khi Directions ghi «make an apology»."
         },
         {
@@ -48,12 +48,12 @@
           "id": "t4-1-e4",
           "question": "Câu này thuộc nhóm chức năng nào? «I am writing to complain about a problem with the copier.»",
           "options": [
-            { "id": "A", "text": "Phàn nàn" },
+            { "id": "A", "text": "Câu kết" },
             { "id": "B", "text": "Xin lỗi" },
             { "id": "C", "text": "Đề nghị / gợi ý" },
-            { "id": "D", "text": "Câu kết" }
+            { "id": "D", "text": "Phàn nàn" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "«complain about» — bạn đang ở vai khách hàng nêu vấn đề, không phải bên xin lỗi."
         },
         {
@@ -74,39 +74,39 @@
           "id": "t4-1-e6",
           "question": "Directions ghi «ask ONE question». Câu nào hoàn thành mission này?",
           "options": [
-            { "id": "A", "text": "Would you give us a call or visit if you would like a refund?" },
-            { "id": "B", "text": "We are very sorry for the delay." },
+            { "id": "A", "text": "We are very sorry for the delay." },
+            { "id": "B", "text": "Would you give us a call or visit if you would like a refund?" },
             { "id": "C", "text": "We will replace the item free of charge." },
             { "id": "D", "text": "Sincerely yours," }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "Mission «ask a question» đòi hỏi một câu có DẤU HỎI thật sự. B là xin lỗi, C là nêu giải pháp, D là lời chào cuối."
+          "correctAnswers": ["B"],
+          "explanation": "Mission «ask a question» đòi hỏi một câu có DẤU HỎI thật sự. A là xin lỗi, C là nêu giải pháp, D là lời chào cuối."
         },
         {
           "type": "mcq",
           "id": "t4-1-e7",
           "question": "Directions ghi «make ONE offer». Câu nào hoàn thành mission này?",
           "options": [
-            { "id": "A", "text": "We would like to offer you a ten percent discount." },
+            { "id": "A", "text": "Could you wait a few more days?" },
             { "id": "B", "text": "I was very concerned to learn about your problem." },
-            { "id": "C", "text": "Could you wait a few more days?" },
+            { "id": "C", "text": "We would like to offer you a ten percent discount." },
             { "id": "D", "text": "I am writing to inquire about your services." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "«offer» là điều bạn CHO khách. B là câu mở đầu thư xin lỗi, C là câu hỏi, D là câu hỏi thông tin."
+          "correctAnswers": ["C"],
+          "explanation": "«offer» là điều bạn CHO khách. B là câu mở đầu thư xin lỗi, A là câu hỏi, D là câu hỏi thông tin."
         },
         {
           "type": "mcq",
           "id": "t4-1-e8",
           "question": "Câu nào KHÔNG thuộc nhóm câu kết?",
           "options": [
-            { "id": "A", "text": "I am writing to let you know about our new opening hours." },
+            { "id": "A", "text": "We have full assurance that it will not happen again." },
             { "id": "B", "text": "Hope to hear from you soon." },
             { "id": "C", "text": "An early reply would be greatly appreciated." },
-            { "id": "D", "text": "We have full assurance that it will not happen again." }
+            { "id": "D", "text": "I am writing to let you know about our new opening hours." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "A là câu MỞ ĐẦU cung cấp thông tin. Ba câu còn lại đều nằm trong danh sách câu kết của giáo trình."
+          "correctAnswers": ["D"],
+          "explanation": "D là câu MỞ ĐẦU cung cấp thông tin. Ba câu còn lại đều nằm trong danh sách câu kết của giáo trình."
         }
       ]
     },

@@ -133,13 +133,13 @@
           "id": "t8-1-m1",
           "question": "Cùng một ý «tôi sẽ dự buổi họp sáng thứ Ba». Bản nào an toàn nhất trong phòng thi?",
           "options": [
-            { "id": "A", "text": "I will attend the Tuesday morning session." },
+            { "id": "A", "text": "It is my intention to be attending the session of Tuesday morning." },
             { "id": "B", "text": "I am writing to inform you that I would like to let you know that I will be attending the session which will be held on Tuesday morning." },
             { "id": "C", "text": "Attending the Tuesday morning session is what I have decided to do after considering my schedule." },
-            { "id": "D", "text": "It is my intention to be attending the session of Tuesday morning." }
+            { "id": "D", "text": "I will attend the Tuesday morning session." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "(A) ✅ 7 từ, một chủ ngữ một động từ, không có chỗ nào sai được.\n(B) ❌ lặp «I am writing to inform you» và «I would like to let you know» — hai lần nói cùng một việc, lại thêm mệnh đề quan hệ thừa.\n(C) ❌ đảo thành cụm danh động từ làm chủ ngữ, câu vòng vo mà nghĩa vẫn thế.\n(D) ❌ «be attending» sau «my intention to» sai thì; «of Tuesday morning» sai giới từ.\nBài học: bản ngắn nhất thường là bản ít lỗi nhất."
+          "correctAnswers": ["D"],
+          "explanation": "(D) ✅ 7 từ, một chủ ngữ một động từ, không có chỗ nào sai được.\n(B) ❌ lặp «I am writing to inform you» và «I would like to let you know» — hai lần nói cùng một việc, lại thêm mệnh đề quan hệ thừa.\n(C) ❌ đảo thành cụm danh động từ làm chủ ngữ, câu vòng vo mà nghĩa vẫn thế.\n(A) ❌ «be attending» sau «my intention to» sai thì; «of Tuesday morning» sai giới từ.\nBài học: bản ngắn nhất thường là bản ít lỗi nhất."
         },
         {
           "type": "mcq",
@@ -159,25 +159,25 @@
           "id": "t8-1-m3",
           "question": "Directions ghi «make ONE request». Bản nào vừa xong mission vừa ít rủi ro nhất?",
           "options": [
-            { "id": "A", "text": "Please send us the receipt by Friday." },
-            { "id": "B", "text": "I was wondering if it would be possible for you to consider sending us the receipt, if that is not too much trouble, by Friday at the latest." },
+            { "id": "A", "text": "I was wondering if it would be possible for you to consider sending us the receipt, if that is not too much trouble, by Friday at the latest." },
+            { "id": "B", "text": "Please send us the receipt by Friday." },
             { "id": "C", "text": "The receipt should be sent by you before Friday comes." },
             { "id": "D", "text": "We need you to be sending the receipt until Friday." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "(A) ✅ đủ lịch sự cho e-mail công việc, có mốc thời gian, 7 từ.\n(B) ❌ lịch sự quá hoá lê thê; càng nhiều mệnh đề chèn giữa càng dễ đứt mạch.\n(C) ❌ bị động không cần thiết, «before Friday comes» là dịch từng chữ từ tiếng Việt.\n(D) ❌ «be sending» sai thì, «until Friday» sai nghĩa (until = cho tới khi, phải là «by Friday»)."
+          "correctAnswers": ["B"],
+          "explanation": "(B) ✅ đủ lịch sự cho e-mail công việc, có mốc thời gian, 7 từ.\n(A) ❌ lịch sự quá hoá lê thê; càng nhiều mệnh đề chèn giữa càng dễ đứt mạch.\n(C) ❌ bị động không cần thiết, «before Friday comes» là dịch từng chữ từ tiếng Việt.\n(D) ❌ «be sending» sai thì, «until Friday» sai nghĩa (until = cho tới khi, phải là «by Friday»)."
         },
         {
           "type": "mcq",
           "id": "t8-1-m4",
           "question": "Thư trả lời dài 190 từ, làm đủ 3 mission nhưng có 4 lỗi ngữ pháp. Thư khác dài 95 từ, đủ 3 mission, không lỗi nào. Thư nào điểm cao hơn?",
           "options": [
-            { "id": "A", "text": "Thư 95 từ — đủ mission mà không lỗi" },
+            { "id": "A", "text": "Bằng điểm — vì cùng làm đủ 3 mission" },
             { "id": "B", "text": "Thư 190 từ — dài hơn thì thể hiện được nhiều vốn từ hơn" },
-            { "id": "C", "text": "Bằng điểm — vì cùng làm đủ 3 mission" },
+            { "id": "C", "text": "Thư 95 từ — đủ mission mà không lỗi" },
             { "id": "D", "text": "Thư 190 từ — vì Q6-7 chấm theo độ dài" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Rubric Q6-7 chấm ba thứ: đủ mission, ngữ pháp/từ vựng, và tổ chức thư. Đủ mission thì cả hai đều đạt, nhưng lỗi ngữ pháp thì chỉ thư dài bị trừ.\nLưu ý phân biệt: mẹo «viết dư một chút cho chắc» là mẹo của Q8 (bài luận, có yêu cầu độ dài ~300 từ). Q6-7 KHÔNG có yêu cầu độ dài — viết dài chỉ tăng rủi ro."
         },
         {
@@ -185,13 +185,13 @@
           "id": "t8-1-m5",
           "question": "Trong bốn câu dưới đây, câu nào nên BỎ khỏi thư trả lời khách hàng khiếu nại giao hàng chậm?",
           "options": [
-            { "id": "A", "text": "As you may know, the logistics industry across the whole region has been facing unprecedented difficulties since the beginning of the year." },
+            { "id": "A", "text": "Could you confirm your current address?" },
             { "id": "B", "text": "We are sorry for the delay in your delivery." },
             { "id": "C", "text": "Your package will arrive on Thursday." },
-            { "id": "D", "text": "Could you confirm your current address?" }
+            { "id": "D", "text": "As you may know, the logistics industry across the whole region has been facing unprecedented difficulties since the beginning of the year." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "(A) ❌ nói chuyện vĩ mô, khách không quan tâm, mà câu lại dài và dùng từ khó («unprecedented») — rủi ro cao, lợi ích bằng không.\n(B), (C), (D) đều ngắn và mỗi câu gánh một mission rõ ràng.\nMẹo tự soi: câu nào bắt đầu bằng «As you may know…» hay «It is well known that…» thì gần như chắc chắn là câu thừa."
+          "correctAnswers": ["D"],
+          "explanation": "(D) ❌ nói chuyện vĩ mô, khách không quan tâm, mà câu lại dài và dùng từ khó («unprecedented») — rủi ro cao, lợi ích bằng không.\n(B), (C), (A) đều ngắn và mỗi câu gánh một mission rõ ràng.\nMẹo tự soi: câu nào bắt đầu bằng «As you may know…» hay «It is well known that…» thì gần như chắc chắn là câu thừa."
         },
         {
           "type": "mcq",
@@ -211,12 +211,12 @@
           "id": "t8-1-m7",
           "question": "Directions ghi «provide ONE piece of information». Học viên viết đủ thông tin rồi viết thêm hai câu nữa cho dài. Điều gì xảy ra?",
           "options": [
-            { "id": "A", "text": "Không được cộng điểm mission, và nếu hai câu đó có lỗi thì bị trừ" },
-            { "id": "B", "text": "Được cộng điểm vì viết nhiều hơn yêu cầu" },
+            { "id": "A", "text": "Được cộng điểm vì viết nhiều hơn yêu cầu" },
+            { "id": "B", "text": "Không được cộng điểm mission, và nếu hai câu đó có lỗi thì bị trừ" },
             { "id": "C", "text": "Bị trừ điểm ngay lập tức vì viết thừa" },
             { "id": "D", "text": "Không ảnh hưởng gì cả, giám khảo chỉ đọc câu đầu" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Viết thừa không bị phạt riêng — nhưng cũng không được thưởng. Cái nguy là phần thừa vẫn nằm trong bài và vẫn bị soi ngữ pháp.\n(C) sai — không có luật trừ điểm vì dài.\n(D) sai — giám khảo đọc cả thư.\nNói cách khác: viết thêm là cá cược một chiều, thắng không được gì mà thua thì mất điểm."
         },
         {

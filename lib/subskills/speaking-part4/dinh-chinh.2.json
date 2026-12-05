@@ -15,11 +15,11 @@
           "instruction": "Dòng 11:30 ghi tên bị gạch kèm chữ “Canceled”. Buổi phỏng vấn với Veronica Jones ra sao?",
           "options": [
             { "id": "A", "text": "Vẫn diễn ra như bình thường" },
-            { "id": "B", "text": "Đã bị huỷ" },
+            { "id": "B", "text": "Đổi sang ứng viên khác" },
             { "id": "C", "text": "Được dời sang buổi chiều" },
-            { "id": "D", "text": "Đổi sang ứng viên khác" }
+            { "id": "D", "text": "Đã bị huỷ" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Bảng này ghi rõ cả hai dấu hiệu: gạch ngang tên VÀ chữ “Canceled”. Không có thông tin dời lịch, nên đừng tự suy diễn thành “rescheduled”."
         },
         {
@@ -27,12 +27,12 @@
           "type": "multiple_choice",
           "instruction": "Phân biệt hai tình huống. Câu nào dùng cho lịch BỊ HUỶ (không phải nhớ nhầm)?",
           "options": [
-            { "id": "A", "text": "Actually, that's not correct." },
-            { "id": "B", "text": "I'm afraid that interview has been cancelled." },
+            { "id": "A", "text": "I'm afraid that interview has been cancelled." },
+            { "id": "B", "text": "Actually, that's not correct." },
             { "id": "C", "text": "Yes, that's right." },
             { "id": "D", "text": "You have the wrong time." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "Người gọi nhớ ĐÚNG (đúng tên, đúng giờ) — chỉ là buổi đó đã bị huỷ. Nói “that's not correct” là oan cho họ, và cũng không đúng bản chất sự việc."
         },
         {
@@ -67,11 +67,11 @@
           "instruction": "Vị trí “Human resources director” còn ứng viên nào không?",
           "options": [
             { "id": "A", "text": "Không còn ai" },
-            { "id": "B", "text": "Còn Harper Stone lúc 10:30" },
+            { "id": "B", "text": "Còn Annie Reynolds lúc 1:30" },
             { "id": "C", "text": "Còn Hanna Park lúc 11:00" },
-            { "id": "D", "text": "Còn Annie Reynolds lúc 1:30" }
+            { "id": "D", "text": "Còn Harper Stone lúc 10:30" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Veronica Jones bị huỷ, nhưng Harper Stone (10:30, Edman Consulting) vẫn ứng tuyển cùng vị trí. Đọc kỹ cột Position mới thấy."
         }
       ]

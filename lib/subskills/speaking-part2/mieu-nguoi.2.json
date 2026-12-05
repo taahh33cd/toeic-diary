@@ -13,12 +13,12 @@
           "instruction": "Chọn câu mô tả đúng hành động trong ảnh.",
           "image_path": "images/part2/s3/sitting.jpg",
           "options": [
-            { "id": "A", "text": "The woman is standing near the desk." },
-            { "id": "B", "text": "The woman is sitting on a chair." },
+            { "id": "A", "text": "The woman is sitting on a chair." },
+            { "id": "B", "text": "The woman is standing near the desk." },
             { "id": "C", "text": "The woman is lying on the floor." },
             { "id": "D", "text": "The woman is running outside." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "'Sitting on a chair' mô tả đúng tư thế ngồi trên ghế."
         },
         {
@@ -62,11 +62,11 @@
           "image_path": "images/part2/s3/writing.jpg",
           "options": [
             { "id": "A", "text": "He is typing on a laptop." },
-            { "id": "B", "text": "He is writing on a piece of paper." },
-            { "id": "C", "text": "He is drawing a picture." },
+            { "id": "B", "text": "He is drawing a picture." },
+            { "id": "C", "text": "He is writing on a piece of paper." },
             { "id": "D", "text": "He is reading a newspaper." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "'Writing on a piece of paper' mô tả hành động viết trên giấy."
         },
         {
@@ -85,12 +85,12 @@
           "instruction": "Chọn câu mô tả đúng hành động trong ảnh.",
           "image_path": "images/part2/s3/reading.jpg",
           "options": [
-            { "id": "A", "text": "She is reading a book." },
+            { "id": "A", "text": "She is cooking." },
             { "id": "B", "text": "She is watching TV." },
             { "id": "C", "text": "She is sleeping." },
-            { "id": "D", "text": "She is cooking." }
+            { "id": "D", "text": "She is reading a book." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "'Reading a book' mô tả hành động đọc sách."
         },
         {
@@ -109,12 +109,12 @@
           "instruction": "Chọn câu mô tả đúng hành động trong ảnh.",
           "image_path": "images/part2/s3/carrying.jpg",
           "options": [
-            { "id": "A", "text": "She is pushing a cart." },
-            { "id": "B", "text": "She is carrying a bag." },
+            { "id": "A", "text": "She is carrying a bag." },
+            { "id": "B", "text": "She is pushing a cart." },
             { "id": "C", "text": "She is dropping a box." },
             { "id": "D", "text": "She is throwing a ball." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "'Carrying a bag' mô tả hành động mang/xách túi."
         },
         {
@@ -133,12 +133,12 @@
           "instruction": "Chọn câu mô tả đúng hành động trong ảnh.",
           "image_path": "images/part2/s3/pointing.jpg",
           "options": [
-            { "id": "A", "text": "He is pointing at something." },
-            { "id": "B", "text": "He is waving his hand." },
+            { "id": "A", "text": "He is waving his hand." },
+            { "id": "B", "text": "He is pointing at something." },
             { "id": "C", "text": "He is clapping his hands." },
             { "id": "D", "text": "He is scratching his head." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "'Pointing at something' mô tả hành động chỉ tay."
         },
         {
@@ -157,12 +157,12 @@
           "instruction": "Chọn câu mô tả đúng hành động trong ảnh.",
           "image_path": "images/part2/s3/talking_phone.jpg",
           "options": [
-            { "id": "A", "text": "She is talking on the phone." },
+            { "id": "A", "text": "She is taking a photo." },
             { "id": "B", "text": "She is texting a message." },
-            { "id": "C", "text": "She is taking a photo." },
+            { "id": "C", "text": "She is talking on the phone." },
             { "id": "D", "text": "She is charging the phone." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "'Talking on the phone' mô tả hành động nói chuyện điện thoại."
         },
         {
@@ -182,11 +182,11 @@
           "image_path": "images/part2/s3/pushing.jpg",
           "options": [
             { "id": "A", "text": "He is pulling the cart." },
-            { "id": "B", "text": "He is pushing the cart." },
+            { "id": "B", "text": "He is dragging the cart." },
             { "id": "C", "text": "He is lifting the cart." },
-            { "id": "D", "text": "He is dragging the cart." }
+            { "id": "D", "text": "He is pushing the cart." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "'Pushing the cart' mô tả hành động đẩy xe đẩy."
         },
         {
@@ -229,12 +229,12 @@
           "instruction": "Chọn câu mô tả đúng hành động trong ảnh.",
           "image_path": "images/part2/s3/walking_down.jpg",
           "options": [
-            { "id": "A", "text": "They are walking down the street." },
-            { "id": "B", "text": "They are running up the stairs." },
+            { "id": "A", "text": "They are running up the stairs." },
+            { "id": "B", "text": "They are walking down the street." },
             { "id": "C", "text": "They are sitting on a bench." },
             { "id": "D", "text": "They are waiting for a bus." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "'Walking down the street' mô tả hành động đi bộ."
         },
         {
@@ -253,12 +253,12 @@
           "instruction": "Chọn câu mô tả đúng hành động trong ảnh.",
           "image_path": "images/part2/s3/holding_pen.jpg",
           "options": [
-            { "id": "A", "text": "He is holding a pen." },
+            { "id": "A", "text": "He is holding a cup." },
             { "id": "B", "text": "He is holding a phone." },
-            { "id": "C", "text": "He is holding a cup." },
+            { "id": "C", "text": "He is holding a pen." },
             { "id": "D", "text": "He is holding a bag." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "'Holding a pen' mô tả hành động cầm bút."
         },
         {
@@ -277,12 +277,12 @@
           "instruction": "Chọn câu mô tả đúng trong ảnh.",
           "image_path": "images/part2/s3/backpack.jpg",
           "options": [
-            { "id": "A", "text": "He is carrying a backpack." },
+            { "id": "A", "text": "He is carrying a purse." },
             { "id": "B", "text": "He is carrying a suitcase." },
             { "id": "C", "text": "He is carrying a briefcase." },
-            { "id": "D", "text": "He is carrying a purse." }
+            { "id": "D", "text": "He is carrying a backpack." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "'Backpack' (ba lô) là phụ kiện đeo trên lưng."
         },
         {
@@ -301,12 +301,12 @@
           "instruction": "Chọn câu mô tả đúng hành động trong ảnh.",
           "image_path": "images/part2/s3/bending.jpg",
           "options": [
-            { "id": "A", "text": "She is standing straight." },
-            { "id": "B", "text": "She is bending down." },
+            { "id": "A", "text": "She is bending down." },
+            { "id": "B", "text": "She is standing straight." },
             { "id": "C", "text": "She is jumping up." },
             { "id": "D", "text": "She is stretching her arms." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "'Bending down' mô tả hành động cúi người xuống."
         }
       ]
@@ -344,12 +344,12 @@
           "instruction": "Chọn câu sử dụng giới từ đúng.",
           "image_path": "images/part2/s3/leaning_over.jpg",
           "options": [
-            { "id": "A", "text": "She is leaning over the railing." },
+            { "id": "A", "text": "She is leaning beside the railing." },
             { "id": "B", "text": "She is leaning under the railing." },
-            { "id": "C", "text": "She is leaning beside the railing." },
+            { "id": "C", "text": "She is leaning over the railing." },
             { "id": "D", "text": "She is leaning into the railing." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "'Leaning over' (nhoài người qua) dùng khi nghiêng phía trên."
         },
         {
@@ -368,12 +368,12 @@
           "instruction": "Chọn câu sử dụng cấu trúc 'with' đúng.",
           "image_path": "images/part2/s3/with_bag.jpg",
           "options": [
-            { "id": "A", "text": "The woman is walking with a bag on her shoulder." },
+            { "id": "A", "text": "The woman walks she has a bag." },
             { "id": "B", "text": "The woman is walking and bag is on her." },
             { "id": "C", "text": "The woman is walking having a bag." },
-            { "id": "D", "text": "The woman walks she has a bag." }
+            { "id": "D", "text": "The woman is walking with a bag on her shoulder." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "Cấu trúc 'with + noun + preposition' mô tả trạng thái đi kèm."
         },
         {
@@ -416,12 +416,12 @@
           "instruction": "Chọn câu so sánh đúng.",
           "image_path": "images/part2/s3/compare.jpg",
           "options": [
-            { "id": "A", "text": "One person is taller than the other." },
-            { "id": "B", "text": "One person is more taller than other." },
+            { "id": "A", "text": "One person is more taller than other." },
+            { "id": "B", "text": "One person is taller than the other." },
             { "id": "C", "text": "One person is tallest than the other." },
             { "id": "D", "text": "One person is tall more the other." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "So sánh hơn đúng: 'taller than'."
         },
         {
@@ -440,12 +440,12 @@
           "instruction": "Chọn câu sử dụng 'one of' đúng.",
           "image_path": "images/part2/s3/one_of.jpg",
           "options": [
-            { "id": "A", "text": "One of the people is raising a hand." },
+            { "id": "A", "text": "One of people is raising hand." },
             { "id": "B", "text": "One of the people are raising a hand." },
-            { "id": "C", "text": "One of people is raising hand." },
+            { "id": "C", "text": "One of the people is raising a hand." },
             { "id": "D", "text": "One the people is raise a hand." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "'One of + danh từ số nhiều + động từ số ít'."
         },
         {
@@ -465,11 +465,11 @@
           "image_path": "images/part2/s3/dressed.jpg",
           "options": [
             { "id": "A", "text": "The man is casually dressed." },
-            { "id": "B", "text": "The man is formally dressed." },
+            { "id": "B", "text": "The man is wearing a uniform." },
             { "id": "C", "text": "The man is wearing sportswear." },
-            { "id": "D", "text": "The man is wearing a uniform." }
+            { "id": "D", "text": "The man is formally dressed." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "'Formally dressed' mô tả mặc trang phục lịch sự."
         },
         {
@@ -512,12 +512,12 @@
           "instruction": "Chọn câu kết hợp hai hành động đúng.",
           "image_path": "images/part2/s3/and.jpg",
           "options": [
-            { "id": "A", "text": "She is smiling and waving." },
-            { "id": "B", "text": "She is smile and wave." },
+            { "id": "A", "text": "She is smile and wave." },
+            { "id": "B", "text": "She is smiling and waving." },
             { "id": "C", "text": "She smiling waving." },
             { "id": "D", "text": "She is smile waving." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "Dùng 'and' nối hai V-ing song song."
         },
         {
@@ -536,12 +536,12 @@
           "instruction": "Chọn câu mô tả phù hợp nhất.",
           "image_path": "images/part2/s3/working.jpg",
           "options": [
-            { "id": "A", "text": "The man is working on his laptop." },
+            { "id": "A", "text": "The man is eating lunch." },
             { "id": "B", "text": "The man is sleeping at his desk." },
-            { "id": "C", "text": "The man is eating lunch." },
+            { "id": "C", "text": "The man is working on his laptop." },
             { "id": "D", "text": "The man is cleaning his desk." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "'Working on his laptop' mô tả hành động làm việc."
         },
         {
@@ -560,12 +560,12 @@
           "instruction": "Chọn câu mô tả hai người đối diện nhau.",
           "image_path": "images/part2/s3/facing_each_other.jpg",
           "options": [
-            { "id": "A", "text": "They are facing each other." },
+            { "id": "A", "text": "They are sitting back to back." },
             { "id": "B", "text": "They are facing away from each other." },
             { "id": "C", "text": "They are standing side by side." },
-            { "id": "D", "text": "They are sitting back to back." }
+            { "id": "D", "text": "They are facing each other." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "'Facing each other' mô tả tư thế đối mặt nhau."
         },
         {
@@ -608,12 +608,12 @@
           "instruction": "Chọn câu sử dụng động từ rút gọn đúng.",
           "image_path": "images/part2/s3/reduced.jpg",
           "options": [
-            { "id": "A", "text": "A man wearing a hat is crossing the street." },
-            { "id": "B", "text": "A man wear a hat is crossing the street." },
+            { "id": "A", "text": "A man wear a hat is crossing the street." },
+            { "id": "B", "text": "A man wearing a hat is crossing the street." },
             { "id": "C", "text": "A man worn a hat is crossing the street." },
             { "id": "D", "text": "A man wears a hat crossing the street." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "Mệnh đề quan hệ rút gọn: V-ing thay cho 'who is wearing'."
         }
       ]
@@ -627,12 +627,12 @@
           "instruction": "Chọn câu mô tả nâng cao nhất.",
           "image_path": "images/part2/s3/conversing.jpg",
           "options": [
-            { "id": "A", "text": "Two young men are sitting and conversing." },
+            { "id": "A", "text": "Two young men sitting talking." },
             { "id": "B", "text": "Two young men are sitting and talk." },
-            { "id": "C", "text": "Two young men sitting talking." },
+            { "id": "C", "text": "Two young men are sitting and conversing." },
             { "id": "D", "text": "Two young men is conversing sit." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "'Conversing' (trò chuyện) là từ nâng cao thay cho 'talking'."
         },
         {
@@ -651,12 +651,12 @@
           "instruction": "Chọn câu mô tả chuyên nghiệp nhất.",
           "image_path": "images/part2/s3/addressing.jpg",
           "options": [
-            { "id": "A", "text": "The speaker is addressing the audience from the podium." },
+            { "id": "A", "text": "The speaker is speaking at them." },
             { "id": "B", "text": "The speaker is talking to people." },
             { "id": "C", "text": "The speaker says things loudly." },
-            { "id": "D", "text": "The speaker is speaking at them." }
+            { "id": "D", "text": "The speaker is addressing the audience from the podium." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "'Addressing the audience from the podium' là mô tả chuyên nghiệp nhất."
         },
         {
@@ -699,12 +699,12 @@
           "instruction": "Chọn câu dùng 'engaged in' đúng.",
           "image_path": "images/part2/s3/engaged.jpg",
           "options": [
-            { "id": "A", "text": "They are engaged in an intimate moment." },
-            { "id": "B", "text": "They are engaging for a moment." },
+            { "id": "A", "text": "They are engaging for a moment." },
+            { "id": "B", "text": "They are engaged in an intimate moment." },
             { "id": "C", "text": "They are engaged to a moment." },
             { "id": "D", "text": "They engaged in moment." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "'Engaged in' (đắm chìm trong) là cụm từ nâng cao."
         },
         {
@@ -723,12 +723,12 @@
           "instruction": "Chọn câu mô tả trang phục bảo hộ chuyên nghiệp nhất.",
           "image_path": "images/part2/s3/protective_gear.jpg",
           "options": [
-            { "id": "A", "text": "The worker is wearing protective gear including a hard hat and safety vest." },
+            { "id": "A", "text": "The worker is having clothes for work." },
             { "id": "B", "text": "The worker wears some safety things." },
-            { "id": "C", "text": "The worker is having clothes for work." },
+            { "id": "C", "text": "The worker is wearing protective gear including a hard hat and safety vest." },
             { "id": "D", "text": "The worker puts on some protection." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "'Protective gear' + chi tiết cụ thể cho mô tả chuyên nghiệp."
         },
         {
@@ -747,12 +747,12 @@
           "instruction": "Chọn câu mô tả hai người đi cạnh nhau.",
           "image_path": "images/part2/s3/side_by_side.jpg",
           "options": [
-            { "id": "A", "text": "They are walking side by side down the path." },
+            { "id": "A", "text": "They are walking towards each other." },
             { "id": "B", "text": "They are walking one behind the other." },
             { "id": "C", "text": "They are walking in opposite directions." },
-            { "id": "D", "text": "They are walking towards each other." }
+            { "id": "D", "text": "They are walking side by side down the path." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "'Side by side' (kề vai sát cánh) mô tả đi cạnh nhau."
         },
         {
@@ -819,12 +819,12 @@
           "instruction": "Chọn câu mô tả quay lưng lại camera.",
           "image_path": "images/part2/s3/facing_away.jpg",
           "options": [
-            { "id": "A", "text": "The woman is facing away from the camera, looking at the landscape." },
-            { "id": "B", "text": "The woman is facing the camera directly." },
+            { "id": "A", "text": "The woman is facing the camera directly." },
+            { "id": "B", "text": "The woman is facing away from the camera, looking at the landscape." },
             { "id": "C", "text": "The woman is lying down on the field." },
             { "id": "D", "text": "The woman is running across the field." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "'Facing away from' mô tả quay lưng lại."
         },
         {
@@ -843,13 +843,13 @@
           "instruction": "Chọn câu mô tả tư thế quỳ gối chuyên nghiệp nhất.",
           "image_path": "images/part2/s3/kneeling.jpg",
           "options": [
-            { "id": "A", "text": "Several people are kneeling on a cushioned surface." },
+            { "id": "A", "text": "Several people are knee down." },
             { "id": "B", "text": "Several people kneel on floor." },
-            { "id": "C", "text": "Several people are knee down." },
+            { "id": "C", "text": "Several people are kneeling on a cushioned surface." },
             { "id": "D", "text": "Several people kneels down there." }
           ],
-          "correct_answers": ["A"],
-          "explanation": "Câu A có đầy đủ cấu trúc và chi tiết mô tả."
+          "correct_answers": ["C"],
+          "explanation": "Câu C có đầy đủ cấu trúc và chi tiết mô tả."
         },
         {
           "id": "p2_s3_t2_h20",
@@ -867,12 +867,12 @@
           "instruction": "Chọn câu mô tả hành động điều chỉnh.",
           "image_path": "images/part2/s3/adjusting.jpg",
           "options": [
-            { "id": "A", "text": "Someone is adjusting the lacing on the garment." },
+            { "id": "A", "text": "Someone is ironing the garment." },
             { "id": "B", "text": "Someone is removing the garment." },
             { "id": "C", "text": "Someone is folding the garment." },
-            { "id": "D", "text": "Someone is ironing the garment." }
+            { "id": "D", "text": "Someone is adjusting the lacing on the garment." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "'Adjusting' (điều chỉnh) mô tả hành động chỉnh sửa."
         },
         {
@@ -915,12 +915,12 @@
           "instruction": "Chọn câu mô tả chi tiết và chuyên nghiệp nhất.",
           "image_path": "images/part2/s3/examining.jpg",
           "options": [
-            { "id": "A", "text": "The man is meticulously examining an object through a magnifying glass." },
-            { "id": "B", "text": "The man is looking at something." },
+            { "id": "A", "text": "The man is looking at something." },
+            { "id": "B", "text": "The man is meticulously examining an object through a magnifying glass." },
             { "id": "C", "text": "The man sees a thing closely." },
             { "id": "D", "text": "The man looks through glass." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "'Meticulously examining' thể hiện vốn từ vựng phong phú."
         }
       ]

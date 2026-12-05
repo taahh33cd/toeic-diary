@@ -17,7 +17,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "She looks happy."
+                                                                 "text":  "She looks sad."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -29,11 +29,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "She looks sad."
+                                                                 "text":  "She looks happy."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Người phụ nữ đang cười nên cảm nhận phù hợp là happy.",
                                              "image_query":  "smiling woman portrait",
@@ -77,11 +77,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "The street looks busy."
+                                                                 "text":  "The street looks empty."
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "The street looks empty."
+                                                                 "text":  "The street looks busy."
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -93,7 +93,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Có nhiều người trên đường nên đường phố trông bận rộn, đông đúc.",
                                              "image_query":  "busy city street pedestrians",
@@ -107,7 +107,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "They seem relaxed."
+                                                                 "text":  "They seem tired."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -115,7 +115,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "They seem tired."
+                                                                 "text":  "They seem relaxed."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -123,7 +123,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Uống cà phê và cười thường tạo cảm giác thoải mái.",
                                              "image_query":  "friends drinking coffee smiling",
@@ -137,7 +137,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "He looks focused."
+                                                                 "text":  "He looks cold."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -149,11 +149,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "He looks cold."
+                                                                 "text":  "He looks focused."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Nhìn lên bảng cho thấy học sinh đang tập trung.",
                                              "image_query":  "student looking at classroom board",
@@ -197,11 +197,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "She is probably shopping."
+                                                                 "text":  "She is probably swimming."
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "She is probably swimming."
+                                                                 "text":  "She is probably shopping."
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -213,7 +213,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Cầm nhiều túi mua sắm nên có thể cô ấy đang mua sắm.",
                                              "image_query":  "woman carrying shopping bags",
@@ -227,7 +227,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "It looks like a restaurant."
+                                                                 "text":  "It looks like a library."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -235,7 +235,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "It looks like a library."
+                                                                 "text":  "It looks like a restaurant."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -243,7 +243,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Người phục vụ và thực đơn là dấu hiệu của nhà hàng.",
                                              "image_query":  "waiter holding menu restaurant",
@@ -257,7 +257,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "happy"
+                                                                 "text":  "office"
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -269,11 +269,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "office"
+                                                                 "text":  "happy"
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Sau looks cần tính từ chỉ cảm xúc hoặc trạng thái. Happy là tính từ.",
                                              "image_query":  "smiling woman portrait",
@@ -317,11 +317,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "He looks tired."
+                                                                 "text":  "He looks table."
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "He looks table."
+                                                                 "text":  "He looks tired."
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -333,7 +333,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Cấu trúc đúng là He looks + tính từ.",
                                              "image_query":  "tired man portrait",
@@ -347,7 +347,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "It looks like an office."
+                                                                 "text":  "It looks coworker."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -355,7 +355,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "It looks coworker."
+                                                                 "text":  "It looks like an office."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -363,7 +363,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Khi đoán địa điểm, dùng It looks like + danh từ.",
                                              "image_query":  "modern office interior",
@@ -377,7 +377,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "He looks active."
+                                                                 "text":  "He looks empty."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -389,11 +389,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "He looks empty."
+                                                                 "text":  "He looks active."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Đang chạy cho thấy người đó năng động.",
                                              "image_query":  "man running in park",
@@ -437,11 +437,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "nice"
+                                                                 "text":  "man"
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "man"
+                                                                 "text":  "nice"
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -453,7 +453,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Sau looks cần tính từ. Nice là tính từ.",
                                              "image_query":  "pleasant everyday scene",
@@ -467,7 +467,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "Overall, it looks quiet."
+                                                                 "text":  "Overall, it looks dirty."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -475,7 +475,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "Overall, it looks dirty."
+                                                                 "text":  "Overall, it looks quiet."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -483,7 +483,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Ít người và ánh sáng nhẹ tạo cảm giác yên tĩnh.",
                                              "image_query":  "quiet coffee shop interior",
@@ -497,7 +497,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "He might be waiting for a bus."
+                                                                 "text":  "He might be teaching a class."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -509,11 +509,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "He might be teaching a class."
+                                                                 "text":  "He might be waiting for a bus."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Đứng gần trạm xe buýt nên có thể đang chờ xe buýt.",
                                              "image_query":  "man waiting at bus stop phone",
@@ -557,11 +557,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "It looks like a classroom."
+                                                                 "text":  "It looks like a beach."
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "It looks like a beach."
+                                                                 "text":  "It looks like a classroom."
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -573,7 +573,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Có giáo viên và học sinh nên có vẻ là lớp học.",
                                              "image_query":  "teacher students classroom",
@@ -587,7 +587,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "Overall, it looks good."
+                                                                 "text":  "Looks overall good it."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -595,7 +595,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "Looks overall good it."
+                                                                 "text":  "Overall, it looks good."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -603,7 +603,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Trật tự đúng là Overall, it looks + tính từ.",
                                              "image_query":  "simple pleasant scene",
@@ -617,7 +617,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "They seem happy."
+                                                                 "text":  "They seem lost."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -629,11 +629,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "They seem lost."
+                                                                 "text":  "They seem happy."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Cười thường thể hiện sự vui vẻ.",
                                              "image_query":  "adult smiling with children",
@@ -677,11 +677,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "busy"
+                                                                 "text":  "office"
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "office"
+                                                                 "text":  "busy"
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -693,7 +693,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Busy là tính từ, phù hợp sau seem.",
                                              "image_query":  "busy office people",
@@ -707,7 +707,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "She looks busy."
+                                                                 "text":  "She looks asleep."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -715,7 +715,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "She looks asleep."
+                                                                 "text":  "She looks busy."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -723,7 +723,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Ôm nhiều tài liệu và đi nhanh cho thấy cô ấy bận.",
                                              "image_query":  "woman carrying documents office",
@@ -737,7 +737,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "Overall, it looks nice."
+                                                                 "text":  "In the background, I see trees."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -749,11 +749,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "In the background, I see trees."
+                                                                 "text":  "Overall, it looks nice."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Overall thường dùng để chốt lại bài nói.",
                                              "image_query":  "nice everyday scene",
@@ -802,11 +802,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "She is probably shopping for groceries."
+                                                                 "text":  "She is probably giving a presentation."
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "She is probably giving a presentation."
+                                                                 "text":  "She is probably shopping for groceries."
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -818,7 +818,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Kệ hàng và giỏ mua sắm cho thấy cô ấy có thể đang mua đồ.",
                                              "image_query":  "woman grocery shopping supermarket aisle",
@@ -832,7 +832,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "He might be looking for directions."
+                                                                 "text":  "He might be teaching math."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -840,7 +840,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "He might be teaching math."
+                                                                 "text":  "He might be looking for directions."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -848,7 +848,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Nhìn bản đồ trên điện thoại thường là đang tìm đường.",
                                              "image_query":  "man using phone bus stop map",
@@ -862,7 +862,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "They are probably coworkers."
+                                                                 "text":  "They are probably customers at a beach."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -874,11 +874,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "They are probably customers at a beach."
+                                                                 "text":  "They are probably coworkers."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Đồ công sở và bàn họp gợi ý họ là đồng nghiệp.",
                                              "image_query":  "business people meeting around table",
@@ -922,11 +922,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "probably"
+                                                                 "text":  "happy"
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "happy"
+                                                                 "text":  "probably"
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -938,7 +938,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Probably dùng để phỏng đoán: có lẽ họ là đồng nghiệp.",
                                              "image_query":  "business coworkers meeting",
@@ -952,7 +952,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "might"
+                                                                 "text":  "overall"
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -960,7 +960,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "overall"
+                                                                 "text":  "might"
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -968,7 +968,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Might be dùng khi không chắc chắn vật đó là gì.",
                                              "image_query":  "small object on table phone wallet",
@@ -982,7 +982,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "It might be a phone."
+                                                                 "text":  "It is never a phone."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -994,11 +994,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "It is never a phone."
+                                                                 "text":  "It might be a phone."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Khi không chắc, dùng might be để nói an toàn.",
                                              "image_query":  "small object on table phone",
@@ -1042,11 +1042,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "The person is probably giving a presentation."
+                                                                 "text":  "The person is probably cooking dinner."
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "The person is probably cooking dinner."
+                                                                 "text":  "The person is probably giving a presentation."
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -1058,7 +1058,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Đứng trước bảng và có người nghe thường là đang thuyết trình hoặc giảng bài.",
                                              "image_query":  "person giving presentation whiteboard",
@@ -1072,7 +1072,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "They seem relaxed."
+                                                                 "text":  "They look like happy."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -1080,7 +1080,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "They look like happy."
+                                                                 "text":  "They seem relaxed."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -1088,7 +1088,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "They đi với seem, không thêm s. Sau seem dùng tính từ relaxed.",
                                              "image_query":  "relaxed cheerful friends sitting grass",
@@ -1102,7 +1102,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "Overall, it seems like a busy workplace."
+                                                                 "text":  "Overall, it seems like a small bedroom."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -1114,11 +1114,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "Overall, it seems like a small bedroom."
+                                                                 "text":  "Overall, it seems like a busy workplace."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Văn phòng đông người phù hợp với busy workplace.",
                                              "image_query":  "busy workplace office people",
@@ -1162,11 +1162,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "They seem relaxed and cheerful."
+                                                                 "text":  "They seem angry and tired."
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "They seem angry and tired."
+                                                                 "text":  "They seem relaxed and cheerful."
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -1178,7 +1178,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Ngồi trên cỏ, nói chuyện và cười tạo cảm giác vui vẻ, thoải mái.",
                                              "image_query":  "friends laughing sitting on grass",
@@ -1192,7 +1192,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "I think this is a meeting."
+                                                                 "text":  "I think this is tired."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -1200,7 +1200,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "I think this is tired."
+                                                                 "text":  "I think this is a meeting."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -1208,7 +1208,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Cấu trúc đúng là I think this is + danh từ.",
                                              "image_query":  "business meeting room",
@@ -1222,7 +1222,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "He might be traveling."
+                                                                 "text":  "He might be cutting paper."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -1234,11 +1234,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "He might be cutting paper."
+                                                                 "text":  "He might be traveling."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Vali và nhà ga gợi ý người đó đang đi du lịch hoặc di chuyển.",
                                              "image_query":  "traveler suitcase train station",
@@ -1282,11 +1282,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "seem"
+                                                                 "text":  "is"
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "is"
+                                                                 "text":  "seem"
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -1298,7 +1298,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "The people là số nhiều nên dùng seem + tính từ.",
                                              "image_query":  "happy people group",
@@ -1312,7 +1312,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "looks"
+                                                                 "text":  "seem"
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -1320,7 +1320,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "seem"
+                                                                 "text":  "looks"
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -1328,7 +1328,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "It đi với looks. Cấu trúc: It looks like + danh từ.",
                                              "image_query":  "small cafe interior",
@@ -1342,7 +1342,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "He is probably cleaning the table."
+                                                                 "text":  "He is probably buying groceries."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -1354,11 +1354,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "He is probably buying groceries."
+                                                                 "text":  "He is probably cleaning the table."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Hành động lau bàn cho thấy anh ấy đang dọn bàn.",
                                              "image_query":  "waiter cleaning table restaurant",
@@ -1402,11 +1402,11 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "Overall, this picture shows a shopping scene."
+                                                                 "text":  "Overall, this picture shows a classroom scene."
                                                              },
                                                              {
                                                                  "id":  "B",
-                                                                 "text":  "Overall, this picture shows a classroom scene."
+                                                                 "text":  "Overall, this picture shows a shopping scene."
                                                              },
                                                              {
                                                                  "id":  "C",
@@ -1418,7 +1418,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "B"
                                                                  ],
                                              "explanation":  "Nhiều quần áo trong cửa hàng là cảnh mua sắm.",
                                              "image_query":  "clothing store shopping scene",
@@ -1432,7 +1432,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "They might be meeting for business."
+                                                                 "text":  "They might be cooking in a kitchen."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -1440,7 +1440,7 @@
                                                              },
                                                              {
                                                                  "id":  "C",
-                                                                 "text":  "They might be cooking in a kitchen."
+                                                                 "text":  "They might be meeting for business."
                                                              },
                                                              {
                                                                  "id":  "D",
@@ -1448,7 +1448,7 @@
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "C"
                                                                  ],
                                              "explanation":  "Bắt tay trong văn phòng thường liên quan đến công việc hoặc gặp gỡ kinh doanh.",
                                              "image_query":  "business handshake office",
@@ -1462,7 +1462,7 @@
                                              "options":  [
                                                              {
                                                                  "id":  "A",
-                                                                 "text":  "Overall, it looks crowded."
+                                                                 "text":  "Overall, it looks like a bedroom."
                                                              },
                                                              {
                                                                  "id":  "B",
@@ -1474,11 +1474,11 @@
                                                              },
                                                              {
                                                                  "id":  "D",
-                                                                 "text":  "Overall, it looks like a bedroom."
+                                                                 "text":  "Overall, it looks crowded."
                                                              }
                                                          ],
                                              "correct_answers":  [
-                                                                     "A"
+                                                                     "D"
                                                                  ],
                                              "explanation":  "Nhà ga đông người nên dùng crowded.",
                                              "image_query":  "crowded train station people",

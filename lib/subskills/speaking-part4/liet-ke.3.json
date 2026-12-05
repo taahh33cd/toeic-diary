@@ -28,11 +28,11 @@
           "instruction": "Nếu chỉ nói được một trong hai workshop vì hết giờ, nên ưu tiên điều gì?",
           "options": [
             { "id": "A", "text": "Nói thật chi tiết một phiên rồi dừng" },
-            { "id": "B", "text": "Nói ngắn gọn cả hai phiên, mỗi phiên đủ giờ và tên" },
-            { "id": "C", "text": "Nói tên hai phiên, bỏ hết giờ giấc" },
+            { "id": "B", "text": "Nói tên hai phiên, bỏ hết giờ giấc" },
+            { "id": "C", "text": "Nói ngắn gọn cả hai phiên, mỗi phiên đủ giờ và tên" },
             { "id": "D", "text": "Im lặng vì không kịp" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "Rubric chấm theo ĐỘ PHỦ thông tin. Hai mục mỗi mục hai chi tiết luôn được điểm cao hơn một mục với năm chi tiết."
         },
         {
@@ -40,12 +40,12 @@
           "type": "multiple_choice",
           "instruction": "Workshop buổi sáng do ai phụ trách và lúc mấy giờ?",
           "options": [
-            { "id": "A", "text": "Bill Martin, 10:30 – 11:30 a.m." },
+            { "id": "A", "text": "Seth Bowers, 1:30 – 3:30 p.m." },
             { "id": "B", "text": "Amy Watts, 9:30 – 10:30 a.m." },
             { "id": "C", "text": "Brian Wilson, 3:30 – 5:00 p.m." },
-            { "id": "D", "text": "Seth Bowers, 1:30 – 3:30 p.m." }
+            { "id": "D", "text": "Bill Martin, 10:30 – 11:30 a.m." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "10:30 – 11:30, Workshop: Unusual Ingredients for Desserts, Bill Martin. Amy Watts phụ trách Demonstration chứ không phải Workshop."
         },
         {

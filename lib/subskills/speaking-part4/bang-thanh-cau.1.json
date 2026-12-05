@@ -14,38 +14,38 @@
           "type": "multiple_choice",
           "instruction": "Ô bảng ghi: “10:15 a.m. | Developing Outstanding Leadership Skills | Robert Clark”. Cách nói thành câu nào tốt nhất?",
           "options": [
-            { "id": "A", "text": "Ten fifteen, Developing Outstanding Leadership Skills, Robert Clark." },
-            { "id": "B", "text": "At ten fifteen, Robert Clark presents Developing Outstanding Leadership Skills." },
+            { "id": "A", "text": "At ten fifteen, Robert Clark presents Developing Outstanding Leadership Skills." },
+            { "id": "B", "text": "Ten fifteen, Developing Outstanding Leadership Skills, Robert Clark." },
             { "id": "C", "text": "Robert Clark is ten fifteen leadership skills." },
             { "id": "D", "text": "Developing Outstanding Leadership Skills has Robert Clark at ten fifteen." }
           ],
-          "correct_answers": ["B"],
-          "explanation": "Công thức chuyển một dòng bảng thành câu: [At + giờ], [người] + [động từ] + [tên phiên]. Đọc trơ ba ô như đáp án A là lỗi phổ biến nhất ở câu 10."
+          "correct_answers": ["A"],
+          "explanation": "Công thức chuyển một dòng bảng thành câu: [At + giờ], [người] + [động từ] + [tên phiên]. Đọc trơ ba ô như đáp án B là lỗi phổ biến nhất ở câu 10."
         },
         {
           "id": "p4_bs_t1_e2",
           "type": "multiple_choice",
           "instruction": "Cột Speaker nên chuyển thành câu bị động thế nào?",
           "options": [
-            { "id": "A", "text": "The session will be presented by Sophia Garcia." },
-            { "id": "B", "text": "The session will present by Sophia Garcia." },
+            { "id": "A", "text": "The session will present by Sophia Garcia." },
+            { "id": "B", "text": "The session will be presented by Sophia Garcia." },
             { "id": "C", "text": "The session is presenting Sophia Garcia." },
             { "id": "D", "text": "Sophia Garcia will be presented the session." }
           ],
-          "correct_answers": ["A"],
-          "explanation": "Bị động = be + V3 (+ by ai). “Will be presented by Sophia Garcia”. Lỗi thiếu “be” như đáp án B rất hay gặp."
+          "correct_answers": ["B"],
+          "explanation": "Bị động = be + V3 (+ by ai). “Will be presented by Sophia Garcia”. Lỗi thiếu “be” như đáp án A rất hay gặp."
         },
         {
           "id": "p4_bs_t1_e3",
           "type": "multiple_choice",
           "instruction": "Bảng ghi hội thảo ở “Harvey Convention Center (Main Conference Room, 2F)”. Nói thành câu thế nào?",
           "options": [
-            { "id": "A", "text": "It's at the Harvey Convention Center, in the main conference room on the second floor." },
+            { "id": "A", "text": "It's on the Harvey Convention Center main conference room two floor." },
             { "id": "B", "text": "It's in the Harvey Convention Center, at the main conference room in second floor." },
-            { "id": "C", "text": "It's on the Harvey Convention Center main conference room two floor." },
+            { "id": "C", "text": "It's at the Harvey Convention Center, in the main conference room on the second floor." },
             { "id": "D", "text": "Harvey Convention Center, Main Conference Room, 2F." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "Ba giới từ khác nhau: AT toà nhà, IN phòng, ON tầng. “2F” phải đọc thành “on the second floor”, không đọc “two F”."
         },
         {
@@ -53,12 +53,12 @@
           "type": "multiple_choice",
           "instruction": "Bảng ghi “Registration Fee: $120 (Lunch Included)”. Câu nào diễn đạt đúng?",
           "options": [
-            { "id": "A", "text": "The fee is one hundred twenty dollars, and lunch is included." },
+            { "id": "A", "text": "The fee includes by lunch." },
             { "id": "B", "text": "The fee is one hundred twenty dollars including lunch inside." },
             { "id": "C", "text": "One hundred twenty dollars with lunch included in it." },
-            { "id": "D", "text": "The fee includes by lunch." }
+            { "id": "D", "text": "The fee is one hundred twenty dollars, and lunch is included." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "“Lunch is included” — bị động, ngắn gọn. Đây là câu trả lời mẫu cho dạng câu hỏi “whether lunch is included”."
         },
         {

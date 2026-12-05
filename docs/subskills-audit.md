@@ -1,0 +1,72 @@
+# QC chuyên môn khu /subskills — 2026-12-05
+
+Đã soát: 18 khu, ~11.900 câu trắc nghiệm + ~900 câu điền.
+Cách soát: máy quét 100% (`npx tsx scripts/subskills/audit.ts`), sau đó người đọc mẫu ở mỗi khu
+(`… --sample N [khu]`). Riêng các bộ Part 2 *medium/hard* (Yes/No, câu hỏi đuôi, câu hỏi lựa chọn) đã đọc hết.
+
+## 1. Bản đồ chức năng
+
+Bậc điểm là tổng điểm L&R, lấy từ dữ liệu đang có (`catalog.meta.ts`, band trong từng khu).
+Triệu chứng đánh số theo `docs/skills-dashboard-spec.md`.
+Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn lỗi cần sửa · **C** có lỗi làm sai việc học.
+
+| Khu | Rèn cái gì | Tăng điểm part | Hợp với | Triệu chứng | Chất lượng |
+|---|---|---|---|---|---|
+| IPA (3 phần × 3 mức) | Phân biệt cặp âm tối thiểu, nguyên âm đôi, phụ âm | L1–2, S Q1–2 | 10–700 | 1, 8 | A |
+| Part 2 · 10 loại câu hỏi × 3 mức | Nhận loại câu hỏi, loại đáp án lặp từ / sai loại câu hỏi | L2 | Easy 10–500 · Medium 300–650 · Hard 450+ | 2 | Easy **A** · Medium **C** · Hard **A** |
+| Part 3/4 drills (5 cấp) | Phân loại câu hỏi, đoán trước, bắt paraphrase, câu hàm ý, câu bảng biểu | L3–4 | 10–990 theo cấp | 3 | A |
+| Nghe sâu Part 3/4 (230 đoạn ETS) | Nghe → transcript → nhại → nghe chay | L3–4 | 400+ | 3 | A |
+| Chunking (Nghe / Nói) | Cắt câu thành cụm nghĩa, ngắt nhịp khi đọc | L3–4, S Q1–2 | 300–800 | 1, 5, 8 | A |
+| Part 5 · Thì (5/12 thì có bài) | Nhận diện → dấu hiệu → chia → phân biệt 2 thì → đề thật | R5–6 | 10–990 theo cấp | 4 | A (mới có 5 thì) |
+| Từ nối (6 nhóm) | Liên từ / giới từ / trạng từ nối cùng nghĩa, khác loại | R5–7 | 300–990 | 4 | A |
+| Động từ bất quy tắc (6 nhóm) | V2/V3 theo quy luật biến đổi | R5, W Q1–5 | 10–650 | 4, 7 | B |
+| Dịch Anh–Việt (11 nhóm) | Sửa 11 phản xạ dịch hỏng (bị động, tham chiếu, từ đa nghĩa…) | R6–7 | 300–800 | 5 | A |
+| Part 7 · dạng câu hỏi | Hiểu đề → chọn chiến lược đọc → tìm căn cứ | R7 | 450–990 | 6 | A (đã sửa vị trí đáp án) |
+| Đặt câu nhanh (Viết / Nói) | Từ đã biết → bật ra câu trong thời gian đếm ngược | S Q5–11, W Q1–7 | 300–750 | 7 | A |
+| Speaking P1 (5 kỹ năng × 20 bộ) | Phát âm, nối âm, trọng âm, ngữ điệu, ngắt nghỉ | S Q1–2 | 10–150 S | 8 | **C** (lặp + sai khoá, đã sửa phần sai khoá) |
+| Speaking P2 (miêu tả ảnh) | Bối cảnh, người, vật, vị trí, suy luận; mô tả theo bước; từ vựng ảnh | S Q3–4, W Q1–5 | 10–160 S | 9 | B |
+| Speaking P4 (bảng biểu) | Đọc bảng, nói số/giờ, đính chính, liệt kê | S Q8–10 | 100–200 S | 9 | A |
+| Writing P1 (5 tầng) | Thì/bị động, giới từ, câu mô tả ảnh | W Q1–5 | 0–150 W | 7, 9 | B |
+| Writing P2 (e-mail) | Đọc đề, đúng vai, đúng loại nhiệm vụ, khuôn câu | W Q6–7 | 0–150+ W | 9 | A |
+| Writing P3 (luận) | Nhận dạng đề, luận điểm, thân bài, ví dụ | W Q8 | ≤90–170+ W | 9 | A |
+
+## 2. Đã sửa trong đợt này
+
+1. **Vị trí đáp án bị lệch** (đoán theo vị trí là ăn điểm). Các khu này không xáo phương án lúc hiển thị:
+   Speaking P2 có 66% đáp án là A, Writing P2 chỉ 1% là D, Speaking P4 chỉ 3% là D, IPA 4 phương án 73% là C.
+   Đã đổi chỗ phương án đúng sang vị trí xoay vòng và sửa luôn chữ cái trong lời giải
+   (`scripts/subskills/rebalance-keys.py`, 1.153 câu). Bỏ qua câu có phương án "Cả A và B" và câu mà lời giải
+   nhắc "khuôn A/B" của giáo trình. Sau khi sửa: A/B/C/D ≈ 25% ở cả 4 khu.
+2. **Part 7, bước chọn chiến lược**: đáp án đúng nằm ở vị trí đầu 90% số câu. Đã xáo theo id câu trong
+   `Part7QuestionsClient.tsx`.
+3. **Speaking P1 · Ngắt nghỉ — 15 câu sai khoá, mỗi câu lặp ở 15 bộ = 225 chỗ.** Khoá cắt đôi một cụm nghĩa
+   ("The award, presented / annually…", "Please sign at / the bottom", "…encouraged to / take…"). Ở 8 bộ, phương án
+   đúng có sẵn nhưng bị chấm sai. Đã chuyển khoá sang phương án đúng, hoặc sửa phương án được chấm đúng
+   thành cách ngắt đúng, và viết lại lời giải.
+4. **Part 2 · câu hỏi đuôi (hard, bài Ghép)**: "The updated project timeline wasn't distributed…, was it?" có khoá
+   "That's true, the revised schedule was sent…", tức là tự mâu thuẫn. Đã chuyển khoá sang
+   "That's right, the team lead is still compiling…" và viết lại lời giải. Không đụng chữ có audio.
+
+## 3. Còn tồn, cần anh/chị quyết
+
+| # | Vấn đề | Mức | Đề xuất |
+|---|---|---|---|
+| 1 | **Part 2 Medium, bài 4 "Nghe và chọn" có nhiều đáp án đúng.** Ví dụ "Should we discuss the budget today or wait for the full report?" — cả 4 phương án đều trả lời được. Hỏng gần hết: Yes/No, câu hỏi đuôi, câu hỏi lựa chọn, When, Why; hỏng một phần: Where (#3,4,5,10,12), Which (#3,4,6,7,10,11,13), What (#2,7,9,11), How (#4,6,12), Who (#2). Khoảng 100/140 câu. Bộ Hard cùng dạng thì chuẩn ETS (phương án nhiễu lặp từ, sai loại câu hỏi). Bài Ghép Yes/No Medium #0 cũng có 2 đáp án đúng. | Cao | Viết lại phương án nhiễu theo kiểu bộ Hard, rồi sinh lại audio (`node scripts/subskills/build-part2-audio.mjs`, cần `AZURE_SPEECH_KEY`). Máy này không có khoá nên chưa sửa: sửa chữ mà không sinh lại audio thì audio sẽ đọc phương án cũ. |
+| 2 | **Speaking P1 lặp 68%.** Mỗi kỹ năng có 20 bộ × 75 câu, nhưng chỉ ~430–1.030 câu khác nhau. Bộ 6–20 phần lớn là xáo lại bộ trước. | Cao | Gom còn 5–7 bộ thật sự khác nhau; hoặc sinh thêm câu mới. Đổi số bộ thì ảnh hưởng tiến độ đã lưu theo số thứ tự bộ, nên phải chuyển tiến độ cũ sang. |
+| 3 | **"Đáp án đúng là phương án dài nhất"**: Writing P3 75%, Speaking P1 64%, Writing P2 63%, Speaking P2 58% (ngẫu nhiên chỉ ~25%). Đây là mẹo đoán được. | Trung bình | Khi viết thêm câu, cho phương án nhiễu dài tương đương. Audit đã in tỉ lệ này cho từng khu để theo dõi. |
+| 4 | Ngắt nghỉ dạng "chọn 1 dấu /": một số bộ có thêm một chỗ ngắt cũng hợp lý (giữa chủ ngữ và vị ngữ). | Trung bình | Đổi sang dạng "đánh dấu mọi chỗ ngắt" (Chunking đã có sẵn kiểu này). |
+| 5 | Động từ bất quy tắc L6 ("TOEIC Part 5") dùng từ không có thật làm phương án nhiễu (sellen, understanded, meaned). Đề thật không bao giờ làm vậy, nên loại quá dễ. | Thấp | Thay bằng dạng thật (sold / selling / to sell / sells). |
+| 6 | Part 5 mới có 5/12 thì nhưng hub ghi "12 thì, 6 levels mỗi thì". Hub cũng ghi "Listening: Part 3, 4 sắp ra" và "Speaking: Part 2, 3 sắp ra" trong khi đã mở. | Thấp | Sửa ở phase 2, khi hub đọc mô tả từ registry. |
+| 7 | Dải điểm khai ở hai nơi lệch nhau (Part 3 L5: dữ liệu ghi "900+", catalog ghi 600–990). Catalog lộ trình chưa có Đặt câu nhanh, Part 7 dạng câu hỏi, Chunking nhánh Nói, và các subskill Speaking/Writing. | Trung bình | Phase 2: registry là nguồn duy nhất cho cả hub, dashboard và lộ trình. |
+| 8 | Writing P1: lời giải chỉ chép lại đáp án + bản dịch, không giải thích vì sao phương án khác sai. | Thấp | Bổ sung dần. |
+
+## 4. Chạy lại
+
+```bash
+npx tsx scripts/subskills/audit.ts               # bảng tóm tắt; thoát mã 1 nếu có lỗi chắc chắn
+npx tsx scripts/subskills/audit.ts --sample 5 ipa
+npx tsx scripts/subskills/audit.ts --json out.json
+```
+Lỗi chắc chắn: khoá nằm ngoài phương án, phương án trùng nhau, phương án/đáp án rỗng, trùng id trong một bài.
+Cảnh báo: lời giải khẳng định một chữ cái khác khoá, câu trùng y hệt, thiếu lời giải.
+Thống kê: phân bố vị trí đáp án, tỉ lệ đáp án là phương án dài nhất, tỉ lệ câu trùng.

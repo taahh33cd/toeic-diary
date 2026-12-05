@@ -9,12 +9,12 @@
           "id": "t3-3-e1",
           "question": "E-mail đề ký «Mrs. Hannah Reyes». Xưng hô nào đúng?",
           "options": [
-            { "id": "A", "text": "Dear Mrs. Reyes," },
+            { "id": "A", "text": "Dear Miss Reyes," },
             { "id": "B", "text": "Dear Mrs. Hannah," },
-            { "id": "C", "text": "Dear Miss Reyes," },
+            { "id": "C", "text": "Dear Mrs. Reyes," },
             { "id": "D", "text": "Dear Madam Hannah," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Người gửi tự xưng «Mrs.» thì bạn giữ nguyên «Mrs.» + HỌ. Không tự ý đổi sang «Miss» hay «Ms.» khi họ đã nêu rõ."
         },
         {
@@ -22,12 +22,12 @@
           "id": "t3-3-e2",
           "question": "Khi không rõ người nhận là nam hay nữ và cũng không biết tên, nên dùng gì?",
           "options": [
-            { "id": "A", "text": "Dear Sir or Madam," },
+            { "id": "A", "text": "Dear Mr. or Mrs.," },
             { "id": "B", "text": "Dear Sir," },
             { "id": "C", "text": "Dear Madam," },
-            { "id": "D", "text": "Dear Mr. or Mrs.," }
+            { "id": "D", "text": "Dear Sir or Madam," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "«Dear Sir or Madam» bao phủ cả hai khả năng. Chọn riêng «Dear Sir» là mặc định người nhận là nam — vừa sai vừa thiếu lịch sự."
         },
         {
@@ -48,12 +48,12 @@
           "id": "t3-3-e4",
           "question": "Bạn đóng vai nhân viên, đã có lỗi của công ty. Câu nào nên đặt NGAY trước lời xin lỗi?",
           "options": [
-            { "id": "A", "text": "Câu giải thích lý do xảy ra sự cố" },
-            { "id": "B", "text": "Câu hỏi khách muốn bồi thường thế nào" },
+            { "id": "A", "text": "Câu hỏi khách muốn bồi thường thế nào" },
+            { "id": "B", "text": "Câu giải thích lý do xảy ra sự cố" },
             { "id": "C", "text": "Lời chào cuối thư" },
             { "id": "D", "text": "Câu quảng cáo sản phẩm mới" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Trật tự chuẩn: tóm tắt vấn đề → giải thích nguyên nhân → xin lỗi → giải pháp. Người đọc hiểu chuyện gì xảy ra rồi mới nghe xin lỗi thì mới thấy chân thành."
         },
         {
@@ -61,12 +61,12 @@
           "id": "t3-3-e5",
           "question": "Câu nào KHÔNG phải là câu chào hỏi mở đầu?",
           "options": [
-            { "id": "A", "text": "An early reply would be greatly appreciated." },
+            { "id": "A", "text": "I just got your e-mail about the delay." },
             { "id": "B", "text": "Thank you for your e-mail dated August 29." },
-            { "id": "C", "text": "I just got your e-mail about the delay." },
+            { "id": "C", "text": "An early reply would be greatly appreciated." },
             { "id": "D", "text": "I've just read your e-mail regarding the problem." }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "«An early reply would be greatly appreciated» là câu KẾT, đặt gần cuối thư. Ba đáp án còn lại đều là câu chào hỏi mở đầu."
         },
         {
@@ -74,12 +74,12 @@
           "id": "t3-3-e6",
           "question": "Trong e-mail nội bộ gửi đồng nghiệp cùng phòng, lời chào cuối nào an toàn nhất cho bài thi?",
           "options": [
-            { "id": "A", "text": "Best regards," },
+            { "id": "A", "text": "Bye," },
             { "id": "B", "text": "Cheers," },
             { "id": "C", "text": "Talk to you later!" },
-            { "id": "D", "text": "Bye," }
+            { "id": "D", "text": "Best regards," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "«Best regards» trung tính, dùng được cả nội bộ lẫn với khách hàng. Ba đáp án còn lại đều quá suồng sã cho bài thi."
         },
         {
@@ -100,12 +100,12 @@
           "id": "t3-3-e8",
           "question": "Bạn viết thư cho một công ty ở Anh, mở bằng «Dear Ms. Chandra,». Kết thế nào cho đúng chuẩn Anh-Anh?",
           "options": [
-            { "id": "A", "text": "Yours sincerely," },
-            { "id": "B", "text": "Yours faithfully," },
+            { "id": "A", "text": "Yours faithfully," },
+            { "id": "B", "text": "Yours sincerely," },
             { "id": "C", "text": "Yours truly faithfully," },
             { "id": "D", "text": "Faithfully yours," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Đã có tên «Chandra» → «Yours sincerely». Đáp án C là câu bịa, D đảo thứ tự sai."
         }
       ]

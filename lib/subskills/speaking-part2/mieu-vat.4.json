@@ -73,11 +73,11 @@
             },
             {
               "id": "B",
-              "text": "The bookshelf is full of neatly organized books."
+              "text": "Books are organizing on the shelves."
             },
             {
               "id": "C",
-              "text": "Books are organizing on the shelves."
+              "text": "The bookshelf is full of neatly organized books."
             },
             {
               "id": "D",
@@ -85,7 +85,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "'is full of neatly organized books' – mô tả trạng thái hiện tại của kệ sách."
         },
@@ -111,7 +111,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The chairs are left unoccupied."
+              "text": "There are a chairs left empty."
             },
             {
               "id": "B",
@@ -123,11 +123,11 @@
             },
             {
               "id": "D",
-              "text": "There are a chairs left empty."
+              "text": "The chairs are left unoccupied."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are left unoccupied' – bị động trạng thái, ghế bị bỏ trống không có ai ngồi."
         },
@@ -234,11 +234,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The park bench is situated under a shady tree."
+              "text": "Someone is sitting on the park bench."
             },
             {
               "id": "B",
-              "text": "Someone is sitting on the park bench."
+              "text": "The park bench is situated under a shady tree."
             },
             {
               "id": "C",
@@ -250,7 +250,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'is situated under' – diễn tả vị trí của ghế dài dưới bóng cây."
         },
@@ -274,7 +274,7 @@
           "options": [
             {
               "id": "A",
-              "text": "There are fluffy clouds floating in the sky."
+              "text": "The sky is cloud today."
             },
             {
               "id": "B",
@@ -282,7 +282,7 @@
             },
             {
               "id": "C",
-              "text": "The sky is cloud today."
+              "text": "There are fluffy clouds floating in the sky."
             },
             {
               "id": "D",
@@ -290,7 +290,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'There are clouds' – 'clouds' là số nhiều nên dùng 'are'."
         },
@@ -315,7 +315,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Clothes are displayed in the store window."
+              "text": "There is clothes displayed in the window."
             },
             {
               "id": "B",
@@ -327,11 +327,11 @@
             },
             {
               "id": "D",
-              "text": "There is clothes displayed in the window."
+              "text": "Clothes are displayed in the store window."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are displayed' – bị động trạng thái, quần áo đang được trưng bày trong cửa sổ shop."
         },
@@ -397,11 +397,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The dining table is set with plates, glasses, and cutlery."
+              "text": "Someone is setting the dining table."
             },
             {
               "id": "B",
-              "text": "Someone is setting the dining table."
+              "text": "The dining table is set with plates, glasses, and cutlery."
             },
             {
               "id": "C",
@@ -413,7 +413,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'is set with' – bàn ăn được dọn sẵn với bát đĩa, ly và dao thìa dĩa."
         },
@@ -438,7 +438,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A wooden staircase connects the ground floor to the upper level."
+              "text": "Someone is climbing the staircase."
             },
             {
               "id": "B",
@@ -446,7 +446,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is climbing the staircase."
+              "text": "A wooden staircase connects the ground floor to the upper level."
             },
             {
               "id": "D",
@@ -454,7 +454,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'connects the ground floor to the upper level' – dùng hiện tại đơn mô tả chức năng/trạng thái tĩnh của cầu thang."
         },
@@ -480,7 +480,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A stone bridge spans over the flowing river."
+              "text": "There are a bridge spanning the river."
             },
             {
               "id": "B",
@@ -492,11 +492,11 @@
             },
             {
               "id": "D",
-              "text": "There are a bridge spanning the river."
+              "text": "A stone bridge spans over the flowing river."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'spans over the flowing river' – dùng hiện tại đơn mô tả cầu bắc qua sông."
         },
@@ -579,11 +579,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Tables and chairs are arranged on the outdoor terrace."
+              "text": "Tables and chairs are arranging on the terrace."
             },
             {
               "id": "B",
-              "text": "Tables and chairs are arranging on the terrace."
+              "text": "Tables and chairs are arranged on the outdoor terrace."
             },
             {
               "id": "C",
@@ -595,7 +595,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'are arranged on' – bí động trạng thái, bàn ghế được sắp xếp trên sân ngoài trời."
         },
@@ -619,7 +619,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Multiple bags are stacked on the luggage cart."
+              "text": "There are a bag stacked on the cart."
             },
             {
               "id": "B",
@@ -627,7 +627,7 @@
             },
             {
               "id": "C",
-              "text": "There are a bag stacked on the cart."
+              "text": "Multiple bags are stacked on the luggage cart."
             },
             {
               "id": "D",
@@ -635,7 +635,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'are stacked on' – bị động trạng thái, nhiều túi được xếp chồng trên xe đẩy."
         },
@@ -659,7 +659,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A large aircraft is parked on the tarmac near the terminal."
+              "text": "The tarmac is parked near the aircraft."
             },
             {
               "id": "B",
@@ -671,11 +671,11 @@
             },
             {
               "id": "D",
-              "text": "The tarmac is parked near the aircraft."
+              "text": "A large aircraft is parked on the tarmac near the terminal."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'is parked on the tarmac' – bị động trạng thái, máy bay đậu trên đường băng."
         },
@@ -741,11 +741,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The city skyline is dominated by towering skyscrapers."
+              "text": "The city skyline is dominating by skyscrapers."
             },
             {
               "id": "B",
-              "text": "The city skyline is dominating by skyscrapers."
+              "text": "The city skyline is dominated by towering skyscrapers."
             },
             {
               "id": "C",
@@ -757,7 +757,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'is dominated by' – bị động trạng thái, đường chân trời được thống trị bởi các tòa nhà chọc trời."
         },
@@ -782,7 +782,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Modern appliances are neatly fitted into the kitchen cabinets."
+              "text": "Someone is fitting appliances into the kitchen."
             },
             {
               "id": "B",
@@ -790,7 +790,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is fitting appliances into the kitchen."
+              "text": "Modern appliances are neatly fitted into the kitchen cabinets."
             },
             {
               "id": "D",
@@ -798,7 +798,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'are neatly fitted into' – bị động trạng thái, thiết bị được lắp gọn vào tủ bếp."
         },
@@ -824,7 +824,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Chairs are arranged in rows in the waiting area."
+              "text": "The waiting area is arranging chairs."
             },
             {
               "id": "B",
@@ -836,11 +836,11 @@
             },
             {
               "id": "D",
-              "text": "The waiting area is arranging chairs."
+              "text": "Chairs are arranged in rows in the waiting area."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are arranged in rows' – bị động trạng thái, ghế được sắp xếp thành hàng trong khu vực chờ."
         },
@@ -948,11 +948,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Colorful flowers are in full bloom in the garden bed."
+              "text": "Colorful flowers are in full blooming."
             },
             {
               "id": "B",
-              "text": "Colorful flowers are in full blooming."
+              "text": "Colorful flowers are in full bloom in the garden bed."
             },
             {
               "id": "C",
@@ -964,7 +964,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'are in full bloom' – cụm từ cố định mô tả hoa đang nở rực rỡ."
         },
@@ -990,7 +990,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A pedestrian bridge is suspended above the highway traffic."
+              "text": "Someone is suspending the pedestrian bridge."
             },
             {
               "id": "B",
@@ -998,7 +998,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is suspending the pedestrian bridge."
+              "text": "A pedestrian bridge is suspended above the highway traffic."
             },
             {
               "id": "D",
@@ -1006,7 +1006,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'is suspended above' – bị động trạng thái, cầu đi bộ được treo phía trên làn đường cao tốc."
         },
@@ -1051,7 +1051,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Multiple industrial cranes are positioned along the waterfront for loading cargo."
+              "text": "Someone is positioning industrial cranes."
             },
             {
               "id": "B",
@@ -1063,11 +1063,11 @@
             },
             {
               "id": "D",
-              "text": "Someone is positioning industrial cranes."
+              "text": "Multiple industrial cranes are positioned along the waterfront for loading cargo."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are positioned along' – bị động trạng thái, nhiều cần cẩu công nghiệp được đặt dọc bờ kè để bốc dỡ hàng."
         },
@@ -1135,11 +1135,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The mirror-like surface of the lake reflects the surrounding landscape perfectly."
+              "text": "The surrounding landscape is reflecting the lake surface."
             },
             {
               "id": "B",
-              "text": "The surrounding landscape is reflecting the lake surface."
+              "text": "The mirror-like surface of the lake reflects the surrounding landscape perfectly."
             },
             {
               "id": "C",
@@ -1151,7 +1151,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'reflects the surrounding landscape perfectly' – mặt hồ phẳng lặng phản chiếu hoàn hảo cảnh vật xung quanh."
         },
@@ -1177,7 +1177,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Assorted antiques and collectibles are densely packed into every available space."
+              "text": "Someone is packing antiques into the shop."
             },
             {
               "id": "B",
@@ -1185,7 +1185,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is packing antiques into the shop."
+              "text": "Assorted antiques and collectibles are densely packed into every available space."
             },
             {
               "id": "D",
@@ -1193,7 +1193,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'are densely packed into' – bị động trạng thái, đồ cổ và vật phẩm sưu tầm được nhồi chật vào mọi không gian."
         },
@@ -1219,7 +1219,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Multiple highway lanes converge and diverge beneath the elevated overpass."
+              "text": "Highway lanes are being converged beneath the overpass."
             },
             {
               "id": "B",
@@ -1231,11 +1231,11 @@
             },
             {
               "id": "D",
-              "text": "Highway lanes are being converged beneath the overpass."
+              "text": "Multiple highway lanes converge and diverge beneath the elevated overpass."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'converge and diverge beneath' – dùng hiện tại đơn mô tả đặc điểm tĩnh của các làn đường hội tụ và phân kỳ dưới cầu vượt."
         },
@@ -1303,11 +1303,11 @@
           "options": [
             {
               "id": "A",
-              "text": "An array of photovoltaic panels is installed across the slanted rooftop surface."
+              "text": "An array of photovoltaic panels are installed across the rooftop."
             },
             {
               "id": "B",
-              "text": "An array of photovoltaic panels are installed across the rooftop."
+              "text": "An array of photovoltaic panels is installed across the slanted rooftop surface."
             },
             {
               "id": "C",
@@ -1319,7 +1319,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'An array of + danh từ số nhiều' vẫn đi với 'is' (cụm đơn vị). 'is installed across' – bị động trạng thái."
         },
@@ -1345,7 +1345,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Freight containers are stacked in towering columns throughout the shipping yard."
+              "text": "There is freight containers stacked in the yard."
             },
             {
               "id": "B",
@@ -1353,7 +1353,7 @@
             },
             {
               "id": "C",
-              "text": "There is freight containers stacked in the yard."
+              "text": "Freight containers are stacked in towering columns throughout the shipping yard."
             },
             {
               "id": "D",
@@ -1361,7 +1361,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'are stacked in towering columns' – bị động trạng thái, container được xếp thành những cột cao chọc trời khắp bãi cảng."
         },
@@ -1387,7 +1387,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The corridor is characterized by perfect symmetry and evenly spaced architectural arches."
+              "text": "Arches are characterizing the corridor."
             },
             {
               "id": "B",
@@ -1399,11 +1399,11 @@
             },
             {
               "id": "D",
-              "text": "Arches are characterizing the corridor."
+              "text": "The corridor is characterized by perfect symmetry and evenly spaced architectural arches."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'is characterized by' – bị động trạng thái, hành lang được đặc trưng bởi sự đối xứng hoàn hảo và những vòm kiến trúc đều nhau."
         },
@@ -1471,11 +1471,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The stage is set with elaborate props and scenery behind the closed curtain."
+              "text": "The curtain is setting the stage."
             },
             {
               "id": "B",
-              "text": "The curtain is setting the stage."
+              "text": "The stage is set with elaborate props and scenery behind the closed curtain."
             },
             {
               "id": "C",
@@ -1487,7 +1487,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'is set with' – sân khấu được bố trí với đạo cụ và cảnh nền cầu kỳ sau tấm màn nhung đóng kín."
         },
@@ -1513,7 +1513,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Colorful canopies and awnings are stretched over the market stalls to provide shade."
+              "text": "Market stalls are stretched by canopies."
             },
             {
               "id": "B",
@@ -1521,7 +1521,7 @@
             },
             {
               "id": "C",
-              "text": "Market stalls are stretched by canopies."
+              "text": "Colorful canopies and awnings are stretched over the market stalls to provide shade."
             },
             {
               "id": "D",
@@ -1529,7 +1529,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'are stretched over … to provide shade' – mái che đầy màu sắc được căng phủ trên các gian hàng để che nắng."
         },

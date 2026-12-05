@@ -30,11 +30,11 @@
           "audio_url": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/speaking/q8-10/class-1/q9.mp3",
           "options": [
             { "id": "A", "text": "Giá của lớp Fabric Flowers" },
-            { "id": "B", "text": "Ngày diễn ra lớp Fabric Flowers" },
-            { "id": "C", "text": "Tên giảng viên lớp Fabric Flowers" },
+            { "id": "B", "text": "Tên giảng viên lớp Fabric Flowers" },
+            { "id": "C", "text": "Ngày diễn ra lớp Fabric Flowers" },
             { "id": "D", "text": "Địa điểm tổ chức workshop" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "Người gọi nêu “Friday, October 15th”. Nghe câu 9 phải bắt được chi tiết CỤ THỂ họ đưa ra — đó luôn là thứ cần đối chiếu với bảng."
         },
         {
@@ -43,12 +43,12 @@
           "instruction": "Nghe câu hỏi 10. Tiêu chí lọc mà người gọi đưa ra là gì?",
           "audio_url": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/speaking/q8-10/class-1/q10.mp3",
           "options": [
-            { "id": "A", "text": "Các lớp buổi sáng" },
+            { "id": "A", "text": "Các lớp rẻ nhất" },
             { "id": "B", "text": "Các lớp cuối tuần" },
             { "id": "C", "text": "Các lớp dành cho người mới bắt đầu" },
-            { "id": "D", "text": "Các lớp rẻ nhất" }
+            { "id": "D", "text": "Các lớp buổi sáng" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "“I am only available … in the morning” → chỉ nói các lớp bắt đầu trước 12 giờ trưa. Nói thừa lớp buổi chiều là trả lời sai yêu cầu."
         },
         {

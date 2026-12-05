@@ -222,13 +222,13 @@
           "passageRef": "p7",
           "question": "Bài nào dưới đây trả lời ĐÚNG việc đề giao?",
           "options": [
-            { "id": "A", "text": "Một bài kể lại lịch sử thư viện công cộng và giải thích vì sao chúng từng quan trọng." },
-            { "id": "B", "text": "Một bài lập luận rằng thành phố nên tiếp tục chi tiền cho thư viện, với ba lý do có ví dụ." },
+            { "id": "A", "text": "Một bài lập luận rằng thành phố nên tiếp tục chi tiền cho thư viện, với ba lý do có ví dụ." },
+            { "id": "B", "text": "Một bài kể lại lịch sử thư viện công cộng và giải thích vì sao chúng từng quan trọng." },
             { "id": "C", "text": "Một bài so sánh sách giấy với sách điện tử về giá và độ tiện." },
             { "id": "D", "text": "Một bài liệt kê các dịch vụ mà thư viện hiện đại đang cung cấp." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "Cả bốn bài đều nói về thư viện, nhưng chỉ B trả lời câu hỏi «có nên tiếp tục chi tiền không». A, C, D đúng chủ đề mà lệch việc — đây chính là thứ ETS gọi là «mức độ đáp ứng nhiệm vụ đáng ngờ» ở mức 1. Một bài tiếng Anh khá vẫn rơi xuống 1–2 nếu mắc lỗi này."
+          "correctAnswers": ["A"],
+          "explanation": "Cả bốn bài đều nói về thư viện, nhưng chỉ A trả lời câu hỏi «có nên tiếp tục chi tiền không». B, C, D đúng chủ đề mà lệch việc — đây chính là thứ ETS gọi là «mức độ đáp ứng nhiệm vụ đáng ngờ» ở mức 1. Một bài tiếng Anh khá vẫn rơi xuống 1–2 nếu mắc lỗi này."
         }
       ]
     },

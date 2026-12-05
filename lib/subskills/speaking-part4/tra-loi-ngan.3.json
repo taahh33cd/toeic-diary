@@ -27,12 +27,12 @@
           "type": "multiple_choice",
           "instruction": "Người gọi hỏi ai phụ trách phần Inventory Management. Câu nào đúng?",
           "options": [
-            { "id": "A", "text": "Jude McGill from the Logistics Team is in charge of it." },
+            { "id": "A", "text": "It is in charge by Jude McGill." },
             { "id": "B", "text": "Jude McGill in the Logistics Team is charge of it." },
-            { "id": "C", "text": "It is in charge by Jude McGill." },
+            { "id": "C", "text": "Jude McGill from the Logistics Team is in charge of it." },
             { "id": "D", "text": "Jude McGill has charge it." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "Cụm cố định: “be in charge of + việc”. Người thuộc bộ phận nào thì dùng “from the … Team”."
         },
         {
@@ -41,11 +41,11 @@
           "instruction": "Phần lúc 10 giờ sáng gồm hai nội dung. Câu trả lời nào nêu đủ?",
           "options": [
             { "id": "A", "text": "At ten, Lisa Wang covers announcements." },
-            { "id": "B", "text": "At ten, Lisa Wang covers announcements about upcoming sale events and new hires and promotions." },
+            { "id": "B", "text": "Lisa Wang talks at ten o'clock." },
             { "id": "C", "text": "At ten there are announcements." },
-            { "id": "D", "text": "Lisa Wang talks at ten o'clock." }
+            { "id": "D", "text": "At ten, Lisa Wang covers announcements about upcoming sale events and new hires and promotions." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Ô bảng có gạch đầu dòng nghĩa là dòng đó chứa NHIỀU ý — phải nói hết. Đây chính là chỗ ăn điểm “đủ thông tin”."
         },
         {
@@ -53,12 +53,12 @@
           "type": "multiple_choice",
           "instruction": "Teresa Heinz thuộc bộ phận nào?",
           "options": [
-            { "id": "A", "text": "Sales Team" },
+            { "id": "A", "text": "Customer Service Team" },
             { "id": "B", "text": "Management Team" },
-            { "id": "C", "text": "Customer Service Team" },
+            { "id": "C", "text": "Sales Team" },
             { "id": "D", "text": "Logistics Team" }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["A"],
           "explanation": "Cột Organizer ghi cả tên lẫn bộ phận trong ngoặc. Bộ phận là thông tin câu 10 hay dùng để lọc, đừng bỏ qua."
         },
         {
@@ -66,12 +66,12 @@
           "type": "multiple_choice",
           "instruction": "Cuộc họp diễn ra vào ngày nào? Chọn câu trả lời đúng và đủ.",
           "options": [
-            { "id": "A", "text": "It's on Monday, July seventh." },
-            { "id": "B", "text": "It's in Monday, July seven." },
+            { "id": "A", "text": "It's in Monday, July seven." },
+            { "id": "B", "text": "It's on Monday, July seventh." },
             { "id": "C", "text": "It's at Monday, July seventh." },
             { "id": "D", "text": "Monday." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "Thứ và ngày đều đi với ON, ngày đọc số thứ tự. Trả lời mỗi “Monday” là thiếu — bảng có ghi ngày thì phải nói ngày."
         }
       ]

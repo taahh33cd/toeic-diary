@@ -40,12 +40,12 @@
           "type": "multiple_choice",
           "instruction": "Người gọi hỏi phỏng vấn tổ chức ở phòng nào. Câu nào đúng?",
           "options": [
-            { "id": "A", "text": "The interviews will be held in Conference Room D." },
+            { "id": "A", "text": "The interviews hold in Conference Room D." },
             { "id": "B", "text": "The interviews will be held at Conference Room D." },
-            { "id": "C", "text": "The interviews hold in Conference Room D." },
+            { "id": "C", "text": "The interviews will be held in Conference Room D." },
             { "id": "D", "text": "Conference Room D holds the interviews." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "Phòng → IN, và sự kiện thì bị động “will be held”. Thông tin này nằm ở phần đầu bảng, cùng chỗ với tên người phỏng vấn."
         },
         {
@@ -53,12 +53,12 @@
           "type": "multiple_choice",
           "instruction": "Hai ứng viên cùng ứng tuyển vị trí Salesperson. Câu nào gộp đúng?",
           "options": [
-            { "id": "A", "text": "Two candidates are applying for the salesperson position: Edith May and Camden Ewing." },
+            { "id": "A", "text": "The salesperson has two candidates named Edith May, Camden Ewing." },
             { "id": "B", "text": "Two candidates apply the salesperson: Edith May and Camden Ewing." },
             { "id": "C", "text": "Edith May and Camden Ewing is applying salesperson." },
-            { "id": "D", "text": "The salesperson has two candidates named Edith May, Camden Ewing." }
+            { "id": "D", "text": "Two candidates are applying for the salesperson position: Edith May and Camden Ewing." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "Nêu SỐ LƯỢNG trước rồi mới liệt kê tên — người nghe biết ngay sắp có mấy ý. Đây là khuôn mở đầu rất mạnh cho câu 10."
         },
         {

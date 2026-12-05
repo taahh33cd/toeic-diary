@@ -18,7 +18,7 @@
           "options": [
             {
               "id": "A",
-              "text": "indoors"
+              "text": "inward"
             },
             {
               "id": "B",
@@ -26,7 +26,7 @@
             },
             {
               "id": "C",
-              "text": "inward"
+              "text": "indoors"
             },
             {
               "id": "D",
@@ -34,7 +34,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Indoors."
         },
@@ -47,7 +47,7 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture was taken in outdoors."
+              "text": "This picture was taken outside."
             },
             {
               "id": "B",
@@ -59,11 +59,11 @@
             },
             {
               "id": "D",
-              "text": "This picture was taken outside."
+              "text": "This picture was taken in outdoors."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Outdoors là trạng từ, không được dùng giới từ 'in' ở đằng trước."
         },
@@ -105,11 +105,11 @@
           "options": [
             {
               "id": "A",
-              "text": "an empty room"
+              "text": "a crowded room"
             },
             {
               "id": "B",
-              "text": "a crowded room"
+              "text": "an empty room"
             },
             {
               "id": "C",
@@ -121,7 +121,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Empty room (phòng trống)."
         },
@@ -134,7 +134,7 @@
           "options": [
             {
               "id": "A",
-              "text": "hotel lobby"
+              "text": "hotel gate"
             },
             {
               "id": "B",
@@ -142,7 +142,7 @@
             },
             {
               "id": "C",
-              "text": "hotel gate"
+              "text": "hotel lobby"
             },
             {
               "id": "D",
@@ -150,7 +150,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Hotel lobby."
         },
@@ -201,7 +201,7 @@
           "options": [
             {
               "id": "A",
-              "text": "workplace"
+              "text": "office space"
             },
             {
               "id": "B",
@@ -213,11 +213,11 @@
             },
             {
               "id": "D",
-              "text": "office space"
+              "text": "workplace"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Workplace."
         },
@@ -283,11 +283,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The setting of this picture is an office."
+              "text": "This picture taken an office."
             },
             {
               "id": "B",
-              "text": "This picture taken an office."
+              "text": "The setting of this picture is an office."
             },
             {
               "id": "C",
@@ -299,7 +299,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "The setting of this picture is... (Bối cảnh của bức ảnh là...) là cách mở bài xuất sắc."
         },
@@ -362,7 +362,7 @@
           "options": [
             {
               "id": "A",
-              "text": "boardroom"
+              "text": "waiting room"
             },
             {
               "id": "B",
@@ -370,7 +370,7 @@
             },
             {
               "id": "C",
-              "text": "waiting room"
+              "text": "boardroom"
             },
             {
               "id": "D",
@@ -378,7 +378,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Boardroom (phòng họp ban quản trị)."
         },
@@ -391,7 +391,7 @@
           "options": [
             {
               "id": "A",
-              "text": "dining establishment"
+              "text": "meal house"
             },
             {
               "id": "B",
@@ -403,11 +403,11 @@
             },
             {
               "id": "D",
-              "text": "meal house"
+              "text": "dining establishment"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Dining establishment (cơ sở ăn uống)."
         },
@@ -473,11 +473,11 @@
           "options": [
             {
               "id": "A",
-              "text": "fitness facility"
+              "text": "sport room"
             },
             {
               "id": "B",
-              "text": "sport room"
+              "text": "fitness facility"
             },
             {
               "id": "C",
@@ -489,7 +489,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Fitness facility (cơ sở tập thể hình)."
         },
@@ -532,7 +532,7 @@
           "options": [
             {
               "id": "A",
-              "text": "sports stadium"
+              "text": "sports house"
             },
             {
               "id": "B",
@@ -540,7 +540,7 @@
             },
             {
               "id": "C",
-              "text": "sports house"
+              "text": "sports stadium"
             },
             {
               "id": "D",
@@ -548,7 +548,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Sports stadium."
         },
@@ -561,7 +561,7 @@
           "options": [
             {
               "id": "A",
-              "text": "reception desk"
+              "text": "front table"
             },
             {
               "id": "B",
@@ -573,11 +573,11 @@
             },
             {
               "id": "D",
-              "text": "front table"
+              "text": "reception desk"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Reception desk."
         },
@@ -619,11 +619,11 @@
           "options": [
             {
               "id": "A",
-              "text": "baggage claim area"
+              "text": "baggage pickup"
             },
             {
               "id": "B",
-              "text": "baggage pickup"
+              "text": "baggage claim area"
             },
             {
               "id": "C",
@@ -635,7 +635,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Baggage claim area."
         },
@@ -648,7 +648,7 @@
           "options": [
             {
               "id": "A",
-              "text": "gas station"
+              "text": "fuel house"
             },
             {
               "id": "B",
@@ -656,7 +656,7 @@
             },
             {
               "id": "C",
-              "text": "fuel house"
+              "text": "gas station"
             },
             {
               "id": "D",
@@ -664,7 +664,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Gas station."
         },
@@ -713,7 +713,7 @@
           "options": [
             {
               "id": "A",
-              "text": "corridor"
+              "text": "path"
             },
             {
               "id": "B",
@@ -725,11 +725,11 @@
             },
             {
               "id": "D",
-              "text": "path"
+              "text": "corridor"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Corridor."
         },
@@ -796,11 +796,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The picture features a dining scene."
+              "text": "The picture takes a dining scene."
             },
             {
               "id": "B",
-              "text": "The picture takes a dining scene."
+              "text": "The picture features a dining scene."
             },
             {
               "id": "C",
@@ -812,7 +812,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Features (có đặc trưng/miêu tả) là động từ rất hay."
         },
@@ -875,7 +875,7 @@
           "options": [
             {
               "id": "A",
-              "text": "hair salon"
+              "text": "hair market"
             },
             {
               "id": "B",
@@ -883,7 +883,7 @@
             },
             {
               "id": "C",
-              "text": "hair market"
+              "text": "hair salon"
             },
             {
               "id": "D",
@@ -891,7 +891,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Hair salon."
         },
@@ -904,7 +904,7 @@
           "options": [
             {
               "id": "A",
-              "text": "office workers attending a meeting"
+              "text": "meeting people"
             },
             {
               "id": "B",
@@ -916,11 +916,11 @@
             },
             {
               "id": "D",
-              "text": "meeting people"
+              "text": "office workers attending a meeting"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Attending a meeting."
         },
@@ -987,11 +987,11 @@
           "options": [
             {
               "id": "A",
-              "text": "patient's room"
+              "text": "nurse room"
             },
             {
               "id": "B",
-              "text": "nurse room"
+              "text": "patient's room"
             },
             {
               "id": "C",
@@ -1003,7 +1003,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Patient's room."
         },
@@ -1110,7 +1110,7 @@
           "options": [
             {
               "id": "A",
-              "text": "seminar"
+              "text": "party"
             },
             {
               "id": "B",
@@ -1118,7 +1118,7 @@
             },
             {
               "id": "C",
-              "text": "party"
+              "text": "seminar"
             },
             {
               "id": "D",
@@ -1126,7 +1126,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Seminar."
         },
@@ -1139,7 +1139,7 @@
           "options": [
             {
               "id": "A",
-              "text": "lobby"
+              "text": "front"
             },
             {
               "id": "B",
@@ -1151,11 +1151,11 @@
             },
             {
               "id": "D",
-              "text": "front"
+              "text": "lobby"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Lobby."
         },
@@ -1221,11 +1221,11 @@
           "options": [
             {
               "id": "A",
-              "text": "commercial area"
+              "text": "residential area"
             },
             {
               "id": "B",
-              "text": "residential area"
+              "text": "commercial area"
             },
             {
               "id": "C",
@@ -1237,7 +1237,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Commercial area."
         },
@@ -1250,7 +1250,7 @@
           "options": [
             {
               "id": "A",
-              "text": "university campus"
+              "text": "university park"
             },
             {
               "id": "B",
@@ -1258,7 +1258,7 @@
             },
             {
               "id": "C",
-              "text": "university park"
+              "text": "university campus"
             },
             {
               "id": "D",
@@ -1266,7 +1266,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "University campus."
         },
@@ -1292,7 +1292,7 @@
           "options": [
             {
               "id": "A",
-              "text": "outdoor event"
+              "text": "outdoor play"
             },
             {
               "id": "B",
@@ -1304,11 +1304,11 @@
             },
             {
               "id": "D",
-              "text": "outdoor play"
+              "text": "outdoor event"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Outdoor event."
         },
@@ -1350,11 +1350,11 @@
           "options": [
             {
               "id": "A",
-              "text": "pedestrian crossing"
+              "text": "pedestrian walking"
             },
             {
               "id": "B",
-              "text": "pedestrian walking"
+              "text": "pedestrian crossing"
             },
             {
               "id": "C",
@@ -1366,7 +1366,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Pedestrian crossing."
         },
@@ -1379,7 +1379,7 @@
           "options": [
             {
               "id": "A",
-              "text": "assembly line"
+              "text": "waiting line"
             },
             {
               "id": "B",
@@ -1387,7 +1387,7 @@
             },
             {
               "id": "C",
-              "text": "waiting line"
+              "text": "assembly line"
             },
             {
               "id": "D",
@@ -1395,7 +1395,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Assembly line."
         },
@@ -1432,7 +1432,7 @@
           "options": [
             {
               "id": "A",
-              "text": "storage room"
+              "text": "back room"
             },
             {
               "id": "B",
@@ -1444,11 +1444,11 @@
             },
             {
               "id": "D",
-              "text": "back room"
+              "text": "storage room"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Storage room."
         },
@@ -1515,11 +1515,11 @@
           "options": [
             {
               "id": "A",
-              "text": "peaceful"
+              "text": "noisy"
             },
             {
               "id": "B",
-              "text": "noisy"
+              "text": "peaceful"
             },
             {
               "id": "C",
@@ -1531,7 +1531,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Peaceful."
         },
@@ -1544,7 +1544,7 @@
           "options": [
             {
               "id": "A",
-              "text": "lab"
+              "text": "labor"
             },
             {
               "id": "B",
@@ -1552,7 +1552,7 @@
             },
             {
               "id": "C",
-              "text": "labor"
+              "text": "lab"
             },
             {
               "id": "D",
@@ -1560,7 +1560,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Lab."
         }

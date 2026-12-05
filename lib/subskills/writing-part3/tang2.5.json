@@ -42,12 +42,12 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "The environment is one of the greatest challenges facing the world today." },
-            { "id": "B", "text": "I disagree, because the decisions that add up to an environmental problem are made one household at a time." },
-            { "id": "C", "text": "Both governments and individuals have a role to play in protecting the environment." },
+            { "id": "B", "text": "Both governments and individuals have a role to play in protecting the environment." },
+            { "id": "C", "text": "I disagree, because the decisions that add up to an environmental problem are made one household at a time." },
             { "id": "D", "text": "Governments have more power than individuals to change things quickly." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "C là câu mà rất nhiều người viết, và nó chính là kiểu đứng giữa — nghe cân bằng nhưng không trả lời. A là câu mở bài sáo. D là một lý do ủng hộ nhận định, không phải luận điểm. B phản đối rõ và nêu ngay cơ chế."
+          "correctAnswers": ["C"],
+          "explanation": "B là câu mà rất nhiều người viết, và nó chính là kiểu đứng giữa — nghe cân bằng nhưng không trả lời. A là câu mở bài sáo. D là một lý do ủng hộ nhận định, không phải luận điểm. C phản đối rõ và nêu ngay cơ chế."
         },
         {
           "type": "mcq",
@@ -55,13 +55,13 @@
           "passageRef": "p2",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "I buy fewer things of better quality, because the cheap version is bought twice." },
+            { "id": "A", "text": "I try to buy good quality when I can afford it, and cheaply when I cannot." },
             { "id": "B", "text": "Expensive products are not always better than cheap ones." },
             { "id": "C", "text": "Everyone has a different budget and shops accordingly." },
-            { "id": "D", "text": "I try to buy good quality when I can afford it, and cheaply when I cannot." }
+            { "id": "D", "text": "I buy fewer things of better quality, because the cheap version is bought twice." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "D nghe thực tế nhưng là chọn cả hai. C né. B đúng nhưng lại phản bác chính lựa chọn nó chưa hề nêu. A chọn dứt khoát và gói lý do vào một mệnh đề rất gọn — «cái rẻ thì mua hai lần» tự nó đã là một lập luận."
+          "correctAnswers": ["D"],
+          "explanation": "A nghe thực tế nhưng là chọn cả hai. C né. B đúng nhưng lại phản bác chính lựa chọn nó chưa hề nêu. D chọn dứt khoát và gói lý do vào một mệnh đề rất gọn — «cái rẻ thì mua hai lần» tự nó đã là một lập luận."
         },
         {
           "type": "mcq",
@@ -69,13 +69,13 @@
           "passageRef": "p3",
           "question": "Câu mở bài nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Tool libraries are a wonderful idea that every neighbourhood should copy." },
+            { "id": "A", "text": "Sharing a drill between forty households saves money and space, and it also means the drill is never there on the morning you need it." },
             { "id": "B", "text": "A tool library is a place where people borrow tools instead of buying them." },
-            { "id": "C", "text": "Sharing a drill between forty households saves money and space, and it also means the drill is never there on the morning you need it." },
+            { "id": "C", "text": "Tool libraries are a wonderful idea that every neighbourhood should copy." },
             { "id": "D", "text": "These schemes rarely last more than a year in practice." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "A và D chọn phe theo hai hướng ngược nhau. B định nghĩa lại thứ đề vừa giải thích. C nêu cả hai chiều bằng một hình ảnh rất cụ thể — cái khoan và buổi sáng cần dùng — nên vừa đúng dạng vừa đã có chi tiết ngay từ mở bài."
+          "correctAnswers": ["A"],
+          "explanation": "C và D chọn phe theo hai hướng ngược nhau. B định nghĩa lại thứ đề vừa giải thích. A nêu cả hai chiều bằng một hình ảnh rất cụ thể — cái khoan và buổi sáng cần dùng — nên vừa đúng dạng vừa đã có chi tiết ngay từ mở bài."
         },
         {
           "type": "mcq",
@@ -98,12 +98,12 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Modern products break far more easily than they used to." },
-            { "id": "B", "text": "All countries should introduce this requirement, because a product that cannot be opened was designed to be thrown away." },
-            { "id": "C", "text": "Repairing things is better for the environment than replacing them." },
+            { "id": "B", "text": "Repairing things is better for the environment than replacing them." },
+            { "id": "C", "text": "All countries should introduce this requirement, because a product that cannot be opened was designed to be thrown away." },
             { "id": "D", "text": "Manufacturers would find this requirement expensive to meet." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "A và C đúng nhưng không trả lời «có nên bắt buộc không». D là một phản biện. B trả lời dứt khoát và lý do của nó nói về Ý ĐỒ THIẾT KẾ chứ không phải hậu quả môi trường — góc nhìn hẹp hơn nên dễ chống đỡ bằng ví dụ hơn."
+          "correctAnswers": ["C"],
+          "explanation": "A và B đúng nhưng không trả lời «có nên bắt buộc không». D là một phản biện. C trả lời dứt khoát và lý do của nó nói về Ý ĐỒ THIẾT KẾ chứ không phải hậu quả môi trường — góc nhìn hẹp hơn nên dễ chống đỡ bằng ví dụ hơn."
         }
       ]
     },

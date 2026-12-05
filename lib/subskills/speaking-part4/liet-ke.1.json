@@ -40,12 +40,12 @@
           "type": "multiple_choice",
           "instruction": "Ứng viên học đại học nào và tốt nghiệp năm nào?",
           "options": [
-            { "id": "A", "text": "California University, 2014" },
-            { "id": "B", "text": "Santa Monica Community College, 2014" },
+            { "id": "A", "text": "Santa Monica Community College, 2014" },
+            { "id": "B", "text": "California University, 2014" },
             { "id": "C", "text": "California University, 2010" },
             { "id": "D", "text": "Los Angeles Tribune, 2016" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "Bachelor of Visual Communication, California University, 2014. Đọc năm 2014 là “twenty fourteen”, không phải “two thousand and fourteen” khi nói nhanh."
         },
         {
@@ -67,11 +67,11 @@
           "instruction": "Nên kết thúc phần trả lời câu 10 bằng câu nào?",
           "options": [
             { "id": "A", "text": "That's all." },
-            { "id": "B", "text": "Would you like me to repeat any of that?" },
+            { "id": "B", "text": "I finished my answer now." },
             { "id": "C", "text": "OK bye." },
-            { "id": "D", "text": "I finished my answer now." }
+            { "id": "D", "text": "Would you like me to repeat any of that?" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Câu chốt lịch sự vừa kết thúc gọn gàng vừa lấp nốt vài giây cuối. Học thuộc một câu chốt và dùng cho mọi đề."
         }
       ]

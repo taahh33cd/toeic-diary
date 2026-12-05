@@ -35,26 +35,26 @@
           "id": "t4-3-e3",
           "question": "Directions ghi «make a recommendation». Câu nào KHÔNG hoàn thành mission này?",
           "options": [
-            { "id": "A", "text": "Our annual fee is 540 dollars." },
+            { "id": "A", "text": "One thing I can recommend is our premium plan." },
             { "id": "B", "text": "I suggest that you sign up before the deadline." },
-            { "id": "C", "text": "One thing I can recommend is our premium plan." },
+            { "id": "C", "text": "Our annual fee is 540 dollars." },
             { "id": "D", "text": "In my opinion, it would be good to visit us first." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "A chỉ CUNG CẤP thông tin, không khuyên gì cả. Ba đáp án còn lại đều là khuôn gợi ý."
+          "correctAnswers": ["C"],
+          "explanation": "C chỉ CUNG CẤP thông tin, không khuyên gì cả. Ba đáp án còn lại đều là khuôn gợi ý."
         },
         {
           "type": "mcq",
           "id": "t4-3-e4",
           "question": "Câu nào phù hợp để trả lời câu hỏi của khách bằng SỐ LIỆU CỤ THỂ?",
           "options": [
-            { "id": "A", "text": "Our annual membership fee is 540 dollars, or 50 dollars per month." },
+            { "id": "A", "text": "Please ask at our reception." },
             { "id": "B", "text": "Our fee is quite reasonable." },
             { "id": "C", "text": "The fee depends on many things." },
-            { "id": "D", "text": "Please ask at our reception." }
+            { "id": "D", "text": "Our annual membership fee is 540 dollars, or 50 dollars per month." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "Mission «provide information» đòi hỏi con số cụ thể. B, C, D đều né tránh — giám khảo sẽ tính là chưa hoàn thành mission."
+          "correctAnswers": ["D"],
+          "explanation": "Mission «provide information» đòi hỏi con số cụ thể. B, C, A đều né tránh — giám khảo sẽ tính là chưa hoàn thành mission."
         },
         {
           "type": "mcq",
@@ -74,12 +74,12 @@
           "id": "t4-3-e6",
           "question": "Từ nối nào dùng để nêu điều TRÁI NGƯỢC với câu trước?",
           "options": [
-            { "id": "A", "text": "However," },
-            { "id": "B", "text": "Therefore," },
+            { "id": "A", "text": "Therefore," },
+            { "id": "B", "text": "However," },
             { "id": "C", "text": "In addition," },
             { "id": "D", "text": "For example," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "«However» / «Unfortunately» dùng để chuyển sang điều trái ngược. Bài mẫu trong giáo trình dùng «However, that turned out to be wrong.»"
         },
         {
@@ -87,12 +87,12 @@
           "id": "t4-3-e7",
           "question": "Bạn cần từ chối nhưng vẫn giữ được khách. Cách viết nào tốt nhất?",
           "options": [
-            { "id": "A", "text": "Nêu tin xấu, rồi ngay sau đó đưa ra phương án thay thế" },
+            { "id": "A", "text": "Không nhắc gì đến tin xấu" },
             { "id": "B", "text": "Chỉ nêu tin xấu rồi kết thúc thư" },
-            { "id": "C", "text": "Không nhắc gì đến tin xấu" },
+            { "id": "C", "text": "Nêu tin xấu, rồi ngay sau đó đưa ra phương án thay thế" },
             { "id": "D", "text": "Đổ lỗi cho khách hàng" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Kỹ thuật «tin xấu → However/Alternatively → phương án thay thế». Ví dụ: hết bảo hành, NHƯNG có thể tra cứu qua đăng ký online."
         },
         {
@@ -100,13 +100,13 @@
           "id": "t4-3-e8",
           "question": "Câu nào là câu HỎI LỊCH SỰ nhất?",
           "options": [
-            { "id": "A", "text": "Could you tell me whether breakfast is included?" },
+            { "id": "A", "text": "Breakfast included?" },
             { "id": "B", "text": "Is breakfast included?" },
             { "id": "C", "text": "Tell me if breakfast is included." },
-            { "id": "D", "text": "Breakfast included?" }
+            { "id": "D", "text": "Could you tell me whether breakfast is included?" }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "Câu hỏi gián tiếp với «Could you tell me…» lịch sự nhất. C là câu mệnh lệnh, D là câu cụt — cả hai đều sai văn phong e-mail."
+          "correctAnswers": ["D"],
+          "explanation": "Câu hỏi gián tiếp với «Could you tell me…» lịch sự nhất. C là câu mệnh lệnh, A là câu cụt — cả hai đều sai văn phong e-mail."
         }
       ]
     },

@@ -15,7 +15,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Cartons are arranged in a pile."
+              "text": "They are throwing cartons."
             },
             {
               "id": "B",
@@ -23,7 +23,7 @@
             },
             {
               "id": "C",
-              "text": "They are throwing cartons."
+              "text": "Cartons are arranged in a pile."
             },
             {
               "id": "D",
@@ -31,7 +31,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'arranged in a pile' (được sắp xếp thành đống) tương tự stacked."
         },
@@ -43,7 +43,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Bikes are secured to a stand."
+              "text": "Bikes are broken."
             },
             {
               "id": "B",
@@ -55,11 +55,11 @@
             },
             {
               "id": "D",
-              "text": "Bikes are broken."
+              "text": "Bikes are secured to a stand."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are secured' (được cố định/buộc chặt vào giá)."
         },
@@ -99,11 +99,11 @@
           "options": [
             {
               "id": "A",
-              "text": "A banner is suspended above the door."
+              "text": "A banner is holding the door."
             },
             {
               "id": "B",
-              "text": "A banner is holding the door."
+              "text": "A banner is suspended above the door."
             },
             {
               "id": "C",
@@ -115,7 +115,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Suspended (được treo lơ lửng)."
         },
@@ -170,11 +170,11 @@
             },
             {
               "id": "B",
-              "text": "Watercraft are moored at the pier."
+              "text": "Watercraft are moving fast."
             },
             {
               "id": "C",
-              "text": "Watercraft are moving fast."
+              "text": "Watercraft are moored at the pier."
             },
             {
               "id": "D",
@@ -182,7 +182,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "'are moored' là từ chuyên dùng cho việc neo đậu thuyền."
         },
@@ -198,7 +198,7 @@
             },
             {
               "id": "B",
-              "text": "Plants are grown in containers."
+              "text": "Plants are watering the containers."
             },
             {
               "id": "C",
@@ -206,11 +206,11 @@
             },
             {
               "id": "D",
-              "text": "Plants are watering the containers."
+              "text": "Plants are grown in containers."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'are grown in containers' (được trồng trong chậu)."
         },
@@ -222,11 +222,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Artworks are painted on the wall."
+              "text": "Artworks are mounted on the wall."
             },
             {
               "id": "B",
-              "text": "Artworks are mounted on the wall."
+              "text": "Artworks are painted on the wall."
             },
             {
               "id": "C",
@@ -238,7 +238,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'are mounted' (được gắn/treo lên tường)."
         },
@@ -403,11 +403,11 @@
             },
             {
               "id": "B",
-              "text": "A mug is left on the table."
+              "text": "A mug is drinking on the table."
             },
             {
               "id": "C",
-              "text": "A mug is drinking on the table."
+              "text": "A mug is left on the table."
             },
             {
               "id": "D",
@@ -415,7 +415,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "is left on the table (bị bỏ lại/đặt trên bàn)."
         },
@@ -427,7 +427,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A garbage bin is positioned in the corner."
+              "text": "There is a bin positioning the corner."
             },
             {
               "id": "B",
@@ -439,11 +439,11 @@
             },
             {
               "id": "D",
-              "text": "There is a bin positioning the corner."
+              "text": "A garbage bin is positioned in the corner."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'is positioned' (được đặt ở vị trí)."
         },
@@ -455,11 +455,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Vehicles are leaving the curb."
+              "text": "Vehicles are left along the curb."
             },
             {
               "id": "B",
-              "text": "Vehicles are left along the curb."
+              "text": "Vehicles are leaving the curb."
             },
             {
               "id": "C",
@@ -471,7 +471,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Bị động 'are left' mang nghĩa được để lại/đỗ lại."
         },
@@ -483,11 +483,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The railway extends into the distance."
+              "text": "The railway is extending the distance."
             },
             {
               "id": "B",
-              "text": "The railway is extending the distance."
+              "text": "The railway extends into the distance."
             },
             {
               "id": "C",
@@ -499,7 +499,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Extends into the distance (Trải dài về phía xa)."
         },
@@ -544,7 +544,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Greenery is clinging to the masonry."
+              "text": "Greenery clings the masonry."
             },
             {
               "id": "B",
@@ -552,7 +552,7 @@
             },
             {
               "id": "C",
-              "text": "Greenery clings the masonry."
+              "text": "Greenery is clinging to the masonry."
             },
             {
               "id": "D",
@@ -560,7 +560,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Is clinging to (đang bám chặt vào)."
         },
@@ -600,7 +600,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Automobiles are parked indoors."
+              "text": "Automobiles are parking indoors."
             },
             {
               "id": "B",
@@ -612,11 +612,11 @@
             },
             {
               "id": "D",
-              "text": "Automobiles are parking indoors."
+              "text": "Automobiles are parked indoors."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Are parked indoors (được đỗ trong nhà)."
         },
@@ -710,11 +710,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Signals are hung above the street."
+              "text": "Signals are hanging the street."
             },
             {
               "id": "B",
-              "text": "Signals are hanging the street."
+              "text": "Signals are hung above the street."
             },
             {
               "id": "C",
@@ -726,7 +726,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Are hung (được treo)."
         },
@@ -738,7 +738,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Flyers are attached to the corkboard."
+              "text": "There is flyers attached to the corkboard."
             },
             {
               "id": "B",
@@ -746,7 +746,7 @@
             },
             {
               "id": "C",
-              "text": "There is flyers attached to the corkboard."
+              "text": "Flyers are attached to the corkboard."
             },
             {
               "id": "D",
@@ -754,7 +754,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Are attached to (được đính vào)."
         },
@@ -766,7 +766,7 @@
           "options": [
             {
               "id": "A",
-              "text": "An elaborate fixture is suspended above."
+              "text": "An elaborate fixture is suspending the above."
             },
             {
               "id": "B",
@@ -778,11 +778,11 @@
             },
             {
               "id": "D",
-              "text": "An elaborate fixture is suspending the above."
+              "text": "An elaborate fixture is suspended above."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Is suspended (được treo lơ lửng)."
         },
@@ -890,11 +890,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Pieces of art are showcased for visitors."
+              "text": "Pieces of art are showcasing visitors."
             },
             {
               "id": "B",
-              "text": "Pieces of art are showcasing visitors."
+              "text": "Pieces of art are showcased for visitors."
             },
             {
               "id": "C",
@@ -906,7 +906,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Are showcased (được trưng bày)."
         },
@@ -918,7 +918,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Fresh fruits are sorted into bins."
+              "text": "There is fresh fruits sorted into bins."
             },
             {
               "id": "B",
@@ -926,7 +926,7 @@
             },
             {
               "id": "C",
-              "text": "There is fresh fruits sorted into bins."
+              "text": "Fresh fruits are sorted into bins."
             },
             {
               "id": "D",
@@ -934,7 +934,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Are sorted (được phân loại/xếp vào)."
         },
@@ -959,7 +959,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Hardcovers are piled on the ground."
+              "text": "Hardcovers are piled by the ground."
             },
             {
               "id": "B",
@@ -971,11 +971,11 @@
             },
             {
               "id": "D",
-              "text": "Hardcovers are piled by the ground."
+              "text": "Hardcovers are piled on the ground."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Are piled (được xếp thành đống)."
         },
@@ -1015,11 +1015,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Building supplies are dumped on the ground."
+              "text": "Building supplies are jumping on the ground."
             },
             {
               "id": "B",
-              "text": "Building supplies are jumping on the ground."
+              "text": "Building supplies are dumped on the ground."
             },
             {
               "id": "C",
@@ -1031,7 +1031,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Are dumped (bị đổ/bỏ lại thành đống)."
         },
@@ -1043,7 +1043,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Documents are spread messily on the desk."
+              "text": "They are spreading documents messily."
             },
             {
               "id": "B",
@@ -1051,7 +1051,7 @@
             },
             {
               "id": "C",
-              "text": "They are spreading documents messily."
+              "text": "Documents are spread messily on the desk."
             },
             {
               "id": "D",
@@ -1059,7 +1059,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Are spread messily (bị trải ra bừa bộn)."
         }
@@ -1089,7 +1089,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Precipitation has blanketed the path."
+              "text": "The path has blanketed precipitation."
             },
             {
               "id": "B",
@@ -1101,11 +1101,11 @@
             },
             {
               "id": "D",
-              "text": "The path has blanketed precipitation."
+              "text": "Precipitation has blanketed the path."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Has blanketed (đã bao phủ như một tấm chăn) - dùng hiện tại hoàn thành."
         },
@@ -1145,11 +1145,11 @@
           "options": [
             {
               "id": "A",
-              "text": "A temporary framework surrounds the building."
+              "text": "A temporary framework is surrounded by the building."
             },
             {
               "id": "B",
-              "text": "A temporary framework is surrounded by the building."
+              "text": "A temporary framework surrounds the building."
             },
             {
               "id": "C",
@@ -1161,7 +1161,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Chủ động 'surrounds' (bao quanh) thường dùng để miêu tả vị trí tĩnh."
         },
@@ -1173,7 +1173,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Ornate designs are engraved into the stone."
+              "text": "The stone is engraved by ornate designs."
             },
             {
               "id": "B",
@@ -1181,7 +1181,7 @@
             },
             {
               "id": "C",
-              "text": "The stone is engraved by ornate designs."
+              "text": "Ornate designs are engraved into the stone."
             },
             {
               "id": "D",
@@ -1189,7 +1189,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Are engraved (được chạm trổ/khắc)."
         },
@@ -1215,7 +1215,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Vegetation has encroached upon the structure."
+              "text": "Vegetation encroaches upon the structure."
             },
             {
               "id": "B",
@@ -1227,11 +1227,11 @@
             },
             {
               "id": "D",
-              "text": "Vegetation encroaches upon the structure."
+              "text": "Vegetation has encroached upon the structure."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Has encroached upon (đã xâm lấn/lấn chiếm vào)."
         },
@@ -1285,11 +1285,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Tropical plants are housed indoors."
+              "text": "Tropical plants house indoors."
             },
             {
               "id": "B",
-              "text": "Tropical plants house indoors."
+              "text": "Tropical plants are housed indoors."
             },
             {
               "id": "C",
@@ -1301,7 +1301,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Are housed (được chứa đựng/nuôi trồng trong nhà)."
         },
@@ -1406,7 +1406,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The dining area is arranged elegantly."
+              "text": "The dining area is arranging elegantly."
             },
             {
               "id": "B",
@@ -1414,7 +1414,7 @@
             },
             {
               "id": "C",
-              "text": "The dining area is arranging elegantly."
+              "text": "The dining area is arranged elegantly."
             },
             {
               "id": "D",
@@ -1422,7 +1422,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Are arranged (được sắp đặt)."
         },
@@ -1434,7 +1434,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Cautionary lines are marked on the floor."
+              "text": "The floor is marking cautionary lines."
             },
             {
               "id": "B",
@@ -1446,11 +1446,11 @@
             },
             {
               "id": "D",
-              "text": "The floor is marking cautionary lines."
+              "text": "Cautionary lines are marked on the floor."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Are marked (được đánh dấu)."
         },
@@ -1503,11 +1503,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Wires are suspended between tall poles."
+              "text": "Wires suspend between tall poles."
             },
             {
               "id": "B",
-              "text": "Wires suspend between tall poles."
+              "text": "Wires are suspended between tall poles."
             },
             {
               "id": "C",
@@ -1519,7 +1519,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Are suspended (được treo lơ lửng)."
         },
@@ -1573,7 +1573,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Debris is scattered amidst the historical site."
+              "text": "Debris is scattering amidst the historical site."
             },
             {
               "id": "B",
@@ -1581,7 +1581,7 @@
             },
             {
               "id": "C",
-              "text": "Debris is scattering amidst the historical site."
+              "text": "Debris is scattered amidst the historical site."
             },
             {
               "id": "D",
@@ -1589,7 +1589,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Debris (mảnh vụn, tàn tích) không đếm được -> is scattered."
         }

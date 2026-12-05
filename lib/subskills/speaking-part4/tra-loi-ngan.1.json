@@ -15,11 +15,11 @@
           "instruction": "Người gọi hỏi: “What date is the mystery writing workshop?” Câu trả lời nào tốt nhất?",
           "options": [
             { "id": "A", "text": "December 19th." },
-            { "id": "B", "text": "It's on December nineteenth." },
+            { "id": "B", "text": "In December nineteenth." },
             { "id": "C", "text": "Nineteen December." },
-            { "id": "D", "text": "In December nineteenth." }
+            { "id": "D", "text": "It's on December nineteenth." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Đáp án A đúng thông tin nhưng cụt — rubric đòi câu hoàn chỉnh. Công thức an toàn: “It's on + ngày”. Ngày đi với ON, không phải IN."
         },
         {
@@ -41,11 +41,11 @@
           "instruction": "Câu 8 hỏi hai thông tin: ngày và phòng. Câu trả lời nào đủ ý nhất?",
           "options": [
             { "id": "A", "text": "December nineteenth." },
-            { "id": "B", "text": "Room 201, December." },
-            { "id": "C", "text": "The mystery writing workshop is on December nineteenth, in Room 201." },
+            { "id": "B", "text": "The mystery writing workshop is on December nineteenth, in Room 201." },
+            { "id": "C", "text": "Room 201, December." },
             { "id": "D", "text": "It is December nineteenth and it is Room 201 too." }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["B"],
           "explanation": "Một câu, hai thông tin, có chủ ngữ rõ ràng. Đáp án D tuy đủ ý nhưng lặp “it is” nghe rất vụng."
         },
         {
@@ -54,11 +54,11 @@
           "instruction": "Nên mở đầu câu trả lời cho câu 8 như thế nào?",
           "options": [
             { "id": "A", "text": "Well, let me think about that for a moment…" },
-            { "id": "B", "text": "Sure. The workshop is on December nineteenth." },
-            { "id": "C", "text": "I am not sure, but maybe December nineteenth." },
+            { "id": "B", "text": "I am not sure, but maybe December nineteenth." },
+            { "id": "C", "text": "Sure. The workshop is on December nineteenth." },
             { "id": "D", "text": "According to my information which I have here in front of me right now…" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "Chỉ có 15 giây. Một từ đệm ngắn (“Sure.”, “Of course.”) là đủ lịch sự. Đừng nói “I'm not sure” — bạn đang cầm bảng thông tin, bạn phải chắc chắn."
         },
         {
@@ -66,12 +66,12 @@
           "type": "multiple_choice",
           "instruction": "Sự kiện Children's Story Time diễn ra ở đâu và ngày nào?",
           "options": [
-            { "id": "A", "text": "It's on December fourth, in Room 102." },
+            { "id": "A", "text": "It's on December fourth, in Room 201." },
             { "id": "B", "text": "It's on December fourteenth, in Room 102." },
             { "id": "C", "text": "It's on December fourth, in the Event Hall." },
-            { "id": "D", "text": "It's on December fourth, in Room 201." }
+            { "id": "D", "text": "It's on December fourth, in Room 102." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "Dec. 4th, Room 102. Chú ý phân biệt fourth (4) và fourteenth (14) — nói nhầm là sai hẳn thông tin."
         }
       ]

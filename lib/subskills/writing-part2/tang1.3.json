@@ -64,11 +64,11 @@
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
             { "id": "A", "text": "2 mission" },
-            { "id": "B", "text": "3 mission" },
+            { "id": "B", "text": "1 mission" },
             { "id": "C", "text": "4 mission" },
-            { "id": "D", "text": "1 mission" }
+            { "id": "D", "text": "3 mission" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'make an apology' + 'explain why the problem happened' + 'ask ONE question' = 3 mission. Đây là dạng mission TỔNG HỢP: xin lỗi, giải thích, hỏi."
         },
         {
@@ -92,11 +92,11 @@
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
             { "id": "A", "text": "1 mission" },
-            { "id": "B", "text": "2 mission" },
-            { "id": "C", "text": "3 mission" },
+            { "id": "B", "text": "3 mission" },
+            { "id": "C", "text": "2 mission" },
             { "id": "D", "text": "4 mission" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["B"],
           "explanation": "'provide the information requested' = 1 + 'ask TWO questions' = 2. Tổng 3 mission."
         },
         {
@@ -106,11 +106,11 @@
           "question": "'Provide the information requested' — e-mail đề đang xin thông tin gì ở bạn?",
           "options": [
             { "id": "A", "text": "Số điện thoại liên lạc" },
-            { "id": "B", "text": "Yêu cầu về chế độ ăn (dietary requirements)" },
-            { "id": "C", "text": "Số người đi cùng" },
+            { "id": "B", "text": "Số người đi cùng" },
+            { "id": "C", "text": "Yêu cầu về chế độ ăn (dietary requirements)" },
             { "id": "D", "text": "Địa chỉ nhận tài liệu" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'please let us know if you have any dietary requirements'. Đây là yêu cầu duy nhất trong thân thư — phải nêu rõ bạn ăn chay, dị ứng, hoặc không có yêu cầu gì."
         },
         {
@@ -120,11 +120,11 @@
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
             { "id": "A", "text": "2 mission" },
-            { "id": "B", "text": "3 mission" },
+            { "id": "B", "text": "1 mission" },
             { "id": "C", "text": "4 mission" },
-            { "id": "D", "text": "1 mission" }
+            { "id": "D", "text": "3 mission" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'apologize for the delay' = 1 + 'give TWO pieces of information' = 2. Tổng 3 mission."
         },
         {
@@ -133,12 +133,12 @@
           "emailRef": "C",
           "question": "Bạn phải xin lỗi về điều gì cụ thể?",
           "options": [
-            { "id": "A", "text": "Việc hệ thống sưởi bị hỏng" },
-            { "id": "B", "text": "Việc chậm cử người đến sửa" },
+            { "id": "A", "text": "Việc chậm cử người đến sửa" },
+            { "id": "B", "text": "Việc hệ thống sưởi bị hỏng" },
             { "id": "C", "text": "Việc tăng tiền thuê nhà" },
             { "id": "D", "text": "Việc nhân viên trả lời điện thoại thiếu lịch sự" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "Directions ghi rõ 'apologize for THE DELAY'. Khách đã báo từ thứ Sáu mà chưa ai đến — lời xin lỗi phải nhắm đúng vào sự chậm trễ đó."
         },
         {
@@ -162,11 +162,11 @@
           "question": "Khách hỏi bao nhiêu câu trong thân e-mail?",
           "options": [
             { "id": "A", "text": "1 câu" },
-            { "id": "B", "text": "2 câu" },
-            { "id": "C", "text": "3 câu" },
+            { "id": "B", "text": "3 câu" },
+            { "id": "C", "text": "2 câu" },
             { "id": "D", "text": "Không có câu hỏi nào" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'Is the machine still covered by the warranty?' và 'what should I do next?' — hai câu hỏi nằm trong CÙNG một câu văn, nối bằng 'and'. Rất dễ đếm sót."
         }
       ]
@@ -181,11 +181,11 @@
           "question": "Bạn đóng vai ai?",
           "options": [
             { "id": "A", "text": "Peter Nowak — bộ phận mua hàng của Alden" },
-            { "id": "B", "text": "Nhân viên chăm sóc khách hàng của Vertex Paper" },
+            { "id": "B", "text": "Khách hàng của Alden Office Supplies" },
             { "id": "C", "text": "Nhân viên công ty vận chuyển" },
-            { "id": "D", "text": "Khách hàng của Alden Office Supplies" }
+            { "id": "D", "text": "Nhân viên chăm sóc khách hàng của Vertex Paper" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'as if you were a customer service representative at Vertex Paper Company' — bạn là bên GÂY RA lỗi, nên phải xin lỗi và giải thích."
         },
         {
@@ -194,12 +194,12 @@
           "emailRef": "A",
           "question": "E-mail đề mở bằng 'Dear Sir or Madam' và kết bằng 'Yours faithfully'. Cặp này cho biết điều gì?",
           "options": [
-            { "id": "A", "text": "Người viết đang tức giận" },
-            { "id": "B", "text": "Đây là cặp mở–kết chuẩn của tiếng Anh-Anh khi không biết tên người nhận" },
+            { "id": "A", "text": "Đây là cặp mở–kết chuẩn của tiếng Anh-Anh khi không biết tên người nhận" },
+            { "id": "B", "text": "Người viết đang tức giận" },
             { "id": "C", "text": "Người viết là cấp trên" },
             { "id": "D", "text": "Đây là e-mail cá nhân, không phải công việc" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "Quy tắc Anh-Anh: 'Dear Sir or Madam' → 'Yours faithfully'. Nếu mở bằng tên cụ thể ('Dear Mr. Nowak') thì kết bằng 'Yours sincerely'."
         },
         {
@@ -223,11 +223,11 @@
           "question": "Xưng hô nào phù hợp nhất cho e-mail trả lời?",
           "options": [
             { "id": "A", "text": "Dear participant," },
-            { "id": "B", "text": "Dear Ms. Sousa," },
-            { "id": "C", "text": "Hi Elena," },
+            { "id": "B", "text": "Hi Elena," },
+            { "id": "C", "text": "Dear Ms. Sousa," },
             { "id": "D", "text": "Dear Events," }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "Người ký tên là Elena Sousa → 'Dear Ms. Sousa'. 'Dear participant' là cách họ gọi bạn — đừng nhại lại."
         },
         {
@@ -237,11 +237,11 @@
           "question": "Bạn đóng vai ai, và quan hệ giữa hai bên là gì?",
           "options": [
             { "id": "A", "text": "Người thuê nhà viết cho chủ nhà" },
-            { "id": "B", "text": "Quản lý toà nhà viết cho người thuê" },
+            { "id": "B", "text": "Hai người hàng xóm viết cho nhau" },
             { "id": "C", "text": "Thợ sửa chữa viết cho người thuê" },
-            { "id": "D", "text": "Hai người hàng xóm viết cho nhau" }
+            { "id": "D", "text": "Quản lý toà nhà viết cho người thuê" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'as if you were the property manager'. Quan hệ nhà cung cấp dịch vụ ↔ khách hàng, nên vẫn phải trang trọng và nhận trách nhiệm."
         },
         {
@@ -250,12 +250,12 @@
           "emailRef": "C",
           "question": "Khách ký tên 'Hannah Reyes — Apartment 12B'. Xưng hô nào đúng?",
           "options": [
-            { "id": "A", "text": "Dear Apartment 12B," },
-            { "id": "B", "text": "Dear Ms. Reyes," },
+            { "id": "A", "text": "Dear Ms. Reyes," },
+            { "id": "B", "text": "Dear Apartment 12B," },
             { "id": "C", "text": "Dear Hannah Reyes Madam," },
             { "id": "D", "text": "Hi Hannah," }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'Reyes' là họ. Số căn hộ chỉ là thông tin định danh, không phải cách xưng hô. Không ghép 'Dear + họ tên đầy đủ + Madam'."
         },
         {
@@ -279,11 +279,11 @@
           "question": "Với vai nhân viên Customer Care, giọng văn nào phù hợp nhất?",
           "options": [
             { "id": "A", "text": "Ngắn gọn và cứng rắn, nêu thẳng quy định" },
-            { "id": "B", "text": "Lịch sự, chủ động hỗ trợ, xưng 'we' thay mặt công ty" },
-            { "id": "C", "text": "Thân mật như bạn bè để khách thấy dễ chịu" },
+            { "id": "B", "text": "Thân mật như bạn bè để khách thấy dễ chịu" },
+            { "id": "C", "text": "Lịch sự, chủ động hỗ trợ, xưng 'we' thay mặt công ty" },
             { "id": "D", "text": "Xin lỗi liên tục trong mọi câu" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "Vai chăm sóc khách hàng cần lịch sự và giải quyết được việc. Xin lỗi quá nhiều làm loãng nội dung, còn cứng rắn quá thì sai văn phong dịch vụ."
         }
       ]
@@ -297,13 +297,13 @@
           "emailRef": "A",
           "question": "Câu hỏi duy nhất bạn được phép đặt nên nhắm vào đâu để hữu ích nhất?",
           "options": [
-            { "id": "A", "text": "Would you like us to send replacements or issue a credit note?" },
+            { "id": "A", "text": "Have you ordered from us before?" },
             { "id": "B", "text": "How many boxes did you order in total?" },
             { "id": "C", "text": "Why did you not check the boxes on arrival?" },
-            { "id": "D", "text": "Have you ordered from us before?" }
+            { "id": "D", "text": "Would you like us to send replacements or issue a credit note?" }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "Chỉ có MỘT câu hỏi nên phải chọn câu giúp giải quyết vấn đề. B và D đã có sẵn trong e-mail đề (20 hộp, và 'this is the second time'). C đổ lỗi cho khách."
+          "correctAnswers": ["D"],
+          "explanation": "Chỉ có MỘT câu hỏi nên phải chọn câu giúp giải quyết vấn đề. B và A đã có sẵn trong e-mail đề (20 hộp, và 'this is the second time'). C đổ lỗi cho khách."
         },
         {
           "type": "mcq",
@@ -311,12 +311,12 @@
           "emailRef": "A",
           "question": "Khách viết 'This is the second time this has happened'. Chi tiết này ảnh hưởng thế nào tới thư trả lời?",
           "options": [
-            { "id": "A", "text": "Không ảnh hưởng gì, cứ viết như lần đầu" },
-            { "id": "B", "text": "Lời xin lỗi phải nặng hơn và nên hứa biện pháp ngăn tái diễn" },
+            { "id": "A", "text": "Lời xin lỗi phải nặng hơn và nên hứa biện pháp ngăn tái diễn" },
+            { "id": "B", "text": "Không ảnh hưởng gì, cứ viết như lần đầu" },
             { "id": "C", "text": "Bạn nên yêu cầu khách chứng minh lần trước" },
             { "id": "D", "text": "Bạn nên từ chối vì khách hay khiếu nại" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "Sự cố lặp lại đòi hỏi câu như 'We have full assurance that it will not happen again.' Bỏ qua chi tiết này là dấu hiệu rõ nhất của việc đọc lướt đề."
         },
         {
@@ -384,11 +384,11 @@
           "question": "Máy mua được 14 tháng. Vì sao chi tiết này quan trọng?",
           "options": [
             { "id": "A", "text": "Không quan trọng, chỉ là thông tin nền" },
-            { "id": "B", "text": "Nó quyết định câu trả lời cho câu hỏi về bảo hành" },
-            { "id": "C", "text": "Nó cho biết khách là khách quen" },
+            { "id": "B", "text": "Nó cho biết khách là khách quen" },
+            { "id": "C", "text": "Nó quyết định câu trả lời cho câu hỏi về bảo hành" },
             { "id": "D", "text": "Nó cho biết máy đã hết hạn sử dụng" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "Bảo hành thường 12 tháng → 14 tháng là đã quá hạn. Bạn phải trả lời dứt khoát (còn/hết bảo hành) rồi mới gợi ý phương án. Bỏ qua con số này là trả lời trống rỗng."
         },
         {
@@ -398,11 +398,11 @@
           "question": "Khách nói không còn hoá đơn giấy nhưng đã thanh toán bằng thẻ và đăng ký sản phẩm online. Bạn nên xử lý thế nào?",
           "options": [
             { "id": "A", "text": "Từ chối hỗ trợ vì không có hoá đơn" },
-            { "id": "B", "text": "Cho biết bản đăng ký online đủ để tra cứu, khách không cần hoá đơn giấy" },
+            { "id": "B", "text": "Bỏ qua chi tiết này vì Directions không nhắc" },
             { "id": "C", "text": "Yêu cầu khách tới cửa hàng xin cấp lại hoá đơn" },
-            { "id": "D", "text": "Bỏ qua chi tiết này vì Directions không nhắc" }
+            { "id": "D", "text": "Cho biết bản đăng ký online đủ để tra cứu, khách không cần hoá đơn giấy" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "Khách chủ động nêu chi tiết này chính là để bạn xử lý. Đề TOEIC luôn cài sẵn 'lối thoát' — nhận ra và dùng nó là dấu hiệu đọc hiểu tốt."
         }
       ]

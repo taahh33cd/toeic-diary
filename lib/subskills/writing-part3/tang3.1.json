@@ -86,11 +86,11 @@
           "options": [
             { "id": "A", "text": "This is because small companies are better places for new employees to learn." },
             { "id": "B", "text": "Small companies are an important part of every national economy." },
-            { "id": "C", "text": "In my first job at a firm of nine people, I answered the phone, wrote invoices and met clients in the same week." },
-            { "id": "D", "text": "Many young people today are looking for jobs in small companies." }
+            { "id": "C", "text": "Many young people today are looking for jobs in small companies." },
+            { "id": "D", "text": "In my first job at a firm of nine people, I answered the phone, wrote invoices and met clients in the same week." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "A chỉ nói lại luận điểm bằng chữ khác — đây là cái bẫy phổ biến nhất, vì đọc lên nghe rất giống một lời giải thích. B và D là sự thật nhưng không liên quan tới việc học nhanh hay chậm. C cho thấy CHUYỆN GÌ ĐÃ XẢY RA, và người đọc tự rút ra kết luận."
+          "correctAnswers": ["D"],
+          "explanation": "A chỉ nói lại luận điểm bằng chữ khác — đây là cái bẫy phổ biến nhất, vì đọc lên nghe rất giống một lời giải thích. B và C là sự thật nhưng không liên quan tới việc học nhanh hay chậm. D cho thấy CHUYỆN GÌ ĐÃ XẢY RA, và người đọc tự rút ra kết luận."
         }
       ]
     },
@@ -103,13 +103,13 @@
           "passageRef": "claim2",
           "question": "Câu nào là ví dụ CỤ THỂ, không phải câu khái quát thứ hai?",
           "options": [
-            { "id": "A", "text": "As a result, fewer people choose to drive their cars into the city centre." },
-            { "id": "B", "text": "When Tallinn stopped charging residents for buses, car traffic in the centre fell noticeably within the first year." },
+            { "id": "A", "text": "When Tallinn stopped charging residents for buses, car traffic in the centre fell noticeably within the first year." },
+            { "id": "B", "text": "As a result, fewer people choose to drive their cars into the city centre." },
             { "id": "C", "text": "Traffic is one of the most serious problems facing cities today." },
             { "id": "D", "text": "This shows that free transport really does reduce the number of cars." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "A và D đều chỉ nói lại luận điểm — D còn nguy hiểm hơn vì nó mở đầu bằng «This shows that», khiến người viết tưởng mình vừa chứng minh xong. C là câu dẫn nhập chung. Chỉ B có một nơi chốn và một khoảng thời gian."
+          "correctAnswers": ["A"],
+          "explanation": "B và D đều chỉ nói lại luận điểm — D còn nguy hiểm hơn vì nó mở đầu bằng «This shows that», khiến người viết tưởng mình vừa chứng minh xong. C là câu dẫn nhập chung. Chỉ A có một nơi chốn và một khoảng thời gian."
         },
         {
           "type": "mcq",
@@ -159,12 +159,12 @@
           "question": "Một đoạn thân bài đủ chuẩn gồm những gì, theo đúng thứ tự?",
           "options": [
             { "id": "A", "text": "Ví dụ cụ thể → luận điểm → lời khuyên" },
-            { "id": "B", "text": "Câu chủ đề nêu lý do → giải thích vì sao lý do đó đúng → ví dụ cụ thể" },
+            { "id": "B", "text": "Câu hỏi tu từ → luận điểm → câu hỏi tu từ khác" },
             { "id": "C", "text": "Câu chủ đề → hai ba câu khái quát nữa cho dài → câu kết" },
-            { "id": "D", "text": "Câu hỏi tu từ → luận điểm → câu hỏi tu từ khác" }
+            { "id": "D", "text": "Câu chủ đề nêu lý do → giải thích vì sao lý do đó đúng → ví dụ cụ thể" }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "C chính là cái bẫy làm rơi bài xuống mức 2: ETS mô tả mức đó là «nêu nhận định khái quát mà thiếu ví dụ hay giải thích thích đáng để minh hoạ». Thêm câu khái quát chỉ làm bài dài ra chứ không làm nó sâu hơn. Chuỗi B mới là thứ nâng điểm."
+          "correctAnswers": ["D"],
+          "explanation": "C chính là cái bẫy làm rơi bài xuống mức 2: ETS mô tả mức đó là «nêu nhận định khái quát mà thiếu ví dụ hay giải thích thích đáng để minh hoạ». Thêm câu khái quát chỉ làm bài dài ra chứ không làm nó sâu hơn. Chuỗi D mới là thứ nâng điểm."
         }
       ]
     },
