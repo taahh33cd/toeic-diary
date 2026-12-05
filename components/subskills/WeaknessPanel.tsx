@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { FS } from "@/lib/ui/scale";
 import type { SkillFamily } from "@/lib/subskills/registry";
 import type { WeaknessBar, WeaknessItem, WeaknessResult } from "@/lib/subskills/weakness";
-import { SkillTag, skillColor } from "./SkillTag";
+import { SkillTag, skillColor, skillTint } from "./SkillTag";
 
 type Props = {
   result: WeaknessResult | null;
@@ -39,7 +39,7 @@ function Bar({ bar, family }: { bar: WeaknessBar; family: SkillFamily }) {
       <div
         role="img"
         aria-label={`${bar.label}: ${pct(v)}, mặt bằng của bạn ${pct(a)}`}
-        style={{ position: "relative", height: 8, borderRadius: 999, background: `color-mix(in srgb, ${skillColor(family)} 14%, transparent)` }}
+        style={{ position: "relative", height: 8, borderRadius: 999, background: `color-mix(in srgb, ${skillColor(family)} 20%, transparent)` }}
       >
         <div style={{ width: `${v * 100}%`, height: "100%", borderRadius: 999, background: skillColor(family) }} />
         <div style={{ position: "absolute", top: -3, bottom: -3, left: `calc(${a * 100}% - 1px)`, width: 2, borderRadius: 1, background: "var(--text-primary)" }} />
@@ -56,20 +56,30 @@ function Row({ it, i, teacher }: { it: WeaknessItem; i: number; teacher?: boolea
   const tag = it.key.startsWith("sw:") ? it.bars[0]?.label : undefined;
   const detail = it.bars.map((b) => (it.bars.length > 1 ? `${b.label}: ${b.detail}` : b.detail)).join(" · ");
   return (
-    <li style={{ display: "flex", gap: "0.85rem", padding: "1rem 0", borderTop: i ? "1px solid var(--border)" : "none" }}>
+    <li
+      style={{
+        display: "flex", gap: "0.85rem", padding: "0.9rem 1rem", borderRadius: 10, background: skillTint(it.family, 8),
+        border: `1px solid ${skillTint(it.family, 24)}`, borderLeft: `4px solid ${skillColor(it.family)}`,
+      }}
+    >
       <span
         aria-hidden
         style={{
-          flexShrink: 0, width: 24, height: 24, borderRadius: 999, border: "1px solid var(--border)", display: "grid",
-          placeItems: "center", fontSize: FS.xs, fontWeight: 700, color: "var(--text-secondary)",
+          flexShrink: 0, width: 24, height: 24, borderRadius: 999, background: skillColor(it.family), display: "grid",
+          placeItems: "center", fontSize: FS.xs, fontWeight: 700, color: "var(--skill-on)",
         }}
       >
         {i + 1}
       </span>
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "0.45rem" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", alignItems: "baseline", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
           <SkillTag family={it.family} detail={tag} />
-          <span style={{ fontSize: FS.xs, fontWeight: 700, color: "var(--text-primary)", whiteSpace: "nowrap" }}>
+          <span
+            style={{
+              fontSize: FS.xs, fontWeight: 700, whiteSpace: "nowrap", padding: "3px 10px", borderRadius: 999,
+              color: skillColor(it.family), background: "var(--bg-primary)", border: `1.5px solid ${skillColor(it.family)}`,
+            }}
+          >
             {it.gainText.replace(/ điểm .*/, " điểm")}
           </span>
         </div>
@@ -77,16 +87,16 @@ function Row({ it, i, teacher }: { it: WeaknessItem; i: number; teacher?: boolea
         <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
           {it.bars.map((b) => <Bar key={b.label} bar={b} family={it.family} />)}
         </div>
-        <span style={{ fontSize: FS.xs, color: "var(--text-muted)" }}>
+        <span style={{ fontSize: FS.xs, color: "var(--text-secondary)" }}>
           Gần đây đúng {detail}
-          {it.improving && <span style={{ color: "var(--accent-green)", fontWeight: 600 }}> · đang tiến bộ, làm đề để xác nhận</span>}
+          {it.improving && <span style={{ color: "var(--skill-reading)", fontWeight: 600 }}> · đang tiến bộ, làm đề để xác nhận</span>}
         </span>
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center", marginTop: "0.1rem" }}>
-          <Link href={it.subskill.href} style={btn}>
+          <Link href={it.subskill.href} style={{ ...btn, background: skillColor(it.family), color: "var(--skill-on)" }}>
             {teacher ? "Bài:" : "Luyện"} {it.subskill.title} <ArrowRight size={14} aria-hidden />
           </Link>
           {it.alt && (
-            <Link href={it.alt.href} style={{ fontSize: FS.xs, color: "var(--accent-primary)", textDecoration: "none" }}>
+            <Link href={it.alt.href} style={{ fontSize: FS.xs, fontWeight: 600, color: skillColor(it.family), textDecoration: "none" }}>
               hoặc {it.alt.title}
             </Link>
           )}
@@ -165,11 +175,11 @@ export default function WeaknessPanel({ result, locked, teacher }: Props) {
           Các part đang đều nhau, chưa có chỗ nào tụt hẳn. Giữ nhịp luyện đề để giữ phong độ.
         </p>
       ) : (
-        <ol style={{ listStyle: "none", margin: "0.5rem 0 0", padding: 0 }}>
+        <ol style={{ listStyle: "none", margin: "0.85rem 0 0", padding: 0, display: "flex", flexDirection: "column", gap: "0.6rem" }}>
           {result.items.map((it, i) => <Row key={it.key} it={it} i={i} teacher={teacher} />)}
         </ol>
       )}
-      <p style={{ ...sub, marginTop: "0.4rem" }}>
+      <p style={{ ...sub, marginTop: "0.75rem" }}>
         Dựa trên {sources} trong 6 tháng, 30 ngày gần nhất tính nặng nhất · lần đo gần nhất {fmtDate(result.lastMeasured)}.
       </p>
     </section>
