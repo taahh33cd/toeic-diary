@@ -22,12 +22,7 @@ function Cell({ cell }: { cell: TestSetCell }) {
         transition: "transform 0.15s, box-shadow 0.15s",
       }}
     >
-      <span style={{ display: "flex", justifyContent: "space-between", gap: 6, alignItems: "baseline" }}>
-        <span style={{ fontSize: FS.sm, fontWeight: 700, color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-          {cell.name}
-        </span>
-        <span style={{ fontSize: "0.7rem", color: "var(--text-muted)", whiteSpace: "nowrap" }}>{total} bài</span>
-      </span>
+      <span style={{ fontSize: FS.sm, fontWeight: 700, color: "var(--text-primary)", lineHeight: 1.3 }}>{cell.name}</span>
       <span style={{ display: "flex", flexDirection: "column", gap: 4 }} aria-label={cell.steps.map((s) => `${s.step.label} ${s.done}/${s.total}`).join(", ")}>
         {cell.steps.map(({ step, done, total: t }) => (
           <span key={step.level} style={{ display: "grid", gridTemplateColumns: "1.4rem 1fr", alignItems: "center", gap: 6 }}>
@@ -37,6 +32,9 @@ function Cell({ cell }: { cell: TestSetCell }) {
             </span>
           </span>
         ))}
+      </span>
+      <span style={{ marginTop: "auto", fontSize: "0.72rem", color: "var(--text-secondary)" }}>
+        {total} bài{started ? ` · L1 đạt ${cell.steps[0].done}` : ""}
       </span>
     </Link>
   );
@@ -54,7 +52,7 @@ export default function PartBrowser({ parts }: { parts: PartBlock[] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Chọn Part" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 2 }}>
+      <div role="tablist" aria-label="Chọn Part" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
         {parts.map((p) => {
           const Icon = ICON[p.part];
           const active = p.part === part;
@@ -117,7 +115,7 @@ export default function PartBrowser({ parts }: { parts: PartBlock[] }) {
             <h3 style={{ margin: "0 0 0.5rem", fontSize: FS.sm, fontWeight: 700, color: "var(--text-secondary)" }}>
               {s.name} <span style={{ fontWeight: 500, color: "var(--text-muted)" }}>· {s.sets.length} bộ</span>
             </h3>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "0.6rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 160px), 1fr))", gap: "0.6rem" }}>
               {s.sets.map((c) => <Cell key={c.id} cell={c} />)}
             </div>
           </section>
