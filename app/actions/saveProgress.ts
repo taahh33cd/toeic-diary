@@ -11,7 +11,12 @@ interface SaveProgressInput {
   status: "in_progress" | "completed";
   userAnswer?: string;
   timeSpentSeconds?: number;
+  /** Nhật ký lần nộp cho dashboard nghe chép: tổng chỗ/từ + chữ gõ sai ở lần thử đầu. */
+  attempt?: { total: number; mistakes: { e: string; g: string }[] };
 }
+
+const MAX_MISTAKES = 300;
+const clip = (x: unknown) => (typeof x === "string" ? x.slice(0, 60) : "");
 
 export async function saveProgress(input: SaveProgressInput) {
   const user = await getCurrentUser();
@@ -56,6 +61,37 @@ export async function saveProgress(input: SaveProgressInput) {
       updatedAt: new Date(),
     },
   });
+
+  if (input.attempt && Number.isFinite(input.attempt.total) && input.attempt.total > 0) {
+    // Ghi nhật ký không được làm hỏng lượt lưu bài — lỗi thì chỉ log.
+    try {
+      const lesson = await prisma.lesson.findUnique({
+        where: { id: input.lessonId },
+        select: { part: { select: { partNumber: true } } },
+      });
+      if (lesson) {
+        const mistakes = (Array.isArray(input.attempt.mistakes) ? input.attempt.mistakes : [])
+          .slice(0, MAX_MISTAKES)
+          .map((m) => ({ e: clip(m?.e), g: clip(m?.g) }))
+          .filter((m) => m.e);
+        await prisma.dictationAttempt.create({
+          data: {
+            userId: user.id,
+            lessonId: input.lessonId,
+            part: lesson.part.partNumber,
+            level: input.level,
+            attemptNo: (existing?.attempts ?? 0) + 1,
+            score: input.score,
+            total: Math.min(Math.round(input.attempt.total), 10_000),
+            mistakes,
+            timeSpentSeconds: input.timeSpentSeconds,
+          },
+        });
+      }
+    } catch (err) {
+      console.error("dictation attempt log failed:", err);
+    }
+  }
 
   // Award XP only on first-time completion (not retries that already completed)
   let xpResult: RecordXpResult | null = null;

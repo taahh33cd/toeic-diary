@@ -236,13 +236,18 @@ function consumeRefToken(refToken: string, userNorms: string[], at: number): num
  * nhiều token của học viên khi đó là từ ghép hoặc số đọc thành chữ.
  */
 export function matchWords(refTokens: string[], userInput: string): boolean[] {
+  return alignWords(refTokens, userInput).map((a) => a.ok);
+}
+
+/** Như matchWords, kèm chữ học viên gõ ở vị trí tương ứng (rỗng nếu gõ thiếu) — để thống kê lỗi nghe. */
+export function alignWords(refTokens: string[], userInput: string): { ok: boolean; given: string }[] {
   const userNorms = tokenizeInput(userInput).map(normalizeToken);
-  const out: boolean[] = [];
+  const out: { ok: boolean; given: string }[] = [];
   let u = 0;
   for (const ref of refTokens) {
     const used = consumeRefToken(ref, userNorms, u);
-    if (used > 0) { out.push(true); u += used; }
-    else { out.push(false); u += 1; }
+    if (used > 0) { out.push({ ok: true, given: userNorms.slice(u, u + used).join(" ") }); u += used; }
+    else { out.push({ ok: false, given: userNorms[u] ?? "" }); u += 1; }
   }
   return out;
 }
