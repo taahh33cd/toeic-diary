@@ -15,6 +15,12 @@
   --skill-speaking:  #9A5016;
   --skill-writing:   #6A4BB5;
   --skill-on: #FFFFFF;
+  /* Thang level nghe chép (/dictation) — theo loại bài, nhạt → đậm: điền từ → nhiều trống → chép câu → tóm tắt.
+     Cùng quy ước --skill-on cho chữ trên nền đặc; ≥ 4.5:1 trên nền tô 13%. */
+  --lvl-fill:    #17708F;
+  --lvl-more:    #2C59A8;
+  --lvl-full:    #5240AE;
+  --lvl-summary: #86308F;
   /* Backgrounds */
   --bg-primary: #FFFFFF;      /* trắng — nền trang */
   --bg-secondary: #FFFBEE;    /* cream ấm — hover / alternate (harmonizes với #FFD66B) */
@@ -79,6 +85,10 @@
   --skill-speaking:  #F0A458;
   --skill-writing:   #B29AF0;
   --skill-on: #0C1B26;
+  --lvl-fill:    #5CC4E3;
+  --lvl-more:    #86ABF5;
+  --lvl-full:    #AA9AF5;
+  --lvl-summary: #DB92E8;
   --bg-primary: #0C1B26;      /* dark navy */
   --bg-secondary: #0D2820;    /* dark teal */
   --bg-elevated: #122332;     /* dark elevated */

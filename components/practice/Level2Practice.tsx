@@ -10,6 +10,7 @@ import { PostSubmitView } from "./PostSubmitView";
 import { KeyboardHints } from "./KeyboardHints";
 import { useAudioShortcuts } from "./useAudioShortcuts";
 import { tokenMatches, normalizeToken } from "@/lib/practice/match";
+import { firstTryMistakes } from "@/lib/dictation/capture";
 import type { WordTiming } from "@/lib/shadow/timing";
 import { buildSegmentWindows, type SegmentWindow } from "@/lib/practice/segment";
 
@@ -43,6 +44,8 @@ interface BlankState {
   value: string;
   status: BlankStatus;
   hintCount: number;
+  /** Chữ gõ sai ở lần Enter đầu tiên — để thống kê lỗi nghe (dashboard /dictation). */
+  firstWrong?: string;
 }
 
 const SPEEDS = [0.75, 1.0, 1.25, 1.5];
@@ -347,7 +350,7 @@ export function Level2Practice({ lessonId, audioUrl, sentences, startTime: sessi
       const newHintCount = Math.min(state.hintCount + 1, ca.length);
       setBlankStates((prev) => ({
         ...prev,
-        [blankId]: { value: "", status: "wrong", hintCount: newHintCount },
+        [blankId]: { value: "", status: "wrong", hintCount: newHintCount, firstWrong: prev[blankId]?.firstWrong ?? state.value },
       }));
     }
   }
@@ -370,6 +373,7 @@ export function Level2Practice({ lessonId, audioUrl, sentences, startTime: sessi
         Object.fromEntries(Object.entries(blankStates).map(([id, s]) => [id, s.value]))
       ),
       timeSpentSeconds: getTimeSpent(sessionStart),
+      attempt: { total: allBlanks.length, mistakes: firstTryMistakes(allBlanks, blankStates) },
     });
   }
 

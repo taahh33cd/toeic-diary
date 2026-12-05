@@ -79,6 +79,7 @@ model Lesson {
   aiFeedback     AiFeedback[]
   shadowProgress ShadowProgress[]
   shadowLessons  ShadowLesson[]
+  dictationAttempts DictationAttempt[]
 
   @@map("lessons")
 }
@@ -194,6 +195,7 @@ model Profile {
   shadowProgress       ShadowProgress[]
   shadowLessons        ShadowLesson[]
   shadowEvents         ShadowEvent[]
+  dictationAttempts    DictationAttempt[]
 
   @@map("profiles")
 }
@@ -281,6 +283,29 @@ model UserProgress {
 }
 
 /// Shadow: mỗi câu đạt (tiếng nói ≥ 50% độ dài câu gốc) tính 1 lần mỗi ngày giờ VN.
+/// Mọi lần nộp bài nghe chép (user_progress chỉ giữ lần cuối). Xem prisma/manual-migrations/023.
+model DictationAttempt {
+  id               String   @id @default(uuid())
+  userId           String   @map("user_id")
+  profile          Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId         String   @map("lesson_id")
+  lesson           Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  part             Int
+  level            Int
+  /// Lần nộp thứ mấy của bài × level này (1 = lần đầu)
+  attemptNo        Int      @map("attempt_no")
+  score            Int
+  /// Số chỗ trống (L1–2) hoặc số từ (chép cả câu)
+  total            Int
+  /// Chữ gõ sai ở lần thử đầu của từng chỗ: [{ e: đáp án, g: học viên gõ }]
+  mistakes         Json     @default("[]")
+  timeSpentSeconds Int?     @map("time_spent_seconds")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@map("dictation_attempts")
+}
+
 model ShadowProgress {
   id         String   @id @default(uuid())
   userId     String   @map("user_id")

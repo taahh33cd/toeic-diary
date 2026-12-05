@@ -9,7 +9,7 @@ import { type VocabItem } from "./TranscriptVocabModal";
 import { PostSubmitView } from "./PostSubmitView";
 import { KeyboardHints } from "./KeyboardHints";
 import { useAudioShortcuts } from "./useAudioShortcuts";
-import { tokenizeSentence, normalizeToken, matchWords, tokenMatches } from "@/lib/practice/match";
+import { tokenizeSentence, normalizeToken, alignWords, tokenMatches } from "@/lib/practice/match";
 import type { WordTiming } from "@/lib/shadow/timing";
 import { buildSegmentWindows, type SegmentWindow } from "@/lib/practice/segment";
 
@@ -56,6 +56,9 @@ interface WordResult {
   correct: boolean;
   retryValue: string;
   hintCount: number;
+  /** Kết quả lần gõ đầu của câu — để thống kê lỗi nghe (dashboard /dictation). */
+  firstOk?: boolean;
+  firstGiven?: string;
 }
 
 type SentencePhase = "blank" | "feedback" | "done" | "revealed";
@@ -68,14 +71,30 @@ interface SentenceState {
 
 function buildWordResults(refContent: string, userInput: string): WordResult[] {
   const refWords = tokenizeSentence(refContent);
-  const flags = matchWords(refWords, userInput);
+  const aligned = alignWords(refWords, userInput);
   return refWords.map((ref, i) => ({
     ref,
     refNorm: normalizeToken(ref),
-    correct: flags[i],
-    retryValue: flags[i] ? ref : "",
+    correct: aligned[i].ok,
+    retryValue: aligned[i].ok ? ref : "",
     hintCount: 0,
+    firstOk: aligned[i].ok,
+    firstGiven: aligned[i].given,
   }));
+}
+
+/** Lỗi lần gõ đầu của cả bài; câu chưa gõ lần nào tính là bỏ trống. */
+function firstTryWordMistakes(sentences: { id: string; content: string }[], states: Record<string, SentenceState | undefined>) {
+  const out: { e: string; g: string }[] = [];
+  for (const s of sentences) {
+    const wr = states[s.id]?.wordResults ?? [];
+    if (wr.length && wr[0].firstOk !== undefined) {
+      for (const w of wr) if (!w.firstOk) out.push({ e: w.ref, g: w.firstGiven ?? "" });
+    } else {
+      for (const ref of tokenizeSentence(s.content)) out.push({ e: ref, g: "" });
+    }
+  }
+  return out;
 }
 
 function countCorrectWords(wordResults: WordResult[]): number {
@@ -291,7 +310,11 @@ export function Level3Practice({ lessonId, audioUrl, sentences, partNumber, corr
     const s = sentences.find((x) => x.id === sentenceId);
     const state = sentenceStates[sentenceId];
     if (!s || !state) return;
-    const results = buildWordResults(s.content, state.inputValue);
+    const fresh = buildWordResults(s.content, state.inputValue);
+    const prevRes = state.wordResults;
+    const results = prevRes.length === fresh.length && prevRes[0]?.firstOk !== undefined
+      ? fresh.map((w, i) => ({ ...w, firstOk: prevRes[i].firstOk, firstGiven: prevRes[i].firstGiven }))
+      : fresh;
     const allCorrect = results.every((w) => w.correct);
     setSentenceStates((prev) => ({
       ...prev,
@@ -387,10 +410,15 @@ export function Level3Practice({ lessonId, audioUrl, sentences, partNumber, corr
   function showAnswer(sentenceId: string) {
     const s = sentences.find((x) => x.id === sentenceId);
     if (!s) return;
-    const results = tokenizeSentence(s.content).map((ref) => ({
-      ref, refNorm: normalizeToken(ref), correct: false, retryValue: ref, hintCount: 0,
-    }));
-    setSentenceStates((prev) => ({ ...prev, [sentenceId]: { ...prev[sentenceId], phase: "revealed", wordResults: results } }));
+    setSentenceStates((prev) => {
+      const before = prev[sentenceId]?.wordResults ?? [];
+      const results: WordResult[] = tokenizeSentence(s.content).map((ref, i) => ({
+        ref, refNorm: normalizeToken(ref), correct: false, retryValue: ref, hintCount: 0,
+        // Giữ kết quả lần gõ đầu; xem đáp án khi chưa gõ = bỏ trống cả câu.
+        firstOk: before[i]?.firstOk ?? false, firstGiven: before[i]?.firstGiven ?? "",
+      }));
+      return { ...prev, [sentenceId]: { ...prev[sentenceId], phase: "revealed", wordResults: results } };
+    });
   }
 
   async function handleSubmit() {
@@ -417,6 +445,7 @@ export function Level3Practice({ lessonId, audioUrl, sentences, partNumber, corr
       status: score >= 70 ? "completed" : "in_progress",
       userAnswer: JSON.stringify(sentences.map((s) => ({ id: s.id, words: sentenceStates[s.id]?.wordResults?.map((w) => w.retryValue) ?? [] }))),
       timeSpentSeconds: getTimeSpent(sessionStart),
+      attempt: { total: totalWords, mistakes: firstTryWordMistakes(sentences, sentenceStates) },
     });
   }
 

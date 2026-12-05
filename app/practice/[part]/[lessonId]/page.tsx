@@ -21,10 +21,13 @@ const PART_INFO: Record<string, { label: string; partNumber: number }> = {
 
 export default async function PartLessonPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ part: string; lessonId: string }>;
+  searchParams: Promise<{ level?: string }>;
 }) {
   const { part, lessonId } = await params;
+  const { level: levelParam } = await searchParams;
   const info = PART_INFO[part];
   if (!info) notFound();
 
@@ -150,6 +153,7 @@ export default async function PartLessonPage({
           userId={user.id}
           progressByLevel={progressByLevel}
           nextLessonUrl={nextLessonUrl}
+          initialLevel={Number(levelParam) || 1}
           keyVocab={Array.isArray(lesson.keyVocabulary) ? (lesson.keyVocabulary as unknown as VocabItem[]) : null}
         />
       </main>
