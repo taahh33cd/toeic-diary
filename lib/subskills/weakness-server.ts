@@ -6,6 +6,21 @@ import { rankWeaknesses, type LrRun, type PracticeRun, type SwRun, type Weakness
 
 const DAY = 86_400_000;
 
+/** Số câu đầu–cuối của từng part trong đề full (đánh số 1–200). */
+const PART_RANGE: Record<PartNumber, [number, number]> = {
+  1: [1, 6], 2: [7, 31], 3: [32, 70], 4: [71, 100], 5: [101, 130], 6: [131, 146], 7: [147, 200],
+};
+/** Part trả lời dưới nửa số câu = nộp dở/bỏ trống, không phải yếu — bỏ qua. */
+const MIN_ANSWERED = 0.5;
+
+function answeredNumbers(answers: unknown): number[] {
+  if (!answers || typeof answers !== "object") return [];
+  return Object.entries(answers as Record<string, unknown>)
+    .filter(([, v]) => typeof v === "string" && v.trim() !== "")
+    .map(([k]) => Number(k))
+    .filter(Number.isFinite);
+}
+
 function toPart(v: unknown): PartNumber | null {
   const n = Number(v);
   return Number.isInteger(n) && n >= 1 && n <= 7 ? (n as PartNumber) : null;
@@ -17,12 +32,12 @@ export async function loadWeaknesses(userId: string, now = new Date()): Promise<
   const [fulls, practices, subs, attempts, ipa] = await Promise.all([
     prisma.fullTestAttempt.findMany({
       where: { userId, status: "done", completedAt: { gte: since } },
-      select: { partScores: true, total: true, completedAt: true },
+      select: { partScores: true, total: true, completedAt: true, answers: true },
       orderBy: { completedAt: "desc" },
     }),
     prisma.partPracticeAttempt.findMany({
       where: { userId, status: "done", completedAt: { gte: since } },
-      select: { part: true, correct: true, gradable: true, completedAt: true },
+      select: { part: true, correct: true, gradable: true, completedAt: true, answers: true },
     }),
     prisma.skillSubmission.findMany({
       where: { userId, status: "graded", updatedAt: { gte: since } },
@@ -41,17 +56,21 @@ export async function loadWeaknesses(userId: string, now = new Date()): Promise<
   const lr: LrRun[] = [];
   for (const f of fulls) {
     if (!f.completedAt || !Array.isArray(f.partScores)) continue;
+    const answered = answeredNumbers(f.answers);
     for (const ps of f.partScores as unknown[]) {
       const { part, correct, gradable } = (ps ?? {}) as Record<string, unknown>;
       const p = toPart(part);
-      if (p && typeof correct === "number" && typeof gradable === "number" && gradable > 0)
-        lr.push({ part: p, correct, gradable, at: f.completedAt });
+      if (!p || typeof correct !== "number" || typeof gradable !== "number" || gradable <= 0) continue;
+      const [lo, hi] = PART_RANGE[p];
+      if (answered.filter((n) => n >= lo && n <= hi).length < gradable * MIN_ANSWERED) continue;
+      lr.push({ part: p, correct, gradable, at: f.completedAt });
     }
   }
   for (const a of practices) {
     const p = toPart(a.part);
-    if (p && a.correct != null && a.gradable && a.completedAt)
-      lr.push({ part: p, correct: a.correct, gradable: a.gradable, at: a.completedAt });
+    if (!p || a.correct == null || !a.gradable || !a.completedAt) continue;
+    if (answeredNumbers(a.answers).length < a.gradable * MIN_ANSWERED) continue;
+    lr.push({ part: p, correct: a.correct, gradable: a.gradable, at: a.completedAt });
   }
 
   const sw: SwRun[] = [];
