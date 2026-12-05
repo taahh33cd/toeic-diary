@@ -52,8 +52,9 @@ function Bar({ bar, family }: { bar: WeaknessBar; family: SkillFamily }) {
 }
 
 function Row({ it, i, teacher }: { it: WeaknessItem; i: number; teacher?: boolean }) {
-  const tag = it.key.startsWith("sw:") ? it.bars[0]?.label : it.area;
-  const detail = it.bars.map((b) => `${b.label} ${b.detail}`).join(" · ");
+  // L&R: tên part đã nằm ở nhãn thanh; S&W: ghi rõ phần thi.
+  const tag = it.key.startsWith("sw:") ? it.bars[0]?.label : undefined;
+  const detail = it.bars.map((b) => (it.bars.length > 1 ? `${b.label}: ${b.detail}` : b.detail)).join(" · ");
   return (
     <li style={{ display: "flex", gap: "0.85rem", padding: "1rem 0", borderTop: i ? "1px solid var(--border)" : "none" }}>
       <span
@@ -77,7 +78,7 @@ function Row({ it, i, teacher }: { it: WeaknessItem; i: number; teacher?: boolea
           {it.bars.map((b) => <Bar key={b.label} bar={b} family={it.family} />)}
         </div>
         <span style={{ fontSize: FS.xs, color: "var(--text-muted)" }}>
-          {detail} gần đây
+          Gần đây đúng {detail}
           {it.improving && <span style={{ color: "var(--accent-green)", fontWeight: 600 }}> · đang tiến bộ, làm đề để xác nhận</span>}
         </span>
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center", marginTop: "0.1rem" }}>
