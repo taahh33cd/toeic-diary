@@ -23,7 +23,7 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 | Dịch Anh–Việt (11 nhóm) | Sửa 11 phản xạ dịch hỏng (bị động, tham chiếu, từ đa nghĩa…) | R6–7 | 300–800 | 5 | A |
 | Part 7 · dạng câu hỏi | Hiểu đề → chọn chiến lược đọc → tìm căn cứ | R7 | 450–990 | 6 | A (đã sửa vị trí đáp án) |
 | Đặt câu nhanh (Viết / Nói) | Từ đã biết → bật ra câu trong thời gian đếm ngược | S Q5–11, W Q1–7 | 300–750 | 7 | A |
-| Speaking P1 (5 kỹ năng × 20 bộ) | Phát âm, nối âm, trọng âm, ngữ điệu, ngắt nghỉ | S Q1–2 | 10–150 S | 8 | **C** (lặp + sai khoá, đã sửa phần sai khoá) |
+| Speaking P1 (5 kỹ năng, 37 bộ) | Phát âm, nối âm, trọng âm, ngữ điệu, ngắt nghỉ | S Q1–2 | 10–150 S | 8 | B (đã gom bộ lặp, sửa khoá ngắt nghỉ) |
 | Speaking P2 (miêu tả ảnh) | Bối cảnh, người, vật, vị trí, suy luận; mô tả theo bước; từ vựng ảnh | S Q3–4, W Q1–5 | 10–160 S | 9 | B |
 | Speaking P4 (bảng biểu) | Đọc bảng, nói số/giờ, đính chính, liệt kê | S Q8–10 | 100–200 S | 9 | A |
 | Writing P1 (5 tầng) | Thì/bị động, giới từ, câu mô tả ảnh | W Q1–5 | 0–150 W | 7, 9 | B |
@@ -51,15 +51,19 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 6. **Part 5**: viết thêm Quá khứ tiếp diễn, Quá khứ hoàn thành, Tương lai hoàn thành (6 level × 20 câu mỗi thì). Hub ghi đúng số thì có bài.
 7. **Part 2 Medium bài 4** (chờ sinh audio, xem mục 3.1): viết lại phương án nhiễu 130 câu theo kiểu ETS; sửa 3 câu Where Easy
    và bài Ghép Yes/No Medium.
+8. **Speaking P1 lặp câu**: 5 kỹ năng × 20 bộ lặp → 37 bộ không trùng câu, kể cả giữa các cấp độ
+   (Phát âm 13, Nối âm 5, Trọng âm 6, Ngữ điệu 7, Ngắt nghỉ 6). Tiến độ cũ (130 lượt làm) đã chuyển sang bộ mới chứa
+   nhiều câu của bộ cũ nhất, theo `scripts/subskills/sp1-progress-map.json`. Nối âm: bỏ phiên âm `(/…/)` chỉ có ở phương án
+   đúng (lộ đáp án), chuyển vào lời giải.
+9. **Ngắt nghỉ**: đổi sang dạng "chạm đánh dấu mọi chỗ ngắt" (chấm theo chỗ bắt buộc + chỗ "cũng được"). Đọc lại cả
+   433 câu, sửa khoá ngắt sai (tách động từ khỏi tân ngữ ở câu ngắn, ngắt thừa).
 
 ## 3. Còn tồn, cần anh/chị quyết
 
 | # | Vấn đề | Mức | Đề xuất |
 |---|---|---|---|
-| 1 | **Part 2 Medium, bài 4 "Nghe và chọn" có nhiều đáp án đúng.** Ví dụ "Should we discuss the budget today or wait for the full report?" — cả 4 phương án đều trả lời được. Hỏng gần hết: Yes/No, câu hỏi đuôi, câu hỏi lựa chọn, When, Why; hỏng một phần: Where (#3,4,5,10,12), Which (#3,4,6,7,10,11,13), What (#2,7,9,11), How (#4,6,12), Who (#2). Khoảng 100/140 câu. Bộ Hard cùng dạng thì chuẩn ETS (phương án nhiễu lặp từ, sai loại câu hỏi). Bài Ghép Yes/No Medium #0 cũng có 2 đáp án đúng. | Cao | Viết lại phương án nhiễu theo kiểu bộ Hard, rồi sinh lại audio (`node scripts/subskills/build-part2-audio.mjs`, cần `AZURE_SPEECH_KEY`). Máy này không có khoá nên chưa sửa: sửa chữ mà không sinh lại audio thì audio sẽ đọc phương án cũ. |
-| 2 | **Speaking P1 lặp 68%.** Mỗi kỹ năng có 20 bộ × 75 câu, nhưng chỉ ~430–1.030 câu khác nhau. Bộ 6–20 phần lớn là xáo lại bộ trước. | Cao | Gom còn 5–7 bộ thật sự khác nhau; hoặc sinh thêm câu mới. Đổi số bộ thì ảnh hưởng tiến độ đã lưu theo số thứ tự bộ, nên phải chuyển tiến độ cũ sang. |
+| 1 | **Part 2 Medium, bài 4 "Nghe và chọn" có nhiều đáp án đúng.** Ví dụ "Should we discuss the budget today or wait for the full report?" — cả 4 phương án đều trả lời được. Hỏng gần hết: Yes/No, câu hỏi đuôi, câu hỏi lựa chọn, When, Why; hỏng một phần: Where (#3,4,5,10,12), Which (#3,4,6,7,10,11,13), What (#2,7,9,11), How (#4,6,12), Who (#2). Khoảng 100/140 câu. Bộ Hard cùng dạng thì chuẩn ETS (phương án nhiễu lặp từ, sai loại câu hỏi). Bài Ghép Yes/No Medium #0 cũng có 2 đáp án đúng. | Cao | **Đã viết lại chữ** trên nhánh `claude/zen-cannon-zktf1p` (mục 2.7). Còn: chạy `node scripts/subskills/build-part2-audio.mjs` (cần `AZURE_SPEECH_KEY`), commit `part2-audio.json`, rồi mới đưa lên main — chưa có audio mới thì audio sẽ đọc phương án cũ. |
 | 3 | **"Đáp án đúng là phương án dài nhất"**: Writing P3 75%, Speaking P1 64%, Writing P2 63%, Speaking P2 58% (ngẫu nhiên chỉ ~25%). Đây là mẹo đoán được. | Trung bình | Khi viết thêm câu, cho phương án nhiễu dài tương đương. Audit đã in tỉ lệ này cho từng khu để theo dõi. |
-| 4 | Ngắt nghỉ dạng "chọn 1 dấu /": một số bộ có thêm một chỗ ngắt cũng hợp lý (giữa chủ ngữ và vị ngữ). | Trung bình | Đổi sang dạng "đánh dấu mọi chỗ ngắt" (Chunking đã có sẵn kiểu này). |
 | 7 | Dải điểm khai ở hai nơi lệch nhau (Part 3 L5: dữ liệu ghi "900+", catalog ghi 600–990). Catalog lộ trình chưa có Đặt câu nhanh, Part 7 dạng câu hỏi, Chunking nhánh Nói, và các subskill Speaking/Writing. | Trung bình | Phase 2: registry là nguồn duy nhất cho cả hub, dashboard và lộ trình. |
 | 8 | Writing P1: lời giải chỉ chép lại đáp án + bản dịch, không giải thích vì sao phương án khác sai. | Thấp | Bổ sung dần. |
 
