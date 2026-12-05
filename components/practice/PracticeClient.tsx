@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AudioPlayer } from "./AudioPlayer";
 import { Level1Practice } from "./Level1Practice";
 import { Level2Practice } from "./Level2Practice";
@@ -100,6 +100,16 @@ export function PracticeClient({ lesson, userId, progressByLevel, nextLessonUrl,
   );
   const [sessionScores, setSessionScores] = useState<Record<number, number>>({});
   const { startSession, startTime } = usePracticeStore();
+
+  // Level mở sẵn (L1 hoặc ?level=) cũng phải bấm giờ — trước đây chỉ bấm khi chọn level
+  // nên gần như mọi lượt L1 lưu 0 giây. Bắt đầu sau phần khởi động từ vựng.
+  const needsWarmup = !!keyVocab && keyVocab.length > 0;
+  const timerStarted = useRef(false);
+  useEffect(() => {
+    if (timerStarted.current || (needsWarmup && !warmupDone)) return;
+    timerStarted.current = true;
+    startSession(lesson.id, activeLevel);
+  }, [needsWarmup, warmupDone, startSession, lesson.id, activeLevel]);
 
   function handleSelectLevel(level: ActiveLevel) {
     setActiveLevel(level);
