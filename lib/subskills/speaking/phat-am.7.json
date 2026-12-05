@@ -3,189 +3,174 @@
   "skill": {
     "id": "skill_1",
     "name": "Kỹ năng Phát âm nền tảng (Pronunciation)",
-    "description": "75 bài tập tập trung vào phát âm chuẩn xác, trọng âm từ và bật âm đuôi (Ending sounds), trộn lẫn dạng Trắc nghiệm (4 lựa chọn) và Tự luận gõ phím."
+    "description": "73 bài tập tập trung vào phát âm chuẩn xác, trọng âm từ và bật âm đuôi (Ending sounds), trộn lẫn dạng Trắc nghiệm (4 lựa chọn) và Tự luận gõ phím."
   },
   "levels": [
     {
       "level": "Easy",
       "exercises": [
         {
-          "id": "s1_t7_e1",
+          "id": "phat-am-7-e01",
+          "type": "essay_typing",
+          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
+          "content": "contrast (động từ)",
+          "tts_text": "contrast",
+          "options": [],
+          "correct_answers": [
+            "con-TRAST",
+            "conTRAST"
+          ],
+          "explanation": "Động từ 2 âm tiết → nhấn âm 2."
+        },
+        {
+          "id": "phat-am-7-e02",
           "type": "multiple_choice",
           "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
-          "tts_text": "hat",
+          "tts_text": "this",
           "options": [
             {
               "id": "A",
-              "text": "/het/"
+              "text": "/θɪs/"
             },
             {
               "id": "B",
-              "text": "/hɑːt/"
+              "text": "/ðɪs/"
             },
             {
               "id": "C",
-              "text": "/hæt/"
+              "text": "/dɪs/"
             },
             {
               "id": "D",
-              "text": "/hʌt/"
+              "text": "/zɪs/"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "'th' trong 'this' là âm hữu thanh /ð/."
+        },
+        {
+          "id": "phat-am-7-e03",
+          "type": "multiple_choice",
+          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
+          "tts_text": "very",
+          "options": [
+            {
+              "id": "A",
+              "text": "/ˈferi/"
+            },
+            {
+              "id": "B",
+              "text": "/ˈveri/"
+            },
+            {
+              "id": "C",
+              "text": "/ˈweri/"
+            },
+            {
+              "id": "D",
+              "text": "/ˈberi/"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "'very' có âm /v/ (răng chạm môi)."
+        },
+        {
+          "id": "phat-am-7-e04",
+          "type": "multiple_choice",
+          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
+          "tts_text": "live",
+          "options": [
+            {
+              "id": "A",
+              "text": "/lɪf/"
+            },
+            {
+              "id": "B",
+              "text": "/lɪv/"
+            },
+            {
+              "id": "C",
+              "text": "/laɪv/"
+            },
+            {
+              "id": "D",
+              "text": "/liːv/"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Động từ 'live' (sống) là /lɪv/."
+        },
+        {
+          "id": "phat-am-7-e05",
+          "type": "multiple_choice",
+          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
+          "tts_text": "leave",
+          "options": [
+            {
+              "id": "A",
+              "text": "/leɪv/"
+            },
+            {
+              "id": "B",
+              "text": "/liːv/"
+            },
+            {
+              "id": "C",
+              "text": "/liːf/"
+            },
+            {
+              "id": "D",
+              "text": "/lɪv/"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "'leave' là âm i dài /iː/ + /v/."
+        },
+        {
+          "id": "phat-am-7-e06",
+          "type": "multiple_choice",
+          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
+          "tts_text": "full",
+          "options": [
+            {
+              "id": "A",
+              "text": "/fuːl/"
+            },
+            {
+              "id": "B",
+              "text": "/fɔːl/"
+            },
+            {
+              "id": "C",
+              "text": "/fʊl/"
+            },
+            {
+              "id": "D",
+              "text": "/faʊl/"
             }
           ],
           "correct_answers": [
             "C"
           ],
-          "explanation": "'hat' có âm /æ/. Phân biệt 'hot' /hɒt/."
+          "explanation": "'full' có âm u ngắn /ʊ/. Phân biệt 'fool' /fuːl/."
         },
         {
-          "id": "s1_t7_e2",
+          "id": "phat-am-7-e07",
           "type": "multiple_choice",
-          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
-          "tts_text": "glass",
+          "instruction": "Âm 'th' trong từ 'author' được phát âm là gì?",
+          "tts_text": "author",
           "options": [
             {
               "id": "A",
-              "text": "/ɡlæz/"
-            },
-            {
-              "id": "B",
-              "text": "/ɡles/"
-            },
-            {
-              "id": "C",
-              "text": "/ɡlæs/"
-            },
-            {
-              "id": "D",
-              "text": "/ɡlaːs/"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "'glass' (AmE) có âm /æ/ + /s/."
-        },
-        {
-          "id": "s1_t7_e3",
-          "type": "multiple_choice",
-          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
-          "tts_text": "watch",
-          "options": [
-            {
-              "id": "A",
-              "text": "/wætʃ/"
-            },
-            {
-              "id": "B",
-              "text": "/wɒʃ/"
-            },
-            {
-              "id": "C",
-              "text": "/wɔːtʃ/"
-            },
-            {
-              "id": "D",
-              "text": "/wɒtʃ/"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "'watch' có âm /ɒ/ + /tʃ/."
-        },
-        {
-          "id": "s1_t7_e4",
-          "type": "multiple_choice",
-          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
-          "tts_text": "clock",
-          "options": [
-            {
-              "id": "A",
-              "text": "/klɔːk/"
-            },
-            {
-              "id": "B",
-              "text": "/klʌk/"
-            },
-            {
-              "id": "C",
-              "text": "/klɒk/"
-            },
-            {
-              "id": "D",
-              "text": "/klɒg/"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "'clock' có âm /ɒ/ + /k/."
-        },
-        {
-          "id": "s1_t7_e5",
-          "type": "multiple_choice",
-          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
-          "tts_text": "boat",
-          "options": [
-            {
-              "id": "A",
-              "text": "/boʊt/"
-            },
-            {
-              "id": "B",
-              "text": "/bɔːt/"
-            },
-            {
-              "id": "C",
-              "text": "/bʌt/"
-            },
-            {
-              "id": "D",
-              "text": "/bɒt/"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "'boat' có âm đôi /oʊ/ + /t/."
-        },
-        {
-          "id": "s1_t7_e6",
-          "type": "multiple_choice",
-          "instruction": "Âm 'th' trong từ 'healthy' được phát âm là gì?",
-          "tts_text": "healthy",
-          "options": [
-            {
-              "id": "A",
-              "text": "/θ/ (vô thanh)"
-            },
-            {
-              "id": "B",
-              "text": "/t/"
-            },
-            {
-              "id": "C",
-              "text": "/d/"
-            },
-            {
-              "id": "D",
               "text": "/ð/ (hữu thanh)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "'th' trong 'healthy' là âm vô thanh /θ/."
-        },
-        {
-          "id": "s1_t7_e7",
-          "type": "multiple_choice",
-          "instruction": "Âm 'th' trong từ 'nothing' được phát âm là gì?",
-          "tts_text": "nothing",
-          "options": [
-            {
-              "id": "A",
-              "text": "/t/"
             },
             {
               "id": "B",
@@ -193,7 +178,7 @@
             },
             {
               "id": "C",
-              "text": "/ð/ (hữu thanh)"
+              "text": "/t/"
             },
             {
               "id": "D",
@@ -203,17 +188,101 @@
           "correct_answers": [
             "B"
           ],
-          "explanation": "'th' trong 'nothing' là âm vô thanh /θ/."
+          "explanation": "'th' trong 'author' là âm vô thanh /θ/."
         },
         {
-          "id": "s1_t7_e8",
+          "id": "phat-am-7-e08",
           "type": "multiple_choice",
-          "instruction": "Từ 'meet' kết thúc bằng âm gì?",
-          "tts_text": "meet",
+          "instruction": "Âm 'th' trong từ 'thirsty' được phát âm là gì?",
+          "tts_text": "thirsty",
           "options": [
             {
               "id": "A",
+              "text": "/θ/ (vô thanh)"
+            },
+            {
+              "id": "B",
+              "text": "/t/"
+            },
+            {
+              "id": "C",
+              "text": "/d/"
+            },
+            {
+              "id": "D",
+              "text": "/ð/ (hữu thanh)"
+            }
+          ],
+          "correct_answers": [
+            "A"
+          ],
+          "explanation": "'th' trong 'thirsty' là âm vô thanh /θ/."
+        },
+        {
+          "id": "phat-am-7-e09",
+          "type": "multiple_choice",
+          "instruction": "Từ 'stop' kết thúc bằng âm gì?",
+          "tts_text": "stop",
+          "options": [
+            {
+              "id": "A",
+              "text": "/p/"
+            },
+            {
+              "id": "B",
+              "text": "/t/"
+            },
+            {
+              "id": "C",
+              "text": "/v/"
+            },
+            {
+              "id": "D",
               "text": "/f/"
+            }
+          ],
+          "correct_answers": [
+            "A"
+          ],
+          "explanation": "'stop' kết thúc bằng âm /p/."
+        },
+        {
+          "id": "phat-am-7-e10",
+          "type": "multiple_choice",
+          "instruction": "Từ 'top' kết thúc bằng âm gì?",
+          "tts_text": "top",
+          "options": [
+            {
+              "id": "A",
+              "text": "/k/"
+            },
+            {
+              "id": "B",
+              "text": "/tʃ/"
+            },
+            {
+              "id": "C",
+              "text": "/b/"
+            },
+            {
+              "id": "D",
+              "text": "/p/"
+            }
+          ],
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "'top' kết thúc bằng âm /p/."
+        },
+        {
+          "id": "phat-am-7-e11",
+          "type": "multiple_choice",
+          "instruction": "Từ 'map' kết thúc bằng âm gì?",
+          "tts_text": "map",
+          "options": [
+            {
+              "id": "A",
+              "text": "/d/"
             },
             {
               "id": "B",
@@ -221,280 +290,408 @@
             },
             {
               "id": "C",
-              "text": "/t/"
+              "text": "/p/"
             },
             {
               "id": "D",
-              "text": "/r/"
+              "text": "/m/"
             }
           ],
           "correct_answers": [
             "C"
           ],
-          "explanation": "'meet' kết thúc bằng âm /t/."
+          "explanation": "'map' kết thúc bằng âm /p/."
         },
         {
-          "id": "s1_t7_e9",
+          "id": "phat-am-7-e12",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "give",
+          "tts_text": "give",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'give' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e13",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "move",
+          "tts_text": "move",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'move' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e14",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "have",
+          "tts_text": "have",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'have' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e15",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "save",
+          "tts_text": "save",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'save' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e16",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "five",
+          "tts_text": "five",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'five' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e17",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "drive",
+          "tts_text": "drive",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'drive' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e18",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "leave",
+          "tts_text": "leave",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'leave' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e19",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "believe",
+          "tts_text": "believe",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'believe' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e20",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "arrive",
+          "tts_text": "arrive",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'arrive' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e21",
+          "type": "essay_typing",
+          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
+          "content": "improve",
+          "tts_text": "improve",
+          "options": [],
+          "correct_answers": [
+            "v",
+            "V"
+          ],
+          "explanation": "'improve' kết thúc bằng âm /v/."
+        },
+        {
+          "id": "phat-am-7-e22",
+          "type": "essay_typing",
+          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
+          "content": "increase (động từ)",
+          "tts_text": "increase",
+          "options": [],
+          "correct_answers": [
+            "in-CREASE",
+            "inCREASE"
+          ],
+          "explanation": "Động từ 2 âm tiết → nhấn âm 2."
+        },
+        {
+          "id": "phat-am-7-e23",
+          "type": "essay_typing",
+          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
+          "content": "decrease (động từ)",
+          "tts_text": "decrease",
+          "options": [],
+          "correct_answers": [
+            "de-CREASE",
+            "deCREASE"
+          ],
+          "explanation": "Động từ 2 âm tiết → nhấn âm 2."
+        },
+        {
+          "id": "phat-am-7-e24",
+          "type": "essay_typing",
+          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
+          "content": "insult (danh từ)",
+          "tts_text": "insult",
+          "options": [],
+          "correct_answers": [
+            "IN-sult",
+            "INsult"
+          ],
+          "explanation": "Danh từ 2 âm tiết → nhấn âm 1."
+        },
+        {
+          "id": "phat-am-7-e25",
+          "type": "essay_typing",
+          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
+          "content": "progress (danh từ)",
+          "tts_text": "progress",
+          "options": [],
+          "correct_answers": [
+            "PRO-gress",
+            "PROgress"
+          ],
+          "explanation": "Danh từ 2 âm tiết → nhấn âm 1."
+        },
+        {
+          "id": "phat-am-7-e26",
+          "type": "essay_typing",
+          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
+          "content": "protest (danh từ)",
+          "tts_text": "protest",
+          "options": [],
+          "correct_answers": [
+            "PRO-test",
+            "PROtest"
+          ],
+          "explanation": "Danh từ 2 âm tiết → nhấn âm 1."
+        },
+        {
+          "id": "phat-am-7-e27",
           "type": "multiple_choice",
-          "instruction": "Từ 'boat' kết thúc bằng âm gì?",
-          "tts_text": "boat",
+          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
+          "tts_text": "fool",
           "options": [
             {
               "id": "A",
-              "text": "/t/"
+              "text": "/fuːl/"
             },
             {
               "id": "B",
-              "text": "/n/"
+              "text": "/fɔːl/"
             },
             {
               "id": "C",
-              "text": "/θ/"
+              "text": "/foʊl/"
             },
             {
               "id": "D",
-              "text": "/r/"
+              "text": "/fʊl/"
             }
           ],
           "correct_answers": [
             "A"
           ],
-          "explanation": "'boat' kết thúc bằng âm /t/."
+          "explanation": "'fool' có âm u dài /uː/."
         },
         {
-          "id": "s1_t7_e10",
+          "id": "phat-am-7-e28",
           "type": "multiple_choice",
-          "instruction": "Từ 'report' kết thúc bằng âm gì?",
-          "tts_text": "report",
+          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
+          "tts_text": "bad",
           "options": [
             {
               "id": "A",
-              "text": "/m/"
+              "text": "/bɜːd/"
             },
             {
               "id": "B",
-              "text": "/t/"
+              "text": "/bæt/"
             },
             {
               "id": "C",
-              "text": "/k/"
+              "text": "/bæd/"
             },
             {
               "id": "D",
-              "text": "/v/"
+              "text": "/bed/"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "'bad' có âm /æ/. Phân biệt 'bed' /bed/."
+        },
+        {
+          "id": "phat-am-7-e29",
+          "type": "multiple_choice",
+          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
+          "tts_text": "bed",
+          "options": [
+            {
+              "id": "A",
+              "text": "/bɜːd/"
+            },
+            {
+              "id": "B",
+              "text": "/bæd/"
+            },
+            {
+              "id": "C",
+              "text": "/bɪd/"
+            },
+            {
+              "id": "D",
+              "text": "/bed/"
+            }
+          ],
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "'bed' có âm /e/."
+        },
+        {
+          "id": "phat-am-7-e30",
+          "type": "multiple_choice",
+          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
+          "tts_text": "cat",
+          "options": [
+            {
+              "id": "A",
+              "text": "/keɪt/"
+            },
+            {
+              "id": "B",
+              "text": "/kæt/"
+            },
+            {
+              "id": "C",
+              "text": "/kʌt/"
+            },
+            {
+              "id": "D",
+              "text": "/ket/"
             }
           ],
           "correct_answers": [
             "B"
           ],
-          "explanation": "'report' kết thúc bằng âm /t/."
+          "explanation": "'cat' có âm /æ/. Phân biệt 'cut' /kʌt/."
         },
         {
-          "id": "s1_t7_e11",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "message",
-          "tts_text": "message",
-          "options": [],
-          "correct_answers": [
-            "j",
-            "ge",
-            "J",
-            "GE"
+          "id": "phat-am-7-e31",
+          "type": "multiple_choice",
+          "instruction": "Chọn phiên âm chuẩn xác nhất cho từ sau.",
+          "tts_text": "cut",
+          "options": [
+            {
+              "id": "A",
+              "text": "/kʊt/"
+            },
+            {
+              "id": "B",
+              "text": "/kɒt/"
+            },
+            {
+              "id": "C",
+              "text": "/kæt/"
+            },
+            {
+              "id": "D",
+              "text": "/kʌt/"
+            }
           ],
-          "explanation": "'message' kết thúc bằng âm /dʒ/."
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "'cut' có âm /ʌ/."
         },
         {
-          "id": "s1_t7_e12",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "orange",
-          "tts_text": "orange",
-          "options": [],
-          "correct_answers": [
-            "j",
-            "ge",
-            "J",
-            "GE"
+          "id": "phat-am-7-e32",
+          "type": "multiple_choice",
+          "instruction": "Âm 'th' trong từ 'this' được phát âm là gì?",
+          "tts_text": "this",
+          "options": [
+            {
+              "id": "A",
+              "text": "/t/"
+            },
+            {
+              "id": "B",
+              "text": "/d/"
+            },
+            {
+              "id": "C",
+              "text": "/ð/ (hữu thanh)"
+            },
+            {
+              "id": "D",
+              "text": "/θ/ (vô thanh)"
+            }
           ],
-          "explanation": "'orange' kết thúc bằng âm /dʒ/."
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "'th' trong 'this' là âm hữu thanh /ð/."
         },
         {
-          "id": "s1_t7_e13",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "edge",
-          "tts_text": "edge",
-          "options": [],
-          "correct_answers": [
-            "j",
-            "ge",
-            "J",
-            "GE"
+          "id": "phat-am-7-e33",
+          "type": "multiple_choice",
+          "instruction": "Âm 'th' trong từ 'that' được phát âm là gì?",
+          "tts_text": "that",
+          "options": [
+            {
+              "id": "A",
+              "text": "/t/"
+            },
+            {
+              "id": "B",
+              "text": "/d/"
+            },
+            {
+              "id": "C",
+              "text": "/θ/ (vô thanh)"
+            },
+            {
+              "id": "D",
+              "text": "/ð/ (hữu thanh)"
+            }
           ],
-          "explanation": "'edge' kết thúc bằng âm /dʒ/."
-        },
-        {
-          "id": "s1_t7_e14",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "judge",
-          "tts_text": "judge",
-          "options": [],
           "correct_answers": [
-            "j",
-            "ge",
-            "J",
-            "GE"
+            "D"
           ],
-          "explanation": "'judge' kết thúc bằng âm /dʒ/."
-        },
-        {
-          "id": "s1_t7_e15",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "stage",
-          "tts_text": "stage",
-          "options": [],
-          "correct_answers": [
-            "j",
-            "ge",
-            "J",
-            "GE"
-          ],
-          "explanation": "'stage' kết thúc bằng âm /dʒ/."
-        },
-        {
-          "id": "s1_t7_e16",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "manage",
-          "tts_text": "manage",
-          "options": [],
-          "correct_answers": [
-            "j",
-            "ge",
-            "J",
-            "GE"
-          ],
-          "explanation": "'manage' kết thúc bằng âm /dʒ/."
-        },
-        {
-          "id": "s1_t7_e17",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "leaf",
-          "tts_text": "leaf",
-          "options": [],
-          "correct_answers": [
-            "f",
-            "F"
-          ],
-          "explanation": "'leaf' kết thúc bằng âm /f/."
-        },
-        {
-          "id": "s1_t7_e18",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "half",
-          "tts_text": "half",
-          "options": [],
-          "correct_answers": [
-            "f",
-            "F"
-          ],
-          "explanation": "'half' kết thúc bằng âm /f/."
-        },
-        {
-          "id": "s1_t7_e19",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "safe",
-          "tts_text": "safe",
-          "options": [],
-          "correct_answers": [
-            "f",
-            "F"
-          ],
-          "explanation": "'safe' kết thúc bằng âm /f/."
-        },
-        {
-          "id": "s1_t7_e20",
-          "type": "essay_typing",
-          "instruction": "Gõ lại ÂM ĐUÔI (Ending sound) của từ sau bằng chữ cái tiếng Anh (VD: k, t, sh).",
-          "content": "knife",
-          "tts_text": "knife",
-          "options": [],
-          "correct_answers": [
-            "f",
-            "F"
-          ],
-          "explanation": "'knife' kết thúc bằng âm /f/."
-        },
-        {
-          "id": "s1_t7_e21",
-          "type": "essay_typing",
-          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
-          "content": "import (danh từ)",
-          "tts_text": "import",
-          "options": [],
-          "correct_answers": [
-            "IM-port",
-            "IMport"
-          ],
-          "explanation": "Danh từ 2 âm tiết → nhấn âm 1."
-        },
-        {
-          "id": "s1_t7_e22",
-          "type": "essay_typing",
-          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
-          "content": "export (danh từ)",
-          "tts_text": "export",
-          "options": [],
-          "correct_answers": [
-            "EX-port",
-            "EXport"
-          ],
-          "explanation": "Danh từ 2 âm tiết → nhấn âm 1."
-        },
-        {
-          "id": "s1_t7_e23",
-          "type": "essay_typing",
-          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
-          "content": "object (động từ)",
-          "tts_text": "object",
-          "options": [],
-          "correct_answers": [
-            "ob-JECT",
-            "obJECT"
-          ],
-          "explanation": "Động từ 2 âm tiết → nhấn âm 2."
-        },
-        {
-          "id": "s1_t7_e24",
-          "type": "essay_typing",
-          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
-          "content": "subject (danh từ)",
-          "tts_text": "subject",
-          "options": [],
-          "correct_answers": [
-            "SUB-ject",
-            "SUBject"
-          ],
-          "explanation": "Danh từ 2 âm tiết → nhấn âm 1."
-        },
-        {
-          "id": "s1_t7_e25",
-          "type": "essay_typing",
-          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: RE-cord).",
-          "content": "project (động từ)",
-          "tts_text": "project",
-          "options": [],
-          "correct_answers": [
-            "pro-JECT",
-            "proJECT"
-          ],
-          "explanation": "Động từ 2 âm tiết → nhấn âm 2."
+          "explanation": "'th' trong 'that' là âm hữu thanh /ð/."
         }
       ]
     },
@@ -502,7 +699,7 @@
       "level": "Medium",
       "exercises": [
         {
-          "id": "s1_t7_m1",
+          "id": "phat-am-7-m01",
           "type": "multiple_choice",
           "instruction": "Từ 'cups' phát âm đuôi '-s/-es' như thế nào?",
           "tts_text": "cups",
@@ -530,7 +727,7 @@
           "explanation": "Đuôi '-s' của 'cups' đọc là /s/."
         },
         {
-          "id": "s1_t7_m2",
+          "id": "phat-am-7-m02",
           "type": "multiple_choice",
           "instruction": "Từ 'laughs' phát âm đuôi '-s/-es' như thế nào?",
           "tts_text": "laughs",
@@ -558,7 +755,7 @@
           "explanation": "Đuôi '-s' của 'laughs' đọc là /s/."
         },
         {
-          "id": "s1_t7_m3",
+          "id": "phat-am-7-m03",
           "type": "multiple_choice",
           "instruction": "Từ 'rocks' phát âm đuôi '-s/-es' như thế nào?",
           "tts_text": "rocks",
@@ -586,7 +783,7 @@
           "explanation": "Đuôi '-s' của 'rocks' đọc là /s/."
         },
         {
-          "id": "s1_t7_m4",
+          "id": "phat-am-7-m04",
           "type": "multiple_choice",
           "instruction": "Từ 'stops' phát âm đuôi '-s/-es' như thế nào?",
           "tts_text": "stops",
@@ -614,7 +811,7 @@
           "explanation": "Đuôi '-s' của 'stops' đọc là /s/."
         },
         {
-          "id": "s1_t7_m5",
+          "id": "phat-am-7-m05",
           "type": "multiple_choice",
           "instruction": "Từ 'hits' phát âm đuôi '-s/-es' như thế nào?",
           "tts_text": "hits",
@@ -642,7 +839,7 @@
           "explanation": "Đuôi '-s' của 'hits' đọc là /s/."
         },
         {
-          "id": "s1_t7_m6",
+          "id": "phat-am-7-m06",
           "type": "multiple_choice",
           "instruction": "Từ 'shops' phát âm đuôi '-s/-es' như thế nào?",
           "tts_text": "shops",
@@ -670,7 +867,7 @@
           "explanation": "Đuôi '-s' của 'shops' đọc là /s/."
         },
         {
-          "id": "s1_t7_m7",
+          "id": "phat-am-7-m07",
           "type": "multiple_choice",
           "instruction": "Từ 'counted' phát âm đuôi '-ed' như thế nào?",
           "tts_text": "counted",
@@ -698,7 +895,7 @@
           "explanation": "Đuôi '-ed' của 'counted' đọc là /ɪd/."
         },
         {
-          "id": "s1_t7_m8",
+          "id": "phat-am-7-m08",
           "type": "multiple_choice",
           "instruction": "Từ 'created' phát âm đuôi '-ed' như thế nào?",
           "tts_text": "created",
@@ -726,35 +923,7 @@
           "explanation": "Đuôi '-ed' của 'created' đọc là /ɪd/."
         },
         {
-          "id": "s1_t7_m9",
-          "type": "multiple_choice",
-          "instruction": "Từ 'worked' phát âm đuôi '-ed' như thế nào?",
-          "tts_text": "worked",
-          "options": [
-            {
-              "id": "A",
-              "text": "/ɪd/"
-            },
-            {
-              "id": "B",
-              "text": "/ed/"
-            },
-            {
-              "id": "C",
-              "text": "/t/"
-            },
-            {
-              "id": "D",
-              "text": "/d/"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Đuôi '-ed' của 'worked' đọc là /t/."
-        },
-        {
-          "id": "s1_t7_m10",
+          "id": "phat-am-7-m09",
           "type": "multiple_choice",
           "instruction": "Từ 'helped' phát âm đuôi '-ed' như thế nào?",
           "tts_text": "helped",
@@ -782,7 +951,7 @@
           "explanation": "Đuôi '-ed' của 'helped' đọc là /t/."
         },
         {
-          "id": "s1_t7_m11",
+          "id": "phat-am-7-m10",
           "type": "multiple_choice",
           "instruction": "Từ 'watched' phát âm đuôi '-ed' như thế nào?",
           "tts_text": "watched",
@@ -810,7 +979,7 @@
           "explanation": "Đuôi '-ed' của 'watched' đọc là /t/."
         },
         {
-          "id": "s1_t7_m12",
+          "id": "phat-am-7-m11",
           "type": "multiple_choice",
           "instruction": "Từ 'washed' phát âm đuôi '-ed' như thế nào?",
           "tts_text": "washed",
@@ -838,7 +1007,7 @@
           "explanation": "Đuôi '-ed' của 'washed' đọc là /t/."
         },
         {
-          "id": "s1_t7_m13",
+          "id": "phat-am-7-m12",
           "type": "multiple_choice",
           "instruction": "Trọng âm của từ 'development' rơi vào âm tiết thứ mấy?",
           "tts_text": "development",
@@ -866,7 +1035,7 @@
           "explanation": "de-VEL-op-ment — trọng âm âm tiết 2."
         },
         {
-          "id": "s1_t7_m14",
+          "id": "phat-am-7-m13",
           "type": "multiple_choice",
           "instruction": "Trọng âm của từ 'environment' rơi vào âm tiết thứ mấy?",
           "tts_text": "environment",
@@ -894,7 +1063,7 @@
           "explanation": "en-VI-ron-ment — trọng âm âm tiết 2."
         },
         {
-          "id": "s1_t7_m15",
+          "id": "phat-am-7-m14",
           "type": "multiple_choice",
           "instruction": "Trọng âm của từ 'communicate' rơi vào âm tiết thứ mấy?",
           "tts_text": "communicate",
@@ -922,7 +1091,7 @@
           "explanation": "com-MU-ni-cate — trọng âm âm tiết 2."
         },
         {
-          "id": "s1_t7_m16",
+          "id": "phat-am-7-m15",
           "type": "multiple_choice",
           "instruction": "Trọng âm của từ 'responsible' rơi vào âm tiết thứ mấy?",
           "tts_text": "responsible",
@@ -950,7 +1119,7 @@
           "explanation": "re-SPON-si-ble — trọng âm âm tiết 2."
         },
         {
-          "id": "s1_t7_m17",
+          "id": "phat-am-7-m16",
           "type": "essay_typing",
           "instruction": "Gõ lại âm đuôi '-s' của từ sau (s, z, hay iz).",
           "content": "buses",
@@ -964,7 +1133,7 @@
           "explanation": "Đuôi đọc là /ɪz/."
         },
         {
-          "id": "s1_t7_m18",
+          "id": "phat-am-7-m17",
           "type": "essay_typing",
           "instruction": "Gõ lại âm đuôi '-s' của từ sau (s, z, hay iz).",
           "content": "wishes",
@@ -978,7 +1147,7 @@
           "explanation": "Đuôi đọc là /ɪz/."
         },
         {
-          "id": "s1_t7_m19",
+          "id": "phat-am-7-m18",
           "type": "essay_typing",
           "instruction": "Gõ lại âm đuôi '-s' của từ sau (s, z, hay iz).",
           "content": "pages",
@@ -992,7 +1161,7 @@
           "explanation": "Đuôi đọc là /ɪz/."
         },
         {
-          "id": "s1_t7_m20",
+          "id": "phat-am-7-m19",
           "type": "essay_typing",
           "instruction": "Gõ lại âm đuôi '-ed' của từ sau (t, d, hay id).",
           "content": "lived",
@@ -1005,7 +1174,7 @@
           "explanation": "Đuôi đọc là /d/."
         },
         {
-          "id": "s1_t7_m21",
+          "id": "phat-am-7-m20",
           "type": "essay_typing",
           "instruction": "Gõ lại âm đuôi '-ed' của từ sau (t, d, hay id).",
           "content": "used",
@@ -1018,7 +1187,7 @@
           "explanation": "Đuôi đọc là /d/."
         },
         {
-          "id": "s1_t7_m22",
+          "id": "phat-am-7-m21",
           "type": "essay_typing",
           "instruction": "Gõ lại âm đuôi '-ed' của từ sau (t, d, hay id).",
           "content": "wanted",
@@ -1032,7 +1201,7 @@
           "explanation": "Đuôi đọc là /ɪd/."
         },
         {
-          "id": "s1_t7_m23",
+          "id": "phat-am-7-m22",
           "type": "essay_typing",
           "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: im-POR-tant).",
           "content": "community",
@@ -1045,7 +1214,7 @@
           "explanation": "Trọng âm âm tiết 2."
         },
         {
-          "id": "s1_t7_m24",
+          "id": "phat-am-7-m23",
           "type": "essay_typing",
           "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: im-POR-tant).",
           "content": "majority",
@@ -1058,7 +1227,7 @@
           "explanation": "Trọng âm âm tiết 2."
         },
         {
-          "id": "s1_t7_m25",
+          "id": "phat-am-7-m24",
           "type": "essay_typing",
           "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm (VD: im-POR-tant).",
           "content": "political",
@@ -1069,6 +1238,34 @@
             "poLITical"
           ],
           "explanation": "Trọng âm âm tiết 2."
+        },
+        {
+          "id": "phat-am-7-m25",
+          "type": "multiple_choice",
+          "instruction": "Từ 'cliffs' phát âm đuôi '-s/-es' như thế nào?",
+          "tts_text": "cliffs",
+          "options": [
+            {
+              "id": "A",
+              "text": "/ɪz/"
+            },
+            {
+              "id": "B",
+              "text": "/z/"
+            },
+            {
+              "id": "C",
+              "text": "/s/"
+            },
+            {
+              "id": "D",
+              "text": "/es/"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Đuôi '-s' của 'cliffs' đọc là /s/."
         }
       ]
     },
@@ -1076,644 +1273,305 @@
       "level": "Hard",
       "exercises": [
         {
-          "id": "s1_t7_h1",
-          "type": "multiple_choice",
-          "instruction": "Chữ 'w' trong từ 'write' được phát âm là gì?",
-          "tts_text": "write",
-          "options": [
-            {
-              "id": "A",
-              "text": "/r/"
-            },
-            {
-              "id": "B",
-              "text": "/w/"
-            },
-            {
-              "id": "C",
-              "text": "/v/"
-            },
-            {
-              "id": "D",
-              "text": "Âm câm (Silent)"
-            }
-          ],
+          "id": "phat-am-7-h01",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các từ có ÂM CÂM trong câu sau.",
+          "content": "A high honor.",
+          "tts_text": "A high honor.",
+          "options": [],
           "correct_answers": [
-            "D"
+            "high, honor",
+            "high,honor"
           ],
-          "explanation": "/raɪt/ — chữ 'w' câm."
+          "explanation": "high (gh câm), honor (h câm)."
         },
         {
-          "id": "s1_t7_h2",
-          "type": "multiple_choice",
-          "instruction": "Chữ 'h' trong từ 'hour' được phát âm là gì?",
-          "tts_text": "hour",
-          "options": [
-            {
-              "id": "A",
-              "text": "Âm câm (Silent)"
-            },
-            {
-              "id": "B",
-              "text": "/aʊ/"
-            },
-            {
-              "id": "C",
-              "text": "/w/"
-            },
-            {
-              "id": "D",
-              "text": "/h/"
-            }
-          ],
+          "id": "phat-am-7-h02",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các từ có ÂM CÂM trong câu sau.",
+          "content": "I bought a vehicle.",
+          "tts_text": "I bought a vehicle.",
+          "options": [],
           "correct_answers": [
-            "A"
+            "bought, vehicle",
+            "bought,vehicle"
           ],
-          "explanation": "/ˈaʊər/ — chữ 'h' câm."
+          "explanation": "bought (gh câm), vehicle (h câm)."
         },
         {
-          "id": "s1_t7_h3",
-          "type": "multiple_choice",
-          "instruction": "Chữ 'h' trong từ 'honest' được phát âm là gì?",
-          "tts_text": "honest",
-          "options": [
-            {
-              "id": "A",
-              "text": "/h/"
-            },
-            {
-              "id": "B",
-              "text": "/w/"
-            },
-            {
-              "id": "C",
-              "text": "/ə/"
-            },
-            {
-              "id": "D",
-              "text": "Âm câm (Silent)"
-            }
-          ],
+          "id": "phat-am-7-h03",
+          "type": "essay_typing",
+          "instruction": "Gõ lại TẤT CẢ các từ có ÂM CÂM trong câu sau.",
+          "content": "The exhibition is open.",
+          "tts_text": "The exhibition is open.",
+          "options": [],
           "correct_answers": [
-            "D"
+            "exhibition",
+            "exhibition"
           ],
-          "explanation": "/ˈɒnɪst/ — chữ 'h' câm."
+          "explanation": "exhibition (h câm)."
         },
         {
-          "id": "s1_t7_h4",
-          "type": "multiple_choice",
-          "instruction": "Chữ 't' trong từ 'castle' được phát âm là gì?",
-          "tts_text": "castle",
-          "options": [
-            {
-              "id": "A",
-              "text": "Âm câm (Silent)"
-            },
-            {
-              "id": "B",
-              "text": "/d/"
-            },
-            {
-              "id": "C",
-              "text": "/s/"
-            },
-            {
-              "id": "D",
-              "text": "/t/"
-            }
-          ],
+          "id": "phat-am-7-h04",
+          "type": "essay_typing",
+          "instruction": "Viết hoa âm tiết mang trọng âm của từ: e-lec-tri-ci-ty",
+          "content": "electricity",
+          "tts_text": "electricity",
+          "options": [],
           "correct_answers": [
-            "A"
+            "e-lec-TRI-ci-ty",
+            "elecTRIcity"
           ],
-          "explanation": "/ˈkæsl/ — chữ 't' câm."
+          "explanation": "Trọng âm 3."
         },
         {
-          "id": "s1_t7_h5",
-          "type": "multiple_choice",
-          "instruction": "Chữ 't' trong từ 'listen' được phát âm là gì?",
-          "tts_text": "listen",
-          "options": [
-            {
-              "id": "A",
-              "text": "/d/"
-            },
-            {
-              "id": "B",
-              "text": "/s/"
-            },
-            {
-              "id": "C",
-              "text": "/t/"
-            },
-            {
-              "id": "D",
-              "text": "Âm câm (Silent)"
-            }
-          ],
+          "id": "phat-am-7-h05",
+          "type": "essay_typing",
+          "instruction": "Viết hoa âm tiết mang trọng âm của từ: psy-cho-lo-gy",
+          "content": "psychology",
+          "tts_text": "psychology",
+          "options": [],
           "correct_answers": [
-            "D"
+            "psy-CHO-lo-gy",
+            "psyCHOlogy"
           ],
-          "explanation": "/ˈlɪsn/ — chữ 't' câm."
+          "explanation": "Trọng âm 2."
         },
         {
-          "id": "s1_t7_h6",
-          "type": "multiple_choice",
-          "instruction": "Chữ 'd' trong từ 'Wednesday' được phát âm là gì?",
-          "tts_text": "Wednesday",
-          "options": [
-            {
-              "id": "A",
-              "text": "/z/"
-            },
-            {
-              "id": "B",
-              "text": "/t/"
-            },
-            {
-              "id": "C",
-              "text": "/d/"
-            },
-            {
-              "id": "D",
-              "text": "Âm câm (Silent)"
-            }
-          ],
+          "id": "phat-am-7-h06",
+          "type": "essay_typing",
+          "instruction": "Viết hoa âm tiết mang trọng âm của từ: as-so-ci-a-tion",
+          "content": "association",
+          "tts_text": "association",
+          "options": [],
           "correct_answers": [
-            "D"
+            "as-so-ci-A-tion",
+            "associAtion"
           ],
-          "explanation": "/ˈwenzdeɪ/ — chữ 'd' câm."
+          "explanation": "Trọng âm 4."
         },
         {
-          "id": "s1_t7_h7",
-          "type": "multiple_choice",
-          "instruction": "Chữ 'g' trong từ 'foreign' được phát âm là gì?",
-          "tts_text": "foreign",
-          "options": [
-            {
-              "id": "A",
-              "text": "/g/"
-            },
-            {
-              "id": "B",
-              "text": "/dʒ/"
-            },
-            {
-              "id": "C",
-              "text": "Âm câm (Silent)"
-            },
-            {
-              "id": "D",
-              "text": "/n/"
-            }
-          ],
+          "id": "phat-am-7-h07",
+          "type": "essay_typing",
+          "instruction": "Viết hoa âm tiết mang trọng âm của từ: e-xa-mi-na-tion",
+          "content": "examination",
+          "tts_text": "examination",
+          "options": [],
           "correct_answers": [
-            "C"
+            "e-xa-mi-NA-tion",
+            "examiNAtion"
           ],
-          "explanation": "/ˈfɒrɪn/ — chữ 'g' câm."
+          "explanation": "Trọng âm 4."
         },
         {
-          "id": "s1_t7_h8",
-          "type": "multiple_choice",
-          "instruction": "Chữ 'g' trong từ 'sign' được phát âm là gì?",
-          "tts_text": "sign",
-          "options": [
-            {
-              "id": "A",
-              "text": "/g/"
-            },
-            {
-              "id": "B",
-              "text": "/dʒ/"
-            },
-            {
-              "id": "C",
-              "text": "Âm câm (Silent)"
-            },
-            {
-              "id": "D",
-              "text": "/n/"
-            }
-          ],
+          "id": "phat-am-7-h08",
+          "type": "essay_typing",
+          "instruction": "Viết hoa âm tiết mang trọng âm của từ: a-va-i-la-ble",
+          "content": "available",
+          "tts_text": "available",
+          "options": [],
           "correct_answers": [
-            "C"
+            "a-VAI-la-ble",
+            "aVAIlable"
           ],
-          "explanation": "/saɪn/ — chữ 'g' câm."
+          "explanation": "Trọng âm 2."
         },
         {
-          "id": "s1_t7_h9",
+          "id": "phat-am-7-h09",
           "type": "multiple_choice",
-          "instruction": "Chữ 'b' trong từ 'doubt' được phát âm là gì?",
-          "tts_text": "doubt",
+          "instruction": "Từ 'receipt' được phát âm là gì?",
+          "tts_text": "receipt",
           "options": [
             {
               "id": "A",
-              "text": "Âm câm (Silent)"
+              "text": "/rɪˈsiːpt/"
             },
             {
               "id": "B",
-              "text": "/b/"
+              "text": "/rɪˈsiːt/"
             },
             {
               "id": "C",
-              "text": "/t/"
+              "text": "/rɪˈsep/"
             },
             {
               "id": "D",
-              "text": "/p/"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "/daʊt/ — chữ 'b' câm."
-        },
-        {
-          "id": "s1_t7_h10",
-          "type": "multiple_choice",
-          "instruction": "Chữ 'b' trong từ 'climb' được phát âm là gì?",
-          "tts_text": "climb",
-          "options": [
-            {
-              "id": "A",
-              "text": "/m/"
-            },
-            {
-              "id": "B",
-              "text": "/p/"
-            },
-            {
-              "id": "C",
-              "text": "Âm câm (Silent)"
-            },
-            {
-              "id": "D",
-              "text": "/b/"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "/klaɪm/ — chữ 'b' câm."
-        },
-        {
-          "id": "s1_t7_h11",
-          "type": "multiple_choice",
-          "instruction": "Chữ 'b' trong từ 'thumb' được phát âm là gì?",
-          "tts_text": "thumb",
-          "options": [
-            {
-              "id": "A",
-              "text": "/p/"
-            },
-            {
-              "id": "B",
-              "text": "Âm câm (Silent)"
-            },
-            {
-              "id": "C",
-              "text": "/b/"
-            },
-            {
-              "id": "D",
-              "text": "/m/"
+              "text": "/rɪˈseɪt/"
             }
           ],
           "correct_answers": [
             "B"
           ],
-          "explanation": "/θʌm/ — chữ 'b' câm."
+          "explanation": "'receipt' (biên lai) đọc là /rɪˈsiːt/, chữ p hoàn toàn câm."
         },
         {
-          "id": "s1_t7_h12",
+          "id": "phat-am-7-h10",
           "type": "multiple_choice",
-          "instruction": "Chữ 'c' trong từ 'muscle' được phát âm là gì?",
-          "tts_text": "muscle",
+          "instruction": "Từ 'colleague' được phát âm là gì?",
+          "tts_text": "colleague",
           "options": [
             {
               "id": "A",
-              "text": "/tʃ/"
+              "text": "/ˈkɒliːɡ/"
             },
             {
               "id": "B",
-              "text": "/k/"
+              "text": "/kəˈliːɡ/"
             },
             {
               "id": "C",
-              "text": "/s/"
+              "text": "/ˈkɒledʒ/"
             },
             {
               "id": "D",
-              "text": "Âm câm (Silent)"
+              "text": "/ˈkɒli/"
             }
           ],
           "correct_answers": [
-            "D"
+            "A"
           ],
-          "explanation": "/ˈmʌsl/ — chữ 'c' câm."
+          "explanation": "'colleague' (đồng nghiệp) đọc là /ˈkɒliːɡ/, trọng âm 1, đuôi ue câm."
         },
         {
-          "id": "s1_t7_h13",
+          "id": "phat-am-7-h11",
           "type": "multiple_choice",
-          "instruction": "Từ 'clothes' kết thúc bằng âm/cụm âm gì?",
-          "tts_text": "clothes",
+          "instruction": "Chữ 's' trong từ 'aisle' được phát âm là gì?",
+          "tts_text": "aisle",
           "options": [
             {
               "id": "A",
+              "text": "/s/"
+            },
+            {
+              "id": "B",
+              "text": "Âm câm"
+            },
+            {
+              "id": "C",
+              "text": "/z/"
+            },
+            {
+              "id": "D",
+              "text": "/ʃ/"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "'aisle' (lối đi) phát âm là /aɪl/, chữ s câm, đọc giống 'I will' (I'll)."
+        },
+        {
+          "id": "phat-am-7-h12",
+          "type": "multiple_choice",
+          "instruction": "Chữ 'th' trong từ 'asthma' được phát âm là gì?",
+          "tts_text": "asthma",
+          "options": [
+            {
+              "id": "A",
+              "text": "/θ/"
+            },
+            {
+              "id": "B",
+              "text": "Âm câm"
+            },
+            {
+              "id": "C",
+              "text": "/ð/"
+            },
+            {
+              "id": "D",
+              "text": "/t/"
+            }
+          ],
+          "correct_answers": [
+            "B",
+            "D"
+          ],
+          "explanation": "'asthma' (hen suyễn) đọc là /ˈæzmə/ (th câm hoàn toàn) hoặc /ˈæstmə/."
+        },
+        {
+          "id": "phat-am-7-h13",
+          "type": "multiple_choice",
+          "instruction": "Từ 'breathes' kết thúc bằng âm gì?",
+          "tts_text": "breathes",
+          "options": [
+            {
+              "id": "A",
+              "text": "/s/"
+            },
+            {
+              "id": "B",
+              "text": "/θs/"
+            },
+            {
+              "id": "C",
               "text": "/ðz/"
             },
             {
-              "id": "B",
-              "text": "/ɪz/"
-            },
-            {
-              "id": "C",
-              "text": "/s/"
-            },
-            {
               "id": "D",
               "text": "/z/"
             }
           ],
           "correct_answers": [
-            "A"
-          ],
-          "explanation": "/kloʊðz/ — có /ð/ rung rồi /z/."
-        },
-        {
-          "id": "s1_t7_h14",
-          "type": "multiple_choice",
-          "instruction": "Từ 'sixth' kết thúc bằng âm/cụm âm gì?",
-          "tts_text": "sixth",
-          "options": [
-            {
-              "id": "A",
-              "text": "/kθ/"
-            },
-            {
-              "id": "B",
-              "text": "/kst/"
-            },
-            {
-              "id": "C",
-              "text": "/ksθ/"
-            },
-            {
-              "id": "D",
-              "text": "/sθ/"
-            }
-          ],
-          "correct_answers": [
             "C"
           ],
-          "explanation": "/sɪksθ/ — cụm /ksθ/ khó đọc."
+          "explanation": "'breathes' đọc là /briːðz/, đuôi the đọc là ð, s đọc là z."
         },
         {
-          "id": "s1_t7_h15",
+          "id": "phat-am-7-h14",
           "type": "multiple_choice",
-          "instruction": "Từ 'months' kết thúc bằng âm/cụm âm gì?",
-          "tts_text": "months",
+          "instruction": "Chữ 'p' trong từ 'pneumonia' được phát âm là gì?",
+          "tts_text": "pneumonia",
           "options": [
             {
               "id": "A",
-              "text": "/nθs/"
+              "text": "/p/"
             },
             {
               "id": "B",
-              "text": "/mθs/"
+              "text": "Âm câm"
             },
             {
               "id": "C",
-              "text": "/nts/"
+              "text": "/f/"
             },
             {
               "id": "D",
-              "text": "/nθ/"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "/mʌnθs/ — cụm /nθs/."
-        },
-        {
-          "id": "s1_t7_h16",
-          "type": "multiple_choice",
-          "instruction": "Từ 'asked' kết thúc bằng âm/cụm âm gì?",
-          "tts_text": "asked",
-          "options": [
-            {
-              "id": "A",
-              "text": "/skɪd/"
-            },
-            {
-              "id": "B",
-              "text": "/sk/"
-            },
-            {
-              "id": "C",
-              "text": "/skt/"
-            },
-            {
-              "id": "D",
-              "text": "/kst/"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "/æskt/ — '-ed' đọc /t/ sau /k/."
-        },
-        {
-          "id": "s1_t7_h17",
-          "type": "multiple_choice",
-          "instruction": "Trọng âm của từ 'competition' rơi vào âm tiết thứ mấy?",
-          "tts_text": "competition",
-          "options": [
-            {
-              "id": "A",
-              "text": "Thứ 3"
-            },
-            {
-              "id": "B",
-              "text": "Thứ 4"
-            },
-            {
-              "id": "C",
-              "text": "Thứ 1"
-            },
-            {
-              "id": "D",
-              "text": "Thứ 2"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "com-pe-TI-tion — trọng âm âm tiết 3."
-        },
-        {
-          "id": "s1_t7_h18",
-          "type": "multiple_choice",
-          "instruction": "Trọng âm của từ 'photograph' rơi vào âm tiết thứ mấy?",
-          "tts_text": "photograph",
-          "options": [
-            {
-              "id": "A",
-              "text": "Thứ 2"
-            },
-            {
-              "id": "B",
-              "text": "Thứ 1"
-            },
-            {
-              "id": "C",
-              "text": "Thứ 3"
-            },
-            {
-              "id": "D",
-              "text": "Thứ 4"
+              "text": "/n/"
             }
           ],
           "correct_answers": [
             "B"
           ],
-          "explanation": "PHO-to-graph — trọng âm âm tiết 1."
+          "explanation": "'pneumonia' (viêm phổi) phát âm là /nuːˈmoʊniə/, chữ p bị câm."
         },
         {
-          "id": "s1_t7_h19",
+          "id": "phat-am-7-h15",
           "type": "multiple_choice",
-          "instruction": "Trọng âm của từ 'develop' rơi vào âm tiết thứ mấy?",
-          "tts_text": "develop",
+          "instruction": "Chữ 'b' trong từ 'plumber' được phát âm là gì?",
+          "tts_text": "plumber",
           "options": [
             {
               "id": "A",
-              "text": "Thứ 3"
+              "text": "/b/"
             },
             {
               "id": "B",
-              "text": "Thứ 1"
+              "text": "Âm câm"
             },
             {
               "id": "C",
-              "text": "Thứ 4"
+              "text": "/p/"
             },
             {
               "id": "D",
-              "text": "Thứ 2"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "de-VEL-op — trọng âm âm tiết 2."
-        },
-        {
-          "id": "s1_t7_h20",
-          "type": "multiple_choice",
-          "instruction": "Trọng âm của từ 'information' rơi vào âm tiết thứ mấy?",
-          "tts_text": "information",
-          "options": [
-            {
-              "id": "A",
-              "text": "Thứ 1"
-            },
-            {
-              "id": "B",
-              "text": "Thứ 3"
-            },
-            {
-              "id": "C",
-              "text": "Thứ 2"
-            },
-            {
-              "id": "D",
-              "text": "Thứ 4"
+              "text": "/m/"
             }
           ],
           "correct_answers": [
             "B"
           ],
-          "explanation": "in-for-MA-tion — trọng âm âm tiết 3."
-        },
-        {
-          "id": "s1_t7_h21",
-          "type": "multiple_choice",
-          "instruction": "Trọng âm của từ 'economy' rơi vào âm tiết thứ mấy?",
-          "tts_text": "economy",
-          "options": [
-            {
-              "id": "A",
-              "text": "Thứ 1"
-            },
-            {
-              "id": "B",
-              "text": "Thứ 4"
-            },
-            {
-              "id": "C",
-              "text": "Thứ 3"
-            },
-            {
-              "id": "D",
-              "text": "Thứ 2"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "e-CON-o-my — trọng âm âm tiết 2."
-        },
-        {
-          "id": "s1_t7_h22",
-          "type": "essay_typing",
-          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm.",
-          "content": "develop",
-          "tts_text": "develop",
-          "options": [],
-          "correct_answers": [
-            "de-VEL-op",
-            "deVELop"
-          ],
-          "explanation": "Trọng âm âm tiết 2."
-        },
-        {
-          "id": "s1_t7_h23",
-          "type": "essay_typing",
-          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm.",
-          "content": "information",
-          "tts_text": "information",
-          "options": [],
-          "correct_answers": [
-            "in-for-MA-tion",
-            "inforMAtion"
-          ],
-          "explanation": "Trọng âm âm tiết 3."
-        },
-        {
-          "id": "s1_t7_h24",
-          "type": "essay_typing",
-          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm.",
-          "content": "economy",
-          "tts_text": "economy",
-          "options": [],
-          "correct_answers": [
-            "e-CON-o-my",
-            "eCONomy"
-          ],
-          "explanation": "Trọng âm âm tiết 2."
-        },
-        {
-          "id": "s1_t7_h25",
-          "type": "essay_typing",
-          "instruction": "Gõ lại từ, viết HOA âm tiết mang trọng âm.",
-          "content": "photographer",
-          "tts_text": "photographer",
-          "options": [],
-          "correct_answers": [
-            "pho-TOG-ra-pher",
-            "phoTOGrapher"
-          ],
-          "explanation": "Trọng âm âm tiết 2."
+          "explanation": "'plumber' (thợ sửa ống nước) phát âm là /ˈplʌmər/, chữ b bị câm."
         }
       ]
     }
