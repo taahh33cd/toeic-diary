@@ -38,6 +38,7 @@ import {
 import { calcEtsScore } from "@/lib/ets-scale";
 import { StudentHeader } from "./_header";
 import { StudentGoalPanel } from "./_goal-panel";
+import { StudentWeaknessPanel } from "./_weakness";
 import { MessageSection } from "./_message";
 import type { StudentOverview } from "@/app/api/admin/students/[code]/overview/route";
 import { overdueHomework, shiftDay } from "@/lib/journal/homework";
@@ -2028,6 +2029,8 @@ export default function StudentEditorPage() {
       <StudentHeader code={code} student={student} overview={overview} onDelete={handleDelete} deleting={deleting} />
 
       <StudentGoalPanel code={code} student={student} overview={overview} />
+
+      <StudentWeaknessPanel code={code} />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
         <div className="lg:col-span-2">

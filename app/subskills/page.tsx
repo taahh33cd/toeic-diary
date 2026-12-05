@@ -3,6 +3,9 @@ import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { PART2_SETS } from "@/lib/subskills";
+import { isUsageExempt } from "@/lib/access";
+import { loadWeaknesses } from "@/lib/subskills/weakness-server";
+import WeaknessPanel from "@/components/subskills/WeaknessPanel";
 import { SYMPTOMS, subskillsBySymptom, partsLabel, bandLabel } from "@/lib/subskills/registry";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 
@@ -31,7 +34,7 @@ export default async function SubskillsPage() {
 
   const [profile, easyAttempts, mediumAttempts, hardAttempts] = await Promise.all([
     user
-      ? prisma.profile.findUnique({ where: { id: user.id }, select: { displayName: true } })
+      ? prisma.profile.findUnique({ where: { id: user.id }, select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, premiumUntil: true } })
       : Promise.resolve(null),
     user
       ? prisma.subskillAttempt.findMany({ where: { userId: user.id, part: "part2" },        select: { questionWord: true, exerciseIndex: true, score: true, passed: true } }).catch(() => [])
@@ -56,6 +59,9 @@ export default async function SubskillsPage() {
   const easyBest   = buildBest(easyAttempts);
   const mediumBest = buildBest(mediumAttempts);
   const hardBest   = buildBest(hardAttempts);
+
+  const exempt = isUsageExempt(profile);
+  const weakness = user && exempt ? await loadWeaknesses(user.id).catch(() => null) : null;
 
   const displayName = profile?.displayName ?? user?.email?.split("@")[0] ?? "bạn";
 
@@ -149,6 +155,8 @@ export default async function SubskillsPage() {
           ))}
         </div>
       </section>
+
+      <WeaknessPanel result={weakness} locked={!exempt} />
 
       {/* Theo triệu chứng */}
       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "var(--text-muted)", marginBottom: "1.25rem" }}>

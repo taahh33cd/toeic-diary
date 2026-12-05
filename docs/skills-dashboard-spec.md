@@ -31,3 +31,9 @@ Dùng chung với `lib/roadmap/catalog*` (không lập engine thứ hai).
 - **Hiển thị**: danh sách xếp hạng 3–5 điểm yếu — bằng chứng (vd "Part 2: 14/25"), mức tăng ước tính, nút vào bài.
 - **Chưa có dữ liệu**: trạng thái trống, kêu gọi làm full test L&R.
 - **GV**: cùng bản đồ trên trang học viên trong `/admin`.
+
+## Đã làm (code)
+- Registry: `lib/subskills/registry.ts` · check: `scripts/subskills/check-registry.ts` (prebuild).
+- Engine: `lib/subskills/weakness.ts` (thuần, dùng `diagnose()` của roadmap) · loader: `weakness-server.ts`.
+- UI: `components/subskills/WeaknessPanel.tsx` — ở `/subskills` và `/admin/students/[code]` (API `.../weakness`).
+- Luyện subskill gợi ý ≥3 lượt, trung bình ≥85 sau lần đo gần nhất → gắn "Đang tiến bộ", hạ ưu tiên.
