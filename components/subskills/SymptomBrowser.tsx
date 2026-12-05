@@ -8,7 +8,7 @@ import {
   FAMILIES, SYMPTOMS, bandLabel, familyOf, subskillsBySymptom,
   type SkillFamily, type Subskill,
 } from "@/lib/subskills/registry";
-import { SkillTag, skillColor } from "./SkillTag";
+import { SkillTag, skillColor, skillTint } from "./SkillTag";
 
 type Tab = "all" | SkillFamily;
 
@@ -60,11 +60,20 @@ export default function SymptomBrowser({ extra }: { extra?: Record<string, React
         })}
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-        {sections.map(({ sym, cards }) => (
-          <section key={sym.id}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+        {sections.map(({ sym, cards }) => {
+          // Khối nhóm lấy màu kỹ năng chính của nhóm (hoặc kỹ năng đang lọc).
+          const base: SkillFamily = tab === "all" ? sym.families[0] : tab;
+          return (
+          <section
+            key={sym.id}
+            style={{
+              padding: "1rem 1rem 1.1rem", borderRadius: 14, background: skillTint(base, 7),
+              border: `1px solid ${skillTint(base, 22)}`,
+            }}
+          >
             <h2 style={{ fontSize: FS.md, fontWeight: 700, color: "var(--text-primary)", margin: "0 0 0.15rem" }}>{sym.label}</h2>
-            <p style={{ margin: "0 0 0.75rem", fontSize: FS.xs, color: "var(--text-muted)" }}>{sym.hint}</p>
+            <p style={{ margin: "0 0 0.75rem", fontSize: FS.xs, color: "var(--text-secondary)" }}>{sym.hint}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "0.75rem" }}>
               {cards.map((sk) => {
                 const fam = familyOf(sk.parts);
@@ -75,8 +84,8 @@ export default function SymptomBrowser({ extra }: { extra?: Record<string, React
                     className="skill-card-link"
                     style={{
                       display: "flex", flexDirection: "column", gap: "0.35rem", padding: "0.9rem 1rem 0.9rem 1.1rem",
-                      borderRadius: 10, border: "1px solid var(--border)", borderLeft: `3px solid ${skillColor(fam)}`,
-                      background: "var(--bg-primary)", textDecoration: "none", transition: "border-color 0.15s, box-shadow 0.15s",
+                      borderRadius: 10, border: `1px solid ${skillTint(fam, 30)}`, borderLeft: `4px solid ${skillColor(fam)}`,
+                      background: skillTint(fam, 13), textDecoration: "none", transition: "transform 0.15s, box-shadow 0.15s",
                     }}
                   >
                     <SkillTag family={fam} detail={partDetail(sk)} />
@@ -85,14 +94,15 @@ export default function SymptomBrowser({ extra }: { extra?: Record<string, React
                       <ArrowRight size={16} color="var(--text-muted)" aria-hidden style={{ flexShrink: 0 }} />
                     </div>
                     <span style={{ fontSize: FS.xs, color: "var(--text-secondary)", lineHeight: 1.5 }}>{sk.benefit}</span>
-                    <span style={{ fontSize: FS.xs, color: "var(--text-muted)", marginTop: "auto" }}>{bandLabel(sk)}</span>
+                    <span style={{ fontSize: FS.xs, color: "var(--text-secondary)", marginTop: "auto" }}>{bandLabel(sk)}</span>
                     {extra?.[sk.id]}
                   </Link>
                 );
               })}
             </div>
           </section>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
