@@ -44,6 +44,11 @@ export type Subskill = {
   href: string;
   /** Tiền tố route thuộc subskill này — check-registry dùng để phủ mọi page. */
   routes: string[];
+  /**
+   * Tiền tố khoá `subskill_attempts.part` của subskill này ("ipa" = bảng ipa_attempts).
+   * Dashboard dùng để biết học viên đã luyện tới đâu.
+   */
+  attempts: string[];
   parts: SubskillPart[];
   /** Dải điểm L&R phù hợp (S&W: dải điểm tổng L&R tương ứng trình độ). */
   bandMin: number;
@@ -55,94 +60,94 @@ export type Subskill = {
 
 export const SUBSKILLS: Subskill[] = [
   {
-    id: "ipa", emoji: "🔤", title: "IPA / Phát âm", href: "/subskills/ipa", routes: ["/subskills/ipa"],
+    id: "ipa", emoji: "🔤", title: "IPA / Phát âm", href: "/subskills/ipa", routes: ["/subskills/ipa"], attempts: ["ipa"],
     parts: [1, 2, "S"], bandMin: 10, bandMax: 990, symptoms: ["nghe-nham-am", "noi-ngac-ngu"],
     benefit: "Nhận ra từng âm khi nghe và phát âm đúng khi đọc to.",
   },
   {
-    id: "chunking-nghe", emoji: "✂️", title: "Chunking · Nghe", href: "/subskills/chunking/nghe/l1", routes: ["/subskills/chunking"],
+    id: "chunking-nghe", emoji: "✂️", title: "Chunking · Nghe", href: "/subskills/chunking/nghe/l1", routes: ["/subskills/chunking"], attempts: ["chunking-nghe"],
     parts: [3, 4], bandMin: 10, bandMax: 990, symptoms: ["nghe-nham-am", "p34-troi"],
     benefit: "Bám theo cụm nghĩa thay vì từng từ, đỡ bị trôi khi nghe câu dài.",
   },
   {
-    id: "chunking-noi", emoji: "⏸", title: "Chunking · Nói", href: "/subskills/chunking/noi/l1", routes: ["/subskills/chunking"],
+    id: "chunking-noi", emoji: "⏸", title: "Chunking · Nói", href: "/subskills/chunking/noi/l1", routes: ["/subskills/chunking"], attempts: ["chunking-noi"],
     parts: ["S"], bandMin: 10, bandMax: 990, symptoms: ["noi-ngac-ngu"],
     benefit: "Ngắt nghỉ đúng cụm khi đọc to, nghe tự nhiên hơn.",
   },
   {
     id: "part2", emoji: "❓", title: "Part 2 theo loại câu hỏi", href: "/subskills/listening/part2",
-    routes: ["/subskills/listening/part2", "/subskills/part2"],
+    routes: ["/subskills/listening/part2", "/subskills/part2"], attempts: ["part2"],
     parts: [2], bandMin: 10, bandMax: 990, symptoms: ["p2-bat-y"],
     benefit: "Bắt từ để hỏi đầu câu và né các bẫy lặp từ, sai loại câu hỏi.",
   },
   {
-    id: "part3", emoji: "🎧", title: "Part 3 & 4 · Drill + nghe sâu", href: "/subskills/listening/part3", routes: ["/subskills/listening/part3"],
+    id: "part3", emoji: "🎧", title: "Part 3 & 4 · Drill + nghe sâu", href: "/subskills/listening/part3", routes: ["/subskills/listening/part3"], attempts: ["part3-"],
     parts: [3, 4], bandMin: 10, bandMax: 990, symptoms: ["p34-troi"],
     benefit: "Đọc trước câu hỏi, bắt tín hiệu và paraphrase trong hội thoại dài.",
   },
   {
-    id: "part5-tense", emoji: "⏳", title: "Part 5 · Thì", href: "/subskills/reading/part5", routes: ["/subskills/reading/part5"],
+    id: "part5-tense", emoji: "⏳", title: "Part 5 · Thì", href: "/subskills/reading/part5", routes: ["/subskills/reading/part5"], attempts: ["r5-"],
     parts: [5, 6], bandMin: 10, bandMax: 990, symptoms: ["ngu-phap"],
     benefit: "Nhận dấu hiệu thời gian và chọn đúng thì trong vài giây.",
   },
   {
-    id: "connectors", emoji: "🔗", title: "Từ nối", href: "/subskills/reading/connectors", routes: ["/subskills/reading/connectors"],
+    id: "connectors", emoji: "🔗", title: "Từ nối", href: "/subskills/reading/connectors", routes: ["/subskills/reading/connectors"], attempts: ["conn-"],
     parts: [5, 6, 7], bandMin: 10, bandMax: 990, symptoms: ["ngu-phap", "doc-cham"],
     benefit: "Chọn đúng từ nối theo quan hệ ý: nguyên nhân, tương phản, điều kiện…",
   },
   {
-    id: "verbs", emoji: "🔁", title: "Động từ bất quy tắc", href: "/subskills/verbs", routes: ["/subskills/verbs"],
+    id: "verbs", emoji: "🔁", title: "Động từ bất quy tắc", href: "/subskills/verbs", routes: ["/subskills/verbs"], attempts: ["verb-"],
     parts: [5], bandMin: 10, bandMax: 990, symptoms: ["ngu-phap"],
     benefit: "Thuộc V2/V3 theo quy luật, hết sai dạng động từ ở Part 5.",
   },
   {
-    id: "translation", emoji: "🌐", title: "Dịch Anh–Việt", href: "/subskills/translation", routes: ["/subskills/translation"],
+    id: "translation", emoji: "🌐", title: "Dịch Anh–Việt", href: "/subskills/translation", routes: ["/subskills/translation"], attempts: ["tr-"],
     parts: [6, 7], bandMin: 10, bandMax: 990, symptoms: ["doc-cham"],
     benefit: "Hiểu đúng câu dài: chủ ngữ thật, mệnh đề phụ, cụm danh từ.",
   },
   {
-    id: "part7-read", emoji: "📖", title: "Part 7 · Đọc & dịch", href: "/subskills/reading/part7", routes: ["/subskills/reading/part7"],
+    id: "part7-read", emoji: "📖", title: "Part 7 · Đọc & dịch", href: "/subskills/reading/part7", routes: ["/subskills/reading/part7"], attempts: [],
     parts: [7], bandMin: 300, bandMax: 990, symptoms: ["doc-cham", "p7-tim-dap-an"],
     benefit: "Đọc trọn một bài Part 7 và kiểm tra mình hiểu đúng tới đâu.",
   },
   {
     id: "part7-questions", emoji: "🔎", title: "Part 7 · Dạng câu hỏi", href: "/subskills/reading/part7-questions",
-    routes: ["/subskills/reading/part7-questions"],
+    routes: ["/subskills/reading/part7-questions"], attempts: ["p7q"],
     parts: [7], bandMin: 300, bandMax: 990, symptoms: ["p7-tim-dap-an"],
     benefit: "Biết mỗi dạng câu hỏi cần quét chỗ nào trong bài.",
   },
   {
-    id: "sentence-sprint", emoji: "⚡", title: "Đặt câu nhanh", href: "/subskills/sentence-sprint", routes: ["/subskills/sentence-sprint"],
+    id: "sentence-sprint", emoji: "⚡", title: "Đặt câu nhanh", href: "/subskills/sentence-sprint", routes: ["/subskills/sentence-sprint"], attempts: ["ss-"],
     parts: ["S", "W"], bandMin: 10, bandMax: 990, symptoms: ["khong-bat-ra-cau"],
     benefit: "Cho sẵn từ, dựng câu trong thời gian đếm ngược — gõ hoặc nói.",
   },
   {
-    id: "speaking-p1", emoji: "🗣", title: "Speaking Part 1 · Đọc to", href: "/subskills/speaking/part1", routes: ["/subskills/speaking/part1"],
+    id: "speaking-p1", emoji: "🗣", title: "Speaking Part 1 · Đọc to", href: "/subskills/speaking/part1", routes: ["/subskills/speaking/part1"], attempts: ["sp1-"],
     parts: ["S"], bandMin: 10, bandMax: 990, symptoms: ["noi-ngac-ngu"],
     benefit: "Phát âm, nối âm, trọng âm, ngữ điệu và ngắt nghỉ khi đọc đoạn văn.",
   },
   {
-    id: "speaking-p2", emoji: "🖼", title: "Speaking Part 2 · Mô tả ảnh", href: "/subskills/speaking/part2", routes: ["/subskills/speaking/part2"],
+    id: "speaking-p2", emoji: "🖼", title: "Speaking Part 2 · Mô tả ảnh", href: "/subskills/speaking/part2", routes: ["/subskills/speaking/part2"], attempts: ["sp2-"],
     parts: ["S"], bandMin: 10, bandMax: 990, symptoms: ["trien-khai-y"],
     benefit: "Mô tả ảnh theo khung: bối cảnh → người → vật → cảm nhận.",
   },
   {
-    id: "speaking-p4", emoji: "📋", title: "Speaking Part 4 · Bảng thông tin", href: "/subskills/speaking/part4", routes: ["/subskills/speaking/part4"],
+    id: "speaking-p4", emoji: "📋", title: "Speaking Part 4 · Bảng thông tin", href: "/subskills/speaking/part4", routes: ["/subskills/speaking/part4"], attempts: ["sp4-"],
     parts: ["S"], bandMin: 300, bandMax: 990, symptoms: ["trien-khai-y"],
     benefit: "Tìm nhanh thông tin trên lịch trình và trả lời đủ ý.",
   },
   {
-    id: "writing-p1", emoji: "✏️", title: "Writing Part 1 · Câu tả ảnh", href: "/subskills/writing/part1", routes: ["/subskills/writing/part1"],
+    id: "writing-p1", emoji: "✏️", title: "Writing Part 1 · Câu tả ảnh", href: "/subskills/writing/part1", routes: ["/subskills/writing/part1"], attempts: ["wp1-"],
     parts: ["W"], bandMin: 10, bandMax: 990, symptoms: ["khong-bat-ra-cau", "trien-khai-y"],
     benefit: "Viết một câu đúng ngữ pháp với hai từ cho sẵn.",
   },
   {
-    id: "writing-p2", emoji: "📧", title: "Writing Part 2 · E-mail", href: "/subskills/writing/part2", routes: ["/subskills/writing/part2"],
+    id: "writing-p2", emoji: "📧", title: "Writing Part 2 · E-mail", href: "/subskills/writing/part2", routes: ["/subskills/writing/part2"], attempts: ["wp2-"],
     parts: ["W"], bandMin: 300, bandMax: 990, symptoms: ["trien-khai-y"],
     benefit: "Trả lời e-mail đủ các yêu cầu, đúng giọng văn.",
   },
   {
-    id: "writing-p3", emoji: "📝", title: "Writing Part 3 · Bài luận", href: "/subskills/writing/part3", routes: ["/subskills/writing/part3"],
+    id: "writing-p3", emoji: "📝", title: "Writing Part 3 · Bài luận", href: "/subskills/writing/part3", routes: ["/subskills/writing/part3"], attempts: ["wp3-"],
     parts: ["W"], bandMin: 400, bandMax: 990, symptoms: ["trien-khai-y"],
     benefit: "Lập dàn ý, viết câu chủ đề và ví dụ cho bài luận 300 từ.",
   },
@@ -164,6 +169,14 @@ export function subskillsBySymptom(id: SymptomId): Subskill[] {
 
 export function getSubskill(id: string): Subskill | undefined {
   return SUBSKILLS.find((s) => s.id === id);
+}
+
+/** subskill_attempts.part → id subskill (null nếu không thuộc subskill nào). */
+export function subskillOfAttempt(part: string): string | null {
+  for (const s of SUBSKILLS)
+    if (s.attempts.some((pre) => part === pre || part.startsWith(pre.endsWith("-") ? pre : pre + "-")))
+      return s.id;
+  return null;
 }
 
 export function partLabel(p: SubskillPart): string {
