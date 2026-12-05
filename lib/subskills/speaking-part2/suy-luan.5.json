@@ -259,7 +259,7 @@
           "options": [
             {
               "id": "A",
-              "text": "They look like they are crying."
+              "text": "They look like they are crying during the conversation."
             },
             {
               "id": "B",
@@ -1314,7 +1314,7 @@
           "options": [
             {
               "id": "A",
-              "text": "seems"
+              "text": "apparent"
             },
             {
               "id": "B",

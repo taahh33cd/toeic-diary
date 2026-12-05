@@ -135,7 +135,7 @@
           "options": [
             { "id": "A", "text": "Phải trả lời TẤT CẢ câu hỏi có trong thân e-mail đề" },
             { "id": "B", "text": "Chỉ cần trả lời câu hỏi đầu tiên là đủ" },
-            { "id": "C", "text": "Được tự chọn 2 trong số các câu hỏi" },
+            { "id": "C", "text": "Được tự chọn 2 trong số các câu hỏi mà khách đã đặt ra" },
             { "id": "D", "text": "Không cần trả lời, chỉ cần gợi ý" }
           ],
           "correctAnswers": ["A"],
@@ -181,7 +181,7 @@
           "question": "Trong e-mail trả lời, bạn đóng vai ai?",
           "options": [
             { "id": "A", "text": "Kimberly Young — người mua sách" },
-            { "id": "B", "text": "Nhân viên công ty chuyển phát" },
+            { "id": "B", "text": "Nhân viên của công ty chuyển phát giao sách cho khách" },
             { "id": "C", "text": "Nhân viên của The World's Biggest Bookstore" },
             { "id": "D", "text": "Nhà xuất bản cuốn sách" }
           ],

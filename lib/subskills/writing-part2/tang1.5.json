@@ -77,8 +77,8 @@
           "emailRef": "A",
           "question": "Mission 1 yêu cầu bạn làm gì?",
           "options": [
-            { "id": "A", "text": "Phàn nàn về việc khoá thẻ" },
-            { "id": "B", "text": "Yêu cầu ngân hàng hoàn tiền" },
+            { "id": "A", "text": "Phàn nàn với ngân hàng về việc thẻ bị khoá đột ngột" },
+            { "id": "B", "text": "Yêu cầu ngân hàng hoàn lại tiền hai giao dịch đó" },
             { "id": "C", "text": "Nói rõ bạn CÓ hay KHÔNG thực hiện hai giao dịch đó" },
             { "id": "D", "text": "Xin cấp lại thẻ mới" }
           ],
@@ -106,7 +106,7 @@
           "question": "'Make ONE offer' trong bối cảnh này nghĩa là gì?",
           "options": [
             { "id": "A", "text": "Đưa ra một đề nghị giữ chân hoặc hỗ trợ hội viên" },
-            { "id": "B", "text": "Xin lỗi vì hội viên phải chuyển đi" },
+            { "id": "B", "text": "Xin lỗi vì hội viên phải chuyển đi nơi khác sống" },
             { "id": "C", "text": "Từ chối cho huỷ thẻ hội viên" },
             { "id": "D", "text": "Hỏi hội viên một câu" }
           ],
@@ -134,7 +134,7 @@
           "question": "Mission 1 yêu cầu bạn mô tả gì?",
           "options": [
             { "id": "A", "text": "Toàn bộ doanh số quý của chi nhánh" },
-            { "id": "B", "text": "Giờ mở cửa mới của chi nhánh" },
+            { "id": "B", "text": "Giờ mở cửa mới của chi nhánh trong quý tới" },
             { "id": "C", "text": "Một kết quả bất thường tại chi nhánh của bạn" },
             { "id": "D", "text": "Mẫu báo cáo mới khác gì mẫu cũ" }
           ],
@@ -162,7 +162,7 @@
           "question": "Mission 2 ('explain what you will do') yêu cầu bạn viết gì?",
           "options": [
             { "id": "A", "text": "Nêu rõ hành động bạn sẽ làm để khắc phục" },
-            { "id": "B", "text": "Giải thích vì sao lỗi xảy ra" },
+            { "id": "B", "text": "Giải thích vì sao lỗi xảy ra trong lần giao hàng trước" },
             { "id": "C", "text": "Hỏi khách muốn màu gì" },
             { "id": "D", "text": "Xin lỗi thêm lần nữa" }
           ],
@@ -194,8 +194,8 @@
           "emailRef": "A",
           "question": "E-mail đề ký tên 'Customer Support — Willowbank Bank', không có tên người. Nên xưng hô thế nào?",
           "options": [
-            { "id": "A", "text": "Dear Mr. Support," },
-            { "id": "B", "text": "Hi there," },
+            { "id": "A", "text": "Dear Mr. Customer Support," },
+            { "id": "B", "text": "Hi there, Support Team," },
             { "id": "C", "text": "Dear Customer Support Team," },
             { "id": "D", "text": "Dear Mr. Cole," }
           ],
@@ -238,8 +238,8 @@
           "options": [
             { "id": "A", "text": "Doanh nghiệp ↔ khách hàng" },
             { "id": "B", "text": "Cấp trên ↔ cấp dưới trong cùng công ty" },
-            { "id": "C", "text": "Hai công ty đối tác" },
-            { "id": "D", "text": "Nhà tuyển dụng ↔ ứng viên" }
+            { "id": "C", "text": "Hai công ty đối tác ký hợp đồng với nhau" },
+            { "id": "D", "text": "Nhà tuyển dụng ↔ ứng viên xin việc" }
           ],
           "correctAnswers": ["B"],
           "explanation": "Regional Manager gửi cho Branch Supervisors. Trả lời cấp trên cần trang trọng và rõ ràng, không dùng 'Hi Victor'."
@@ -341,8 +341,8 @@
           "emailRef": "B",
           "question": "Hội viên viết 'I understand there may be a notice period.' Câu này ngụ ý gì?",
           "options": [
-            { "id": "A", "text": "Hội viên đang phàn nàn về quy định báo trước" },
-            { "id": "B", "text": "Hội viên yêu cầu miễn thời gian báo trước" },
+            { "id": "A", "text": "Hội viên đang phàn nàn rằng quy định báo trước của câu lạc bộ là bất hợp lý" },
+            { "id": "B", "text": "Hội viên muốn được miễn thời gian báo trước vì đã là khách lâu năm" },
             { "id": "C", "text": "Hội viên đã lường trước việc phải báo trước — bạn cần nêu rõ thời hạn cụ thể" },
             { "id": "D", "text": "Câu này không liên quan đến mission nào" }
           ],
@@ -370,8 +370,8 @@
           "emailRef": "C",
           "question": "E-mail đề viết: 'If your branch has changed its opening hours during the quarter, mention this.' Đây là gì?",
           "options": [
-            { "id": "A", "text": "Một câu hỏi bạn phải trả lời trong e-mail" },
-            { "id": "B", "text": "Một mission bắt buộc với mọi chi nhánh" },
+            { "id": "A", "text": "Một câu hỏi trực tiếp bạn bắt buộc phải trả lời trong e-mail" },
+            { "id": "B", "text": "Một mission bắt buộc với mọi chi nhánh, kể cả khi giờ mở cửa không đổi" },
             { "id": "C", "text": "Một câu xã giao, không cần xử lý" },
             { "id": "D", "text": "Một yêu cầu có điều kiện — chỉ áp dụng nếu chi nhánh bạn có đổi giờ" }
           ],
@@ -385,9 +385,9 @@
           "question": "Câu hỏi duy nhất bạn được đặt nên nhắm vào đâu?",
           "options": [
             { "id": "A", "text": "Would you like us to deliver the corrected cards to your office or to the conference venue?" },
-            { "id": "B", "text": "How many cards did you order?" },
-            { "id": "C", "text": "When is your conference?" },
-            { "id": "D", "text": "Are you sure the proof said dark navy?" }
+            { "id": "B", "text": "How many cards did you order, and which design did you choose for them?" },
+            { "id": "C", "text": "When is your conference, and how many guests are you expecting there?" },
+            { "id": "D", "text": "Are you completely sure that the proof you approved last week really showed dark navy?" }
           ],
           "correctAnswers": ["A"],
           "explanation": "B và C đã có trong đề ('five hundred', 'October 9'). D chất vấn khách trong khi khách còn giữ bản duyệt có chữ ký — vừa sai văn phong vừa sai sự thật."

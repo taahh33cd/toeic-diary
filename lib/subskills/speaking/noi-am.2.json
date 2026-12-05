@@ -21,11 +21,11 @@
             },
             {
               "id": "B",
-              "text": "ru - nin"
+              "text": "ru - n - in"
             },
             {
               "id": "C",
-              "text": "ru - nin (ru-nin)"
+              "text": "ru - nin"
             },
             {
               "id": "D",
@@ -45,7 +45,7 @@
           "options": [
             {
               "id": "A",
-              "text": "slee - pon (slee-pon)"
+              "text": "slee - pon"
             },
             {
               "id": "B",
@@ -81,7 +81,7 @@
             },
             {
               "id": "C",
-              "text": "wa - tchit (wa-tchit)"
+              "text": "wa - tchit"
             },
             {
               "id": "D",
@@ -101,7 +101,7 @@
           "options": [
             {
               "id": "A",
-              "text": "si - tup (si-tup)"
+              "text": "si - tup"
             },
             {
               "id": "B",
@@ -137,7 +137,7 @@
             },
             {
               "id": "C",
-              "text": "loo - kin (loo-kin)"
+              "text": "loo - kin"
             },
             {
               "id": "D",
@@ -368,7 +368,7 @@
           "options": [
             {
               "id": "A",
-              "text": "gi - vit (gi-vit)"
+              "text": "gi - vit"
             },
             {
               "id": "B",
@@ -396,7 +396,7 @@
           "options": [
             {
               "id": "A",
-              "text": "ste - pup (ste-pup)"
+              "text": "ste - pup"
             },
             {
               "id": "B",
@@ -428,7 +428,7 @@
             },
             {
               "id": "B",
-              "text": "ta - kit (ta-kit)"
+              "text": "ta - kit"
             },
             {
               "id": "C",
@@ -456,7 +456,7 @@
             },
             {
               "id": "B",
-              "text": "moo - von (moo-von)"
+              "text": "moo - von"
             },
             {
               "id": "C",
@@ -480,7 +480,7 @@
           "options": [
             {
               "id": "A",
-              "text": "pu - ton (pu-ton)"
+              "text": "pu - ton"
             },
             {
               "id": "B",
@@ -516,7 +516,7 @@
             },
             {
               "id": "C",
-              "text": "ca - mout (ca-mout)"
+              "text": "ca - mout"
             },
             {
               "id": "D",
@@ -536,7 +536,7 @@
           "options": [
             {
               "id": "A",
-              "text": "brea - kit (brea-kit)"
+              "text": "brea - kit"
             },
             {
               "id": "B",
@@ -572,7 +572,7 @@
             },
             {
               "id": "C",
-              "text": "ca - tchit (ca-tchit)"
+              "text": "ca - tchit"
             },
             {
               "id": "D",
@@ -592,7 +592,7 @@
           "options": [
             {
               "id": "A",
-              "text": "ge - tup (ge-tup)"
+              "text": "ge - tup"
             },
             {
               "id": "B",
@@ -628,7 +628,7 @@
             },
             {
               "id": "C",
-              "text": "lo - ckit (lo-ckit)"
+              "text": "lo - ckit"
             },
             {
               "id": "D",

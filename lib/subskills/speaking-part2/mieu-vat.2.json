@@ -427,7 +427,7 @@
           "options": [
             {
               "id": "A",
-              "text": "There is a bin positioning the corner."
+              "text": "There is a garbage bin positioning the corner."
             },
             {
               "id": "B",
@@ -463,7 +463,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is washing the vehicles."
+              "text": "Someone is washing the vehicles there."
             },
             {
               "id": "D",
@@ -548,7 +548,7 @@
             },
             {
               "id": "B",
-              "text": "Greenery is clung to the masonry."
+              "text": "Greenery is being clung to the masonry."
             },
             {
               "id": "C",
@@ -898,7 +898,7 @@
             },
             {
               "id": "C",
-              "text": "Visitors are showcased by pieces of art."
+              "text": "Visitors are being showcased by pieces of art."
             },
             {
               "id": "D",
@@ -1125,7 +1125,7 @@
             },
             {
               "id": "C",
-              "text": "A trellis system is supported by the vines."
+              "text": "A trellis system is being supported by the vines."
             },
             {
               "id": "D",

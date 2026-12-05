@@ -58,7 +58,7 @@
             { "id": "A", "text": "Both large cities and small towns have advantages and disadvantages." },
             { "id": "B", "text": "I would rather live in a small town, mainly because of the cost of living and the sense of community." },
             { "id": "C", "text": "Living in a large city is very expensive nowadays." },
-            { "id": "D", "text": "This is a difficult question because it depends on each person's situation." }
+            { "id": "D", "text": "This is a difficult question to answer because it depends on each person's job, family and situation." }
           ],
           "correctAnswers": ["B"],
           "explanation": "A và D đều là kiểu «tuỳ người» — với dạng chọn-1-trong-2 thì đó là không chọn. C nêu một nhận định về thành phố lớn nhưng không cho biết bạn thích sống ở đâu. B vừa chọn dứt khoát, vừa hé ra hai lý do sẽ triển khai — người chấm đọc một câu đã hình dung được cả bài."
@@ -83,7 +83,7 @@
           "passageRef": "p4",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "New chairs and desks would make the office much more comfortable for everyone." },
+            { "id": "A", "text": "New chairs and desks would make the office much more comfortable for everyone who works there every day." },
             { "id": "B", "text": "The company should think carefully before spending money on the office." },
             { "id": "C", "text": "All three options would improve the office in different ways." },
             { "id": "D", "text": "Of the three options, I believe the company should create a quiet room for focused work." }
@@ -98,9 +98,9 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Other cities should indeed make public transport free, because the benefits reach residents, businesses and the environment alike." },
-            { "id": "B", "text": "Public transport in my city is often crowded and arrives late." },
+            { "id": "B", "text": "Public transport in my city is often crowded and arrives late, so many people still prefer to drive to work every day." },
             { "id": "C", "text": "Yes, I think so, because it is good for everyone." },
-            { "id": "D", "text": "Free public transport is an interesting idea that many cities are discussing today." }
+            { "id": "D", "text": "Free public transport is an interesting idea that many cities around the world are discussing and testing today." }
           ],
           "correctAnswers": ["A"],
           "explanation": "C tuy có trả lời nhưng «good for everyone» rỗng tới mức không chứng minh được gì. D và B lạc khỏi câu hỏi «có nên hay không». A vừa trả lời dứt khoát, vừa nêu ba bên chịu tác động — đó là cách làm dày một bài dạng chính sách, thay vì chỉ nói cảm nghĩ cá nhân."

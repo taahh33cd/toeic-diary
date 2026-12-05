@@ -3,7 +3,7 @@
   "skill": {
     "id": "skill_5",
     "name": "Kỹ năng Nối âm (Linking Sounds)",
-    "description": "78 bài tập tập trung vào kỹ năng nối Phụ âm cuối của từ đằng trước với Nguyên âm đầu của từ đằng sau để câu nói trôi chảy, tự nhiên."
+    "description": "77 bài tập tập trung vào kỹ năng nối Phụ âm cuối của từ đằng trước với Nguyên âm đầu của từ đằng sau để câu nói trôi chảy, tự nhiên."
   },
   "levels": [
     {
@@ -98,34 +98,6 @@
             "D"
           ],
           "explanation": "/k/ cuối 'look' nối với /æ/ đầu 'at'. Phiên âm: /lʊ - kæt/."
-        },
-        {
-          "id": "noi-am-5-e06",
-          "type": "multiple_choice",
-          "instruction": "Cụm 'hold on' được nối âm như thế nào?",
-          "tts_text": "hold on",
-          "options": [
-            {
-              "id": "A",
-              "text": "ho - don"
-            },
-            {
-              "id": "B",
-              "text": "hold - on (không nối)"
-            },
-            {
-              "id": "C",
-              "text": "hol - d - on"
-            },
-            {
-              "id": "D",
-              "text": "hol - don"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "/d/ cuối nối với /ɒ/ đầu 'on'. Phiên âm: /hoʊl - dɒn/."
         },
         {
           "id": "noi-am-5-e07",

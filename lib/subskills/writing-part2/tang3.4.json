@@ -48,9 +48,9 @@
           "id": "t3-4-e4",
           "question": "Sau lời chào cuối «Sincerely,», dòng tiếp theo phải là gì?",
           "options": [
-            { "id": "A", "text": "Câu kết của thư" },
+            { "id": "A", "text": "Câu kết của thư (closing sentence)" },
             { "id": "B", "text": "Tên bạn (và chức danh nếu có)" },
-            { "id": "C", "text": "Xưng hô người nhận" },
+            { "id": "C", "text": "Xưng hô người nhận một lần nữa" },
             { "id": "D", "text": "Ngày tháng" }
           ],
           "correctAnswers": ["B"],
@@ -89,8 +89,8 @@
           "options": [
             { "id": "A", "text": "Talk to you later!" },
             { "id": "B", "text": "Best wishes," },
-            { "id": "C", "text": "Sincerely," },
-            { "id": "D", "text": "Cordially," }
+            { "id": "C", "text": "Sincerely yours," },
+            { "id": "D", "text": "Yours truly," }
           ],
           "correctAnswers": ["A"],
           "explanation": "Thang trong giáo trình: Talk to you later! (casual) → Best wishes → Regards → Best regards → Sincerely → Sincerely yours → Yours truly → Cordially (formal)."

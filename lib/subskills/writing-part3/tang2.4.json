@@ -41,10 +41,10 @@
           "passageRef": "p1",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Communication is the most important skill for any manager." },
+            { "id": "A", "text": "Communication is the most important skill for any manager who wants to lead a team well." },
             { "id": "B", "text": "I disagree, because a manager who explains everything slows the team down in exactly the moments when speed matters." },
-            { "id": "C", "text": "A good manager should explain the reason behind every instruction they give." },
-            { "id": "D", "text": "Sometimes explaining helps and sometimes it wastes time." }
+            { "id": "C", "text": "A good manager should always explain the reason behind every instruction they give, so that the whole team understands it." },
+            { "id": "D", "text": "Sometimes explaining helps the team and sometimes it wastes time, depending on the situation." }
           ],
           "correctAnswers": ["B"],
           "explanation": "C chép nguyên đề. A đúng nhưng nói về kỹ năng nói chung. D đứng giữa. B phản đối và chỉ ra ngay chỗ yếu của nhận định — chữ «every». Bắt lấy một lượng từ tuyệt đối trong đề rồi tấn công nó là cách dựng luận điểm sắc nhất ở dạng này."
@@ -56,9 +56,9 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Daily meetings can be useful, though they are not right for every team." },
-            { "id": "B", "text": "Meetings take up a great deal of time in most offices." },
+            { "id": "B", "text": "Meetings take up a great deal of time in most offices, and many workers complain that they rarely lead to any decisions." },
             { "id": "C", "text": "The daily meeting works better, because a problem spotted on Monday costs far less than the same problem found on Friday." },
-            { "id": "D", "text": "It depends on the size of the team and the kind of work it does." }
+            { "id": "D", "text": "It depends on the size of the team and the kind of work it does every day." }
           ],
           "correctAnswers": ["C"],
           "explanation": "A và D né chọn bằng hai cách khác nhau, nhưng cùng để lại một bài không có luận điểm. B là nhận xét chung. C chọn rõ và kèm một lý do có thể đo được bằng chi phí, nên hai đoạn thân bài đã có sẵn hướng."
@@ -69,7 +69,7 @@
           "passageRef": "p3",
           "question": "Câu mở bài nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Letting staff choose their projects is the best management idea of the last decade." },
+            { "id": "A", "text": "Letting staff choose their own projects is the best management idea of the last decade, and every company should try it now." },
             { "id": "B", "text": "I think this approach only works in very small companies." },
             { "id": "C", "text": "Choosing a project means deciding which task you will work on." },
             { "id": "D", "text": "When people pick their own work they bring more to it, and they also leave gaps that somebody has to fill." }
@@ -84,9 +84,9 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Of the three changes, clearer written instructions would save the most time, because a badly written request is repeated by everyone who reads it." },
-            { "id": "B", "text": "All three changes would improve how the department works." },
+            { "id": "B", "text": "All three changes would improve how the department works, and each would suit a different kind of team." },
             { "id": "C", "text": "Shorter meetings would give everyone more time to do their actual work." },
-            { "id": "D", "text": "Every department should look carefully at how it communicates." }
+            { "id": "D", "text": "Every department should look carefully at how it communicates, both in its weekly meetings and in the written instructions it sends out." }
           ],
           "correctAnswers": ["A"],
           "explanation": "A chọn rõ, nhắc được ba phương án, và nêu cơ chế («ai đọc cũng phải hỏi lại») thay vì chỉ khẳng định. C chọn nhưng nói như thể không có hai phương án kia. B không chọn, D né."
@@ -97,9 +97,9 @@
           "passageRef": "p5",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Work-life balance has become an important topic in recent years." },
+            { "id": "A", "text": "Work-life balance has become an important topic in recent years, especially since more people started working from home after the pandemic." },
             { "id": "B", "text": "Other companies should adopt the rule, because a message sent at nine is answered badly at nine and repaired badly at nine the next morning." },
-            { "id": "C", "text": "Nobody likes being messaged late in the evening." },
+            { "id": "C", "text": "Nobody likes being messaged late in the evening, especially after a long and tiring day at the office." },
             { "id": "D", "text": "Some employees do not mind replying in the evening at all." }
           ],
           "correctAnswers": ["B"],

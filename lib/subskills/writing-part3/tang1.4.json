@@ -222,7 +222,7 @@
           "passageRef": "p3",
           "question": "Bài nào trả lời ĐÚNG việc đề giao?",
           "options": [
-            { "id": "A", "text": "Một bài mô tả một phố đi bộ nổi tiếng và không khí ở đó vào cuối tuần." },
+            { "id": "A", "text": "Một bài mô tả một phố đi bộ nổi tiếng và không khí sôi động ở đó vào các buổi tối cuối tuần." },
             { "id": "B", "text": "Một bài giải thích lịch sử của việc quy hoạch đường phố." },
             { "id": "C", "text": "Một bài lập luận rằng mọi thành phố nên cấm xe ở trung tâm." },
             { "id": "D", "text": "Một bài nêu hai lợi ích kèm ví dụ, hai bất lợi kèm ví dụ, rồi ngả về một bên ở kết bài." }

@@ -19,7 +19,7 @@
           "options": [
             {
               "id": "A",
-              "text": "They might be sleeping."
+              "text": "They might be sleeping at their desks."
             },
             {
               "id": "B",
@@ -49,7 +49,7 @@
           "options": [
             {
               "id": "A",
-              "text": "She seems noisy."
+              "text": "She seems nervous."
             },
             {
               "id": "B",
@@ -323,7 +323,7 @@
             },
             {
               "id": "B",
-              "text": "He might be a customer."
+              "text": "He might be a customer at a restaurant."
             },
             {
               "id": "C",
@@ -413,7 +413,7 @@
             },
             {
               "id": "B",
-              "text": "He is probably buying groceries."
+              "text": "He is probably buying some groceries."
             },
             {
               "id": "C",
@@ -477,7 +477,7 @@
             },
             {
               "id": "C",
-              "text": "Overall, it seems like a hospital room."
+              "text": "Overall, it seems like a hospital waiting room."
             },
             {
               "id": "D",
@@ -563,7 +563,7 @@
             },
             {
               "id": "B",
-              "text": "He might be washing dishes."
+              "text": "He might be washing the dirty dishes."
             },
             {
               "id": "C",
@@ -683,7 +683,7 @@
             },
             {
               "id": "B",
-              "text": "She is probably washing clothes."
+              "text": "She is probably washing her clothes at home."
             },
             {
               "id": "C",
@@ -721,7 +721,7 @@
             },
             {
               "id": "D",
-              "text": "He might be teaching a class."
+              "text": "He might be teaching a math class."
             }
           ],
           "correct_answers": [
@@ -751,7 +751,7 @@
             },
             {
               "id": "D",
-              "text": "She seems asleep."
+              "text": "She seems annoyed."
             }
           ],
           "correct_answers": [

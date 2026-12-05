@@ -22,7 +22,7 @@
           "id": "t4-5-e2",
           "question": "Câu này thuộc nhóm chức năng nào? «We expect that you will continue to use our services.»",
           "options": [
-            { "id": "A", "text": "Cung cấp thông tin" },
+            { "id": "A", "text": "Cung cấp thông tin cho khách" },
             { "id": "B", "text": "Câu kết của thư xin lỗi" },
             { "id": "C", "text": "Phàn nàn" },
             { "id": "D", "text": "Xưng hô" }
@@ -36,7 +36,7 @@
           "question": "Bạn phải nêu MỘT lý do khiến sự cố xảy ra. Cách viết nào tốt nhất?",
           "options": [
             { "id": "A", "text": "Không giải thích, chỉ xin lỗi" },
-            { "id": "B", "text": "Nêu chung chung: «Due to some problems, we had to close rooms.»" },
+            { "id": "B", "text": "Nêu chung chung: «Due to some problems in the hotel, we had to close several of our rooms.»" },
             { "id": "C", "text": "Nêu nguyên nhân cụ thể: «A burst pipe on the fourth floor forced us to close six rooms.»" },
             { "id": "D", "text": "Đổ lỗi cho khách hàng" }
           ],
@@ -62,8 +62,8 @@
           "question": "Câu nào phù hợp làm câu bồi thường (mission «make an offer»)?",
           "options": [
             { "id": "A", "text": "To compensate for the inconvenience, we would like to offer you a complimentary dinner." },
-            { "id": "B", "text": "I am writing to complain about the cold food." },
-            { "id": "C", "text": "Could you tell me what time you arrived?" },
+            { "id": "B", "text": "I am writing to complain about the cold food served at your restaurant." },
+            { "id": "C", "text": "Could you tell me what time you arrived at the restaurant that evening?" },
             { "id": "D", "text": "Dear Ms. Benson," }
           ],
           "correctAnswers": ["A"],
@@ -74,7 +74,7 @@
           "id": "t4-5-e6",
           "question": "Trong thư PHÀN NÀN, chi tiết nào làm thư có sức nặng nhất?",
           "options": [
-            { "id": "A", "text": "Nhiều tính từ chỉ sự tức giận" },
+            { "id": "A", "text": "Thật nhiều tính từ chỉ sự tức giận của bạn" },
             { "id": "B", "text": "Ngày giờ, số tiền, mã đơn hàng cụ thể" },
             { "id": "C", "text": "Doạ sẽ kiện ra toà" },
             { "id": "D", "text": "Viết chữ in hoa cho nổi bật" }
@@ -88,9 +88,9 @@
           "question": "Câu nào là cách từ chối LỊCH SỰ nhất?",
           "options": [
             { "id": "A", "text": "No." },
-            { "id": "B", "text": "I cannot come." },
+            { "id": "B", "text": "I cannot come to the party because I do not want to." },
             { "id": "C", "text": "I am afraid I will not be able to attend, as I will be abroad on that date." },
-            { "id": "D", "text": "Maybe I will come, maybe not." }
+            { "id": "D", "text": "Maybe I will come, maybe not, it depends on my mood that day." }
           ],
           "correctAnswers": ["C"],
           "explanation": "Từ chối lịch sự = đệm («I am afraid») + từ chối rõ ràng + lý do ngắn. D vừa cộc lốc vừa mơ hồ."

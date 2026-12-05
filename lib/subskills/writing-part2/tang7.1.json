@@ -77,7 +77,7 @@
           "options": [
             { "id": "A", "text": "Câu hỏi" },
             { "id": "B", "text": "Đề xuất — gợi ý người ta nên nghỉ" },
-            { "id": "C", "text": "Yêu cầu — bảo người ta đừng đến" },
+            { "id": "C", "text": "Yêu cầu — bảo người ta đừng đến văn phòng hôm đó" },
             { "id": "D", "text": "Thông tin — cho người ta biết một điều gì đó" }
           ],
           "correctAnswers": ["D"],
@@ -127,10 +127,10 @@
           "id": "t7-1-e8",
           "question": "Câu này thuộc loại nào? «Please note that the refund will appear on your statement within five business days.»",
           "options": [
-            { "id": "A", "text": "Đề xuất" },
+            { "id": "A", "text": "Đề xuất — gợi ý một hướng giải quyết" },
             { "id": "B", "text": "Yêu cầu — vì có chữ «Please»" },
             { "id": "C", "text": "Thông tin — cho người ta biết một điều gì đó" },
-            { "id": "D", "text": "Câu hỏi" }
+            { "id": "D", "text": "Câu hỏi — cần người đọc trả lời lại" }
           ],
           "correctAnswers": ["C"],
           "explanation": "Bẫy chữ «Please». «Please note that…» chỉ là cách nói lịch sự để mở đầu một THÔNG TIN, không bắt người ta làm gì cả. So sánh: «Please send us the receipt» mới là yêu cầu thật.\n(B) sai — «Please» đứng trước «note that» thì cả cụm chỉ có tác dụng nhấn mạnh, không tạo ra hành động nào cho người nhận."
@@ -176,7 +176,7 @@
           "question": "Directions ghi «make ONE suggestion». Câu nào hoàn thành đúng mission?",
           "options": [
             { "id": "A", "text": "It might be helpful to run a short hands-on demonstration after the slides." },
-            { "id": "B", "text": "Could you print the materials for everyone in my team?" },
+            { "id": "B", "text": "Could you print the training materials for everyone in my team before Tuesday?" },
             { "id": "C", "text": "I will attend the Tuesday morning session." },
             { "id": "D", "text": "How many people have signed up for the Thursday session?" }
           ],
@@ -205,7 +205,7 @@
           "options": [
             { "id": "A", "text": "Có — vì nó là câu hỏi Yes/No hoàn chỉnh" },
             { "id": "B", "text": "Không — vì đây là lời ĐỀ NGHỊ GIÚP (offer), không phải xin thông tin" },
-            { "id": "C", "text": "Không — vì câu hỏi bắt buộc phải bắt đầu bằng WH-word" },
+            { "id": "C", "text": "Không — vì câu hỏi trong bài thi bắt buộc phải bắt đầu bằng một WH-word như What, Where" },
             { "id": "D", "text": "Có — vì bất kỳ câu nào có dấu hỏi cũng tính là question" }
           ],
           "correctAnswers": ["B"],
@@ -308,7 +308,7 @@
           "options": [
             { "id": "A", "text": "It might be worth scheduling both sessions in the afternoon, since the morning shift is usually busiest." },
             { "id": "B", "text": "You must change the schedule because Tuesday morning is too busy." },
-            { "id": "C", "text": "You should hold the session in the afternoon so that more people can come." },
+            { "id": "C", "text": "You should hold both sessions in the afternoon so that more people from the team can come." },
             { "id": "D", "text": "Can you change the schedule to the afternoon?" }
           ],
           "correctAnswers": ["A"],

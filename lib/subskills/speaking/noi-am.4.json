@@ -182,7 +182,7 @@
           "options": [
             {
               "id": "A",
-              "text": "lo - vit (lo-vit)"
+              "text": "lo - vit"
             },
             {
               "id": "B",
@@ -210,7 +210,7 @@
           "options": [
             {
               "id": "A",
-              "text": "wa - kup (wa-kup)"
+              "text": "wa - kup"
             },
             {
               "id": "B",
@@ -242,7 +242,7 @@
             },
             {
               "id": "B",
-              "text": "hi - dout (hi-dout)"
+              "text": "hi - dout"
             },
             {
               "id": "C",
@@ -270,7 +270,7 @@
             },
             {
               "id": "B",
-              "text": "dri - von (dri-von)"
+              "text": "dri - von"
             },
             {
               "id": "C",
@@ -294,7 +294,7 @@
           "options": [
             {
               "id": "A",
-              "text": "shu - tit (shu-tit)"
+              "text": "shu - tit"
             },
             {
               "id": "B",
@@ -326,11 +326,11 @@
             },
             {
               "id": "B",
-              "text": "clea - nout (clea-nout)"
+              "text": "clea - nout"
             },
             {
               "id": "C",
-              "text": "clea - nout"
+              "text": "clea - n - out"
             },
             {
               "id": "D",
@@ -358,7 +358,7 @@
             },
             {
               "id": "C",
-              "text": "ma - tchit (ma-tchit)"
+              "text": "ma - tchit"
             },
             {
               "id": "D",
@@ -378,7 +378,7 @@
           "options": [
             {
               "id": "A",
-              "text": "se - tup (se-tup)"
+              "text": "se - tup"
             },
             {
               "id": "B",
@@ -414,7 +414,7 @@
             },
             {
               "id": "C",
-              "text": "che - ckout (che-ckout)"
+              "text": "che - ckout"
             },
             {
               "id": "D",

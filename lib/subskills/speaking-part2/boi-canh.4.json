@@ -283,7 +283,7 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture taken an office."
+              "text": "This picture taken an office with some desks."
             },
             {
               "id": "B",
@@ -391,11 +391,11 @@
           "options": [
             {
               "id": "A",
-              "text": "meal house"
+              "text": "meal-serving building"
             },
             {
               "id": "B",
-              "text": "food room"
+              "text": "food-eating room"
             },
             {
               "id": "C",
@@ -569,7 +569,7 @@
             },
             {
               "id": "C",
-              "text": "greeting desk"
+              "text": "greeting counter"
             },
             {
               "id": "D",
@@ -908,11 +908,11 @@
             },
             {
               "id": "B",
-              "text": "people at an office"
+              "text": "people at an office in a room together"
             },
             {
               "id": "C",
-              "text": "workers in room"
+              "text": "workers in room for meeting time"
             },
             {
               "id": "D",
@@ -1350,7 +1350,7 @@
           "options": [
             {
               "id": "A",
-              "text": "pedestrian walking"
+              "text": "pedestrian sidewalk"
             },
             {
               "id": "B",

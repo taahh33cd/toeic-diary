@@ -42,9 +42,9 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Holding+Pen",
           "image_path": "images/part2/s3/holding_pen.jpg",
           "options": [
-            { "id": "A", "text": "The man is hold a pen." },
+            { "id": "A", "text": "The man is hold a pen in his right hand." },
             { "id": "B", "text": "The man is holding a pen in his right hand." },
-            { "id": "C", "text": "The man holding a pen." },
+            { "id": "C", "text": "The man holding a pen in his right hand." },
             { "id": "D", "text": "The man holds a pen." }
           ],
           "correct_answers": [ "B" ],
@@ -250,7 +250,7 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Examining",
           "image_path": "images/part2/s3/examining.jpg",
           "options": [
-            { "id": "A", "text": "He is looking for his face." },
+            { "id": "A", "text": "He is looking for his face in the big mirror." },
             { "id": "B", "text": "He is seeing a mirror." },
             { "id": "C", "text": "He is watching himself." },
             { "id": "D", "text": "He is examining himself in the mirror." }
@@ -597,9 +597,9 @@
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Folded+Arms",
           "image_path": "images/part2/s3/folded_arms.jpg",
           "options": [
-            { "id": "A", "text": "He is holding his arms." },
+            { "id": "A", "text": "He is holding his arms in front of him." },
             { "id": "B", "text": "He has folded arms." },
-            { "id": "C", "text": "He folding his arms." },
+            { "id": "C", "text": "He folding his arms while standing." },
             { "id": "D", "text": "He is standing with his arms folded." }
           ],
           "correct_answers": [ "D" ],
@@ -787,7 +787,7 @@
             { "id": "A", "text": "Many people stand." },
             { "id": "B", "text": "A group of people is gathered around the table." },
             { "id": "C", "text": "People are crowding." },
-            { "id": "D", "text": "The people is standing together." }
+            { "id": "D", "text": "The people is standing together around the big table." }
           ],
           "correct_answers": [ "B" ],
           "explanation": "'A group of people is gathered' (được tụ tập) diễn đạt một cảnh đông người một cách chuyên nghiệp."
@@ -966,7 +966,7 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Reaching",
           "image_path": "images/part2/s3/reaching.jpg",
           "options": [
-            { "id": "A", "text": "Đang tìm kiếm một vật." },
+            { "id": "A", "text": "Đang tìm kiếm một vật bị thất lạc ở đâu đó." },
             { "id": "B", "text": "Đang chạm vào một vật." },
             { "id": "C", "text": "Đang lấy/vươn tay ra để với một vật." },
             { "id": "D", "text": "Đang chỉ tay vào một vật." }

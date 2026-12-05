@@ -199,7 +199,7 @@
           "id": "t7-1-h1",
           "question": "Bài đang thừa 40 từ và cần cắt. Nên cắt câu nào TRƯỚC?",
           "options": [
-            { "id": "A", "text": "Một ví dụ cụ thể ở đoạn thân bài thứ hai." },
+            { "id": "A", "text": "Một ví dụ cụ thể ở đoạn thân bài thứ hai, vì nó dài nhất." },
             { "id": "B", "text": "Câu nhượng bộ ở kết bài." },
             { "id": "C", "text": "Câu mở bài kiểu «Ngày nay xã hội phát triển rất nhanh»." },
             { "id": "D", "text": "Câu chủ đề của đoạn thân bài thứ nhất." }
