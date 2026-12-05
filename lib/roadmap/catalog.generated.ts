@@ -2,7 +2,7 @@
 // Sửa dải điểm / thời lượng / nhãn thì sửa lib/roadmap/catalog.meta.ts rồi chạy:
 //   npm run build:catalog
 //
-// Tổng: 591 mục.
+// Tổng: 609 mục.
 
 import type { CatalogItem } from "./types";
 
@@ -12808,6 +12808,350 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     }
   },
   {
+    "id": "sub.part5.qua-khu-hoan-thanh.l1",
+    "title": "Part 5 · Quá khứ hoàn thành — Nhận diện thì",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l1",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 600,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l2",
+    "title": "Part 5 · Quá khứ hoàn thành — Dấu hiệu thời gian",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l2",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 650,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l1"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l3",
+    "title": "Part 5 · Quá khứ hoàn thành — Kết nối Việt–Anh",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l3",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 300,
+    "bandMax": 750,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l2"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l4",
+    "title": "Part 5 · Quá khứ hoàn thành — Chia động từ",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l4",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 350,
+    "bandMax": 800,
+    "estMinutes": 15,
+    "rank": 4,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l3"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l4",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l5",
+    "title": "Part 5 · Quá khứ hoàn thành — Phân biệt 2 thì",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l5",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 500,
+    "bandMax": 900,
+    "estMinutes": 15,
+    "rank": 5,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l4"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l5",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l6",
+    "title": "Part 5 · Quá khứ hoàn thành — TOEIC Part 5",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l6",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 550,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 6,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l5"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l6",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l1",
+    "title": "Part 5 · Quá khứ tiếp diễn — Nhận diện thì",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l1",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 600,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l2",
+    "title": "Part 5 · Quá khứ tiếp diễn — Dấu hiệu thời gian",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l2",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 650,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l1"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l3",
+    "title": "Part 5 · Quá khứ tiếp diễn — Kết nối Việt–Anh",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l3",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 300,
+    "bandMax": 750,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l2"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l4",
+    "title": "Part 5 · Quá khứ tiếp diễn — Chia động từ",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l4",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 350,
+    "bandMax": 800,
+    "estMinutes": 15,
+    "rank": 4,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l3"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l4",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l5",
+    "title": "Part 5 · Quá khứ tiếp diễn — Phân biệt 2 thì",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l5",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 500,
+    "bandMax": 900,
+    "estMinutes": 15,
+    "rank": 5,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l4"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l5",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l6",
+    "title": "Part 5 · Quá khứ tiếp diễn — TOEIC Part 5",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l6",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 550,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 6,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l5"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l6",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
     "id": "sub.part5.tuong-lai-don.l1",
     "title": "Part 5 · Tương lai đơn — Nhận diện thì",
     "href": "/subskills/reading/part5/tuong-lai-don/l1",
@@ -12974,6 +13318,178 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "subskill",
       "part": "r5-tuong-lai-don",
+      "questionWord": "l6",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l1",
+    "title": "Part 5 · Tương lai hoàn thành — Nhận diện thì",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l1",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 600,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l2",
+    "title": "Part 5 · Tương lai hoàn thành — Dấu hiệu thời gian",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l2",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 650,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l1"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l3",
+    "title": "Part 5 · Tương lai hoàn thành — Kết nối Việt–Anh",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l3",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 300,
+    "bandMax": 750,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l2"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l4",
+    "title": "Part 5 · Tương lai hoàn thành — Chia động từ",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l4",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 350,
+    "bandMax": 800,
+    "estMinutes": 15,
+    "rank": 4,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l3"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l4",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l5",
+    "title": "Part 5 · Tương lai hoàn thành — Phân biệt 2 thì",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l5",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 500,
+    "bandMax": 900,
+    "estMinutes": 15,
+    "rank": 5,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l4"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l5",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l6",
+    "title": "Part 5 · Tương lai hoàn thành — TOEIC Part 5",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l6",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 550,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 6,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l5"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
       "questionWord": "l6",
       "minScore": 80,
       "minExercises": 1

@@ -17,9 +17,9 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 | Part 3/4 drills (5 cấp) | Phân loại câu hỏi, đoán trước, bắt paraphrase, câu hàm ý, câu bảng biểu | L3–4 | 10–990 theo cấp | 3 | A |
 | Nghe sâu Part 3/4 (230 đoạn ETS) | Nghe → transcript → nhại → nghe chay | L3–4 | 400+ | 3 | A |
 | Chunking (Nghe / Nói) | Cắt câu thành cụm nghĩa, ngắt nhịp khi đọc | L3–4, S Q1–2 | 300–800 | 1, 5, 8 | A |
-| Part 5 · Thì (5/12 thì có bài) | Nhận diện → dấu hiệu → chia → phân biệt 2 thì → đề thật | R5–6 | 10–990 theo cấp | 4 | A (mới có 5 thì) |
+| Part 5 · Thì (8/12 thì có bài) | Nhận diện → dấu hiệu → chia → phân biệt 2 thì → đề thật | R5–6 | 10–990 theo cấp | 4 | A |
 | Từ nối (6 nhóm) | Liên từ / giới từ / trạng từ nối cùng nghĩa, khác loại | R5–7 | 300–990 | 4 | A |
-| Động từ bất quy tắc (6 nhóm) | V2/V3 theo quy luật biến đổi | R5, W Q1–5 | 10–650 | 4, 7 | B |
+| Động từ bất quy tắc (6 nhóm) | V2/V3 theo quy luật biến đổi | R5, W Q1–5 | 10–650 | 4, 7 | A |
 | Dịch Anh–Việt (11 nhóm) | Sửa 11 phản xạ dịch hỏng (bị động, tham chiếu, từ đa nghĩa…) | R6–7 | 300–800 | 5 | A |
 | Part 7 · dạng câu hỏi | Hiểu đề → chọn chiến lược đọc → tìm căn cứ | R7 | 450–990 | 6 | A (đã sửa vị trí đáp án) |
 | Đặt câu nhanh (Viết / Nói) | Từ đã biết → bật ra câu trong thời gian đếm ngược | S Q5–11, W Q1–7 | 300–750 | 7 | A |
@@ -47,6 +47,11 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
    "That's true, the revised schedule was sent…", tức là tự mâu thuẫn. Đã chuyển khoá sang
    "That's right, the team lead is still compiling…" và viết lại lời giải. Không đụng chữ có audio.
 
+5. **Động từ bất quy tắc L6**: 59 phương án là từ bịa (buyed, sellen…) → thay bằng dạng có thật (buy, to sell, selling…).
+6. **Part 5**: viết thêm Quá khứ tiếp diễn, Quá khứ hoàn thành, Tương lai hoàn thành (6 level × 20 câu mỗi thì). Hub ghi đúng số thì có bài.
+7. **Part 2 Medium bài 4** (chờ sinh audio, xem mục 3.1): viết lại phương án nhiễu 130 câu theo kiểu ETS; sửa 3 câu Where Easy
+   và bài Ghép Yes/No Medium.
+
 ## 3. Còn tồn, cần anh/chị quyết
 
 | # | Vấn đề | Mức | Đề xuất |
@@ -55,8 +60,6 @@ Chất lượng: **A** dùng được ngay · **B** dùng được nhưng còn l
 | 2 | **Speaking P1 lặp 68%.** Mỗi kỹ năng có 20 bộ × 75 câu, nhưng chỉ ~430–1.030 câu khác nhau. Bộ 6–20 phần lớn là xáo lại bộ trước. | Cao | Gom còn 5–7 bộ thật sự khác nhau; hoặc sinh thêm câu mới. Đổi số bộ thì ảnh hưởng tiến độ đã lưu theo số thứ tự bộ, nên phải chuyển tiến độ cũ sang. |
 | 3 | **"Đáp án đúng là phương án dài nhất"**: Writing P3 75%, Speaking P1 64%, Writing P2 63%, Speaking P2 58% (ngẫu nhiên chỉ ~25%). Đây là mẹo đoán được. | Trung bình | Khi viết thêm câu, cho phương án nhiễu dài tương đương. Audit đã in tỉ lệ này cho từng khu để theo dõi. |
 | 4 | Ngắt nghỉ dạng "chọn 1 dấu /": một số bộ có thêm một chỗ ngắt cũng hợp lý (giữa chủ ngữ và vị ngữ). | Trung bình | Đổi sang dạng "đánh dấu mọi chỗ ngắt" (Chunking đã có sẵn kiểu này). |
-| 5 | Động từ bất quy tắc L6 ("TOEIC Part 5") dùng từ không có thật làm phương án nhiễu (sellen, understanded, meaned). Đề thật không bao giờ làm vậy, nên loại quá dễ. | Thấp | Thay bằng dạng thật (sold / selling / to sell / sells). |
-| 6 | Part 5 mới có 5/12 thì nhưng hub ghi "12 thì, 6 levels mỗi thì". Hub cũng ghi "Listening: Part 3, 4 sắp ra" và "Speaking: Part 2, 3 sắp ra" trong khi đã mở. | Thấp | Sửa ở phase 2, khi hub đọc mô tả từ registry. |
 | 7 | Dải điểm khai ở hai nơi lệch nhau (Part 3 L5: dữ liệu ghi "900+", catalog ghi 600–990). Catalog lộ trình chưa có Đặt câu nhanh, Part 7 dạng câu hỏi, Chunking nhánh Nói, và các subskill Speaking/Writing. | Trung bình | Phase 2: registry là nguồn duy nhất cho cả hub, dashboard và lộ trình. |
 | 8 | Writing P1: lời giải chỉ chép lại đáp án + bản dịch, không giải thích vì sao phương án khác sai. | Thấp | Bổ sung dần. |
 
