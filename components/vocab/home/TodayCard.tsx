@@ -3,27 +3,25 @@
 import Link from "next/link";
 
 /**
- * Một khối, một việc chính: ôn từ đến hạn hôm nay (gộp mọi bộ), kèm mục tiêu
- * XP từ vựng trong ngày và chuỗi ngày học. Game và bảng xếp hạng ở trang Ôn tập.
+ * Một khối, một việc chính: phiên ôn 10 từ (giống nút ở trang Ôn tập — đến
+ * hạn trước, hết thì lấy từ đang học), kèm mục tiêu XP và chuỗi ngày.
+ * Game, xếp hạng và tiến độ ở trang Ôn tập.
  */
 export default function TodayCard({
   dueCount,
-  upcomingCount,
   todayXp,
   goal,
   streak,
   onStart,
 }: {
   dueCount: number;
-  upcomingCount: number;
   todayXp: number;
   goal: number;
   streak: number;
-  onStart: (scope: "due" | "upcoming") => void;
+  onStart: () => void;
 }) {
   const C = 2 * Math.PI * 26;
-  const phut = Math.max(1, Math.ceil((Math.min(dueCount, 10) * 18) / 60));
-  const hetHan = dueCount === 0;
+  const conThieu = Math.max(0, goal - todayXp);
 
   return (
     <section className="rounded-2xl px-4 py-4 sm:px-6 flex items-center gap-4 flex-wrap" style={{ background: "#3A2A1F", color: "#FBF4EA" }} aria-label="Ôn hôm nay">
@@ -39,21 +37,19 @@ export default function TodayCard({
       </div>
 
       <div className="flex-1" style={{ minWidth: 200 }}>
-        <p className="text-lg font-bold">{hetHan ? "Đã ôn hết từ đến hạn" : `${dueCount} từ đến hạn hôm nay`}</p>
+        <p className="text-lg font-bold">{conThieu > 0 ? `Còn ${conThieu} XP là xong mục tiêu` : "Đã đạt mục tiêu hôm nay!"}</p>
         <p className="text-sm" style={{ color: "#E2D2BE" }}>
-          {hetHan ? (upcomingCount > 0 ? `Có thể học trước ${upcomingCount} từ sắp đến hạn.` : "Tra và lưu thêm từ mới ở ô phía trên.") : `Khoảng ${phut} phút · gộp từ mọi bộ`}
+          {dueCount > 0 ? `${dueCount} từ đến hạn` : "Không có từ đến hạn — ôn trước các từ đang học"}
           {streak > 0 ? ` · chuỗi ${streak} ngày` : ""}
         </p>
       </div>
 
       <div className="flex gap-2 flex-wrap w-full sm:w-auto">
-        {(!hetHan || upcomingCount > 0) && (
-          <button type="button" onClick={() => onStart(hetHan ? "upcoming" : "due")} className="rounded-xl px-7 font-bold flex-1 sm:flex-none" style={{ minHeight: 48, background: "#F0A36B", color: "#2B2118" }}>
-            {hetHan ? "Học trước" : "Bắt đầu ôn"}
-          </button>
-        )}
+        <button type="button" onClick={onStart} className="rounded-xl px-6 font-bold flex-1 sm:flex-none" style={{ minHeight: 48, background: "#F0A36B", color: "#2B2118" }}>
+          Ôn 10 từ · khoảng 6 phút
+        </button>
         <Link href="/journal/vocab/on-tap" className="rounded-xl px-4 font-semibold flex items-center justify-center flex-1 sm:flex-none" style={{ minHeight: 48, border: "1px solid #6B5442", color: "#FBF4EA" }}>
-          Game & xếp hạng ›
+          Game, xếp hạng & tiến độ ›
         </Link>
       </div>
     </section>

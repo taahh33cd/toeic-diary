@@ -111,11 +111,11 @@ export async function GET() {
       chuoi++;
     }
 
-    // Trả sẵn ĐỦ 30 ngày (kể cả ngày trống) để client chỉ việc vẽ. Để client
+    // Trả sẵn ĐỦ 84 ngày (12 tuần) (kể cả ngày trống) để client chỉ việc vẽ. Để client
     // tự dựng lịch thì phải gọi Date.now() trong thân component, mà eslint
     // react-hooks/purity chặn — và server mới là nơi có "hôm nay" đáng tin.
     const day30: NgayHoatDong[] = [];
-    for (let i = 29; i >= 0; i--) {
+    for (let i = 83; i >= 0; i--) {
       const d = ngayCuaICT(i);
       day30.push({ ngay: d, soLan: tapNgay.has(d) ? (ngayCo.find((x) => x.ngay === d)?.soLan ?? 0) : 0 });
     }

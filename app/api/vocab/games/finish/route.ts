@@ -7,7 +7,14 @@ import { finishGame } from "@/lib/vocab/games";
 export const dynamic = "force-dynamic";
 
 const input = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("session"), results: z.array(z.boolean()).min(1).max(60), preset: z.enum(["normal", "quick"]).optional() }),
+  z.object({
+    kind: z.literal("session"),
+    results: z.array(z.boolean()).min(1).max(60),
+    extra: z.number().int().min(0).max(300).optional(),
+    allMastered: z.boolean().optional(),
+    mastered: z.number().int().min(0).max(60).optional(),
+    preset: z.enum(["normal", "quick"]).optional(),
+  }),
   // Dưới 4 giây cho 6 cặp là không phải người chơi thật
   z.object({ kind: z.literal("match"), timeMs: z.number().int().min(4000).max(600_000), pairs: z.number().int().min(0).max(6), misses: z.number().int().min(0).max(100) }),
   z.object({ kind: z.literal("synonym"), correct: z.number().int().min(0).max(10), total: z.number().int().min(1).max(10), leftSec: z.number().min(0).max(60) }),

@@ -193,6 +193,15 @@ export function wordIsDue(w: Pick<WordRow, "mastered" | "dueAt">): boolean {
   return w.dueAt === null || new Date(w.dueAt) <= new Date();
 }
 
+/** Thứ tự ôn: đến hạn (lâu nhất trước) → đang học (sắp đến hạn trước) → đã thuộc. */
+export function xepThuTuOn(words: WordRow[]): WordRow[] {
+  const t = (w: WordRow) => (w.dueAt ? new Date(w.dueAt).getTime() : 0);
+  const due = words.filter(wordIsDue).sort((a, b) => t(a) - t(b));
+  const learning = words.filter((w) => !w.mastered && !wordIsDue(w)).sort((a, b) => t(a) - t(b));
+  const mastered = words.filter((w) => w.mastered);
+  return [...due, ...learning, ...mastered];
+}
+
 // ── Tra từ & cấp độ ─────────────────────────────────────────────────────────
 
 export type Level = "550" | "650" | "750" | "850";
@@ -363,7 +372,7 @@ export function reportWordForm(id: string, note?: string) {
 // ── Game ôn từ ──────────────────────────────────────────────────────────────
 
 export type GameFinishInput =
-  | { kind: "session"; results: boolean[]; preset?: "normal" | "quick" }
+  | { kind: "session"; results: boolean[]; extra?: number; allMastered?: boolean; mastered?: number; preset?: "normal" | "quick" }
   | { kind: "match"; timeMs: number; pairs: number; misses: number }
   | { kind: "synonym"; correct: number; total: number; leftSec: number }
   | { kind: "wordform"; correct: number; total: number }

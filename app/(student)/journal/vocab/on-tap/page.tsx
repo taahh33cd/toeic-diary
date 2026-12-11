@@ -10,7 +10,8 @@ import SynonymGame from "@/components/vocab/games/SynonymGame";
 import WordformGame from "@/components/vocab/games/WordformGame";
 import RainGame from "@/components/vocab/games/RainGame";
 import DailyWordGame from "@/components/vocab/games/DailyWordGame";
-import { getGameStats, wordIsDue, type GameStats, type WordRow } from "@/lib/vocab/client";
+import ProgressSection from "@/components/vocab/home/ProgressSection";
+import { getGameStats, wordIsDue, xepThuTuOn, type GameStats } from "@/lib/vocab/client";
 import { setSoundOn, useSoundOn } from "@/lib/vocab/sfx";
 
 type View = "hub" | "session" | "quick" | "match" | "synonym" | "wordform" | "rain" | "daily";
@@ -36,15 +37,6 @@ function The({ onClick, mau, icon, ten, phu, nhan }: { onClick: () => void; mau:
 
 const MEDAL = ["#E7B84A", "#C9CED6", "#D39B6A"];
 
-/** Thứ tự ôn: đến hạn (lâu nhất trước) → sắp đến hạn → đã thuộc. */
-function xepThuTu(words: WordRow[]): WordRow[] {
-  const t = (w: WordRow) => (w.dueAt ? new Date(w.dueAt).getTime() : 0);
-  const due = words.filter(wordIsDue).sort((a, b) => t(a) - t(b));
-  const learning = words.filter((w) => !w.mastered && !wordIsDue(w)).sort((a, b) => t(a) - t(b));
-  const mastered = words.filter((w) => w.mastered);
-  return [...due, ...learning, ...mastered];
-}
-
 /**
  * Trang Ôn tập: mục tiêu XP hằng ngày, phiên ôn (10 từ / nhanh 1 phút),
  * các game và bảng xếp hạng tuần toàn trung tâm.
@@ -64,7 +56,7 @@ export default function OnTapPage() {
     getGameStats().then(setStats).catch(() => undefined);
   }, [profile?.studentCode]);
 
-  const thuTu = useMemo(() => xepThuTu(words), [words]);
+  const thuTu = useMemo(() => xepThuTuOn(words), [words]);
   const pool = useMemo(() => words.map(fromWordRow), [words]);
   const dueCount = useMemo(() => words.filter(wordIsDue).length, [words]);
 
@@ -203,7 +195,7 @@ export default function OnTapPage() {
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
           <button type="button" onClick={() => setView("session")} disabled={words.length === 0} className="rounded-xl font-extrabold text-base disabled:opacity-50" style={{ minHeight: 52, background: "#F0A36B", color: "#2B2118" }}>
-            Ôn 10 từ · khoảng 3 phút
+            Ôn 10 từ · khoảng 6 phút
           </button>
           <button type="button" onClick={() => setView("quick")} disabled={words.length === 0} className="rounded-xl font-semibold disabled:opacity-50" style={{ minHeight: 52, border: "1px solid #6B5442", color: "#FBF4EA" }}>
             Ôn nhanh 1 phút
@@ -285,6 +277,8 @@ export default function OnTapPage() {
           </div>
         )}
       </Link>
+
+      <ProgressSection />
     </div>
   );
 }

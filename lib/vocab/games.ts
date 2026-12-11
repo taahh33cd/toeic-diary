@@ -21,7 +21,7 @@ export const VOCAB_SOURCES = ["vocab_review", "vocab_master", "vocab_game"];
 export type GameKind = "session" | "match" | "synonym" | "wordform" | "rain" | "daily";
 
 export type FinishInput =
-  | { kind: "session"; results: boolean[]; preset?: "normal" | "quick" }
+  | { kind: "session"; results: boolean[]; extra?: number; allMastered?: boolean; mastered?: number; preset?: "normal" | "quick" }
   | { kind: "match"; timeMs: number; pairs: number; misses: number }
   | { kind: "synonym"; correct: number; total: number; leftSec: number }
   | { kind: "wordform"; correct: number; total: number }
@@ -52,6 +52,9 @@ export function startOfMonth(now = new Date()): Date {
   const p = vnParts(now);
   return new Date(Date.UTC(p.y, p.m, 1) - VN);
 }
+
+/** Phiên ôn thuộc hết từ chừng này từ trở lên mới được thưởng */
+const SESSION_BONUS_MIN = 5;
 
 // ── XP ──────────────────────────────────────────────────────────────────────
 
@@ -123,11 +126,14 @@ export async function finishGame(userId: string, input: FinishInput): Promise<Fi
 
   if (input.kind === "session") {
     const r = sessionXp(input.results);
-    xp = r.xp;
+    // Hỏi lại đúng: 2 XP/câu; thuộc hết phiên đủ lớn: +20
+    const extra = Math.min(input.extra ?? 0, 150);
+    const bonus = input.allMastered && input.results.length >= SESSION_BONUS_MIN ? 20 : 0;
+    xp = r.xp + 2 * extra + bonus;
     combo = r.bestCombo;
     previousBest = await bestCombo(userId);
     record = r.bestCombo >= 3 && r.bestCombo > previousBest;
-    Object.assign(meta, { bestCombo: r.bestCombo, correct: r.correct, total: input.results.length, preset: input.preset ?? "normal" });
+    Object.assign(meta, { bestCombo: r.bestCombo, correct: r.correct, total: input.results.length, extra, bonus, mastered: input.mastered ?? null, preset: input.preset ?? "normal" });
   } else if (input.kind === "match") {
     previousBest = await bestMatchMs(userId);
     const xong = input.pairs >= 6;

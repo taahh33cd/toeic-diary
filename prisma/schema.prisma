@@ -75,7 +75,6 @@ model Lesson {
   sentences      Sentence[]
   blanks         Blank[]
   progress       UserProgress[]
-  vocabulary     SavedVocabulary[]
   aiFeedback     AiFeedback[]
   shadowProgress ShadowProgress[]
   shadowLessons  ShadowLesson[]
@@ -168,7 +167,6 @@ model Profile {
   // ── Relations ──
   progress             UserProgress[]
   levelProgress        PartLevelProgress[]
-  vocabulary           SavedVocabulary[]
   aiFeedback           AiFeedback[]
   xpEvents             XpEvent[]
   invitesSent          TeacherInvite[]
@@ -368,22 +366,6 @@ model PartLevelProgress {
 
   @@unique([userId, partId, level])
   @@map("part_level_progress")
-}
-
-model SavedVocabulary {
-  id              String   @id @default(uuid())
-  userId          String   @map("user_id")
-  profile         Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  lessonId        String?  @map("lesson_id")
-  lesson          Lesson?  @relation(fields: [lessonId], references: [id])
-  word            String
-  contextSentence String?  @map("context_sentence") @db.Text
-  meaningVi       String?  @map("meaning_vi")
-  isMastered      Boolean  @default(false) @map("is_mastered")
-  createdAt       DateTime @default(now()) @map("created_at")
-
-  @@unique([userId, word])
-  @@map("saved_vocabulary")
 }
 
 model PushSubscription {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useProfile } from "@/hooks/useProfile";
 import { useVocabWords } from "@/hooks/useVocabWords";
 import { useDecks } from "@/hooks/useDecks";
@@ -13,7 +12,7 @@ import TodayCard from "@/components/vocab/home/TodayCard";
 import WordsTab from "@/components/vocab/home/WordsTab";
 import DecksTab from "@/components/vocab/home/DecksTab";
 import LibraryTab from "@/components/vocab/home/LibraryTab";
-import { getGameStats, tagWordLevels, wordIsDue, type GameStats, type WordRow } from "@/lib/vocab/client";
+import { getGameStats, tagWordLevels, wordIsDue, xepThuTuOn, type GameStats, type WordRow } from "@/lib/vocab/client";
 
 type Tab = "words" | "decks" | "library";
 
@@ -21,7 +20,7 @@ type Tab = "words" | "decks" | "library";
  * Sổ từ vựng — một trang, hai trụ cột:
  *   1. Tra từ & học từ đã lưu (ô tra duy nhất + danh sách có lọc, phân trang)
  *   2. Bộ thẻ (tab Bộ thẻ / Thư viện)
- * Việc chính mỗi ngày nằm ở một nút: "Bắt đầu ôn" trong khối Hôm nay.
+ * Việc chính mỗi ngày nằm ở một nút: "Ôn 10 từ" trong khối Hôm nay.
  */
 export default function VocabPage() {
   const { profile, loading: profileLoading } = useProfile();
@@ -73,13 +72,7 @@ export default function VocabPage() {
         .sort((a, b) => (a.dueAt ? new Date(a.dueAt).getTime() : 0) - (b.dueAt ? new Date(b.dueAt).getTime() : 0)),
     [words]
   );
-  const upcoming = useMemo(
-    () =>
-      words
-        .filter((w) => !w.mastered && !wordIsDue(w))
-        .sort((a, b) => new Date(a.dueAt ?? 0).getTime() - new Date(b.dueAt ?? 0).getTime()),
-    [words]
-  );
+  const thuTu = useMemo(() => xepThuTuOn(words), [words]);
   // XP từ vựng hôm nay + chuỗi ngày; tải lại khi vừa ôn xong
   const [gstats, setGstats] = useState<GameStats | null>(null);
   useEffect(() => {
@@ -155,16 +148,6 @@ export default function VocabPage() {
             ? "Chưa có từ nào — tra từ đầu tiên ở ô bên dưới."
             : `${words.length} từ · ${decks.length} bộ thẻ · ${mastered} đã thuộc`
         }
-        actions={
-          <Link
-            href="/journal/vocab/stats"
-            className="px-3 rounded-lg text-sm font-semibold flex items-center gap-1.5"
-            style={{ minHeight: 40, background: "var(--bg-elevated)", color: "var(--text-primary)", border: "1px solid var(--border)" }}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6" /></svg>
-            Tiến độ
-          </Link>
-        }
       />
 
       {choGui > 0 && (
@@ -186,8 +169,7 @@ export default function VocabPage() {
           todayXp={gstats?.todayXp ?? 0}
           goal={gstats?.goal ?? 50}
           streak={gstats?.streak ?? 0}
-          upcomingCount={upcoming.length}
-          onStart={(scope) => startStudy(scope === "due" ? due : upcoming, scope === "due" ? "Ôn hôm nay" : "Học trước")}
+          onStart={() => startStudy(thuTu, "Ôn 10 từ")}
         />
       )}
 
