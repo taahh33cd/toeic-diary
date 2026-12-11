@@ -76,7 +76,7 @@ export function looksEnglish(q: string): boolean {
 }
 
 /** AI được gọi không: còn lượt của học viên VÀ còn trần chung của hệ thống. */
-async function duocGoiAi(kind: "lookup" | "lookup-vi" | "levels", userId: string) {
+async function duocGoiAi(kind: "lookup" | "lookup-vi" | "levels" | "synonym", userId: string) {
   if (!process.env.GEMINI_API_KEY) return { ok: false, message: "Chưa cấu hình AI" };
   const rieng = await checkLimit(kind, userId);
   if (!rieng.ok) return rieng;
@@ -501,4 +501,89 @@ Trả về DUY NHẤT một mảng JSON đúng ${n} phần tử:
     console.error("[lexicon] suggestDeck:", e instanceof Error ? e.message : String(e));
     return { ok: false, reason: "Không gợi ý được lúc này, thử lại sau." };
   }
+}
+
+// ── Game "Săn từ đồng nghĩa" ────────────────────────────────────────────────
+
+export interface SynonymItem {
+  sentence: string;
+  answer: string;
+  distractors: string[];
+  note: string;
+}
+
+type SynonymStored = SynonymItem | { none: true };
+
+function laSynonym(v: unknown): v is SynonymItem {
+  const o = v as Partial<SynonymItem> | null;
+  return !!o && typeof o.sentence === "string" && typeof o.answer === "string" && Array.isArray(o.distractors) && o.distractors.length >= 3;
+}
+
+/**
+ * Câu hỏi đồng nghĩa cho một loạt từ. Từ đã soạn (hoặc đã biết là không có
+ * đồng nghĩa) lấy từ vocab_lexicon; còn thiếu thì gọi AI MỘT lần cho cả lô
+ * (tối đa 8 từ) rồi lưu dùng chung cho mọi học viên.
+ */
+export async function synonymItems(
+  words: string[],
+  userId: string
+): Promise<{ items: Map<string, SynonymItem>; message?: string }> {
+  const list = [...new Map(words.filter(looksEnglish).map((w) => [normalizeWord(w), w.trim()])).entries()];
+  const keys = list.map(([k]) => k);
+  const rows = await prisma.vocabLexicon.findMany({ where: { wordKey: { in: keys } }, select: { wordKey: true, synonym: true } });
+  const daCo = new Map(rows.map((r) => [r.wordKey, r.synonym as SynonymStored | null]));
+
+  const items = new Map<string, SynonymItem>();
+  for (const [k] of list) {
+    const v = daCo.get(k);
+    if (laSynonym(v)) items.set(k, v);
+  }
+  const thieu = list.filter(([k]) => !daCo.get(k)).slice(0, 8);
+  if (!thieu.length) return { items };
+
+  const duoc = await duocGoiAi("synonym", userId);
+  if (!duoc.ok) return { items, message: duoc.message };
+
+  const prompt = `Bạn là giáo viên TOEIC người Việt, soạn câu hỏi luyện PARAPHRASE kiểu Part 7.
+Với MỖI từ/cụm dưới đây:
+- "sentence": một câu tiếng Anh văn phong TOEIC (email, thông báo, quảng cáo, tin tuyển dụng), 10–20 từ, chứa ĐÚNG NGUYÊN dạng từ đã cho
+- "answer": từ/cụm 1–3 từ có thể THAY THẾ từ đó trong câu mà giữ nguyên nghĩa (kiểu đề TOEIC hay viết lại)
+- "distractors": 3 từ/cụm cùng loại từ, nghe hợp lý nhưng SAI nghĩa trong câu này
+- "note": giải thích tiếng Việt dưới 30 chữ: vì sao đúng, bẫy hay gặp
+Nếu từ không có đồng nghĩa dùng được trong ngữ cảnh TOEIC (vd. danh từ chỉ đồ vật cụ thể), trả {"none":true}.
+
+${thieu.map(([, w], i) => `${i + 1}. ${w}`).join("\n")}
+
+Trả về DUY NHẤT một mảng JSON đúng ${thieu.length} phần tử, theo đúng thứ tự:
+[{"sentence":"...","answer":"...","distractors":["...","...","..."],"note":"..."} hoặc {"none":true}]`;
+
+  try {
+    const res = await ai().models.generateContent({ model: MODEL, contents: prompt, config: { responseMimeType: "application/json" } });
+    const arr = parseJson(res.text ?? "");
+    if (!Array.isArray(arr) || arr.length !== thieu.length) return { items };
+    await Promise.all(
+      thieu.map(async ([k, w], i) => {
+        const o = arr[i] as Record<string, unknown>;
+        let luu: SynonymStored = { none: true };
+        if (o && o.none !== true) {
+          const sentence = String(o.sentence ?? "").trim();
+          const answer = String(o.answer ?? "").trim();
+          const distractors = strArr(o.distractors, 3);
+          const coTu = new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(sentence);
+          if (coTu && answer && distractors.length === 3 && !distractors.map((d) => d.toLowerCase()).includes(answer.toLowerCase())) {
+            luu = { sentence, answer, distractors, note: String(o.note ?? "").trim().slice(0, 200) };
+            items.set(k, luu);
+          }
+        }
+        await prisma.vocabLexicon.upsert({
+          where: { wordKey: k },
+          create: { wordKey: k, word: w, synonym: luu as object },
+          update: { synonym: luu as object },
+        });
+      })
+    );
+  } catch (e) {
+    console.error("[lexicon] synonymItems:", e instanceof Error ? e.message : String(e));
+  }
+  return { items };
 }

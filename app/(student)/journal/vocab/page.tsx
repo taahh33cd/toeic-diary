@@ -13,11 +13,9 @@ import TodayCard from "@/components/vocab/home/TodayCard";
 import WordsTab from "@/components/vocab/home/WordsTab";
 import DecksTab from "@/components/vocab/home/DecksTab";
 import LibraryTab from "@/components/vocab/home/LibraryTab";
-import { tagWordLevels, wordIsDue, type WordRow } from "@/lib/vocab/client";
+import { getGameStats, tagWordLevels, wordIsDue, type GameStats, type WordRow } from "@/lib/vocab/client";
 
 type Tab = "words" | "decks" | "library";
-
-const isToday = (iso: string | null) => !!iso && new Date(iso).toDateString() === new Date().toDateString();
 
 /**
  * Sổ từ vựng — một trang, hai trụ cột:
@@ -82,7 +80,12 @@ export default function VocabPage() {
         .sort((a, b) => new Date(a.dueAt ?? 0).getTime() - new Date(b.dueAt ?? 0).getTime()),
     [words]
   );
-  const reviewedToday = useMemo(() => words.filter((w) => isToday(w.lastReview)).length, [words]);
+  // XP từ vựng hôm nay + chuỗi ngày; tải lại khi vừa ôn xong
+  const [gstats, setGstats] = useState<GameStats | null>(null);
+  useEffect(() => {
+    if (!profile?.studentCode || study) return;
+    getGameStats().then(setGstats).catch(() => undefined);
+  }, [profile?.studentCode, study]);
   const mastered = words.filter((w) => w.mastered).length;
 
   function startStudy(list: WordRow[], title = "Ôn từ vựng") {
@@ -180,7 +183,9 @@ export default function VocabPage() {
       {words.length > 0 && (
         <TodayCard
           dueCount={due.length}
-          reviewedToday={reviewedToday}
+          todayXp={gstats?.todayXp ?? 0}
+          goal={gstats?.goal ?? 50}
+          streak={gstats?.streak ?? 0}
           upcomingCount={upcoming.length}
           onStart={(scope) => startStudy(scope === "due" ? due : upcoming, scope === "due" ? "Ôn hôm nay" : "Học trước")}
         />

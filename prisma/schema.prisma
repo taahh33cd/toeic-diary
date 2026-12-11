@@ -939,6 +939,9 @@ model VocabLexicon {
   audioUs      String?  @map("audio_us")
   /// false = mới chỉ gắn cấp hàng loạt, chưa có nghĩa/cụm/họ từ đầy đủ
   complete     Boolean  @default(false)
+  /// Câu hỏi "Săn từ đồng nghĩa" do AI soạn: {sentence, answer, distractors, note}
+  /// hoặc {none: true} khi từ không có đồng nghĩa dùng được
+  synonym      Json?
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 

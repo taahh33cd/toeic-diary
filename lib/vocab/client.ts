@@ -359,3 +359,77 @@ export function reportWordForm(id: string, note?: string) {
     body: JSON.stringify({ id, note }),
   });
 }
+
+// ── Game ôn từ ──────────────────────────────────────────────────────────────
+
+export type GameFinishInput =
+  | { kind: "session"; results: boolean[]; preset?: "normal" | "quick" }
+  | { kind: "match"; timeMs: number; pairs: number; misses: number }
+  | { kind: "synonym"; correct: number; total: number; leftSec: number };
+
+export interface GameFinishResult {
+  xp: number;
+  capped: boolean;
+  record: boolean;
+  previousBest: number | null;
+  bestCombo?: number;
+  todayXp: number;
+  goal: number;
+  streak: number;
+  rank: number | null;
+}
+
+export function finishGame(body: GameFinishInput) {
+  return call<GameFinishResult>("/api/vocab/games/finish", { method: "POST", body: JSON.stringify(body) });
+}
+
+export interface BoardRow {
+  rank: number;
+  name: string;
+  xp: number;
+  move: number | null;
+  isMe: boolean;
+}
+
+export interface GameStats {
+  todayXp: number;
+  goal: number;
+  streak: number;
+  bestMatchMs: number | null;
+  bestCombo: number;
+  top: BoardRow[];
+  me: BoardRow | null;
+}
+
+export function getGameStats() {
+  return call<GameStats>("/api/vocab/games/stats");
+}
+
+export interface Leaderboard {
+  period: "week" | "month";
+  reset: string;
+  rows: BoardRow[];
+  me: BoardRow | null;
+  above: { name: string; gap: number } | null;
+  total: number;
+}
+
+export function getLeaderboard(period: "week" | "month") {
+  return call<Leaderboard>(`/api/vocab/leaderboard?period=${period}`);
+}
+
+export interface SynonymQuestion {
+  wordKey: string;
+  word: string;
+  meaningVi: string | null;
+  before: string;
+  target: string;
+  after: string;
+  options: string[];
+  answer: string;
+  note: string;
+}
+
+export function getSynonymRound() {
+  return call<{ questions: SynonymQuestion[]; message?: string }>("/api/vocab/games/synonym");
+}

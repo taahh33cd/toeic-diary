@@ -20,6 +20,7 @@ export type XpSource =
   | "dictation_perfect"
   | "vocab_review"
   | "vocab_master"
+  | "vocab_game"
   | "mission_task"
   | "mission_day"
   | "roadmap_task"
@@ -39,6 +40,9 @@ export const XP_RULES: Record<XpSource, number> = {
   dictation_perfect: 30,    // bonus on top when score === 100
   vocab_review: 2,
   vocab_master: 20,
+  // Game ôn từ (phiên ôn có combo, ghép cặp, săn đồng nghĩa): số XP do server
+  // tự tính từ kết quả trong lib/vocab/games.ts rồi truyền vào recordXp.
+  vocab_game: 0,
   mission_task: 5,
   mission_day: 20,          // bonus when 100% done in a day
   // Lộ trình AI. Chỉ cộng cho việc TỰ TÍCH bằng dữ liệu làm bài thật — việc học
