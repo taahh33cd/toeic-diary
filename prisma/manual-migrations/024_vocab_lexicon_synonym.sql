@@ -1,4 +1,4 @@
--- 020_vocab_lexicon_synonym.sql — Game "Săn từ đồng nghĩa" (Part 7 paraphrase).
+-- 024_vocab_lexicon_synonym.sql — Game "Săn từ đồng nghĩa" (Part 7 paraphrase).
 --
 -- Chạy tay trên Supabase. An toàn khi chạy lại (IF NOT EXISTS).
 -- Đã chạy qua Supabase MCP trên project tcpolxjxtgptbzpbtwvq.

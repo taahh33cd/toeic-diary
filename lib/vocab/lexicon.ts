@@ -547,10 +547,10 @@ export async function synonymItems(
   const prompt = `Bạn là giáo viên TOEIC người Việt, soạn câu hỏi luyện PARAPHRASE kiểu Part 7.
 Với MỖI từ/cụm dưới đây:
 - "sentence": một câu tiếng Anh văn phong TOEIC (email, thông báo, quảng cáo, tin tuyển dụng), 10–20 từ, chứa ĐÚNG NGUYÊN dạng từ đã cho
-- "answer": từ/cụm 1–3 từ có thể THAY THẾ từ đó trong câu mà giữ nguyên nghĩa (kiểu đề TOEIC hay viết lại)
+- "answer": từ/cụm 1–3 từ THAY THẾ được từ đó trong câu mà nghĩa GIỮ NGUYÊN HOÀN TOÀN — đúng kiểu đề TOEIC thật hay viết lại (vd. postpone → delay, submit → hand in, complimentary → free). Không dùng từ chỉ gần nghĩa hay khác sắc thái (vd. interviewer ≠ examiner)
 - "distractors": 3 từ/cụm cùng loại từ, nghe hợp lý nhưng SAI nghĩa trong câu này
 - "note": giải thích tiếng Việt dưới 30 chữ: vì sao đúng, bẫy hay gặp
-Nếu từ không có đồng nghĩa dùng được trong ngữ cảnh TOEIC (vd. danh từ chỉ đồ vật cụ thể), trả {"none":true}.
+Nếu từ không có đồng nghĩa THẬT SỰ tương đương trong ngữ cảnh TOEIC (vd. danh từ chỉ đồ vật, chức danh cụ thể), hoặc bạn không chắc chắn, trả {"none":true}. Thà bỏ còn hơn ra câu sai.
 
 ${thieu.map(([, w], i) => `${i + 1}. ${w}`).join("\n")}
 
