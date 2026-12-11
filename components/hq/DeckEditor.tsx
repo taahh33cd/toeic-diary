@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   analyzeSheet,
+  buildAiPrompt,
   pasteGrid,
   stemOf,
   EMPTY_SHEET,
@@ -64,6 +65,7 @@ export function DeckEditor({ id }: { id: string }) {
   const [sel, setSel] = useState(0);
   const [face, setFace] = useState<"front" | "back">("front");
   const [dialog, setDialog] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const version = useRef(0);
@@ -336,8 +338,17 @@ export function DeckEditor({ id }: { id: string }) {
         <div className="flex flex-wrap gap-2 items-baseline mb-3">
           <strong className="text-base">Nhập từ: mỗi ô một cột, mỗi dòng một từ</strong>
           <span className="text-sm" style={{ color: MUTED }}>Dòng 3 của ô Từ đi với dòng 3 của các ô còn lại.</span>
+          <button
+            type="button"
+            onClick={() => setAiOpen(true)}
+            className="ml-auto text-[13px] font-semibold rounded-lg px-3 py-1.5 flex items-center gap-1.5"
+            style={{ border: `1px solid ${GREEN}`, color: GREEN, background: "#fff" }}
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden>auto_awesome</span>
+            Prompt soạn bằng AI
+          </button>
           <span
-            className="ml-auto text-xs font-semibold px-2.5 py-1 rounded-full"
+            className="text-xs font-semibold px-2.5 py-1 rounded-full"
             style={report.mismatch.length ? { background: "#fde8e6", color: "#7a1d15" } : { background: "#e3f3ea", color: "#0b4f33" }}
           >
             {report.mismatch.length ? "Số dòng các ô bị lệch" : `${report.counts.word} dòng · 5 cột khớp`}
@@ -351,7 +362,7 @@ export function DeckEditor({ id }: { id: string }) {
             <li>Trên web admin, bấm vào ô <b>Từ</b>, đặt con trỏ ở dòng muốn bắt đầu (ô trống thì là dòng 1). Bấm <b>Ctrl+V</b>.</li>
             <li>Hệ thống tự chia dữ liệu: cột 1 vào ô Từ, cột 2 vào ô Từ loại, và cứ thế đến ô Câu ví dụ. Các dòng giữ đúng thứ tự.</li>
           </ol>
-          <p className="mt-2 text-xs" style={{ color: MUTED }}>Dán chồng lên dòng đã có chữ sẽ ghi đè nội dung cũ. Dòng tiêu đề “Từ / Word” tự bỏ qua.</p>
+          <p className="mt-2 text-xs" style={{ color: MUTED }}>Dán chồng lên dòng đã có chữ sẽ ghi đè nội dung cũ. Dòng tiêu đề “Từ / Word” tự bỏ qua. Kết quả từ nút <b>Prompt soạn bằng AI</b> (cột ngăn bằng “|”) dán vào ô Từ cũng tự chia như vậy.</p>
           <p className="font-semibold mt-3">Quy chuẩn nhập</p>
           <ul className="list-disc pl-5 mt-1 space-y-1">
             <li><b>Từ loại</b> chỉ dùng: <b>n, v, adj, adv, prep, conj, phrase</b>. Nhiều từ loại ghép bằng dấu <b>/</b>, viết liền: <b>n/v</b>.</li>
@@ -533,6 +544,8 @@ export function DeckEditor({ id }: { id: string }) {
         </aside>
       </div>
 
+      {aiOpen && <AiPromptDialog part={meta.part} onClose={() => setAiOpen(false)} />}
+
       {dialog && (
         <PublishDialog
           words={report.wordCount}
@@ -573,6 +586,74 @@ function Example({ text, word }: { text: string; word: string }) {
       <b style={{ color: GREEN }}>{text.slice(at, j)}</b>
       {text.slice(j)}
     </p>
+  );
+}
+
+function AiPromptDialog({ part, onClose }: { part: number | null; onClose: () => void }) {
+  const prompt = buildAiPrompt(part);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [onClose]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(prompt);
+    } catch {
+      // Trình duyệt chặn clipboard: chọn sẵn chữ để admin tự Ctrl+C
+      const ta = document.getElementById("ai-prompt") as HTMLTextAreaElement | null;
+      ta?.select();
+      document.execCommand("copy");
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(10,20,15,0.45)" }} onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal
+        aria-labelledby="ai-prompt-title"
+        className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl p-6"
+        style={{ background: "#fff" }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start gap-3 mb-3">
+          <div className="flex-1">
+            <h2 id="ai-prompt-title" className="text-lg font-bold">Prompt soạn bằng AI</h2>
+            <p className="text-sm mt-0.5" style={{ color: MUTED }}>
+              Dùng được với ChatGPT, Claude, Gemini… AI điền đủ 5 cột, bạn chỉ cần có list từ.
+              {part ? ` Prompt đã gắn ngữ cảnh Part ${part} theo bộ này.` : ""}
+            </p>
+          </div>
+          <button onClick={onClose} aria-label="Đóng" className="hq-b">Đóng</button>
+        </div>
+
+        <ol className="list-decimal pl-5 mb-4 space-y-1 text-sm">
+          <li>Bấm <b>Sao chép prompt</b>, dán vào khung chat AI. Thay dòng cuối <b>[dán list từ vựng vào đây]</b> bằng list từ, mỗi dòng một từ.</li>
+          <li>AI trả về một khối code. Bấm nút <b>Copy</b> của khối code đó.</li>
+          <li>Quay lại đây, bấm vào ô <b>Từ</b> ở dòng muốn bắt đầu (ô trống thì là dòng 1), bấm <b>Ctrl+V</b>. Hệ thống tự chia vào 5 ô.</li>
+          <li>Xem bảng soát: AI vẫn có thể sai, sửa những dòng bị báo lỗi trước khi đăng.</li>
+        </ol>
+
+        <textarea
+          id="ai-prompt"
+          readOnly
+          value={prompt}
+          onFocus={(e) => e.currentTarget.select()}
+          className="w-full rounded-lg p-3 text-[13px] leading-relaxed font-mono"
+          style={{ height: 330, border: "1px solid #d5ddd9", background: "#f6f8f7", resize: "vertical" }}
+        />
+
+        <div className="flex justify-end gap-2 mt-3">
+          <button onClick={copy} className="hq-bp">{copied ? "Đã sao chép ✓" : "Sao chép prompt"}</button>
+        </div>
+      </div>
+    </div>
   );
 }
 

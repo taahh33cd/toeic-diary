@@ -198,9 +198,32 @@ export function analyzeSheet(sheet: Sheet): SheetReport {
 }
 
 /**
- * Dán khối Excel/Sheets (cột cách nhau bằng Tab) vào bảng: cột đầu vào ô đang
- * dán, các cột sau sang ô bên phải; bắt đầu từ dòng đặt con trỏ, GHI ĐÈ dòng cũ.
- * Bỏ dòng tiêu đề "Từ…"/"Word…". Trả null nếu không có Tab (dán thường).
+ * Tách khối dán thành các dòng × ô. Nhận hai dạng:
+ *   - Excel/Sheets: ô cách nhau bằng Tab
+ *   - Kết quả AI theo prompt soạn bộ: ô cách nhau bằng "|" (cả bảng markdown)
+ * Bỏ dòng ``` của khối code, dòng kẻ |---|, dấu | ở đầu/cuối dòng và dòng
+ * tiêu đề "Từ…"/"Word…". Trả null nếu chỉ có một cột (để trình duyệt dán thường).
+ */
+export function parseGrid(text: string): string[][] | null {
+  const tab = text.includes("\t");
+  let lines = linesOf(text);
+  if (!tab) {
+    lines = lines
+      .filter((l) => !/^\s*```/.test(l))
+      .filter((l) => !/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(l))
+      .map((l) => l.trim().replace(/^\|/, "").replace(/\|$/, ""));
+  }
+  const rows = lines
+    .filter((l) => l.trim() !== "" || tab)
+    .map((l) => l.split(tab ? "\t" : "|").map((c) => c.trim()));
+  if (!rows.some((r) => r.length > 1)) return null;
+  if (rows.length && /^(từ|word)$/i.test(rows[0][0])) rows.shift();
+  return rows.length ? rows : null;
+}
+
+/**
+ * Dán khối nhiều cột vào bảng: cột đầu vào ô đang dán, các cột sau sang ô bên
+ * phải; bắt đầu từ dòng đặt con trỏ, GHI ĐÈ dòng cũ. Trả null nếu chỉ một cột.
  */
 export function pasteGrid(
   sheet: Sheet,
@@ -208,28 +231,47 @@ export function pasteGrid(
   startLine: number,
   colIndex: number
 ): { sheet: Sheet; rows: number; cols: number } | null {
-  if (!text.includes("\t")) return null;
-  const lines = linesOf(text);
-  if (lines.length && /^(từ|word)\s*\t/i.test(lines[0])) lines.shift();
-  if (!lines.length) return null;
+  const grid = parseGrid(text);
+  if (!grid) return null;
 
   const cols = {} as Record<SheetKey, string[]>;
   for (const k of SHEET_KEYS) cols[k] = sheet[k].replace(/\r/g, "").split("\n");
   let soCot = 0;
-  lines.forEach((ln, i) => {
-    const cells = ln.split("\t");
+  grid.forEach((cells, i) => {
     soCot = Math.max(soCot, Math.min(cells.length, SHEET_KEYS.length - colIndex));
     cells.forEach((v, j) => {
       const k = SHEET_KEYS[colIndex + j];
       if (!k) return;
       const arr = cols[k];
       while (arr.length <= startLine + i) arr.push("");
-      arr[startLine + i] = v.trim();
+      arr[startLine + i] = v;
     });
   });
   const out = {} as Sheet;
   for (const k of SHEET_KEYS) out[k] = linesOf(cols[k].join("\n")).join("\n");
-  return { sheet: out, rows: lines.length, cols: soCot };
+  return { sheet: out, rows: grid.length, cols: soCot };
+}
+
+/** Prompt cho admin dán vào ChatGPT/Claude/Gemini cùng list từ; kết quả dán thẳng vào ô Từ. */
+export function buildAiPrompt(part: number | null): string {
+  return [
+    'Bạn là giáo viên TOEIC. Với MỖI từ trong danh sách cuối prompt, viết đúng 1 dòng, 5 cột ngăn cách bằng " | ":',
+    "Từ | Từ loại | IPA | Nghĩa tiếng Việt | Câu ví dụ TOEIC",
+    "",
+    "Quy tắc:",
+    "1. Từ: chép y nguyên như trong danh sách (không sửa chính tả, không đổi dạng), giữ đúng thứ tự, không thêm hay bớt từ nào.",
+    '2. Từ loại: chỉ dùng n, v, adj, adv, prep, conj, phrase. Nhiều loại thì nối bằng "/" không có dấu cách (vd. n/v). Cụm từ, phrasal verb, thành ngữ ghi là phrase.',
+    "3. IPA: giọng Mỹ, đặt trong / /.",
+    "4. Nghĩa: tiếng Việt ngắn gọn, chọn nghĩa hay gặp trong TOEIC. Từ có nhiều loại thì ghi: lịch trình (n); lên lịch (v).",
+    "5. Câu ví dụ: một câu tiếng Anh hoàn chỉnh, 10–20 từ, bối cảnh công sở hoặc kinh doanh như đề TOEIC (email, thông báo, cuộc họp, đơn hàng, công tác…). Câu phải chứa đúng từ ở cột 1. Không dịch câu.",
+    "6. Không dùng ký tự | trong nội dung.",
+    ...(part ? [`7. Ưu tiên ngữ cảnh hay gặp ở TOEIC Part ${part}.`] : []),
+    "",
+    "Chỉ trả về 1 khối code duy nhất: không tiêu đề, không đánh số, không giải thích.",
+    "",
+    "Danh sách từ:",
+    "[dán list từ vựng vào đây]",
+  ].join("\n");
 }
 
 /** Dòng hợp lệ → dữ liệu thẻ, giữ đúng thứ tự admin nhập. Gọi sau khi canPublish. */
