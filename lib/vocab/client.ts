@@ -365,7 +365,10 @@ export function reportWordForm(id: string, note?: string) {
 export type GameFinishInput =
   | { kind: "session"; results: boolean[]; preset?: "normal" | "quick" }
   | { kind: "match"; timeMs: number; pairs: number; misses: number }
-  | { kind: "synonym"; correct: number; total: number; leftSec: number };
+  | { kind: "synonym"; correct: number; total: number; leftSec: number }
+  | { kind: "wordform"; correct: number; total: number }
+  | { kind: "rain"; cleared: number; level: number }
+  | { kind: "daily"; guesses: string[] };
 
 export interface GameFinishResult {
   xp: number;
@@ -399,6 +402,9 @@ export interface GameStats {
   bestCombo: number;
   top: BoardRow[];
   me: BoardRow | null;
+  bestWordform: number | null;
+  bestRain: number | null;
+  daily: DailyStats;
 }
 
 export function getGameStats() {
@@ -432,4 +438,50 @@ export interface SynonymQuestion {
 
 export function getSynonymRound() {
   return call<{ questions: SynonymQuestion[]; message?: string }>("/api/vocab/games/synonym");
+}
+
+export function reportSynonym(wordKey: string, note?: string) {
+  return call<{ ok: true }>("/api/vocab/games/synonym/report", { method: "POST", body: JSON.stringify({ wordKey, note }) });
+}
+
+export interface WordformQuestion {
+  id: string;
+  wordKey: string;
+  cloze: string;
+  answer: string;
+  options: string[];
+  mine: boolean;
+}
+
+export function getWordformRound() {
+  return call<{ questions: WordformQuestion[] }>("/api/vocab/games/wordform");
+}
+
+export interface DailyStats {
+  day: string;
+  length: number;
+  played: number;
+  solvedCount: number;
+  avgTries: number | null;
+  mine: { solved: boolean; tries: number } | null;
+}
+
+export type DailyMark = "dung" | "co" | "khong";
+
+export interface DailyCheck {
+  length: number;
+  rows: { guess: string; marks: DailyMark[] }[];
+  solved: boolean;
+  over: boolean;
+  hint: string | null;
+  level: string;
+  answer: { word: string; meaning: string } | null;
+}
+
+export function getDaily() {
+  return call<DailyStats>("/api/vocab/games/daily");
+}
+
+export function checkDaily(guesses: string[]) {
+  return call<DailyCheck>("/api/vocab/games/daily", { method: "POST", body: JSON.stringify({ guesses }) });
 }

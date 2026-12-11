@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
 import { recordXp } from "@/lib/xp";
+import { cham, dayKey, MAX_GUESSES, wordOfDay } from "./daily-word";
 
 /**
  * Game ôn từ vựng: XP, kỷ lục, bảng xếp hạng.
@@ -17,12 +18,15 @@ export const DAILY_GAME_CAP = 400;
 /** Nguồn XP tính vào bảng xếp hạng từ vựng. */
 export const VOCAB_SOURCES = ["vocab_review", "vocab_master", "vocab_game"];
 
-export type GameKind = "session" | "match" | "synonym";
+export type GameKind = "session" | "match" | "synonym" | "wordform" | "rain" | "daily";
 
 export type FinishInput =
   | { kind: "session"; results: boolean[]; preset?: "normal" | "quick" }
   | { kind: "match"; timeMs: number; pairs: number; misses: number }
-  | { kind: "synonym"; correct: number; total: number; leftSec: number };
+  | { kind: "synonym"; correct: number; total: number; leftSec: number }
+  | { kind: "wordform"; correct: number; total: number }
+  | { kind: "rain"; cleared: number; level: number }
+  | { kind: "daily"; guesses: string[] };
 
 // ── Thời gian theo giờ Việt Nam (UTC+7, không đổi giờ) ───────────────────────
 
@@ -83,6 +87,14 @@ export async function bestMatchMs(userId: string): Promise<number | null> {
   return rows[0]?.best ?? null;
 }
 
+/** Điểm cao nhất của một game tính theo metadata.score (chọn dạng từ, mưa từ). */
+export async function bestScore(userId: string, kind: "wordform" | "rain"): Promise<number | null> {
+  const rows = await prisma.$queryRaw<{ best: number | null }[]>`
+    SELECT MAX((metadata->>'score')::int) AS best FROM xp_events
+    WHERE user_id = ${userId} AND source = 'vocab_game' AND metadata->>'kind' = ${kind}`;
+  return rows[0]?.best ?? null;
+}
+
 export async function bestCombo(userId: string): Promise<number> {
   const rows = await prisma.$queryRaw<{ best: number | null }[]>`
     SELECT MAX((metadata->>'bestCombo')::int) AS best FROM xp_events
@@ -122,9 +134,30 @@ export async function finishGame(userId: string, input: FinishInput): Promise<Fi
     record = xong && (previousBest === null || input.timeMs < previousBest);
     xp = xong ? 25 + (record ? 15 : 0) : 0;
     if (xong) Object.assign(meta, { timeMs: input.timeMs, misses: input.misses });
-  } else {
+  } else if (input.kind === "synonym") {
     xp = 15 * input.correct + Math.min(15, Math.round(Math.max(0, input.leftSec) / 3));
     Object.assign(meta, { correct: input.correct, total: input.total });
+  } else if (input.kind === "wordform") {
+    xp = 8 * input.correct;
+    previousBest = await bestScore(userId, "wordform");
+    record = input.correct > 0 && input.correct > (previousBest ?? 0);
+    Object.assign(meta, { correct: input.correct, total: input.total, score: input.correct });
+  } else if (input.kind === "rain") {
+    xp = Math.min(120, 5 * input.cleared);
+    previousBest = await bestScore(userId, "rain");
+    record = input.cleared > 0 && input.cleared > (previousBest ?? 0);
+    Object.assign(meta, { cleared: input.cleared, level: input.level, score: input.cleared });
+  } else {
+    // Từ của ngày: server tự chấm lại các lượt đoán, mỗi ngày chỉ thưởng một lần
+    const { word } = wordOfDay();
+    const g = input.guesses.slice(0, MAX_GUESSES).map((x) => x.toLowerCase());
+    const n = g.findIndex((x) => x === word);
+    const solved = n >= 0;
+    const daChoi = await prisma.$queryRaw<{ c: number }[]>`
+      SELECT COUNT(*)::int AS c FROM xp_events
+      WHERE user_id = ${userId} AND source = 'vocab_game' AND metadata->>'kind' = 'daily' AND metadata->>'day' = ${dayKey()}`;
+    xp = (daChoi[0]?.c ?? 0) > 0 ? 0 : solved ? Math.max(20, 70 - 10 * n) : g.length >= MAX_GUESSES ? 5 : 0;
+    Object.assign(meta, { day: dayKey(), solved, tries: solved ? n + 1 : g.length });
   }
 
   const daChoi = await sumXp(userId, startOfToday(), ["vocab_game"]);
@@ -204,15 +237,61 @@ export async function leaderboard(period: "week" | "month", userId: string, limi
 }
 
 export async function gameStats(userId: string) {
-  const [todayXp, profile, match, combo, board] = await Promise.all([
+  const [todayXp, profile, match, combo, board, wf, rain, daily] = await Promise.all([
     sumXp(userId, startOfToday(), VOCAB_SOURCES),
     prisma.profile.findUnique({ where: { id: userId }, select: { currentStreak: true, lastActiveDate: true } }),
     bestMatchMs(userId),
     bestCombo(userId),
     leaderboard("week", userId, 3),
+    bestScore(userId, "wordform"),
+    bestScore(userId, "rain"),
+    dailyStats(userId),
   ]);
   // Chuỗi chỉ còn sống nếu hôm qua hoặc hôm nay có học
   const last = profile?.lastActiveDate?.getTime() ?? 0;
   const streak = last >= startOfToday().getTime() - 86_400_000 ? profile?.currentStreak ?? 0 : 0;
-  return { todayXp, goal: DAILY_GOAL, streak, bestMatchMs: match, bestCombo: combo, top: board.rows, me: board.me };
+  return {
+    todayXp, goal: DAILY_GOAL, streak, bestMatchMs: match, bestCombo: combo, top: board.rows, me: board.me,
+    bestWordform: wf, bestRain: rain, daily,
+  };
+}
+
+// ── Từ của ngày ─────────────────────────────────────────────────────────────
+
+/** Ai đã chơi hôm nay: mình (đã xong chưa, mấy lượt) + cả trung tâm đoán đúng bao nhiêu. */
+export async function dailyStats(userId: string) {
+  const day = dayKey();
+  const rows = await prisma.$queryRaw<{ user_id: string; solved: boolean; tries: number }[]>`
+    SELECT DISTINCT ON (user_id) user_id, (metadata->>'solved')::boolean AS solved, (metadata->>'tries')::int AS tries
+    FROM xp_events WHERE source = 'vocab_game' AND metadata->>'kind' = 'daily' AND metadata->>'day' = ${day}
+    ORDER BY user_id, created_at`;
+  const mine = rows.find((r) => r.user_id === userId) ?? null;
+  const solved = rows.filter((r) => r.solved);
+  return {
+    day,
+    length: wordOfDay().word.length,
+    played: rows.length,
+    solvedCount: solved.length,
+    avgTries: solved.length ? Math.round((solved.reduce((a, r) => a + r.tries, 0) / solved.length) * 10) / 10 : null,
+    mine: mine ? { solved: mine.solved, tries: mine.tries } : null,
+  };
+}
+
+/** Chấm các lượt đoán hôm nay. Lộ đáp án và nghĩa chỉ khi đã xong (đúng hoặc hết lượt). */
+export function checkDaily(guesses: string[]) {
+  const { word, meaning, level } = wordOfDay();
+  const g = guesses.slice(0, MAX_GUESSES).map((x) => x.toLowerCase());
+  const rows = g.map((x) => ({ guess: x, marks: cham(x, word) }));
+  const solved = g.includes(word);
+  const over = solved || g.length >= MAX_GUESSES;
+  return {
+    length: word.length,
+    rows,
+    solved,
+    over,
+    // Gợi ý nghĩa sau 3 lượt sai — đủ khó để vui, đủ dễ để không bỏ cuộc
+    hint: !over && g.length >= 3 ? meaning : null,
+    level,
+    answer: over ? { word, meaning } : null,
+  };
 }

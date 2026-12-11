@@ -11,6 +11,10 @@ const input = z.discriminatedUnion("kind", [
   // Dưới 4 giây cho 6 cặp là không phải người chơi thật
   z.object({ kind: z.literal("match"), timeMs: z.number().int().min(4000).max(600_000), pairs: z.number().int().min(0).max(6), misses: z.number().int().min(0).max(100) }),
   z.object({ kind: z.literal("synonym"), correct: z.number().int().min(0).max(10), total: z.number().int().min(1).max(10), leftSec: z.number().min(0).max(60) }),
+  // 60 giây: hơn 40 câu đúng là không phải người đọc thật
+  z.object({ kind: z.literal("wordform"), correct: z.number().int().min(0).max(40), total: z.number().int().min(1).max(60) }),
+  z.object({ kind: z.literal("rain"), cleared: z.number().int().min(0).max(80), level: z.number().int().min(1).max(20) }),
+  z.object({ kind: z.literal("daily"), guesses: z.array(z.string().trim().regex(/^[a-zA-Z]{3,10}$/)).min(1).max(6) }),
 ]);
 
 /**
@@ -23,7 +27,8 @@ export async function POST(req: NextRequest) {
 
   const parsed = input.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Kết quả không hợp lệ" }, { status: 400 });
-  if (parsed.data.kind === "synonym" && parsed.data.correct > parsed.data.total) {
+  const d = parsed.data;
+  if ((d.kind === "synonym" || d.kind === "wordform") && d.correct > d.total) {
     return NextResponse.json({ error: "Kết quả không hợp lệ" }, { status: 400 });
   }
 

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { WordLookupOff } from "@/components/shared/WordLookupProvider";
 import { recordVocabReview } from "@/lib/vocab/review-client";
-import { finishGame, getSynonymRound, type GameFinishResult, type SynonymQuestion } from "@/lib/vocab/client";
+import { finishGame, getSynonymRound, reportSynonym, type GameFinishResult, type SynonymQuestion } from "@/lib/vocab/client";
 import { sfx } from "@/lib/vocab/sfx";
 import { Khung } from "./MatchGame";
 
@@ -30,6 +30,7 @@ export default function SynonymGame({ onExit }: { onExit: () => void }) {
   const [kq, setKq] = useState<GameFinishResult | null>(null);
   const [loi, setLoi] = useState(false);
   const [now, setNow] = useState(0);
+  const [baoCao, setBaoCao] = useState<Set<string>>(() => new Set());
   const daGui = useRef(false);
 
   /** Nhận một lượt câu hỏi mới và đặt lại trạng thái chơi. */
@@ -192,6 +193,21 @@ export default function SynonymGame({ onExit }: { onExit: () => void }) {
                 <p className="font-extrabold">{pick === q.answer ? "Đúng! +15 XP" : `Chưa đúng — đáp án: ${q.answer}`}</p>
                 {q.note && <p className="text-sm mt-1 leading-relaxed">{q.note}</p>}
               </div>
+              {baoCao.has(q.wordKey) ? (
+                <p className="text-xs text-center" style={{ color: "var(--text-muted)" }}>Đã báo — câu này sẽ tạm ẩn để thầy kiểm tra.</p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBaoCao((s) => new Set(s).add(q.wordKey));
+                    void reportSynonym(q.wordKey).catch(() => undefined);
+                  }}
+                  className="self-center text-xs underline px-3"
+                  style={{ minHeight: 36, color: "var(--text-muted)" }}
+                >
+                  Câu này sai? Báo câu sai
+                </button>
+              )}
               <button type="button" autoFocus onClick={tiep} className="rounded-xl font-bold" style={{ minHeight: 52, background: "var(--accent-primary)", color: "#fff" }}>
                 {i >= qs.length - 1 ? "Xem kết quả" : "Câu tiếp"}
               </button>

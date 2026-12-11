@@ -7,17 +7,32 @@ import { useVocabWords } from "@/hooks/useVocabWords";
 import SessionRunner, { fromWordRow } from "@/components/vocab/session/SessionRunner";
 import MatchGame from "@/components/vocab/games/MatchGame";
 import SynonymGame from "@/components/vocab/games/SynonymGame";
+import WordformGame from "@/components/vocab/games/WordformGame";
+import RainGame from "@/components/vocab/games/RainGame";
+import DailyWordGame from "@/components/vocab/games/DailyWordGame";
 import { getGameStats, wordIsDue, type GameStats, type WordRow } from "@/lib/vocab/client";
 import { setSoundOn, useSoundOn } from "@/lib/vocab/sfx";
 
-type View = "hub" | "session" | "quick" | "match" | "synonym";
+type View = "hub" | "session" | "quick" | "match" | "synonym" | "wordform" | "rain" | "daily";
 
-const SOON = [
-  { t: "Chọn dạng từ 60 giây", d: "Part 5" },
-  { t: "Mưa từ", d: "Gõ trước khi chạm đáy" },
-  { t: "Từ của ngày", d: "Cả trung tâm cùng đoán" },
-  { t: "Điền vào email", d: "AI viết · Part 6" },
-];
+const SOON = [{ t: "Điền vào email", d: "AI viết · Part 6" }];
+
+function The({ onClick, mau, icon, ten, phu, nhan }: { onClick: () => void; mau: [string, string]; icon: React.ReactNode; ten: string; phu: string; nhan?: string }) {
+  return (
+    <button type="button" onClick={onClick} className="relative rounded-2xl p-4 flex flex-col gap-1.5 text-left" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", minHeight: 120 }}>
+      {nhan && (
+        <span className="absolute top-3 right-3 text-[11px] font-extrabold px-2 py-0.5 rounded-full" style={{ background: "#F0A36B", color: "#2B2118" }}>
+          {nhan}
+        </span>
+      )}
+      <span className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: mau[0], color: mau[1] }}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
+      </span>
+      <span className="font-extrabold">{ten}</span>
+      <span className="text-xs" style={{ color: "var(--text-muted)" }}>{phu}</span>
+    </button>
+  );
+}
 
 const MEDAL = ["#E7B84A", "#C9CED6", "#D39B6A"];
 
@@ -101,6 +116,35 @@ export default function OnTapPage() {
       </div>
     );
   }
+  if (view === "wordform") {
+    return (
+      <div className="py-2">
+        <WordformGame best={stats?.bestWordform ?? null} onExit={ve} />
+      </div>
+    );
+  }
+  if (view === "rain") {
+    return (
+      <div className="py-2">
+        <RainGame words={thuTu.map(fromWordRow)} best={stats?.bestRain ?? null} onExit={ve} />
+      </div>
+    );
+  }
+  if (view === "daily") {
+    return (
+      <div className="py-2">
+        <DailyWordGame onExit={ve} />
+      </div>
+    );
+  }
+  const daily = stats?.daily;
+  const dailyPhu = daily?.mine
+    ? daily.mine.solved
+      ? `Bạn đoán đúng sau ${daily.mine.tries} lượt`
+      : "Hôm nay chưa đoán ra — mai thử lại"
+    : daily?.solvedCount
+      ? `${daily.solvedCount} bạn đã đoán đúng hôm nay`
+      : "Cả trung tâm cùng đoán một từ";
 
   const xp = stats?.todayXp ?? 0;
   const goal = stats?.goal ?? 50;
@@ -186,6 +230,28 @@ export default function OnTapPage() {
           <span className="font-extrabold">Săn từ đồng nghĩa</span>
           <span className="text-xs" style={{ color: "var(--text-muted)" }}>Paraphrase · Part 7</span>
         </button>
+        <The
+          onClick={() => setView("daily")}
+          nhan={daily && !daily.mine ? "Mới" : undefined}
+          mau={["rgba(217,162,63,.18)", "#8A5A12"]}
+          icon={<><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M3 9h18M8 2v4M16 2v4M9 15h6" /></>}
+          ten="Từ của ngày"
+          phu={dailyPhu}
+        />
+        <The
+          onClick={() => setView("wordform")}
+          mau={["rgba(110,80,160,.14)", "#5B3F8C"]}
+          icon={<><path d="M4 7h10M4 12h7M4 17h10" /><path d="M17 9l3 3-3 3" /></>}
+          ten="Chọn dạng từ"
+          phu={stats?.bestWordform ? `60 giây · kỷ lục ${stats.bestWordform} câu` : "60 giây · Part 5"}
+        />
+        <The
+          onClick={() => setView("rain")}
+          mau={["rgba(47,93,128,.14)", "#2F5D80"]}
+          icon={<><path d="M7 3v5M12 6v7M17 3v5M7 14v3M17 12v4" /><path d="M4 21h16" /></>}
+          ten="Mưa từ"
+          phu={stats?.bestRain ? `Kỷ lục ${stats.bestRain} từ` : "Gõ trước khi chạm đáy"}
+        />
         {SOON.map((g) => (
           <div key={g.t} className="rounded-2xl p-4 flex flex-col gap-1.5" style={{ background: "var(--bg-secondary)", border: "1px dashed var(--border)", minHeight: 104 }}>
             <span className="self-start text-[11px] font-extrabold px-2 py-0.5 rounded-full" style={{ background: "var(--bg-elevated)", color: "var(--text-muted)" }}>Sắp có</span>
