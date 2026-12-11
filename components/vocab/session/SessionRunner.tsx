@@ -100,6 +100,8 @@ interface Item {
   stage: Stage;
   wrong: number;
   relearn: boolean;
+  /** Từ đã từng được xem lại thẻ (lúc ra câu) */
+  daXemLai: boolean;
   opts?: string[];
   cloze?: string | null;
 }
@@ -228,7 +230,7 @@ function PhienOn({
   const taoCau = useCallback(
     (t: Track, id: number, truoc: Kind | null): Item => {
       const w = t.w;
-      const base = { id, key: w.wordKey, stage: t.stage, wrong: t.wrong, relearn: t.relearned && t.learn };
+      const base = { id, key: w.wordKey, stage: t.stage, wrong: t.wrong, relearn: t.relearned && t.learn, daXemLai: t.relearned };
       if (t.learn) return { ...base, kind: "learn" };
       const nghiaKhac = tron(coNghia.filter((x) => x.wordKey !== w.wordKey && x.meaningVi !== w.meaningVi)).map((x) => x.meaningVi!);
       const tuKhac = tron(kho.filter((x) => x.wordKey !== w.wordKey && chuan(x.word) !== chuan(w.word))).map((x) => x.word);
@@ -458,8 +460,9 @@ function PhienOn({
   const t = eng.tracks[item.key];
   const nhanBuoc =
     item.kind === "learn" ? (item.relearn ? "Xem lại thẻ" : "Từ mới · xem kỹ") : item.stage === 0 ? `Bước 1 · ${TEN_DANG[item.kind]}` : `Bước 2 · ${TEN_DANG[item.kind]}`;
-  const ghiChuSai =
-    (item.stage > 0 ? "Từ này tụt về Chưa thuộc — " : "") + ((t?.wrong ?? 0) + 1 >= XEM_LAI_SAU && !t?.relearned ? "lát nữa xem lại thẻ rồi hỏi tiếp." : "sẽ hỏi lại sau 2 câu.");
+  // Tính theo trạng thái lúc ra câu, không theo trạng thái sau khi đã chấm
+  const sau = item.wrong + 1 >= XEM_LAI_SAU && !item.daXemLai ? "lát nữa xem lại thẻ rồi hỏi tiếp." : "sẽ hỏi lại sau 2 câu.";
+  const ghiChuSai = item.stage > 0 ? `Từ này tụt về Chưa thuộc — ${sau}` : sau.charAt(0).toUpperCase() + sau.slice(1);
   const n = Math.max(1, tracks.length);
 
   return (
