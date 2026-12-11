@@ -186,10 +186,10 @@ export default function DailyWordGame({ onExit }: { onExit: () => void }) {
                   autoCorrect="off"
                   spellCheck={false}
                   placeholder={`${len} chữ cái…`}
-                  className="flex-1 rounded-xl px-4 text-lg uppercase tracking-widest outline-none"
+                  className="flex-1 min-w-0 w-0 rounded-xl px-4 text-lg uppercase tracking-widest outline-none"
                   style={{ minHeight: 52, background: "var(--bg-elevated)", border: "1.5px solid var(--border)", color: "var(--text-primary)" }}
                 />
-                <button type="button" onClick={doan} disabled={busy} className="rounded-xl px-5 font-extrabold disabled:opacity-60" style={{ minHeight: 52, background: "var(--accent-primary)", color: "#fff" }}>
+                <button type="button" onClick={doan} disabled={busy} className="shrink-0 rounded-xl px-5 font-extrabold disabled:opacity-60" style={{ minHeight: 52, background: "var(--accent-primary)", color: "#fff" }}>
                   Đoán
                 </button>
               </div>
@@ -204,7 +204,7 @@ export default function DailyWordGame({ onExit }: { onExit: () => void }) {
                           type="button"
                           onClick={() => setVal((v) => (v.length < len ? v + ch : v))}
                           className="rounded-md text-sm font-bold uppercase"
-                          style={{ width: "min(8.4vw, 38px)", height: 44, background: m ? MAU[m].bg : "var(--bg-secondary)", color: m ? MAU[m].fg : "var(--text-primary)" }}
+                          style={{ width: "min(calc((100vw - 68px) / 10), 38px)", height: 44, background: m ? MAU[m].bg : "var(--bg-secondary)", color: m ? MAU[m].fg : "var(--text-primary)" }}
                         >
                           {ch}
                         </button>

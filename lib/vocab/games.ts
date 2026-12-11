@@ -261,11 +261,15 @@ export async function gameStats(userId: string) {
 /** Ai đã chơi hôm nay: mình (đã xong chưa, mấy lượt) + cả trung tâm đoán đúng bao nhiêu. */
 export async function dailyStats(userId: string) {
   const day = dayKey();
-  const rows = await prisma.$queryRaw<{ user_id: string; solved: boolean; tries: number }[]>`
-    SELECT DISTINCT ON (user_id) user_id, (metadata->>'solved')::boolean AS solved, (metadata->>'tries')::int AS tries
-    FROM xp_events WHERE source = 'vocab_game' AND metadata->>'kind' = 'daily' AND metadata->>'day' = ${day}
-    ORDER BY user_id, created_at`;
-  const mine = rows.find((r) => r.user_id === userId) ?? null;
+  const all = await prisma.$queryRaw<{ user_id: string; solved: boolean; tries: number; counted: boolean }[]>`
+    SELECT DISTINCT ON (x.user_id) x.user_id, (x.metadata->>'solved')::boolean AS solved, (x.metadata->>'tries')::int AS tries,
+      (p.role = 'student' AND p.student_code IS NOT NULL AND p.student_code <> 'TEST') AS counted
+    FROM xp_events x JOIN profiles p ON p.id = x.user_id
+    WHERE x.source = 'vocab_game' AND x.metadata->>'kind' = 'daily' AND x.metadata->>'day' = ${day}
+    ORDER BY x.user_id, x.created_at`;
+  const mine = all.find((r) => r.user_id === userId) ?? null;
+  // Số liệu chung chỉ tính học viên thật (bỏ tài khoản TEST, giáo viên)
+  const rows = all.filter((r) => r.counted);
   const solved = rows.filter((r) => r.solved);
   return {
     day,
