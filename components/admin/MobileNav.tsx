@@ -28,6 +28,7 @@ const NAV = [
   { href: "/admin/wordforms",  emoji: "🚩", label: "Câu báo sai" },
   { href: "/admin/shadow",     emoji: "🎙", label: "Shadow" },
   { href: "/admin/settings",   emoji: "⚙️", label: "Cài đặt" },
+  { href: "/hq",               emoji: "🧭", label: "Web admin", adminOnly: true },
 ];
 
 /**

@@ -1,33 +1,35 @@
-import { NextResponse, after, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db/prisma";
-import { requireVocabUser } from "@/lib/vocab/guard";
-import { LEVEL_BATCH, levelsFor, tagLevels, type Level } from "@/lib/vocab/lexicon";
+import { getCurrentUser } from "@/lib/supabase/server";
+import { isKhoa0Plus, visibleLibraryWhere } from "@/lib/vocab/library-server";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Thư viện bộ mẫu: các bộ giáo viên đã đăng công khai cho cả trung tâm.
+ * Thư viện bộ từ vựng do web admin soạn và đăng.
  *
- * Kèm hai thứ học viên cần để quyết định có lấy về không:
- *   - đã lấy về chưa (clonedFrom trỏ về bộ này)
- *   - trong bộ có bao nhiêu từ mình ĐÃ học rồi, vì tiến độ gắn theo từ nên
- *     lấy bộ về không phải bắt đầu lại từ đầu
+ * Ai đăng nhập cũng xem được danh sách; chỉ Khoá 0 trở lên thêm được vào sổ
+ * (locked = true với tài khoản miễn phí để giao diện hiện khoá + mời nâng cấp).
+ *
+ * Kèm: đã thêm chưa (bản sao clonedFrom trỏ về bộ này) và số từ trong bộ mình
+ * ĐÃ học rồi — tiến độ gắn theo từ nên thêm bộ không phải học lại từ đầu.
  */
 export async function GET(req: NextRequest) {
-  const gate = await requireVocabUser();
-  if (!gate.ok) return NextResponse.json({ error: gate.error }, { status: gate.status });
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
 
   const part = new URL(req.url).searchParams.get("part");
   const soPart = part ? Number(part) : null;
 
   try {
+    const locked = !(await isKhoa0Plus(user.id));
     const decks = await prisma.vocabDeck.findMany({
       where: {
-        visibility: "library",
+        ...visibleLibraryWhere(),
         ...(soPart && soPart >= 1 && soPart <= 7 ? { part: soPart } : {}),
       },
-      orderBy: [{ part: "asc" }, { updatedAt: "desc" }],
-      take: 60,
+      orderBy: [{ publishedAt: "desc" }, { updatedAt: "desc" }],
+      take: 200,
       select: {
         id: true,
         title: true,
@@ -35,53 +37,43 @@ export async function GET(req: NextRequest) {
         slug: true,
         part: true,
         cardCount: true,
+        publishedAt: true,
         updatedAt: true,
-        owner: { select: { displayName: true } },
-        cards: { select: { wordKey: true, word: true } },
+        cards: locked ? false : { select: { wordKey: true } },
       },
     });
-    if (decks.length === 0) return NextResponse.json({ decks: [] });
+    if (decks.length === 0) return NextResponse.json({ decks: [], locked });
 
-    const moiKhoa = [...new Set(decks.flatMap((d) => d.cards.map((c) => c.wordKey)))];
-    const [daHoc, daLay] = await Promise.all([
-      prisma.vocabProgress.findMany({
-        where: { userId: gate.userId, wordKey: { in: moiKhoa }, repCount: { gt: 0 } },
-        select: { wordKey: true },
-      }),
-      prisma.vocabDeck.findMany({
-        where: { ownerId: gate.userId, clonedFrom: { in: decks.map((d) => d.id) } },
-        select: { id: true, clonedFrom: true },
-      }),
-    ]);
-    const tapDaHoc = new Set(daHoc.map((p) => p.wordKey));
-
-    // Cấp của bộ = cấp chiếm nhiều nhất trong các từ đã gắn cấp.
-    const capTu = await levelsFor(moiKhoa);
-    const capBo = (keys: string[]): Level | null => {
-      const dem = new Map<Level, number>();
-      for (const k of keys) if (capTu[k]) dem.set(capTu[k], (dem.get(capTu[k]) ?? 0) + 1);
-      return [...dem.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-    };
-    // Từ chưa có cấp: gắn sau khi trả lời để lần mở sau thư viện lọc được theo cấp
-    const thieuCap = decks.flatMap((d) => d.cards).filter((c) => !capTu[c.wordKey]).map((c) => c.word);
-    if (thieuCap.length) {
-      const userId = gate.userId;
-      after(() => tagLevels([...new Set(thieuCap)].slice(0, LEVEL_BATCH), userId).catch(() => undefined));
+    let tapDaHoc = new Set<string>();
+    let banSao = new Map<string, string>();
+    if (!locked) {
+      const moiKhoa = [...new Set(decks.flatMap((d) => d.cards.map((c) => c.wordKey)))];
+      const [daHoc, daLay] = await Promise.all([
+        prisma.vocabProgress.findMany({
+          where: { userId: user.id, wordKey: { in: moiKhoa }, repCount: { gt: 0 } },
+          select: { wordKey: true },
+        }),
+        prisma.vocabDeck.findMany({
+          where: { ownerId: user.id, clonedFrom: { in: decks.map((d) => d.id) } },
+          select: { id: true, clonedFrom: true },
+        }),
+      ]);
+      tapDaHoc = new Set(daHoc.map((p) => p.wordKey));
+      banSao = new Map(daLay.map((d) => [d.clonedFrom!, d.id]));
     }
-    const banSao = new Map(daLay.map((d) => [d.clonedFrom!, d.id]));
 
     return NextResponse.json({
+      locked,
       decks: decks.map((d) => ({
         id: d.id,
         title: d.title,
         description: d.description,
-        slug: d.slug,
+        slug: locked ? null : d.slug,
         part: d.part,
         cardCount: d.cardCount,
-        tacGia: d.owner.displayName,
         capNhat: d.updatedAt,
-        level: capBo(d.cards.map((c) => c.wordKey)),
-        daHocTrongBo: d.cards.filter((c) => tapDaHoc.has(c.wordKey)).length,
+        dangLuc: d.publishedAt,
+        daHocTrongBo: locked ? 0 : (d.cards ?? []).filter((c) => tapDaHoc.has(c.wordKey)).length,
         banSaoCuaToi: banSao.get(d.id) ?? null,
       })),
     });

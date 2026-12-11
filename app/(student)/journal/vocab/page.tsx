@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useProfile } from "@/hooks/useProfile";
 import { useVocabWords } from "@/hooks/useVocabWords";
 import { useDecks } from "@/hooks/useDecks";
@@ -24,7 +25,15 @@ type Tab = "words" | "decks" | "library";
  */
 export default function VocabPage() {
   const { profile, loading: profileLoading } = useProfile();
-  const { words: rows, loading: vocabLoading } = useVocabWords(!!profile?.studentCode);
+  // Khoá 0 trở lên dùng đủ sổ; tài khoản miễn phí chỉ thấy Thư viện (bị khoá).
+  const [canUse, setCanUse] = useState<boolean | null>(null);
+  useEffect(() => {
+    fetch("/api/vocab/access")
+      .then((r) => r.json())
+      .then((j) => setCanUse(!!j.canUse))
+      .catch(() => setCanUse(true));
+  }, []);
+  const { words: rows, loading: vocabLoading } = useVocabWords(canUse === true);
   const { decks } = useDecks();
   const { cho: choGui, day: thuGuiLai } = useVocabQueue();
   // Cho phép mở thẳng một tab: /journal/vocab?tab=decks. Đọc lúc khởi tạo là
@@ -76,16 +85,16 @@ export default function VocabPage() {
   // XP từ vựng hôm nay + chuỗi ngày; tải lại khi vừa ôn xong
   const [gstats, setGstats] = useState<GameStats | null>(null);
   useEffect(() => {
-    if (!profile?.studentCode || study) return;
+    if (!canUse || study) return;
     getGameStats().then(setGstats).catch(() => undefined);
-  }, [profile?.studentCode, study]);
+  }, [canUse, study]);
   const mastered = words.filter((w) => w.mastered).length;
 
   function startStudy(list: WordRow[], title = "Ôn từ vựng") {
     if (list.length) setStudy({ words: list, title });
   }
 
-  if (profileLoading || vocabLoading) {
+  if (profileLoading || vocabLoading || canUse === null) {
     return (
       <div className="space-y-4 animate-pulse">
         <div className="h-10 w-48 rounded-lg" style={{ background: "var(--border)" }} />
@@ -96,13 +105,34 @@ export default function VocabPage() {
     );
   }
 
-  if (!profile?.studentCode) {
+  if (!profile) {
     return (
       <div className="text-center py-12">
         <p className="font-semibold">Chưa có hồ sơ học viên</p>
-        <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
-          Tài khoản chưa được liên kết mã học viên.
-        </p>
+      </div>
+    );
+  }
+
+  if (!canUse) {
+    return (
+      <div className="flex flex-col gap-5 max-w-5xl">
+        <PageHeading title="Sổ từ vựng" note="Thư viện bộ từ vựng TOEIC soạn sẵn" />
+        <div className="rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:items-center" style={{ background: "var(--bg-elevated)", border: "1.5px solid var(--accent-primary)" }}>
+          <div className="flex-1">
+            <p className="font-bold" style={{ color: "var(--text-primary)" }}>🔒 Sổ từ vựng dành cho học viên Khoá 0 trở lên</p>
+            <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
+              Đăng ký Gói Tự luyện để thêm các bộ dưới đây vào sổ, ôn theo lịch nhắc và chơi game từ vựng.
+            </p>
+          </div>
+          <Link
+            href="/course/khoa-0"
+            className="rounded-lg px-4 text-sm font-bold flex items-center justify-center"
+            style={{ minHeight: 44, background: "var(--accent-primary)", color: "#fff" }}
+          >
+            Xem Gói Tự luyện
+          </Link>
+        </div>
+        <LibraryTab />
       </div>
     );
   }

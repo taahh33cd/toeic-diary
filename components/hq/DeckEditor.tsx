@@ -1,0 +1,651 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  analyzeSheet,
+  pasteGrid,
+  stemOf,
+  EMPTY_SHEET,
+  SHEET_KEYS,
+  SHEET_LABEL,
+  type Sheet,
+  type SheetKey,
+} from "@/lib/vocab/library-sheet";
+import { playWord } from "@/lib/vocab/audio";
+
+type Status = "draft" | "published" | "archived";
+interface Meta {
+  title: string;
+  description: string;
+  part: number | null;
+}
+interface Loaded {
+  status: Status;
+  dirty: boolean;
+  publishAt: string | null;
+  publishedAt: string | null;
+  cardCount: number;
+  clones: number;
+}
+
+const GREEN = "#0f7a4f";
+const MUTED = "#5b6b63";
+const LINE = 24;
+const PAD = 10;
+
+const PLACEHOLDER: Record<SheetKey, string> = {
+  word: "negotiate\nschedule\ninvoice",
+  pos: "v\nn/v\nn",
+  ipa: "/nɪˈɡoʊʃieɪt/\n/ˈskedʒuːl/\n/ˈɪnvɔɪs/",
+  meaning: "đàm phán\nlịch trình (n); lên lịch (v)\nhoá đơn",
+  example: "We need to negotiate the contract.\nThe meeting is scheduled for Monday.\nPlease send the invoice by Friday.",
+};
+
+const fmtTime = (d: Date) => d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleString("vi-VN", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+/** "yyyy-MM-ddTHH:mm" theo giờ máy, cho input datetime-local. */
+function localInput(d: Date) {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+export function DeckEditor({ id }: { id: string }) {
+  const router = useRouter();
+  const [meta, setMeta] = useState<Meta>({ title: "", description: "", part: null });
+  const [sheet, setSheet] = useState<Sheet>(EMPTY_SHEET);
+  const [info, setInfo] = useState<Loaded | null>(null);
+  const [loadErr, setLoadErr] = useState("");
+  const [save, setSave] = useState<{ state: "idle" | "saving" | "saved" | "error"; at?: Date; msg?: string }>({ state: "idle" });
+  const [notice, setNotice] = useState("");
+  const [sel, setSel] = useState(0);
+  const [face, setFace] = useState<"front" | "back">("front");
+  const [dialog, setDialog] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const version = useRef(0);
+  const savedVersion = useRef(0);
+  const scrollers = useRef<(HTMLElement | null)[]>([]);
+
+  // ── Tải ────────────────────────────────────────────────────────────────────
+  useEffect(() => {
+    fetch(`/api/hq/vocab/${id}`)
+      .then(async (r) => {
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error ?? "Không tải được bộ");
+        setMeta(j.meta);
+        setSheet(j.sheet);
+        setInfo({
+          status: j.status, dirty: j.dirty, publishAt: j.publishAt, publishedAt: j.publishedAt,
+          cardCount: j.cardCount, clones: j.clones,
+        });
+      })
+      .catch((e) => setLoadErr(e.message));
+  }, [id]);
+
+  // ── Tự lưu ─────────────────────────────────────────────────────────────────
+  const flush = useCallback(async (): Promise<boolean> => {
+    if (savedVersion.current === version.current) return true;
+    const v = version.current;
+    setSave({ state: "saving" });
+    try {
+      const r = await fetch(`/api/hq/vocab/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ meta, sheet }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error ?? "Lưu thất bại");
+      savedVersion.current = v;
+      setSave({ state: "saved", at: new Date() });
+      setInfo((i) => (i ? { ...i, dirty: j.dirty } : i));
+      return true;
+    } catch (e) {
+      setSave({ state: "error", msg: e instanceof Error ? e.message : "Lưu thất bại" });
+      return false;
+    }
+  }, [id, meta, sheet]);
+
+  useEffect(() => {
+    if (!info || version.current === 0) return;
+    const t = setTimeout(flush, 1200);
+    return () => clearTimeout(t);
+  }, [meta, sheet, info, flush]);
+
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (savedVersion.current !== version.current) e.preventDefault();
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, []);
+
+  const editMeta = (m: Partial<Meta>) => {
+    version.current++;
+    setMeta((x) => ({ ...x, ...m }));
+  };
+  const editSheet = (s: Sheet) => {
+    version.current++;
+    setSheet(s);
+  };
+
+  // ── Phân tích ──────────────────────────────────────────────────────────────
+  const report = useMemo(() => analyzeSheet(sheet), [sheet]);
+  const badLines = useMemo(() => new Set(report.badLines), [report]);
+  const totalLines = Math.max(...SHEET_KEYS.map((k) => report.counts[k]));
+  const gutterCount = Math.max(totalLines + 3, 16);
+  const doneCount = report.rows.filter((r) => r.state !== "error").length;
+
+  const curRow = report.rows.find((r) => r.line === sel + 1) ?? report.rows[0];
+
+  // ── Ô nhập ─────────────────────────────────────────────────────────────────
+  function onScroll(e: React.UIEvent<HTMLElement>) {
+    const top = e.currentTarget.scrollTop;
+    for (const el of scrollers.current) if (el && el !== e.currentTarget && el.scrollTop !== top) el.scrollTop = top;
+  }
+
+  function caretLine(t: HTMLTextAreaElement) {
+    return t.value.slice(0, t.selectionStart).split("\n").length - 1;
+  }
+
+  function onPaste(e: React.ClipboardEvent<HTMLTextAreaElement>, ci: number) {
+    const text = e.clipboardData.getData("text/plain");
+    const startLine = caretLine(e.currentTarget);
+    const r = pasteGrid(sheet, text, startLine, ci);
+    if (!r) return; // một cột: dán thường
+    e.preventDefault();
+    editSheet(r.sheet);
+    setSel(startLine);
+    setNotice(`Đã dán ${r.rows} dòng × ${r.cols} cột vào đúng các ô, bắt đầu từ dòng ${startLine + 1}.`);
+  }
+
+  // ── Đăng / gỡ / xoá ────────────────────────────────────────────────────────
+  async function publish(body: { mode: "now" | "later"; publishAt?: string; push: boolean }) {
+    setBusy(true);
+    try {
+      if (!(await flush())) throw new Error("Chưa lưu được bản soạn, thử lại");
+      const r = await fetch(`/api/hq/vocab/${id}/publish`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error([j.error, ...(j.errors ?? [])].filter(Boolean).join("\n"));
+      const live = info?.status === "published";
+      setInfo((i) =>
+        i
+          ? {
+              ...i,
+              status: "published",
+              dirty: false,
+              cardCount: j.cards,
+              publishAt: live ? i.publishAt : j.publishAt ?? null,
+              publishedAt: live ? i.publishedAt : new Date().toISOString(),
+            }
+          : i
+      );
+      setDialog(false);
+      setNotice(
+        live
+          ? `Đã cập nhật bản đăng: ${j.cards} từ, chép sang ${j.clones} bản học viên đã thêm.`
+          : j.publishAt
+            ? `Đã hẹn đăng lúc ${fmtDate(j.publishAt)}.`
+            : `Đã đăng ${j.cards} từ lên thư viện.${body.push ? " Đang gửi thông báo cho học viên." : ""}`
+      );
+    } catch (e) {
+      setNotice(e instanceof Error ? e.message : "Đăng thất bại");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function unpublish() {
+    if (!confirm("Gỡ bộ khỏi thư viện? Học viên đã thêm bộ vẫn giữ bản của mình.")) return;
+    setBusy(true);
+    const r = await fetch(`/api/hq/vocab/${id}/unpublish`, { method: "POST" });
+    const j = await r.json().catch(() => ({}));
+    setBusy(false);
+    if (!r.ok) return setNotice(j.error ?? "Gỡ thất bại");
+    setInfo((i) => (i ? { ...i, status: "archived", publishAt: null, dirty: false } : i));
+    setNotice("Đã gỡ bộ khỏi thư viện.");
+  }
+
+  async function remove() {
+    if (!confirm("Xoá hẳn bộ này? Không khôi phục được.")) return;
+    setBusy(true);
+    const r = await fetch(`/api/hq/vocab/${id}`, { method: "DELETE" });
+    const j = await r.json().catch(() => ({}));
+    setBusy(false);
+    if (!r.ok) return setNotice(j.error ?? "Xoá thất bại");
+    savedVersion.current = version.current;
+    router.push("/hq/vocab");
+  }
+
+  if (loadErr) return <p className="p-8 text-sm" style={{ color: "#a3261c" }}>{loadErr}</p>;
+  if (!info) return <p className="p-8 text-sm" style={{ color: MUTED }}>Đang tải…</p>;
+
+  const scheduled = info.status === "published" && info.publishAt && new Date(info.publishAt) > new Date();
+  const statusText =
+    info.status === "draft"
+      ? "Nháp"
+      : info.status === "archived"
+        ? "Đã gỡ"
+        : scheduled
+          ? `Hẹn đăng ${fmtDate(info.publishAt!)}`
+          : `Đã đăng · ${info.clones} HV đã thêm`;
+  const saveText =
+    save.state === "saving" ? "Đang lưu…" : save.state === "error" ? `Lỗi lưu: ${save.msg}` : save.at ? `Đã lưu ${fmtTime(save.at)}` : "";
+
+  return (
+    <div className="p-4 md:p-7 max-w-[1400px] mx-auto">
+      {/* ── Đầu trang ── */}
+      <div className="flex items-start gap-3 flex-wrap mb-5">
+        <div className="flex-1 min-w-[260px]">
+          <Link href="/hq/vocab" className="text-xs font-semibold" style={{ color: MUTED }}>
+            ← Xưởng soạn bộ
+          </Link>
+          <input
+            aria-label="Tên bộ"
+            value={meta.title}
+            onChange={(e) => editMeta({ title: e.target.value })}
+            placeholder="Tên bộ, vd. Từ vựng văn phòng"
+            maxLength={120}
+            className="block w-full mt-1 text-2xl font-bold bg-transparent outline-none border-b border-transparent focus:border-[#0f7a4f]"
+          />
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-xs" style={{ color: save.state === "error" ? "#a3261c" : MUTED }}>{saveText}</span>
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: info.status === "published" ? "#e3f3ea" : "#eef2f0", color: info.status === "published" ? "#0b4f33" : "#3d4642" }}>
+            {statusText}
+          </span>
+          {info.status === "published" ? (
+            <>
+              <button onClick={unpublish} disabled={busy} className="hq-b">Gỡ khỏi thư viện</button>
+              <button
+                onClick={() => publish({ mode: "now", push: false })}
+                disabled={busy || !info.dirty || !report.canPublish}
+                className="hq-bp"
+                title={!info.dirty ? "Chưa có sửa đổi mới" : undefined}
+              >
+                Cập nhật bản đăng
+              </button>
+            </>
+          ) : (
+            <>
+              <button onClick={remove} disabled={busy} className="hq-b" style={{ color: "#a3261c" }}>Xoá</button>
+              <button onClick={() => setDialog(true)} disabled={busy} className="hq-bp">Đăng bộ…</button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {info.status === "published" && info.dirty && (
+        <div className="mb-4 rounded-lg px-4 py-3 text-sm" style={{ background: "#fff4d1", color: "#5c4300" }}>
+          Có sửa đổi chưa cập nhật. Học viên vẫn thấy bản cũ cho tới khi bấm <b>Cập nhật bản đăng</b>; khi đó {info.clones} bản học viên đã thêm cũng được cập nhật theo.
+        </div>
+      )}
+
+      {/* ── Thông tin bộ ── */}
+      <section aria-label="Thông tin bộ" className="hq-card grid gap-4 md:grid-cols-[auto_1fr] md:items-end mb-4">
+        <div>
+          <span className="hq-lb">Part TOEIC</span>
+          <div className="flex gap-1.5 flex-wrap mt-1.5">
+            {[null, 1, 2, 3, 4, 5, 6, 7].map((p) => {
+              const on = meta.part === p;
+              return (
+                <button
+                  key={p ?? 0}
+                  onClick={() => editMeta({ part: p })}
+                  aria-pressed={on}
+                  className="text-[13px] font-medium rounded-full px-3 py-1.5 border"
+                  style={on ? { background: GREEN, color: "#fff", borderColor: GREEN } : { background: "#fff", borderColor: "#cfd8d4" }}
+                >
+                  {p ? `Part ${p}` : "Không gắn"}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <label className="block">
+          <span className="hq-lb">Mô tả ngắn (HV thấy trong Thư viện)</span>
+          <input
+            value={meta.description}
+            onChange={(e) => editMeta({ description: e.target.value })}
+            maxLength={500}
+            placeholder="vd. Từ hay gặp trong email và thông báo nội bộ, Part 5–7."
+            className="hq-in mt-1.5"
+          />
+        </label>
+        <p className="text-xs md:col-span-2" style={{ color: MUTED }}>
+          Ai học được: HV đã đăng ký <b>Khoá 0 trở lên</b>. Tài khoản miễn phí thấy bộ trong Thư viện nhưng bị khoá.
+        </p>
+      </section>
+
+      {notice && (
+        <div role="status" className="mb-4 rounded-lg px-4 py-3 text-sm flex gap-3 items-start" style={{ background: "#e3f3ea", color: "#0b4f33" }}>
+          <span className="flex-1 whitespace-pre-line">{notice}</span>
+          <button onClick={() => setNotice("")} className="text-xs font-semibold underline">Đóng</button>
+        </div>
+      )}
+
+      {/* ── Nhập từ ── */}
+      <section aria-label="Nhập từ" className="hq-card mb-4">
+        <div className="flex flex-wrap gap-2 items-baseline mb-3">
+          <strong className="text-base">Nhập từ: mỗi ô một cột, mỗi dòng một từ</strong>
+          <span className="text-sm" style={{ color: MUTED }}>Dòng 3 của ô Từ đi với dòng 3 của các ô còn lại.</span>
+          <span
+            className="ml-auto text-xs font-semibold px-2.5 py-1 rounded-full"
+            style={report.mismatch.length ? { background: "#fde8e6", color: "#7a1d15" } : { background: "#e3f3ea", color: "#0b4f33" }}
+          >
+            {report.mismatch.length ? "Số dòng các ô bị lệch" : `${report.counts.word} dòng · 5 cột khớp`}
+          </span>
+        </div>
+
+        <details className="mb-3 rounded-lg px-4 py-3 text-sm" style={{ background: "#f3f6f5" }} open={report.wordCount === 0}>
+          <summary className="font-semibold cursor-pointer">Cách dán từ Excel / Google Sheets và quy chuẩn nhập</summary>
+          <ol className="list-decimal pl-5 mt-2 space-y-1">
+            <li>Trong Excel hoặc Google Sheets, bôi đen các ô cần lấy, ví dụ 40 dòng × 5 cột theo thứ tự <b>Từ | Từ loại | IPA | Nghĩa | Câu ví dụ</b>. Bấm <b>Ctrl+C</b>.</li>
+            <li>Trên web admin, bấm vào ô <b>Từ</b>, đặt con trỏ ở dòng muốn bắt đầu (ô trống thì là dòng 1). Bấm <b>Ctrl+V</b>.</li>
+            <li>Hệ thống tự chia dữ liệu: cột 1 vào ô Từ, cột 2 vào ô Từ loại, và cứ thế đến ô Câu ví dụ. Các dòng giữ đúng thứ tự.</li>
+          </ol>
+          <p className="mt-2 text-xs" style={{ color: MUTED }}>Dán chồng lên dòng đã có chữ sẽ ghi đè nội dung cũ. Dòng tiêu đề “Từ / Word” tự bỏ qua.</p>
+          <p className="font-semibold mt-3">Quy chuẩn nhập</p>
+          <ul className="list-disc pl-5 mt-1 space-y-1">
+            <li><b>Từ loại</b> chỉ dùng: <b>n, v, adj, adv, prep, conj, phrase</b>. Nhiều từ loại ghép bằng dấu <b>/</b>, viết liền: <b>n/v</b>.</li>
+            <li>Từ nhiều nghĩa: ghi chung một dòng, vd. <b>lịch trình (n); lên lịch (v)</b>.</li>
+            <li>Thứ tự dòng là thứ tự HV học từ mới (quiz và game tự xáo). Muốn đổi thứ tự thì cắt dán dòng trong cả 5 ô.</li>
+          </ul>
+        </details>
+
+        <div className="overflow-x-auto">
+          <div className="grid gap-2 min-w-[980px]" style={{ gridTemplateColumns: "40px 1fr 0.6fr 1fr 1.3fr 2fr" }}>
+            <div>
+              <div className="text-[11px] font-semibold h-[30px] flex items-end pb-1" style={{ color: MUTED }}>Dòng</div>
+              <div
+                ref={(el) => { scrollers.current[0] = el; }}
+                aria-hidden
+                className="overflow-hidden text-right text-xs tabular-nums"
+                style={{ height: 404, paddingTop: PAD, paddingRight: 6, lineHeight: `${LINE}px` }}
+              >
+                {Array.from({ length: gutterCount }, (_, i) => (
+                  <div key={i} style={badLines.has(i + 1) ? { color: "#a3261c", fontWeight: 700 } : { color: "#8a948f" }}>
+                    {i + 1}
+                  </div>
+                ))}
+                <div style={{ height: 40 }} />
+              </div>
+            </div>
+            {SHEET_KEYS.map((k, ci) => {
+              const ok = report.counts[k] === report.counts.word;
+              return (
+                <div key={k}>
+                  <label htmlFor={`col-${k}`} className="flex items-end justify-between gap-2 h-[30px] pb-1 text-[13px] font-semibold">
+                    <span>{SHEET_LABEL[k]} *</span>
+                    <span className="text-[11px] px-1.5 py-0.5 rounded" style={ok ? { background: "#e3f3ea", color: "#0b4f33" } : { background: "#fde8e6", color: "#7a1d15" }}>
+                      {report.counts[k]} dòng
+                    </span>
+                  </label>
+                  <textarea
+                    id={`col-${k}`}
+                    ref={(el) => { scrollers.current[ci + 1] = el; }}
+                    wrap="off"
+                    spellCheck={false}
+                    placeholder={PLACEHOLDER[k]}
+                    value={sheet[k]}
+                    onChange={(e) => editSheet({ ...sheet, [k]: e.target.value })}
+                    onPaste={(e) => onPaste(e, ci)}
+                    onScroll={onScroll}
+                    onClick={(e) => setSel(caretLine(e.currentTarget))}
+                    onKeyUp={(e) => setSel(caretLine(e.currentTarget))}
+                    className="hq-col"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {report.errors.length > 0 && (
+          <div className="mt-3 rounded-lg px-4 py-3 text-sm" style={{ background: "#fde8e6", color: "#7a1d15" }}>
+            <strong>Chưa đăng được: {report.errors.length} lỗi</strong>
+            {report.errors.slice(0, 8).map((m) => <div key={m}>· {m}</div>)}
+            {report.errors.length > 8 && <div>… và {report.errors.length - 8} lỗi khác</div>}
+          </div>
+        )}
+        {report.warnings.length > 0 && (
+          <div className="mt-2 rounded-lg px-4 py-3 text-sm" style={{ background: "#fff4d1", color: "#5c4300" }}>
+            {report.warnings.slice(0, 5).map((m) => <div key={m}>· {m}</div>)}
+            {report.warnings.length > 5 && <div>… và {report.warnings.length - 5} cảnh báo khác</div>}
+          </div>
+        )}
+      </section>
+
+      {/* ── Bảng soát + xem trước ── */}
+      <div className="grid gap-4 lg:grid-cols-[1fr_320px] items-start">
+        <section aria-label="Bảng soát" className="hq-card">
+          <div className="mb-3">
+            <strong>Bảng soát: {doneCount}/{report.wordCount} từ đủ thông tin</strong>
+            <p className="text-xs mt-1" style={{ color: MUTED }}>
+              Chỉ để xem: hệ thống ghép các ô theo dòng. Muốn sửa thì sửa trong ô nhập phía trên. Bấm vào một từ để xem trước.
+            </p>
+          </div>
+          <div className="overflow-x-auto max-h-[560px] overflow-y-auto rounded-lg" style={{ border: "1px solid #dfe5e2" }}>
+            <table className="w-full min-w-[760px] text-sm">
+              <thead className="sticky top-0" style={{ background: "#f3f6f5" }}>
+                <tr className="text-left text-xs" style={{ color: "#3d4642" }}>
+                  <th className="px-2.5 py-2 w-10">#</th>
+                  <th className="px-2.5 py-2">Từ</th>
+                  <th className="px-2.5 py-2">Từ loại</th>
+                  <th className="px-2.5 py-2">IPA</th>
+                  <th className="px-2.5 py-2">Nghĩa</th>
+                  <th className="px-2.5 py-2">Câu ví dụ TOEIC</th>
+                  <th className="px-2.5 py-2">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody>
+                {report.rows.length === 0 && (
+                  <tr><td colSpan={7} className="px-3 py-6 text-center" style={{ color: MUTED }}>Chưa có từ nào.</td></tr>
+                )}
+                {report.rows.map((r) => {
+                  const cell = (k: SheetKey) =>
+                    r.bad[k] === "error" ? { background: "#fdf0ee" } : r.bad[k] === "warn" ? { background: "#fffbea" } : undefined;
+                  return (
+                    <tr key={r.line} style={{ borderTop: "1px solid #edf1ef", background: curRow?.line === r.line ? "#f1f9f5" : undefined }}>
+                      <td className="px-2.5 py-2 align-top tabular-nums" style={{ color: MUTED }}>{r.line}</td>
+                      <td className="px-2.5 py-2 align-top" style={cell("word")}>
+                        <button onClick={() => { setSel(r.line - 1); setFace("front"); }} className="font-semibold text-left hover:underline">
+                          {r.word || "(trống)"}
+                        </button>
+                      </td>
+                      <td className="px-2.5 py-2 align-top" style={cell("pos")}>{r.pos}</td>
+                      <td className="px-2.5 py-2 align-top" style={cell("ipa")}>{r.ipa}</td>
+                      <td className="px-2.5 py-2 align-top" style={cell("meaning")}>{r.meaning}</td>
+                      <td className="px-2.5 py-2 align-top" style={cell("example")}>{r.example}</td>
+                      <td className="px-2.5 py-2 align-top">
+                        <span
+                          className="text-xs font-semibold px-2 py-0.5 rounded whitespace-nowrap"
+                          style={
+                            r.state === "error"
+                              ? { background: "#fde8e6", color: "#7a1d15" }
+                              : r.state === "warn"
+                                ? { background: "#fff4d1", color: "#5c4300" }
+                                : { background: "#e3f3ea", color: "#0b4f33" }
+                          }
+                        >
+                          {r.status}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside aria-label="Xem trước" className="hq-card lg:sticky lg:top-4">
+          <span className="hq-lb">Xem trước {curRow ? `dòng ${curRow.line}` : ""}</span>
+          <div className="flex gap-1.5 mt-2 mb-3">
+            {(["front", "back"] as const).map((f) => (
+              <button
+                key={f}
+                onClick={() => setFace(f)}
+                aria-pressed={face === f}
+                className="text-[13px] font-medium rounded-full px-3 py-1.5 border"
+                style={face === f ? { background: GREEN, color: "#fff", borderColor: GREEN } : { background: "#fff", borderColor: "#cfd8d4" }}
+              >
+                {f === "front" ? "Mặt trước" : "Mặt sau"}
+              </button>
+            ))}
+          </div>
+          {!curRow ? (
+            <p className="text-sm" style={{ color: MUTED }}>Nhập từ để xem thẻ.</p>
+          ) : (
+            <div className="rounded-xl p-5 min-h-[220px] flex flex-col" style={{ background: "#fff", border: "1px solid #dfe5e2", boxShadow: "0 2px 10px rgba(0,0,0,0.05)" }}>
+              <div className="flex justify-between text-[11px]" style={{ color: MUTED }}>
+                <span className="truncate">{meta.title}</span>
+                <span>{report.rows.indexOf(curRow) + 1}/{report.wordCount}</span>
+              </div>
+              {face === "front" ? (
+                <button onClick={() => setFace("back")} className="flex-1 flex flex-col items-center justify-center gap-1.5 py-4" aria-label="Lật thẻ">
+                  <span className="text-2xl font-bold">{curRow.word}</span>
+                  <span className="text-sm" style={{ color: MUTED }}>{curRow.ipa}</span>
+                </button>
+              ) : (
+                <div className="flex-1 py-3 space-y-2 text-sm">
+                  <p><b>{curRow.word}</b> <span style={{ color: MUTED }}>({curRow.pos})</span></p>
+                  <p className="text-base">{curRow.meaning}</p>
+                  <Example text={curRow.example} word={curRow.word} />
+                </div>
+              )}
+              <button
+                onClick={() => playWord(curRow.word)}
+                className="self-center mt-1 text-sm font-semibold flex items-center gap-1"
+                style={{ color: GREEN }}
+              >
+                <span className="material-symbols-outlined text-[20px]">volume_up</span> Nghe
+              </button>
+            </div>
+          )}
+        </aside>
+      </div>
+
+      {dialog && (
+        <PublishDialog
+          words={report.wordCount}
+          canPublish={report.canPublish}
+          errors={report.errors.length}
+          warnings={report.warnings.length}
+          busy={busy}
+          onClose={() => setDialog(false)}
+          onPublish={publish}
+        />
+      )}
+
+      <style>{`
+        .hq-card{background:#fff;border:1px solid #dfe6e2;border-radius:12px;padding:16px 18px}
+        .hq-lb{font-size:13px;font-weight:600;color:#3d4642}
+        .hq-in{box-sizing:border-box;width:100%;border:1px solid #d5ddd9;border-radius:8px;padding:9px 11px;font-size:15px;background:#fff}
+        .hq-col{box-sizing:border-box;width:100%;height:404px;border:1px solid #d5ddd9;border-radius:8px;padding:${PAD}px;font-size:14px;line-height:${LINE}px;white-space:pre;overflow:auto;resize:none;display:block;background-color:#fff;background-image:repeating-linear-gradient(#fff 0 ${LINE - 1}px,#eef2f0 ${LINE - 1}px ${LINE}px);background-attachment:local;background-position:0 ${PAD}px}
+        .hq-in:focus,.hq-col:focus{outline:2px solid ${GREEN};outline-offset:0;border-color:${GREEN}}
+        .hq-b{font-weight:600;font-size:14px;border:1px solid #cfd8d4;background:#fff;border-radius:8px;padding:8px 12px;min-height:38px}
+        .hq-b:hover{background:#eef3f1}
+        .hq-bp{font-weight:600;font-size:14px;background:${GREEN};color:#fff;border-radius:8px;padding:9px 16px;min-height:40px}
+        .hq-bp:hover{background:#0b6340}
+        .hq-b:disabled,.hq-bp:disabled{opacity:.5;cursor:not-allowed}
+      `}</style>
+    </div>
+  );
+}
+
+function Example({ text, word }: { text: string; word: string }) {
+  const st = stemOf(word);
+  const at = st ? text.toLowerCase().indexOf(st) : -1;
+  if (at < 0) return <p className="italic" style={{ color: "#3d4642" }}>{text}</p>;
+  let j = at + st.length;
+  while (j < text.length && /[a-zA-Z]/.test(text[j])) j++;
+  return (
+    <p className="italic" style={{ color: "#3d4642" }}>
+      {text.slice(0, at)}
+      <b style={{ color: GREEN }}>{text.slice(at, j)}</b>
+      {text.slice(j)}
+    </p>
+  );
+}
+
+function PublishDialog({
+  words, canPublish, errors, warnings, busy, onClose, onPublish,
+}: {
+  words: number;
+  canPublish: boolean;
+  errors: number;
+  warnings: number;
+  busy: boolean;
+  onClose: () => void;
+  onPublish: (b: { mode: "now" | "later"; publishAt?: string; push: boolean }) => void;
+}) {
+  const [mode, setMode] = useState<"now" | "later">("now");
+  const [at, setAt] = useState(() => {
+    const d = new Date(Date.now() + 24 * 3600_000);
+    d.setHours(19, 0, 0, 0);
+    return localInput(d);
+  });
+  const [push, setPush] = useState(true);
+  const [openedAt] = useState(() => Date.now());
+  const later = mode === "later";
+  const atDate = new Date(at);
+  // Server kiểm lại giờ thật; ở đây chỉ chặn giờ đã qua so với lúc mở hộp thoại.
+  const badTime = later && !(atDate.getTime() > openedAt);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(10,20,15,0.45)" }} onClick={onClose}>
+      <div role="dialog" aria-modal aria-label="Đăng bộ" className="w-full max-w-md rounded-2xl p-6" style={{ background: "#fff" }} onClick={(e) => e.stopPropagation()}>
+        <h2 className="text-lg font-bold mb-1">Đăng bộ lên thư viện</h2>
+        <p className="text-sm mb-4" style={{ color: MUTED }}>
+          {words} từ · HV Khoá 0 trở lên thêm được vào sổ.
+          {warnings > 0 && ` Còn ${warnings} cảnh báo (vẫn đăng được).`}
+        </p>
+        {!canPublish && (
+          <p className="text-sm mb-4 rounded-lg px-3 py-2" style={{ background: "#fde8e6", color: "#7a1d15" }}>
+            {words === 0 ? "Bộ chưa có từ nào." : `Còn ${errors} lỗi trong bảng. Sửa xong mới đăng được.`}
+          </p>
+        )}
+        <fieldset className="space-y-2 mb-4">
+          <label className="flex items-center gap-2 text-sm">
+            <input type="radio" checked={!later} onChange={() => setMode("now")} /> Đăng ngay
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="radio" checked={later} onChange={() => setMode("later")} /> Hẹn giờ
+          </label>
+          {later && (
+            <input type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} className="hq-in" />
+          )}
+        </fieldset>
+        <label className="flex items-start gap-2 text-sm mb-5">
+          <input type="checkbox" checked={push} onChange={(e) => setPush(e.target.checked)} className="mt-1" />
+          <span>
+            Gửi thông báo “Bộ mới” cho HV Khoá 0 trở lên
+            {later && push && (
+              <span className="block text-xs mt-0.5" style={{ color: MUTED }}>
+                Bộ hẹn giờ: thông báo đi ở lượt gửi hằng ngày (20:00) đầu tiên sau giờ đăng.
+              </span>
+            )}
+          </span>
+        </label>
+        <div className="flex justify-end gap-2">
+          <button onClick={onClose} className="hq-b">Huỷ</button>
+          <button
+            disabled={busy || !canPublish || badTime}
+            onClick={() => onPublish({ mode, push, ...(later ? { publishAt: atDate.toISOString() } : {}) })}
+            className="hq-bp"
+          >
+            {busy ? "Đang đăng…" : later ? "Hẹn đăng" : "Đăng ngay"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

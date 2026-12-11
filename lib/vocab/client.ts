@@ -46,6 +46,8 @@ export interface DeckDetail {
   progress: ProgressRow[];
   /** wordKey → cấp TOEIC (chỉ những từ đã gắn cấp) */
   levels?: Record<string, string>;
+  /** Bộ thêm từ thư viện: tự cập nhật theo bản gốc nên không sửa/chia sẻ được */
+  managed?: boolean;
 }
 
 export interface CardDraft {
@@ -297,22 +299,21 @@ export interface LibraryDeck {
   id: string;
   title: string;
   description: string | null;
-  slug: string;
+  /** null khi tài khoản chưa mở khoá (không cho xem trước) */
+  slug: string | null;
   part: number | null;
   cardCount: number;
-  /** Cấp chiếm nhiều nhất trong bộ; null = chưa gắn cấp */
-  level: string | null;
-  tacGia: string | null;
   capNhat: string;
+  dangLuc: string | null;
   /** Số từ trong bộ mà mình đã học rồi — tiến độ gắn theo từ nên không mất. */
   daHocTrongBo: number;
-  /** Id bản sao trong kho của mình, null nếu chưa lấy. */
+  /** Id bản trong sổ của mình, null nếu chưa thêm. */
   banSaoCuaToi: string | null;
 }
 
 export function listLibrary(part?: number) {
   const q = part ? `?part=${part}` : "";
-  return call<{ decks: LibraryDeck[] }>(`/api/flashcards/library${q}`);
+  return call<{ decks: LibraryDeck[]; locked: boolean }>(`/api/flashcards/library${q}`);
 }
 
 export async function cloneDeck(id: string) {

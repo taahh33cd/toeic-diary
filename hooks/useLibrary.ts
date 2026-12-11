@@ -6,7 +6,7 @@ import { listLibrary, type LibraryDeck } from "@/lib/vocab/client";
 /**
  * Thư viện bộ mẫu — tải MỘT lần, lọc theo Part ở phía component.
  *
- * Thư viện tối đa 60 bộ nên không đáng gọi lại server mỗi lần bấm tab Part.
+ * Thư viện vài chục bộ nên không đáng gọi lại server mỗi lần bấm tab Part.
  *
  * Nghe "decks:changed" để sau khi lấy một bộ về, thẻ của nó đổi ngay sang
  * "đã có trong kho" mà không phải tải lại trang.
@@ -16,13 +16,15 @@ import { listLibrary, type LibraryDeck } from "@/lib/vocab/client";
  */
 export function useLibrary() {
   const [decks, setDecks] = useState<LibraryDeck[]>([]);
+  const [locked, setLocked] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     try {
-      const { decks } = await listLibrary();
-      setDecks(decks);
+      const r = await listLibrary();
+      setDecks(r.decks);
+      setLocked(r.locked);
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Không tải được thư viện");
@@ -37,5 +39,5 @@ export function useLibrary() {
     return () => window.removeEventListener("decks:changed", refresh);
   }, [refresh]);
 
-  return { decks, loading, error, refresh };
+  return { decks, locked, loading, error, refresh };
 }

@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isManagedCopy } from "@/lib/vocab/library-server";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireVocabUser } from "@/lib/vocab/guard";
@@ -41,6 +42,12 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
       select: { id: true },
     });
     if (!owned) return NextResponse.json({ error: "Không tìm thấy bộ thẻ" }, { status: 404 });
+    if (await isManagedCopy(id)) {
+      return NextResponse.json(
+        { error: "Bộ thư viện tự cập nhật theo bản gốc nên không sửa được" },
+        { status: 403 }
+      );
+    }
 
     const { rows, duplicates } = prepareCards(parsed.data.cards);
 

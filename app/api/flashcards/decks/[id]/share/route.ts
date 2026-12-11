@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isManagedCopy } from "@/lib/vocab/library-server";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireVocabUser } from "@/lib/vocab/guard";
@@ -42,9 +43,10 @@ export async function POST(req: NextRequest, { params }: Ctx) {
   const muon =
     parsed.data.visibility ?? (parsed.data.enabled === false ? "private" : "link");
 
-  if (muon === "library" && gate.role !== "teacher" && gate.role !== "admin") {
+  // Thư viện giờ chỉ đăng qua web admin (/hq) để có kiểm tra 5 cột + hẹn giờ.
+  if (muon === "library") {
     return NextResponse.json(
-      { error: "Chỉ giáo viên mới đăng bộ lên thư viện được" },
+      { error: "Bộ thư viện được đăng từ web admin" },
       { status: 403 }
     );
   }
@@ -56,6 +58,13 @@ export async function POST(req: NextRequest, { params }: Ctx) {
       select: { id: true, slug: true, visibility: true, cardCount: true },
     });
     if (!deck) return NextResponse.json({ error: "Không tìm thấy bộ thẻ" }, { status: 404 });
+    // Bản sao bộ thư viện là nội dung Khoá 0 — không mở link công khai cho người ngoài.
+    if (muon !== "private" && (await isManagedCopy(id))) {
+      return NextResponse.json(
+        { error: "Bộ thư viện không chia sẻ link được" },
+        { status: 403 }
+      );
+    }
 
     if (muon === "private") {
       const slugMoi = makeSlug();

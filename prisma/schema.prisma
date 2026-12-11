@@ -729,6 +729,18 @@ model VocabDeck {
   /// VocabDeck.id gốc nếu bộ này được nhân bản từ bộ khác
   clonedFrom String? @map("cloned_from")
 
+  /// Xưởng soạn bộ (/hq): null = bộ thường | "draft" | "published" | "archived"
+  libraryStatus String?   @map("library_status")
+  /// 5 cột thô admin đang soạn: { word, pos, ipa, meaning, example } (chuỗi nhiều dòng)
+  sheet         Json?
+  /// Bản soạn khác bản đang đăng — bộ đã đăng sửa tiếp nhưng chưa bấm "Cập nhật bản đăng"
+  sheetDirty    Boolean   @default(false) @map("sheet_dirty")
+  /// Hẹn giờ: thư viện chỉ hiện bộ khi publishAt <= now
+  publishAt     DateTime? @map("publish_at")
+  publishedAt   DateTime? @map("published_at")
+  /// Còn phải gửi push "Bộ mới" khi tới giờ (cron daily-student gửi)
+  notifyPending Boolean   @default(false) @map("notify_pending")
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
@@ -738,6 +750,8 @@ model VocabDeck {
 
   @@index([ownerId, updatedAt])
   @@index([visibility])
+  @@index([libraryStatus])
+  @@index([clonedFrom])
   @@map("vocab_decks")
 }
 

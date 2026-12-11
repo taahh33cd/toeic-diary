@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isManagedCopy } from "@/lib/vocab/library-server";
 import { prisma } from "@/lib/db/prisma";
 import { requireVocabUser } from "@/lib/vocab/guard";
 import { deckPatchInput, moTaLoi } from "@/lib/vocab/deck";
@@ -41,9 +42,12 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
       },
     });
 
-    const levels = await levelsFor(deck.cards.map((c) => c.wordKey));
+    const [levels, managed] = await Promise.all([
+      levelsFor(deck.cards.map((c) => c.wordKey)),
+      deck.clonedFrom ? isManagedCopy(deck.id) : false,
+    ]);
 
-    return NextResponse.json({ deck, progress, levels });
+    return NextResponse.json({ deck, progress, levels, managed });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("[flashcards/decks/:id GET]", msg);
@@ -66,6 +70,12 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
 
   const { id } = await params;
   try {
+    if (await isManagedCopy(id)) {
+      return NextResponse.json(
+        { error: "Bộ thư viện tự cập nhật theo bản gốc nên không sửa được" },
+        { status: 403 }
+      );
+    }
     const { count } = await prisma.vocabDeck.updateMany({
       where: { id, ownerId: gate.userId },
       data: parsed.data,

@@ -189,9 +189,11 @@ export default function DeckDetailPage() {
           </button>
           {menu && (
             <div role="menu" className="absolute right-0 top-12 z-20 w-56 rounded-xl p-1.5 flex flex-col" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", boxShadow: "0 10px 28px -12px rgba(43,33,24,.35)" }}>
-              <button role="menuitem" type="button" className={menuItem} style={{ minHeight: 44, color: "var(--text-primary)" }} onClick={() => { setMenu(false); setMan("sua"); }}>
-                Sửa bộ & thẻ
-              </button>
+              {!data.managed && (
+                <button role="menuitem" type="button" className={menuItem} style={{ minHeight: 44, color: "var(--text-primary)" }} onClick={() => { setMenu(false); setMan("sua"); }}>
+                  Sửa bộ & thẻ
+                </button>
+              )}
               <button
                 role="menuitem"
                 type="button"
@@ -205,9 +207,11 @@ export default function DeckDetailPage() {
               >
                 Kiểm tra nhanh (quiz)
               </button>
-              <button role="menuitem" type="button" className={menuItem} style={{ minHeight: 44, color: "var(--text-primary)" }} onClick={() => { setMenu(false); setChiaSe((v) => !v); }}>
-                {chiaSe ? "Ẩn phần chia sẻ" : "Chia sẻ"}
-              </button>
+              {!data.managed && (
+                <button role="menuitem" type="button" className={menuItem} style={{ minHeight: 44, color: "var(--text-primary)" }} onClick={() => { setMenu(false); setChiaSe((v) => !v); }}>
+                  {chiaSe ? "Ẩn phần chia sẻ" : "Chia sẻ"}
+                </button>
+              )}
               <button role="menuitem" type="button" className={menuItem} style={{ minHeight: 44, color: "var(--accent-red, #B94040)" }} onClick={xoaBo}>
                 Xoá bộ
               </button>

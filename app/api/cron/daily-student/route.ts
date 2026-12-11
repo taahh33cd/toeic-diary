@@ -4,6 +4,7 @@ import { getAdminDb } from "@/lib/firebase/admin";
 import { sendPushToUser } from "@/lib/push";
 import { runRoadmapDaily } from "@/lib/roadmap/daily-job";
 import { remindExpiringSubscriptions } from "@/lib/payment/reminders";
+import { notifyDueDecks } from "@/lib/vocab/library-server";
 import type { Homework } from "@/lib/firebase/types";
 
 export const runtime = "nodejs";
@@ -16,6 +17,8 @@ export async function GET(request: NextRequest) {
 
   // Gói Tự luyện renewal reminders (independent of the internal-student job).
   await remindExpiringSubscriptions().catch((e) => console.error("[cron] subscription reminders failed:", e));
+  // Bộ thư viện hẹn giờ đã tới giờ: gửi push "Bộ mới" cho HV Khoá 0 trở lên.
+  await notifyDueDecks().catch((e) => console.error("[cron] library deck push failed:", e));
 
   const nowUtc = new Date();
   const todayIct = new Date(nowUtc.getTime() + 7 * 60 * 60 * 1000);

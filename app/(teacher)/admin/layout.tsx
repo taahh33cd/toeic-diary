@@ -43,12 +43,12 @@ export default async function AdminLayout({
       </a>
 
       {/* ── Sidebar (desktop) ── */}
-      <Sidebar role="admin" />
+      <Sidebar role={role} />
 
       {/* ── Main content ── */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Mobile top bar + drawer */}
-        <MobileNav role="admin" />
+        <MobileNav role={role} />
 
         {/* Desktop sticky top bar */}
         <AdminTopBar />
