@@ -15,8 +15,8 @@ const STUDENT_URL =
   process.env.NEXT_PUBLIC_STUDENT_URL ?? 'https://toeic-dictation-diary.vercel.app'
 
 // Web admin (/hq) chạy chung bản deploy với web giáo viên. Nếu gắn thêm một tên
-// miền riêng cho nó (vd toeic-hq.vercel.app) thì trên tên miền đó "/" và /admin
-// đều dẫn vào /hq.
+// miền riêng cho nó (vd toeic-hq.vercel.app) thì trên tên miền đó "/" dẫn vào
+// /hq; /admin vẫn mở để admin sang web giáo viên.
 const HQ_HOST = process.env.HQ_HOST ?? 'toeic-hq.vercel.app'
 
 export async function proxy(request: NextRequest) {
@@ -26,7 +26,7 @@ export async function proxy(request: NextRequest) {
   if (process.env.SITE_MODE === 'admin') {
     const hqHost = request.nextUrl.hostname === HQ_HOST
     // Root "/" → vào thẳng admin dashboard (hoặc web admin trên tên miền HQ)
-    if (pathname === '/' || (hqHost && pathname.startsWith('/admin'))) {
+    if (pathname === '/') {
       const url = request.nextUrl.clone()
       url.pathname = hqHost ? '/hq' : '/admin'
       url.search = ''

@@ -17,7 +17,13 @@ export default async function HqLayout({ children }: { children: React.ReactNode
   return (
     <div
       className="min-h-screen flex"
-      style={{ background: "#f6f8f7", color: "#16201b", fontFamily: "var(--font-admin-sans)" }}
+      // Web admin dùng một kiểu chữ sans cho cả tiêu đề (globals.css đặt h1–h3 là chữ display)
+      style={{
+        background: "#f6f8f7",
+        color: "#16201b",
+        fontFamily: "var(--font-admin-sans)",
+        ["--font-display" as string]: "var(--font-admin-sans)",
+      }}
     >
       <HqSidebar />
       <main id="main-content" className="flex-1 min-w-0 pt-12 md:pt-0">

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { signOutAll } from "@/hooks/firebase/useFirebaseAuthBridge";
 
 const NAV = [
+  { href: "/hq", icon: "monitoring", label: "Tổng quan", exact: true },
   { href: "/hq/vocab", icon: "library_books", label: "Xưởng soạn bộ" },
 ];
 
@@ -55,7 +56,7 @@ export function HqSidebar() {
           </div>
         </div>
         <nav className="flex-1 px-3 space-y-0.5" aria-label="Web admin">
-          {NAV.map((n) => item(n.href, n.icon, n.label, pathname.startsWith(n.href)))}
+          {NAV.map((n) => item(n.href, n.icon, n.label, n.exact ? pathname === n.href : pathname.startsWith(n.href)))}
         </nav>
         <div className="px-3 py-4 space-y-0.5" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
           {item("/admin", "school", "Web giáo viên", false)}
@@ -78,7 +79,8 @@ export function HqSidebar() {
         style={{ background: "#121a16", color: "#e8f6ef" }}
       >
         <span className="text-sm font-bold px-2 py-0.5 rounded" style={{ background: "#0f7a4f" }}>HQ</span>
-        <Link href="/hq/vocab" className="text-sm font-semibold">Xưởng soạn bộ</Link>
+        <Link href="/hq" className="text-sm font-semibold">Tổng quan</Link>
+        <Link href="/hq/vocab" className="text-sm font-semibold">Soạn bộ</Link>
         <Link href="/admin" className="ml-auto text-xs" style={{ color: "#8fa39a" }}>Web giáo viên →</Link>
       </div>
     </>

@@ -1,6 +1,8 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { Dashboard } from "@/components/hq/Dashboard";
 
-/** Bảng số liệu làm ở giai đoạn sau; tạm vào thẳng Xưởng soạn bộ. */
+export const metadata: Metadata = { title: "Tổng quan" };
+
 export default function HqHome() {
-  redirect("/hq/vocab");
+  return <Dashboard />;
 }
