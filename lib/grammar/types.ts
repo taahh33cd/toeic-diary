@@ -1,3 +1,11 @@
+export interface ExplanationOptions {
+  intro?: string;
+  A?: string;
+  B?: string;
+  C?: string;
+  D?: string;
+}
+
 export interface GrammarQuestion {
   id: string;
   question: string;
@@ -16,6 +24,12 @@ export interface GrammarQuestion {
    * Nghĩa là nhãn của thẻ ramped không so sánh được với nhãn của thẻ khác.
    */
   difficulty?: "easy" | "medium" | "hard";
+  /**
+   * Giải thích viết lại theo từng đáp án (lib/grammar/explanation-rewrites.ts),
+   * server gắn vào trước khi gửi xuống client. Có trường này thì giao diện dùng
+   * nó thay cho việc tự tách explanation_reason.
+   */
+  explanation_options?: ExplanationOptions;
   // Allow extra fields present in raw data
   [key: string]: unknown;
 }

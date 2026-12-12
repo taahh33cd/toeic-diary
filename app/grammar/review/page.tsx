@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { TOPICS } from "@/lib/grammar/topics";
 import { grammarQuestions } from "@/lib/grammar/questions";
+import { withRewrite } from "@/lib/grammar/explanation-rewrites";
 import { buildGrammarDashboard } from "@/lib/grammar/dashboard";
 import ExplanationBlock from "@/components/grammar/ExplanationBlock";
 import { ArrowLeft, CheckCircle2, ChevronRight, RotateCcw } from "lucide-react";
@@ -81,7 +82,7 @@ export default async function GrammarReviewPage() {
     if (a.isCorrect) topicAcc[a.topicSlug].correct++;
   }
 
-  const qMap = Object.fromEntries(grammarQuestions.map((q) => [q.id, q]));
+  const qMap = Object.fromEntries(grammarQuestions.map((q) => [q.id, withRewrite(q)]));
 
   const byTopic = TOPICS.map((topic) => {
     const qs = wrongIds

@@ -117,7 +117,12 @@ export function parseExplanation(q: GrammarQuestion): ParsedExplanation | null {
   if (hit !== undefined) return hit;
   const text = (q.explanation_reason ?? "").trim();
   let out: ParsedExplanation | null = null;
-  if (text.length > 0) {
+  const rw = q.explanation_options;
+  if (rw) {
+    const byOption: ParsedExplanation["byOption"] = {};
+    for (const k of OPTION_KEYS) if (rw[k]) byOption[k] = { text: rw[k] };
+    out = { intro: rw.intro ?? "", byOption };
+  } else if (text.length > 0) {
     const byLetter = cutsByLetter(text, q);
     if (byLetter.length >= 2) out = build(text, q, byLetter);
     if (!out) {
