@@ -376,7 +376,10 @@ export function Complete({
             border: "1.5px solid rgba(227,164,44,.45)",
           }}
         >
-          <Sparkles size={22} />+<CountUp to={xp.gained} duration={1.1} /> XP
+          <Sparkles size={22} />
+          <span>
+            +<CountUp to={xp.gained} duration={1.1} /> XP
+          </span>
           {xp.levelUp && (
             <span className="text-sm font-semibold ml-1">· Lên cấp!</span>
           )}

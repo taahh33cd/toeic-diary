@@ -434,6 +434,8 @@ const CSS = `
   100%{transform:translate(var(--dx),105vh) rotate(var(--rot));opacity:0}}
 .hw-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:7px;
   font-size:11px;font-weight:700;background:var(--bg-primary);border:1px solid var(--border);border-bottom-width:2px;color:var(--text-muted)}
+/* Theme sổ tay vuông góc: theo đúng kiểu của theme. */
+.theme-journal .hw-icon-btn,.theme-journal .hw-big-btn{border-radius:0}
 @media (prefers-reduced-motion: reduce){
   .hw-pulse,.hw-ping{animation:none}
   .hw-confetti{display:none}
