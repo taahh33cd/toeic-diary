@@ -86,7 +86,7 @@ export default async function GrammarReviewPage() {
 
   const byTopic = TOPICS.map((topic) => {
     const qs = wrongIds
-      .filter((id) => seenTopicSlug[id] === topic.slug && qMap[id])
+      .filter((id) => qMap[id]?.grammar_type === topic.id) // thẻ hiện tại; câu đã ẩn thì không còn trong qMap
       .map((id) => ({ q: qMap[id], testNumber: getTestNumber(topic, id) }));
     const acc = topicAcc[topic.slug];
     const pct = acc && acc.total > 0 ? Math.round((acc.correct / acc.total) * 100) : null;

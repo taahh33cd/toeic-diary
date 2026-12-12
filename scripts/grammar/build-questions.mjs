@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { tierOf } from "./tiers.mjs";
+import { HIDDEN, OPTION_FIXES, ANSWER_FIXES, MANUAL_LEVELS } from "./manual-levels.mjs";
 
 const DATA = path.join(process.cwd(), "scripts/data/grammar-docs");
 const QUESTIONS_TS = path.join(process.cwd(), "lib/grammar/questions.ts");
@@ -21,14 +22,6 @@ const QUESTION_INDEX_TS = path.join(process.cwd(), "lib/grammar/question-index.g
 const TOPICS_TS = path.join(process.cwd(), "lib/grammar/topics.ts");
 const WRITE = process.argv.includes("--write");
 
-// Đáp án bị dính ghi chú/đề khi bóc từ Docs. Sửa lúc XUẤT (sau khi chấm điểm
-// và xếp thứ tự) chứ không sửa parsed.json: điểm "gây nhiễu" tính trên chữ
-// của đáp án, đổi chữ ở nguồn sẽ xáo lại ~40 câu giữa các test.
-const OPTION_FIXES = {
-  d0078: { B: "is undergoing" },
-  d0161: { D: "inexperienced" },
-  d0164: { C: "Persistent" },
-};
 
 /* ------------------------------------------------------------------ rubric */
 
@@ -517,6 +510,65 @@ const bandOf = (total) => (total <= T_EASY ? "easy" : total <= T_HARD ? "medium"
 
 const scoreById = new Map(scored.map((s) => [s.q, s]));
 
+/* ------------------------------------------ thẻ xếp mức tay (manual-levels) */
+
+/**
+ * Thẻ có trong MANUAL_LEVELS: gom mọi câu của các thẻ đó, bỏ câu HIDDEN, chia
+ * lại về đúng thẻ ghi trong danh sách, rồi dựng lại test theo testSizes mới.
+ * Làm SAU khi chấm điểm: bộ chấm lấy phân vị trên toàn bank, bớt câu trước khi
+ * chấm là thẻ khác bị xáo theo.
+ */
+const manualById = new Map(); // id -> { topic, level, groupIdx, group }
+for (const [topicId, groups] of Object.entries(MANUAL_LEVELS)) {
+  const perLevel = new Map();
+  for (const g of groups) {
+    // mixWithPrevious: cùng bước với nhóm trước, để test trộn hai dạng thay vì
+    // hết dạng này mới tới dạng kia.
+    const next = perLevel.get(g.level) ?? 0;
+    const groupIdx = g.mixWithPrevious && next > 0 ? next - 1 : next;
+    perLevel.set(g.level, groupIdx + 1);
+    if (groupIdx > 9) throw new Error(`${topicId}: quá 10 nhóm ở mức ${g.level}`);
+    for (const id of g.ids) {
+      if (manualById.has(id)) throw new Error(`${id} nằm ở 2 nhóm trong manual-levels.mjs`);
+      if (HIDDEN[id]) throw new Error(`${id} vừa bị ẩn vừa được xếp mức`);
+      manualById.set(id, { topic: topicId, level: g.level, groupIdx, group: g.group });
+    }
+  }
+}
+const hiddenOut = [];
+{
+  const manualTopics = new Set(Object.keys(MANUAL_LEVELS));
+  const pool = allTests.filter((t) => manualTopics.has(t.topicId)).flatMap((t) => t.questions);
+  const kept = [];
+  for (const q of pool) {
+    if (HIDDEN[q.id]) { hiddenOut.push(q); continue; }
+    const m = manualById.get(q.id);
+    if (!m) throw new Error(`${q.id} (${q.grammar_type}) chưa được xếp mức trong manual-levels.mjs`);
+    q.grammar_type = m.topic;
+    kept.push(q);
+  }
+  const stray = [...manualById.keys()].filter((id) => !kept.some((q) => q.id === id));
+  if (stray.length) throw new Error(`manual-levels.mjs có id không tìm thấy: ${stray.join(", ")}`);
+  for (const id of Object.keys(HIDDEN)) if (!hiddenOut.some((q) => q.id === id)) throw new Error(`HIDDEN có id không tìm thấy: ${id}`);
+
+  for (const topicId of manualTopics) {
+    const topic = topics.find((t) => t.id === topicId);
+    const qs = kept.filter((q) => q.grammar_type === topicId);
+    const total = topic.testSizes.reduce((a, b) => a + b, 0);
+    if (total !== qs.length) throw new Error(`${topicId}: testSizes cộng ${total} câu nhưng có ${qs.length} câu`);
+    let cursor = 0;
+    const rebuilt = topic.testSizes.map((size, i) => {
+      const t = { topicId, topicName: topic.name, testNumber: i + 1, label: `(xếp tay) Test ${i + 1}`, questions: qs.slice(cursor, cursor + size) };
+      cursor += size;
+      return t;
+    });
+    const at = allTests.findIndex((t) => t.topicId === topicId);
+    const rest = allTests.filter((t) => t.topicId !== topicId);
+    rest.splice(at, 0, ...rebuilt);
+    allTests.splice(0, allTests.length, ...rest);
+  }
+}
+
 /* ------------------------------------ rải lại test cho thẻ bật `ramped` */
 
 /**
@@ -551,14 +603,21 @@ for (const topic of topics) {
   if (!topic.ramped) continue;
   const tests = allTests.filter((t) => t.topicId === topic.id);
   if (!tests.length) continue;
-  for (const t of tests) for (const q of t.questions) tierById.set(q, tierOf(q));
+  // Mức tay: tier = mức + nhóm/10, nên khoá xếp hạng (tier*100 + điểm) đi theo
+  // mức, rồi nhóm, rồi điểm; redistributeTests chặn ô cửa ở biên mức.
+  for (const t of tests)
+    for (const q of t.questions) {
+      const m = manualById.get(q.id);
+      tierById.set(q, m ? { tier: m.level + m.groupIdx / 10, form: m.group } : tierOf(q));
+    }
   const before = tests.map((t) => t.questions.map((q) => q.id));
   redistributeTests(tests, tenseKey, (q) => tierById.get(q).form);
 
   const ranked = tests.flatMap((t) => t.questions).sort((a, b) => tenseKey(a) - tenseKey(b));
   ranked.forEach((q, i) => {
     const f = i / ranked.length;
-    rampBandById.set(q, f < 1 / 3 ? "easy" : f < 2 / 3 ? "medium" : "hard");
+    const m = manualById.get(q.id);
+    rampBandById.set(q, m ? ["easy", "medium", "hard"][m.level - 1] : f < 1 / 3 ? "easy" : f < 2 / 3 ? "medium" : "hard");
   });
 
   reordered.push({ topic, tests, before });
@@ -581,6 +640,7 @@ for (const test of allTests) {
     // difficulty-report.csv và parsed.json, không nhồi vào bundle.
     const out = { ...item.q, difficulty: band };
     if (OPTION_FIXES[out.id]) out.options = { ...out.options, ...OPTION_FIXES[out.id] };
+    if (ANSWER_FIXES[out.id]) out.correct_answer = ANSWER_FIXES[out.id];
     delete out.source;
     delete out.docs_category;
     delete out.options_from_override;
@@ -617,6 +677,7 @@ for (const test of allTests) {
 const lines = [];
 lines.push(`Bank cũ: ${base.length} câu · Docs dùng được: ${usableDocs.length} câu · bỏ: ${dropped.length} câu`);
 lines.push(`Tổng sau khi gộp: ${output.length} câu / ${allTests.length} test`);
+lines.push(`Ẩn (manual-levels.mjs HIDDEN): ${hiddenOut.length} câu`);
 lines.push(
   `Loại từ: ${wordTypeStats.missing} mục thiếu -> điền ${wordTypeStats.filled}, còn trống ${wordTypeStats.missing - wordTypeStats.filled}` +
     ` · chuẩn hoá lại cách viết ${typesRewritten} mục`

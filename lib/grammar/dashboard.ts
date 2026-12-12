@@ -163,12 +163,10 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
   const everCorrect = new Set<string>();
   const wrongBefore = new Set<string>();
   const fixedIds = new Set<string>();
-  const firstTopic = new Map<string, string>();
   const lastWrongAt = new Map<string, number>();
   for (const a of sorted) {
     if (a.userAnswer === "") continue; // bỏ trống
     seen.add(a.questionId);
-    if (!firstTopic.has(a.questionId)) firstTopic.set(a.questionId, a.topicSlug);
     if (a.isCorrect) {
       everCorrect.add(a.questionId);
       if (wrongBefore.has(a.questionId)) fixedIds.add(a.questionId);
@@ -179,9 +177,13 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
   }
 
   const openWrongByTopic: Record<string, string[]> = {};
+  // Xếp theo thẻ HIỆN TẠI của câu (câu có thể đã chuyển thẻ); câu đã ẩn khỏi
+  // bank thì bỏ, không thì đếm "câu sai" lệch với trang Câu sai.
+  const topicOf = (id: string) => slots.get(id)?.slug;
   for (const id of seen) {
     if (everCorrect.has(id)) continue;
-    const slug = firstTopic.get(id)!;
+    const slug = topicOf(id);
+    if (!slug) continue;
     (openWrongByTopic[slug] ??= []).push(id);
   }
   for (const ids of Object.values(openWrongByTopic)) {
@@ -189,7 +191,8 @@ export function buildGrammarDashboard(attempts: AttemptRow[]): GrammarDashboard 
   }
   const fixedByTopic: Record<string, number> = {};
   for (const id of fixedIds) {
-    const slug = firstTopic.get(id)!;
+    const slug = topicOf(id);
+    if (!slug) continue;
     fixedByTopic[slug] = (fixedByTopic[slug] ?? 0) + 1;
   }
 

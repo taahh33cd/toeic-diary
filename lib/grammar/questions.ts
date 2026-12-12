@@ -65649,52 +65649,6 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q1370",
-    "question": "The book can give you tips on how to care for ------- plants you have.",
-    "options": {
-      "A": "whichever",
-      "B": "whoever",
-      "C": "where",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whichever' (bất cứ cái nào) nhấn mạnh sự lựa chọn không giới hạn.",
-    "explanation_grammar": "Đại từ quan hệ kép (whoever, whatever…)",
-    "translation": "Cuốn sách có thể cung cấp cho bạn các mẹo về cách chăm sóc bất kỳ loại cây nào bạn có.",
-    "core_vocabulary": [
-      {
-        "word": "care for",
-        "type": "v.",
-        "meaning": "chăm sóc"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1380",
-    "question": "------- is interested in the workshop should sign up at the front desk.",
-    "options": {
-      "A": "Those",
-      "B": "Whom",
-      "C": "Anyone",
-      "D": "Whoever"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whoever' (= Anyone who) làm chủ ngữ trong câu, bao hàm cả tiền ngữ và đại từ quan hệ.",
-    "explanation_grammar": "Đại từ quan hệ kép làm chủ ngữ",
-    "translation": "Bất cứ ai quan tâm đến buổi hội thảo nên đăng ký tại quầy lễ tân.",
-    "core_vocabulary": [
-      {
-        "word": "sign up",
-        "type": "v.",
-        "meaning": "đăng ký"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
     "id": "q_test12_mdqh_22",
     "question": "Anyone ______ needs a replacement ID badge should visit the security office on the ground floor.",
     "options": {
@@ -65751,6 +65705,29 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "id": "q_relative_test10_12",
+    "question": "The project manager ______ we hired last month has already improved the efficiency of the development team.",
+    "options": {
+      "A": "whose",
+      "B": "whom",
+      "C": "which",
+      "D": "where"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' làm tân ngữ thay cho người.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Quản lý dự án mà chúng tôi đã thuê tháng trước đã cải thiện hiệu quả của nhóm phát triển.",
+    "core_vocabulary": [
+      {
+        "word": "efficiency",
+        "type": "n.",
+        "meaning": "hiệu quả, năng suất"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
     "id": "q1493",
     "question": "Any employee ------- wishes to transfer to the supply chain department must submit a formal request to HR.",
     "options": {
@@ -65797,6 +65774,29 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "id": "q1404",
+    "question": "The contract ------- you signed last week clearly outlines the terms of the severance package.",
+    "options": {
+      "A": "whom",
+      "B": "what",
+      "C": "who",
+      "D": "which"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'contract' làm tân ngữ cho động từ 'signed'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Hợp đồng mà bạn đã ký tuần trước nêu rõ các điều khoản của gói trợ cấp thôi việc.",
+    "core_vocabulary": [
+      {
+        "word": "severance package",
+        "type": "n.",
+        "meaning": "gói trợ cấp thôi việc"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
     "id": "q_test13_mdqh_20",
     "question": "Any individuals ______ have not yet submitted their expense reports should do so by the end of the business day.",
     "options": {
@@ -65820,31 +65820,110 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "id": "q1443",
-    "question": "The main lobby will be closed to visitors for three days ------- the marble flooring is being replaced.",
+    "id": "q1364",
+    "question": "The managers' use of company vehicles is an issue ------- the CFO has been meaning to discuss with Mr. Carey.",
     "options": {
-      "A": "while",
-      "B": "which",
-      "C": "who",
-      "D": "during"
+      "A": "where",
+      "B": "what",
+      "C": "which",
+      "D": "whom"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'issue' làm tân ngữ cho động từ 'discuss'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Việc các quản lý sử dụng xe công ty là một vấn đề mà Giám đốc tài chính (CFO) đã định thảo luận với ông Carey.",
+    "core_vocabulary": [
+      {
+        "word": "vehicle",
+        "type": "n.",
+        "meaning": "xe cộ/phương tiện"
+      },
+      {
+        "word": "discuss",
+        "type": "v.",
+        "meaning": "thảo luận"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1465",
+    "question": "The regional director is meeting with the suppliers ------- he met at the trade show in Frankfurt last month.",
+    "options": {
+      "A": "whose",
+      "B": "whom",
+      "C": "which",
+      "D": "who"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'suppliers' làm tân ngữ cho động từ 'met'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Giám đốc khu vực đang họp với các nhà cung cấp mà ông đã gặp tại triển lãm thương mại ở Frankfurt vào tháng trước.",
+    "core_vocabulary": [
+      {
+        "word": "trade show",
+        "type": "n.",
+        "meaning": "triển lãm thương mại"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q_test13_mdqh_13",
+    "question": "Ms. Rivera is the lead developer ______ the CEO specifically chose for the cloud migration project.",
+    "options": {
+      "A": "whom",
+      "B": "whose",
+      "C": "which",
+      "D": "where"
     },
     "correct_answer": "A",
     "grammar_type": "MĐQH",
-    "explanation_reason": "Sau chỗ trống là một mệnh đề đầy đủ nên cần liên từ 'while' (trong khi). 'During' là giới từ phải đi với danh từ; 'which' và 'who' là đại từ quan hệ.",
-    "explanation_grammar": "Liên từ vs đại từ quan hệ",
-    "translation": "Sảnh chính sẽ đóng cửa với khách trong ba ngày trong khi lớp sàn đá hoa được thay mới.",
+    "explanation_reason": "Dùng 'whom' thay thế cho người 'developer' và làm tân ngữ cho động từ 'chose'.",
+    "explanation_grammar": "Đại từ quan hệ (Tân ngữ)",
+    "translation": "Cô Rivera là nhà phát triển chính người mà CEO đã đích thân chọn cho dự án di chuyển lên đám mây.",
     "core_vocabulary": [
       {
-        "word": "lobby",
-        "type": "n.",
-        "meaning": "sảnh"
+        "word": "specifically",
+        "type": "adv.",
+        "meaning": "một cách cụ thể, đích thân"
       },
       {
-        "word": "flooring",
+        "word": "migration",
         "type": "n.",
-        "meaning": "lớp sàn, vật liệu lát sàn"
+        "meaning": "sự di cư, di chuyển (dữ liệu)"
       }
     ],
+    "difficulty": "easy"
+  },
+  {
+    "question": "Customers ______ wish to return a defective item may do so within twenty days of the date of purchase.",
+    "options": {
+      "A": "which",
+      "B": "who",
+      "C": "whose",
+      "D": "whichever"
+    },
+    "correct_answer": "B",
+    "explanation_reason": "Cần đại từ quan hệ thay cho danh từ chỉ người số nhiều 'Customers' và làm chủ ngữ cho động từ 'wish'. Dùng 'who'. ('which' chỉ định vật, 'whose' dùng cho sở hữu).",
+    "explanation_grammar": "N(người) + who + V(số ít/nhiều theo N trước đó). Ở đây wish không thêm s/es vì Customers số nhiều.",
+    "translation": "Khách hàng muốn trả lại một mặt hàng bị lỗi có thể làm như vậy trong vòng hai mươi ngày kể từ ngày mua.",
+    "core_vocabulary": [
+      {
+        "word": "defective",
+        "type": "adj.",
+        "meaning": "bị lỗi, có khuyết điểm"
+      },
+      {
+        "word": "purchase",
+        "type": "n.",
+        "meaning": "sự mua buôn"
+      }
+    ],
+    "id": "q0325",
+    "grammar_type": "MĐQH",
     "difficulty": "easy"
   },
   {
@@ -65927,34 +66006,6 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "id": "q_test13_mdqh_12",
-    "question": "The sales department met its annual target early this month, ______ led to a celebratory dinner for the whole team.",
-    "options": {
-      "A": "that",
-      "B": "which",
-      "C": "who",
-      "D": "where"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'which' để thay thế cho cả mệnh đề phía trước (việc bộ phận bán hàng đạt mục tiêu sớm).",
-    "explanation_grammar": "Đại từ quan hệ (Thay thế cho mệnh đề)",
-    "translation": "Bộ phận bán hàng đã đạt được mục tiêu hàng năm vào đầu tháng này, điều này đã dẫn đến một bữa tối chúc mừng cho cả đội.",
-    "core_vocabulary": [
-      {
-        "word": "target",
-        "type": "n.",
-        "meaning": "mục tiêu"
-      },
-      {
-        "word": "celebratory",
-        "type": "adj.",
-        "meaning": "mang tính chúc mừng"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
     "id": "q1439",
     "question": "We are pleased to launch a new scheduling tool ------- will simplify shift planning for store managers.",
     "options": {
@@ -65978,6 +66029,29 @@ export const grammarQuestions = [
         "word": "shift",
         "type": "n.",
         "meaning": "ca làm việc"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1390",
+    "question": "The CEO is currently in a meeting with the investors ------- she invited to tour the new manufacturing plant.",
+    "options": {
+      "A": "which",
+      "B": "whose",
+      "C": "whom",
+      "D": "who"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'investors' làm tân ngữ cho động từ 'invited'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Giám đốc điều hành hiện đang trong một cuộc họp với các nhà đầu tư mà bà đã mời đến tham quan nhà máy sản xuất mới.",
+    "core_vocabulary": [
+      {
+        "word": "tour",
+        "type": "v./n.",
+        "meaning": "tham quan/chuyến tham quan"
       }
     ],
     "difficulty": "easy"
@@ -66039,6 +66113,29 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "id": "q1504",
+    "question": "The service level agreement ------- you reviewed last month clearly defines the penalties for late deliveries.",
+    "options": {
+      "A": "what",
+      "B": "which",
+      "C": "who",
+      "D": "whom"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'agreement' làm tân ngữ cho động từ 'reviewed'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Thỏa thuận mức độ dịch vụ mà bạn đã xem xét vào tháng trước nêu rõ các hình phạt cho việc giao hàng trễ.",
+    "core_vocabulary": [
+      {
+        "word": "penalty",
+        "type": "n.",
+        "meaning": "hình phạt/khoản phạt"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
     "id": "q1398",
     "question": "The software update ------- was released last night has caused some technical issues with the payroll system.",
     "options": {
@@ -66080,29 +66177,6 @@ export const grammarQuestions = [
         "word": "requirement",
         "type": "n.",
         "meaning": "yêu cầu"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1462",
-    "question": "Ms. Tran, ------- has been analyzing the logistics data for three years, will present her findings at the conference.",
-    "options": {
-      "A": "which",
-      "B": "whom",
-      "C": "whose",
-      "D": "who"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Who' thay thế cho danh từ chỉ người 'Ms. Tran' làm chủ ngữ.",
-    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ",
-    "translation": "Bà Tran, người đã phân tích dữ liệu hậu cần trong ba năm, sẽ trình bày những phát hiện của mình tại hội nghị.",
-    "core_vocabulary": [
-      {
-        "word": "findings",
-        "type": "n.",
-        "meaning": "phát hiện/kết quả nghiên cứu"
       }
     ],
     "difficulty": "easy"
@@ -66261,6 +66335,34 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "id": "q1435",
+    "question": "Employees ------- need an extension on the compliance training must notify their supervisor by Friday.",
+    "options": {
+      "A": "who",
+      "B": "whom",
+      "C": "whose",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Chỗ trống làm chủ ngữ cho động từ 'need' và thay cho người (Employees), nên dùng 'who'. 'Whom' làm tân ngữ, 'whose' chỉ sở hữu.",
+    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ (người)",
+    "translation": "Những nhân viên cần gia hạn khoá đào tạo tuân thủ phải báo cho quản lý của mình trước thứ Sáu.",
+    "core_vocabulary": [
+      {
+        "word": "extension",
+        "type": "n.",
+        "meaning": "sự gia hạn"
+      },
+      {
+        "word": "compliance",
+        "type": "n.",
+        "meaning": "sự tuân thủ"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
     "id": "q1395",
     "question": "To reward those ------- have consistently met their monthly sales targets, the company is offering a weekend retreat.",
     "options": {
@@ -66340,6 +66442,29 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "question": "For a list of cleaning services ------ our company offers, please check the last page of this brochure.",
+    "options": {
+      "A": "much",
+      "B": "anyone",
+      "C": "who",
+      "D": "that"
+    },
+    "correct_answer": "D",
+    "explanation_reason": "'cleaning services' (dịch vụ dọn dẹp) là danh từ chỉ vật. Phía sau là cấu trúc S+V ('our company offers...'). Ta dùng đại từ 'that' (hoặc 'which') để thay thế cho vật, đóng vai trò làm tân ngữ.",
+    "explanation_grammar": "MĐQH dùng đại từ 'that' thay thế cho vật trong mệnh đề xác định: N(vật) + that + S + V.",
+    "translation": "Để biết danh sách các dịch vụ vệ sinh mà công ty chúng tôi cung cấp, vui lòng kiểm tra trang cuối cùng của cuốn sách quảng cáo này.",
+    "core_vocabulary": [
+      {
+        "word": "brochure",
+        "type": "n.",
+        "meaning": "sách/tài liệu quảng cáo"
+      }
+    ],
+    "id": "q0332",
+    "grammar_type": "MĐQH",
+    "difficulty": "easy"
+  },
+  {
     "id": "q_relative_test9_17",
     "question": "The supervisor apologized for the miscommunication ______ led to the delay in the project’s completion.",
     "options": {
@@ -66391,29 +66516,6 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "id": "q1387",
-    "question": "Mr. Henderson, ------- has been managing the regional office since 2015, will be promoted to Vice President.",
-    "options": {
-      "A": "who",
-      "B": "which",
-      "C": "whom",
-      "D": "whose"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Who' thay thế cho danh từ chỉ người 'Mr. Henderson' làm chủ ngữ.",
-    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ",
-    "translation": "Ông Henderson, người đã quản lý văn phòng khu vực từ năm 2015, sẽ được thăng chức thành Phó Chủ tịch.",
-    "core_vocabulary": [
-      {
-        "word": "promote",
-        "type": "v.",
-        "meaning": "thăng chức/quảng bá"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
     "id": "q1490",
     "question": "The vendor ------- supplies our packaging materials has announced a slight price increase for next quarter.",
     "options": {
@@ -66437,36 +66539,82 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "question": "All new employees are encouraged to read the company history book, which ------- the philosophical foundation of the corporation.",
+    "id": "q1454",
+    "question": "The non-disclosure agreement ------- you signed on your first day covers all unpublished financial data.",
     "options": {
-      "A": "detailed",
-      "B": "details",
-      "C": "detailing",
-      "D": "detail"
+      "A": "who",
+      "B": "which",
+      "C": "whom",
+      "D": "what"
     },
     "correct_answer": "B",
-    "explanation_reason": "Đại từ 'which' thay cho 'the company history book' (cuốn sách - số ít) và đóng vai trò làm chủ ngữ cho vế sau. Câu này nói về một sự thật hiển nhiên (một cuốn sách), nên ta dùng thì hiện tại đơn. Động từ do đó thêm s/es ('details' - ở đây detail là động từ: miêu tả chi tiết).",
-    "explanation_grammar": "Đại từ 'which' làm chủ ngữ thay cho danh từ số ít ở mệnh đề trước, nên động từ phải chia số ít.",
-    "translation": "Tất cả nhân viên mới được khuyến khích đọc cuốn sách lịch sử công ty, cuốn sách mà ghi chép chi tiết nên nền tảng triết lý của tập đoàn.",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Chỗ trống làm tân ngữ cho 'signed' và thay cho vật (agreement), nên dùng 'which'. 'Whom' dùng cho người, 'what' không phải đại từ quan hệ.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ (vật)",
+    "translation": "Thoả thuận bảo mật mà bạn đã ký trong ngày làm việc đầu tiên bao gồm toàn bộ dữ liệu tài chính chưa công bố.",
     "core_vocabulary": [
       {
-        "word": "encourage",
-        "type": "v.",
-        "meaning": "khuyến khích"
-      },
-      {
-        "word": "detail",
-        "type": "v.",
-        "meaning": "mô tả/trình bày chi tiết"
-      },
-      {
-        "word": "foundation",
+        "word": "non-disclosure agreement",
         "type": "n.",
-        "meaning": "nền tảng"
+        "meaning": "thoả thuận bảo mật"
+      },
+      {
+        "word": "unpublished",
+        "type": "adj.",
+        "meaning": "chưa công bố"
       }
     ],
-    "id": "q0355",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q_relative_test9_09",
+    "question": "Ms. Tanaka is the senior executive ______ the board of directors chose to oversee the expansion into the European market.",
+    "options": {
+      "A": "whom",
+      "B": "whose",
+      "C": "which",
+      "D": "where"
+    },
+    "correct_answer": "A",
     "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' làm tân ngữ thay thế cho danh từ chỉ người.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Bà Tanaka là giám đốc điều hành cấp cao mà hội đồng quản trị đã chọn để giám sát việc mở rộng vào thị trường châu Âu.",
+    "core_vocabulary": [
+      {
+        "word": "oversee",
+        "type": "v.",
+        "meaning": "giám sát"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1429",
+    "question": "The confidentiality agreement ------- you signed upon hiring prohibits the sharing of internal customs documentation.",
+    "options": {
+      "A": "whom",
+      "B": "what",
+      "C": "which",
+      "D": "who"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'agreement' làm tân ngữ cho động từ 'signed'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Thỏa thuận bảo mật mà bạn đã ký khi được tuyển dụng cấm việc chia sẻ các tài liệu hải quan nội bộ.",
+    "core_vocabulary": [
+      {
+        "word": "confidentiality agreement",
+        "type": "n.",
+        "meaning": "thỏa thuận bảo mật"
+      },
+      {
+        "word": "prohibit",
+        "type": "v.",
+        "meaning": "cấm/ngăn cấm"
+      }
+    ],
     "difficulty": "easy"
   },
   {
@@ -66666,34 +66814,6 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "id": "q_test12_mdqh_16",
-    "question": "The CEO arrived late to the press conference, ______ caused a great deal of frustration among the journalists.",
-    "options": {
-      "A": "which",
-      "B": "that",
-      "C": "who",
-      "D": "where"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'which' để thay thế cho cả mệnh đề phía trước (việc CEO đến muộn).",
-    "explanation_grammar": "Đại từ quan hệ (Thay thế cho mệnh đề)",
-    "translation": "CEO đã đến muộn trong cuộc họp báo, điều này đã gây ra rất nhiều sự thất vọng cho các nhà báo.",
-    "core_vocabulary": [
-      {
-        "word": "frustration",
-        "type": "n.",
-        "meaning": "sự thất vọng"
-      },
-      {
-        "word": "journalist",
-        "type": "n.",
-        "meaning": "nhà báo"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
     "id": "q_test12_mdqh_19",
     "question": "This is the only proposal ______ addresses all the safety concerns raised by the environmental committee.",
     "options": {
@@ -66829,6 +66949,29 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "id": "q_relative_test10_06",
+    "question": "Mr. Yamamoto is the lead architect ______ the committee selected to design the new sustainable headquarters.",
+    "options": {
+      "A": "whose",
+      "B": "which",
+      "C": "whom",
+      "D": "where"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' làm tân ngữ thay thế cho danh từ chỉ người (architect).",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Ông Yamamoto là kiến trúc sư trưởng mà ủy ban đã chọn để thiết kế trụ sở chính bền vững mới.",
+    "core_vocabulary": [
+      {
+        "word": "sustainable",
+        "type": "adj.",
+        "meaning": "bền vững"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
     "id": "q1425",
     "question": "The agency is looking for a logistics specialist ------- is familiar with both air freight and ocean freight regulations.",
     "options": {
@@ -66880,31 +67023,26 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "question": "All employees who ------- drilling equipment must wear safety glasses.",
+    "id": "q1479",
+    "question": "The non-disclosure agreement ------- you signed last year remains in effect even after you transition to a new role.",
     "options": {
-      "A": "operate",
-      "B": "operates",
-      "C": "to operate",
-      "D": "is operated"
+      "A": "whom",
+      "B": "what",
+      "C": "which",
+      "D": "who"
     },
-    "correct_answer": "A",
-    "explanation_reason": "Đại từ 'who' đang thay thế cho 'employees' (danh từ số nhiều). Do đó, động từ sau 'who' phải chia theo dạng số nhiều (không thêm s/es) -> 'operate'. (Đây là câu chủ động).",
-    "explanation_grammar": "Động từ theo sau đại từ quan hệ (who/which/that) được chia dạng thích hợp (số ít/nhiều) theo danh từ mà nó thay thế.",
-    "translation": "Tất cả các nhân viên vận hành thiết bị khoan đều phải đeo kính bảo hộ.",
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'agreement' làm tân ngữ cho động từ 'signed'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Thỏa thuận không tiết lộ mà bạn đã ký năm ngoái vẫn có hiệu lực ngay cả khi bạn chuyển sang môt vai trò mới.",
     "core_vocabulary": [
       {
-        "word": "operate",
-        "type": "v.",
-        "meaning": "vận hành, điều khiển"
-      },
-      {
-        "word": "drilling equipment",
+        "word": "non-disclosure agreement",
         "type": "n.",
-        "meaning": "thiết bị khoan"
+        "meaning": "thỏa thuận không tiết lộ"
       }
     ],
-    "id": "q0335",
-    "grammar_type": "MĐQH",
     "difficulty": "easy"
   },
   {
@@ -66931,6 +67069,62 @@ export const grammarQuestions = [
         "word": "backlog",
         "type": "n.",
         "meaning": "tồn đọng"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1415",
+    "question": "The project manager is currently interviewing the candidates ------- the recruitment agency recommended for the WBS coordinator role.",
+    "options": {
+      "A": "whose",
+      "B": "whom",
+      "C": "who",
+      "D": "which"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'candidates' làm tân ngữ cho động từ 'recommended'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Người quản lý dự án hiện đang phỏng vấn các ứng viên mà công ty tuyển dụng đã đề xuất cho vai trò điều phối viên WBS.",
+    "core_vocabulary": [
+      {
+        "word": "recruitment agency",
+        "type": "n.",
+        "meaning": "công ty tuyển dụng"
+      },
+      {
+        "word": "coordinator",
+        "type": "n.",
+        "meaning": "điều phối viên"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q_test11_mdqh_03",
+    "question": "Mr. Robertson is the senior financial analyst ______ the board of directors trusts to handle the company's investments.",
+    "options": {
+      "A": "whose",
+      "B": "which",
+      "C": "who",
+      "D": "whom"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Đại từ quan hệ thay thế cho danh từ chỉ người 'analyst' và đóng vai trò làm tân ngữ cho động từ 'trusts' trong mệnh đề quan hệ (trusts someone). Do đó dùng 'whom'.",
+    "explanation_grammar": "Đại từ quan hệ",
+    "translation": "Ông Robertson là nhà phân tích tài chính cấp cao người mà ban giám đốc tin tưởng giao cho xử lý các khoản đầu tư của công ty.",
+    "core_vocabulary": [
+      {
+        "word": "analyst",
+        "type": "n.",
+        "meaning": "nhà phân tích"
+      },
+      {
+        "word": "investment",
+        "type": "n.",
+        "meaning": "sự đầu tư"
       }
     ],
     "difficulty": "easy"
@@ -67127,62 +67321,6 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "id": "q_test11_mdqh_12",
-    "question": "The contract clearly specifies the strict conditions under ______ either party may terminate the partnership agreement.",
-    "options": {
-      "A": "which",
-      "B": "where",
-      "C": "what",
-      "D": "that"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Sau giới từ 'under', dùng đại từ quan hệ 'which' (cho vật). Không dùng 'that' sau giới từ.",
-    "explanation_grammar": "Đại từ quan hệ (Sau giới từ)",
-    "translation": "Hợp đồng quy định rõ các điều kiện nghiêm ngặt mà theo đó một trong hai bên có thể chấm dứt thỏa thuận hợp tác.",
-    "core_vocabulary": [
-      {
-        "word": "specify",
-        "type": "v.",
-        "meaning": "chỉ rõ, định rõ"
-      },
-      {
-        "word": "terminate",
-        "type": "v.",
-        "meaning": "chấm dứt"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1445",
-    "question": "To honour those ------- have volunteered more than one hundred hours this year, the foundation will hold a dinner.",
-    "options": {
-      "A": "what",
-      "B": "which",
-      "C": "whom",
-      "D": "who"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Those' thay cho nhóm người, và chỗ trống làm chủ ngữ cho 'have volunteered', nên dùng 'who'. Cụm 'those who' rất phổ biến.",
-    "explanation_grammar": "Cấu trúc 'those who'",
-    "translation": "Để vinh danh những người đã tình nguyện hơn một trăm giờ trong năm nay, quỹ sẽ tổ chức một bữa tiệc tối.",
-    "core_vocabulary": [
-      {
-        "word": "honour",
-        "type": "v.",
-        "meaning": "vinh danh"
-      },
-      {
-        "word": "volunteer",
-        "type": "v.",
-        "meaning": "làm tình nguyện"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
     "id": "q_relative_test9_04",
     "question": "We are currently looking for a specialized technician ______ can repair the high-precision machinery in the production facility.",
     "options": {
@@ -67203,62 +67341,6 @@ export const grammarQuestions = [
         "meaning": "độ chính xác cao"
       }
     ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1412",
-    "question": "Dr. Robertson, ------- has been researching supply chain sustainability since 2010, will lead the new initiative.",
-    "options": {
-      "A": "whom",
-      "B": "whose",
-      "C": "who",
-      "D": "which"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Who' thay thế cho danh từ chỉ người 'Dr. Robertson' làm chủ ngữ.",
-    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ",
-    "translation": "Tiến sĩ Robertson, người đã nghiên cứu về tính bền vững của chuỗi cung ứng từ năm 2010, sẽ dẫn dắt sáng kiến mới này.",
-    "core_vocabulary": [
-      {
-        "word": "sustainability",
-        "type": "n.",
-        "meaning": "tính bền vững"
-      },
-      {
-        "word": "initiative",
-        "type": "n.",
-        "meaning": "sáng kiến"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "question": "ZG Dental thanks all staff members who ------- marketing materials at last week's National Dentistry Expo in Pittsburgh.",
-    "options": {
-      "A": "distributed",
-      "B": "distributing",
-      "C": "distribute",
-      "D": "distributes"
-    },
-    "correct_answer": "A",
-    "explanation_reason": "Đại từ quan hệ 'who' đang thay thế cho 'all staff members', động từ theo sau phải được chia thì. Trong câu có dấu hiệu thời gian ở quá khứ: 'at last week\\'s...', do đó động từ phải chia ở thì quá khứ đơn 'distributed'.",
-    "explanation_grammar": "Thì quá khứ đơn trong mệnh đề quan hệ với dấu hiệu 'last week'.",
-    "translation": "Nha khoa ZG cảm ơn tất cả các nhân viên những người đã phân phát tài liệu tiếp thị tại Triển lãm Nha khoa Quốc gia tuần trước ở Pittsburgh.",
-    "core_vocabulary": [
-      {
-        "word": "distribute",
-        "type": "v.",
-        "meaning": "phân phát, phân phối"
-      },
-      {
-        "word": "marketing material",
-        "type": "n.",
-        "meaning": "tài liệu tiếp thị"
-      }
-    ],
-    "id": "q0341",
-    "grammar_type": "MĐQH",
     "difficulty": "easy"
   },
   {
@@ -67313,6 +67395,95 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "question": "All new employees are encouraged to read the company history book, which ------- the philosophical foundation of the corporation.",
+    "options": {
+      "A": "detailed",
+      "B": "details",
+      "C": "detailing",
+      "D": "detail"
+    },
+    "correct_answer": "B",
+    "explanation_reason": "Đại từ 'which' thay cho 'the company history book' (cuốn sách - số ít) và đóng vai trò làm chủ ngữ cho vế sau. Câu này nói về một sự thật hiển nhiên (một cuốn sách), nên ta dùng thì hiện tại đơn. Động từ do đó thêm s/es ('details' - ở đây detail là động từ: miêu tả chi tiết).",
+    "explanation_grammar": "Đại từ 'which' làm chủ ngữ thay cho danh từ số ít ở mệnh đề trước, nên động từ phải chia số ít.",
+    "translation": "Tất cả nhân viên mới được khuyến khích đọc cuốn sách lịch sử công ty, cuốn sách mà ghi chép chi tiết nên nền tảng triết lý của tập đoàn.",
+    "core_vocabulary": [
+      {
+        "word": "encourage",
+        "type": "v.",
+        "meaning": "khuyến khích"
+      },
+      {
+        "word": "detail",
+        "type": "v.",
+        "meaning": "mô tả/trình bày chi tiết"
+      },
+      {
+        "word": "foundation",
+        "type": "n.",
+        "meaning": "nền tảng"
+      }
+    ],
+    "id": "q0355",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "question": "All employees who ------- drilling equipment must wear safety glasses.",
+    "options": {
+      "A": "operate",
+      "B": "operates",
+      "C": "to operate",
+      "D": "is operated"
+    },
+    "correct_answer": "A",
+    "explanation_reason": "Đại từ 'who' đang thay thế cho 'employees' (danh từ số nhiều). Do đó, động từ sau 'who' phải chia theo dạng số nhiều (không thêm s/es) -> 'operate'. (Đây là câu chủ động).",
+    "explanation_grammar": "Động từ theo sau đại từ quan hệ (who/which/that) được chia dạng thích hợp (số ít/nhiều) theo danh từ mà nó thay thế.",
+    "translation": "Tất cả các nhân viên vận hành thiết bị khoan đều phải đeo kính bảo hộ.",
+    "core_vocabulary": [
+      {
+        "word": "operate",
+        "type": "v.",
+        "meaning": "vận hành, điều khiển"
+      },
+      {
+        "word": "drilling equipment",
+        "type": "n.",
+        "meaning": "thiết bị khoan"
+      }
+    ],
+    "id": "q0335",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "question": "ZG Dental thanks all staff members who ------- marketing materials at last week's National Dentistry Expo in Pittsburgh.",
+    "options": {
+      "A": "distributed",
+      "B": "distributing",
+      "C": "distribute",
+      "D": "distributes"
+    },
+    "correct_answer": "A",
+    "explanation_reason": "Đại từ quan hệ 'who' đang thay thế cho 'all staff members', động từ theo sau phải được chia thì. Trong câu có dấu hiệu thời gian ở quá khứ: 'at last week\\'s...', do đó động từ phải chia ở thì quá khứ đơn 'distributed'.",
+    "explanation_grammar": "Thì quá khứ đơn trong mệnh đề quan hệ với dấu hiệu 'last week'.",
+    "translation": "Nha khoa ZG cảm ơn tất cả các nhân viên những người đã phân phát tài liệu tiếp thị tại Triển lãm Nha khoa Quốc gia tuần trước ở Pittsburgh.",
+    "core_vocabulary": [
+      {
+        "word": "distribute",
+        "type": "v.",
+        "meaning": "phân phát, phân phối"
+      },
+      {
+        "word": "marketing material",
+        "type": "n.",
+        "meaning": "tài liệu tiếp thị"
+      }
+    ],
+    "id": "q0341",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
     "id": "q_relative_test10_04",
     "question": "The administrative assistants ______ the orientation session yesterday found the new filing system quite intuitive.",
     "options": {
@@ -67336,1087 +67507,6 @@ export const grammarQuestions = [
         "word": "intuitive",
         "type": "adj.",
         "meaning": "trực quan, dễ hiểu"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "question": "The Cork County Council has approved an airport expansion project that ------- to better accommodate travelers.",
-    "options": {
-      "A": "will be promised",
-      "B": "promises",
-      "C": "promising",
-      "D": "would have promised"
-    },
-    "correct_answer": "B",
-    "explanation_reason": "Đại từ 'that' thay thế cho 'project' (danh từ số ít chỉ vật) làm chủ ngữ. Động từ do đó phải chia số ít. Mệnh đề chính ở Hiện tại hoàn thành ('has approved') nên động từ sau 'that' nên thể hiện ở hiện tại ('promises') diễn tả một khả năng/hứa hẹn đang có ở hiện tại.",
-    "explanation_grammar": "Động từ trong mệnh đề quan hệ chia hòa hợp với danh từ mà đại từ quan hệ thay thế thay ('project' số ít -> 'promises').",
-    "translation": "Hội đồng Quận Cork đã phê duyệt một dự án mở rộng sân bay dự án mà hứa hẹn sẽ phục vụ tốt hơn cho du khách.",
-    "core_vocabulary": [
-      {
-        "word": "expansion project",
-        "type": "n.",
-        "meaning": "dự án mở rộng"
-      },
-      {
-        "word": "accommodate",
-        "type": "v.",
-        "meaning": "cung cấp chỗ/đáp ứng nhu cầu"
-      }
-    ],
-    "id": "q0343",
-    "grammar_type": "MĐQH",
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1393",
-    "question": "The boutique hotel will remain closed for three weeks ------- the lobby is being repainted.",
-    "options": {
-      "A": "who",
-      "B": "during",
-      "C": "which",
-      "D": "while"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'While' (trong khi) là liên từ chỉ thời gian nối hai mệnh đề.",
-    "explanation_grammar": "Liên từ chỉ thời gian",
-    "translation": "Khách sạn phong cách sẽ đóng cửa trong ba tuần trong khi sảnh đang được sơn lại.",
-    "core_vocabulary": [
-      {
-        "word": "lobby",
-        "type": "n.",
-        "meaning": "sảnh/hành lang"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1367",
-    "question": "Mr. Zendaya is a competent employee with an individual ------- in marketing.",
-    "options": {
-      "A": "interest",
-      "B": "interested",
-      "C": "interests",
-      "D": "interesting"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Individual interest' (sở thích cá nhân/sự quan tâm cá nhân) là một cụm danh từ.",
-    "explanation_grammar": "Cụm danh từ",
-    "translation": "Ông Zendaya là một nhân viên giỏi với sự quan tâm cá nhân đối với lĩnh vực tiếp thị.",
-    "core_vocabulary": [
-      {
-        "word": "competent",
-        "type": "adj.",
-        "meaning": "có năng lực/giỏi"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q_relative_test10_12",
-    "question": "The project manager ______ we hired last month has already improved the efficiency of the development team.",
-    "options": {
-      "A": "whose",
-      "B": "whom",
-      "C": "which",
-      "D": "where"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' làm tân ngữ thay cho người.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Quản lý dự án mà chúng tôi đã thuê tháng trước đã cải thiện hiệu quả của nhóm phát triển.",
-    "core_vocabulary": [
-      {
-        "word": "efficiency",
-        "type": "n.",
-        "meaning": "hiệu quả, năng suất"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1404",
-    "question": "The contract ------- you signed last week clearly outlines the terms of the severance package.",
-    "options": {
-      "A": "whom",
-      "B": "what",
-      "C": "who",
-      "D": "which"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'contract' làm tân ngữ cho động từ 'signed'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Hợp đồng mà bạn đã ký tuần trước nêu rõ các điều khoản của gói trợ cấp thôi việc.",
-    "core_vocabulary": [
-      {
-        "word": "severance package",
-        "type": "n.",
-        "meaning": "gói trợ cấp thôi việc"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1494",
-    "question": "The facility will operate on backup generators ------- the main power grid is being repaired.",
-    "options": {
-      "A": "which",
-      "B": "while",
-      "C": "during",
-      "D": "who"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'While' (trong khi) là liên từ chỉ thời gian nối hai mệnh đề.",
-    "explanation_grammar": "Liên từ chỉ thời gian",
-    "translation": "Cơ sở này sẽ hoạt động bằng máy phát điện dự phòng trong khi lưới điện chính đang được sửa chữa.",
-    "core_vocabulary": [
-      {
-        "word": "backup generator",
-        "type": "n.",
-        "meaning": "máy phát điện dự phòng"
-      },
-      {
-        "word": "power grid",
-        "type": "n.",
-        "meaning": "lưới điện"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1364",
-    "question": "The managers' use of company vehicles is an issue ------- the CFO has been meaning to discuss with Mr. Carey.",
-    "options": {
-      "A": "where",
-      "B": "what",
-      "C": "which",
-      "D": "whom"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'issue' làm tân ngữ cho động từ 'discuss'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Việc các quản lý sử dụng xe công ty là một vấn đề mà Giám đốc tài chính (CFO) đã định thảo luận với ông Carey.",
-    "core_vocabulary": [
-      {
-        "word": "vehicle",
-        "type": "n.",
-        "meaning": "xe cộ/phương tiện"
-      },
-      {
-        "word": "discuss",
-        "type": "v.",
-        "meaning": "thảo luận"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1465",
-    "question": "The regional director is meeting with the suppliers ------- he met at the trade show in Frankfurt last month.",
-    "options": {
-      "A": "whose",
-      "B": "whom",
-      "C": "which",
-      "D": "who"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'suppliers' làm tân ngữ cho động từ 'met'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Giám đốc khu vực đang họp với các nhà cung cấp mà ông đã gặp tại triển lãm thương mại ở Frankfurt vào tháng trước.",
-    "core_vocabulary": [
-      {
-        "word": "trade show",
-        "type": "n.",
-        "meaning": "triển lãm thương mại"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q_test13_mdqh_13",
-    "question": "Ms. Rivera is the lead developer ______ the CEO specifically chose for the cloud migration project.",
-    "options": {
-      "A": "whom",
-      "B": "whose",
-      "C": "which",
-      "D": "where"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'whom' thay thế cho người 'developer' và làm tân ngữ cho động từ 'chose'.",
-    "explanation_grammar": "Đại từ quan hệ (Tân ngữ)",
-    "translation": "Cô Rivera là nhà phát triển chính người mà CEO đã đích thân chọn cho dự án di chuyển lên đám mây.",
-    "core_vocabulary": [
-      {
-        "word": "specifically",
-        "type": "adv.",
-        "meaning": "một cách cụ thể, đích thân"
-      },
-      {
-        "word": "migration",
-        "type": "n.",
-        "meaning": "sự di cư, di chuyển (dữ liệu)"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q_test13_mdqh_03",
-    "question": "The marketing manager is the person from ______ we received the initial campaign designs for the summer sale.",
-    "options": {
-      "A": "who",
-      "B": "whom",
-      "C": "whose",
-      "D": "which"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Sau giới từ 'from' và thay thế cho người 'person', ta dùng 'whom'.",
-    "explanation_grammar": "Đại từ quan hệ (Sau giới từ)",
-    "translation": "Trưởng phòng tiếp thị là người mà chúng tôi đã nhận được các thiết kế chiến dịch ban đầu cho đợt giảm giá mùa hè từ người đó.",
-    "core_vocabulary": [
-      {
-        "word": "initial",
-        "type": "adj.",
-        "meaning": "ban đầu"
-      },
-      {
-        "word": "campaign",
-        "type": "n.",
-        "meaning": "chiến dịch"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q_test12_mdqh_03",
-    "question": "Mr. Aris is the senior partner to ______ the junior associates must report all findings regarding the legal audit.",
-    "options": {
-      "A": "who",
-      "B": "whom",
-      "C": "whose",
-      "D": "which"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Sau giới từ 'to' và thay thế cho danh từ chỉ người 'partner', ta phải dùng 'whom'.",
-    "explanation_grammar": "Đại từ quan hệ (Sau giới từ)",
-    "translation": "Ông Aris là đối tác cấp cao mà các cộng sự cấp dưới phải báo cáo mọi phát hiện liên quan đến kiểm toán pháp lý.",
-    "core_vocabulary": [
-      {
-        "word": "associate",
-        "type": "n.",
-        "meaning": "cộng sự"
-      },
-      {
-        "word": "audit",
-        "type": "n.",
-        "meaning": "kiểm toán"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1390",
-    "question": "The CEO is currently in a meeting with the investors ------- she invited to tour the new manufacturing plant.",
-    "options": {
-      "A": "which",
-      "B": "whose",
-      "C": "whom",
-      "D": "who"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'investors' làm tân ngữ cho động từ 'invited'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Giám đốc điều hành hiện đang trong một cuộc họp với các nhà đầu tư mà bà đã mời đến tham quan nhà máy sản xuất mới.",
-    "core_vocabulary": [
-      {
-        "word": "tour",
-        "type": "v./n.",
-        "meaning": "tham quan/chuyến tham quan"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1504",
-    "question": "The service level agreement ------- you reviewed last month clearly defines the penalties for late deliveries.",
-    "options": {
-      "A": "what",
-      "B": "which",
-      "C": "who",
-      "D": "whom"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'agreement' làm tân ngữ cho động từ 'reviewed'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Thỏa thuận mức độ dịch vụ mà bạn đã xem xét vào tháng trước nêu rõ các hình phạt cho việc giao hàng trễ.",
-    "core_vocabulary": [
-      {
-        "word": "penalty",
-        "type": "n.",
-        "meaning": "hình phạt/khoản phạt"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1468",
-    "question": "The main server will be taken offline for maintenance ------- the IT department installs the latest security patch.",
-    "options": {
-      "A": "who",
-      "B": "while",
-      "C": "during",
-      "D": "which"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'While' (trong khi) là liên từ chỉ thời gian nối hai mệnh đề.",
-    "explanation_grammar": "Liên từ chỉ thời gian",
-    "translation": "Máy chủ chính sẽ được ngoại tuyến để bảo trì trong khi bộ phận CNTT cài đặt bản vá bảo mật mới nhất.",
-    "core_vocabulary": [
-      {
-        "word": "security patch",
-        "type": "n.",
-        "meaning": "bản vá bảo mật"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "question": "For a list of cleaning services ------ our company offers, please check the last page of this brochure.",
-    "options": {
-      "A": "much",
-      "B": "anyone",
-      "C": "who",
-      "D": "that"
-    },
-    "correct_answer": "D",
-    "explanation_reason": "'cleaning services' (dịch vụ dọn dẹp) là danh từ chỉ vật. Phía sau là cấu trúc S+V ('our company offers...'). Ta dùng đại từ 'that' (hoặc 'which') để thay thế cho vật, đóng vai trò làm tân ngữ.",
-    "explanation_grammar": "MĐQH dùng đại từ 'that' thay thế cho vật trong mệnh đề xác định: N(vật) + that + S + V.",
-    "translation": "Để biết danh sách các dịch vụ vệ sinh mà công ty chúng tôi cung cấp, vui lòng kiểm tra trang cuối cùng của cuốn sách quảng cáo này.",
-    "core_vocabulary": [
-      {
-        "word": "brochure",
-        "type": "n.",
-        "meaning": "sách/tài liệu quảng cáo"
-      }
-    ],
-    "id": "q0332",
-    "grammar_type": "MĐQH",
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1405",
-    "question": "The technician is checking the server ------- to identify the cause of the recent system crashes.",
-    "options": {
-      "A": "now",
-      "B": "already",
-      "C": "yet",
-      "D": "since"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Now' là trạng từ chỉ thời gian phù hợp với thì hiện tại tiếp diễn.",
-    "explanation_grammar": "Trạng từ chỉ thời gian",
-    "translation": "Kỹ thuật viên đang kiểm tra máy chủ ngay bây giờ để xác định nguyên nhân của các vụ sập hệ thống gần đây.",
-    "core_vocabulary": [
-      {
-        "word": "technician",
-        "type": "n.",
-        "meaning": "kỹ thuật viên"
-      },
-      {
-        "word": "crash",
-        "type": "n./v.",
-        "meaning": "sự cố/sập/va chạm"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1418",
-    "question": "The main distribution center will be unavailable for two days ------- the automated sorting equipment is being upgraded.",
-    "options": {
-      "A": "while",
-      "B": "during",
-      "C": "which",
-      "D": "who"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'While' (trong khi) là liên từ chỉ thời gian nối hai mệnh đề.",
-    "explanation_grammar": "Liên từ chỉ thời gian",
-    "translation": "Trung tâm phân phối chính sẽ không hoạt động trong hai ngày trong khi thiết bị phân loại tự động đang được nâng cấp.",
-    "core_vocabulary": [
-      {
-        "word": "distribution center",
-        "type": "n.",
-        "meaning": "trung tâm phân phối"
-      },
-      {
-        "word": "sorting",
-        "type": "n.",
-        "meaning": "sự phân loại"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1430",
-    "question": "The data analyst is checking the database ------- to identify the cause of the recent inventory discrepancies.",
-    "options": {
-      "A": "already",
-      "B": "yet",
-      "C": "since",
-      "D": "now"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Now' là trạng từ chỉ thời gian phù hợp với thì hiện tại tiếp diễn.",
-    "explanation_grammar": "Trạng từ chỉ thời gian",
-    "translation": "Nhà phân tích dữ liệu đang kiểm tra cơ sở dữ liệu ngay bây giờ để xác định nguyên nhân của các sai lệch hàng tồn kho gần đây.",
-    "core_vocabulary": [
-      {
-        "word": "discrepancy",
-        "type": "n.",
-        "meaning": "sự sai lệch/không nhất quán"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1505",
-    "question": "The IT specialist is running diagnostics on the system ------- to ensure the database is functioning correctly.",
-    "options": {
-      "A": "now",
-      "B": "yet",
-      "C": "since",
-      "D": "already"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Now' phù hợp với thì hiện tại tiếp diễn.",
-    "explanation_grammar": "Trạng từ chỉ thời gian",
-    "translation": "Chuyên gia CNTT đang chạy chẩn đoán trên hệ thống ngay bây giờ để đảm bảo cơ sở dữ liệu đang hoạt động chính xác.",
-    "core_vocabulary": [
-      {
-        "word": "diagnostics",
-        "type": "n.",
-        "meaning": "chẩn đoán"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1480",
-    "question": "The technician is reviewing the server logs ------- to determine the root cause of the database synchronization failure.",
-    "options": {
-      "A": "now",
-      "B": "already",
-      "C": "yet",
-      "D": "since"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Now' phù hợp với thì hiện tại tiếp diễn.",
-    "explanation_grammar": "Trạng từ chỉ thời gian",
-    "translation": "Kỹ thuật viên đang xem xét nhật ký máy chủ ngay bây giờ để xác định nguyên nhân gốc rễ của lỗi đồng bộ hóa cơ sở dữ liệu.",
-    "core_vocabulary": [
-      {
-        "word": "synchronization",
-        "type": "n.",
-        "meaning": "sự đồng bộ hóa"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1436",
-    "question": "The renovation team will begin installing the new lighting fixtures in the east wing ------- at 7:00 A.M. on Monday.",
-    "options": {
-      "A": "start",
-      "B": "started",
-      "C": "starting",
-      "D": "starter"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Starting + mốc thời gian' là cụm phân từ cố định, nghĩa là 'bắt đầu từ'. Các dạng còn lại không tạo được cụm chỉ thời gian.",
-    "explanation_grammar": "Cụm phân từ chỉ thời gian",
-    "translation": "Đội cải tạo sẽ bắt đầu lắp hệ thống đèn mới ở cánh phía đông kể từ 7 giờ sáng thứ Hai.",
-    "core_vocabulary": [
-      {
-        "word": "lighting fixture",
-        "type": "n.",
-        "meaning": "thiết bị chiếu sáng"
-      },
-      {
-        "word": "wing",
-        "type": "n.",
-        "meaning": "cánh (của toà nhà)"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1403",
-    "question": "Ms. Park, ------- the committee selected as the keynote speaker, has over thirty years of experience in finance.",
-    "options": {
-      "A": "which",
-      "B": "who",
-      "C": "whom",
-      "D": "whose"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Ms. Park' làm tân ngữ cho động từ 'selected'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Bà Park, người mà ủy ban đã chọn làm diễn giả chính, có hơn ba mươi năm kinh nghiệm trong lĩnh vực tài chính.",
-    "core_vocabulary": [
-      {
-        "word": "keynote speaker",
-        "type": "n.",
-        "meaning": "diễn giả chính"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q_test11_mdqh_10",
-    "question": "Ms. Hughes is the legal consultant to ______ you should direct any questions regarding the new corporate contract.",
-    "options": {
-      "A": "which",
-      "B": "who",
-      "C": "whom",
-      "D": "whose"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Sau giới từ 'to', đại từ quan hệ chỉ người luôn phải ở dạng tân ngữ là 'whom'.",
-    "explanation_grammar": "Đại từ quan hệ (Sau giới từ)",
-    "translation": "Cô Hughes là chuyên gia tư vấn pháp lý mà bạn nên gửi đến bất kỳ câu hỏi nào liên quan đến hợp đồng mới của công ty.",
-    "core_vocabulary": [
-      {
-        "word": "consultant",
-        "type": "n.",
-        "meaning": "chuyên gia tư vấn"
-      },
-      {
-        "word": "direct",
-        "type": "v.",
-        "meaning": "gửi đến, hướng đến"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1503",
-    "question": "Mr. Evans, ------- the committee praised for his outstanding leadership, will oversee the new branch.",
-    "options": {
-      "A": "which",
-      "B": "whose",
-      "C": "who",
-      "D": "whom"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Mr. Evans' làm tân ngữ cho động từ 'praised'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Ông Evans, người mà ủy ban đã ca ngợi vì sự lãnh đạo xuất sắc của mình, sẽ giám sát chi nhánh mới.",
-    "core_vocabulary": [
-      {
-        "word": "outstanding",
-        "type": "adj.",
-        "meaning": "xuất sắc/nổi bật"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1454",
-    "question": "The non-disclosure agreement ------- you signed on your first day covers all unpublished financial data.",
-    "options": {
-      "A": "who",
-      "B": "which",
-      "C": "whom",
-      "D": "what"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Chỗ trống làm tân ngữ cho 'signed' và thay cho vật (agreement), nên dùng 'which'. 'Whom' dùng cho người, 'what' không phải đại từ quan hệ.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ (vật)",
-    "translation": "Thoả thuận bảo mật mà bạn đã ký trong ngày làm việc đầu tiên bao gồm toàn bộ dữ liệu tài chính chưa công bố.",
-    "core_vocabulary": [
-      {
-        "word": "non-disclosure agreement",
-        "type": "n.",
-        "meaning": "thoả thuận bảo mật"
-      },
-      {
-        "word": "unpublished",
-        "type": "adj.",
-        "meaning": "chưa công bố"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1478",
-    "question": "Ms. Nguyen, ------- the board recently appointed as the head of logistics, will oversee the new distribution center in Ho Chi Minh City.",
-    "options": {
-      "A": "whose",
-      "B": "whom",
-      "C": "who",
-      "D": "which"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Ms. Nguyen' làm tân ngữ cho động từ 'appointed'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Bà Nguyen, người mà hội đồng quản trị gần đây đã bổ nhiệm làm trưởng bộ phận hậu cần, sẽ giám sát trung tâm phân phối mới tại Thành phố Hồ Chí Minh.",
-    "core_vocabulary": [
-      {
-        "word": "oversee",
-        "type": "v.",
-        "meaning": "giám sát"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q_relative_test9_09",
-    "question": "Ms. Tanaka is the senior executive ______ the board of directors chose to oversee the expansion into the European market.",
-    "options": {
-      "A": "whom",
-      "B": "whose",
-      "C": "which",
-      "D": "where"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' làm tân ngữ thay thế cho danh từ chỉ người.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Bà Tanaka là giám đốc điều hành cấp cao mà hội đồng quản trị đã chọn để giám sát việc mở rộng vào thị trường châu Âu.",
-    "core_vocabulary": [
-      {
-        "word": "oversee",
-        "type": "v.",
-        "meaning": "giám sát"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1429",
-    "question": "The confidentiality agreement ------- you signed upon hiring prohibits the sharing of internal customs documentation.",
-    "options": {
-      "A": "whom",
-      "B": "what",
-      "C": "which",
-      "D": "who"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'agreement' làm tân ngữ cho động từ 'signed'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Thỏa thuận bảo mật mà bạn đã ký khi được tuyển dụng cấm việc chia sẻ các tài liệu hải quan nội bộ.",
-    "core_vocabulary": [
-      {
-        "word": "confidentiality agreement",
-        "type": "n.",
-        "meaning": "thỏa thuận bảo mật"
-      },
-      {
-        "word": "prohibit",
-        "type": "v.",
-        "meaning": "cấm/ngăn cấm"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1487",
-    "question": "Ms. Carter, ------- the management team selected for the analyst role, possesses strong numerical skills.",
-    "options": {
-      "A": "whose",
-      "B": "which",
-      "C": "whom",
-      "D": "who"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Ms. Carter' làm tân ngữ cho động từ 'selected'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Bà Carter, người mà ban quản lý đã chọn cho vai trò nhà phân tích, sở hữu các kỹ năng tính toán mạnh mẽ.",
-    "core_vocabulary": [
-      {
-        "word": "possess",
-        "type": "v.",
-        "meaning": "sở hữu"
-      },
-      {
-        "word": "numerical",
-        "type": "adj.",
-        "meaning": "thuộc về số liệu/tính toán"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q_relative_test10_06",
-    "question": "Mr. Yamamoto is the lead architect ______ the committee selected to design the new sustainable headquarters.",
-    "options": {
-      "A": "whose",
-      "B": "which",
-      "C": "whom",
-      "D": "where"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' làm tân ngữ thay thế cho danh từ chỉ người (architect).",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Ông Yamamoto là kiến trúc sư trưởng mà ủy ban đã chọn để thiết kế trụ sở chính bền vững mới.",
-    "core_vocabulary": [
-      {
-        "word": "sustainable",
-        "type": "adj.",
-        "meaning": "bền vững"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1479",
-    "question": "The non-disclosure agreement ------- you signed last year remains in effect even after you transition to a new role.",
-    "options": {
-      "A": "whom",
-      "B": "what",
-      "C": "which",
-      "D": "who"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' thay thế cho danh từ chỉ vật 'agreement' làm tân ngữ cho động từ 'signed'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Thỏa thuận không tiết lộ mà bạn đã ký năm ngoái vẫn có hiệu lực ngay cả khi bạn chuyển sang môt vai trò mới.",
-    "core_vocabulary": [
-      {
-        "word": "non-disclosure agreement",
-        "type": "n.",
-        "meaning": "thỏa thuận không tiết lộ"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1415",
-    "question": "The project manager is currently interviewing the candidates ------- the recruitment agency recommended for the WBS coordinator role.",
-    "options": {
-      "A": "whose",
-      "B": "whom",
-      "C": "who",
-      "D": "which"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'candidates' làm tân ngữ cho động từ 'recommended'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Người quản lý dự án hiện đang phỏng vấn các ứng viên mà công ty tuyển dụng đã đề xuất cho vai trò điều phối viên WBS.",
-    "core_vocabulary": [
-      {
-        "word": "recruitment agency",
-        "type": "n.",
-        "meaning": "công ty tuyển dụng"
-      },
-      {
-        "word": "coordinator",
-        "type": "n.",
-        "meaning": "điều phối viên"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1428",
-    "question": "Mr. Zhao, ------- the board appointed as the interim director of logistics, has extensive experience in load capacity calculation.",
-    "options": {
-      "A": "whom",
-      "B": "who",
-      "C": "whose",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Mr. Zhao' làm tân ngữ cho động từ 'appointed'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
-    "translation": "Ông Zhao, người mà hội đồng quản trị đã chỉ định làm giám đốc hậu cần tạm thời, có kinh nghiệm sâu rộng trong việc tính toán khả năng chịu tải.",
-    "core_vocabulary": [
-      {
-        "word": "interim",
-        "type": "adj.",
-        "meaning": "tạm thời"
-      },
-      {
-        "word": "load capacity",
-        "type": "n.",
-        "meaning": "khả năng chịu tải"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "question": "Skytown Airlines apologized to the passengers for the delays ------- experienced.",
-    "options": {
-      "A": "they",
-      "B": "this",
-      "C": "their",
-      "D": "them"
-    },
-    "correct_answer": "A",
-    "explanation_reason": "Đây là dạng mệnh đề quan hệ đã lược bỏ đại từ quan hệ làm tân ngữ (whom/which/that). Câu đúng cần phải có dạng hoàn chỉnh: N + (which/that) + S + V(ngoại động từ). Chủ ngữ S thay cho 'passengers' ở số nhiều cần dùng đại từ 'they'. (for the delays that they experienced).",
-    "explanation_grammar": "Đại từ nhân xưng đóng vai trò chủ ngữ trong MĐQH khi đại từ nối được ẩn đi.",
-    "translation": "Hãng hàng không Skytown đã gửi lời xin lỗi đến các hành khách vì những sự chậm trễ họ đã gặp phải.",
-    "core_vocabulary": [
-      {
-        "word": "apologize",
-        "type": "v.",
-        "meaning": "xin lỗi"
-      },
-      {
-        "word": "delay",
-        "type": "n.",
-        "meaning": "sự chậm trễ"
-      },
-      {
-        "word": "experience",
-        "type": "v.",
-        "meaning": "trải quá, gặp phải"
-      }
-    ],
-    "id": "q0337",
-    "grammar_type": "MĐQH",
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1491",
-    "question": "Mr. Davis ------- to be an invaluable asset to the project management office over the last three years.",
-    "options": {
-      "A": "has proved",
-      "B": "proving",
-      "C": "prove",
-      "D": "have proved"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'has proved' (hiện tại hoàn thành) để chỉ một sự thật đã được khẳng định từ quá khứ đến nay.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Ông Davis đã chứng tỏ là một tài sản vô giá đối với văn phòng quản lý dự án trong ba năm qua.",
-    "core_vocabulary": [
-      {
-        "word": "invaluable",
-        "type": "adj.",
-        "meaning": "vô giá"
-      },
-      {
-        "word": "asset",
-        "type": "n.",
-        "meaning": "tài sản/nguồn lực quý giá"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1459",
-    "question": "The project manager adjusted the PERT chart, ------- the team with a more realistic timeline for the software rollout.",
-    "options": {
-      "A": "provide",
-      "B": "providing",
-      "C": "to provide",
-      "D": "provided"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng hiện tại phân từ (V-ing) để chỉ kết quả của hành động đứng trước.",
-    "explanation_grammar": "Mệnh đề phân từ chỉ kết quả",
-    "translation": "Quản lý dự án đã điều chỉnh biểu đồ PERT, cung cấp cho cả nhóm một mốc thời gian thực tế hơn cho việc triển khai phần mềm.",
-    "core_vocabulary": [
-      {
-        "word": "adjust",
-        "type": "v.",
-        "meaning": "điều chỉnh"
-      },
-      {
-        "word": "rollout",
-        "type": "n.",
-        "meaning": "sự triển khai/ra mắt"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1453",
-    "question": "Mr. Haddad, ------- the trustees appointed as interim head of research, previously ran the Geneva laboratory.",
-    "options": {
-      "A": "which",
-      "B": "whose",
-      "C": "who",
-      "D": "whom"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Trong mệnh đề quan hệ, 'the trustees' đã là chủ ngữ và 'appointed' là động từ, nên chỗ trống làm tân ngữ và phải dùng 'whom'.",
-    "explanation_grammar": "Đại từ quan hệ làm tân ngữ (người)",
-    "translation": "Ông Haddad, người được hội đồng quản trị bổ nhiệm làm trưởng bộ phận nghiên cứu tạm quyền, trước đây từng điều hành phòng thí nghiệm Geneva.",
-    "core_vocabulary": [
-      {
-        "word": "trustee",
-        "type": "n.",
-        "meaning": "thành viên hội đồng quản trị"
-      },
-      {
-        "word": "interim",
-        "type": "adj.",
-        "meaning": "tạm quyền, lâm thời"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q_test11_mdqh_03",
-    "question": "Mr. Robertson is the senior financial analyst ______ the board of directors trusts to handle the company's investments.",
-    "options": {
-      "A": "whose",
-      "B": "which",
-      "C": "who",
-      "D": "whom"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Đại từ quan hệ thay thế cho danh từ chỉ người 'analyst' và đóng vai trò làm tân ngữ cho động từ 'trusts' trong mệnh đề quan hệ (trusts someone). Do đó dùng 'whom'.",
-    "explanation_grammar": "Đại từ quan hệ",
-    "translation": "Ông Robertson là nhà phân tích tài chính cấp cao người mà ban giám đốc tin tưởng giao cho xử lý các khoản đầu tư của công ty.",
-    "core_vocabulary": [
-      {
-        "word": "analyst",
-        "type": "n.",
-        "meaning": "nhà phân tích"
-      },
-      {
-        "word": "investment",
-        "type": "n.",
-        "meaning": "sự đầu tư"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1384",
-    "question": "After ten years of service, Ms. Lin decided to resign, ------- the department with a significant leadership gap.",
-    "options": {
-      "A": "to be left",
-      "B": "left",
-      "C": "leave",
-      "D": "leaving"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng hiện tại phân từ (V-ing) để chỉ kết quả của hành động đứng trước.",
-    "explanation_grammar": "Mệnh đề phân từ chỉ kết quả",
-    "translation": "Sau mười năm làm việc, bà Lin đã quyết định từ chức, để lại một khoảng trống lãnh đạo đáng kể cho bộ phận.",
-    "core_vocabulary": [
-      {
-        "word": "resign",
-        "type": "v.",
-        "meaning": "từ chức"
-      },
-      {
-        "word": "leadership gap",
-        "type": "n.",
-        "meaning": "khoảng trống lãnh đạo"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1483",
-    "question": "Our logistics team ------- working on the fresh apple import project since early February.",
-    "options": {
-      "A": "has been",
-      "B": "have been",
-      "C": "is being",
-      "D": "having been"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'has been' (hiện tại hoàn thành tiếp diễn) để chỉ hành động kéo dài từ quá khứ đến hiện tại, hòa hợp với chủ ngữ số ít 'team'.",
-    "explanation_grammar": "Thì hiện tại hoàn thành tiếp diễn",
-    "translation": "Đội ngũ hậu cần của chúng tôi đã đang thực hiện dự án nhập khẩu táo tươi từ đầu tháng Hai.",
-    "core_vocabulary": [
-      {
-        "word": "logistics",
-        "type": "n.",
-        "meaning": "hậu cần"
-      }
-    ],
-    "difficulty": "easy"
-  },
-  {
-    "id": "q1496",
-    "question": "------- the Newton interpolation formula, the software quickly predicted the missing data points in the sequence.",
-    "options": {
-      "A": "Uses",
-      "B": "Using",
-      "C": "Use",
-      "D": "Used"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng hiện tại phân từ (V-ing) để chỉ cách thức/phương tiện thực hiện hành động chính.",
-    "explanation_grammar": "Mệnh đề phân từ",
-    "translation": "Bằng cách sử dụng công thức nội suy Newton, phần mềm đã nhanh chóng dự đoán các điểm dữ liệu còn thiếu trong chuỗi.",
-    "core_vocabulary": [
-      {
-        "word": "formula",
-        "type": "n.",
-        "meaning": "công thức"
-      },
-      {
-        "word": "sequence",
-        "type": "n.",
-        "meaning": "chuỗi/trình tự"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1499",
-    "question": "The accounting department ------- the financial reports for the upcoming board of directors meeting.",
-    "options": {
-      "A": "finalizing",
-      "B": "finalize",
-      "C": "has finalized",
-      "D": "have finalized"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'has finalized' (hiện tại hoàn thành) để chỉ hành động vừa mới hoàn tất, hòa hợp với chủ ngữ số ít 'department'.",
-    "explanation_grammar": "Thì hiện tại hoàn thành",
-    "translation": "Phòng kế toán đã hoàn thiện các báo cáo tài chính cho cuộc họp hội đồng quản trị sắp tới.",
-    "core_vocabulary": [
-      {
-        "word": "finalize",
-        "type": "v.",
-        "meaning": "hoàn thiện/chốt"
       }
     ],
     "difficulty": "medium"
@@ -68447,62 +67537,6 @@ export const grammarQuestions = [
         "meaning": "sự nghỉ hưu"
       }
     ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1409",
-    "question": "After reviewing the shipping budget, Ms. Albright decided to consolidate the cargo, ------- transportation costs significantly.",
-    "options": {
-      "A": "reduce",
-      "B": "to be reduced",
-      "C": "reduced",
-      "D": "reducing"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng hiện tại phân từ (V-ing) để chỉ kết quả của hành động đứng trước.",
-    "explanation_grammar": "Mệnh đề phân từ chỉ kết quả",
-    "translation": "Sau khi xem xét ngân sách vận chuyển, bà Albright đã quyết định hợp nhất hàng hóa, giúp giảm đáng kể chi phí vận chuyển.",
-    "core_vocabulary": [
-      {
-        "word": "consolidate",
-        "type": "v.",
-        "meaning": "hợp nhất/gom hàng"
-      },
-      {
-        "word": "cargo",
-        "type": "n.",
-        "meaning": "hàng hóa"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "question": "The corporate officers have requested that Ms. Nguyen ------- all available options for reducing costs at the Hanoi factory.",
-    "options": {
-      "A": "has investigated",
-      "B": "to investigate",
-      "C": "investigate",
-      "D": "is investigating"
-    },
-    "correct_answer": "C",
-    "explanation_reason": "Đây là thể Câu giả định (Subjunctive). Cấu trúc: 'S1 + request / demand / require / suggest + THAT + S2 + (should) + V-bare'. Mặc dù S2 là Ms. Nguyen số ít, động từ vẫn phải ở dạng nguyên mẫu (investigate).",
-    "explanation_grammar": "Bàng thái cách (Subjunctive mood) đứng sau động từ chỉ sự yêu cầu/đề nghị (request). S + request + that + S + V(nguyên thể).",
-    "translation": "Các viên chức công ty đã yêu cầu cô Nguyễn điều tra tất cả các lựa chọn có sẵn để cắt giảm chi phí tại nhà máy ở Hà Nội.",
-    "core_vocabulary": [
-      {
-        "word": "investigate",
-        "type": "v.",
-        "meaning": "điều tra, nghiên cứu xem xét"
-      },
-      {
-        "word": "option",
-        "type": "n.",
-        "meaning": "lựa chọn"
-      }
-    ],
-    "id": "q0350",
-    "grammar_type": "MĐQH",
     "difficulty": "medium"
   },
   {
@@ -68613,34 +67647,6 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "Customers ______ wish to return a defective item may do so within twenty days of the date of purchase.",
-    "options": {
-      "A": "which",
-      "B": "who",
-      "C": "whose",
-      "D": "whichever"
-    },
-    "correct_answer": "B",
-    "explanation_reason": "Cần đại từ quan hệ thay cho danh từ chỉ người số nhiều 'Customers' và làm chủ ngữ cho động từ 'wish'. Dùng 'who'. ('which' chỉ định vật, 'whose' dùng cho sở hữu).",
-    "explanation_grammar": "N(người) + who + V(số ít/nhiều theo N trước đó). Ở đây wish không thêm s/es vì Customers số nhiều.",
-    "translation": "Khách hàng muốn trả lại một mặt hàng bị lỗi có thể làm như vậy trong vòng hai mươi ngày kể từ ngày mua.",
-    "core_vocabulary": [
-      {
-        "word": "defective",
-        "type": "adj.",
-        "meaning": "bị lỗi, có khuyết điểm"
-      },
-      {
-        "word": "purchase",
-        "type": "n.",
-        "meaning": "sự mua buôn"
-      }
-    ],
-    "id": "q0325",
-    "grammar_type": "MĐQH",
-    "difficulty": "medium"
-  },
-  {
     "question": "Zypo properties has just signed a lease agreement with the law firm ______ offices are on the third floor.",
     "options": {
       "A": "wherever",
@@ -68665,6 +67671,34 @@ export const grammarQuestions = [
       }
     ],
     "id": "q0321",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "question": "The Cork County Council has approved an airport expansion project that ------- to better accommodate travelers.",
+    "options": {
+      "A": "will be promised",
+      "B": "promises",
+      "C": "promising",
+      "D": "would have promised"
+    },
+    "correct_answer": "B",
+    "explanation_reason": "Đại từ 'that' thay thế cho 'project' (danh từ số ít chỉ vật) làm chủ ngữ. Động từ do đó phải chia số ít. Mệnh đề chính ở Hiện tại hoàn thành ('has approved') nên động từ sau 'that' nên thể hiện ở hiện tại ('promises') diễn tả một khả năng/hứa hẹn đang có ở hiện tại.",
+    "explanation_grammar": "Động từ trong mệnh đề quan hệ chia hòa hợp với danh từ mà đại từ quan hệ thay thế thay ('project' số ít -> 'promises').",
+    "translation": "Hội đồng Quận Cork đã phê duyệt một dự án mở rộng sân bay dự án mà hứa hẹn sẽ phục vụ tốt hơn cho du khách.",
+    "core_vocabulary": [
+      {
+        "word": "expansion project",
+        "type": "n.",
+        "meaning": "dự án mở rộng"
+      },
+      {
+        "word": "accommodate",
+        "type": "v.",
+        "meaning": "cung cấp chỗ/đáp ứng nhu cầu"
+      }
+    ],
+    "id": "q0343",
     "grammar_type": "MĐQH",
     "difficulty": "medium"
   },
@@ -68738,34 +67772,6 @@ export const grammarQuestions = [
         "word": "pending",
         "type": "adj.",
         "meaning": "đang chờ xử lý"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_relative_test10_24",
-    "question": "There are several reasons ______ the board decided to postpone the launch of the new product line.",
-    "options": {
-      "A": "where",
-      "B": "why",
-      "C": "when",
-      "D": "which"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Why' chỉ lý do.",
-    "explanation_grammar": "Trạng từ quan hệ chỉ lý do",
-    "translation": "Có một số lý do tại sao ban giám đốc quyết định hoãn việc ra mắt dòng sản phẩm mới.",
-    "core_vocabulary": [
-      {
-        "word": "postpone",
-        "type": "v.",
-        "meaning": "trì hoãn"
-      },
-      {
-        "word": "launch",
-        "type": "n./v.",
-        "meaning": "sự ra mắt"
       }
     ],
     "difficulty": "medium"
@@ -68878,34 +67884,6 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "id": "q1435",
-    "question": "Employees ------- need an extension on the compliance training must notify their supervisor by Friday.",
-    "options": {
-      "A": "who",
-      "B": "whom",
-      "C": "whose",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Chỗ trống làm chủ ngữ cho động từ 'need' và thay cho người (Employees), nên dùng 'who'. 'Whom' làm tân ngữ, 'whose' chỉ sở hữu.",
-    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ (người)",
-    "translation": "Những nhân viên cần gia hạn khoá đào tạo tuân thủ phải báo cho quản lý của mình trước thứ Sáu.",
-    "core_vocabulary": [
-      {
-        "word": "extension",
-        "type": "n.",
-        "meaning": "sự gia hạn"
-      },
-      {
-        "word": "compliance",
-        "type": "n.",
-        "meaning": "sự tuân thủ"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
     "id": "q_test12_mdqh_01",
     "question": "Veridian Corp is looking for a creative director ______ innovative vision can help redefine the company’s brand identity.",
     "options": {
@@ -68929,271 +67907,6 @@ export const grammarQuestions = [
         "word": "identity",
         "type": "n.",
         "meaning": "bản sắc, danh tính"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test12_mdqh_21",
-    "question": "The historic plaza ______ the festival is held every year is currently under renovation.",
-    "options": {
-      "A": "where",
-      "B": "which",
-      "C": "that",
-      "D": "when"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'where' để chỉ nơi chốn thay thế cho 'plaza'.",
-    "explanation_grammar": "Trạng từ quan hệ (Nơi chốn)",
-    "translation": "Quảng trường lịch sử nơi lễ hội được tổ chức hàng năm hiện đang được cải tạo.",
-    "core_vocabulary": [
-      {
-        "word": "historic",
-        "type": "adj.",
-        "meaning": "mang tính lịch sử"
-      },
-      {
-        "word": "renovation",
-        "type": "n.",
-        "meaning": "sự cải tạo"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test11_mdqh_25",
-    "question": "The spacious office on the top floor is the exact location ______ the new CEO will be stationed.",
-    "options": {
-      "A": "when",
-      "B": "which",
-      "C": "where",
-      "D": "that"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Trạng từ quan hệ thay thế cho 'location' (nơi chốn), do đó dùng 'where'.",
-    "explanation_grammar": "Trạng từ quan hệ",
-    "translation": "Văn phòng rộng rãi trên tầng cao nhất chính là vị trí chính xác nơi vị CEO mới sẽ làm việc.",
-    "core_vocabulary": [
-      {
-        "word": "spacious",
-        "type": "adj.",
-        "meaning": "rộng rãi"
-      },
-      {
-        "word": "location",
-        "type": "n.",
-        "meaning": "vị trí, địa điểm"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_relative_test9_19",
-    "question": "The day ______ the new policy goes into effect has not yet been officially announced by the HR department.",
-    "options": {
-      "A": "when",
-      "B": "where",
-      "C": "why",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'When' là trạng từ quan hệ chỉ thời gian.",
-    "explanation_grammar": "Trạng từ quan hệ chỉ thời gian",
-    "translation": "Ngày mà chính sách mới có hiệu lực vẫn chưa được bộ phận nhân sự công bố chính thức.",
-    "core_vocabulary": [
-      {
-        "word": "officially",
-        "type": "adv.",
-        "meaning": "một cách chính thức"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test11_mdqh_07",
-    "question": "The main reason ______ the product launch was delayed was a sudden shortage of microchips.",
-    "options": {
-      "A": "when",
-      "B": "why",
-      "C": "which",
-      "D": "where"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Trạng từ quan hệ 'why' được dùng để thay thế cho danh từ chỉ lý do 'reason'.",
-    "explanation_grammar": "Trạng từ quan hệ",
-    "translation": "Lý do chính khiến việc ra mắt sản phẩm bị trì hoãn là sự thiếu hụt đột ngột của vi mạch.",
-    "core_vocabulary": [
-      {
-        "word": "delay",
-        "type": "v.",
-        "meaning": "trì hoãn"
-      },
-      {
-        "word": "shortage",
-        "type": "n.",
-        "meaning": "sự thiếu hụt"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_relative_test10_18",
-    "question": "This is the office ______ the founder of the company worked for over forty years before retiring.",
-    "options": {
-      "A": "where",
-      "B": "which",
-      "C": "that",
-      "D": "when"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Where' chỉ nơi chốn.",
-    "explanation_grammar": "Trạng từ quan hệ chỉ nơi chốn",
-    "translation": "Đây là văn phòng nơi người sáng lập công ty đã làm việc trong hơn bốn mươi năm trước khi nghỉ hưu.",
-    "core_vocabulary": [
-      {
-        "word": "retire",
-        "type": "v.",
-        "meaning": "nghỉ hưu"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test11_mdqh_19",
-    "question": "The exact date ______ the new health insurance benefits go into effect has not yet been confirmed.",
-    "options": {
-      "A": "why",
-      "B": "when",
-      "C": "where",
-      "D": "which"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Trạng từ quan hệ thay thế cho danh từ chỉ thời gian 'date', do đó dùng 'when'.",
-    "explanation_grammar": "Trạng từ quan hệ",
-    "translation": "Ngày chính xác khi các quyền lợi bảo hiểm y tế mới có hiệu lực vẫn chưa được xác nhận.",
-    "core_vocabulary": [
-      {
-        "word": "benefit",
-        "type": "n.",
-        "meaning": "quyền lợi, lợi ích"
-      },
-      {
-        "word": "confirm",
-        "type": "v.",
-        "meaning": "xác nhận"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test12_mdqh_06",
-    "question": "The suburban area ______ the new shopping complex is being built has seen a sharp rise in property values.",
-    "options": {
-      "A": "where",
-      "B": "when",
-      "C": "which",
-      "D": "that"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'where' để chỉ nơi chốn thay thế cho 'suburban area'.",
-    "explanation_grammar": "Trạng từ quan hệ (Nơi chốn)",
-    "translation": "Khu vực ngoại ô nơi khu phức hợp mua sắm mới đang được xây dựng đã chứng kiến sự gia tăng mạnh mẽ về giá trị bất động sản.",
-    "core_vocabulary": [
-      {
-        "word": "suburban",
-        "type": "adj.",
-        "meaning": "ngoại ô"
-      },
-      {
-        "word": "complex",
-        "type": "n.",
-        "meaning": "khu phức hợp"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test13_mdqh_15",
-    "question": "The complex technical issues are the main reason ______ the project timeline had to be extended by two weeks.",
-    "options": {
-      "A": "which",
-      "B": "where",
-      "C": "when",
-      "D": "why"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'why' thay thế cho danh từ 'reason'.",
-    "explanation_grammar": "Trạng từ quan hệ (Lý do)",
-    "translation": "Các vấn đề kỹ thuật phức tạp là lý do chính khiến mốc thời gian của dự án phải kéo dài thêm hai tuần.",
-    "core_vocabulary": [
-      {
-        "word": "timeline",
-        "type": "n.",
-        "meaning": "mốc thời gian"
-      },
-      {
-        "word": "extend",
-        "type": "v.",
-        "meaning": "kéo dài"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_relative_test10_16",
-    "question": "The city ______ the tech giant plans to build its new data center is offering significant tax incentives.",
-    "options": {
-      "A": "where",
-      "B": "that",
-      "C": "when",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Where' chỉ nơi chốn (thành phố đó).",
-    "explanation_grammar": "Trạng từ quan hệ chỉ nơi chốn",
-    "translation": "Thành phố nơi tập đoàn công nghệ khổng lồ có kế hoạch xây dựng trung tâm dữ liệu mới của mình đang đưa ra các ưu đãi thuế đáng kể.",
-    "core_vocabulary": [
-      {
-        "word": "incentive",
-        "type": "n.",
-        "meaning": "sự ưu đãi, khuyến khích"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test13_mdqh_08",
-    "question": "Late afternoon is the time ______ the traffic in the city center is usually the heaviest due to commuters.",
-    "options": {
-      "A": "when",
-      "B": "where",
-      "C": "which",
-      "D": "why"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'when' thay thế cho danh từ chỉ thời gian 'time'.",
-    "explanation_grammar": "Trạng từ quan hệ (Thời gian)",
-    "translation": "Cuối chiều là thời điểm khi giao thông ở trung tâm thành phố thường đông đúc nhất do những người đi làm bằng phương tiện công cộng.",
-    "core_vocabulary": [
-      {
-        "word": "heavy",
-        "type": "adj.",
-        "meaning": "nặng nề, (giao thông) đông đúc"
-      },
-      {
-        "word": "commuter",
-        "type": "n.",
-        "meaning": "người đi làm xa bằng phương tiện công cộng"
       }
     ],
     "difficulty": "medium"
@@ -69408,6 +68121,90 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
+    "id": "q_relative_test10_24",
+    "question": "There are several reasons ______ the board decided to postpone the launch of the new product line.",
+    "options": {
+      "A": "where",
+      "B": "why",
+      "C": "when",
+      "D": "which"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Why' chỉ lý do.",
+    "explanation_grammar": "Trạng từ quan hệ chỉ lý do",
+    "translation": "Có một số lý do tại sao ban giám đốc quyết định hoãn việc ra mắt dòng sản phẩm mới.",
+    "core_vocabulary": [
+      {
+        "word": "postpone",
+        "type": "v.",
+        "meaning": "trì hoãn"
+      },
+      {
+        "word": "launch",
+        "type": "n./v.",
+        "meaning": "sự ra mắt"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test12_mdqh_21",
+    "question": "The historic plaza ______ the festival is held every year is currently under renovation.",
+    "options": {
+      "A": "where",
+      "B": "which",
+      "C": "that",
+      "D": "when"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Dùng 'where' để chỉ nơi chốn thay thế cho 'plaza'.",
+    "explanation_grammar": "Trạng từ quan hệ (Nơi chốn)",
+    "translation": "Quảng trường lịch sử nơi lễ hội được tổ chức hàng năm hiện đang được cải tạo.",
+    "core_vocabulary": [
+      {
+        "word": "historic",
+        "type": "adj.",
+        "meaning": "mang tính lịch sử"
+      },
+      {
+        "word": "renovation",
+        "type": "n.",
+        "meaning": "sự cải tạo"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test11_mdqh_25",
+    "question": "The spacious office on the top floor is the exact location ______ the new CEO will be stationed.",
+    "options": {
+      "A": "when",
+      "B": "which",
+      "C": "where",
+      "D": "that"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Trạng từ quan hệ thay thế cho 'location' (nơi chốn), do đó dùng 'where'.",
+    "explanation_grammar": "Trạng từ quan hệ",
+    "translation": "Văn phòng rộng rãi trên tầng cao nhất chính là vị trí chính xác nơi vị CEO mới sẽ làm việc.",
+    "core_vocabulary": [
+      {
+        "word": "spacious",
+        "type": "adj.",
+        "meaning": "rộng rãi"
+      },
+      {
+        "word": "location",
+        "type": "n.",
+        "meaning": "vị trí, địa điểm"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
     "id": "q_test11_mdqh_05",
     "question": "The management team is currently looking for a supervisor ______ leadership style encourages collaboration and creativity.",
     "options": {
@@ -69548,29 +68345,6 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "id": "q_relative_test9_11",
-    "question": "There are several reasons ______ the company decided to relocate its headquarters to a more central business district.",
-    "options": {
-      "A": "when",
-      "B": "where",
-      "C": "why",
-      "D": "which"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Why' là trạng từ quan hệ chỉ lý do, thường đi sau danh từ 'reason'.",
-    "explanation_grammar": "Trạng từ quan hệ chỉ lý do",
-    "translation": "Có một số lý do khiến công ty quyết định chuyển trụ sở chính đến một khu kinh doanh trung tâm hơn.",
-    "core_vocabulary": [
-      {
-        "word": "relocate",
-        "type": "v.",
-        "meaning": "di chuyển, chuyển địa điểm"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
     "id": "q_relative_test10_11",
     "question": "Candidates ______ applications are received after the deadline will be considered for the next recruitment cycle.",
     "options": {
@@ -69579,7 +68353,7 @@ export const grammarQuestions = [
       "C": "who",
       "D": "whom"
     },
-    "correct_answer": "A",
+    "correct_answer": "B",
     "grammar_type": "MĐQH",
     "explanation_reason": "'Whose' chỉ sở hữu (đơn ứng tuyển của ứng viên).",
     "explanation_grammar": "Đại từ quan hệ sở hữu",
@@ -69619,6 +68393,429 @@ export const grammarQuestions = [
     ],
     "id": "q0324",
     "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "question": "The keynote speaker was J. M. Lim, ------ research on wind power has helped shape the alternative energy industry.",
+    "options": {
+      "A": "of",
+      "B": "which",
+      "C": "from",
+      "D": "whose"
+    },
+    "correct_answer": "D",
+    "explanation_reason": "Danh từ 'research' (nghiên cứu) thuộc sở hữu của tác giả tên J. M. Lim. 'whose' bổ nghĩa sự sở hữu: bài nghiên cứu của ông J. M. Lim.",
+    "explanation_grammar": "N(người) + whose + N(vật thuộc sở hữu) + V...",
+    "translation": "Diễn giả chính là J. M. Lim, người mà với những nghiên cứu về năng lượng gió đã giúp định hình ngành công nghiệp năng lượng thay thế.",
+    "core_vocabulary": [
+      {
+        "word": "shape",
+        "type": "v.",
+        "meaning": "định hình, tạo hình"
+      },
+      {
+        "word": "alternative energy",
+        "type": "n.",
+        "meaning": "năng lượng thay thế"
+      }
+    ],
+    "id": "q0339",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Factory personnel ------- job is to operate industrial machinery must attend a safety course once a year.",
+    "options": {
+      "A": "that",
+      "B": "whose",
+      "C": "they",
+      "D": "whom"
+    },
+    "correct_answer": "B",
+    "explanation_reason": "Tương tự, cụm 'job' (công việc) thuộc về đội ngũ 'Factory personnel' (nhân viên nhà máy). Dùng đại từ sở hữu 'whose'.",
+    "explanation_grammar": "Thể hiện sự sở hữu trong mệnh đề quan hệ với: whose + N.",
+    "translation": "Nhân viên nhà máy người mà công việc của họ là vận hành máy móc công nghiệp phải tham gia một khóa học an toàn mỗi năm một lần.",
+    "core_vocabulary": [
+      {
+        "word": "personnel",
+        "type": "n.",
+        "meaning": "nhân sự, nhân viên"
+      },
+      {
+        "word": "machinery",
+        "type": "n.",
+        "meaning": "máy móc"
+      }
+    ],
+    "id": "q0340",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test9_19",
+    "question": "The day ______ the new policy goes into effect has not yet been officially announced by the HR department.",
+    "options": {
+      "A": "when",
+      "B": "where",
+      "C": "why",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'When' là trạng từ quan hệ chỉ thời gian.",
+    "explanation_grammar": "Trạng từ quan hệ chỉ thời gian",
+    "translation": "Ngày mà chính sách mới có hiệu lực vẫn chưa được bộ phận nhân sự công bố chính thức.",
+    "core_vocabulary": [
+      {
+        "word": "officially",
+        "type": "adv.",
+        "meaning": "một cách chính thức"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test11_mdqh_07",
+    "question": "The main reason ______ the product launch was delayed was a sudden shortage of microchips.",
+    "options": {
+      "A": "when",
+      "B": "why",
+      "C": "which",
+      "D": "where"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Trạng từ quan hệ 'why' được dùng để thay thế cho danh từ chỉ lý do 'reason'.",
+    "explanation_grammar": "Trạng từ quan hệ",
+    "translation": "Lý do chính khiến việc ra mắt sản phẩm bị trì hoãn là sự thiếu hụt đột ngột của vi mạch.",
+    "core_vocabulary": [
+      {
+        "word": "delay",
+        "type": "v.",
+        "meaning": "trì hoãn"
+      },
+      {
+        "word": "shortage",
+        "type": "n.",
+        "meaning": "sự thiếu hụt"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test10_18",
+    "question": "This is the office ______ the founder of the company worked for over forty years before retiring.",
+    "options": {
+      "A": "where",
+      "B": "which",
+      "C": "that",
+      "D": "when"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Where' chỉ nơi chốn.",
+    "explanation_grammar": "Trạng từ quan hệ chỉ nơi chốn",
+    "translation": "Đây là văn phòng nơi người sáng lập công ty đã làm việc trong hơn bốn mươi năm trước khi nghỉ hưu.",
+    "core_vocabulary": [
+      {
+        "word": "retire",
+        "type": "v.",
+        "meaning": "nghỉ hưu"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test11_mdqh_19",
+    "question": "The exact date ______ the new health insurance benefits go into effect has not yet been confirmed.",
+    "options": {
+      "A": "why",
+      "B": "when",
+      "C": "where",
+      "D": "which"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Trạng từ quan hệ thay thế cho danh từ chỉ thời gian 'date', do đó dùng 'when'.",
+    "explanation_grammar": "Trạng từ quan hệ",
+    "translation": "Ngày chính xác khi các quyền lợi bảo hiểm y tế mới có hiệu lực vẫn chưa được xác nhận.",
+    "core_vocabulary": [
+      {
+        "word": "benefit",
+        "type": "n.",
+        "meaning": "quyền lợi, lợi ích"
+      },
+      {
+        "word": "confirm",
+        "type": "v.",
+        "meaning": "xác nhận"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test12_mdqh_06",
+    "question": "The suburban area ______ the new shopping complex is being built has seen a sharp rise in property values.",
+    "options": {
+      "A": "where",
+      "B": "when",
+      "C": "which",
+      "D": "that"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Dùng 'where' để chỉ nơi chốn thay thế cho 'suburban area'.",
+    "explanation_grammar": "Trạng từ quan hệ (Nơi chốn)",
+    "translation": "Khu vực ngoại ô nơi khu phức hợp mua sắm mới đang được xây dựng đã chứng kiến sự gia tăng mạnh mẽ về giá trị bất động sản.",
+    "core_vocabulary": [
+      {
+        "word": "suburban",
+        "type": "adj.",
+        "meaning": "ngoại ô"
+      },
+      {
+        "word": "complex",
+        "type": "n.",
+        "meaning": "khu phức hợp"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test11_mdqh_14",
+    "question": "The Wellington Hotel is the luxurious venue ______ the annual pharmaceutical convention will be hosted this year.",
+    "options": {
+      "A": "which",
+      "B": "when",
+      "C": "that",
+      "D": "where"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Đại từ quan hệ chỉ nơi chốn thay thế cho 'venue' (địa điểm). Có thể dùng 'where' hoặc 'in which'.",
+    "explanation_grammar": "Trạng từ quan hệ",
+    "translation": "Khách sạn Wellington là địa điểm sang trọng nơi mà hội nghị dược phẩm thường niên sẽ được tổ chức năm nay.",
+    "core_vocabulary": [
+      {
+        "word": "venue",
+        "type": "n.",
+        "meaning": "địa điểm tổ chức"
+      },
+      {
+        "word": "convention",
+        "type": "n.",
+        "meaning": "hội nghị"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test13_mdqh_15",
+    "question": "The complex technical issues are the main reason ______ the project timeline had to be extended by two weeks.",
+    "options": {
+      "A": "which",
+      "B": "where",
+      "C": "when",
+      "D": "why"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Dùng 'why' thay thế cho danh từ 'reason'.",
+    "explanation_grammar": "Trạng từ quan hệ (Lý do)",
+    "translation": "Các vấn đề kỹ thuật phức tạp là lý do chính khiến mốc thời gian của dự án phải kéo dài thêm hai tuần.",
+    "core_vocabulary": [
+      {
+        "word": "timeline",
+        "type": "n.",
+        "meaning": "mốc thời gian"
+      },
+      {
+        "word": "extend",
+        "type": "v.",
+        "meaning": "kéo dài"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test10_16",
+    "question": "The city ______ the tech giant plans to build its new data center is offering significant tax incentives.",
+    "options": {
+      "A": "where",
+      "B": "that",
+      "C": "when",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Where' chỉ nơi chốn (thành phố đó).",
+    "explanation_grammar": "Trạng từ quan hệ chỉ nơi chốn",
+    "translation": "Thành phố nơi tập đoàn công nghệ khổng lồ có kế hoạch xây dựng trung tâm dữ liệu mới của mình đang đưa ra các ưu đãi thuế đáng kể.",
+    "core_vocabulary": [
+      {
+        "word": "incentive",
+        "type": "n.",
+        "meaning": "sự ưu đãi, khuyến khích"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test10_15",
+    "question": "Ms. Clara Barton, ______ is a renowned expert in corporate ethics, will be the keynote speaker at the gala.",
+    "options": {
+      "A": "whom",
+      "B": "whose",
+      "C": "which",
+      "D": "who"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Who' làm chủ ngữ trong mệnh đề không xác định thay cho người.",
+    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ",
+    "translation": "Bà Clara Barton, người là một chuyên gia nổi tiếng về đạo đức doanh nghiệp, sẽ là diễn giả chính tại buổi dạ tiệc.",
+    "core_vocabulary": [
+      {
+        "word": "renowned",
+        "type": "adj.",
+        "meaning": "nổi tiếng"
+      },
+      {
+        "word": "keynote speaker",
+        "type": "n.",
+        "meaning": "diễn giả chính"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1462",
+    "question": "Ms. Tran, ------- has been analyzing the logistics data for three years, will present her findings at the conference.",
+    "options": {
+      "A": "which",
+      "B": "whom",
+      "C": "whose",
+      "D": "who"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Who' thay thế cho danh từ chỉ người 'Ms. Tran' làm chủ ngữ.",
+    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ",
+    "translation": "Bà Tran, người đã phân tích dữ liệu hậu cần trong ba năm, sẽ trình bày những phát hiện của mình tại hội nghị.",
+    "core_vocabulary": [
+      {
+        "word": "findings",
+        "type": "n.",
+        "meaning": "phát hiện/kết quả nghiên cứu"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1403",
+    "question": "Ms. Park, ------- the committee selected as the keynote speaker, has over thirty years of experience in finance.",
+    "options": {
+      "A": "which",
+      "B": "who",
+      "C": "whom",
+      "D": "whose"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Ms. Park' làm tân ngữ cho động từ 'selected'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Bà Park, người mà ủy ban đã chọn làm diễn giả chính, có hơn ba mươi năm kinh nghiệm trong lĩnh vực tài chính.",
+    "core_vocabulary": [
+      {
+        "word": "keynote speaker",
+        "type": "n.",
+        "meaning": "diễn giả chính"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "question": "After months of negotiations, Mr. Kenneth has reached an agreement with JM Logistics Co., ------- support is crucial for his business's economic recovery.",
+    "options": {
+      "A": "which",
+      "B": "what",
+      "C": "that",
+      "D": "whose"
+    },
+    "correct_answer": "D",
+    "explanation_reason": "'support' (sự hỗ trợ) ở đây là danh từ thuộc về công ty JM Logistics Co. Do đó cần đại từ chỉ sở hữu cho người lẫn vật ('whose support' - sự hỗ trợ của công ty đó).",
+    "explanation_grammar": "Mệnh đề quan hệ biểu thị sở hữu sau dấu phẩy: , whose + N + V.",
+    "translation": "Sau nhiều tháng đàm phán, ông Kenneth đã đạt được thỏa thuận với Công ty Logistics JM, sự quản lý hậu thuẫn của công ty đó rất quan trọng đối với sự phục hồi kinh tế của doanh nghiệp ông.",
+    "core_vocabulary": [
+      {
+        "word": "negotiation",
+        "type": "n.",
+        "meaning": "cuộc đàm phán"
+      },
+      {
+        "word": "crucial",
+        "type": "adj.",
+        "meaning": "quan trọng, cốt yếu"
+      },
+      {
+        "word": "recovery",
+        "type": "n.",
+        "meaning": "sự phục hồi"
+      }
+    ],
+    "id": "q0360",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test13_mdqh_08",
+    "question": "Late afternoon is the time ______ the traffic in the city center is usually the heaviest due to commuters.",
+    "options": {
+      "A": "when",
+      "B": "where",
+      "C": "which",
+      "D": "why"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Dùng 'when' thay thế cho danh từ chỉ thời gian 'time'.",
+    "explanation_grammar": "Trạng từ quan hệ (Thời gian)",
+    "translation": "Cuối chiều là thời điểm khi giao thông ở trung tâm thành phố thường đông đúc nhất do những người đi làm bằng phương tiện công cộng.",
+    "core_vocabulary": [
+      {
+        "word": "heavy",
+        "type": "adj.",
+        "meaning": "nặng nề, (giao thông) đông đúc"
+      },
+      {
+        "word": "commuter",
+        "type": "n.",
+        "meaning": "người đi làm xa bằng phương tiện công cộng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test9_11",
+    "question": "There are several reasons ______ the company decided to relocate its headquarters to a more central business district.",
+    "options": {
+      "A": "when",
+      "B": "where",
+      "C": "why",
+      "D": "which"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Why' là trạng từ quan hệ chỉ lý do, thường đi sau danh từ 'reason'.",
+    "explanation_grammar": "Trạng từ quan hệ chỉ lý do",
+    "translation": "Có một số lý do khiến công ty quyết định chuyển trụ sở chính đến một khu kinh doanh trung tâm hơn.",
+    "core_vocabulary": [
+      {
+        "word": "relocate",
+        "type": "v.",
+        "meaning": "di chuyển, chuyển địa điểm"
+      }
+    ],
     "difficulty": "medium"
   },
   {
@@ -69785,34 +68982,6 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "The keynote speaker was J. M. Lim, ------ research on wind power has helped shape the alternative energy industry.",
-    "options": {
-      "A": "of",
-      "B": "which",
-      "C": "from",
-      "D": "whose"
-    },
-    "correct_answer": "D",
-    "explanation_reason": "Danh từ 'research' (nghiên cứu) thuộc sở hữu của tác giả tên J. M. Lim. 'whose' bổ nghĩa sự sở hữu: bài nghiên cứu của ông J. M. Lim.",
-    "explanation_grammar": "N(người) + whose + N(vật thuộc sở hữu) + V...",
-    "translation": "Diễn giả chính là J. M. Lim, người mà với những nghiên cứu về năng lượng gió đã giúp định hình ngành công nghiệp năng lượng thay thế.",
-    "core_vocabulary": [
-      {
-        "word": "shape",
-        "type": "v.",
-        "meaning": "định hình, tạo hình"
-      },
-      {
-        "word": "alternative energy",
-        "type": "n.",
-        "meaning": "năng lượng thay thế"
-      }
-    ],
-    "id": "q0339",
-    "grammar_type": "MĐQH",
-    "difficulty": "medium"
-  },
-  {
     "id": "q_relative_test9_05",
     "question": "The conference center ______ the international summit will be held is currently undergoing extensive renovations.",
     "options": {
@@ -69836,113 +69005,70 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "Factory personnel ------- job is to operate industrial machinery must attend a safety course once a year.",
+    "id": "q1387",
+    "question": "Mr. Henderson, ------- has been managing the regional office since 2015, will be promoted to Vice President.",
     "options": {
-      "A": "that",
-      "B": "whose",
-      "C": "they",
-      "D": "whom"
-    },
-    "correct_answer": "B",
-    "explanation_reason": "Tương tự, cụm 'job' (công việc) thuộc về đội ngũ 'Factory personnel' (nhân viên nhà máy). Dùng đại từ sở hữu 'whose'.",
-    "explanation_grammar": "Thể hiện sự sở hữu trong mệnh đề quan hệ với: whose + N.",
-    "translation": "Nhân viên nhà máy người mà công việc của họ là vận hành máy móc công nghiệp phải tham gia một khóa học an toàn mỗi năm một lần.",
-    "core_vocabulary": [
-      {
-        "word": "personnel",
-        "type": "n.",
-        "meaning": "nhân sự, nhân viên"
-      },
-      {
-        "word": "machinery",
-        "type": "n.",
-        "meaning": "máy móc"
-      }
-    ],
-    "id": "q0340",
-    "grammar_type": "MĐQH",
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1373",
-    "question": "The majority of Anniston's citizens consider the city a great place in ------- to work and to raise a family.",
-    "options": {
-      "A": "what",
-      "B": "whose",
-      "C": "which",
-      "D": "where"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Cấu trúc 'preposition + which'. 'In which' thay thế cho 'where' chỉ nơi chốn.",
-    "explanation_grammar": "Giới từ + đại từ quan hệ",
-    "translation": "Đa số người dân Anniston coi thành phố này là một nơi tuyệt vời để làm việc và nuôi dạy gia đình.",
-    "core_vocabulary": [
-      {
-        "word": "majority",
-        "type": "n.",
-        "meaning": "đa số"
-      },
-      {
-        "word": "citizen",
-        "type": "n.",
-        "meaning": "công dân/người dân"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_relative_test10_15",
-    "question": "Ms. Clara Barton, ______ is a renowned expert in corporate ethics, will be the keynote speaker at the gala.",
-    "options": {
-      "A": "whom",
-      "B": "whose",
-      "C": "which",
-      "D": "who"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Who' làm chủ ngữ trong mệnh đề không xác định thay cho người.",
-    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ",
-    "translation": "Bà Clara Barton, người là một chuyên gia nổi tiếng về đạo đức doanh nghiệp, sẽ là diễn giả chính tại buổi dạ tiệc.",
-    "core_vocabulary": [
-      {
-        "word": "renowned",
-        "type": "adj.",
-        "meaning": "nổi tiếng"
-      },
-      {
-        "word": "keynote speaker",
-        "type": "n.",
-        "meaning": "diễn giả chính"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1440",
-    "question": "The three finalists, all of ------- hold advanced degrees, will present their proposals next Tuesday.",
-    "options": {
-      "A": "whom",
-      "B": "who",
-      "C": "whose",
-      "D": "which"
+      "A": "who",
+      "B": "which",
+      "C": "whom",
+      "D": "whose"
     },
     "correct_answer": "A",
     "grammar_type": "MĐQH",
-    "explanation_reason": "Sau giới từ 'of' bắt buộc dùng dạng tân ngữ 'whom' khi thay cho người. Cấu trúc 'all of whom' rất hay gặp trong Part 5.",
-    "explanation_grammar": "Giới từ + whom",
-    "translation": "Ba ứng viên vào vòng chung kết, tất cả đều có bằng sau đại học, sẽ trình bày đề xuất của mình vào thứ Ba tới.",
+    "explanation_reason": "'Who' thay thế cho danh từ chỉ người 'Mr. Henderson' làm chủ ngữ.",
+    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ",
+    "translation": "Ông Henderson, người đã quản lý văn phòng khu vực từ năm 2015, sẽ được thăng chức thành Phó Chủ tịch.",
     "core_vocabulary": [
       {
-        "word": "finalist",
-        "type": "n.",
-        "meaning": "ứng viên vào vòng chung kết"
-      },
+        "word": "promote",
+        "type": "v.",
+        "meaning": "thăng chức/quảng bá"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1503",
+    "question": "Mr. Evans, ------- the committee praised for his outstanding leadership, will oversee the new branch.",
+    "options": {
+      "A": "which",
+      "B": "whose",
+      "C": "who",
+      "D": "whom"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Mr. Evans' làm tân ngữ cho động từ 'praised'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Ông Evans, người mà ủy ban đã ca ngợi vì sự lãnh đạo xuất sắc của mình, sẽ giám sát chi nhánh mới.",
+    "core_vocabulary": [
       {
-        "word": "advanced degree",
-        "type": "n.",
-        "meaning": "bằng sau đại học"
+        "word": "outstanding",
+        "type": "adj.",
+        "meaning": "xuất sắc/nổi bật"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1478",
+    "question": "Ms. Nguyen, ------- the board recently appointed as the head of logistics, will oversee the new distribution center in Ho Chi Minh City.",
+    "options": {
+      "A": "whose",
+      "B": "whom",
+      "C": "who",
+      "D": "which"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Ms. Nguyen' làm tân ngữ cho động từ 'appointed'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Bà Nguyen, người mà hội đồng quản trị gần đây đã bổ nhiệm làm trưởng bộ phận hậu cần, sẽ giám sát trung tâm phân phối mới tại Thành phố Hồ Chí Minh.",
+    "core_vocabulary": [
+      {
+        "word": "oversee",
+        "type": "v.",
+        "meaning": "giám sát"
       }
     ],
     "difficulty": "medium"
@@ -69976,36 +69102,31 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "There are multiple places along the Sayulita Scenic Roadway at ------- drivers can stop and enjoy the scenery.",
+    "id": "q1487",
+    "question": "Ms. Carter, ------- the management team selected for the analyst role, possesses strong numerical skills.",
     "options": {
-      "A": "which",
-      "B": "those",
-      "C": "anyone",
-      "D": "many"
+      "A": "whose",
+      "B": "which",
+      "C": "whom",
+      "D": "who"
     },
-    "correct_answer": "A",
-    "explanation_reason": "Cấu trúc giới từ + đại từ quan hệ. Danh từ phía trước là 'places' (nơi chốn, vật). 'At' sẽ đi kèm đại từ quan hệ duy nhất được phép dùng sau giới từ chỉ vật là 'which' ('at which' = 'where').",
-    "explanation_grammar": "Giới từ (in/on/at) + which tương đương với trạng từ quan hệ 'where'. (Không dùng that sau giới từ).",
-    "translation": "Có nhiều địa điểm dọc theo Tuyến đường ngắm cảnh Sayulita, tại đó người lái xe có thể dừng lại và thưởng thức phong cảnh.",
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Ms. Carter' làm tân ngữ cho động từ 'selected'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Bà Carter, người mà ban quản lý đã chọn cho vai trò nhà phân tích, sở hữu các kỹ năng tính toán mạnh mẽ.",
     "core_vocabulary": [
       {
-        "word": "multiple",
-        "type": "adj.",
-        "meaning": "nhiều, phức tạp"
+        "word": "possess",
+        "type": "v.",
+        "meaning": "sở hữu"
       },
       {
-        "word": "scenic",
+        "word": "numerical",
         "type": "adj.",
-        "meaning": "thuộc về cảnh vật, đẹp mắt"
-      },
-      {
-        "word": "scenery",
-        "type": "n.",
-        "meaning": "phong cảnh"
+        "meaning": "thuộc về số liệu/tính toán"
       }
     ],
-    "id": "q0334",
-    "grammar_type": "MĐQH",
     "difficulty": "medium"
   },
   {
@@ -70060,90 +69181,6 @@ export const grammarQuestions = [
         "word": "high-resolution",
         "type": "adj.",
         "meaning": "độ phân giải cao"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "question": "Eight sports venues, five of ------- are located in California, have been chosen to host the West Coast Soccer Tournament.",
-    "options": {
-      "A": "which",
-      "B": "those",
-      "C": "them",
-      "D": "what"
-    },
-    "correct_answer": "A",
-    "explanation_reason": "Đây là cấu trúc 'số lượng/phần + of + đại từ quan hệ'. Với danh từ chỉ vật 'sports venues', đại từ quan hệ đi cùng là 'which' ('five of which'). (Không dùng 'them' vì đây là 1 câu có mệnh đề phụ ghép nối với dấu phẩy, dùng them sẽ tách thành 2 vế rời rạc thiếu liên từ).",
-    "explanation_grammar": "Lượng từ (all/some/many/five...) + of + whom (người) / which (vật).",
-    "translation": "Tám địa điểm thể thao, năm trong số đó nằm ở California, đã được chọn để đăng cai Giải bóng đá Bờ Tây.",
-    "core_vocabulary": [
-      {
-        "word": "venue",
-        "type": "n.",
-        "meaning": "địa điểm (tổ chức thi đấu/sự kiện)"
-      },
-      {
-        "word": "host",
-        "type": "v.",
-        "meaning": "đăng cai, làm chủ nhà"
-      }
-    ],
-    "id": "q0352",
-    "grammar_type": "MĐQH",
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test12_mdqh_12",
-    "question": "There are several key stages ______ the product must pass before it can be approved for mass production.",
-    "options": {
-      "A": "through which",
-      "B": "in that",
-      "C": "where",
-      "D": "whom"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'through which' (qua đó) để chỉ các giai đoạn mà sản phẩm phải vượt qua.",
-    "explanation_grammar": "Giới từ + Đại từ quan hệ",
-    "translation": "Có một số giai đoạn chính mà sản phẩm phải vượt qua trước khi nó có thể được chấp thuận để sản xuất hàng loạt.",
-    "core_vocabulary": [
-      {
-        "word": "stage",
-        "type": "n.",
-        "meaning": "giai đoạn"
-      },
-      {
-        "word": "mass production",
-        "type": "n.",
-        "meaning": "sản xuất hàng loạt"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test11_mdqh_14",
-    "question": "The Wellington Hotel is the luxurious venue ______ the annual pharmaceutical convention will be hosted this year.",
-    "options": {
-      "A": "which",
-      "B": "when",
-      "C": "that",
-      "D": "where"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Đại từ quan hệ chỉ nơi chốn thay thế cho 'venue' (địa điểm). Có thể dùng 'where' hoặc 'in which'.",
-    "explanation_grammar": "Trạng từ quan hệ",
-    "translation": "Khách sạn Wellington là địa điểm sang trọng nơi mà hội nghị dược phẩm thường niên sẽ được tổ chức năm nay.",
-    "core_vocabulary": [
-      {
-        "word": "venue",
-        "type": "n.",
-        "meaning": "địa điểm tổ chức"
-      },
-      {
-        "word": "convention",
-        "type": "n.",
-        "meaning": "hội nghị"
       }
     ],
     "difficulty": "medium"
@@ -70284,6 +69321,62 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
+    "id": "q1428",
+    "question": "Mr. Zhao, ------- the board appointed as the interim director of logistics, has extensive experience in load capacity calculation.",
+    "options": {
+      "A": "whom",
+      "B": "who",
+      "C": "whose",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whom' thay thế cho danh từ chỉ người 'Mr. Zhao' làm tân ngữ cho động từ 'appointed'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ",
+    "translation": "Ông Zhao, người mà hội đồng quản trị đã chỉ định làm giám đốc hậu cần tạm thời, có kinh nghiệm sâu rộng trong việc tính toán khả năng chịu tải.",
+    "core_vocabulary": [
+      {
+        "word": "interim",
+        "type": "adj.",
+        "meaning": "tạm thời"
+      },
+      {
+        "word": "load capacity",
+        "type": "n.",
+        "meaning": "khả năng chịu tải"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1412",
+    "question": "Dr. Robertson, ------- has been researching supply chain sustainability since 2010, will lead the new initiative.",
+    "options": {
+      "A": "whom",
+      "B": "whose",
+      "C": "who",
+      "D": "which"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Who' thay thế cho danh từ chỉ người 'Dr. Robertson' làm chủ ngữ.",
+    "explanation_grammar": "Đại từ quan hệ làm chủ ngữ",
+    "translation": "Tiến sĩ Robertson, người đã nghiên cứu về tính bền vững của chuỗi cung ứng từ năm 2010, sẽ dẫn dắt sáng kiến mới này.",
+    "core_vocabulary": [
+      {
+        "word": "sustainability",
+        "type": "n.",
+        "meaning": "tính bền vững"
+      },
+      {
+        "word": "initiative",
+        "type": "n.",
+        "meaning": "sáng kiến"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
     "id": "q_relative_test10_07",
     "question": "The annual report, ______ highlights the company's commitment to carbon neutrality, is available on our website.",
     "options": {
@@ -70332,90 +69425,6 @@ export const grammarQuestions = [
     ],
     "id": "q0323",
     "grammar_type": "MĐQH",
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_relative_test9_15",
-    "question": "The historic building ______ the museum is located was originally a textile factory in the nineteenth century.",
-    "options": {
-      "A": "in which",
-      "B": "at which",
-      "C": "wherever",
-      "D": "whose"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'In which' bằng với 'where', dùng để chỉ nơi chốn (trong tòa nhà đó).",
-    "explanation_grammar": "Giới từ + đại từ quan hệ",
-    "translation": "Tòa nhà lịch sử nơi bảo tàng tọa lạc vốn là một nhà máy dệt vào thế kỷ mười chín.",
-    "core_vocabulary": [
-      {
-        "word": "textile",
-        "type": "n.",
-        "meaning": "dệt may"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "question": "Morgan Inc.'s acquisition of a foreign firm will bring about a variety of drastic changes to the way the company -------.",
-    "options": {
-      "A": "operation",
-      "B": "operates",
-      "C": "to operate",
-      "D": "operated"
-    },
-    "correct_answer": "B",
-    "explanation_reason": "Cụm 'the way (that) + S + V' (cách mà S thực hiện hành động V). Chỗ trống nằm ở vị trí động từ chính của mệnh đề phụ (S là the company). Diễn tả sự thật hiện tại/tương lai bao trùm nên chia Hiện tại đơn: 'operates'.",
-    "explanation_grammar": "Mệnh đề quan hệ với the way: the way (in which/that - có thể lược bỏ) + S + V.",
-    "translation": "Việc Morgan Inc. mua lại một công ty nước ngoài sẽ mang lại hàng loạt những thay đổi quyết liệt đối với cách thức công ty đang vận hành.",
-    "core_vocabulary": [
-      {
-        "word": "acquisition",
-        "type": "n.",
-        "meaning": "sự mua lại"
-      },
-      {
-        "word": "drastic",
-        "type": "adj.",
-        "meaning": "quyết liệt, mạnh mẽ"
-      },
-      {
-        "word": "operate",
-        "type": "v.",
-        "meaning": "vận hành, hoạt động"
-      }
-    ],
-    "id": "q0358",
-    "grammar_type": "MĐQH",
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_test13_mdqh_22",
-    "question": "The internal audit, the results ______ were quite surprising, revealed several areas for improvement in accounting.",
-    "options": {
-      "A": "that",
-      "B": "of which",
-      "C": "who",
-      "D": "where"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Dùng 'of which' để chỉ sở hữu cho vật 'audit' (kết quả của cuộc kiểm toán).",
-    "explanation_grammar": "Đại từ quan hệ (Sở hữu cho vật)",
-    "translation": "Cuộc kiểm toán nội bộ, mà kết quả của nó khá đáng ngạc nhiên, đã tiết lộ một số lĩnh vực cần cải thiện trong kế toán.",
-    "core_vocabulary": [
-      {
-        "word": "internal audit",
-        "type": "n.",
-        "meaning": "kiểm toán nội bộ"
-      },
-      {
-        "word": "reveal",
-        "type": "v.",
-        "meaning": "tiết lộ"
-      }
-    ],
     "difficulty": "medium"
   },
   {
@@ -70472,34 +69481,6 @@ export const grammarQuestions = [
         "meaning": "hội đồng, ban chuyên môn"
       }
     ],
-    "difficulty": "medium"
-  },
-  {
-    "question": "The sequel to last year's film Galactic Express made $400 million worldwide, ------- is more than the first movie earned.",
-    "options": {
-      "A": "whose",
-      "B": "which",
-      "C": "what",
-      "D": "this"
-    },
-    "correct_answer": "B",
-    "explanation_reason": "Đại từ quan hệ 'which' trong mệnh đề phân cách (có dấu phẩy) có thể đứng đầu thay thế cho TÀN BỘ SỰ VIỆC nằm ở mệnh đề chính (phim phần tiếp theo kiếm được 400 triệu đô) -> Điều đó (which) thì nhiều hơn phần đầu kiếm được.",
-    "explanation_grammar": "Đại từ 'which' thay thế cho cả một mệnh đề đứng trước: ..., which + V (Điều đó thì...). Mệnh đề quan hệ không xác định.",
-    "translation": "Phần tiếp theo của bộ phim Galactic Express năm ngoái đã kiếm được 400 triệu USD trên toàn thế giới, điều này nhiều hơn số tiền mà phần phim đầu tiên kiếm được.",
-    "core_vocabulary": [
-      {
-        "word": "sequel",
-        "type": "n.",
-        "meaning": "phần tiếp theo (của phim, sách)"
-      },
-      {
-        "word": "worldwide",
-        "type": "adv.",
-        "meaning": "toàn cầu, khắp thế giới"
-      }
-    ],
-    "id": "q0351",
-    "grammar_type": "MĐQH",
     "difficulty": "medium"
   },
   {
@@ -70666,6 +69647,34 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
+    "id": "q1453",
+    "question": "Mr. Haddad, ------- the trustees appointed as interim head of research, previously ran the Geneva laboratory.",
+    "options": {
+      "A": "which",
+      "B": "whose",
+      "C": "who",
+      "D": "whom"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Trong mệnh đề quan hệ, 'the trustees' đã là chủ ngữ và 'appointed' là động từ, nên chỗ trống làm tân ngữ và phải dùng 'whom'.",
+    "explanation_grammar": "Đại từ quan hệ làm tân ngữ (người)",
+    "translation": "Ông Haddad, người được hội đồng quản trị bổ nhiệm làm trưởng bộ phận nghiên cứu tạm quyền, trước đây từng điều hành phòng thí nghiệm Geneva.",
+    "core_vocabulary": [
+      {
+        "word": "trustee",
+        "type": "n.",
+        "meaning": "thành viên hội đồng quản trị"
+      },
+      {
+        "word": "interim",
+        "type": "adj.",
+        "meaning": "tạm quyền, lâm thời"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
     "id": "q1375",
     "question": "The Mason Corporation, ------- is located downtown, is considering moving its offices to the suburbs because most of its employees and clients live there.",
     "options": {
@@ -70689,6 +69698,108 @@ export const grammarQuestions = [
         "word": "suburb",
         "type": "n.",
         "meaning": "vùng ngoại ô"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1391",
+    "question": "The annual report ------- by the accounting department shows a 15% increase in net profit.",
+    "options": {
+      "A": "prepare",
+      "B": "preparing",
+      "C": "prepares",
+      "D": "prepared"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was prepared -> prepared).",
+    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
+    "translation": "Báo cáo thường niên được chuẩn bị bởi bộ phận kế toán cho thấy lợi nhuận ròng tăng 15%.",
+    "core_vocabulary": [
+      {
+        "word": "net profit",
+        "type": "n.",
+        "meaning": "lợi nhuận ròng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test9_08",
+    "question": "Any employee ______ a company vehicle must possess a valid driver’s license and a clean driving record.",
+    "options": {
+      "A": "operate",
+      "B": "operates",
+      "C": "operating",
+      "D": "operated"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động (V-ing). Câu gốc: 'who operates'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
+    "translation": "Bất kỳ nhân viên nào vận hành xe của công ty đều phải có bằng lái xe hợp lệ và hồ sơ lái xe sạch.",
+    "core_vocabulary": [
+      {
+        "word": "possess",
+        "type": "v.",
+        "meaning": "sở hữu"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1451",
+    "question": "The closing address ------- by the festival's founder moved much of the audience to tears.",
+    "options": {
+      "A": "deliver",
+      "B": "delivering",
+      "C": "delivered",
+      "D": "delivers"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn của 'the address which was delivered by...'. Bài phát biểu là đối tượng chịu tác động nên dùng phân từ quá khứ.",
+    "explanation_grammar": "Mệnh đề rút gọn dạng V3 (bị động)",
+    "translation": "Bài phát biểu bế mạc do người sáng lập lễ hội trình bày đã khiến phần lớn khán giả rơi nước mắt.",
+    "core_vocabulary": [
+      {
+        "word": "closing address",
+        "type": "n.",
+        "meaning": "bài phát biểu bế mạc"
+      },
+      {
+        "word": "founder",
+        "type": "n.",
+        "meaning": "người sáng lập"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1416",
+    "question": "The time estimation report ------- by the project team indicates that the critical path will take three weeks.",
+    "options": {
+      "A": "calculate",
+      "B": "calculating",
+      "C": "calculates",
+      "D": "calculated"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was calculated -> calculated).",
+    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
+    "translation": "Báo cáo ước tính thời gian được tính toán bởi nhóm dự án chỉ ra rằng đường găng sẽ mất ba tuần.",
+    "core_vocabulary": [
+      {
+        "word": "estimation",
+        "type": "n.",
+        "meaning": "sự ước tính"
+      },
+      {
+        "word": "critical path",
+        "type": "n.",
+        "meaning": "đường găng (trong quản lý dự án)"
       }
     ],
     "difficulty": "medium"
@@ -70908,39 +70019,6 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "After months of negotiations, Mr. Kenneth has reached an agreement with JM Logistics Co., ------- support is crucial for his business's economic recovery.",
-    "options": {
-      "A": "which",
-      "B": "what",
-      "C": "that",
-      "D": "whose"
-    },
-    "correct_answer": "D",
-    "explanation_reason": "'support' (sự hỗ trợ) ở đây là danh từ thuộc về công ty JM Logistics Co. Do đó cần đại từ chỉ sở hữu cho người lẫn vật ('whose support' - sự hỗ trợ của công ty đó).",
-    "explanation_grammar": "Mệnh đề quan hệ biểu thị sở hữu sau dấu phẩy: , whose + N + V.",
-    "translation": "Sau nhiều tháng đàm phán, ông Kenneth đã đạt được thỏa thuận với Công ty Logistics JM, sự quản lý hậu thuẫn của công ty đó rất quan trọng đối với sự phục hồi kinh tế của doanh nghiệp ông.",
-    "core_vocabulary": [
-      {
-        "word": "negotiation",
-        "type": "n.",
-        "meaning": "cuộc đàm phán"
-      },
-      {
-        "word": "crucial",
-        "type": "adj.",
-        "meaning": "quan trọng, cốt yếu"
-      },
-      {
-        "word": "recovery",
-        "type": "n.",
-        "meaning": "sự phục hồi"
-      }
-    ],
-    "id": "q0360",
-    "grammar_type": "MĐQH",
-    "difficulty": "medium"
-  },
-  {
     "id": "q_relative_test9_02",
     "question": "The new marketing strategy, ______ was proposed by the junior consultant, has significantly increased our online engagement.",
     "options": {
@@ -70992,228 +70070,6 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "id": "q1391",
-    "question": "The annual report ------- by the accounting department shows a 15% increase in net profit.",
-    "options": {
-      "A": "prepare",
-      "B": "preparing",
-      "C": "prepares",
-      "D": "prepared"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was prepared -> prepared).",
-    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
-    "translation": "Báo cáo thường niên được chuẩn bị bởi bộ phận kế toán cho thấy lợi nhuận ròng tăng 15%.",
-    "core_vocabulary": [
-      {
-        "word": "net profit",
-        "type": "n.",
-        "meaning": "lợi nhuận ròng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q_relative_test9_08",
-    "question": "Any employee ______ a company vehicle must possess a valid driver’s license and a clean driving record.",
-    "options": {
-      "A": "operate",
-      "B": "operates",
-      "C": "operating",
-      "D": "operated"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động (V-ing). Câu gốc: 'who operates'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
-    "translation": "Bất kỳ nhân viên nào vận hành xe của công ty đều phải có bằng lái xe hợp lệ và hồ sơ lái xe sạch.",
-    "core_vocabulary": [
-      {
-        "word": "possess",
-        "type": "v.",
-        "meaning": "sở hữu"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1451",
-    "question": "The closing address ------- by the festival's founder moved much of the audience to tears.",
-    "options": {
-      "A": "deliver",
-      "B": "delivering",
-      "C": "delivered",
-      "D": "delivers"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn của 'the address which was delivered by...'. Bài phát biểu là đối tượng chịu tác động nên dùng phân từ quá khứ.",
-    "explanation_grammar": "Mệnh đề rút gọn dạng V3 (bị động)",
-    "translation": "Bài phát biểu bế mạc do người sáng lập lễ hội trình bày đã khiến phần lớn khán giả rơi nước mắt.",
-    "core_vocabulary": [
-      {
-        "word": "closing address",
-        "type": "n.",
-        "meaning": "bài phát biểu bế mạc"
-      },
-      {
-        "word": "founder",
-        "type": "n.",
-        "meaning": "người sáng lập"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "question": "Employees _______ in joining the company's sports teams should contact Meredith Lo by May 1.",
-    "options": {
-      "A": "interests",
-      "B": "interested",
-      "C": "interest",
-      "D": "interesting"
-    },
-    "correct_answer": "B",
-    "explanation_reason": "Đây là cấu trúc MĐQH rút gọn với tính từ hoặc bị động: 'Employees (who are) interested in...'. 'Interested' mang ý nghĩa 'được/có hứng thú, quan tâm'.",
-    "explanation_grammar": "Tính từ 'interested' đi với giới từ 'in'. Hoặc coi như rút gọn MĐQH bị động (who are interested).",
-    "translation": "Những nhân viên có hứng thú tham gia đội thể thao của công ty nên liên hệ với Meredith Lo trước ngày 1 tháng 5.",
-    "core_vocabulary": [
-      {
-        "word": "interested (in)",
-        "type": "adj.",
-        "meaning": "quan tâm, hứng thú (với)"
-      }
-    ],
-    "id": "q0330",
-    "grammar_type": "MĐQH",
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1368",
-    "question": "The manager wants to know ------- might be willing to work over the weekend.",
-    "options": {
-      "A": "how",
-      "B": "who",
-      "C": "those",
-      "D": "whom"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Who' đóng vai trò chủ ngữ trong mệnh đề danh ngữ sau 'know'.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Quản lý muốn biết ai có thể sẵn lòng làm việc vào cuối tuần.",
-    "core_vocabulary": [
-      {
-        "word": "willing",
-        "type": "adj.",
-        "meaning": "sẵn lòng"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "q1416",
-    "question": "The time estimation report ------- by the project team indicates that the critical path will take three weeks.",
-    "options": {
-      "A": "calculate",
-      "B": "calculating",
-      "C": "calculates",
-      "D": "calculated"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was calculated -> calculated).",
-    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
-    "translation": "Báo cáo ước tính thời gian được tính toán bởi nhóm dự án chỉ ra rằng đường găng sẽ mất ba tuần.",
-    "core_vocabulary": [
-      {
-        "word": "estimation",
-        "type": "n.",
-        "meaning": "sự ước tính"
-      },
-      {
-        "word": "critical path",
-        "type": "n.",
-        "meaning": "đường găng (trong quản lý dự án)"
-      }
-    ],
-    "difficulty": "medium"
-  },
-  {
-    "question": "The product development team cannot say ------- the new line of products will be released.",
-    "options": {
-      "A": "what",
-      "B": "when",
-      "C": "which",
-      "D": "who"
-    },
-    "correct_answer": "B",
-    "explanation_reason": "Như câu 4, sau động từ 'say' (đóng vai trò nói ra điều gì), ta cần Mệnh đề danh ngữ làm tân ngữ. Phía sau cụm '[the new line of products] (S) + [will be released] (V-bị động)' đã hoàn chỉnh. Dựa theo nghĩa (không thể nói được KHI NÀO...), ta chọn 'when'.",
-    "explanation_grammar": "Mệnh đề danh ngữ làm tân ngữ sau 'say' bắt đầu bằng When (khi nào).",
-    "translation": "Nhóm phát triển sản phẩm không thể nói (cho biết) khi nào dòng sản phẩm mới sẽ được phát hành.",
-    "core_vocabulary": [
-      {
-        "word": "release",
-        "type": "v.",
-        "meaning": "phát hành, tung ra thị trường"
-      }
-    ],
-    "id": "q0347",
-    "grammar_type": "MĐQH",
-    "difficulty": "hard"
-  },
-  {
-    "question": "------- arrives first to the grand opening of Dimkin's Ice Cream Shop will receive a free T-shirt.",
-    "options": {
-      "A": "Who",
-      "B": "whoever",
-      "C": "What",
-      "D": "That"
-    },
-    "correct_answer": "B",
-    "explanation_reason": "Giống câu 5, chỗ trống tạo thành một mệnh đề danh ngữ đóng vai trò làm chủ ngữ tổng thể của hệ thống câu '... will receive a free T-shirt'. '[Whoever] + arrives' (Bất kể ai...). Chú ý lỗi viết thường hoa chữ 'whoever' ở đáp án B - dù viết thường vẫn là tùy chọn đúng nhất về mặt ngữ pháp và ngữ nghĩa.",
-    "explanation_grammar": "Mệnh đề danh ngữ đóng vai trò chủ ngữ: Whoever + V(số ít).",
-    "translation": "Bất cứ ai đến đầu tiên trong buổi khai trương cửa hàng kem của Dimkin sẽ nhận được một chiếc áo phông miễn phí.",
-    "core_vocabulary": [
-      {
-        "word": "grand opening",
-        "type": "n.",
-        "meaning": "buổi khai trương"
-      }
-    ],
-    "id": "q0348",
-    "grammar_type": "MĐQH",
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1438",
-    "question": "The quality team is trying to determine ------- the defect rate rose sharply during the night shift.",
-    "options": {
-      "A": "whom",
-      "B": "why",
-      "C": "whose",
-      "D": "which"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Mệnh đề danh ngữ làm tân ngữ cho 'determine' và nêu lý do, nên dùng từ để hỏi 'why'. Ba lựa chọn còn lại không hợp nghĩa.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Bộ phận chất lượng đang cố xác định vì sao tỷ lệ lỗi tăng vọt trong ca đêm.",
-    "core_vocabulary": [
-      {
-        "word": "defect rate",
-        "type": "n.",
-        "meaning": "tỷ lệ lỗi"
-      },
-      {
-        "word": "night shift",
-        "type": "n.",
-        "meaning": "ca đêm"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
     "id": "q1361",
     "question": "We will reopen after two months of renovations with a grand sale ------- on the 29th.",
     "options": {
@@ -71239,7 +70095,7 @@ export const grammarQuestions = [
         "meaning": "đợt giảm giá lớn"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1386",
@@ -71262,7 +70118,7 @@ export const grammarQuestions = [
         "meaning": "sửa chữa"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "question": "Adequate storage space is very important to companies _______ large quantities of materials.",
@@ -71295,7 +70151,7 @@ export const grammarQuestions = [
     ],
     "id": "q0329",
     "grammar_type": "MĐQH",
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "question": "Orders _______ the weight limit are subject to additional shipping fees.",
@@ -71328,7 +70184,7 @@ export const grammarQuestions = [
     ],
     "id": "q0327",
     "grammar_type": "MĐQH",
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1501",
@@ -71351,7 +70207,7 @@ export const grammarQuestions = [
         "meaning": "gửi đi/phái đi"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1466",
@@ -71379,7 +70235,35 @@ export const grammarQuestions = [
         "meaning": "khoản tiết kiệm chi phí"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1436",
+    "question": "The renovation team will begin installing the new lighting fixtures in the east wing ------- at 7:00 A.M. on Monday.",
+    "options": {
+      "A": "start",
+      "B": "started",
+      "C": "starting",
+      "D": "starter"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Starting + mốc thời gian' là cụm phân từ cố định, nghĩa là 'bắt đầu từ'. Các dạng còn lại không tạo được cụm chỉ thời gian.",
+    "explanation_grammar": "Cụm phân từ chỉ thời gian",
+    "translation": "Đội cải tạo sẽ bắt đầu lắp hệ thống đèn mới ở cánh phía đông kể từ 7 giờ sáng thứ Hai.",
+    "core_vocabulary": [
+      {
+        "word": "lighting fixture",
+        "type": "n.",
+        "meaning": "thiết bị chiếu sáng"
+      },
+      {
+        "word": "wing",
+        "type": "n.",
+        "meaning": "cánh (của toà nhà)"
+      }
+    ],
+    "difficulty": "medium"
   },
   {
     "id": "q_relative_test9_25",
@@ -71402,7 +70286,7 @@ export const grammarQuestions = [
         "meaning": "sự hao mòn tự nhiên"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1411",
@@ -71430,7 +70314,7 @@ export const grammarQuestions = [
         "meaning": "tấm pallet/tấm nâng hàng"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "q1421",
@@ -71453,62 +70337,1048 @@ export const grammarQuestions = [
         "meaning": "trình tự/chuỗi"
       }
     ],
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
-    "question": "Primo Publishing has not yet decided ----- they will introduce their new software's features.",
+    "id": "q1461",
+    "question": "The new automated sorting system will be fully operational ------- at the beginning of the next fiscal quarter.",
     "options": {
-      "A": "when",
-      "B": "who",
-      "C": "what",
-      "D": "which"
+      "A": "started",
+      "B": "starting",
+      "C": "starter",
+      "D": "start"
     },
-    "correct_answer": "A",
-    "explanation_reason": "Động từ 'decided' (quyết định) cần một tân ngữ - ở đây là một mệnh đề danh ngữ (Noun Clause) bắt đầu bằng một từ để hỏi. Câu 'they will introduce...' đã đầy đủ S+V+O. Về mặt ngữ nghĩa để bổ nghĩa về mặt thời gian 'khi nào họ sẽ giới thiệu...', dùng 'when'.",
-    "explanation_grammar": "Mệnh đề danh ngữ bắt đầu bằng (when/ where / how / why / if / whether) + S + V(đầy đủ).",
-    "translation": "Hãng xuất bản Primo vẫn chưa quyết định khi nào họ sẽ giới thiệu các tính năng phần mềm mới của mình.",
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng chủ động (starting).",
+    "explanation_grammar": "Mệnh đề quan hệ rút gọn",
+    "translation": "Hệ thống phân loại tự động mới sẽ hoạt động đầy đủ bắt đầu từ đầu quý tài chính tiếp theo.",
     "core_vocabulary": [
       {
-        "word": "introduce",
-        "type": "v.",
-        "meaning": "giới thiệu, ra mắt"
-      },
-      {
-        "word": "feature",
+        "word": "fiscal quarter",
         "type": "n.",
-        "meaning": "tính năng"
+        "meaning": "quý tài chính"
       }
     ],
-    "id": "q0344",
-    "grammar_type": "MĐQH",
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
-    "id": "q1433",
-    "question": "The finance team is still debating ------- to lease or to purchase the new delivery vans.",
+    "id": "q1484",
+    "question": "The regression chart ------- by the junior data analyst successfully highlighted the seasonal shipping trends.",
     "options": {
-      "A": "whose",
-      "B": "about",
-      "C": "that",
-      "D": "whether"
+      "A": "creates",
+      "B": "create",
+      "C": "creating",
+      "D": "created"
     },
     "correct_answer": "D",
     "grammar_type": "MĐQH",
-    "explanation_reason": "Cấu trúc 'whether + to V ... or to V' dùng để nêu sự lựa chọn giữa hai phương án. 'That' không đi được với động từ nguyên mẫu, 'about' là giới từ.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
-    "translation": "Bộ phận tài chính vẫn đang cân nhắc nên thuê hay nên mua những chiếc xe tải giao hàng mới.",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was created -> created).",
+    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
+    "translation": "Biểu đồ hồi quy được tạo bởi nhà phân tích dữ liệu cấp dưới đã làm nổi bật thành công các xu hướng vận chuyển theo mùa.",
     "core_vocabulary": [
       {
-        "word": "lease",
-        "type": "v.",
-        "meaning": "thuê (dài hạn)"
+        "word": "junior",
+        "type": "adj.",
+        "meaning": "cấp dưới/trẻ/mới"
       },
       {
-        "word": "delivery van",
+        "word": "trend",
         "type": "n.",
-        "meaning": "xe tải giao hàng"
+        "meaning": "xu hướng"
       }
     ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1426",
+    "question": "The keynote speech on data-driven supply chains ------- by our founder inspired many young analysts in the audience.",
+    "options": {
+      "A": "delivering",
+      "B": "delivers",
+      "C": "delivered",
+      "D": "deliver"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was delivered -> delivered).",
+    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
+    "translation": "Bài diễn văn chính về chuỗi cung ứng dựa trên dữ liệu được trình bày bởi người sáng lập của chúng tôi đã truyền cảm hứng cho nhiều nhà phân tích trẻ trong khán phòng.",
+    "core_vocabulary": [
+      {
+        "word": "data-driven",
+        "type": "adj.",
+        "meaning": "dựa trên dữ liệu"
+      },
+      {
+        "word": "inspire",
+        "type": "v.",
+        "meaning": "truyền cảm hứng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1471",
+    "question": "The revised work breakdown structure ------- by the steering committee will be distributed to all department heads tomorrow.",
+    "options": {
+      "A": "approving",
+      "B": "approved",
+      "C": "approves",
+      "D": "approve"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (approved).",
+    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
+    "translation": "Cấu trúc phân chia công việc đã sửa đổi được phê duyệt bởi ban chỉ đạo sẽ được gửi đến tất cả các trưởng bộ phận vào ngày mai.",
+    "core_vocabulary": [
+      {
+        "word": "steering committee",
+        "type": "n.",
+        "meaning": "ban chỉ đạo"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test10_20",
+    "question": "The proposal ______ by the research team yesterday suggests a 15% increase in the R&D budget.",
+    "options": {
+      "A": "to submit",
+      "B": "submitted",
+      "C": "submitting",
+      "D": "submits"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ bị động (V3/ed). Câu gốc: 'which was submitted'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
+    "translation": "Đề xuất được nhóm nghiên cứu nộp ngày hôm qua gợi ý mức tăng 15% trong ngân sách nghiên cứu và phát triển (R&D).",
+    "core_vocabulary": [
+      {
+        "word": "proposal",
+        "type": "n.",
+        "meaning": "đề xuất"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test13_mdqh_21",
+    "question": "Passengers ------- the 5:30 train to the capital should proceed to platform four immediately.",
+    "options": {
+      "A": "board",
+      "B": "boarded",
+      "C": "boarding",
+      "D": "to board"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng chủ động (passengers who are boarding).",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Chủ động)",
+    "translation": "Hành khách lên chuyến tàu 5:30 đi thủ đô nên di chuyển ngay đến sân ga số bốn.",
+    "core_vocabulary": [
+      {
+        "word": "proceed",
+        "type": "v.",
+        "meaning": "tiến tới, tiếp tục"
+      },
+      {
+        "word": "boarding",
+        "type": "n.",
+        "meaning": "việc lên tàu/máy bay"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1446",
+    "question": "The training curriculum ------- by the learning and development team covers both compliance and leadership skills.",
+    "options": {
+      "A": "designs",
+      "B": "designed",
+      "C": "design",
+      "D": "designing"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn của 'the curriculum which was designed by...'. Chủ ngữ chịu tác động nên dùng phân từ quá khứ 'designed'.",
+    "explanation_grammar": "Mệnh đề rút gọn dạng V3 (bị động)",
+    "translation": "Chương trình đào tạo do bộ phận học tập và phát triển thiết kế bao gồm cả kỹ năng tuân thủ lẫn kỹ năng lãnh đạo.",
+    "core_vocabulary": [
+      {
+        "word": "curriculum",
+        "type": "n.",
+        "meaning": "chương trình đào tạo"
+      },
+      {
+        "word": "leadership",
+        "type": "n.",
+        "meaning": "khả năng lãnh đạo"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test10_22",
+    "question": "The workshops ______ by the HR department aim to improve the leadership skills of middle managers.",
+    "options": {
+      "A": "organized",
+      "B": "organize",
+      "C": "to organize",
+      "D": "organizing"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ bị động. Câu gốc: 'which are organized'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
+    "translation": "Các buổi hội thảo được tổ chức bởi bộ phận nhân sự nhằm mục đích cải thiện kỹ năng lãnh đạo của các quản lý cấp trung.",
+    "core_vocabulary": [
+      {
+        "word": "middle manager",
+        "type": "n.",
+        "meaning": "quản lý cấp trung"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1441",
+    "question": "The feasibility study ------- by the external consultants concludes that the site is suitable for expansion.",
+    "options": {
+      "A": "prepares",
+      "B": "preparing",
+      "C": "prepare",
+      "D": "prepared"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Mệnh đề quan hệ rút gọn dạng bị động: 'the study which was prepared by...' rút thành 'the study prepared by...'. Dùng phân từ quá khứ.",
+    "explanation_grammar": "Mệnh đề rút gọn dạng V3 (bị động)",
+    "translation": "Bản nghiên cứu khả thi do các chuyên gia tư vấn bên ngoài thực hiện kết luận rằng địa điểm này phù hợp để mở rộng.",
+    "core_vocabulary": [
+      {
+        "word": "feasibility study",
+        "type": "n.",
+        "meaning": "nghiên cứu khả thi"
+      },
+      {
+        "word": "expansion",
+        "type": "n.",
+        "meaning": "sự mở rộng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1396",
+    "question": "The research paper ------- by Dr. Arisaka provides new insights into consumer behavior in the digital age.",
+    "options": {
+      "A": "writing",
+      "B": "write",
+      "C": "wrote",
+      "D": "written"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was written -> written).",
+    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
+    "translation": "Bài nghiên cứu được viết bởi Tiến sĩ Arisaka cung cấp những hiểu biết mới về hành vi của người tiêu dùng trong kỷ nguyên kỹ thuật số.",
+    "core_vocabulary": [
+      {
+        "word": "insight",
+        "type": "n.",
+        "meaning": "sự hiểu biết sâu sắc/cái nhìn sâu sắc"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1401",
+    "question": "The presentation ------- by the project manager yesterday was very well received by the stakeholders.",
+    "options": {
+      "A": "gave",
+      "B": "give",
+      "C": "given",
+      "D": "giving"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was given -> given).",
+    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
+    "translation": "Bài thuyết trình được trình bày bởi người quản lý dự án ngày hôm qua đã được các bên liên quan đón nhận rất nồng nhiệt.",
+    "core_vocabulary": [
+      {
+        "word": "stakeholder",
+        "type": "n.",
+        "meaning": "bên liên quan"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test13_mdqh_17",
+    "question": "The charity gala ______ by the local hospital raised over fifty thousand dollars for new pediatric equipment.",
+    "options": {
+      "A": "organizing",
+      "B": "organized",
+      "C": "organize",
+      "D": "to organize"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Gala which was organized'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
+    "translation": "Buổi dạ tiệc từ thiện được tổ chức bởi bệnh viện địa phương đã quyên góp được hơn năm mươi nghìn đô la cho các thiết bị nhi khoa mới.",
+    "core_vocabulary": [
+      {
+        "word": "pediatric",
+        "type": "adj.",
+        "meaning": "thuộc về nhi khoa"
+      },
+      {
+        "word": "charity gala",
+        "type": "n.",
+        "meaning": "dạ tiệc từ thiện"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1476",
+    "question": "The data visualization dashboard ------- by the analytics team yesterday provides a clear overview of our operational bottlenecks.",
+    "options": {
+      "A": "present",
+      "B": "presenting",
+      "C": "presents",
+      "D": "presented"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (presented).",
+    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
+    "translation": "Bảng điều khiển trực quan hóa dữ liệu được trình bày bởi nhóm phân tích hôm qua cung cấp một cái nhìn tổng quan rõ ràng về các nút thắt trong vận hành của chúng tôi.",
+    "core_vocabulary": [
+      {
+        "word": "visualization",
+        "type": "n.",
+        "meaning": "trực quan hóa"
+      },
+      {
+        "word": "bottleneck",
+        "type": "n.",
+        "meaning": "nút thắt/điểm nghẽn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test12_mdqh_14",
+    "question": "Support services ______ by our technical team are available twenty-four hours a day, seven days a week.",
+    "options": {
+      "A": "providing",
+      "B": "provided",
+      "C": "provide",
+      "D": "to provide"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Support services which are provided'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
+    "translation": "Các dịch vụ hỗ trợ được cung cấp bởi đội ngũ kỹ thuật của chúng tôi có sẵn 24 giờ một ngày, 7 ngày một tuần.",
+    "core_vocabulary": [
+      {
+        "word": "technical",
+        "type": "adj.",
+        "meaning": "thuộc về kỹ thuật"
+      },
+      {
+        "word": "available",
+        "type": "adj.",
+        "meaning": "có sẵn"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test13_mdqh_10",
+    "question": "New environmental regulations ______ by the city council will take effect starting the first of next month.",
+    "options": {
+      "A": "implementing",
+      "B": "implemented",
+      "C": "implement",
+      "D": "to implement"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Regulations which are implemented'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
+    "translation": "Các quy định môi trường mới được thực hiện bởi hội đồng thành phố sẽ có hiệu lực bắt đầu từ ngày đầu tiên của tháng tới.",
+    "core_vocabulary": [
+      {
+        "word": "regulation",
+        "type": "n.",
+        "meaning": "quy định"
+      },
+      {
+        "word": "take effect",
+        "type": "v.",
+        "meaning": "có hiệu lực"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "question": "Travelers _______ the local airport in Hopkins complain that there is an urgent need for more parking.",
+    "options": {
+      "A": "used",
+      "B": "use",
+      "C": "using",
+      "D": "will use"
+    },
+    "correct_answer": "C",
+    "explanation_reason": "Đây là dạng rút gọn mệnh đề quan hệ dạng chủ động. Mệnh đề gốc là 'Travelers who use...'. Rút gọn bằng cách bỏ 'who', biến động từ thành V-ing ('using').",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Hiện tại phân từ / MĐ chủ động): V -> V-ing.",
+    "translation": "Những du khách sử dụng sân bay địa phương ở Hopkins phàn nàn rằng đang có một nhu cầu cấp thiết về nhiều bãi đỗ xe hơn.",
+    "core_vocabulary": [
+      {
+        "word": "urgent",
+        "type": "adj.",
+        "meaning": "cấp bách, khẩn cấp"
+      },
+      {
+        "word": "parking",
+        "type": "n.",
+        "meaning": "bãi đỗ xe"
+      }
+    ],
+    "id": "q0326",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test10_25",
+    "question": "The technicians ______ the network infrastructure discovered a major security flaw in the firewall.",
+    "options": {
+      "A": "upgraded",
+      "B": "who upgrades",
+      "C": "upgrading",
+      "D": "upgrade"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động. Câu gốc: 'who are upgrading'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
+    "translation": "Các kỹ thuật viên đang nâng cấp cơ sở hạ tầng mạng đã phát hiện ra một lỗ hổng bảo mật lớn trong tường lửa.",
+    "core_vocabulary": [
+      {
+        "word": "infrastructure",
+        "type": "n.",
+        "meaning": "cơ sở hạ tầng"
+      },
+      {
+        "word": "flaw",
+        "type": "n.",
+        "meaning": "thiếu sót, lỗ hổng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test12_mdqh_23",
+    "question": "Technicians ______ the server performance noticed a slight decrease in processing speed during peak hours.",
+    "options": {
+      "A": "monitor",
+      "B": "monitoring",
+      "C": "monitored",
+      "D": "to monitor"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng chủ động (Technicians who are monitoring).",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Chủ động)",
+    "translation": "Các kỹ thuật viên đang giám sát hiệu suất máy chủ đã nhận thấy tốc độ xử lý giảm nhẹ trong giờ cao điểm.",
+    "core_vocabulary": [
+      {
+        "word": "monitor",
+        "type": "v.",
+        "meaning": "giám sát"
+      },
+      {
+        "word": "peak hour",
+        "type": "n.",
+        "meaning": "giờ cao điểm"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "question": "Of all the business plans ------- by the marketing manager, Mr. Martin's idea is the most impressive.",
+    "options": {
+      "A": "review",
+      "B": "which reviewed",
+      "C": "reviewed",
+      "D": "are reviewed"
+    },
+    "correct_answer": "C",
+    "explanation_reason": "Đây là dạng rút gọn mệnh đề quan hệ bị động (những kế hoạch kinh doanh cái mà được đánh giá bởi...). Câu đầy đủ là 'which were reviewed by...'. Bỏ đại từ và tobe, ta còn V3/ed là 'reviewed'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ dạng bị động: Loại bỏ đại từ quan hệ và động từ to be, giữ lại Past Participle (V3/ed).",
+    "translation": "Trong tất cả các kế hoạch kinh doanh được xem xét bởi người quản lý tiếp thị, ý tưởng của ông Martin là ấn tượng nhất.",
+    "core_vocabulary": [
+      {
+        "word": "business plan",
+        "type": "n.",
+        "meaning": "kế hoạch kinh doanh"
+      },
+      {
+        "word": "impressive",
+        "type": "adj.",
+        "meaning": "gây ấn tượng"
+      }
+    ],
+    "id": "q0342",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test11_mdqh_16",
+    "question": "The software developers ______ the new mobile application have promised to release a beta version by next week.",
+    "options": {
+      "A": "to create",
+      "B": "creating",
+      "C": "create",
+      "D": "created"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ mang nghĩa chủ động (who are creating -> creating).",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Chủ động)",
+    "translation": "Các nhà phát triển phần mềm đang tạo ra ứng dụng di động mới đã hứa sẽ phát hành phiên bản beta vào tuần tới.",
+    "core_vocabulary": [
+      {
+        "word": "developer",
+        "type": "n.",
+        "meaning": "nhà phát triển"
+      },
+      {
+        "word": "release",
+        "type": "v.",
+        "meaning": "phát hành"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test12_mdqh_25",
+    "question": "The survey ______ by the independent research firm reveals that 80% of customers are satisfied with the new service.",
+    "options": {
+      "A": "conducting",
+      "B": "conducted",
+      "C": "conduct",
+      "D": "to conduct"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Survey which was conducted'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
+    "translation": "Cuộc khảo sát được tiến hành bởi công ty nghiên cứu độc lập tiết lộ rằng 80% khách hàng hài lòng với dịch vụ mới.",
+    "core_vocabulary": [
+      {
+        "word": "independent",
+        "type": "adj.",
+        "meaning": "độc lập"
+      },
+      {
+        "word": "reveal",
+        "type": "v.",
+        "meaning": "tiết lộ"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test13_mdqh_24",
+    "question": "The strategic plan ______ by the board of directors yesterday focuses on long-term sustainability and growth.",
+    "options": {
+      "A": "approving",
+      "B": "approved",
+      "C": "approve",
+      "D": "to approve"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Plan which was approved'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
+    "translation": "Kế hoạch chiến lược được ban giám đốc phê duyệt ngày hôm qua tập trung vào tính bền vững và tăng trưởng dài hạn.",
+    "core_vocabulary": [
+      {
+        "word": "strategic",
+        "type": "adj.",
+        "meaning": "mang tính chiến lược"
+      },
+      {
+        "word": "sustainability",
+        "type": "n.",
+        "meaning": "tính bền vững"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test9_22",
+    "question": "The local artisans ______ their products at the weekend market often see a significant increase in sales during the holidays.",
+    "options": {
+      "A": "selling",
+      "B": "sold",
+      "C": "sell",
+      "D": "to sell"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động (V-ing). Câu gốc: 'who sell'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
+    "translation": "Các nghệ nhân địa phương bán sản phẩm của họ tại chợ cuối tuần thường thấy doanh thu tăng đáng kể trong các dịp lễ.",
+    "core_vocabulary": [
+      {
+        "word": "artisan",
+        "type": "n.",
+        "meaning": "nghệ nhân, thợ làm thủ công"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test10_19",
+    "question": "Investors ______ a high return on their capital should consider our new diversified portfolio.",
+    "options": {
+      "A": "sought",
+      "B": "who seeks",
+      "C": "seek",
+      "D": "seeking"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động (V-ing). Câu gốc: 'who seek'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
+    "translation": "Các nhà đầu tư mong muốn có lợi nhuận cao trên số vốn của mình nên cân nhắc danh mục đầu tư đa dạng mới của chúng tôi.",
+    "core_vocabulary": [
+      {
+        "word": "diversified",
+        "type": "adj.",
+        "meaning": "đa dạng hóa"
+      },
+      {
+        "word": "portfolio",
+        "type": "n.",
+        "meaning": "danh mục đầu tư"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test11_mdqh_15",
+    "question": "Only applications ______ by a comprehensive portfolio of previous design work will be considered for this position.",
+    "options": {
+      "A": "accompanied",
+      "B": "accompany",
+      "C": "to accompany",
+      "D": "accompanying"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ mang nghĩa bị động (which are accompanied by -> accompanied by).",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
+    "translation": "Chỉ những đơn ứng tuyển được kèm theo một danh mục thiết kế toàn diện về các công việc trước đây mới được xem xét cho vị trí này.",
+    "core_vocabulary": [
+      {
+        "word": "comprehensive",
+        "type": "adj.",
+        "meaning": "toàn diện"
+      },
+      {
+        "word": "portfolio",
+        "type": "n.",
+        "meaning": "hồ sơ năng lực"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_relative_test9_14",
+    "question": "The sales representatives ______ the highest targets this month will be eligible for an all-expenses-paid trip to Hawaii.",
+    "options": {
+      "A": "achieving",
+      "B": "achieved",
+      "C": "achieve",
+      "D": "to achieve"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động (V-ing). Câu gốc: 'who achieve'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
+    "translation": "Các đại diện bán hàng đạt được mục tiêu cao nhất trong tháng này sẽ đủ điều kiện cho một chuyến du lịch trọn gói đến Hawaii.",
+    "core_vocabulary": [
+      {
+        "word": "eligible",
+        "type": "adj.",
+        "meaning": "đủ tư cách, đủ điều kiện"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q_test12_mdqh_11",
+    "question": "Most of the candidates ______ a position in the marketing department have a background in social media analytics.",
+    "options": {
+      "A": "seeking",
+      "B": "sought",
+      "C": "seek",
+      "D": "to seek"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng chủ động (candidates who seek).",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Chủ động)",
+    "translation": "Hầu hết các ứng viên đang tìm kiếm một vị trí trong bộ phận tiếp thị đều có nền tảng về phân tích mạng xã hội.",
+    "core_vocabulary": [
+      {
+        "word": "candidate",
+        "type": "n.",
+        "meaning": "ứng viên"
+      },
+      {
+        "word": "analytics",
+        "type": "n.",
+        "meaning": "sự phân tích"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "question": "A thunderstorm _______ by gusty winds is expected to arrive in the northeast region by late afternoon.",
+    "options": {
+      "A": "to accompany",
+      "B": "will accompany",
+      "C": "accompanying",
+      "D": "accompanied"
+    },
+    "correct_answer": "D",
+    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động vì có dấu hiệu 'by' (bởi). Câu đầy đủ là 'A thunderstorm which is accompanied by...'. Rút gọn còn P.P (V3/ed) -> 'accompanied'.",
+    "explanation_grammar": "Rút gọn mệnh đề quan hệ bị động: N + V3/ed + by O.",
+    "translation": "Một cơn dông tống kéo theo bởi những cơn gió mạnh dự kiến ​​sẽ đến khu vực phía đông bắc vào cuối giờ chiều nay.",
+    "core_vocabulary": [
+      {
+        "word": "thunderstorm",
+        "type": "n.",
+        "meaning": "cơn dông, bão có sấm chớp"
+      },
+      {
+        "word": "accompany",
+        "type": "v.",
+        "meaning": "đi kèm, hộ tống"
+      },
+      {
+        "word": "gusty",
+        "type": "adj.",
+        "meaning": "có gió mạnh từng cơn"
+      }
+    ],
+    "id": "q0328",
+    "grammar_type": "MĐQH",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1370",
+    "question": "The book can give you tips on how to care for ------- plants you have.",
+    "options": {
+      "A": "whichever",
+      "B": "whoever",
+      "C": "where",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whichever' (bất cứ cái nào) nhấn mạnh sự lựa chọn không giới hạn.",
+    "explanation_grammar": "Đại từ quan hệ kép (whoever, whatever…)",
+    "translation": "Cuốn sách có thể cung cấp cho bạn các mẹo về cách chăm sóc bất kỳ loại cây nào bạn có.",
+    "core_vocabulary": [
+      {
+        "word": "care for",
+        "type": "v.",
+        "meaning": "chăm sóc"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1380",
+    "question": "------- is interested in the workshop should sign up at the front desk.",
+    "options": {
+      "A": "Those",
+      "B": "Whom",
+      "C": "Anyone",
+      "D": "Whoever"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Whoever' (= Anyone who) làm chủ ngữ trong câu, bao hàm cả tiền ngữ và đại từ quan hệ.",
+    "explanation_grammar": "Đại từ quan hệ kép làm chủ ngữ",
+    "translation": "Bất cứ ai quan tâm đến buổi hội thảo nên đăng ký tại quầy lễ tân.",
+    "core_vocabulary": [
+      {
+        "word": "sign up",
+        "type": "v.",
+        "meaning": "đăng ký"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "question": "------- wishing to work overtime this month is reminded to advise the supervisor before the end of the week.",
+    "options": {
+      "A": "All",
+      "B": "Those",
+      "C": "Anyone",
+      "D": "Whoever"
+    },
+    "correct_answer": "C",
+    "explanation_reason": "Động từ chính của chủ ngữ lớn ở số ít: 'is reminded'. Vậy chủ ngữ đó phải mang dạng số ít (loại All và Those). 'wishing' là dạng MĐQH rút gọn (who wishes). Vậy ta có: (Anyone + who wishes) = Anyone wishing. ('Whoever' không đi liền với MĐQH rút gọn V-ing như vậy, nó đã tự ôm nghĩa chủ ngữ động từ).",
+    "explanation_grammar": "Đại từ bất định số ít 'Anyone' ghép với tính từ phân từ (wishing) làm chủ ngữ, theo sau là động từ tobe số ít (is).",
+    "translation": "Bất cứ ai có nguyện vọng làm thêm giờ trong tháng này được nhắc nhở phải báo cho người giám sát trước cuối tuần.",
+    "core_vocabulary": [
+      {
+        "word": "overtime",
+        "type": "adv.",
+        "meaning": "làm thêm giờ"
+      },
+      {
+        "word": "advise",
+        "type": "v.",
+        "meaning": "thông báo, khuyên (ai đó)"
+      }
+    ],
+    "id": "q0353",
+    "grammar_type": "MĐQH",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q_test13_mdqh_03",
+    "question": "The marketing manager is the person from ______ we received the initial campaign designs for the summer sale.",
+    "options": {
+      "A": "who",
+      "B": "whom",
+      "C": "whose",
+      "D": "which"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Sau giới từ 'from' và thay thế cho người 'person', ta dùng 'whom'.",
+    "explanation_grammar": "Đại từ quan hệ (Sau giới từ)",
+    "translation": "Trưởng phòng tiếp thị là người mà chúng tôi đã nhận được các thiết kế chiến dịch ban đầu cho đợt giảm giá mùa hè từ người đó.",
+    "core_vocabulary": [
+      {
+        "word": "initial",
+        "type": "adj.",
+        "meaning": "ban đầu"
+      },
+      {
+        "word": "campaign",
+        "type": "n.",
+        "meaning": "chiến dịch"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q_test12_mdqh_03",
+    "question": "Mr. Aris is the senior partner to ______ the junior associates must report all findings regarding the legal audit.",
+    "options": {
+      "A": "who",
+      "B": "whom",
+      "C": "whose",
+      "D": "which"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Sau giới từ 'to' và thay thế cho danh từ chỉ người 'partner', ta phải dùng 'whom'.",
+    "explanation_grammar": "Đại từ quan hệ (Sau giới từ)",
+    "translation": "Ông Aris là đối tác cấp cao mà các cộng sự cấp dưới phải báo cáo mọi phát hiện liên quan đến kiểm toán pháp lý.",
+    "core_vocabulary": [
+      {
+        "word": "associate",
+        "type": "n.",
+        "meaning": "cộng sự"
+      },
+      {
+        "word": "audit",
+        "type": "n.",
+        "meaning": "kiểm toán"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1373",
+    "question": "The majority of Anniston's citizens consider the city a great place in ------- to work and to raise a family.",
+    "options": {
+      "A": "what",
+      "B": "whose",
+      "C": "which",
+      "D": "where"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Cấu trúc 'preposition + which'. 'In which' thay thế cho 'where' chỉ nơi chốn.",
+    "explanation_grammar": "Giới từ + đại từ quan hệ",
+    "translation": "Đa số người dân Anniston coi thành phố này là một nơi tuyệt vời để làm việc và nuôi dạy gia đình.",
+    "core_vocabulary": [
+      {
+        "word": "majority",
+        "type": "n.",
+        "meaning": "đa số"
+      },
+      {
+        "word": "citizen",
+        "type": "n.",
+        "meaning": "công dân/người dân"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1440",
+    "question": "The three finalists, all of ------- hold advanced degrees, will present their proposals next Tuesday.",
+    "options": {
+      "A": "whom",
+      "B": "who",
+      "C": "whose",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Sau giới từ 'of' bắt buộc dùng dạng tân ngữ 'whom' khi thay cho người. Cấu trúc 'all of whom' rất hay gặp trong Part 5.",
+    "explanation_grammar": "Giới từ + whom",
+    "translation": "Ba ứng viên vào vòng chung kết, tất cả đều có bằng sau đại học, sẽ trình bày đề xuất của mình vào thứ Ba tới.",
+    "core_vocabulary": [
+      {
+        "word": "finalist",
+        "type": "n.",
+        "meaning": "ứng viên vào vòng chung kết"
+      },
+      {
+        "word": "advanced degree",
+        "type": "n.",
+        "meaning": "bằng sau đại học"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q_test13_mdqh_12",
+    "question": "The sales department met its annual target early this month, ______ led to a celebratory dinner for the whole team.",
+    "options": {
+      "A": "that",
+      "B": "which",
+      "C": "who",
+      "D": "where"
+    },
+    "correct_answer": "B",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Dùng 'which' để thay thế cho cả mệnh đề phía trước (việc bộ phận bán hàng đạt mục tiêu sớm).",
+    "explanation_grammar": "Đại từ quan hệ (Thay thế cho mệnh đề)",
+    "translation": "Bộ phận bán hàng đã đạt được mục tiêu hàng năm vào đầu tháng này, điều này đã dẫn đến một bữa tối chúc mừng cho cả đội.",
+    "core_vocabulary": [
+      {
+        "word": "target",
+        "type": "n.",
+        "meaning": "mục tiêu"
+      },
+      {
+        "word": "celebratory",
+        "type": "adj.",
+        "meaning": "mang tính chúc mừng"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q_test12_mdqh_16",
+    "question": "The CEO arrived late to the press conference, ______ caused a great deal of frustration among the journalists.",
+    "options": {
+      "A": "which",
+      "B": "that",
+      "C": "who",
+      "D": "where"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Dùng 'which' để thay thế cho cả mệnh đề phía trước (việc CEO đến muộn).",
+    "explanation_grammar": "Đại từ quan hệ (Thay thế cho mệnh đề)",
+    "translation": "CEO đã đến muộn trong cuộc họp báo, điều này đã gây ra rất nhiều sự thất vọng cho các nhà báo.",
+    "core_vocabulary": [
+      {
+        "word": "frustration",
+        "type": "n.",
+        "meaning": "sự thất vọng"
+      },
+      {
+        "word": "journalist",
+        "type": "n.",
+        "meaning": "nhà báo"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q1445",
+    "question": "To honour those ------- have volunteered more than one hundred hours this year, the foundation will hold a dinner.",
+    "options": {
+      "A": "what",
+      "B": "which",
+      "C": "whom",
+      "D": "who"
+    },
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'Those' thay cho nhóm người, và chỗ trống làm chủ ngữ cho 'have volunteered', nên dùng 'who'. Cụm 'those who' rất phổ biến.",
+    "explanation_grammar": "Cấu trúc 'those who'",
+    "translation": "Để vinh danh những người đã tình nguyện hơn một trăm giờ trong năm nay, quỹ sẽ tổ chức một bữa tiệc tối.",
+    "core_vocabulary": [
+      {
+        "word": "honour",
+        "type": "v.",
+        "meaning": "vinh danh"
+      },
+      {
+        "word": "volunteer",
+        "type": "v.",
+        "meaning": "làm tình nguyện"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "question": "Employees _______ in joining the company's sports teams should contact Meredith Lo by May 1.",
+    "options": {
+      "A": "interests",
+      "B": "interested",
+      "C": "interest",
+      "D": "interesting"
+    },
+    "correct_answer": "B",
+    "explanation_reason": "Đây là cấu trúc MĐQH rút gọn với tính từ hoặc bị động: 'Employees (who are) interested in...'. 'Interested' mang ý nghĩa 'được/có hứng thú, quan tâm'.",
+    "explanation_grammar": "Tính từ 'interested' đi với giới từ 'in'. Hoặc coi như rút gọn MĐQH bị động (who are interested).",
+    "translation": "Những nhân viên có hứng thú tham gia đội thể thao của công ty nên liên hệ với Meredith Lo trước ngày 1 tháng 5.",
+    "core_vocabulary": [
+      {
+        "word": "interested (in)",
+        "type": "adj.",
+        "meaning": "quan tâm, hứng thú (với)"
+      }
+    ],
+    "id": "q0330",
+    "grammar_type": "MĐQH",
     "difficulty": "hard"
   },
   {
@@ -71540,109 +71410,292 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q1461",
-    "question": "The new automated sorting system will be fully operational ------- at the beginning of the next fiscal quarter.",
+    "id": "q_test11_mdqh_10",
+    "question": "Ms. Hughes is the legal consultant to ______ you should direct any questions regarding the new corporate contract.",
     "options": {
-      "A": "started",
-      "B": "starting",
-      "C": "starter",
-      "D": "start"
+      "A": "which",
+      "B": "who",
+      "C": "whom",
+      "D": "whose"
+    },
+    "correct_answer": "C",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Sau giới từ 'to', đại từ quan hệ chỉ người luôn phải ở dạng tân ngữ là 'whom'.",
+    "explanation_grammar": "Đại từ quan hệ (Sau giới từ)",
+    "translation": "Cô Hughes là chuyên gia tư vấn pháp lý mà bạn nên gửi đến bất kỳ câu hỏi nào liên quan đến hợp đồng mới của công ty.",
+    "core_vocabulary": [
+      {
+        "word": "consultant",
+        "type": "n.",
+        "meaning": "chuyên gia tư vấn"
+      },
+      {
+        "word": "direct",
+        "type": "v.",
+        "meaning": "gửi đến, hướng đến"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "question": "There are multiple places along the Sayulita Scenic Roadway at ------- drivers can stop and enjoy the scenery.",
+    "options": {
+      "A": "which",
+      "B": "those",
+      "C": "anyone",
+      "D": "many"
+    },
+    "correct_answer": "A",
+    "explanation_reason": "Cấu trúc giới từ + đại từ quan hệ. Danh từ phía trước là 'places' (nơi chốn, vật). 'At' sẽ đi kèm đại từ quan hệ duy nhất được phép dùng sau giới từ chỉ vật là 'which' ('at which' = 'where').",
+    "explanation_grammar": "Giới từ (in/on/at) + which tương đương với trạng từ quan hệ 'where'. (Không dùng that sau giới từ).",
+    "translation": "Có nhiều địa điểm dọc theo Tuyến đường ngắm cảnh Sayulita, tại đó người lái xe có thể dừng lại và thưởng thức phong cảnh.",
+    "core_vocabulary": [
+      {
+        "word": "multiple",
+        "type": "adj.",
+        "meaning": "nhiều, phức tạp"
+      },
+      {
+        "word": "scenic",
+        "type": "adj.",
+        "meaning": "thuộc về cảnh vật, đẹp mắt"
+      },
+      {
+        "word": "scenery",
+        "type": "n.",
+        "meaning": "phong cảnh"
+      }
+    ],
+    "id": "q0334",
+    "grammar_type": "MĐQH",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Eight sports venues, five of ------- are located in California, have been chosen to host the West Coast Soccer Tournament.",
+    "options": {
+      "A": "which",
+      "B": "those",
+      "C": "them",
+      "D": "what"
+    },
+    "correct_answer": "A",
+    "explanation_reason": "Đây là cấu trúc 'số lượng/phần + of + đại từ quan hệ'. Với danh từ chỉ vật 'sports venues', đại từ quan hệ đi cùng là 'which' ('five of which'). (Không dùng 'them' vì đây là 1 câu có mệnh đề phụ ghép nối với dấu phẩy, dùng them sẽ tách thành 2 vế rời rạc thiếu liên từ).",
+    "explanation_grammar": "Lượng từ (all/some/many/five...) + of + whom (người) / which (vật).",
+    "translation": "Tám địa điểm thể thao, năm trong số đó nằm ở California, đã được chọn để đăng cai Giải bóng đá Bờ Tây.",
+    "core_vocabulary": [
+      {
+        "word": "venue",
+        "type": "n.",
+        "meaning": "địa điểm (tổ chức thi đấu/sự kiện)"
+      },
+      {
+        "word": "host",
+        "type": "v.",
+        "meaning": "đăng cai, làm chủ nhà"
+      }
+    ],
+    "id": "q0352",
+    "grammar_type": "MĐQH",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q_test12_mdqh_12",
+    "question": "There are several key stages ______ the product must pass before it can be approved for mass production.",
+    "options": {
+      "A": "through which",
+      "B": "in that",
+      "C": "where",
+      "D": "whom"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Dùng 'through which' (qua đó) để chỉ các giai đoạn mà sản phẩm phải vượt qua.",
+    "explanation_grammar": "Giới từ + Đại từ quan hệ",
+    "translation": "Có một số giai đoạn chính mà sản phẩm phải vượt qua trước khi nó có thể được chấp thuận để sản xuất hàng loạt.",
+    "core_vocabulary": [
+      {
+        "word": "stage",
+        "type": "n.",
+        "meaning": "giai đoạn"
+      },
+      {
+        "word": "mass production",
+        "type": "n.",
+        "meaning": "sản xuất hàng loạt"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q_test11_mdqh_12",
+    "question": "The contract clearly specifies the strict conditions under ______ either party may terminate the partnership agreement.",
+    "options": {
+      "A": "which",
+      "B": "where",
+      "C": "what",
+      "D": "that"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Sau giới từ 'under', dùng đại từ quan hệ 'which' (cho vật). Không dùng 'that' sau giới từ.",
+    "explanation_grammar": "Đại từ quan hệ (Sau giới từ)",
+    "translation": "Hợp đồng quy định rõ các điều kiện nghiêm ngặt mà theo đó một trong hai bên có thể chấm dứt thỏa thuận hợp tác.",
+    "core_vocabulary": [
+      {
+        "word": "specify",
+        "type": "v.",
+        "meaning": "chỉ rõ, định rõ"
+      },
+      {
+        "word": "terminate",
+        "type": "v.",
+        "meaning": "chấm dứt"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q_relative_test9_15",
+    "question": "The historic building ______ the museum is located was originally a textile factory in the nineteenth century.",
+    "options": {
+      "A": "in which",
+      "B": "at which",
+      "C": "wherever",
+      "D": "whose"
+    },
+    "correct_answer": "A",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "'In which' bằng với 'where', dùng để chỉ nơi chốn (trong tòa nhà đó).",
+    "explanation_grammar": "Giới từ + đại từ quan hệ",
+    "translation": "Tòa nhà lịch sử nơi bảo tàng tọa lạc vốn là một nhà máy dệt vào thế kỷ mười chín.",
+    "core_vocabulary": [
+      {
+        "word": "textile",
+        "type": "n.",
+        "meaning": "dệt may"
+      }
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "q_test13_mdqh_22",
+    "question": "The internal audit, the results ______ were quite surprising, revealed several areas for improvement in accounting.",
+    "options": {
+      "A": "that",
+      "B": "of which",
+      "C": "who",
+      "D": "where"
     },
     "correct_answer": "B",
     "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng chủ động (starting).",
-    "explanation_grammar": "Mệnh đề quan hệ rút gọn",
-    "translation": "Hệ thống phân loại tự động mới sẽ hoạt động đầy đủ bắt đầu từ đầu quý tài chính tiếp theo.",
+    "explanation_reason": "Dùng 'of which' để chỉ sở hữu cho vật 'audit' (kết quả của cuộc kiểm toán).",
+    "explanation_grammar": "Đại từ quan hệ (Sở hữu cho vật)",
+    "translation": "Cuộc kiểm toán nội bộ, mà kết quả của nó khá đáng ngạc nhiên, đã tiết lộ một số lĩnh vực cần cải thiện trong kế toán.",
     "core_vocabulary": [
       {
-        "word": "fiscal quarter",
+        "word": "internal audit",
         "type": "n.",
-        "meaning": "quý tài chính"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1484",
-    "question": "The regression chart ------- by the junior data analyst successfully highlighted the seasonal shipping trends.",
-    "options": {
-      "A": "creates",
-      "B": "create",
-      "C": "creating",
-      "D": "created"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was created -> created).",
-    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
-    "translation": "Biểu đồ hồi quy được tạo bởi nhà phân tích dữ liệu cấp dưới đã làm nổi bật thành công các xu hướng vận chuyển theo mùa.",
-    "core_vocabulary": [
-      {
-        "word": "junior",
-        "type": "adj.",
-        "meaning": "cấp dưới/trẻ/mới"
+        "meaning": "kiểm toán nội bộ"
       },
       {
-        "word": "trend",
-        "type": "n.",
-        "meaning": "xu hướng"
+        "word": "reveal",
+        "type": "v.",
+        "meaning": "tiết lộ"
       }
     ],
     "difficulty": "hard"
   },
   {
-    "id": "q1442",
-    "question": "Please remind the catering manager ------- the reception will now begin an hour earlier than planned.",
+    "question": "Skytown Airlines apologized to the passengers for the delays ------- experienced.",
+    "options": {
+      "A": "they",
+      "B": "this",
+      "C": "their",
+      "D": "them"
+    },
+    "correct_answer": "A",
+    "explanation_reason": "Đây là dạng mệnh đề quan hệ đã lược bỏ đại từ quan hệ làm tân ngữ (whom/which/that). Câu đúng cần phải có dạng hoàn chỉnh: N + (which/that) + S + V(ngoại động từ). Chủ ngữ S thay cho 'passengers' ở số nhiều cần dùng đại từ 'they'. (for the delays that they experienced).",
+    "explanation_grammar": "Đại từ nhân xưng đóng vai trò chủ ngữ trong MĐQH khi đại từ nối được ẩn đi.",
+    "translation": "Hãng hàng không Skytown đã gửi lời xin lỗi đến các hành khách vì những sự chậm trễ họ đã gặp phải.",
+    "core_vocabulary": [
+      {
+        "word": "apologize",
+        "type": "v.",
+        "meaning": "xin lỗi"
+      },
+      {
+        "word": "delay",
+        "type": "n.",
+        "meaning": "sự chậm trễ"
+      },
+      {
+        "word": "experience",
+        "type": "v.",
+        "meaning": "trải quá, gặp phải"
+      }
+    ],
+    "id": "q0337",
+    "grammar_type": "MĐQH",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Morgan Inc.'s acquisition of a foreign firm will bring about a variety of drastic changes to the way the company -------.",
+    "options": {
+      "A": "operation",
+      "B": "operates",
+      "C": "to operate",
+      "D": "operated"
+    },
+    "correct_answer": "B",
+    "explanation_reason": "Cụm 'the way (that) + S + V' (cách mà S thực hiện hành động V). Chỗ trống nằm ở vị trí động từ chính của mệnh đề phụ (S là the company). Diễn tả sự thật hiện tại/tương lai bao trùm nên chia Hiện tại đơn: 'operates'.",
+    "explanation_grammar": "Mệnh đề quan hệ với the way: the way (in which/that - có thể lược bỏ) + S + V.",
+    "translation": "Việc Morgan Inc. mua lại một công ty nước ngoài sẽ mang lại hàng loạt những thay đổi quyết liệt đối với cách thức công ty đang vận hành.",
+    "core_vocabulary": [
+      {
+        "word": "acquisition",
+        "type": "n.",
+        "meaning": "sự mua lại"
+      },
+      {
+        "word": "drastic",
+        "type": "adj.",
+        "meaning": "quyết liệt, mạnh mẽ"
+      },
+      {
+        "word": "operate",
+        "type": "v.",
+        "meaning": "vận hành, hoạt động"
+      }
+    ],
+    "id": "q0358",
+    "grammar_type": "MĐQH",
+    "difficulty": "hard"
+  },
+  {
+    "question": "The sequel to last year's film Galactic Express made $400 million worldwide, ------- is more than the first movie earned.",
     "options": {
       "A": "whose",
-      "B": "that",
-      "C": "whether",
-      "D": "which"
+      "B": "which",
+      "C": "what",
+      "D": "this"
     },
     "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Cấu trúc 'remind somebody that + mệnh đề' dùng để nhắc ai đó về một thông tin đã xác định. 'Remind somebody whether' là sai.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
-    "translation": "Vui lòng nhắc quản lý bộ phận tiệc rằng buổi chiêu đãi sẽ bắt đầu sớm hơn một tiếng so với dự kiến.",
+    "explanation_reason": "Đại từ quan hệ 'which' trong mệnh đề phân cách (có dấu phẩy) có thể đứng đầu thay thế cho TÀN BỘ SỰ VIỆC nằm ở mệnh đề chính (phim phần tiếp theo kiếm được 400 triệu đô) -> Điều đó (which) thì nhiều hơn phần đầu kiếm được.",
+    "explanation_grammar": "Đại từ 'which' thay thế cho cả một mệnh đề đứng trước: ..., which + V (Điều đó thì...). Mệnh đề quan hệ không xác định.",
+    "translation": "Phần tiếp theo của bộ phim Galactic Express năm ngoái đã kiếm được 400 triệu USD trên toàn thế giới, điều này nhiều hơn số tiền mà phần phim đầu tiên kiếm được.",
     "core_vocabulary": [
       {
-        "word": "catering",
+        "word": "sequel",
         "type": "n.",
-        "meaning": "dịch vụ ăn uống, tiệc"
+        "meaning": "phần tiếp theo (của phim, sách)"
       },
       {
-        "word": "reception",
-        "type": "n.",
-        "meaning": "buổi chiêu đãi"
+        "word": "worldwide",
+        "type": "adv.",
+        "meaning": "toàn cầu, khắp thế giới"
       }
     ],
-    "difficulty": "hard"
-  },
-  {
-    "question": "The board of directors is discussing ------- they will maintain their core technology.",
-    "options": {
-      "A": "who",
-      "B": "what",
-      "C": "which",
-      "D": "how"
-    },
-    "correct_answer": "D",
-    "explanation_reason": "Động từ 'discussing' cần theo sau bởi một Mệnh đề danh ngữ. Mệnh đề phía sau 'they will maintain their core technology' đã đầy đủ S+V+O. Căn cứ vào ngữ nghĩa (bàn bạc CÁCH THỨC họ sẽ duy trì...), ta chọn 'how' (làm thế nào).",
-    "explanation_grammar": "Mệnh đề danh ngữ bắt đầu bằng từ để hỏi (how/when...).",
-    "translation": "Hội đồng quản trị đang thảo luận về việc làm thế nào họ sẽ duy trì công nghệ cốt lõi của nội bộ.",
-    "core_vocabulary": [
-      {
-        "word": "maintain",
-        "type": "v.",
-        "meaning": "duy trì"
-      },
-      {
-        "word": "core technology",
-        "type": "n.",
-        "meaning": "công nghệ cốt lõi"
-      }
-    ],
-    "id": "q0346",
+    "id": "q0351",
     "grammar_type": "MĐQH",
     "difficulty": "hard"
   },
@@ -71675,85 +71728,6 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q1426",
-    "question": "The keynote speech on data-driven supply chains ------- by our founder inspired many young analysts in the audience.",
-    "options": {
-      "A": "delivering",
-      "B": "delivers",
-      "C": "delivered",
-      "D": "deliver"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was delivered -> delivered).",
-    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
-    "translation": "Bài diễn văn chính về chuỗi cung ứng dựa trên dữ liệu được trình bày bởi người sáng lập của chúng tôi đã truyền cảm hứng cho nhiều nhà phân tích trẻ trong khán phòng.",
-    "core_vocabulary": [
-      {
-        "word": "data-driven",
-        "type": "adj.",
-        "meaning": "dựa trên dữ liệu"
-      },
-      {
-        "word": "inspire",
-        "type": "v.",
-        "meaning": "truyền cảm hứng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1471",
-    "question": "The revised work breakdown structure ------- by the steering committee will be distributed to all department heads tomorrow.",
-    "options": {
-      "A": "approving",
-      "B": "approved",
-      "C": "approves",
-      "D": "approve"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (approved).",
-    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
-    "translation": "Cấu trúc phân chia công việc đã sửa đổi được phê duyệt bởi ban chỉ đạo sẽ được gửi đến tất cả các trưởng bộ phận vào ngày mai.",
-    "core_vocabulary": [
-      {
-        "word": "steering committee",
-        "type": "n.",
-        "meaning": "ban chỉ đạo"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1482",
-    "question": "The project sponsor wants to know ------- the delay in the PERT chart will affect the final delivery date.",
-    "options": {
-      "A": "whose",
-      "B": "about",
-      "C": "whether",
-      "D": "that"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whether' dùng trong mệnh đề danh ngữ để chỉ sự nghi vấn/giả định.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
-    "translation": "Nhà tài trợ dự án muốn biết liệu sự chậm trễ trong biểu đồ PERT có ảnh hưởng đến ngày giao hàng cuối cùng hay không.",
-    "core_vocabulary": [
-      {
-        "word": "sponsor",
-        "type": "n.",
-        "meaning": "nhà tài trợ"
-      },
-      {
-        "word": "affect",
-        "type": "v.",
-        "meaning": "ảnh hưởng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
     "id": "q_test11_mdqh_02",
     "question": "Any staff members ------- in the annual charity run should register online by Friday afternoon.",
     "options": {
@@ -71777,113 +71751,6 @@ export const grammarQuestions = [
         "word": "charity",
         "type": "n.",
         "meaning": "từ thiện"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1402",
-    "question": "The manager needs to determine ------- of the two candidates is better suited for the logistics role.",
-    "options": {
-      "A": "whose",
-      "B": "which",
-      "C": "who",
-      "D": "that"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' dùng để lựa chọn trong một số lượng giới hạn các phương án.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Người quản lý cần xác định xem ai trong số hai ứng viên phù hợp hơn cho vai trò hậu cần.",
-    "core_vocabulary": [
-      {
-        "word": "suited",
-        "type": "adj.",
-        "meaning": "phù hợp"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1447",
-    "question": "Retailers want to know ------- the new packaging regulations will come into force nationwide.",
-    "options": {
-      "A": "which",
-      "B": "whose",
-      "C": "when",
-      "D": "who"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Mệnh đề danh ngữ làm tân ngữ cho 'know' và hỏi về thời điểm, nên dùng 'when'. Ba lựa chọn còn lại không hợp nghĩa.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Các nhà bán lẻ muốn biết khi nào quy định mới về bao bì sẽ có hiệu lực trên toàn quốc.",
-    "core_vocabulary": [
-      {
-        "word": "packaging",
-        "type": "n.",
-        "meaning": "bao bì"
-      },
-      {
-        "word": "come into force",
-        "type": "v.",
-        "meaning": "có hiệu lực"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "question": "----- responds to the restaurant survey will receive a $10 gift certificate to the Rangely Cafe.",
-    "options": {
-      "A": "Someone",
-      "B": "Everyone",
-      "C": "Whoever",
-      "D": "Whose"
-    },
-    "correct_answer": "C",
-    "explanation_reason": "Chỗ trống cần điền một từ đóng vai trò vừa là chủ ngữ cho động từ 'responds', vừa tạo thành cụm từ đóng vai trò chủ ngữ lớn cho cả câu (với vị ngữ chính là 'will receive...'). Ta cần dùng mệnh đề danh ngữ chủ ngữ bắt đầu với 'Whoever' (Bất cứ ai).",
-    "explanation_grammar": "Mệnh đề danh ngữ làm chủ ngữ: Whoever + V(số ít) + ...  (mang nghĩa Bất cứ ai làm gì đó).",
-    "translation": "Bất cứ ai phản hồi (làm) cuộc khảo sát về nhà hàng sẽ nhận được phiếu quà tặng trị giá 10 đô la đến Quán cà phê Rangely.",
-    "core_vocabulary": [
-      {
-        "word": "respond",
-        "type": "v.",
-        "meaning": "trả lời, phản hồi"
-      },
-      {
-        "word": "survey",
-        "type": "n.",
-        "meaning": "cuộc khảo sát"
-      },
-      {
-        "word": "gift certificate",
-        "type": "n.",
-        "meaning": "phiếu quà tặng"
-      }
-    ],
-    "id": "q0345",
-    "grammar_type": "MĐQH",
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1488",
-    "question": "The customs officer did not specify ------- the updated HS codes would be published on the VNACCS portal.",
-    "options": {
-      "A": "whom",
-      "B": "when",
-      "C": "which",
-      "D": "that"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'When' dùng trong mệnh đề danh ngữ làm từ nối chỉ thời gian.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Nhân viên hải quan đã không nêu rõ khi nào các mã HS cập nhật sẽ được công bố trên cổng thông tin VNACCS.",
-    "core_vocabulary": [
-      {
-        "word": "specify",
-        "type": "v.",
-        "meaning": "nêu rõ/chỉ định"
       }
     ],
     "difficulty": "hard"
@@ -71940,85 +71807,6 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q_relative_test10_20",
-    "question": "The proposal ______ by the research team yesterday suggests a 15% increase in the R&D budget.",
-    "options": {
-      "A": "to submit",
-      "B": "submitted",
-      "C": "submitting",
-      "D": "submits"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ bị động (V3/ed). Câu gốc: 'which was submitted'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
-    "translation": "Đề xuất được nhóm nghiên cứu nộp ngày hôm qua gợi ý mức tăng 15% trong ngân sách nghiên cứu và phát triển (R&D).",
-    "core_vocabulary": [
-      {
-        "word": "proposal",
-        "type": "n.",
-        "meaning": "đề xuất"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_test13_mdqh_21",
-    "question": "Passengers ------- the 5:30 train to the capital should proceed to platform four immediately.",
-    "options": {
-      "A": "board",
-      "B": "boarded",
-      "C": "boarding",
-      "D": "to board"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng chủ động (passengers who are boarding).",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Chủ động)",
-    "translation": "Hành khách lên chuyến tàu 5:30 đi thủ đô nên di chuyển ngay đến sân ga số bốn.",
-    "core_vocabulary": [
-      {
-        "word": "proceed",
-        "type": "v.",
-        "meaning": "tiến tới, tiếp tục"
-      },
-      {
-        "word": "boarding",
-        "type": "n.",
-        "meaning": "việc lên tàu/máy bay"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1446",
-    "question": "The training curriculum ------- by the learning and development team covers both compliance and leadership skills.",
-    "options": {
-      "A": "designs",
-      "B": "designed",
-      "C": "design",
-      "D": "designing"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn của 'the curriculum which was designed by...'. Chủ ngữ chịu tác động nên dùng phân từ quá khứ 'designed'.",
-    "explanation_grammar": "Mệnh đề rút gọn dạng V3 (bị động)",
-    "translation": "Chương trình đào tạo do bộ phận học tập và phát triển thiết kế bao gồm cả kỹ năng tuân thủ lẫn kỹ năng lãnh đạo.",
-    "core_vocabulary": [
-      {
-        "word": "curriculum",
-        "type": "n.",
-        "meaning": "chương trình đào tạo"
-      },
-      {
-        "word": "leadership",
-        "type": "n.",
-        "meaning": "khả năng lãnh đạo"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
     "id": "q_test13_mdqh_02",
     "question": "The promotional brochures ______ in the lobby provide detailed information about our new membership tiers.",
     "options": {
@@ -72042,29 +71830,6 @@ export const grammarQuestions = [
         "word": "membership tier",
         "type": "n.",
         "meaning": "hạng thành viên"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_relative_test10_22",
-    "question": "The workshops ______ by the HR department aim to improve the leadership skills of middle managers.",
-    "options": {
-      "A": "organized",
-      "B": "organize",
-      "C": "to organize",
-      "D": "organizing"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ bị động. Câu gốc: 'which are organized'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
-    "translation": "Các buổi hội thảo được tổ chức bởi bộ phận nhân sự nhằm mục đích cải thiện kỹ năng lãnh đạo của các quản lý cấp trung.",
-    "core_vocabulary": [
-      {
-        "word": "middle manager",
-        "type": "n.",
-        "meaning": "quản lý cấp trung"
       }
     ],
     "difficulty": "hard"
@@ -72121,29 +71886,29 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q1441",
-    "question": "The feasibility study ------- by the external consultants concludes that the site is suitable for expansion.",
+    "id": "q1459",
+    "question": "The project manager adjusted the PERT chart, ------- the team with a more realistic timeline for the software rollout.",
     "options": {
-      "A": "prepares",
-      "B": "preparing",
-      "C": "prepare",
-      "D": "prepared"
+      "A": "provide",
+      "B": "providing",
+      "C": "to provide",
+      "D": "provided"
     },
-    "correct_answer": "D",
+    "correct_answer": "B",
     "grammar_type": "MĐQH",
-    "explanation_reason": "Mệnh đề quan hệ rút gọn dạng bị động: 'the study which was prepared by...' rút thành 'the study prepared by...'. Dùng phân từ quá khứ.",
-    "explanation_grammar": "Mệnh đề rút gọn dạng V3 (bị động)",
-    "translation": "Bản nghiên cứu khả thi do các chuyên gia tư vấn bên ngoài thực hiện kết luận rằng địa điểm này phù hợp để mở rộng.",
+    "explanation_reason": "Dùng hiện tại phân từ (V-ing) để chỉ kết quả của hành động đứng trước.",
+    "explanation_grammar": "Mệnh đề phân từ chỉ kết quả",
+    "translation": "Quản lý dự án đã điều chỉnh biểu đồ PERT, cung cấp cho cả nhóm một mốc thời gian thực tế hơn cho việc triển khai phần mềm.",
     "core_vocabulary": [
       {
-        "word": "feasibility study",
-        "type": "n.",
-        "meaning": "nghiên cứu khả thi"
+        "word": "adjust",
+        "type": "v.",
+        "meaning": "điều chỉnh"
       },
       {
-        "word": "expansion",
+        "word": "rollout",
         "type": "n.",
-        "meaning": "sự mở rộng"
+        "meaning": "sự triển khai/ra mắt"
       }
     ],
     "difficulty": "hard"
@@ -72169,475 +71934,6 @@ export const grammarQuestions = [
         "meaning": "hàng năm"
       }
     ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1396",
-    "question": "The research paper ------- by Dr. Arisaka provides new insights into consumer behavior in the digital age.",
-    "options": {
-      "A": "writing",
-      "B": "write",
-      "C": "wrote",
-      "D": "written"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was written -> written).",
-    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
-    "translation": "Bài nghiên cứu được viết bởi Tiến sĩ Arisaka cung cấp những hiểu biết mới về hành vi của người tiêu dùng trong kỷ nguyên kỹ thuật số.",
-    "core_vocabulary": [
-      {
-        "word": "insight",
-        "type": "n.",
-        "meaning": "sự hiểu biết sâu sắc/cái nhìn sâu sắc"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1452",
-    "question": "The committee must decide ------- of the two proposed venues better suits a three-day conference.",
-    "options": {
-      "A": "which",
-      "B": "who",
-      "C": "whose",
-      "D": "that"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Khi chọn giữa một số lựa chọn đã xác định, ta dùng 'which of + danh từ'. 'Who' dùng cho người, 'that' không đứng trước 'of'.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'which of'",
-    "translation": "Uỷ ban phải quyết định địa điểm nào trong hai địa điểm được đề xuất phù hợp hơn cho một hội nghị ba ngày.",
-    "core_vocabulary": [
-      {
-        "word": "venue",
-        "type": "n.",
-        "meaning": "địa điểm tổ chức"
-      },
-      {
-        "word": "suit",
-        "type": "v.",
-        "meaning": "phù hợp với"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1401",
-    "question": "The presentation ------- by the project manager yesterday was very well received by the stakeholders.",
-    "options": {
-      "A": "gave",
-      "B": "give",
-      "C": "given",
-      "D": "giving"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (which was given -> given).",
-    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
-    "translation": "Bài thuyết trình được trình bày bởi người quản lý dự án ngày hôm qua đã được các bên liên quan đón nhận rất nồng nhiệt.",
-    "core_vocabulary": [
-      {
-        "word": "stakeholder",
-        "type": "n.",
-        "meaning": "bên liên quan"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1392",
-    "question": "Please inform the human resources department ------- you will be able to attend the mandatory safety training.",
-    "options": {
-      "A": "whether",
-      "B": "that",
-      "C": "whose",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whether' dùng để hỏi xem liệu việc đó có xảy ra hay không.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
-    "translation": "Vui lòng thông báo cho bộ phận nhân sự liệu bạn có thể tham gia buổi đào tạo an toàn bắt buộc hay không.",
-    "core_vocabulary": [
-      {
-        "word": "mandatory",
-        "type": "adj.",
-        "meaning": "bắt buộc"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1422",
-    "question": "The clients want to clarify ------- the new HS codes for imported electronics will take effect in the local market.",
-    "options": {
-      "A": "when",
-      "B": "who",
-      "C": "which",
-      "D": "that"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'When' dùng trong mệnh đề danh ngữ làm từ nối chỉ thời gian.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Các khách hàng muốn làm rõ khi nào mã HS mới cho đồ điện tử nhập khẩu sẽ có hiệu lực tại thị trường địa phương.",
-    "core_vocabulary": [
-      {
-        "word": "HS code",
-        "type": "n.",
-        "meaning": "mã HS (mã phân loại hàng hóa)"
-      },
-      {
-        "word": "take effect",
-        "type": "v.",
-        "meaning": "có hiệu lực"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1467",
-    "question": "Please ask the warehouse supervisor ------- there is enough space to store the incoming shipment of fresh produce.",
-    "options": {
-      "A": "whether",
-      "B": "that",
-      "C": "whose",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whether' dùng để hỏi xem liệu việc đó có hay không.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
-    "translation": "Vui lòng hỏi giám sát kho xem liệu có đủ chỗ để lưu trữ lô hàng nông sản tươi mới sắp về hay không.",
-    "core_vocabulary": [
-      {
-        "word": "fresh produce",
-        "type": "n.",
-        "meaning": "nông sản tươi"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_test13_mdqh_17",
-    "question": "The charity gala ______ by the local hospital raised over fifty thousand dollars for new pediatric equipment.",
-    "options": {
-      "A": "organizing",
-      "B": "organized",
-      "C": "organize",
-      "D": "to organize"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Gala which was organized'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
-    "translation": "Buổi dạ tiệc từ thiện được tổ chức bởi bệnh viện địa phương đã quyên góp được hơn năm mươi nghìn đô la cho các thiết bị nhi khoa mới.",
-    "core_vocabulary": [
-      {
-        "word": "pediatric",
-        "type": "adj.",
-        "meaning": "thuộc về nhi khoa"
-      },
-      {
-        "word": "charity gala",
-        "type": "n.",
-        "meaning": "dạ tiệc từ thiện"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1502",
-    "question": "The board needs to decide ------- of the two marketing strategies aligns better with our core corporate values.",
-    "options": {
-      "A": "which",
-      "B": "whose",
-      "C": "who",
-      "D": "that"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' dùng để lựa chọn trong một số lượng giới hạn các phương án.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Hội đồng quản trị cần quyết định chiến lược tiếp thị nào trong hai chiến lược phù hợp hơn với các giá trị cốt lõi của công ty chúng ta.",
-    "core_vocabulary": [
-      {
-        "word": "align",
-        "type": "v.",
-        "meaning": "phù hợp/căn chỉnh"
-      },
-      {
-        "word": "corporate values",
-        "type": "n.",
-        "meaning": "các giá trị doanh nghiệp"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1427",
-    "question": "The manager must decide ------- of the two pallet types is best suited for securing the fragile electronic components.",
-    "options": {
-      "A": "who",
-      "B": "whose",
-      "C": "that",
-      "D": "which"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' dùng để lựa chọn trong một số lượng giới hạn các phương án.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Người quản lý phải quyết định loại pallet nào trong hai loại là phù hợp nhất để cố định các linh kiện điện tử dễ vỡ.",
-    "core_vocabulary": [
-      {
-        "word": "fragile",
-        "type": "adj.",
-        "meaning": "dễ vỡ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1472",
-    "question": "The client called this morning to inquire ------- the 500 units of computer mainboards would be delivered to their facility.",
-    "options": {
-      "A": "when",
-      "B": "which",
-      "C": "that",
-      "D": "who"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'When' dùng trong mệnh đề danh ngữ làm từ nối chỉ thời gian.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Khách hàng đã gọi sáng nay để hỏi khi nào 500 đơn vị bo mạch chủ máy tính sẽ được giao đến cơ sở của họ.",
-    "core_vocabulary": [
-      {
-        "word": "inquire",
-        "type": "v.",
-        "meaning": "hỏi/truy vấn"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1417",
-    "question": "Please let the procurement department know ------- the fresh apple shipment from the US requires refrigerated storage.",
-    "options": {
-      "A": "whose",
-      "B": "which",
-      "C": "whether",
-      "D": "that"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ đóng vai trò tân ngữ để truyền đạt một thông tin/sự thật.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
-    "translation": "Vui lòng cho bộ phận thu mua biết rằng lô hàng táo tươi từ Mỹ yêu cầu kho lạnh.",
-    "core_vocabulary": [
-      {
-        "word": "procurement",
-        "type": "n.",
-        "meaning": "sự thu mua/mua sắm"
-      },
-      {
-        "word": "refrigerated storage",
-        "type": "n.",
-        "meaning": "kho lạnh/bảo quản lạnh"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1397",
-    "question": "The client wanted to know ------- the shipment of electronic components would arrive at the warehouse.",
-    "options": {
-      "A": "when",
-      "B": "who",
-      "C": "that",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'When' đóng vai trò là từ nối chỉ thời gian trong mệnh đề danh ngữ.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Khách hàng muốn biết khi nào lô hàng linh kiện điện tử sẽ đến kho.",
-    "core_vocabulary": [
-      {
-        "word": "component",
-        "type": "n.",
-        "meaning": "thành phần/linh kiện"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1413",
-    "question": "The data analytics team is trying to figure out ------- the error rates spiked during the Newton interpolation process.",
-    "options": {
-      "A": "that",
-      "B": "why",
-      "C": "which",
-      "D": "whom"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Why' dùng trong mệnh đề danh ngữ để giải thích lý do/nguyên nhân.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Nhóm phân tích dữ liệu đang cố gắng tìm ra lý do tại sao tỷ lệ lỗi lại tăng vọt trong quá trình nội suy Newton.",
-    "core_vocabulary": [
-      {
-        "word": "spike",
-        "type": "v./n.",
-        "meaning": "tăng vọt"
-      },
-      {
-        "word": "interpolation",
-        "type": "n.",
-        "meaning": "sự nội suy"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1383",
-    "question": "The board of directors will decide ------- the proposed merger with Zenith Corp is financially viable.",
-    "options": {
-      "A": "whose",
-      "B": "whether",
-      "C": "about",
-      "D": "that"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whether' dùng trong mệnh đề danh ngữ để chỉ sự lựa chọn/nghi vấn (có hay không).",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
-    "translation": "Hội đồng quản trị sẽ quyết định xem liệu việc sáp nhập được đề xuất với Zenith Corp có khả thi về mặt tài chính hay không.",
-    "core_vocabulary": [
-      {
-        "word": "merger",
-        "type": "n.",
-        "meaning": "sự sáp nhập"
-      },
-      {
-        "word": "viable",
-        "type": "adj.",
-        "meaning": "khả thi"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1476",
-    "question": "The data visualization dashboard ------- by the analytics team yesterday provides a clear overview of our operational bottlenecks.",
-    "options": {
-      "A": "present",
-      "B": "presenting",
-      "C": "presents",
-      "D": "presented"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động (presented).",
-    "explanation_grammar": "Mệnh đề quan hệ rút gọn (bị động)",
-    "translation": "Bảng điều khiển trực quan hóa dữ liệu được trình bày bởi nhóm phân tích hôm qua cung cấp một cái nhìn tổng quan rõ ràng về các nút thắt trong vận hành của chúng tôi.",
-    "core_vocabulary": [
-      {
-        "word": "visualization",
-        "type": "n.",
-        "meaning": "trực quan hóa"
-      },
-      {
-        "word": "bottleneck",
-        "type": "n.",
-        "meaning": "nút thắt/điểm nghẽn"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_test12_mdqh_14",
-    "question": "Support services ______ by our technical team are available twenty-four hours a day, seven days a week.",
-    "options": {
-      "A": "providing",
-      "B": "provided",
-      "C": "provide",
-      "D": "to provide"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Support services which are provided'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
-    "translation": "Các dịch vụ hỗ trợ được cung cấp bởi đội ngũ kỹ thuật của chúng tôi có sẵn 24 giờ một ngày, 7 ngày một tuần.",
-    "core_vocabulary": [
-      {
-        "word": "technical",
-        "type": "adj.",
-        "meaning": "thuộc về kỹ thuật"
-      },
-      {
-        "word": "available",
-        "type": "adj.",
-        "meaning": "có sẵn"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_test13_mdqh_10",
-    "question": "New environmental regulations ______ by the city council will take effect starting the first of next month.",
-    "options": {
-      "A": "implementing",
-      "B": "implemented",
-      "C": "implement",
-      "D": "to implement"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Regulations which are implemented'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
-    "translation": "Các quy định môi trường mới được thực hiện bởi hội đồng thành phố sẽ có hiệu lực bắt đầu từ ngày đầu tiên của tháng tới.",
-    "core_vocabulary": [
-      {
-        "word": "regulation",
-        "type": "n.",
-        "meaning": "quy định"
-      },
-      {
-        "word": "take effect",
-        "type": "v.",
-        "meaning": "có hiệu lực"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "question": "Travelers _______ the local airport in Hopkins complain that there is an urgent need for more parking.",
-    "options": {
-      "A": "used",
-      "B": "use",
-      "C": "using",
-      "D": "will use"
-    },
-    "correct_answer": "C",
-    "explanation_reason": "Đây là dạng rút gọn mệnh đề quan hệ dạng chủ động. Mệnh đề gốc là 'Travelers who use...'. Rút gọn bằng cách bỏ 'who', biến động từ thành V-ing ('using').",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Hiện tại phân từ / MĐ chủ động): V -> V-ing.",
-    "translation": "Những du khách sử dụng sân bay địa phương ở Hopkins phàn nàn rằng đang có một nhu cầu cấp thiết về nhiều bãi đỗ xe hơn.",
-    "core_vocabulary": [
-      {
-        "word": "urgent",
-        "type": "adj.",
-        "meaning": "cấp bách, khẩn cấp"
-      },
-      {
-        "word": "parking",
-        "type": "n.",
-        "meaning": "bãi đỗ xe"
-      }
-    ],
-    "id": "q0326",
-    "grammar_type": "MĐQH",
     "difficulty": "hard"
   },
   {
@@ -72725,34 +72021,6 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q_relative_test10_25",
-    "question": "The technicians ______ the network infrastructure discovered a major security flaw in the firewall.",
-    "options": {
-      "A": "upgraded",
-      "B": "who upgrades",
-      "C": "upgrading",
-      "D": "upgrade"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động. Câu gốc: 'who are upgrading'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
-    "translation": "Các kỹ thuật viên đang nâng cấp cơ sở hạ tầng mạng đã phát hiện ra một lỗ hổng bảo mật lớn trong tường lửa.",
-    "core_vocabulary": [
-      {
-        "word": "infrastructure",
-        "type": "n.",
-        "meaning": "cơ sở hạ tầng"
-      },
-      {
-        "word": "flaw",
-        "type": "n.",
-        "meaning": "thiếu sót, lỗ hổng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
     "id": "q_test13_mdqh_05",
     "question": "Small businesses ______ for financial assistance should contact the local administration for more information.",
     "options": {
@@ -72809,113 +72077,29 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "question": "------- wishing to work overtime this month is reminded to advise the supervisor before the end of the week.",
+    "id": "q1384",
+    "question": "After ten years of service, Ms. Lin decided to resign, ------- the department with a significant leadership gap.",
     "options": {
-      "A": "All",
-      "B": "Those",
-      "C": "Anyone",
-      "D": "Whoever"
+      "A": "to be left",
+      "B": "left",
+      "C": "leave",
+      "D": "leaving"
     },
-    "correct_answer": "C",
-    "explanation_reason": "Động từ chính của chủ ngữ lớn ở số ít: 'is reminded'. Vậy chủ ngữ đó phải mang dạng số ít (loại All và Those). 'wishing' là dạng MĐQH rút gọn (who wishes). Vậy ta có: (Anyone + who wishes) = Anyone wishing. ('Whoever' không đi liền với MĐQH rút gọn V-ing như vậy, nó đã tự ôm nghĩa chủ ngữ động từ).",
-    "explanation_grammar": "Đại từ bất định số ít 'Anyone' ghép với tính từ phân từ (wishing) làm chủ ngữ, theo sau là động từ tobe số ít (is).",
-    "translation": "Bất cứ ai có nguyện vọng làm thêm giờ trong tháng này được nhắc nhở phải báo cho người giám sát trước cuối tuần.",
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Dùng hiện tại phân từ (V-ing) để chỉ kết quả của hành động đứng trước.",
+    "explanation_grammar": "Mệnh đề phân từ chỉ kết quả",
+    "translation": "Sau mười năm làm việc, bà Lin đã quyết định từ chức, để lại một khoảng trống lãnh đạo đáng kể cho bộ phận.",
     "core_vocabulary": [
       {
-        "word": "overtime",
-        "type": "adv.",
-        "meaning": "làm thêm giờ"
-      },
-      {
-        "word": "advise",
+        "word": "resign",
         "type": "v.",
-        "meaning": "thông báo, khuyên (ai đó)"
-      }
-    ],
-    "id": "q0353",
-    "grammar_type": "MĐQH",
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_test12_mdqh_23",
-    "question": "Technicians ______ the server performance noticed a slight decrease in processing speed during peak hours.",
-    "options": {
-      "A": "monitor",
-      "B": "monitoring",
-      "C": "monitored",
-      "D": "to monitor"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng chủ động (Technicians who are monitoring).",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Chủ động)",
-    "translation": "Các kỹ thuật viên đang giám sát hiệu suất máy chủ đã nhận thấy tốc độ xử lý giảm nhẹ trong giờ cao điểm.",
-    "core_vocabulary": [
-      {
-        "word": "monitor",
-        "type": "v.",
-        "meaning": "giám sát"
+        "meaning": "từ chức"
       },
       {
-        "word": "peak hour",
+        "word": "leadership gap",
         "type": "n.",
-        "meaning": "giờ cao điểm"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "question": "Of all the business plans ------- by the marketing manager, Mr. Martin's idea is the most impressive.",
-    "options": {
-      "A": "review",
-      "B": "which reviewed",
-      "C": "reviewed",
-      "D": "are reviewed"
-    },
-    "correct_answer": "C",
-    "explanation_reason": "Đây là dạng rút gọn mệnh đề quan hệ bị động (những kế hoạch kinh doanh cái mà được đánh giá bởi...). Câu đầy đủ là 'which were reviewed by...'. Bỏ đại từ và tobe, ta còn V3/ed là 'reviewed'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ dạng bị động: Loại bỏ đại từ quan hệ và động từ to be, giữ lại Past Participle (V3/ed).",
-    "translation": "Trong tất cả các kế hoạch kinh doanh được xem xét bởi người quản lý tiếp thị, ý tưởng của ông Martin là ấn tượng nhất.",
-    "core_vocabulary": [
-      {
-        "word": "business plan",
-        "type": "n.",
-        "meaning": "kế hoạch kinh doanh"
-      },
-      {
-        "word": "impressive",
-        "type": "adj.",
-        "meaning": "gây ấn tượng"
-      }
-    ],
-    "id": "q0342",
-    "grammar_type": "MĐQH",
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_test11_mdqh_16",
-    "question": "The software developers ______ the new mobile application have promised to release a beta version by next week.",
-    "options": {
-      "A": "to create",
-      "B": "creating",
-      "C": "create",
-      "D": "created"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ mang nghĩa chủ động (who are creating -> creating).",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Chủ động)",
-    "translation": "Các nhà phát triển phần mềm đang tạo ra ứng dụng di động mới đã hứa sẽ phát hành phiên bản beta vào tuần tới.",
-    "core_vocabulary": [
-      {
-        "word": "developer",
-        "type": "n.",
-        "meaning": "nhà phát triển"
-      },
-      {
-        "word": "release",
-        "type": "v.",
-        "meaning": "phát hành"
+        "meaning": "khoảng trống lãnh đạo"
       }
     ],
     "difficulty": "hard"
@@ -72977,238 +72161,29 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q1388",
-    "question": "The legal team is still investigating ------- the data breach occurred despite the new security protocols.",
+    "id": "q1496",
+    "question": "------- the Newton interpolation formula, the software quickly predicted the missing data points in the sequence.",
     "options": {
-      "A": "which",
-      "B": "whom",
-      "C": "how",
-      "D": "that"
+      "A": "Uses",
+      "B": "Using",
+      "C": "Use",
+      "D": "Used"
     },
-    "correct_answer": "C",
+    "correct_answer": "B",
     "grammar_type": "MĐQH",
-    "explanation_reason": "'How' dùng trong mệnh đề danh ngữ để chỉ cách thức một sự việc xảy ra.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Nhóm pháp lý vẫn đang điều tra cách thức vụ rò rỉ dữ liệu xảy ra bất chấp các giao thức bảo mật mới.",
+    "explanation_reason": "Dùng hiện tại phân từ (V-ing) để chỉ cách thức/phương tiện thực hiện hành động chính.",
+    "explanation_grammar": "Mệnh đề phân từ",
+    "translation": "Bằng cách sử dụng công thức nội suy Newton, phần mềm đã nhanh chóng dự đoán các điểm dữ liệu còn thiếu trong chuỗi.",
     "core_vocabulary": [
       {
-        "word": "breach",
+        "word": "formula",
         "type": "n.",
-        "meaning": "sự vi phạm/rò rỉ"
+        "meaning": "công thức"
       },
       {
-        "word": "protocol",
+        "word": "sequence",
         "type": "n.",
-        "meaning": "giao thức"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1408",
-    "question": "Management needs to evaluate ------- the new VNACCS/VCIS integration will improve overall clearance productivity.",
-    "options": {
-      "A": "whose",
-      "B": "about",
-      "C": "whether",
-      "D": "that"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whether' dùng trong mệnh đề danh ngữ để chỉ sự lựa chọn/nghi vấn (có hay không).",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
-    "translation": "Ban quản lý cần đánh giá xem liệu việc tích hợp VNACCS/VCIS mới có cải thiện năng suất thông quan tổng thể hay không.",
-    "core_vocabulary": [
-      {
-        "word": "clearance",
-        "type": "n.",
-        "meaning": "thông quan"
-      },
-      {
-        "word": "productivity",
-        "type": "n.",
-        "meaning": "năng suất"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1497",
-    "question": "The shipping coordinator verified ------- the 1,258 units of computer hardware were securely loaded onto the vessel.",
-    "options": {
-      "A": "whom",
-      "B": "what",
-      "C": "whose",
-      "D": "that"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
-    "translation": "Điều phối viên vận chuyển đã xác nhận rằng 1.258 đơn vị phần cứng máy tính đã được xếp lên tàu một cách an toàn.",
-    "core_vocabulary": [
-      {
-        "word": "vessel",
-        "type": "n.",
-        "meaning": "tàu/thuyền (lớn)"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1366",
-    "question": "The online questionnaire allows prospective car buyers to determine ------- vehicle might suit them best.",
-    "options": {
-      "A": "their",
-      "B": "that",
-      "C": "another",
-      "D": "which"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' được dùng để lựa chọn trong một số lượng hạn chế các phương án.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Bảng câu hỏi trực tuyến cho phép những người mua xe tiềm năng xác định chiếc xe nào có thể phù hợp với họ nhất.",
-    "core_vocabulary": [
-      {
-        "word": "questionnaire",
-        "type": "n.",
-        "meaning": "bảng câu hỏi"
-      },
-      {
-        "word": "prospective",
-        "type": "adj.",
-        "meaning": "tiềm năng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1424",
-    "question": "Before finalizing the PERT chart, we need to ensure ------- all task dependencies have been accurately mapped out.",
-    "options": {
-      "A": "whether",
-      "B": "whose",
-      "C": "that",
-      "D": "which"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ đóng vai trò tân ngữ.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
-    "translation": "Trước khi hoàn thiện biểu đồ PERT, chúng ta cần đảm bảo rằng tất cả các phụ thuộc công việc đã được vạch ra một cách chính xác.",
-    "core_vocabulary": [
-      {
-        "word": "dependency",
-        "type": "n.",
-        "meaning": "sự phụ thuộc"
-      },
-      {
-        "word": "mapped out",
-        "type": "adj.",
-        "meaning": "được vạch ra/lên kế hoạch"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1399",
-    "question": "Before launching the product, we must verify ------- all safety regulations have been strictly followed.",
-    "options": {
-      "A": "that",
-      "B": "which",
-      "C": "whose",
-      "D": "whether"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ đóng vai trò tân ngữ.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
-    "translation": "Trước khi tung ra sản phẩm, chúng ta phải xác nhận rằng tất cả các quy định an toàn đã được tuân thủ nghiêm ngặt.",
-    "core_vocabulary": [
-      {
-        "word": "strictly",
-        "type": "adv.",
-        "meaning": "một cách nghiêm ngặt"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1457",
-    "question": "The customs broker needs to verify ------- the imported electronics comply with the updated VNACCS regulations.",
-    "options": {
-      "A": "that",
-      "B": "whose",
-      "C": "whether",
-      "D": "about"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whether' dùng để hỏi xem liệu việc đó có xảy ra/không (có tuân thủ hay không).",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
-    "translation": "Nhân viên môi giới hải quan cần xác minh xem liệu các thiết bị điện tử nhập khẩu có tuân thủ các quy định VNACCS mới nhất hay không.",
-    "core_vocabulary": [
-      {
-        "word": "customs broker",
-        "type": "n.",
-        "meaning": "nhân viên môi giới hải quan"
-      },
-      {
-        "word": "comply with",
-        "type": "v.",
-        "meaning": "tuân thủ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1477",
-    "question": "The operations manager needs to determine ------- of the three proposed shipping routes offers the most cost-effective solution.",
-    "options": {
-      "A": "whose",
-      "B": "that",
-      "C": "which",
-      "D": "who"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Which' dùng để lựa chọn trong một số lượng giới hạn các phương án.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Giám đốc vận hành cần xác định tuyến đường vận chuyển nào trong ba tuyến được đề xuất mang lại giải pháp tiết kiệm chi phí nhất.",
-    "core_vocabulary": [
-      {
-        "word": "cost-effective",
-        "type": "adj.",
-        "meaning": "tiết kiệm chi phí/hiệu quả về chi phí"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1492",
-    "question": "The engineering team is trying to determine ------- the bisection method failed to converge in the latest simulation.",
-    "options": {
-      "A": "whom",
-      "B": "which",
-      "C": "why",
-      "D": "that"
-    },
-    "correct_answer": "C",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Why' dùng trong mệnh đề danh ngữ để giải thích lý do.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Nhóm kỹ thuật đang cố gắng xác định lý do tại sao phương pháp chia đôi không hội tụ được trong mô phỏng mới nhất.",
-    "core_vocabulary": [
-      {
-        "word": "converge",
-        "type": "v.",
-        "meaning": "hội tụ"
-      },
-      {
-        "word": "simulation",
-        "type": "n.",
-        "meaning": "sự mô phỏng"
+        "meaning": "chuỗi/trình tự"
       }
     ],
     "difficulty": "hard"
@@ -73237,34 +72212,6 @@ export const grammarQuestions = [
         "word": "initial",
         "type": "v.",
         "meaning": "ký nháy"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_test12_mdqh_25",
-    "question": "The survey ______ by the independent research firm reveals that 80% of customers are satisfied with the new service.",
-    "options": {
-      "A": "conducting",
-      "B": "conducted",
-      "C": "conduct",
-      "D": "to conduct"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Survey which was conducted'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
-    "translation": "Cuộc khảo sát được tiến hành bởi công ty nghiên cứu độc lập tiết lộ rằng 80% khách hàng hài lòng với dịch vụ mới.",
-    "core_vocabulary": [
-      {
-        "word": "independent",
-        "type": "adj.",
-        "meaning": "độc lập"
-      },
-      {
-        "word": "reveal",
-        "type": "v.",
-        "meaning": "tiết lộ"
       }
     ],
     "difficulty": "hard"
@@ -73321,34 +72268,6 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q_test13_mdqh_24",
-    "question": "The strategic plan ______ by the board of directors yesterday focuses on long-term sustainability and growth.",
-    "options": {
-      "A": "approving",
-      "B": "approved",
-      "C": "approve",
-      "D": "to approve"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng bị động. 'Plan which was approved'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
-    "translation": "Kế hoạch chiến lược được ban giám đốc phê duyệt ngày hôm qua tập trung vào tính bền vững và tăng trưởng dài hạn.",
-    "core_vocabulary": [
-      {
-        "word": "strategic",
-        "type": "adj.",
-        "meaning": "mang tính chiến lược"
-      },
-      {
-        "word": "sustainability",
-        "type": "n.",
-        "meaning": "tính bền vững"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
     "id": "q_relative_test9_18",
     "question": "Any suggestions ______ during the brainstorming session will be carefully considered by the management team.",
     "options": {
@@ -73367,57 +72286,6 @@ export const grammarQuestions = [
         "word": "brainstorming",
         "type": "n.",
         "meaning": "động não, tìm ý tưởng sáng tạo"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_relative_test9_22",
-    "question": "The local artisans ______ their products at the weekend market often see a significant increase in sales during the holidays.",
-    "options": {
-      "A": "selling",
-      "B": "sold",
-      "C": "sell",
-      "D": "to sell"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động (V-ing). Câu gốc: 'who sell'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
-    "translation": "Các nghệ nhân địa phương bán sản phẩm của họ tại chợ cuối tuần thường thấy doanh thu tăng đáng kể trong các dịp lễ.",
-    "core_vocabulary": [
-      {
-        "word": "artisan",
-        "type": "n.",
-        "meaning": "nghệ nhân, thợ làm thủ công"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_relative_test10_19",
-    "question": "Investors ______ a high return on their capital should consider our new diversified portfolio.",
-    "options": {
-      "A": "sought",
-      "B": "who seeks",
-      "C": "seek",
-      "D": "seeking"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động (V-ing). Câu gốc: 'who seek'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
-    "translation": "Các nhà đầu tư mong muốn có lợi nhuận cao trên số vốn của mình nên cân nhắc danh mục đầu tư đa dạng mới của chúng tôi.",
-    "core_vocabulary": [
-      {
-        "word": "diversified",
-        "type": "adj.",
-        "meaning": "đa dạng hóa"
-      },
-      {
-        "word": "portfolio",
-        "type": "n.",
-        "meaning": "danh mục đầu tư"
       }
     ],
     "difficulty": "hard"
@@ -73446,34 +72314,6 @@ export const grammarQuestions = [
         "word": "attract",
         "type": "v.",
         "meaning": "thu hút"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_test11_mdqh_15",
-    "question": "Only applications ______ by a comprehensive portfolio of previous design work will be considered for this position.",
-    "options": {
-      "A": "accompanied",
-      "B": "accompany",
-      "C": "to accompany",
-      "D": "accompanying"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ mang nghĩa bị động (which are accompanied by -> accompanied by).",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Bị động)",
-    "translation": "Chỉ những đơn ứng tuyển được kèm theo một danh mục thiết kế toàn diện về các công việc trước đây mới được xem xét cho vị trí này.",
-    "core_vocabulary": [
-      {
-        "word": "comprehensive",
-        "type": "adj.",
-        "meaning": "toàn diện"
-      },
-      {
-        "word": "portfolio",
-        "type": "n.",
-        "meaning": "hồ sơ năng lực"
       }
     ],
     "difficulty": "hard"
@@ -73558,141 +72398,6 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "id": "q_relative_test9_14",
-    "question": "The sales representatives ______ the highest targets this month will be eligible for an all-expenses-paid trip to Hawaii.",
-    "options": {
-      "A": "achieving",
-      "B": "achieved",
-      "C": "achieve",
-      "D": "to achieve"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ chủ động (V-ing). Câu gốc: 'who achieve'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ",
-    "translation": "Các đại diện bán hàng đạt được mục tiêu cao nhất trong tháng này sẽ đủ điều kiện cho một chuyến du lịch trọn gói đến Hawaii.",
-    "core_vocabulary": [
-      {
-        "word": "eligible",
-        "type": "adj.",
-        "meaning": "đủ tư cách, đủ điều kiện"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q_test12_mdqh_11",
-    "question": "Most of the candidates ______ a position in the marketing department have a background in social media analytics.",
-    "options": {
-      "A": "seeking",
-      "B": "sought",
-      "C": "seek",
-      "D": "to seek"
-    },
-    "correct_answer": "A",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ ở dạng chủ động (candidates who seek).",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ (Chủ động)",
-    "translation": "Hầu hết các ứng viên đang tìm kiếm một vị trí trong bộ phận tiếp thị đều có nền tảng về phân tích mạng xã hội.",
-    "core_vocabulary": [
-      {
-        "word": "candidate",
-        "type": "n.",
-        "meaning": "ứng viên"
-      },
-      {
-        "word": "analytics",
-        "type": "n.",
-        "meaning": "sự phân tích"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1449",
-    "question": "Before submitting the grant application, we must ensure ------- every supporting document has been signed.",
-    "options": {
-      "A": "whose",
-      "B": "that",
-      "C": "which",
-      "D": "whether"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Ensure' đi với mệnh đề danh ngữ bắt đầu bằng 'that' để khẳng định một điều kiện. 'Ensure whether' là cấu trúc sai.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
-    "translation": "Trước khi nộp hồ sơ xin tài trợ, chúng ta phải bảo đảm rằng mọi tài liệu kèm theo đều đã được ký.",
-    "core_vocabulary": [
-      {
-        "word": "grant",
-        "type": "n.",
-        "meaning": "khoản tài trợ"
-      },
-      {
-        "word": "supporting document",
-        "type": "n.",
-        "meaning": "tài liệu kèm theo"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1363",
-    "question": "Next year, a team of medical experts will investigate ------- sunlight patterns influence human behavior and skin behavior.",
-    "options": {
-      "A": "whose",
-      "B": "whether",
-      "C": "that",
-      "D": "about"
-    },
-    "correct_answer": "B",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'Whether' dùng trong mệnh đề danh ngữ để chỉ sự nghi vấn (có hay không).",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
-    "translation": "Năm tới, một nhóm chuyên gia y tế sẽ nghiên cứu xem liệu các mô hình ánh sáng mặt trời có ảnh hưởng đến hành vi của con người và hành vi của da hay không.",
-    "core_vocabulary": [
-      {
-        "word": "investigate",
-        "type": "v.",
-        "meaning": "nghiên cứu/điều tra"
-      },
-      {
-        "word": "influence",
-        "type": "v.",
-        "meaning": "ảnh hưởng"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1463",
-    "question": "The engineering team is investigating ------- the bisection method can be applied to optimize the packaging algorithm.",
-    "options": {
-      "A": "that",
-      "B": "which",
-      "C": "whom",
-      "D": "how"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'How' dùng trong mệnh đề danh ngữ làm từ nối chỉ cách thức.",
-    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
-    "translation": "Nhóm kỹ thuật đang điều tra cách thức áp dụng phương pháp chia đôi để tối ưu hóa thuật toán đóng gói.",
-    "core_vocabulary": [
-      {
-        "word": "bisection method",
-        "type": "n.",
-        "meaning": "phương pháp chia đôi"
-      },
-      {
-        "word": "algorithm",
-        "type": "n.",
-        "meaning": "thuật toán"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
     "question": "The desserts ------- in the company cafeteria are not only incredibly delicious, but healthy and beautifully presented, too.",
     "options": {
       "A": "offered",
@@ -73726,90 +72431,6 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "question": "A thunderstorm _______ by gusty winds is expected to arrive in the northeast region by late afternoon.",
-    "options": {
-      "A": "to accompany",
-      "B": "will accompany",
-      "C": "accompanying",
-      "D": "accompanied"
-    },
-    "correct_answer": "D",
-    "explanation_reason": "Rút gọn mệnh đề quan hệ dạng bị động vì có dấu hiệu 'by' (bởi). Câu đầy đủ là 'A thunderstorm which is accompanied by...'. Rút gọn còn P.P (V3/ed) -> 'accompanied'.",
-    "explanation_grammar": "Rút gọn mệnh đề quan hệ bị động: N + V3/ed + by O.",
-    "translation": "Một cơn dông tống kéo theo bởi những cơn gió mạnh dự kiến ​​sẽ đến khu vực phía đông bắc vào cuối giờ chiều nay.",
-    "core_vocabulary": [
-      {
-        "word": "thunderstorm",
-        "type": "n.",
-        "meaning": "cơn dông, bão có sấm chớp"
-      },
-      {
-        "word": "accompany",
-        "type": "v.",
-        "meaning": "đi kèm, hộ tống"
-      },
-      {
-        "word": "gusty",
-        "type": "adj.",
-        "meaning": "có gió mạnh từng cơn"
-      }
-    ],
-    "id": "q0328",
-    "grammar_type": "MĐQH",
-    "difficulty": "hard"
-  },
-  {
-    "id": "q1474",
-    "question": "Before finalizing the contract, we must ensure ------- all international trade compliance standards are met.",
-    "options": {
-      "A": "whether",
-      "B": "whose",
-      "C": "which",
-      "D": "that"
-    },
-    "correct_answer": "D",
-    "grammar_type": "MĐQH",
-    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ.",
-    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
-    "translation": "Trước khi hoàn thiện hợp đồng, chúng ta phải đảm bảo rằng tất cả các tiêu chuẩn tuân thủ thương mại quốc tế đều được đáp ứng.",
-    "core_vocabulary": [
-      {
-        "word": "compliance",
-        "type": "n.",
-        "meaning": "sự tuân thủ"
-      }
-    ],
-    "difficulty": "hard"
-  },
-  {
-    "question": "A report in the Journal of the Agricultural Society suggests that consumers are increasingly concerned about ------- their produce is grown.",
-    "options": {
-      "A": "where",
-      "B": "it",
-      "C": "what",
-      "D": "that"
-    },
-    "correct_answer": "A",
-    "explanation_reason": "Sau giới từ 'about' cần một danh từ hoặc một mệnh đề danh ngữ. Mệnh đề phía sau '[their produce] (S) + [is grown] (V-bị động)' là câu hoàn chỉnh. Dựa trên nghĩa 'quan tâm về NƠI MÀ nông sản của họ được trồng', ta chọn 'where'.",
-    "explanation_grammar": "Mệnh đề danh ngữ làm tân ngữ sau giới từ: Prep + where + S + V.",
-    "translation": "Một báo cáo trên Tạp chí của Hiệp hội Nông nghiệp cho thấy ngày càng nhiều người tiêu dùng quan tâm đến việc nông sản của họ được trồng ở đâu.",
-    "core_vocabulary": [
-      {
-        "word": "concerned (about)",
-        "type": "adj.",
-        "meaning": "lo lắng, quan tâm (về điều gì)"
-      },
-      {
-        "word": "produce",
-        "type": "n.",
-        "meaning": "nông sản (luôn là danh từ không đếm được)"
-      }
-    ],
-    "id": "q0349",
-    "grammar_type": "MĐQH",
-    "difficulty": "hard"
-  },
-  {
     "id": "q1434",
     "question": "After renegotiating the supplier contract, Mr. Alvarez cut the annual material budget, ------- overall production costs by twelve percent.",
     "options": {
@@ -73838,31 +72459,31 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "question": "We need to seriously consider the fact ------- the public perceives us to be an environmentally-friendly company, as our packaging is recyclable.",
+    "id": "q1409",
+    "question": "After reviewing the shipping budget, Ms. Albright decided to consolidate the cargo, ------- transportation costs significantly.",
     "options": {
-      "A": "what",
-      "B": "whereas",
-      "C": "that",
-      "D": "which"
+      "A": "reduce",
+      "B": "to be reduced",
+      "C": "reduced",
+      "D": "reducing"
     },
-    "correct_answer": "C",
-    "explanation_reason": "Mệnh đề sau giải thích nội dung cho danh từ trừu tượng 'the fact'. Cấu trúc 'the fact that' (sự thật là/nội dung rằng...) là một cấu trúc mệnh đề danh ngữ rất phổ biến làm đồng vị ngữ (appositive clause) cho Noun đứng trước.",
-    "explanation_grammar": "The fact + that + S + V + O: Sự thật là/nội dung rằng... (Đồng vị ngữ).",
-    "translation": "Chúng ta cần nghiêm túc cân nhắc sự thật (về việc) rằng công chúng coi chúng ta là một công ty thân thiện với môi trường, vì bao bì của chúng ta có thể tái chế.",
+    "correct_answer": "D",
+    "grammar_type": "MĐQH",
+    "explanation_reason": "Dùng hiện tại phân từ (V-ing) để chỉ kết quả của hành động đứng trước.",
+    "explanation_grammar": "Mệnh đề phân từ chỉ kết quả",
+    "translation": "Sau khi xem xét ngân sách vận chuyển, bà Albright đã quyết định hợp nhất hàng hóa, giúp giảm đáng kể chi phí vận chuyển.",
     "core_vocabulary": [
       {
-        "word": "perceive",
+        "word": "consolidate",
         "type": "v.",
-        "meaning": "nhìn nhận, coi"
+        "meaning": "hợp nhất/gom hàng"
       },
       {
-        "word": "environmentally-friendly",
-        "type": "adj.",
-        "meaning": "thân thiện với môi trường"
+        "word": "cargo",
+        "type": "n.",
+        "meaning": "hàng hóa"
       }
     ],
-    "id": "q0357",
-    "grammar_type": "MĐQH",
     "difficulty": "hard"
   },
   {
@@ -73892,6 +72513,34 @@ export const grammarQuestions = [
       }
     ],
     "difficulty": "hard"
+  },
+  {
+    "id": "q1442",
+    "question": "Please remind the catering manager ------- the reception will now begin an hour earlier than planned.",
+    "options": {
+      "A": "whose",
+      "B": "that",
+      "C": "whether",
+      "D": "which"
+    },
+    "correct_answer": "B",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "Cấu trúc 'remind somebody that + mệnh đề' dùng để nhắc ai đó về một thông tin đã xác định. 'Remind somebody whether' là sai.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
+    "translation": "Vui lòng nhắc quản lý bộ phận tiệc rằng buổi chiêu đãi sẽ bắt đầu sớm hơn một tiếng so với dự kiến.",
+    "core_vocabulary": [
+      {
+        "word": "catering",
+        "type": "n.",
+        "meaning": "dịch vụ ăn uống, tiệc"
+      },
+      {
+        "word": "reception",
+        "type": "n.",
+        "meaning": "buổi chiêu đãi"
+      }
+    ],
+    "difficulty": "easy"
   },
   {
     "question": "Sales representatives know ______ they should reach their quarterly sales targets.",
@@ -73937,89 +72586,54 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "question": "______ becoming extinct is of great concern to zoologists.",
+    "id": "q1417",
+    "question": "Please let the procurement department know ------- the fresh apple shipment from the US requires refrigerated storage.",
     "options": {
-      "A": "That giant pandas are",
-      "B": "Are giant pandas",
-      "C": "Giant pandas are",
-      "D": "Giant panda's"
+      "A": "whose",
+      "B": "which",
+      "C": "whether",
+      "D": "that"
     },
-    "correct_answer": "A",
+    "correct_answer": "D",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "A. That giant pandas are: Đúng. That giới thiệu mệnh đề danh từ làm chủ ngữ của câu. Cấu trúc: That + S + V + ... + is + .... Mệnh đề That giant pandas are becoming extinct có nghĩa là việc gấu trúc khổng lồ đang đứng trước nguy cơ tuyệt chủng. B. Are giant pandas: Sai trật tự từ vì đây là cấu trúc đảo trợ động từ dùng trong câu hỏi, không thể làm chủ ngữ của câu. C. Giant pandas are: Thiếu liên từ that để tạo thành mệnh đề danh từ làm chủ ngữ; nếu đặt trực tiếp trước becoming extinct, câu không có cấu trúc phù hợp. D. Giant panda's: Dạng sở hữu cách, không thể kết hợp với becoming extinct để tạo thành chủ ngữ hoàn chỉnh.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Việc loài gấu trúc khổng lồ đang đứng trước nguy cơ tuyệt chủng là mối quan ngại lớn đối với các nhà động vật học.",
+    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ đóng vai trò tân ngữ để truyền đạt một thông tin/sự thật.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
+    "translation": "Vui lòng cho bộ phận thu mua biết rằng lô hàng táo tươi từ Mỹ yêu cầu kho lạnh.",
     "core_vocabulary": [
       {
-        "word": "giant panda",
-        "type": "phr.",
-        "meaning": "gấu trúc khổng lồ"
+        "word": "procurement",
+        "type": "n.",
+        "meaning": "sự thu mua/mua sắm"
       },
       {
-        "word": "become extinct",
-        "type": "phr.",
-        "meaning": "tuyệt chủng"
-      },
-      {
-        "word": "be of great concern to",
-        "type": "phr.",
-        "meaning": "là mối quan ngại lớn đối với"
-      },
-      {
-        "word": "zoologist",
-        "type": "",
-        "meaning": "nhà động vật học"
+        "word": "refrigerated storage",
+        "type": "n.",
+        "meaning": "kho lạnh/bảo quản lạnh"
       }
     ],
-    "id": "d0906",
     "difficulty": "easy"
   },
   {
-    "question": "______ in large quantities is not necessarily an indication of its quality.",
+    "id": "q1497",
+    "question": "The shipping coordinator verified ------- the 1,258 units of computer hardware were securely loaded onto the vessel.",
     "options": {
-      "A": "A product is sold",
-      "B": "It is a product sold",
-      "C": "That a product is sold",
-      "D": "A product sells"
+      "A": "whom",
+      "B": "what",
+      "C": "whose",
+      "D": "that"
     },
-    "correct_answer": "C",
+    "correct_answer": "D",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "C. That a product is sold: Đúng. That + S + V tạo thành mệnh đề danh từ, đóng vai trò chủ ngữ của câu. Cấu trúc: That + S + V + is + .... Mệnh đề này có nghĩa là \"việc một sản phẩm được bán với số lượng lớn\". A. A product is sold: Sai vì đây chỉ là một mệnh đề độc lập, không có từ nối để biến nó thành chủ ngữ của câu. B. It is a product sold: Sai cấu trúc và không tạo được chủ ngữ phù hợp. D. A product sells: Sai vì đây là một mệnh đề độc lập, không thể đứng trực tiếp ở vị trí chủ ngữ của câu.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "\"Việc một sản phẩm được bán với số lượng lớn không nhất thiết là dấu hiệu cho thấy chất lượng của nó tốt.\"",
+    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
+    "translation": "Điều phối viên vận chuyển đã xác nhận rằng 1.258 đơn vị phần cứng máy tính đã được xếp lên tàu một cách an toàn.",
     "core_vocabulary": [
       {
-        "word": "product",
-        "type": "",
-        "meaning": "sản phẩm"
-      },
-      {
-        "word": "in large quantities",
-        "type": "phr.",
-        "meaning": "với số lượng lớn"
-      },
-      {
-        "word": "necessarily",
-        "type": "adv.",
-        "meaning": "nhất thiết"
-      },
-      {
-        "word": "indication",
+        "word": "vessel",
         "type": "n.",
-        "meaning": "dấu hiệu, sự biểu thị"
-      },
-      {
-        "word": "quality",
-        "type": "n.",
-        "meaning": "chất lượng"
-      },
-      {
-        "word": "be sold",
-        "type": "phr.",
-        "meaning": "được bán"
+        "meaning": "tàu/thuyền (lớn)"
       }
     ],
-    "id": "d0914",
     "difficulty": "easy"
   },
   {
@@ -74071,6 +72685,214 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
+    "id": "q1424",
+    "question": "Before finalizing the PERT chart, we need to ensure ------- all task dependencies have been accurately mapped out.",
+    "options": {
+      "A": "whether",
+      "B": "whose",
+      "C": "that",
+      "D": "which"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ đóng vai trò tân ngữ.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
+    "translation": "Trước khi hoàn thiện biểu đồ PERT, chúng ta cần đảm bảo rằng tất cả các phụ thuộc công việc đã được vạch ra một cách chính xác.",
+    "core_vocabulary": [
+      {
+        "word": "dependency",
+        "type": "n.",
+        "meaning": "sự phụ thuộc"
+      },
+      {
+        "word": "mapped out",
+        "type": "adj.",
+        "meaning": "được vạch ra/lên kế hoạch"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "question": "One thing you can count on is that the stock market almost never does ______ you expect it to do.",
+    "options": {
+      "A": "what",
+      "B": "because",
+      "C": "that",
+      "D": "why"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "A. what (những gì/điều mà): Đúng. What giới thiệu mệnh đề danh từ và đóng vai trò tân ngữ của động từ do. Cấu trúc: do what + S + expect + O + to do. B. because (bởi vì): Là liên từ chỉ nguyên nhân, không thể làm tân ngữ của động từ does. C. that (rằng): Không thể đóng vai trò tân ngữ của động từ do trong cấu trúc này. D. why (tại sao): Hỏi về nguyên nhân, không phù hợp với ý nghĩa câu.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Một điều bạn có thể chắc chắn là thị trường chứng khoán hầu như không bao giờ diễn biến theo cách bạn mong đợi.",
+    "core_vocabulary": [
+      {
+        "word": "count on",
+        "type": "phr.",
+        "meaning": "tin tưởng, trông cậy vào"
+      },
+      {
+        "word": "stock market",
+        "type": "n.",
+        "meaning": "thị trường chứng khoán"
+      },
+      {
+        "word": "almost never",
+        "type": "phr.",
+        "meaning": "hầu như không bao giờ"
+      },
+      {
+        "word": "expect",
+        "type": "v.",
+        "meaning": "mong đợi, kỳ vọng"
+      }
+    ],
+    "id": "d0888",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Jenkins Business Review has asked thousands of people in a wide range of professions to describe ______ their jobs entail.",
+    "options": {
+      "A": "what",
+      "B": "how",
+      "C": "when",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "A. what (những gì): Đúng. What đóng vai trò tân ngữ của động từ entail trong mệnh đề danh từ. Cấu trúc: describe what + S + V. B. how (như thế nào): Hỏi về phương thức hoặc cách thức, không phù hợp với ý nghĩa mô tả những nhiệm vụ công việc bao gồm. C. when (khi nào): Hỏi về thời gian, không phù hợp. D. which (cái nào): Thường dùng khi có sự lựa chọn giữa những đối tượng xác định; không phù hợp trong câu này.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Tạp chí Jenkins Business Review đã yêu cầu hàng nghìn người thuộc nhiều ngành nghề khác nhau mô tả những công việc của họ bao gồm những nhiệm vụ gì.",
+    "core_vocabulary": [
+      {
+        "word": "a wide range of",
+        "type": "phr.",
+        "meaning": "một phạm vi rộng, nhiều loại"
+      },
+      {
+        "word": "profession",
+        "type": "n.",
+        "meaning": "ngành nghề, nghề nghiệp"
+      },
+      {
+        "word": "describe",
+        "type": "",
+        "meaning": "mô tả"
+      },
+      {
+        "word": "entail",
+        "type": "",
+        "meaning": "bao gồm, kéo theo"
+      },
+      {
+        "word": "job",
+        "type": "n.",
+        "meaning": "công việc"
+      }
+    ],
+    "id": "d0872",
+    "difficulty": "easy"
+  },
+  {
+    "question": "I often wonder ______ he is getting on.",
+    "options": {
+      "A": "what",
+      "B": "how",
+      "C": "that",
+      "D": "why"
+    },
+    "correct_answer": "B",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "B. how: Đúng. Cấu trúc How is someone getting on? có nghĩa là \"Ai đó đang sống/tiến triển thế nào?\". Khi chuyển thành câu hỏi gián tiếp sau wonder, ta dùng how + S + V: I wonder how he is getting on. A. what: Không phù hợp vì what hỏi về sự vật hoặc thông tin cụ thể, không diễn đạt ý hỏi về tình hình hay sự tiến triển. C. that: Không phù hợp vì that chỉ giới thiệu một mệnh đề nội dung, không thể hiện ý hỏi. D. why: Có nghĩa là \"tại sao\", không phù hợp với ý muốn biết tình hình của người đó.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "\"Tôi thường tự hỏi anh ấy dạo này thế nào.\"",
+    "core_vocabulary": [
+      {
+        "word": "often",
+        "type": "",
+        "meaning": "thường xuyên"
+      },
+      {
+        "word": "wonder",
+        "type": "",
+        "meaning": "tự hỏi"
+      },
+      {
+        "word": "get on",
+        "type": "phr.",
+        "meaning": "tiến triển, xoay xở, sống thế nào"
+      },
+      {
+        "word": "how",
+        "type": "",
+        "meaning": "như thế nào"
+      }
+    ],
+    "id": "d0916",
+    "difficulty": "easy"
+  },
+  {
+    "question": "The product development team cannot say ______ the new line of products will be released.",
+    "options": {
+      "A": "which",
+      "B": "who",
+      "C": "what",
+      "D": "when"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "D. when (khi nào): Đúng. Câu hỏi gián tiếp cần hỏi về thời điểm dòng sản phẩm mới được ra mắt. Cấu trúc: say when + S + V. A. which (cái nào): Dùng để lựa chọn giữa các đối tượng, không phù hợp vì câu hỏi về thời gian. B. who (ai): Hỏi về người, không phù hợp. C. what (cái gì): Hỏi về sự vật hoặc thông tin, không diễn tả thời điểm.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Nhóm phát triển sản phẩm không thể cho biết khi nào dòng sản phẩm mới sẽ được ra mắt.",
+    "core_vocabulary": [
+      {
+        "word": "product development team",
+        "type": "phr.",
+        "meaning": "nhóm phát triển sản phẩm"
+      },
+      {
+        "word": "say",
+        "type": "",
+        "meaning": "nói, cho biết"
+      },
+      {
+        "word": "a line of products",
+        "type": "phr.",
+        "meaning": "một dòng sản phẩm"
+      },
+      {
+        "word": "release",
+        "type": "v.",
+        "meaning": "ra mắt, phát hành"
+      }
+    ],
+    "id": "d0870",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1399",
+    "question": "Before launching the product, we must verify ------- all safety regulations have been strictly followed.",
+    "options": {
+      "A": "that",
+      "B": "which",
+      "C": "whose",
+      "D": "whether"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ đóng vai trò tân ngữ.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
+    "translation": "Trước khi tung ra sản phẩm, chúng ta phải xác nhận rằng tất cả các quy định an toàn đã được tuân thủ nghiêm ngặt.",
+    "core_vocabulary": [
+      {
+        "word": "strictly",
+        "type": "adv.",
+        "meaning": "một cách nghiêm ngặt"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
     "question": "The instruction manual for the food processor indicates ______ it can be used for both grains and vegetables.",
     "options": {
       "A": "but",
@@ -74114,46 +72936,54 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "question": "The instruction manual for the food processor indicates ______ it can be used for both grains and vegetables.",
+    "id": "q1449",
+    "question": "Before submitting the grant application, we must ensure ------- every supporting document has been signed.",
     "options": {
-      "A": "but",
+      "A": "whose",
       "B": "that",
-      "C": "while",
-      "D": "so"
+      "C": "which",
+      "D": "whether"
     },
     "correct_answer": "B",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "B. that (rằng): Đúng. That là liên từ dùng để giới thiệu mệnh đề danh từ làm tân ngữ cho động từ indicates. Cấu trúc: indicate that + S + V. A. but (nhưng): Liên từ chỉ sự tương phản, không phù hợp. C. while (trong khi): Diễn tả hai hành động đồng thời hoặc sự tương phản, không phù hợp với cấu trúc. D. so (vì vậy): Diễn tả kết quả, không thể thay thế that trong cấu trúc này.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Sách hướng dẫn sử dụng máy chế biến thực phẩm cho biết thiết bị này có thể được sử dụng cho cả ngũ cốc và rau củ.",
+    "explanation_reason": "'Ensure' đi với mệnh đề danh ngữ bắt đầu bằng 'that' để khẳng định một điều kiện. 'Ensure whether' là cấu trúc sai.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
+    "translation": "Trước khi nộp hồ sơ xin tài trợ, chúng ta phải bảo đảm rằng mọi tài liệu kèm theo đều đã được ký.",
     "core_vocabulary": [
       {
-        "word": "instruction manual",
-        "type": "phr.",
-        "meaning": "sách hướng dẫn sử dụng"
-      },
-      {
-        "word": "food processor",
-        "type": "phr.",
-        "meaning": "máy chế biến thực phẩm"
-      },
-      {
-        "word": "indicate",
-        "type": "v.",
-        "meaning": "chỉ ra, cho biết"
-      },
-      {
-        "word": "grain",
-        "type": "",
-        "meaning": "ngũ cốc"
-      },
-      {
-        "word": "vegetable",
+        "word": "grant",
         "type": "n.",
-        "meaning": "rau củ"
+        "meaning": "khoản tài trợ"
+      },
+      {
+        "word": "supporting document",
+        "type": "n.",
+        "meaning": "tài liệu kèm theo"
       }
     ],
-    "id": "d0898",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1474",
+    "question": "Before finalizing the contract, we must ensure ------- all international trade compliance standards are met.",
+    "options": {
+      "A": "whether",
+      "B": "whose",
+      "C": "which",
+      "D": "that"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'That' làm từ nối trong mệnh đề danh ngữ.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'that'",
+    "translation": "Trước khi hoàn thiện hợp đồng, chúng ta phải đảm bảo rằng tất cả các tiêu chuẩn tuân thủ thương mại quốc tế đều được đáp ứng.",
+    "core_vocabulary": [
+      {
+        "word": "compliance",
+        "type": "n.",
+        "meaning": "sự tuân thủ"
+      }
+    ],
     "difficulty": "easy"
   },
   {
@@ -74215,160 +73045,445 @@ export const grammarQuestions = [
     "difficulty": "easy"
   },
   {
-    "question": "\"I haven't seen you for a long time\". \"I just forgot ______.\"",
+    "id": "q1438",
+    "question": "The quality team is trying to determine ------- the defect rate rose sharply during the night shift.",
     "options": {
-      "A": "which your name was",
-      "B": "what was your name",
-      "C": "who your name was",
-      "D": "what your name was"
+      "A": "whom",
+      "B": "why",
+      "C": "whose",
+      "D": "which"
     },
-    "correct_answer": "D",
+    "correct_answer": "B",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "D. what your name was: Đúng. Sau động từ forgot là mệnh đề danh từ bắt đầu bằng what. Đây là câu hỏi gián tiếp nên sử dụng trật tự what + S + V, không đảo động từ was lên trước chủ ngữ. A. which your name was: Không phù hợp vì which thường dùng khi lựa chọn giữa một số đối tượng xác định; ở đây người nói muốn hỏi lại tên của người đối diện. B. what was your name: Sai trật tự từ vì đây là cấu trúc câu hỏi trực tiếp. C. who your name was: Sai nghĩa vì who dùng để hỏi về người, không dùng để hỏi tên theo cách này.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "\"Lâu rồi tôi không gặp bạn.\" \"Tôi vừa quên mất tên bạn là gì.\"",
+    "explanation_reason": "Mệnh đề danh ngữ làm tân ngữ cho 'determine' và nêu lý do, nên dùng từ để hỏi 'why'. Ba lựa chọn còn lại không hợp nghĩa.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Bộ phận chất lượng đang cố xác định vì sao tỷ lệ lỗi tăng vọt trong ca đêm.",
     "core_vocabulary": [
       {
-        "word": "haven't seen",
-        "type": "phr.",
-        "meaning": "đã không gặp"
+        "word": "defect rate",
+        "type": "n.",
+        "meaning": "tỷ lệ lỗi"
       },
       {
-        "word": "for a long time",
-        "type": "phr.",
-        "meaning": "trong một thời gian dài"
-      },
-      {
-        "word": "forget",
-        "type": "",
-        "meaning": "quên"
-      },
-      {
-        "word": "name",
-        "type": "v.",
-        "meaning": "tên"
+        "word": "night shift",
+        "type": "n.",
+        "meaning": "ca đêm"
       }
     ],
-    "id": "d0913",
     "difficulty": "easy"
   },
   {
-    "question": "\"Look at the new dress I bought\". \"How ______ such an expensive dress?\".",
-    "options": {
-      "A": "did you afford",
-      "B": "you afforded",
-      "C": "afforded you",
-      "D": "did afford you"
-    },
-    "correct_answer": "A",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "A. did you afford: Đúng. Đây là câu hỏi trực tiếp ở thì quá khứ đơn. Cấu trúc: How + did + S + V nguyên mẫu?. Vì có trợ động từ did, động từ chính phải ở dạng nguyên mẫu afford. B. you afforded: Sai vì câu hỏi trực tiếp cần trợ động từ did đứng trước chủ ngữ. C. afforded you: Sai trật tự từ và thiếu trợ động từ. D. did afford you: Sai vì trợ động từ did phải đứng trước chủ ngữ you.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "\"Hãy nhìn chiếc váy mới tôi vừa mua này.\" \"Làm thế nào mà bạn có đủ khả năng mua một chiếc váy đắt tiền như vậy?\"",
-    "core_vocabulary": [
-      {
-        "word": "dress",
-        "type": "v.",
-        "meaning": "váy, đầm"
-      },
-      {
-        "word": "buy",
-        "type": "",
-        "meaning": "mua"
-      },
-      {
-        "word": "afford",
-        "type": "",
-        "meaning": "có đủ khả năng chi trả"
-      },
-      {
-        "word": "expensive",
-        "type": "adj.",
-        "meaning": "đắt tiền"
-      }
-    ],
-    "id": "d0912",
-    "difficulty": "easy"
-  },
-  {
-    "question": "Remember that work-life balance issues can affect ______ in any stage of the life cycle.",
+    "question": "The board of directors is discussing ______ they will maintain their core technology.",
     "options": {
       "A": "who",
-      "B": "whom",
-      "C": "whoever",
-      "D": "anyone"
+      "B": "which",
+      "C": "how",
+      "D": "what"
     },
-    "correct_answer": "D",
+    "correct_answer": "C",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "D. anyone (bất kỳ ai): Đúng. Sau động từ affect cần một tân ngữ. Anyone là đại từ bất định, có thể đứng độc lập làm tân ngữ trong câu. A. who (ai): Đại từ quan hệ hoặc từ để hỏi, không phù hợp để làm tân ngữ độc lập trong cấu trúc này. B. whom (người mà): Đại từ quan hệ hoặc từ để hỏi ở vị trí tân ngữ, nhưng cần có cấu trúc mệnh đề phù hợp đi kèm. C. whoever (bất cứ ai): Thường giới thiệu mệnh đề danh từ, không phù hợp khi chỉ cần một đại từ làm tân ngữ trực tiếp.",
+    "explanation_reason": "C. how (bằng cách nào/như thế nào): Đúng. Câu hỏi gián tiếp cần một từ để hỏi về phương thức duy trì công nghệ cốt lõi. Cấu trúc: discuss how + S + V. A. who (ai): Hỏi về người, không phù hợp với ý nghĩa câu. B. which (cái nào): Dùng để lựa chọn giữa những đối tượng xác định, không phù hợp. D. what (cái gì): Hỏi về sự vật hoặc thông tin, nhưng không diễn tả phương thức thực hiện như câu này.",
     "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Hãy nhớ rằng các vấn đề liên quan đến cân bằng giữa công việc và cuộc sống có thể ảnh hưởng đến bất kỳ ai ở bất kỳ giai đoạn nào của vòng đời.",
+    "translation": "Hội đồng quản trị đang thảo luận về cách họ sẽ duy trì công nghệ cốt lõi của mình.",
     "core_vocabulary": [
       {
-        "word": "work-life balance",
-        "type": "phr.",
-        "meaning": "sự cân bằng giữa công việc và cuộc sống"
-      },
-      {
-        "word": "issue",
-        "type": "",
-        "meaning": "vấn đề"
-      },
-      {
-        "word": "affect",
-        "type": "v.",
-        "meaning": "ảnh hưởng đến"
-      },
-      {
-        "word": "stage",
+        "word": "board of directors",
         "type": "n.",
-        "meaning": "giai đoạn"
+        "meaning": "hội đồng quản trị"
       },
       {
-        "word": "life cycle",
-        "type": "phr.",
-        "meaning": "vòng đời"
+        "word": "discuss",
+        "type": "v.",
+        "meaning": "thảo luận"
+      },
+      {
+        "word": "maintain",
+        "type": "v.",
+        "meaning": "duy trì"
+      },
+      {
+        "word": "core technology",
+        "type": "n.",
+        "meaning": "công nghệ cốt lõi"
       }
     ],
-    "id": "d0877",
+    "id": "d0869",
     "difficulty": "easy"
   },
   {
-    "question": "One thing you can count on is that the stock market almost never does ______ you expect it to do.",
+    "question": "Primo Publishing has not yet decided ______ they will introduce their new software's features.",
     "options": {
-      "A": "what",
-      "B": "because",
-      "C": "that",
-      "D": "why"
+      "A": "which",
+      "B": "who",
+      "C": "what",
+      "D": "when"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "D. when (khi nào): Đúng. When giới thiệu mệnh đề danh từ làm tân ngữ cho động từ decided, diễn tả thời điểm giới thiệu các tính năng mới của phần mềm. A. which (cái nào): Dùng để lựa chọn giữa các đối tượng xác định, không phù hợp với ý nghĩa về thời gian. B. who (ai): Hỏi về người, không phù hợp. C. what (cái gì): Hỏi về sự vật hoặc thông tin, không diễn tả thời điểm.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Nhà xuất bản Primo vẫn chưa quyết định khi nào họ sẽ giới thiệu các tính năng mới của phần mềm.",
+    "core_vocabulary": [
+      {
+        "word": "publishing",
+        "type": "",
+        "meaning": "hoạt động xuất bản"
+      },
+      {
+        "word": "decide",
+        "type": "v.",
+        "meaning": "quyết định"
+      },
+      {
+        "word": "introduce",
+        "type": "v.",
+        "meaning": "giới thiệu"
+      },
+      {
+        "word": "software",
+        "type": "n.",
+        "meaning": "phần mềm"
+      },
+      {
+        "word": "feature",
+        "type": "v.",
+        "meaning": "tính năng"
+      },
+      {
+        "word": "not yet",
+        "type": "phr.",
+        "meaning": "vẫn chưa"
+      }
+    ],
+    "id": "d0894",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1447",
+    "question": "Retailers want to know ------- the new packaging regulations will come into force nationwide.",
+    "options": {
+      "A": "which",
+      "B": "whose",
+      "C": "when",
+      "D": "who"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "Mệnh đề danh ngữ làm tân ngữ cho 'know' và hỏi về thời điểm, nên dùng 'when'. Ba lựa chọn còn lại không hợp nghĩa.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Các nhà bán lẻ muốn biết khi nào quy định mới về bao bì sẽ có hiệu lực trên toàn quốc.",
+    "core_vocabulary": [
+      {
+        "word": "packaging",
+        "type": "n.",
+        "meaning": "bao bì"
+      },
+      {
+        "word": "come into force",
+        "type": "v.",
+        "meaning": "có hiệu lực"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1488",
+    "question": "The customs officer did not specify ------- the updated HS codes would be published on the VNACCS portal.",
+    "options": {
+      "A": "whom",
+      "B": "when",
+      "C": "which",
+      "D": "that"
+    },
+    "correct_answer": "B",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'When' dùng trong mệnh đề danh ngữ làm từ nối chỉ thời gian.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Nhân viên hải quan đã không nêu rõ khi nào các mã HS cập nhật sẽ được công bố trên cổng thông tin VNACCS.",
+    "core_vocabulary": [
+      {
+        "word": "specify",
+        "type": "v.",
+        "meaning": "nêu rõ/chỉ định"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1422",
+    "question": "The clients want to clarify ------- the new HS codes for imported electronics will take effect in the local market.",
+    "options": {
+      "A": "when",
+      "B": "who",
+      "C": "which",
+      "D": "that"
     },
     "correct_answer": "A",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "A. what (những gì/điều mà): Đúng. What giới thiệu mệnh đề danh từ và đóng vai trò tân ngữ của động từ do. Cấu trúc: do what + S + expect + O + to do. B. because (bởi vì): Là liên từ chỉ nguyên nhân, không thể làm tân ngữ của động từ does. C. that (rằng): Không thể đóng vai trò tân ngữ của động từ do trong cấu trúc này. D. why (tại sao): Hỏi về nguyên nhân, không phù hợp với ý nghĩa câu.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Một điều bạn có thể chắc chắn là thị trường chứng khoán hầu như không bao giờ diễn biến theo cách bạn mong đợi.",
+    "explanation_reason": "'When' dùng trong mệnh đề danh ngữ làm từ nối chỉ thời gian.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Các khách hàng muốn làm rõ khi nào mã HS mới cho đồ điện tử nhập khẩu sẽ có hiệu lực tại thị trường địa phương.",
     "core_vocabulary": [
       {
-        "word": "count on",
-        "type": "phr.",
-        "meaning": "tin tưởng, trông cậy vào"
-      },
-      {
-        "word": "stock market",
+        "word": "HS code",
         "type": "n.",
-        "meaning": "thị trường chứng khoán"
+        "meaning": "mã HS (mã phân loại hàng hóa)"
       },
       {
-        "word": "almost never",
-        "type": "phr.",
-        "meaning": "hầu như không bao giờ"
-      },
-      {
-        "word": "expect",
+        "word": "take effect",
         "type": "v.",
-        "meaning": "mong đợi, kỳ vọng"
+        "meaning": "có hiệu lực"
       }
     ],
-    "id": "d0888",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Please tell the person in charge to let us know ______ the assessment forms have been completed by the participants.",
+    "options": {
+      "A": "when",
+      "B": "that",
+      "C": "what",
+      "D": "whatever"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "A. when (khi nào): Đúng. When giới thiệu mệnh đề danh từ làm tân ngữ cho cụm động từ let us know, diễn tả thời điểm các biểu mẫu đánh giá được hoàn thành. B. that (rằng): Có thể giới thiệu một mệnh đề danh từ, nhưng không diễn đạt được ý hỏi về thời điểm hoàn thành. C. what (cái gì): Hỏi về sự vật hoặc thông tin, không phù hợp với ý nghĩa câu. D. whatever (bất cứ điều gì): Không phù hợp vì câu cần hỏi về thời gian cụ thể.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Vui lòng báo với người phụ trách để họ cho chúng tôi biết khi nào những biểu mẫu đánh giá được các thành viên tham gia hoàn thành.",
+    "core_vocabulary": [
+      {
+        "word": "person in charge",
+        "type": "phr.",
+        "meaning": "người phụ trách"
+      },
+      {
+        "word": "let somebody know",
+        "type": "phr.",
+        "meaning": "cho ai biết"
+      },
+      {
+        "word": "assessment form",
+        "type": "phr.",
+        "meaning": "biểu mẫu đánh giá"
+      },
+      {
+        "word": "complete",
+        "type": "",
+        "meaning": "hoàn thành"
+      },
+      {
+        "word": "participant",
+        "type": "n.",
+        "meaning": "người tham gia"
+      }
+    ],
+    "id": "d0880",
+    "difficulty": "easy"
+  },
+  {
+    "question": "If you would like to see ______ our products are made, we are happy to show you around our factory.",
+    "options": {
+      "A": "during",
+      "B": "about",
+      "C": "how",
+      "D": "whom"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "C. how (như thế nào/bằng cách nào): Đúng. How giới thiệu mệnh đề danh từ làm tân ngữ cho động từ see, diễn tả cách thức sản phẩm được sản xuất. A. during (trong suốt): Là giới từ chỉ thời gian, cần đi với danh từ hoặc cụm danh từ. B. about (về): Là giới từ, không thể dùng để giới thiệu mệnh đề danh từ theo cấu trúc này. D. whom (ai): Đại từ dùng để hỏi hoặc thay thế người ở vị trí tân ngữ, không phù hợp với ý nghĩa câu.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Nếu bạn muốn xem các sản phẩm của chúng tôi được sản xuất như thế nào, chúng tôi rất sẵn lòng đưa bạn tham quan nhà máy.",
+    "core_vocabulary": [
+      {
+        "word": "would like to",
+        "type": "phr.",
+        "meaning": "muốn"
+      },
+      {
+        "word": "product",
+        "type": "",
+        "meaning": "sản phẩm"
+      },
+      {
+        "word": "be made",
+        "type": "phr.",
+        "meaning": "được sản xuất"
+      },
+      {
+        "word": "be happy to",
+        "type": "phr.",
+        "meaning": "rất sẵn lòng"
+      },
+      {
+        "word": "show somebody around",
+        "type": "phr.",
+        "meaning": "đưa ai đi tham quan"
+      },
+      {
+        "word": "factory",
+        "type": "n.",
+        "meaning": "nhà máy"
+      }
+    ],
+    "id": "d0882",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1472",
+    "question": "The client called this morning to inquire ------- the 500 units of computer mainboards would be delivered to their facility.",
+    "options": {
+      "A": "when",
+      "B": "which",
+      "C": "that",
+      "D": "who"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'When' dùng trong mệnh đề danh ngữ làm từ nối chỉ thời gian.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Khách hàng đã gọi sáng nay để hỏi khi nào 500 đơn vị bo mạch chủ máy tính sẽ được giao đến cơ sở của họ.",
+    "core_vocabulary": [
+      {
+        "word": "inquire",
+        "type": "v.",
+        "meaning": "hỏi/truy vấn"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1397",
+    "question": "The client wanted to know ------- the shipment of electronic components would arrive at the warehouse.",
+    "options": {
+      "A": "when",
+      "B": "who",
+      "C": "that",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'When' đóng vai trò là từ nối chỉ thời gian trong mệnh đề danh ngữ.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Khách hàng muốn biết khi nào lô hàng linh kiện điện tử sẽ đến kho.",
+    "core_vocabulary": [
+      {
+        "word": "component",
+        "type": "n.",
+        "meaning": "thành phần/linh kiện"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1413",
+    "question": "The data analytics team is trying to figure out ------- the error rates spiked during the Newton interpolation process.",
+    "options": {
+      "A": "that",
+      "B": "why",
+      "C": "which",
+      "D": "whom"
+    },
+    "correct_answer": "B",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Why' dùng trong mệnh đề danh ngữ để giải thích lý do/nguyên nhân.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Nhóm phân tích dữ liệu đang cố gắng tìm ra lý do tại sao tỷ lệ lỗi lại tăng vọt trong quá trình nội suy Newton.",
+    "core_vocabulary": [
+      {
+        "word": "spike",
+        "type": "v./n.",
+        "meaning": "tăng vọt"
+      },
+      {
+        "word": "interpolation",
+        "type": "n.",
+        "meaning": "sự nội suy"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1388",
+    "question": "The legal team is still investigating ------- the data breach occurred despite the new security protocols.",
+    "options": {
+      "A": "which",
+      "B": "whom",
+      "C": "how",
+      "D": "that"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'How' dùng trong mệnh đề danh ngữ để chỉ cách thức một sự việc xảy ra.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Nhóm pháp lý vẫn đang điều tra cách thức vụ rò rỉ dữ liệu xảy ra bất chấp các giao thức bảo mật mới.",
+    "core_vocabulary": [
+      {
+        "word": "breach",
+        "type": "n.",
+        "meaning": "sự vi phạm/rò rỉ"
+      },
+      {
+        "word": "protocol",
+        "type": "n.",
+        "meaning": "giao thức"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1492",
+    "question": "The engineering team is trying to determine ------- the bisection method failed to converge in the latest simulation.",
+    "options": {
+      "A": "whom",
+      "B": "which",
+      "C": "why",
+      "D": "that"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Why' dùng trong mệnh đề danh ngữ để giải thích lý do.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Nhóm kỹ thuật đang cố gắng xác định lý do tại sao phương pháp chia đôi không hội tụ được trong mô phỏng mới nhất.",
+    "core_vocabulary": [
+      {
+        "word": "converge",
+        "type": "v.",
+        "meaning": "hội tụ"
+      },
+      {
+        "word": "simulation",
+        "type": "n.",
+        "meaning": "sự mô phỏng"
+      }
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "q1463",
+    "question": "The engineering team is investigating ------- the bisection method can be applied to optimize the packaging algorithm.",
+    "options": {
+      "A": "that",
+      "B": "which",
+      "C": "whom",
+      "D": "how"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'How' dùng trong mệnh đề danh ngữ làm từ nối chỉ cách thức.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Nhóm kỹ thuật đang điều tra cách thức áp dụng phương pháp chia đôi để tối ưu hóa thuật toán đóng gói.",
+    "core_vocabulary": [
+      {
+        "word": "bisection method",
+        "type": "n.",
+        "meaning": "phương pháp chia đôi"
+      },
+      {
+        "word": "algorithm",
+        "type": "n.",
+        "meaning": "thuật toán"
+      }
+    ],
     "difficulty": "easy"
   },
   {
@@ -74417,7 +73532,7 @@ export const grammarQuestions = [
       }
     ],
     "id": "d0879",
-    "difficulty": "easy"
+    "difficulty": "medium"
   },
   {
     "question": "______ we had done for the last six months was a great achievement and an important step for SAT Committee members.",
@@ -74455,7 +73570,7 @@ export const grammarQuestions = [
       }
     ],
     "id": "d0884",
-    "difficulty": "easy"
+    "difficulty": "medium"
   },
   {
     "question": "______ was noticeably different about Victor Jansen 's newest film was its amazing special effects.",
@@ -74498,7 +73613,7 @@ export const grammarQuestions = [
       }
     ],
     "id": "d0886",
-    "difficulty": "easy"
+    "difficulty": "medium"
   },
   {
     "question": "______ is particularly great about Fouries Shopping Center is its spacious and delicious food court.",
@@ -74541,216 +73656,29 @@ export const grammarQuestions = [
       }
     ],
     "id": "d0887",
-    "difficulty": "easy"
-  },
-  {
-    "question": "\"Could you help me for a while?\" \"Sure. Tell me what ______ me to do\"",
-    "options": {
-      "A": "you want",
-      "B": "want",
-      "C": "do you want",
-      "D": "you do want"
-    },
-    "correct_answer": "A",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "A. you want: Đúng. Câu sử dụng mệnh đề danh từ bắt đầu bằng what, làm tân ngữ cho động từ tell. Trong câu hỏi gián tiếp, trật tự từ là what + S + V. B. want: Sai vì thiếu chủ ngữ you. C. do you want: Sai trật tự từ. Đây là dạng đảo trợ động từ của câu hỏi trực tiếp, không dùng trong mệnh đề danh từ. D. you do want: Không phù hợp trong ngữ cảnh này. Do thường được dùng để nhấn mạnh động từ, nhưng không cần thiết ở đây.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "\"Bạn có thể giúp tôi một lát được không?\" \"Chắc chắn rồi. Hãy nói cho tôi biết bạn muốn tôi làm gì.\"",
-    "core_vocabulary": [
-      {
-        "word": "help",
-        "type": "",
-        "meaning": "giúp đỡ"
-      },
-      {
-        "word": "for a while",
-        "type": "phr.",
-        "meaning": "trong một khoảng thời gian ngắn"
-      },
-      {
-        "word": "tell",
-        "type": "",
-        "meaning": "nói, cho biết"
-      },
-      {
-        "word": "want somebody to do something",
-        "type": "phr.",
-        "meaning": "muốn ai làm việc gì"
-      }
-    ],
-    "id": "d0908",
-    "difficulty": "easy"
-  },
-  {
-    "question": "Jenkins Business Review has asked thousands of people in a wide range of professions to describe ______ their jobs entail.",
-    "options": {
-      "A": "what",
-      "B": "how",
-      "C": "when",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "A. what (những gì): Đúng. What đóng vai trò tân ngữ của động từ entail trong mệnh đề danh từ. Cấu trúc: describe what + S + V. B. how (như thế nào): Hỏi về phương thức hoặc cách thức, không phù hợp với ý nghĩa mô tả những nhiệm vụ công việc bao gồm. C. when (khi nào): Hỏi về thời gian, không phù hợp. D. which (cái nào): Thường dùng khi có sự lựa chọn giữa những đối tượng xác định; không phù hợp trong câu này.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Tạp chí Jenkins Business Review đã yêu cầu hàng nghìn người thuộc nhiều ngành nghề khác nhau mô tả những công việc của họ bao gồm những nhiệm vụ gì.",
-    "core_vocabulary": [
-      {
-        "word": "a wide range of",
-        "type": "phr.",
-        "meaning": "một phạm vi rộng, nhiều loại"
-      },
-      {
-        "word": "profession",
-        "type": "n.",
-        "meaning": "ngành nghề, nghề nghiệp"
-      },
-      {
-        "word": "describe",
-        "type": "",
-        "meaning": "mô tả"
-      },
-      {
-        "word": "entail",
-        "type": "",
-        "meaning": "bao gồm, kéo theo"
-      },
-      {
-        "word": "job",
-        "type": "n.",
-        "meaning": "công việc"
-      }
-    ],
-    "id": "d0872",
-    "difficulty": "easy"
-  },
-  {
-    "question": "Jenkins Business Review has asked thousands of people in a wide range of professions to describe______ their jobs entail.",
-    "options": {
-      "A": "what",
-      "B": "how",
-      "C": "when",
-      "D": "which"
-    },
-    "correct_answer": "A",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "A. what (những gì/điều gì): Đúng. What giới thiệu mệnh đề danh từ và đóng vai trò tân ngữ của động từ entail. Cấu trúc: describe what + S + V. B. how (như thế nào): Hỏi về phương thức hoặc cách thức, không phù hợp với ý nghĩa mô tả những nhiệm vụ công việc bao gồm. C. when (khi nào): Hỏi về thời gian, không phù hợp. D. which (cái nào): Dùng để lựa chọn giữa những đối tượng xác định, không phù hợp trong ngữ cảnh này.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Tạp chí Jenkins Business Review đã yêu cầu hàng nghìn người thuộc nhiều ngành nghề khác nhau mô tả những công việc của họ bao gồm những gì.",
-    "core_vocabulary": [
-      {
-        "word": "a wide range of",
-        "type": "phr.",
-        "meaning": "nhiều loại, phạm vi rộng"
-      },
-      {
-        "word": "profession",
-        "type": "n.",
-        "meaning": "ngành nghề, nghề nghiệp"
-      },
-      {
-        "word": "describe",
-        "type": "",
-        "meaning": "mô tả"
-      },
-      {
-        "word": "entail",
-        "type": "",
-        "meaning": "bao gồm, kéo theo"
-      },
-      {
-        "word": "job",
-        "type": "n.",
-        "meaning": "công việc"
-      }
-    ],
-    "id": "d0897",
     "difficulty": "medium"
   },
   {
-    "question": "______ responding to the restaurant survey will receive a $10 gift certificate to the Rangely Cafe.",
+    "id": "q1368",
+    "question": "The manager wants to know ------- might be willing to work over the weekend.",
     "options": {
-      "A": "Whoever",
-      "B": "Whose",
-      "C": "Someone",
-      "D": "Everyone"
-    },
-    "correct_answer": "D",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "D. Everyone (mọi người): Đúng. Everyone là đại từ bất định, đóng vai trò chủ ngữ của động từ will receive. Cụm responding to the restaurant survey là cụm phân từ hiện tại bổ nghĩa cho Everyone, mang nghĩa những người tham gia trả lời khảo sát. A. Whoever (bất cứ ai): Không phù hợp vì sau whoever cần một mệnh đề có động từ chia thì, ví dụ: Whoever responds to the survey .... Không dùng Whoever responding. B. Whose (của ai): Là từ sở hữu, cần đi kèm danh từ, không phù hợp. C. Someone (một người nào đó): Có thể kết hợp với cụm phân từ trong một số ngữ cảnh, nhưng không phù hợp bằng Everyone vì câu nói về tất cả những người trả lời khảo sát và phần thưởng dành cho họ.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Tất cả những người tham gia trả lời khảo sát về nhà hàng sẽ nhận được phiếu quà tặng trị giá 10 đô la tại quán cà phê Rangely.",
-    "core_vocabulary": [
-      {
-        "word": "respond to",
-        "type": "phr.",
-        "meaning": "phản hồi, trả lời"
-      },
-      {
-        "word": "restaurant survey",
-        "type": "phr.",
-        "meaning": "khảo sát về nhà hàng"
-      },
-      {
-        "word": "receive",
-        "type": "",
-        "meaning": "nhận"
-      },
-      {
-        "word": "gift certificate",
-        "type": "n.",
-        "meaning": "phiếu quà tặng"
-      },
-      {
-        "word": "worth $10",
-        "type": "phr.",
-        "meaning": "trị giá 10 đô la"
-      }
-    ],
-    "id": "d0895",
-    "difficulty": "medium"
-  },
-  {
-    "question": "The people at the party were worried about Janet because no one was aware ______ she had gone.",
-    "options": {
-      "A": "where that",
-      "B": "of where",
-      "C": "of the place",
-      "D": "the place"
+      "A": "how",
+      "B": "who",
+      "C": "those",
+      "D": "whom"
     },
     "correct_answer": "B",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "B. of where: Đúng. Cụm từ be aware of có nghĩa là \"biết, nhận thức được\". Sau giới từ of có thể là mệnh đề danh từ bắt đầu bằng where. Cấu trúc: be aware of + where + S + V. A. where that: Sai vì không sử dụng đồng thời where và that để mở đầu mệnh đề này. C. of the place: Không phù hợp vì the place là cụm danh từ, nhưng phía sau lại có mệnh đề she had gone mà không có từ nối thích hợp. D. the place: Sai vì thiếu giới từ of sau tính từ aware, đồng thời không kết nối được với mệnh đề phía sau.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "\"Mọi người tại bữa tiệc lo lắng cho Janet vì không ai biết cô ấy đã đi đâu.\"",
+    "explanation_reason": "'Who' đóng vai trò chủ ngữ trong mệnh đề danh ngữ sau 'know'.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Quản lý muốn biết ai có thể sẵn lòng làm việc vào cuối tuần.",
     "core_vocabulary": [
       {
-        "word": "party",
-        "type": "n.",
-        "meaning": "bữa tiệc"
-      },
-      {
-        "word": "be worried about",
-        "type": "phr.",
-        "meaning": "lo lắng về"
-      },
-      {
-        "word": "be aware of",
-        "type": "phr.",
-        "meaning": "biết, nhận thức được"
-      },
-      {
-        "word": "where",
-        "type": "",
-        "meaning": "ở đâu"
-      },
-      {
-        "word": "go",
-        "type": "",
-        "meaning": "đi"
+        "word": "willing",
+        "type": "adj.",
+        "meaning": "sẵn lòng"
       }
     ],
-    "id": "d0915",
     "difficulty": "medium"
   },
   {
@@ -74799,6 +73727,176 @@ export const grammarQuestions = [
       }
     ],
     "id": "d0893",
+    "difficulty": "medium"
+  },
+  {
+    "question": "\"I'm looking for the mail. Do you know ______?\" \"Usually it comes by 4:00\"",
+    "options": {
+      "A": "when it will arrive",
+      "B": "when it does arrive",
+      "C": "when does it arrive",
+      "D": "when will it arrive"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "A. when it will arrive: Đúng. Đây là câu hỏi gián tiếp (indirect question), sử dụng cấu trúc Do you know + từ để hỏi + S + V. Vì vậy, sau when phải là chủ ngữ it, tiếp theo là động từ will arrive. B. when it does arrive: Không phù hợp về nghĩa. Does ở đây nhấn mạnh hành động đến, nhưng không diễn đạt tự nhiên câu hỏi về thời điểm trong tương lai. C. when does it arrive: Sai trật tự từ. Đây là cấu trúc câu hỏi trực tiếp, trong khi câu này cần câu hỏi gián tiếp. D. when will it arrive: Sai trật tự từ vì câu hỏi gián tiếp không đảo trợ động từ will lên trước chủ ngữ.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "\"Tôi đang tìm thư. Bạn có biết khi nào thư sẽ đến không?\" \"Thông thường thư đến trước 4 giờ.\"",
+    "core_vocabulary": [
+      {
+        "word": "look for",
+        "type": "phr.",
+        "meaning": "tìm kiếm"
+      },
+      {
+        "word": "mail",
+        "type": "",
+        "meaning": "thư, bưu phẩm"
+      },
+      {
+        "word": "arrive",
+        "type": "v.",
+        "meaning": "đến nơi"
+      },
+      {
+        "word": "usually",
+        "type": "adv.",
+        "meaning": "thường xuyên, thông thường"
+      }
+    ],
+    "id": "d0907",
+    "difficulty": "medium"
+  },
+  {
+    "question": "\"I haven't seen you for a long time\". \"I just forgot ______.\"",
+    "options": {
+      "A": "which your name was",
+      "B": "what was your name",
+      "C": "who your name was",
+      "D": "what your name was"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "D. what your name was: Đúng. Sau động từ forgot là mệnh đề danh từ bắt đầu bằng what. Đây là câu hỏi gián tiếp nên sử dụng trật tự what + S + V, không đảo động từ was lên trước chủ ngữ. A. which your name was: Không phù hợp vì which thường dùng khi lựa chọn giữa một số đối tượng xác định; ở đây người nói muốn hỏi lại tên của người đối diện. B. what was your name: Sai trật tự từ vì đây là cấu trúc câu hỏi trực tiếp. C. who your name was: Sai nghĩa vì who dùng để hỏi về người, không dùng để hỏi tên theo cách này.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "\"Lâu rồi tôi không gặp bạn.\" \"Tôi vừa quên mất tên bạn là gì.\"",
+    "core_vocabulary": [
+      {
+        "word": "haven't seen",
+        "type": "phr.",
+        "meaning": "đã không gặp"
+      },
+      {
+        "word": "for a long time",
+        "type": "phr.",
+        "meaning": "trong một thời gian dài"
+      },
+      {
+        "word": "forget",
+        "type": "",
+        "meaning": "quên"
+      },
+      {
+        "word": "name",
+        "type": "v.",
+        "meaning": "tên"
+      }
+    ],
+    "id": "d0913",
+    "difficulty": "medium"
+  },
+  {
+    "question": "\"Could you help me for a while?\" \"Sure. Tell me what ______ me to do\"",
+    "options": {
+      "A": "you want",
+      "B": "want",
+      "C": "do you want",
+      "D": "you do want"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "A. you want: Đúng. Câu sử dụng mệnh đề danh từ bắt đầu bằng what, làm tân ngữ cho động từ tell. Trong câu hỏi gián tiếp, trật tự từ là what + S + V. B. want: Sai vì thiếu chủ ngữ you. C. do you want: Sai trật tự từ. Đây là dạng đảo trợ động từ của câu hỏi trực tiếp, không dùng trong mệnh đề danh từ. D. you do want: Không phù hợp trong ngữ cảnh này. Do thường được dùng để nhấn mạnh động từ, nhưng không cần thiết ở đây.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "\"Bạn có thể giúp tôi một lát được không?\" \"Chắc chắn rồi. Hãy nói cho tôi biết bạn muốn tôi làm gì.\"",
+    "core_vocabulary": [
+      {
+        "word": "help",
+        "type": "",
+        "meaning": "giúp đỡ"
+      },
+      {
+        "word": "for a while",
+        "type": "phr.",
+        "meaning": "trong một khoảng thời gian ngắn"
+      },
+      {
+        "word": "tell",
+        "type": "",
+        "meaning": "nói, cho biết"
+      },
+      {
+        "word": "want somebody to do something",
+        "type": "phr.",
+        "meaning": "muốn ai làm việc gì"
+      }
+    ],
+    "id": "d0908",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1433",
+    "question": "The finance team is still debating ------- to lease or to purchase the new delivery vans.",
+    "options": {
+      "A": "whose",
+      "B": "about",
+      "C": "that",
+      "D": "whether"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "Cấu trúc 'whether + to V ... or to V' dùng để nêu sự lựa chọn giữa hai phương án. 'That' không đi được với động từ nguyên mẫu, 'about' là giới từ.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
+    "translation": "Bộ phận tài chính vẫn đang cân nhắc nên thuê hay nên mua những chiếc xe tải giao hàng mới.",
+    "core_vocabulary": [
+      {
+        "word": "lease",
+        "type": "v.",
+        "meaning": "thuê (dài hạn)"
+      },
+      {
+        "word": "delivery van",
+        "type": "n.",
+        "meaning": "xe tải giao hàng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1482",
+    "question": "The project sponsor wants to know ------- the delay in the PERT chart will affect the final delivery date.",
+    "options": {
+      "A": "whose",
+      "B": "about",
+      "C": "whether",
+      "D": "that"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Whether' dùng trong mệnh đề danh ngữ để chỉ sự nghi vấn/giả định.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
+    "translation": "Nhà tài trợ dự án muốn biết liệu sự chậm trễ trong biểu đồ PERT có ảnh hưởng đến ngày giao hàng cuối cùng hay không.",
+    "core_vocabulary": [
+      {
+        "word": "sponsor",
+        "type": "n.",
+        "meaning": "nhà tài trợ"
+      },
+      {
+        "word": "affect",
+        "type": "v.",
+        "meaning": "ảnh hưởng"
+      }
+    ],
     "difficulty": "medium"
   },
   {
@@ -74855,418 +73953,539 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "I often wonder ______ he is getting on.",
-    "options": {
-      "A": "what",
-      "B": "how",
-      "C": "that",
-      "D": "why"
-    },
-    "correct_answer": "B",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "B. how: Đúng. Cấu trúc How is someone getting on? có nghĩa là \"Ai đó đang sống/tiến triển thế nào?\". Khi chuyển thành câu hỏi gián tiếp sau wonder, ta dùng how + S + V: I wonder how he is getting on. A. what: Không phù hợp vì what hỏi về sự vật hoặc thông tin cụ thể, không diễn đạt ý hỏi về tình hình hay sự tiến triển. C. that: Không phù hợp vì that chỉ giới thiệu một mệnh đề nội dung, không thể hiện ý hỏi. D. why: Có nghĩa là \"tại sao\", không phù hợp với ý muốn biết tình hình của người đó.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "\"Tôi thường tự hỏi anh ấy dạo này thế nào.\"",
-    "core_vocabulary": [
-      {
-        "word": "often",
-        "type": "",
-        "meaning": "thường xuyên"
-      },
-      {
-        "word": "wonder",
-        "type": "",
-        "meaning": "tự hỏi"
-      },
-      {
-        "word": "get on",
-        "type": "phr.",
-        "meaning": "tiến triển, xoay xở, sống thế nào"
-      },
-      {
-        "word": "how",
-        "type": "",
-        "meaning": "như thế nào"
-      }
-    ],
-    "id": "d0916",
-    "difficulty": "medium"
-  },
-  {
-    "question": "\"I'm looking for the mail. Do you know ______?\" \"Usually it comes by 4:00\"",
-    "options": {
-      "A": "when it will arrive",
-      "B": "when it does arrive",
-      "C": "when does it arrive",
-      "D": "when will it arrive"
-    },
-    "correct_answer": "A",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "A. when it will arrive: Đúng. Đây là câu hỏi gián tiếp (indirect question), sử dụng cấu trúc Do you know + từ để hỏi + S + V. Vì vậy, sau when phải là chủ ngữ it, tiếp theo là động từ will arrive. B. when it does arrive: Không phù hợp về nghĩa. Does ở đây nhấn mạnh hành động đến, nhưng không diễn đạt tự nhiên câu hỏi về thời điểm trong tương lai. C. when does it arrive: Sai trật tự từ. Đây là cấu trúc câu hỏi trực tiếp, trong khi câu này cần câu hỏi gián tiếp. D. when will it arrive: Sai trật tự từ vì câu hỏi gián tiếp không đảo trợ động từ will lên trước chủ ngữ.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "\"Tôi đang tìm thư. Bạn có biết khi nào thư sẽ đến không?\" \"Thông thường thư đến trước 4 giờ.\"",
-    "core_vocabulary": [
-      {
-        "word": "look for",
-        "type": "phr.",
-        "meaning": "tìm kiếm"
-      },
-      {
-        "word": "mail",
-        "type": "",
-        "meaning": "thư, bưu phẩm"
-      },
-      {
-        "word": "arrive",
-        "type": "v.",
-        "meaning": "đến nơi"
-      },
-      {
-        "word": "usually",
-        "type": "adv.",
-        "meaning": "thường xuyên, thông thường"
-      }
-    ],
-    "id": "d0907",
-    "difficulty": "medium"
-  },
-  {
-    "question": "The product development team cannot say ______ the new line of products will be released.",
-    "options": {
-      "A": "which",
-      "B": "who",
-      "C": "what",
-      "D": "when"
-    },
-    "correct_answer": "D",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "D. when (khi nào): Đúng. Câu hỏi gián tiếp cần hỏi về thời điểm dòng sản phẩm mới được ra mắt. Cấu trúc: say when + S + V. A. which (cái nào): Dùng để lựa chọn giữa các đối tượng, không phù hợp vì câu hỏi về thời gian. B. who (ai): Hỏi về người, không phù hợp. C. what (cái gì): Hỏi về sự vật hoặc thông tin, không diễn tả thời điểm.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Nhóm phát triển sản phẩm không thể cho biết khi nào dòng sản phẩm mới sẽ được ra mắt.",
-    "core_vocabulary": [
-      {
-        "word": "product development team",
-        "type": "phr.",
-        "meaning": "nhóm phát triển sản phẩm"
-      },
-      {
-        "word": "say",
-        "type": "",
-        "meaning": "nói, cho biết"
-      },
-      {
-        "word": "a line of products",
-        "type": "phr.",
-        "meaning": "một dòng sản phẩm"
-      },
-      {
-        "word": "release",
-        "type": "v.",
-        "meaning": "ra mắt, phát hành"
-      }
-    ],
-    "id": "d0870",
-    "difficulty": "medium"
-  },
-  {
-    "question": "The product development team cannot say ______ the new line of products will be released.",
-    "options": {
-      "A": "which",
-      "B": "who",
-      "C": "what",
-      "D": "when"
-    },
-    "correct_answer": "D",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "D. when (khi nào): Đúng. When giới thiệu mệnh đề danh từ làm tân ngữ cho động từ say, diễn tả thời điểm dòng sản phẩm mới được ra mắt. A. which (cái nào): Dùng để lựa chọn giữa các đối tượng xác định, không phù hợp với ý nghĩa hỏi về thời gian. B. who (ai): Hỏi về người, không phù hợp. C. what (cái gì): Hỏi về sự vật hoặc thông tin, không diễn tả thời điểm.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Nhóm phát triển sản phẩm không thể cho biết khi nào dòng sản phẩm mới sẽ được ra mắt.",
-    "core_vocabulary": [
-      {
-        "word": "product development team",
-        "type": "phr.",
-        "meaning": "nhóm phát triển sản phẩm"
-      },
-      {
-        "word": "say",
-        "type": "",
-        "meaning": "nói, cho biết"
-      },
-      {
-        "word": "a line of products",
-        "type": "phr.",
-        "meaning": "một dòng sản phẩm"
-      },
-      {
-        "word": "release",
-        "type": "v.",
-        "meaning": "ra mắt, phát hành"
-      }
-    ],
-    "id": "d0902",
-    "difficulty": "medium"
-  },
-  {
-    "question": "The board of directors is discussing ______ they will maintain their core technology.",
-    "options": {
-      "A": "who",
-      "B": "which",
-      "C": "how",
-      "D": "what"
-    },
-    "correct_answer": "C",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "C. how (bằng cách nào/như thế nào): Đúng. Câu hỏi gián tiếp cần một từ để hỏi về phương thức duy trì công nghệ cốt lõi. Cấu trúc: discuss how + S + V. A. who (ai): Hỏi về người, không phù hợp với ý nghĩa câu. B. which (cái nào): Dùng để lựa chọn giữa những đối tượng xác định, không phù hợp. D. what (cái gì): Hỏi về sự vật hoặc thông tin, nhưng không diễn tả phương thức thực hiện như câu này.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Hội đồng quản trị đang thảo luận về cách họ sẽ duy trì công nghệ cốt lõi của mình.",
-    "core_vocabulary": [
-      {
-        "word": "board of directors",
-        "type": "n.",
-        "meaning": "hội đồng quản trị"
-      },
-      {
-        "word": "discuss",
-        "type": "v.",
-        "meaning": "thảo luận"
-      },
-      {
-        "word": "maintain",
-        "type": "v.",
-        "meaning": "duy trì"
-      },
-      {
-        "word": "core technology",
-        "type": "n.",
-        "meaning": "công nghệ cốt lõi"
-      }
-    ],
-    "id": "d0869",
-    "difficulty": "medium"
-  },
-  {
-    "question": "The board of directors is discussing ______ they will maintain their core technology.",
-    "options": {
-      "A": "who",
-      "B": "which",
-      "C": "how",
-      "D": "what"
-    },
-    "correct_answer": "C",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "C. how (bằng cách nào/như thế nào): Đúng. How giới thiệu mệnh đề danh từ nghi vấn gián tiếp, diễn tả phương thức duy trì công nghệ cốt lõi. Cấu trúc: discuss how + S + V. A. who (ai): Hỏi về người, không phù hợp. B. which (cái nào): Dùng để lựa chọn giữa các đối tượng xác định, không phù hợp với ý nghĩa câu. D. what (cái gì): Hỏi về sự vật hoặc thông tin, nhưng câu cần diễn tả cách thức duy trì công nghệ.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Hội đồng quản trị đang thảo luận về cách họ sẽ duy trì công nghệ cốt lõi của mình.",
-    "core_vocabulary": [
-      {
-        "word": "board of directors",
-        "type": "n.",
-        "meaning": "hội đồng quản trị"
-      },
-      {
-        "word": "discuss",
-        "type": "v.",
-        "meaning": "thảo luận"
-      },
-      {
-        "word": "maintain",
-        "type": "v.",
-        "meaning": "duy trì"
-      },
-      {
-        "word": "core technology",
-        "type": "n.",
-        "meaning": "công nghệ cốt lõi"
-      }
-    ],
-    "id": "d0900",
-    "difficulty": "medium"
-  },
-  {
-    "question": "Primo Publishing has not yet decided ______ they will introduce their new software's features.",
-    "options": {
-      "A": "which",
-      "B": "who",
-      "C": "what",
-      "D": "when"
-    },
-    "correct_answer": "D",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "D. when (khi nào): Đúng. When giới thiệu mệnh đề danh từ làm tân ngữ cho động từ decided, diễn tả thời điểm giới thiệu các tính năng mới của phần mềm. A. which (cái nào): Dùng để lựa chọn giữa các đối tượng xác định, không phù hợp với ý nghĩa về thời gian. B. who (ai): Hỏi về người, không phù hợp. C. what (cái gì): Hỏi về sự vật hoặc thông tin, không diễn tả thời điểm.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Nhà xuất bản Primo vẫn chưa quyết định khi nào họ sẽ giới thiệu các tính năng mới của phần mềm.",
-    "core_vocabulary": [
-      {
-        "word": "publishing",
-        "type": "",
-        "meaning": "hoạt động xuất bản"
-      },
-      {
-        "word": "decide",
-        "type": "v.",
-        "meaning": "quyết định"
-      },
-      {
-        "word": "introduce",
-        "type": "v.",
-        "meaning": "giới thiệu"
-      },
-      {
-        "word": "software",
-        "type": "n.",
-        "meaning": "phần mềm"
-      },
-      {
-        "word": "feature",
-        "type": "v.",
-        "meaning": "tính năng"
-      },
-      {
-        "word": "not yet",
-        "type": "phr.",
-        "meaning": "vẫn chưa"
-      }
-    ],
-    "id": "d0894",
-    "difficulty": "medium"
-  },
-  {
-    "question": "______ is a question scientists have yet to answer.",
-    "options": {
-      "A": "How many moons does Pluto have",
-      "B": "How many moons Pluto has",
-      "C": "Pluto has how many moons",
-      "D": "Pluto's moons number"
-    },
-    "correct_answer": "B",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "B. How many moons Pluto has: Đúng. Cụm How many moons Pluto has là mệnh đề danh từ, đóng vai trò chủ ngữ của câu. Trong mệnh đề danh từ, trật tự từ là từ để hỏi + S + V, không đảo trợ động từ. A. How many moons does Pluto have: Sai vì sử dụng trật tự từ của câu hỏi trực tiếp, với trợ động từ does đứng trước chủ ngữ. C. Pluto has how many moons: Sai trật tự từ trong mệnh đề danh từ. D. Pluto's moons number: Không tạo thành mệnh đề danh từ phù hợp với cấu trúc câu.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "\"Pluto có bao nhiêu mặt trăng là một câu hỏi mà các nhà khoa học vẫn chưa tìm được lời giải.\"",
-    "core_vocabulary": [
-      {
-        "word": "moon",
-        "type": "",
-        "meaning": "mặt trăng"
-      },
-      {
-        "word": "Pluto",
-        "type": "",
-        "meaning": "sao Diêm Vương"
-      },
-      {
-        "word": "scientist",
-        "type": "",
-        "meaning": "nhà khoa học"
-      },
-      {
-        "word": "question",
-        "type": "n.",
-        "meaning": "câu hỏi"
-      },
-      {
-        "word": "have yet to do something",
-        "type": "phr.",
-        "meaning": "vẫn chưa làm điều gì"
-      },
-      {
-        "word": "answer",
-        "type": "v.",
-        "meaning": "trả lời, giải đáp"
-      }
-    ],
-    "id": "d0909",
-    "difficulty": "medium"
-  },
-  {
-    "question": "Please tell the person in charge to let us know ______ the assessment forms have been completed by the participants.",
+    "question": "When asked ______ she has interviewed with other companies, she denied having done so.",
     "options": {
       "A": "when",
-      "B": "that",
-      "C": "what",
-      "D": "whatever"
+      "B": "whenever",
+      "C": "while",
+      "D": "whether"
     },
-    "correct_answer": "A",
+    "correct_answer": "D",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "A. when (khi nào): Đúng. When giới thiệu mệnh đề danh từ làm tân ngữ cho cụm động từ let us know, diễn tả thời điểm các biểu mẫu đánh giá được hoàn thành. B. that (rằng): Có thể giới thiệu một mệnh đề danh từ, nhưng không diễn đạt được ý hỏi về thời điểm hoàn thành. C. what (cái gì): Hỏi về sự vật hoặc thông tin, không phù hợp với ý nghĩa câu. D. whatever (bất cứ điều gì): Không phù hợp vì câu cần hỏi về thời gian cụ thể.",
+    "explanation_reason": "D. whether (liệu có ... hay không): Đúng. Whether giới thiệu mệnh đề danh từ mang ý nghĩa nghi vấn gián tiếp, diễn tả việc cô ấy có phỏng vấn với các công ty khác hay không. Cấu trúc: ask whether + S + V. A. when (khi nào): Hỏi về thời gian, không phù hợp với ý nghĩa câu. B. whenever (bất cứ khi nào): Chỉ thời điểm lặp lại, không phù hợp. C. while (trong khi): Diễn tả hai hành động đồng thời hoặc sự tương phản, không phù hợp.",
     "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Vui lòng báo với người phụ trách để họ cho chúng tôi biết khi nào những biểu mẫu đánh giá được các thành viên tham gia hoàn thành.",
+    "translation": "Khi được hỏi liệu cô ấy đã phỏng vấn với các công ty khác hay chưa, cô ấy phủ nhận việc đã làm như vậy.",
     "core_vocabulary": [
       {
-        "word": "person in charge",
-        "type": "phr.",
-        "meaning": "người phụ trách"
-      },
-      {
-        "word": "let somebody know",
-        "type": "phr.",
-        "meaning": "cho ai biết"
-      },
-      {
-        "word": "assessment form",
-        "type": "phr.",
-        "meaning": "biểu mẫu đánh giá"
-      },
-      {
-        "word": "complete",
+        "word": "interview",
         "type": "",
-        "meaning": "hoàn thành"
+        "meaning": "phỏng vấn"
       },
       {
-        "word": "participant",
+        "word": "company",
         "type": "n.",
-        "meaning": "người tham gia"
+        "meaning": "công ty"
+      },
+      {
+        "word": "deny",
+        "type": "",
+        "meaning": "phủ nhận"
+      },
+      {
+        "word": "having done so",
+        "type": "phr.",
+        "meaning": "đã làm như vậy"
       }
     ],
-    "id": "d0880",
+    "id": "d0878",
     "difficulty": "medium"
   },
   {
-    "question": "If you would like to see ______ our products are made, we are happy to show you around our factory.",
+    "id": "q1392",
+    "question": "Please inform the human resources department ------- you will be able to attend the mandatory safety training.",
     "options": {
-      "A": "during",
-      "B": "about",
-      "C": "how",
-      "D": "whom"
+      "A": "whether",
+      "B": "that",
+      "C": "whose",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Whether' dùng để hỏi xem liệu việc đó có xảy ra hay không.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
+    "translation": "Vui lòng thông báo cho bộ phận nhân sự liệu bạn có thể tham gia buổi đào tạo an toàn bắt buộc hay không.",
+    "core_vocabulary": [
+      {
+        "word": "mandatory",
+        "type": "adj.",
+        "meaning": "bắt buộc"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "question": "Please let our sales representative know ______ you would prefer to receive your order by mail or courier if you need to get it earlier.",
+    "options": {
+      "A": "Than",
+      "B": "Whereas",
+      "C": "Whether",
+      "D": "Such"
     },
     "correct_answer": "C",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "C. how (như thế nào/bằng cách nào): Đúng. How giới thiệu mệnh đề danh từ làm tân ngữ cho động từ see, diễn tả cách thức sản phẩm được sản xuất. A. during (trong suốt): Là giới từ chỉ thời gian, cần đi với danh từ hoặc cụm danh từ. B. about (về): Là giới từ, không thể dùng để giới thiệu mệnh đề danh từ theo cấu trúc này. D. whom (ai): Đại từ dùng để hỏi hoặc thay thế người ở vị trí tân ngữ, không phù hợp với ý nghĩa câu.",
+    "explanation_reason": "C. Whether (liệu ... hay ...): Đúng. Cấu trúc whether ... or ... được dùng để diễn tả sự lựa chọn giữa hai khả năng. Ở đây là nhận đơn hàng qua đường bưu điện hay dịch vụ chuyển phát. A. Than (hơn): Dùng trong cấu trúc so sánh, không phù hợp. B. Whereas (trong khi/trái lại): Dùng để thể hiện sự tương phản giữa hai mệnh đề. D. Such (như vậy): Từ hạn định hoặc đại từ, không thể giới thiệu mệnh đề lựa chọn trong câu này.",
     "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Nếu bạn muốn xem các sản phẩm của chúng tôi được sản xuất như thế nào, chúng tôi rất sẵn lòng đưa bạn tham quan nhà máy.",
+    "translation": "Nếu bạn cần nhận đơn hàng sớm hơn, vui lòng cho đại diện bán hàng của chúng tôi biết liệu bạn muốn nhận hàng qua đường bưu điện hay dịch vụ chuyển phát.",
     "core_vocabulary": [
       {
-        "word": "would like to",
-        "type": "phr.",
-        "meaning": "muốn"
-      },
-      {
-        "word": "product",
-        "type": "",
-        "meaning": "sản phẩm"
-      },
-      {
-        "word": "be made",
-        "type": "phr.",
-        "meaning": "được sản xuất"
-      },
-      {
-        "word": "be happy to",
-        "type": "phr.",
-        "meaning": "rất sẵn lòng"
-      },
-      {
-        "word": "show somebody around",
-        "type": "phr.",
-        "meaning": "đưa ai đi tham quan"
-      },
-      {
-        "word": "factory",
+        "word": "sales representative",
         "type": "n.",
-        "meaning": "nhà máy"
+        "meaning": "đại diện bán hàng"
+      },
+      {
+        "word": "prefer",
+        "type": "v.",
+        "meaning": "thích hơn, ưu tiên"
+      },
+      {
+        "word": "receive",
+        "type": "",
+        "meaning": "nhận"
+      },
+      {
+        "word": "order",
+        "type": "",
+        "meaning": "đơn hàng"
+      },
+      {
+        "word": "by mail",
+        "type": "phr.",
+        "meaning": "qua đường bưu điện"
+      },
+      {
+        "word": "courier",
+        "type": "n.",
+        "meaning": "dịch vụ chuyển phát"
+      },
+      {
+        "word": "earlier",
+        "type": "adj.",
+        "meaning": "sớm hơn"
       }
     ],
-    "id": "d0882",
+    "id": "d0883",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1467",
+    "question": "Please ask the warehouse supervisor ------- there is enough space to store the incoming shipment of fresh produce.",
+    "options": {
+      "A": "whether",
+      "B": "that",
+      "C": "whose",
+      "D": "which"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Whether' dùng để hỏi xem liệu việc đó có hay không.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
+    "translation": "Vui lòng hỏi giám sát kho xem liệu có đủ chỗ để lưu trữ lô hàng nông sản tươi mới sắp về hay không.",
+    "core_vocabulary": [
+      {
+        "word": "fresh produce",
+        "type": "n.",
+        "meaning": "nông sản tươi"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "question": "It is difficult to determine ______ Mr. Thomson is the best person to lead the project.",
+    "options": {
+      "A": "whether",
+      "B": "what",
+      "C": "so that",
+      "D": "for"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "A. whether (liệu ... có hay không): Đúng. Whether giới thiệu mệnh đề danh từ làm tân ngữ cho động từ determine. Cấu trúc: determine whether + S + V. B. what (điều gì): Không phù hợp vì câu cần xác định ông Thomson có phải người phù hợp nhất hay không, chứ không phải điều gì. C. so that (để mà): Liên từ chỉ mục đích, không phù hợp với cấu trúc. D. for (cho/bởi vì): Giới từ, không thể giới thiệu mệnh đề danh từ theo cách này.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Rất khó để xác định liệu ông Thomson có phải là người phù hợp nhất để lãnh đạo dự án hay không.",
+    "core_vocabulary": [
+      {
+        "word": "difficult",
+        "type": "adj.",
+        "meaning": "khó khăn"
+      },
+      {
+        "word": "determine",
+        "type": "v.",
+        "meaning": "xác định"
+      },
+      {
+        "word": "lead",
+        "type": "v.",
+        "meaning": "lãnh đạo, dẫn dắt"
+      },
+      {
+        "word": "project",
+        "type": "n.",
+        "meaning": "dự án"
+      }
+    ],
+    "id": "d0890",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1402",
+    "question": "The manager needs to determine ------- of the two candidates is better suited for the logistics role.",
+    "options": {
+      "A": "whose",
+      "B": "which",
+      "C": "who",
+      "D": "that"
+    },
+    "correct_answer": "B",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Which' dùng để lựa chọn trong một số lượng giới hạn các phương án.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Người quản lý cần xác định xem ai trong số hai ứng viên phù hợp hơn cho vai trò hậu cần.",
+    "core_vocabulary": [
+      {
+        "word": "suited",
+        "type": "adj.",
+        "meaning": "phù hợp"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1452",
+    "question": "The committee must decide ------- of the two proposed venues better suits a three-day conference.",
+    "options": {
+      "A": "which",
+      "B": "who",
+      "C": "whose",
+      "D": "that"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "Khi chọn giữa một số lựa chọn đã xác định, ta dùng 'which of + danh từ'. 'Who' dùng cho người, 'that' không đứng trước 'of'.",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'which of'",
+    "translation": "Uỷ ban phải quyết định địa điểm nào trong hai địa điểm được đề xuất phù hợp hơn cho một hội nghị ba ngày.",
+    "core_vocabulary": [
+      {
+        "word": "venue",
+        "type": "n.",
+        "meaning": "địa điểm tổ chức"
+      },
+      {
+        "word": "suit",
+        "type": "v.",
+        "meaning": "phù hợp với"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1502",
+    "question": "The board needs to decide ------- of the two marketing strategies aligns better with our core corporate values.",
+    "options": {
+      "A": "which",
+      "B": "whose",
+      "C": "who",
+      "D": "that"
+    },
+    "correct_answer": "A",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Which' dùng để lựa chọn trong một số lượng giới hạn các phương án.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Hội đồng quản trị cần quyết định chiến lược tiếp thị nào trong hai chiến lược phù hợp hơn với các giá trị cốt lõi của công ty chúng ta.",
+    "core_vocabulary": [
+      {
+        "word": "align",
+        "type": "v.",
+        "meaning": "phù hợp/căn chỉnh"
+      },
+      {
+        "word": "corporate values",
+        "type": "n.",
+        "meaning": "các giá trị doanh nghiệp"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1427",
+    "question": "The manager must decide ------- of the two pallet types is best suited for securing the fragile electronic components.",
+    "options": {
+      "A": "who",
+      "B": "whose",
+      "C": "that",
+      "D": "which"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Which' dùng để lựa chọn trong một số lượng giới hạn các phương án.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Người quản lý phải quyết định loại pallet nào trong hai loại là phù hợp nhất để cố định các linh kiện điện tử dễ vỡ.",
+    "core_vocabulary": [
+      {
+        "word": "fragile",
+        "type": "adj.",
+        "meaning": "dễ vỡ"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1366",
+    "question": "The online questionnaire allows prospective car buyers to determine ------- vehicle might suit them best.",
+    "options": {
+      "A": "their",
+      "B": "that",
+      "C": "another",
+      "D": "which"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Which' được dùng để lựa chọn trong một số lượng hạn chế các phương án.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Bảng câu hỏi trực tuyến cho phép những người mua xe tiềm năng xác định chiếc xe nào có thể phù hợp với họ nhất.",
+    "core_vocabulary": [
+      {
+        "word": "questionnaire",
+        "type": "n.",
+        "meaning": "bảng câu hỏi"
+      },
+      {
+        "word": "prospective",
+        "type": "adj.",
+        "meaning": "tiềm năng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1383",
+    "question": "The board of directors will decide ------- the proposed merger with Zenith Corp is financially viable.",
+    "options": {
+      "A": "whose",
+      "B": "whether",
+      "C": "about",
+      "D": "that"
+    },
+    "correct_answer": "B",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Whether' dùng trong mệnh đề danh ngữ để chỉ sự lựa chọn/nghi vấn (có hay không).",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
+    "translation": "Hội đồng quản trị sẽ quyết định xem liệu việc sáp nhập được đề xuất với Zenith Corp có khả thi về mặt tài chính hay không.",
+    "core_vocabulary": [
+      {
+        "word": "merger",
+        "type": "n.",
+        "meaning": "sự sáp nhập"
+      },
+      {
+        "word": "viable",
+        "type": "adj.",
+        "meaning": "khả thi"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1408",
+    "question": "Management needs to evaluate ------- the new VNACCS/VCIS integration will improve overall clearance productivity.",
+    "options": {
+      "A": "whose",
+      "B": "about",
+      "C": "whether",
+      "D": "that"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Whether' dùng trong mệnh đề danh ngữ để chỉ sự lựa chọn/nghi vấn (có hay không).",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
+    "translation": "Ban quản lý cần đánh giá xem liệu việc tích hợp VNACCS/VCIS mới có cải thiện năng suất thông quan tổng thể hay không.",
+    "core_vocabulary": [
+      {
+        "word": "clearance",
+        "type": "n.",
+        "meaning": "thông quan"
+      },
+      {
+        "word": "productivity",
+        "type": "n.",
+        "meaning": "năng suất"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "question": "The study will determine ______ drilling new water wells in Nontock County will have a significant impact on groundwater levels.",
+    "options": {
+      "A": "whatever",
+      "B": "while",
+      "C": "whichever",
+      "D": "whether"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "D. whether (liệu rằng/có ... hay không): Đúng. Whether được dùng để giới thiệu mệnh đề danh từ mang ý nghĩa nghi vấn gián tiếp, diễn tả việc xác định một điều có xảy ra hay không. A. whatever (bất cứ điều gì): Không phù hợp vì câu cần diễn đạt sự lựa chọn giữa có hoặc không. B. while (trong khi): Là liên từ chỉ thời gian hoặc sự tương phản, không phù hợp ngữ cảnh. C. whichever (bất cứ cái nào): Dùng khi lựa chọn giữa các đối tượng đã xác định, không phù hợp ở đây.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Nghiên cứu sẽ xác định liệu việc khoan các giếng nước mới tại hạt Nontock có gây ảnh hưởng đáng kể đến mực nước ngầm hay không.",
+    "core_vocabulary": [
+      {
+        "word": "determine",
+        "type": "v.",
+        "meaning": "xác định"
+      },
+      {
+        "word": "drill",
+        "type": "n.",
+        "meaning": "khoan"
+      },
+      {
+        "word": "water well",
+        "type": "phr.",
+        "meaning": "giếng nước"
+      },
+      {
+        "word": "significant impact",
+        "type": "phr.",
+        "meaning": "ảnh hưởng đáng kể"
+      },
+      {
+        "word": "groundwater level",
+        "type": "phr.",
+        "meaning": "mực nước ngầm"
+      }
+    ],
+    "id": "d0867",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Mr. Nam inspects the landscaping work performed by our crews to determine ______ it conforms to company standards.",
+    "options": {
+      "A": "because",
+      "B": "so",
+      "C": "whether",
+      "D": "while"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "C. whether (liệu rằng/có ... hay không): Đúng. Whether giới thiệu mệnh đề danh từ sau động từ determine, diễn tả việc kiểm tra xem công việc có đáp ứng tiêu chuẩn hay không. A. because (bởi vì): Liên từ chỉ nguyên nhân, không phù hợp với ý nghĩa cần xác định. B. so (vì vậy): Diễn tả kết quả, không phù hợp. D. while (trong khi): Diễn tả sự đồng thời hoặc tương phản, không phù hợp.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Ông Nam kiểm tra công việc cảnh quan do các đội thi công của chúng tôi thực hiện để xác định liệu công việc đó có tuân thủ các tiêu chuẩn của công ty hay không.",
+    "core_vocabulary": [
+      {
+        "word": "inspect",
+        "type": "v.",
+        "meaning": "kiểm tra"
+      },
+      {
+        "word": "landscaping",
+        "type": "",
+        "meaning": "công việc thiết kế, xây dựng cảnh quan"
+      },
+      {
+        "word": "perform",
+        "type": "v.",
+        "meaning": "thực hiện"
+      },
+      {
+        "word": "crew",
+        "type": "n.",
+        "meaning": "đội, nhóm nhân viên"
+      },
+      {
+        "word": "determine",
+        "type": "v.",
+        "meaning": "xác định"
+      },
+      {
+        "word": "conform to",
+        "type": "phr.",
+        "meaning": "tuân thủ, phù hợp với"
+      },
+      {
+        "word": "company standards",
+        "type": "phr.",
+        "meaning": "tiêu chuẩn của công ty"
+      }
+    ],
+    "id": "d0873",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1457",
+    "question": "The customs broker needs to verify ------- the imported electronics comply with the updated VNACCS regulations.",
+    "options": {
+      "A": "that",
+      "B": "whose",
+      "C": "whether",
+      "D": "about"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Whether' dùng để hỏi xem liệu việc đó có xảy ra/không (có tuân thủ hay không).",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
+    "translation": "Nhân viên môi giới hải quan cần xác minh xem liệu các thiết bị điện tử nhập khẩu có tuân thủ các quy định VNACCS mới nhất hay không.",
+    "core_vocabulary": [
+      {
+        "word": "customs broker",
+        "type": "n.",
+        "meaning": "nhân viên môi giới hải quan"
+      },
+      {
+        "word": "comply with",
+        "type": "v.",
+        "meaning": "tuân thủ"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1363",
+    "question": "Next year, a team of medical experts will investigate ------- sunlight patterns influence human behavior and skin behavior.",
+    "options": {
+      "A": "whose",
+      "B": "whether",
+      "C": "that",
+      "D": "about"
+    },
+    "correct_answer": "B",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Whether' dùng trong mệnh đề danh ngữ để chỉ sự nghi vấn (có hay không).",
+    "explanation_grammar": "Mệnh đề danh ngữ với 'whether'",
+    "translation": "Năm tới, một nhóm chuyên gia y tế sẽ nghiên cứu xem liệu các mô hình ánh sáng mặt trời có ảnh hưởng đến hành vi của con người và hành vi của da hay không.",
+    "core_vocabulary": [
+      {
+        "word": "investigate",
+        "type": "v.",
+        "meaning": "nghiên cứu/điều tra"
+      },
+      {
+        "word": "influence",
+        "type": "v.",
+        "meaning": "ảnh hưởng"
+      }
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "q1477",
+    "question": "The operations manager needs to determine ------- of the three proposed shipping routes offers the most cost-effective solution.",
+    "options": {
+      "A": "whose",
+      "B": "that",
+      "C": "which",
+      "D": "who"
+    },
+    "correct_answer": "C",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "'Which' dùng để lựa chọn trong một số lượng giới hạn các phương án.",
+    "explanation_grammar": "Mệnh đề danh ngữ với từ để hỏi",
+    "translation": "Giám đốc vận hành cần xác định tuyến đường vận chuyển nào trong ba tuyến được đề xuất mang lại giải pháp tiết kiệm chi phí nhất.",
+    "core_vocabulary": [
+      {
+        "word": "cost-effective",
+        "type": "adj.",
+        "meaning": "tiết kiệm chi phí/hiệu quả về chi phí"
+      }
+    ],
     "difficulty": "medium"
   },
   {
@@ -75376,56 +74595,51 @@ export const grammarQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "A report in the Journal of the Agricultural Society suggests that consumers are increasingly concerned about ______ their produce is grown.",
+    "question": "______ is a question scientists have yet to answer.",
     "options": {
-      "A": "it",
-      "B": "where",
-      "C": "what",
-      "D": "that"
+      "A": "How many moons does Pluto have",
+      "B": "How many moons Pluto has",
+      "C": "Pluto has how many moons",
+      "D": "Pluto's moons number"
     },
     "correct_answer": "B",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "B. where (ở đâu): Đúng. Where giới thiệu mệnh đề danh từ làm tân ngữ cho giới từ about, diễn tả địa điểm trồng trọt nông sản. A. it (nó): Đại từ không thể kết nối hai mệnh đề trong cấu trúc này. C. what (cái gì): Không phù hợp vì câu muốn hỏi về địa điểm trồng nông sản, không phải sự vật. D. that (rằng): Có thể giới thiệu mệnh đề danh từ, nhưng không diễn tả được ý nghĩa địa điểm cần thiết trong câu.",
+    "explanation_reason": "B. How many moons Pluto has: Đúng. Cụm How many moons Pluto has là mệnh đề danh từ, đóng vai trò chủ ngữ của câu. Trong mệnh đề danh từ, trật tự từ là từ để hỏi + S + V, không đảo trợ động từ. A. How many moons does Pluto have: Sai vì sử dụng trật tự từ của câu hỏi trực tiếp, với trợ động từ does đứng trước chủ ngữ. C. Pluto has how many moons: Sai trật tự từ trong mệnh đề danh từ. D. Pluto's moons number: Không tạo thành mệnh đề danh từ phù hợp với cấu trúc câu.",
     "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Một báo cáo trên Tạp chí của Hiệp hội Nông nghiệp cho thấy người tiêu dùng ngày càng quan tâm đến nơi nông sản của họ được trồng.",
+    "translation": "\"Pluto có bao nhiêu mặt trăng là một câu hỏi mà các nhà khoa học vẫn chưa tìm được lời giải.\"",
     "core_vocabulary": [
       {
-        "word": "report",
+        "word": "moon",
         "type": "",
-        "meaning": "báo cáo"
+        "meaning": "mặt trăng"
       },
       {
-        "word": "agricultural society",
+        "word": "Pluto",
+        "type": "",
+        "meaning": "sao Diêm Vương"
+      },
+      {
+        "word": "scientist",
+        "type": "",
+        "meaning": "nhà khoa học"
+      },
+      {
+        "word": "question",
+        "type": "n.",
+        "meaning": "câu hỏi"
+      },
+      {
+        "word": "have yet to do something",
         "type": "phr.",
-        "meaning": "hiệp hội nông nghiệp"
+        "meaning": "vẫn chưa làm điều gì"
       },
       {
-        "word": "suggest",
+        "word": "answer",
         "type": "v.",
-        "meaning": "cho thấy, gợi ý"
-      },
-      {
-        "word": "consumer",
-        "type": "n.",
-        "meaning": "người tiêu dùng"
-      },
-      {
-        "word": "increasingly",
-        "type": "adv.",
-        "meaning": "ngày càng"
-      },
-      {
-        "word": "be concerned about",
-        "type": "phr.",
-        "meaning": "quan tâm, lo ngại về"
-      },
-      {
-        "word": "produce",
-        "type": "n.",
-        "meaning": "nông sản"
+        "meaning": "trả lời, giải đáp"
       }
     ],
-    "id": "d0904",
+    "id": "d0909",
     "difficulty": "hard"
   },
   {
@@ -75472,94 +74686,89 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "question": "When asked ______ she has interviewed with other companies, she denied having done so.",
+    "question": "______ becoming extinct is of great concern to zoologists.",
     "options": {
-      "A": "when",
-      "B": "whenever",
-      "C": "while",
-      "D": "whether"
+      "A": "That giant pandas are",
+      "B": "Are giant pandas",
+      "C": "Giant pandas are",
+      "D": "Giant panda's"
     },
-    "correct_answer": "D",
+    "correct_answer": "A",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "D. whether (liệu có ... hay không): Đúng. Whether giới thiệu mệnh đề danh từ mang ý nghĩa nghi vấn gián tiếp, diễn tả việc cô ấy có phỏng vấn với các công ty khác hay không. Cấu trúc: ask whether + S + V. A. when (khi nào): Hỏi về thời gian, không phù hợp với ý nghĩa câu. B. whenever (bất cứ khi nào): Chỉ thời điểm lặp lại, không phù hợp. C. while (trong khi): Diễn tả hai hành động đồng thời hoặc sự tương phản, không phù hợp.",
+    "explanation_reason": "A. That giant pandas are: Đúng. That giới thiệu mệnh đề danh từ làm chủ ngữ của câu. Cấu trúc: That + S + V + ... + is + .... Mệnh đề That giant pandas are becoming extinct có nghĩa là việc gấu trúc khổng lồ đang đứng trước nguy cơ tuyệt chủng. B. Are giant pandas: Sai trật tự từ vì đây là cấu trúc đảo trợ động từ dùng trong câu hỏi, không thể làm chủ ngữ của câu. C. Giant pandas are: Thiếu liên từ that để tạo thành mệnh đề danh từ làm chủ ngữ; nếu đặt trực tiếp trước becoming extinct, câu không có cấu trúc phù hợp. D. Giant panda's: Dạng sở hữu cách, không thể kết hợp với becoming extinct để tạo thành chủ ngữ hoàn chỉnh.",
     "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Khi được hỏi liệu cô ấy đã phỏng vấn với các công ty khác hay chưa, cô ấy phủ nhận việc đã làm như vậy.",
+    "translation": "Việc loài gấu trúc khổng lồ đang đứng trước nguy cơ tuyệt chủng là mối quan ngại lớn đối với các nhà động vật học.",
     "core_vocabulary": [
       {
-        "word": "interview",
-        "type": "",
-        "meaning": "phỏng vấn"
-      },
-      {
-        "word": "company",
-        "type": "n.",
-        "meaning": "công ty"
-      },
-      {
-        "word": "deny",
-        "type": "",
-        "meaning": "phủ nhận"
-      },
-      {
-        "word": "having done so",
+        "word": "giant panda",
         "type": "phr.",
-        "meaning": "đã làm như vậy"
+        "meaning": "gấu trúc khổng lồ"
+      },
+      {
+        "word": "become extinct",
+        "type": "phr.",
+        "meaning": "tuyệt chủng"
+      },
+      {
+        "word": "be of great concern to",
+        "type": "phr.",
+        "meaning": "là mối quan ngại lớn đối với"
+      },
+      {
+        "word": "zoologist",
+        "type": "",
+        "meaning": "nhà động vật học"
       }
     ],
-    "id": "d0878",
+    "id": "d0906",
     "difficulty": "hard"
   },
   {
-    "question": "Please let our sales representative know ______ you would prefer to receive your order by mail or courier if you need to get it earlier.",
+    "question": "______ in large quantities is not necessarily an indication of its quality.",
     "options": {
-      "A": "Than",
-      "B": "Whereas",
-      "C": "Whether",
-      "D": "Such"
+      "A": "A product is sold",
+      "B": "It is a product sold",
+      "C": "That a product is sold",
+      "D": "A product sells"
     },
     "correct_answer": "C",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "C. Whether (liệu ... hay ...): Đúng. Cấu trúc whether ... or ... được dùng để diễn tả sự lựa chọn giữa hai khả năng. Ở đây là nhận đơn hàng qua đường bưu điện hay dịch vụ chuyển phát. A. Than (hơn): Dùng trong cấu trúc so sánh, không phù hợp. B. Whereas (trong khi/trái lại): Dùng để thể hiện sự tương phản giữa hai mệnh đề. D. Such (như vậy): Từ hạn định hoặc đại từ, không thể giới thiệu mệnh đề lựa chọn trong câu này.",
+    "explanation_reason": "C. That a product is sold: Đúng. That + S + V tạo thành mệnh đề danh từ, đóng vai trò chủ ngữ của câu. Cấu trúc: That + S + V + is + .... Mệnh đề này có nghĩa là \"việc một sản phẩm được bán với số lượng lớn\". A. A product is sold: Sai vì đây chỉ là một mệnh đề độc lập, không có từ nối để biến nó thành chủ ngữ của câu. B. It is a product sold: Sai cấu trúc và không tạo được chủ ngữ phù hợp. D. A product sells: Sai vì đây là một mệnh đề độc lập, không thể đứng trực tiếp ở vị trí chủ ngữ của câu.",
     "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Nếu bạn cần nhận đơn hàng sớm hơn, vui lòng cho đại diện bán hàng của chúng tôi biết liệu bạn muốn nhận hàng qua đường bưu điện hay dịch vụ chuyển phát.",
+    "translation": "\"Việc một sản phẩm được bán với số lượng lớn không nhất thiết là dấu hiệu cho thấy chất lượng của nó tốt.\"",
     "core_vocabulary": [
       {
-        "word": "sales representative",
-        "type": "n.",
-        "meaning": "đại diện bán hàng"
-      },
-      {
-        "word": "prefer",
-        "type": "v.",
-        "meaning": "thích hơn, ưu tiên"
-      },
-      {
-        "word": "receive",
+        "word": "product",
         "type": "",
-        "meaning": "nhận"
+        "meaning": "sản phẩm"
       },
       {
-        "word": "order",
-        "type": "",
-        "meaning": "đơn hàng"
-      },
-      {
-        "word": "by mail",
+        "word": "in large quantities",
         "type": "phr.",
-        "meaning": "qua đường bưu điện"
+        "meaning": "với số lượng lớn"
       },
       {
-        "word": "courier",
+        "word": "necessarily",
+        "type": "adv.",
+        "meaning": "nhất thiết"
+      },
+      {
+        "word": "indication",
         "type": "n.",
-        "meaning": "dịch vụ chuyển phát"
+        "meaning": "dấu hiệu, sự biểu thị"
       },
       {
-        "word": "earlier",
-        "type": "adj.",
-        "meaning": "sớm hơn"
+        "word": "quality",
+        "type": "n.",
+        "meaning": "chất lượng"
+      },
+      {
+        "word": "be sold",
+        "type": "phr.",
+        "meaning": "được bán"
       }
     ],
-    "id": "d0883",
+    "id": "d0914",
     "difficulty": "hard"
   },
   {
@@ -75616,44 +74825,6 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "question": "It is difficult to determine ______ Mr. Thomson is the best person to lead the project.",
-    "options": {
-      "A": "whether",
-      "B": "what",
-      "C": "so that",
-      "D": "for"
-    },
-    "correct_answer": "A",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "A. whether (liệu ... có hay không): Đúng. Whether giới thiệu mệnh đề danh từ làm tân ngữ cho động từ determine. Cấu trúc: determine whether + S + V. B. what (điều gì): Không phù hợp vì câu cần xác định ông Thomson có phải người phù hợp nhất hay không, chứ không phải điều gì. C. so that (để mà): Liên từ chỉ mục đích, không phù hợp với cấu trúc. D. for (cho/bởi vì): Giới từ, không thể giới thiệu mệnh đề danh từ theo cách này.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Rất khó để xác định liệu ông Thomson có phải là người phù hợp nhất để lãnh đạo dự án hay không.",
-    "core_vocabulary": [
-      {
-        "word": "difficult",
-        "type": "adj.",
-        "meaning": "khó khăn"
-      },
-      {
-        "word": "determine",
-        "type": "v.",
-        "meaning": "xác định"
-      },
-      {
-        "word": "lead",
-        "type": "v.",
-        "meaning": "lãnh đạo, dẫn dắt"
-      },
-      {
-        "word": "project",
-        "type": "n.",
-        "meaning": "dự án"
-      }
-    ],
-    "id": "d0890",
-    "difficulty": "hard"
-  },
-  {
     "question": "______ the parties involved in the negotiation agree with the terms or not is a crucially important matter.",
     "options": {
       "A": "Where",
@@ -75707,253 +74878,46 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "question": "______ the parties involved in the negotiation agree with the terms or not is a crucially important matter.",
+    "question": "The people at the party were worried about Janet because no one was aware ______ she had gone.",
     "options": {
-      "A": "Where",
-      "B": "However",
-      "C": "Whether",
-      "D": "While"
+      "A": "where that",
+      "B": "of where",
+      "C": "of the place",
+      "D": "the place"
     },
-    "correct_answer": "C",
+    "correct_answer": "B",
     "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "C. Whether (liệu ... có hay không): Đúng. Cấu trúc Whether + S + V + or not tạo thành mệnh đề danh từ, đóng vai trò chủ ngữ của câu. A. Where (ở đâu): Từ để hỏi về địa điểm, không phù hợp. B. However (tuy nhiên): Trạng từ liên kết chỉ sự tương phản, không thể đảm nhiệm chức năng này. D. While (trong khi): Liên từ chỉ thời gian hoặc sự tương phản, không phù hợp.",
+    "explanation_reason": "B. of where: Đúng. Cụm từ be aware of có nghĩa là \"biết, nhận thức được\". Sau giới từ of có thể là mệnh đề danh từ bắt đầu bằng where. Cấu trúc: be aware of + where + S + V. A. where that: Sai vì không sử dụng đồng thời where và that để mở đầu mệnh đề này. C. of the place: Không phù hợp vì the place là cụm danh từ, nhưng phía sau lại có mệnh đề she had gone mà không có từ nối thích hợp. D. the place: Sai vì thiếu giới từ of sau tính từ aware, đồng thời không kết nối được với mệnh đề phía sau.",
     "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Việc các bên tham gia đàm phán có đồng ý với các điều khoản hay không là một vấn đề vô cùng quan trọng.",
+    "translation": "\"Mọi người tại bữa tiệc lo lắng cho Janet vì không ai biết cô ấy đã đi đâu.\"",
     "core_vocabulary": [
       {
         "word": "party",
         "type": "n.",
-        "meaning": "bên tham gia"
+        "meaning": "bữa tiệc"
       },
       {
-        "word": "be involved in",
+        "word": "be worried about",
         "type": "phr.",
-        "meaning": "tham gia vào"
+        "meaning": "lo lắng về"
       },
       {
-        "word": "negotiation",
-        "type": "n.",
-        "meaning": "cuộc đàm phán"
-      },
-      {
-        "word": "agree with",
+        "word": "be aware of",
         "type": "phr.",
-        "meaning": "đồng ý với"
+        "meaning": "biết, nhận thức được"
       },
       {
-        "word": "terms",
-        "type": "n.",
-        "meaning": "các điều khoản"
-      },
-      {
-        "word": "crucially important",
-        "type": "phr.",
-        "meaning": "cực kỳ quan trọng"
-      },
-      {
-        "word": "matter",
+        "word": "where",
         "type": "",
-        "meaning": "vấn đề"
-      }
-    ],
-    "id": "d0901",
-    "difficulty": "hard"
-  },
-  {
-    "question": "The study will determine ______ drilling new water wells in Nontock County will have a significant impact on groundwater levels.",
-    "options": {
-      "A": "whatever",
-      "B": "while",
-      "C": "whichever",
-      "D": "whether"
-    },
-    "correct_answer": "D",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "D. whether (liệu rằng/có ... hay không): Đúng. Whether được dùng để giới thiệu mệnh đề danh từ mang ý nghĩa nghi vấn gián tiếp, diễn tả việc xác định một điều có xảy ra hay không. A. whatever (bất cứ điều gì): Không phù hợp vì câu cần diễn đạt sự lựa chọn giữa có hoặc không. B. while (trong khi): Là liên từ chỉ thời gian hoặc sự tương phản, không phù hợp ngữ cảnh. C. whichever (bất cứ cái nào): Dùng khi lựa chọn giữa các đối tượng đã xác định, không phù hợp ở đây.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Nghiên cứu sẽ xác định liệu việc khoan các giếng nước mới tại hạt Nontock có gây ảnh hưởng đáng kể đến mực nước ngầm hay không.",
-    "core_vocabulary": [
-      {
-        "word": "determine",
-        "type": "v.",
-        "meaning": "xác định"
+        "meaning": "ở đâu"
       },
       {
-        "word": "drill",
-        "type": "n.",
-        "meaning": "khoan"
-      },
-      {
-        "word": "water well",
-        "type": "phr.",
-        "meaning": "giếng nước"
-      },
-      {
-        "word": "significant impact",
-        "type": "phr.",
-        "meaning": "ảnh hưởng đáng kể"
-      },
-      {
-        "word": "groundwater level",
-        "type": "phr.",
-        "meaning": "mực nước ngầm"
-      }
-    ],
-    "id": "d0867",
-    "difficulty": "hard"
-  },
-  {
-    "question": "The study will determine ______ drilling new water wells in Nontock County will have a significant impact on groundwater levels.",
-    "options": {
-      "A": "whatever",
-      "B": "while",
-      "C": "whichever",
-      "D": "whether"
-    },
-    "correct_answer": "D",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "D. whether (liệu ... có hay không): Đúng. Whether giới thiệu mệnh đề danh từ làm tân ngữ cho động từ determine, diễn tả việc xác định liệu một hành động có gây ra tác động hay không. A. whatever (bất cứ điều gì): Không phù hợp vì câu cần diễn đạt sự lựa chọn giữa hai khả năng có hoặc không. B. while (trong khi): Là liên từ chỉ thời gian hoặc sự tương phản, không phù hợp. C. whichever (bất cứ cái nào): Dùng khi lựa chọn giữa những đối tượng xác định, không phù hợp với ý nghĩa câu.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Nghiên cứu sẽ xác định liệu việc khoan các giếng nước mới tại hạt Nontock có gây ảnh hưởng đáng kể đến mực nước ngầm hay không.",
-    "core_vocabulary": [
-      {
-        "word": "study",
-        "type": "n.",
-        "meaning": "nghiên cứu"
-      },
-      {
-        "word": "determine",
-        "type": "v.",
-        "meaning": "xác định"
-      },
-      {
-        "word": "drill",
-        "type": "n.",
-        "meaning": "khoan"
-      },
-      {
-        "word": "water well",
-        "type": "phr.",
-        "meaning": "giếng nước"
-      },
-      {
-        "word": "significant impact",
-        "type": "phr.",
-        "meaning": "ảnh hưởng đáng kể"
-      },
-      {
-        "word": "groundwater level",
-        "type": "phr.",
-        "meaning": "mực nước ngầm"
-      }
-    ],
-    "id": "d0896",
-    "difficulty": "hard"
-  },
-  {
-    "question": "Mr. Nam inspects the landscaping work performed by our crews to determine ______ it conforms to company standards.",
-    "options": {
-      "A": "because",
-      "B": "so",
-      "C": "whether",
-      "D": "while"
-    },
-    "correct_answer": "C",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "C. whether (liệu rằng/có ... hay không): Đúng. Whether giới thiệu mệnh đề danh từ sau động từ determine, diễn tả việc kiểm tra xem công việc có đáp ứng tiêu chuẩn hay không. A. because (bởi vì): Liên từ chỉ nguyên nhân, không phù hợp với ý nghĩa cần xác định. B. so (vì vậy): Diễn tả kết quả, không phù hợp. D. while (trong khi): Diễn tả sự đồng thời hoặc tương phản, không phù hợp.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Ông Nam kiểm tra công việc cảnh quan do các đội thi công của chúng tôi thực hiện để xác định liệu công việc đó có tuân thủ các tiêu chuẩn của công ty hay không.",
-    "core_vocabulary": [
-      {
-        "word": "inspect",
-        "type": "v.",
-        "meaning": "kiểm tra"
-      },
-      {
-        "word": "landscaping",
+        "word": "go",
         "type": "",
-        "meaning": "công việc thiết kế, xây dựng cảnh quan"
-      },
-      {
-        "word": "perform",
-        "type": "v.",
-        "meaning": "thực hiện"
-      },
-      {
-        "word": "crew",
-        "type": "n.",
-        "meaning": "đội, nhóm nhân viên"
-      },
-      {
-        "word": "determine",
-        "type": "v.",
-        "meaning": "xác định"
-      },
-      {
-        "word": "conform to",
-        "type": "phr.",
-        "meaning": "tuân thủ, phù hợp với"
-      },
-      {
-        "word": "company standards",
-        "type": "phr.",
-        "meaning": "tiêu chuẩn của công ty"
+        "meaning": "đi"
       }
     ],
-    "id": "d0873",
-    "difficulty": "hard"
-  },
-  {
-    "question": "Mr. Nam inspects the landscaping work performed by our crews to determine ______ it conforms to company standards.",
-    "options": {
-      "A": "because",
-      "B": "so",
-      "C": "whether",
-      "D": "while"
-    },
-    "correct_answer": "C",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "C. whether (liệu ... có hay không): Đúng. Whether giới thiệu mệnh đề danh từ làm tân ngữ cho động từ determine, diễn tả việc xác định công việc có tuân thủ tiêu chuẩn công ty hay không. A. because (bởi vì): Liên từ chỉ nguyên nhân, không phù hợp với ý nghĩa cần xác định. B. so (vì vậy): Diễn tả kết quả, không phù hợp. D. while (trong khi): Diễn tả sự đồng thời hoặc tương phản, không phù hợp.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Ông Nam kiểm tra công việc cảnh quan do các đội thi công của chúng tôi thực hiện để xác định liệu công việc đó có tuân thủ các tiêu chuẩn của công ty hay không.",
-    "core_vocabulary": [
-      {
-        "word": "inspect",
-        "type": "v.",
-        "meaning": "kiểm tra"
-      },
-      {
-        "word": "landscaping",
-        "type": "",
-        "meaning": "công việc thiết kế, xây dựng cảnh quan"
-      },
-      {
-        "word": "perform",
-        "type": "v.",
-        "meaning": "thực hiện"
-      },
-      {
-        "word": "crew",
-        "type": "n.",
-        "meaning": "đội, nhóm nhân viên"
-      },
-      {
-        "word": "determine",
-        "type": "v.",
-        "meaning": "xác định"
-      },
-      {
-        "word": "conform to",
-        "type": "phr.",
-        "meaning": "tuân thủ, phù hợp với"
-      },
-      {
-        "word": "company standards",
-        "type": "phr.",
-        "meaning": "tiêu chuẩn của công ty"
-      }
-    ],
-    "id": "d0899",
+    "id": "d0915",
     "difficulty": "hard"
   },
   {
@@ -76005,33 +74969,61 @@ export const grammarQuestions = [
     "difficulty": "hard"
   },
   {
-    "question": "______ arrives first to the grand opening of Dimkin's Ice Cream Shop will receive a free T-shirt.",
+    "question": "----- responds to the restaurant survey will receive a $10 gift certificate to the Rangely Cafe.",
     "options": {
-      "A": "Who",
-      "B": "What",
+      "A": "Someone",
+      "B": "Everyone",
       "C": "Whoever",
-      "D": "That"
+      "D": "Whose"
     },
     "correct_answer": "C",
-    "grammar_type": "Mệnh đề danh ngữ",
-    "explanation_reason": "C. Whoever (bất cứ ai/người nào): Đúng. Whoever giới thiệu mệnh đề danh từ và đồng thời đóng vai trò chủ ngữ của động từ arrives. Toàn bộ mệnh đề Whoever arrives first ... làm chủ ngữ của câu. A. Who (ai): Có thể dùng trong câu hỏi hoặc mệnh đề danh từ mang nghĩa “ai”, nhưng không diễn đạt ý nghĩa khái quát “bất cứ ai đến trước” như whoever. B. What (cái gì): Dùng để chỉ sự vật hoặc thông tin, không dùng để chỉ người. D. That (rằng): Không thể đứng độc lập làm chủ ngữ của mệnh đề này.",
-    "explanation_grammar": "Mệnh đề danh ngữ",
-    "translation": "Bất cứ ai đến trước tại buổi khai trương cửa hàng kem Dimkin sẽ nhận được một chiếc áo phông miễn phí.",
+    "explanation_reason": "Chỗ trống cần điền một từ đóng vai trò vừa là chủ ngữ cho động từ 'responds', vừa tạo thành cụm từ đóng vai trò chủ ngữ lớn cho cả câu (với vị ngữ chính là 'will receive...'). Ta cần dùng mệnh đề danh ngữ chủ ngữ bắt đầu với 'Whoever' (Bất cứ ai).",
+    "explanation_grammar": "Mệnh đề danh ngữ làm chủ ngữ: Whoever + V(số ít) + ...  (mang nghĩa Bất cứ ai làm gì đó).",
+    "translation": "Bất cứ ai phản hồi (làm) cuộc khảo sát về nhà hàng sẽ nhận được phiếu quà tặng trị giá 10 đô la đến Quán cà phê Rangely.",
     "core_vocabulary": [
       {
-        "word": "arrive",
+        "word": "respond",
         "type": "v.",
-        "meaning": "đến"
+        "meaning": "trả lời, phản hồi"
       },
       {
-        "word": "grand opening",
+        "word": "survey",
         "type": "n.",
-        "meaning": "lễ khai trương"
+        "meaning": "cuộc khảo sát"
       },
       {
-        "word": "ice cream shop",
+        "word": "gift certificate",
+        "type": "n.",
+        "meaning": "phiếu quà tặng"
+      }
+    ],
+    "id": "q0345",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "difficulty": "hard"
+  },
+  {
+    "question": "______ responding to the restaurant survey will receive a $10 gift certificate to the Rangely Cafe.",
+    "options": {
+      "A": "Whoever",
+      "B": "Whose",
+      "C": "Someone",
+      "D": "Everyone"
+    },
+    "correct_answer": "D",
+    "grammar_type": "Mệnh đề danh ngữ",
+    "explanation_reason": "D. Everyone (mọi người): Đúng. Everyone là đại từ bất định, đóng vai trò chủ ngữ của động từ will receive. Cụm responding to the restaurant survey là cụm phân từ hiện tại bổ nghĩa cho Everyone, mang nghĩa những người tham gia trả lời khảo sát. A. Whoever (bất cứ ai): Không phù hợp vì sau whoever cần một mệnh đề có động từ chia thì, ví dụ: Whoever responds to the survey .... Không dùng Whoever responding. B. Whose (của ai): Là từ sở hữu, cần đi kèm danh từ, không phù hợp. C. Someone (một người nào đó): Có thể kết hợp với cụm phân từ trong một số ngữ cảnh, nhưng không phù hợp bằng Everyone vì câu nói về tất cả những người trả lời khảo sát và phần thưởng dành cho họ.",
+    "explanation_grammar": "Mệnh đề danh ngữ",
+    "translation": "Tất cả những người tham gia trả lời khảo sát về nhà hàng sẽ nhận được phiếu quà tặng trị giá 10 đô la tại quán cà phê Rangely.",
+    "core_vocabulary": [
+      {
+        "word": "respond to",
         "type": "phr.",
-        "meaning": "cửa hàng kem"
+        "meaning": "phản hồi, trả lời"
+      },
+      {
+        "word": "restaurant survey",
+        "type": "phr.",
+        "meaning": "khảo sát về nhà hàng"
       },
       {
         "word": "receive",
@@ -76039,17 +75031,17 @@ export const grammarQuestions = [
         "meaning": "nhận"
       },
       {
-        "word": "free",
-        "type": "",
-        "meaning": "miễn phí"
+        "word": "gift certificate",
+        "type": "n.",
+        "meaning": "phiếu quà tặng"
       },
       {
-        "word": "T-shirt",
-        "type": "",
-        "meaning": "áo phông"
+        "word": "worth $10",
+        "type": "phr.",
+        "meaning": "trị giá 10 đô la"
       }
     ],
-    "id": "d0903",
+    "id": "d0895",
     "difficulty": "hard"
   },
   {
@@ -76103,6 +75095,34 @@ export const grammarQuestions = [
       }
     ],
     "id": "d0905",
+    "difficulty": "hard"
+  },
+  {
+    "question": "We need to seriously consider the fact ------- the public perceives us to be an environmentally-friendly company, as our packaging is recyclable.",
+    "options": {
+      "A": "what",
+      "B": "whereas",
+      "C": "that",
+      "D": "which"
+    },
+    "correct_answer": "C",
+    "explanation_reason": "Mệnh đề sau giải thích nội dung cho danh từ trừu tượng 'the fact'. Cấu trúc 'the fact that' (sự thật là/nội dung rằng...) là một cấu trúc mệnh đề danh ngữ rất phổ biến làm đồng vị ngữ (appositive clause) cho Noun đứng trước.",
+    "explanation_grammar": "The fact + that + S + V + O: Sự thật là/nội dung rằng... (Đồng vị ngữ).",
+    "translation": "Chúng ta cần nghiêm túc cân nhắc sự thật (về việc) rằng công chúng coi chúng ta là một công ty thân thiện với môi trường, vì bao bì của chúng ta có thể tái chế.",
+    "core_vocabulary": [
+      {
+        "word": "perceive",
+        "type": "v.",
+        "meaning": "nhìn nhận, coi"
+      },
+      {
+        "word": "environmentally-friendly",
+        "type": "adj.",
+        "meaning": "thân thiện với môi trường"
+      }
+    ],
+    "id": "q0357",
+    "grammar_type": "Mệnh đề danh ngữ",
     "difficulty": "hard"
   },
   {
