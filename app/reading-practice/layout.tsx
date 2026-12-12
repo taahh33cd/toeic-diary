@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
 import { ReadingBannerAndNav } from "@/components/reading/ReadingBannerAndNav";
@@ -13,15 +13,12 @@ export default async function ReadingPracticeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/reading-practice");
 
   const profile = await prisma.profile.findUnique({
     where: { id: user.id },
-    select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true },
+    select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true },
   });
 
   const displayName =

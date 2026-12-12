@@ -2,9 +2,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Prisma } from "@prisma/client";
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
-import { isUsageExempt } from "@/lib/access";
+import { hasTeacherSupport, isUsageExempt } from "@/lib/access";
 import { notifyAdmins } from "@/lib/push";
-import { hasContent, isGradableSkill, sanitizeItems } from "@/lib/submissions";
+import { hasContent, isAiGradable, isGradableSkill, sanitizeItems } from "@/lib/submissions";
+import {
+  SELF_STUDY_AI_GRADES_PER_MONTH,
+  SELF_STUDY_MONTHLY_CAP_ERROR,
+  SELF_STUDY_TEACHER_ONLY_ERROR,
+  aiGradesThisMonth,
+} from "@/lib/submissions/quota";
 
 /** Danh sách bài làm của chính học viên — dùng cho sổ tay. */
 export async function GET(req: NextRequest) {
@@ -53,7 +59,7 @@ export async function POST(req: NextRequest) {
 
   const profile = await prisma.profile.findUnique({
     where: { id: user.id },
-    select: { role: true, studentCode: true, enrolledCourses: true, displayName: true },
+    select: { role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, displayName: true },
   });
 
   const submit = body.submit === true;
@@ -66,6 +72,15 @@ export async function POST(req: NextRequest) {
     }
     if (!hasContent(items)) {
       return NextResponse.json({ error: "Chưa có bài viết hoặc ghi âm để gửi" }, { status: 400 });
+    }
+    // Gói Tự luyện: AI grading only, capped per month — no teacher queue.
+    if (!hasTeacherSupport(profile)) {
+      if (!isAiGradable(body.skill, body.unit)) {
+        return NextResponse.json({ error: SELF_STUDY_TEACHER_ONLY_ERROR }, { status: 403 });
+      }
+      if ((await aiGradesThisMonth(user.id)) >= SELF_STUDY_AI_GRADES_PER_MONTH) {
+        return NextResponse.json({ error: SELF_STUDY_MONTHLY_CAP_ERROR }, { status: 429 });
+      }
     }
   }
 

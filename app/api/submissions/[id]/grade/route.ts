@@ -8,7 +8,12 @@ import { NextResponse, after } from "next/server";
 import type { Prisma } from "@prisma/client";
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
-import { isUsageExempt } from "@/lib/access";
+import { hasTeacherSupport, isUsageExempt } from "@/lib/access";
+import {
+  SELF_STUDY_AI_GRADES_PER_MONTH,
+  SELF_STUDY_MONTHLY_CAP_ERROR,
+  aiGradesThisMonth,
+} from "@/lib/submissions/quota";
 import { sendPushToUser } from "@/lib/push";
 import { todayIct } from "@/lib/vocab/srs";
 import {
@@ -109,7 +114,7 @@ export async function POST(_req: Request, { params }: Ctx) {
   // Cùng điều kiện với lúc gửi bài: chỉ học viên đã đăng ký khoá mới được chấm.
   const profile = await prisma.profile.findUnique({
     where: { id: user.id },
-    select: { role: true, studentCode: true, enrolledCourses: true },
+    select: { role: true, studentCode: true, enrolledCourses: true, premiumUntil: true },
   });
   if (!isUsageExempt(profile)) {
     return NextResponse.json({ error: "Chỉ học viên đã đăng ký khoá học mới được AI chấm" }, { status: 403 });
@@ -156,6 +161,9 @@ export async function POST(_req: Request, { params }: Ctx) {
   const used = await prisma.skillSubmission.count({
     where: { userId: user.id, aiGradedAt: { gte: startOfTodayIct() } },
   });
+  if (!hasTeacherSupport(profile) && (await aiGradesThisMonth(user.id)) >= SELF_STUDY_AI_GRADES_PER_MONTH) {
+    return NextResponse.json({ error: SELF_STUDY_MONTHLY_CAP_ERROR }, { status: 429 });
+  }
   if (used >= GRADES_PER_DAY) {
     return NextResponse.json(
       { error: `Hôm nay bạn đã dùng hết ${GRADES_PER_DAY} lượt AI chấm. Bài vẫn nằm chờ giáo viên chấm nhé.` },

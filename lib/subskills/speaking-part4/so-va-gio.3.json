@@ -15,11 +15,11 @@
           "instruction": "Chuyến bay đầu tiên khởi hành “August 9th”. Đọc ngày này thế nào?",
           "options": [
             { "id": "A", "text": "August nine" },
-            { "id": "B", "text": "August ninth" },
-            { "id": "C", "text": "August the nine" },
+            { "id": "B", "text": "August the nine" },
+            { "id": "C", "text": "August ninth" },
             { "id": "D", "text": "August nineth" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "9th → “ninth” (bỏ chữ e của nine). Viết “nineth” là sai chính tả, nói “August nine” là sai dạng số."
         },
         {
@@ -27,12 +27,12 @@
           "type": "multiple_choice",
           "instruction": "Ở nhà máy Maintal, khách đến 10 a.m. và rời lúc 4 p.m. Nói khoảng thời gian đó thế nào?",
           "options": [
-            { "id": "A", "text": "from ten a.m. to four p.m." },
+            { "id": "A", "text": "at ten a.m. to four p.m." },
             { "id": "B", "text": "from ten a.m. until four a.m." },
             { "id": "C", "text": "between ten a.m. to four p.m." },
-            { "id": "D", "text": "at ten a.m. to four p.m." }
+            { "id": "D", "text": "from ten a.m. to four p.m." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "“from … to …” là cặp chuẩn. “between” phải đi với “and”, không đi với “to”."
         },
         {
@@ -40,12 +40,12 @@
           "type": "multiple_choice",
           "instruction": "Chuyến bay về ghi ngày “August 21st”. Đọc thế nào?",
           "options": [
-            { "id": "A", "text": "August twenty-one" },
-            { "id": "B", "text": "August twenty-first" },
+            { "id": "A", "text": "August twenty-first" },
+            { "id": "B", "text": "August twenty-one" },
             { "id": "C", "text": "August the twenty-one" },
             { "id": "D", "text": "August twentyfirst" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "21st → “twenty-first”. Ba đuôi cần thuộc: -st (1st, 21st), -nd (2nd, 22nd), -rd (3rd, 23rd), còn lại -th."
         },
         {
@@ -54,11 +54,11 @@
           "instruction": "Chuyến đi trong ngày tới nhà máy diễn ra “August 24th”. Đọc thế nào?",
           "options": [
             { "id": "A", "text": "August twenty-four" },
-            { "id": "B", "text": "August twenty-fours" },
-            { "id": "C", "text": "August twenty-fourth" },
+            { "id": "B", "text": "August twenty-fourth" },
+            { "id": "C", "text": "August twenty-fours" },
             { "id": "D", "text": "August the twenty-four" }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["B"],
           "explanation": "24th → “twenty-fourth”. Không bao giờ thêm -s vào ngày."
         },
         {
@@ -66,12 +66,12 @@
           "type": "multiple_choice",
           "instruction": "Ghế trên chuyến đi là “Seat A15”. Cách đọc tự nhiên nhất là gì?",
           "options": [
-            { "id": "A", "text": "seat A fifteen" },
+            { "id": "A", "text": "seat A the fifteen" },
             { "id": "B", "text": "seat A fifteenth" },
-            { "id": "C", "text": "seat A the fifteen" },
+            { "id": "C", "text": "seat A fifteen" },
             { "id": "D", "text": "seat fifteen A" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "Số ghế đọc đúng thứ tự chữ rồi số, dùng số đếm: “A fifteen” (hoặc tách chữ số “A one five” khi cần đọc thật rõ). Số ghế không dùng số thứ tự."
         }
       ]

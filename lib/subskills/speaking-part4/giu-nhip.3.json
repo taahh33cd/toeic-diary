@@ -14,12 +14,12 @@
           "type": "multiple_choice",
           "instruction": "Câu 10 hỏi các phiên về robot. Những phiên nào thoả?",
           "options": [
-            { "id": "A", "text": "Engineering and robots; Robots in the future" },
+            { "id": "A", "text": "Tất cả các phiên buổi chiều" },
             { "id": "B", "text": "Chỉ Robots in the future" },
             { "id": "C", "text": "Engineering and robots; Computer and information technology" },
-            { "id": "D", "text": "Tất cả các phiên buổi chiều" }
+            { "id": "D", "text": "Engineering and robots; Robots in the future" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "Hai phiên có chữ “robots”: 10:30 – 11:30 am (Wang Wei) và 1:30 – 2:30 pm (David Fonteno). Quét theo TỪ KHOÁ trong tên phiên."
         },
         {
@@ -27,12 +27,12 @@
           "type": "multiple_choice",
           "instruction": "Với hai mục và 30 giây, mỗi mục nên gồm những chi tiết nào?",
           "options": [
-            { "id": "A", "text": "Chỉ tên phiên" },
-            { "id": "B", "text": "Tên phiên, khoảng giờ và người trình bày" },
+            { "id": "A", "text": "Tên phiên, khoảng giờ và người trình bày" },
+            { "id": "B", "text": "Chỉ tên phiên" },
             { "id": "C", "text": "Chỉ giờ" },
             { "id": "D", "text": "Tên phiên và cảm nghĩ của bạn về nó" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "Ba chi tiết mỗi mục là mức chuẩn: khoảng 12 – 15 từ một mục, hai mục là 30 từ, cộng mở và chốt vừa tròn 30 giây."
         },
         {
@@ -54,11 +54,11 @@
           "instruction": "Nếu đang nói mà quên mất mục tiếp theo, nên xử lý thế nào?",
           "options": [
             { "id": "A", "text": "Im lặng nhìn bảng cho tới khi nhớ ra" },
-            { "id": "B", "text": "Dùng một cụm nối để câu tiếp tục trong khi mắt dò bảng" },
-            { "id": "C", "text": "Nói “sorry, I forgot” rồi dừng" },
+            { "id": "B", "text": "Nói “sorry, I forgot” rồi dừng" },
+            { "id": "C", "text": "Dùng một cụm nối để câu tiếp tục trong khi mắt dò bảng" },
             { "id": "D", "text": "Bắt đầu lại từ đầu" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "Những cụm như “And after that…”, “Let me see…”, “There's also…” giúp bạn giữ tiếng nói trong lúc mắt tìm dòng tiếp theo. Khoảng lặng mới là thứ bị trừ điểm."
         },
         {
@@ -67,11 +67,11 @@
           "instruction": "Hội thảo có tất cả bao nhiêu phiên nội dung (không tính giờ nghỉ trưa)?",
           "options": [
             { "id": "A", "text": "Năm" },
-            { "id": "B", "text": "Sáu" },
+            { "id": "B", "text": "Tám" },
             { "id": "C", "text": "Bảy" },
-            { "id": "D", "text": "Tám" }
+            { "id": "D", "text": "Sáu" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Bảy dòng, trừ dòng Lunch còn sáu phiên có diễn giả. Con số này dùng được làm câu tổng quan mở đầu."
         }
       ]

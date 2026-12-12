@@ -63,12 +63,12 @@
           "emailRef": "A",
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
-            { "id": "A", "text": "2 mission" },
-            { "id": "B", "text": "3 mission" },
+            { "id": "A", "text": "3 mission" },
+            { "id": "B", "text": "2 mission" },
             { "id": "C", "text": "4 mission" },
             { "id": "D", "text": "1 mission" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'apologize' + 'answer the question' + 'make ONE alternative offer' = 3 mission."
         },
         {
@@ -77,12 +77,12 @@
           "emailRef": "A",
           "question": "'Make ONE alternative offer' nghĩa là gì?",
           "options": [
-            { "id": "A", "text": "Đề nghị một phương án thay thế cho khách" },
-            { "id": "B", "text": "Xin lỗi thêm một lần nữa" },
+            { "id": "A", "text": "Xin lỗi khách thêm một lần nữa ở cuối thư" },
+            { "id": "B", "text": "Đề nghị một phương án thay thế cho khách" },
             { "id": "C", "text": "Hỏi khách một câu" },
-            { "id": "D", "text": "Từ chối hoàn tiền" }
+            { "id": "D", "text": "Từ chối hoàn tiền và giải thích chính sách" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "'alternative' = phương án thay thế. Ví dụ: chuyển sang lớp khác, giữ tiền làm tín dụng học phí, hoặc học lớp online."
         },
         {
@@ -105,12 +105,12 @@
           "emailRef": "B",
           "question": "Mission 1 yêu cầu bạn làm gì?",
           "options": [
-            { "id": "A", "text": "Xác nhận rằng bạn đã đổi mật khẩu xong" },
+            { "id": "A", "text": "Xin gia hạn thời gian đổi mật khẩu" },
             { "id": "B", "text": "Hỏi cách đổi mật khẩu" },
             { "id": "C", "text": "Phàn nàn về chính sách mới" },
-            { "id": "D", "text": "Xin gia hạn thời gian đổi mật khẩu" }
+            { "id": "D", "text": "Xác nhận rằng bạn đã đổi mật khẩu xong" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "'confirm that you HAVE COMPLETED the reset' — thì hiện tại hoàn thành cho biết việc đã xong. Đừng viết 'I will reset it soon'."
         },
         {
@@ -119,12 +119,12 @@
           "emailRef": "C",
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
-            { "id": "A", "text": "2 mission" },
-            { "id": "B", "text": "3 mission" },
+            { "id": "A", "text": "3 mission" },
+            { "id": "B", "text": "2 mission" },
             { "id": "C", "text": "4 mission" },
             { "id": "D", "text": "1 mission" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'state your decision' = 1 + 'ask TWO questions' = 2. Tổng 3 mission."
         },
         {
@@ -135,7 +135,7 @@
           "options": [
             { "id": "A", "text": "Có huỷ toàn bộ chuyến đi hay không" },
             { "id": "B", "text": "Chấp nhận giờ bay mới, hay bay sớm hơn một ngày" },
-            { "id": "C", "text": "Đổi khách sạn hay giữ nguyên" },
+            { "id": "C", "text": "Đổi sang khách sạn khác hay giữ nguyên đặt phòng" },
             { "id": "D", "text": "Có mua bảo hiểm du lịch hay không" }
           ],
           "correctAnswers": ["B"],
@@ -148,11 +148,11 @@
           "question": "Directions yêu cầu bạn làm gì ngoài việc trả lời câu hỏi?",
           "options": [
             { "id": "A", "text": "Xin lỗi khách" },
-            { "id": "B", "text": "Đưa ra một gợi ý" },
-            { "id": "C", "text": "Hỏi khách hai câu" },
+            { "id": "B", "text": "Hỏi khách hai câu" },
+            { "id": "C", "text": "Đưa ra một gợi ý" },
             { "id": "D", "text": "Từ chối cho thuê hội trường" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'make ONE suggestion'. Ví dụ: gợi ý đặt cọc sớm vì tháng 12 đông khách, hoặc gợi ý thuê thêm giờ để có thời gian bày biện."
         },
         {
@@ -163,10 +163,10 @@
           "options": [
             { "id": "A", "text": "1 điều" },
             { "id": "B", "text": "2 điều" },
-            { "id": "C", "text": "3 điều" },
-            { "id": "D", "text": "4 điều" }
+            { "id": "C", "text": "4 điều" },
+            { "id": "D", "text": "3 điều" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["D"],
           "explanation": "Giá thuê theo giờ · Có dịch vụ ăn uống tại chỗ không · Có được mang thiết bị âm thanh riêng vào không. Hai điều đầu nằm chung một câu nối bằng 'and whether'."
         }
       ]
@@ -180,12 +180,12 @@
           "emailRef": "A",
           "question": "Bạn đóng vai ai?",
           "options": [
-            { "id": "A", "text": "Grace Ihara — học viên" },
-            { "id": "B", "text": "Nhân viên hành chính của trường Milbrook" },
+            { "id": "A", "text": "Nhân viên hành chính của trường Milbrook" },
+            { "id": "B", "text": "Grace Ihara — học viên" },
             { "id": "C", "text": "Giáo viên của khoá học bị huỷ" },
             { "id": "D", "text": "Nhân viên ngân hàng xử lý hoàn tiền" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'as if you were an administrator at Milbrook Language School'. Bạn thay mặt trường, nên xưng 'we' và có quyền đưa ra phương án thay thế."
         },
         {
@@ -209,11 +209,11 @@
           "question": "Quan hệ giữa hai bên là gì?",
           "options": [
             { "id": "A", "text": "Doanh nghiệp ↔ khách hàng" },
-            { "id": "B", "text": "Đồng nghiệp trong cùng công ty (nội bộ)" },
-            { "id": "C", "text": "Nhà cung cấp ↔ đại lý" },
-            { "id": "D", "text": "Nhà tuyển dụng ↔ ứng viên" }
+            { "id": "B", "text": "Nhà cung cấp ↔ đại lý (hai công ty)" },
+            { "id": "C", "text": "Đồng nghiệp trong cùng công ty (nội bộ)" },
+            { "id": "D", "text": "Nhà tuyển dụng ↔ ứng viên xin việc" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'Dear colleagues' và 'All Staff' cho biết đây là e-mail nội bộ. Mức trang trọng vừa phải — vẫn dùng 'Dear Mr. Barrett' và 'Best regards'."
         },
         {
@@ -223,11 +223,11 @@
           "question": "Xưng hô nào phù hợp nhất cho e-mail trả lời?",
           "options": [
             { "id": "A", "text": "Dear colleagues," },
-            { "id": "B", "text": "Dear Mr. Barrett," },
+            { "id": "B", "text": "Dear IT," },
             { "id": "C", "text": "To Whom It May Concern," },
-            { "id": "D", "text": "Dear IT," }
+            { "id": "D", "text": "Dear Mr. Barrett," }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "Người ký tên là Owen Barrett → 'Dear Mr. Barrett'. 'Dear colleagues' là cách gọi cả nhóm, không dùng khi trả lời riêng một người."
         },
         {
@@ -236,12 +236,12 @@
           "emailRef": "C",
           "question": "Bạn đóng vai ai?",
           "options": [
-            { "id": "A", "text": "Priya Chandra — nhân viên công ty du lịch" },
-            { "id": "B", "text": "Julia Sandoval — khách hàng đặt tour" },
+            { "id": "A", "text": "Julia Sandoval — khách hàng đặt tour" },
+            { "id": "B", "text": "Priya Chandra — nhân viên công ty du lịch" },
             { "id": "C", "text": "Nhân viên hãng hàng không" },
             { "id": "D", "text": "Nhân viên khách sạn ở Lisbon" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'as if you were Julia Sandoval'. Bạn là KHÁCH, nên bạn là người quyết định, không phải người xin lỗi."
         },
         {
@@ -250,7 +250,7 @@
           "emailRef": "C",
           "question": "Với vai khách hàng bị đổi giờ bay, giọng văn nào phù hợp nhất?",
           "options": [
-            { "id": "A", "text": "Giận dữ, đòi bồi thường ngay lập tức" },
+            { "id": "A", "text": "Giận dữ, đòi công ty du lịch bồi thường ngay lập tức" },
             { "id": "B", "text": "Lịch sự, nêu rõ quyết định và hỏi thêm thông tin" },
             { "id": "C", "text": "Xin lỗi vì đã làm phiền công ty du lịch" },
             { "id": "D", "text": "Suồng sã vì đã quen nhân viên tư vấn" }
@@ -265,11 +265,11 @@
           "question": "Bạn đóng vai ai?",
           "options": [
             { "id": "A", "text": "Daniel Okoro — người muốn thuê hội trường" },
-            { "id": "B", "text": "Điều phối viên đặt chỗ của trung tâm Ridgeway" },
-            { "id": "C", "text": "Nhà cung cấp dịch vụ ăn uống" },
+            { "id": "B", "text": "Nhà cung cấp dịch vụ ăn uống" },
+            { "id": "C", "text": "Điều phối viên đặt chỗ của trung tâm Ridgeway" },
             { "id": "D", "text": "Khách mời trong bữa tiệc kỷ niệm" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'as if you were the bookings coordinator'. Bạn cung cấp thông tin về địa điểm, nên phải trả lời rõ ràng, có số liệu."
         },
         {
@@ -279,11 +279,11 @@
           "question": "Đại từ nào nên dùng khi nói về trung tâm Ridgeway?",
           "options": [
             { "id": "A", "text": "They — vì trung tâm là bên thứ ba" },
-            { "id": "B", "text": "We / our — vì bạn nói thay mặt trung tâm" },
+            { "id": "B", "text": "It — vì trung tâm là một địa điểm" },
             { "id": "C", "text": "You — vì bạn đang nói với khách" },
-            { "id": "D", "text": "It — vì trung tâm là một địa điểm" }
+            { "id": "D", "text": "We / our — vì bạn nói thay mặt trung tâm" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "Sắm vai nhân viên của tổ chức thì dùng 'we/our': 'Our hourly rate is...', 'We do provide catering on site.' Dùng 'they' là tự tách mình khỏi vai được giao."
         }
       ]
@@ -297,12 +297,12 @@
           "emailRef": "A",
           "question": "'Answer the question' — câu hỏi cụ thể của khách là gì?",
           "options": [
-            { "id": "A", "text": "Vì sao khoá học bị huỷ" },
-            { "id": "B", "text": "Khi nào khách nhận lại được tiền" },
-            { "id": "C", "text": "Có khoá học nào khác không" },
+            { "id": "A", "text": "Khi nào khách nhận lại được tiền" },
+            { "id": "B", "text": "Vì sao khoá học bị huỷ" },
+            { "id": "C", "text": "Có khoá học nào khác để thay thế cho khoá bị huỷ không" },
             { "id": "D", "text": "Học phí là bao nhiêu" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'Could you tell me WHEN I can expect my money back?' Câu trả lời phải có MỐC THỜI GIAN cụ thể — 'within ten business days' chẳng hạn — chứ không phải 'soon'."
         },
         {
@@ -311,12 +311,12 @@
           "emailRef": "A",
           "question": "Chi tiết nào trong e-mail đề bạn NÊN nhắc lại để chứng minh đã tra cứu hồ sơ?",
           "options": [
-            { "id": "A", "text": "Tên khoá học và số tiền 480 đô la đã đóng" },
-            { "id": "B", "text": "Việc quá ít người đăng ký" },
+            { "id": "A", "text": "Việc quá ít người đăng ký" },
+            { "id": "B", "text": "Tên khoá học và số tiền 480 đô la đã đóng" },
             { "id": "C", "text": "Việc khách viết thư lúc 5 giờ chiều" },
             { "id": "D", "text": "Việc khách dùng 'Yours faithfully'" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Nhắc lại số tiền và tên khoá ('your payment of 480 dollars for the Advanced Business English course') cho thấy bạn đã kiểm tra hồ sơ thật — làm thư đáng tin hơn hẳn."
         },
         {
@@ -343,7 +343,7 @@
             { "id": "A", "text": "Có — bạn phải liệt kê 5 mật khẩu cũ của mình" },
             { "id": "B", "text": "Có — bạn phải hỏi lại 5 mật khẩu đó là gì" },
             { "id": "C", "text": "Không — đây là quy định, chỉ cần tuân theo, không cần phản hồi" },
-            { "id": "D", "text": "Không — nhưng bạn phải phản đối vì quy định vô lý" }
+            { "id": "D", "text": "Không — nhưng bạn nên phản đối vì quy định này vô lý và bất tiện" }
           ],
           "correctAnswers": ["C"],
           "explanation": "Phân biệt QUY ĐỊNH với YÊU CẦU PHẢN HỒI. Chỉ câu 'Please reply once you have completed the reset' mới tạo mission."
@@ -370,12 +370,12 @@
           "question": "Cách nêu quyết định nào hoàn thành mission tốt nhất?",
           "options": [
             { "id": "A", "text": "I think the new time might be difficult, but I am not sure yet." },
-            { "id": "B", "text": "I accept the new departure time of 6:15 a.m. on April 14." },
+            { "id": "B", "text": "I will let you know my decision next week." },
             { "id": "C", "text": "Please decide for me which option is better." },
-            { "id": "D", "text": "I will let you know my decision next week." }
+            { "id": "D", "text": "I accept the new departure time of 6:15 a.m. on April 14." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "'State your decision' đòi hỏi câu trả lời DỨT KHOÁT. A, C, D đều né tránh quyết định — giám khảo sẽ tính là chưa hoàn thành mission."
+          "correctAnswers": ["D"],
+          "explanation": "'State your decision' đòi hỏi câu trả lời DỨT KHOÁT. A, C, B đều né tránh quyết định — giám khảo sẽ tính là chưa hoàn thành mission."
         },
         {
           "type": "mcq",

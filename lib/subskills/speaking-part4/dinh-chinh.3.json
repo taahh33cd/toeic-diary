@@ -14,12 +14,12 @@
           "type": "multiple_choice",
           "instruction": "Dòng 12:00 P.M. bị gạch và ghi chữ “canceled” màu đỏ. Nên trả lời người gọi thế nào?",
           "options": [
-            { "id": "A", "text": "Yes, Neil Wright is at twelve." },
-            { "id": "B", "text": "I'm afraid that interview has been cancelled." },
+            { "id": "A", "text": "I'm afraid that interview has been cancelled." },
+            { "id": "B", "text": "Yes, Neil Wright is at twelve." },
             { "id": "C", "text": "Neil Wright is wrong." },
             { "id": "D", "text": "That time is lunch only." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "Người gọi nhớ đúng cả tên, bộ phận lẫn giờ — vấn đề là buổi đó đã huỷ. Câu C xúc phạm người ta, câu D thì sai thông tin."
         },
         {
@@ -41,11 +41,11 @@
           "instruction": "Người gọi hỏi các ứng viên có 6 năm kinh nghiệm. Ai thoả?",
           "options": [
             { "id": "A", "text": "Daniel Anderson và Gabriel Devlin" },
-            { "id": "B", "text": "Liam Moore và Emily Lewis" },
-            { "id": "C", "text": "Chỉ Liam Moore" },
+            { "id": "B", "text": "Chỉ Liam Moore" },
+            { "id": "C", "text": "Liam Moore và Emily Lewis" },
             { "id": "D", "text": "Neil Wright và Liam Moore" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "Liam Moore (Marketing, 6 năm) và Emily Lewis (Legal, 6 năm). Neil Wright bị huỷ nên dù có thoả điều kiện cũng không được kể."
         },
         {
@@ -54,11 +54,11 @@
           "instruction": "Nếu người gọi hỏi một ứng viên vừa nhớ SAI GIỜ vừa đúng tên, bạn nên làm gì?",
           "options": [
             { "id": "A", "text": "Chỉ nói “No” rồi thôi" },
-            { "id": "B", "text": "Xác nhận phần đúng, sửa phần sai, nêu thông tin chính xác" },
+            { "id": "B", "text": "Bỏ qua phần sai để tiết kiệm thời gian" },
             { "id": "C", "text": "Đọc lại toàn bộ bảng cho chắc" },
-            { "id": "D", "text": "Bỏ qua phần sai để tiết kiệm thời gian" }
+            { "id": "D", "text": "Xác nhận phần đúng, sửa phần sai, nêu thông tin chính xác" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Chỉ sửa đúng phần sai. Phủ định sạch trơn cả câu khiến người nghe không biết mình sai ở đâu, và cũng làm bạn mất thời gian nói lại từ đầu."
         },
         {
@@ -66,12 +66,12 @@
           "type": "multiple_choice",
           "instruction": "Buổi phỏng vấn cuối cùng trong ngày là với ai?",
           "options": [
-            { "id": "A", "text": "Liam Moore, 2:00 P.M." },
-            { "id": "B", "text": "Emily Lewis, 3:00 P.M." },
+            { "id": "A", "text": "Emily Lewis, 3:00 P.M." },
+            { "id": "B", "text": "Liam Moore, 2:00 P.M." },
             { "id": "C", "text": "Gabriel Devlin, 11:00 A.M." },
             { "id": "D", "text": "Neil Wright, 12:00 P.M." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "Dòng cuối còn hiệu lực: 3:00 P.M., Emily Lewis, Legal, 6 năm kinh nghiệm."
         }
       ]

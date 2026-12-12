@@ -19,11 +19,11 @@
             },
             {
               "id": "B",
-              "text": "Some cars are parked along the street."
+              "text": "There are some cars park along the street."
             },
             {
               "id": "C",
-              "text": "There are some cars park along the street."
+              "text": "Some cars are parked along the street."
             },
             {
               "id": "D",
@@ -31,7 +31,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "Miêu tả trạng thái của đồ vật đỗ lại thường dùng bị động 'are parked'."
         },
@@ -59,7 +59,7 @@
             },
             {
               "id": "B",
-              "text": "Boxes have been stacked in the warehouse."
+              "text": "The boxes are empty."
             },
             {
               "id": "C",
@@ -67,11 +67,11 @@
             },
             {
               "id": "D",
-              "text": "The boxes are empty."
+              "text": "Boxes have been stacked in the warehouse."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'have been stacked' (đã được xếp chồng lên nhau) là bị động trạng thái."
         },
@@ -97,7 +97,7 @@
           "options": [
             {
               "id": "A",
-              "text": "There are a potted plant on the windowsill."
+              "text": "There are several potted plants on the windowsill."
             },
             {
               "id": "B",
@@ -105,7 +105,7 @@
             },
             {
               "id": "C",
-              "text": "There are several potted plants on the windowsill."
+              "text": "There are a potted plant on the windowsill."
             },
             {
               "id": "D",
@@ -113,7 +113,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "A"
           ],
           "explanation": "Danh từ số nhiều 'several potted plants' đi với 'There are'."
         },
@@ -137,11 +137,11 @@
           "options": [
             {
               "id": "A",
-              "text": "A coffee cup has been placed next to the keyboard."
+              "text": "A coffee cup is placing on the desk."
             },
             {
               "id": "B",
-              "text": "A coffee cup is placing on the desk."
+              "text": "A coffee cup has been placed next to the keyboard."
             },
             {
               "id": "C",
@@ -149,11 +149,11 @@
             },
             {
               "id": "D",
-              "text": "Someone is drinking from the cup."
+              "text": "Someone is drinking coffee from the cup next to the keyboard."
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'has been placed' (đã được đặt) miêu tả vị trí tĩnh."
         },
@@ -181,11 +181,11 @@
             },
             {
               "id": "B",
-              "text": "Framed pictures are hung on the wall."
+              "text": "The pictures are falling down."
             },
             {
               "id": "C",
-              "text": "The pictures are falling down."
+              "text": "Framed pictures are hung on the wall."
             },
             {
               "id": "D",
@@ -193,7 +193,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "Treo trên tường ở trạng thái tĩnh dùng bị động 'are hung'."
         },
@@ -221,7 +221,7 @@
             },
             {
               "id": "B",
-              "text": "Bicycles are parked in a rack."
+              "text": "There is a bicycle park in the rack."
             },
             {
               "id": "C",
@@ -229,11 +229,11 @@
             },
             {
               "id": "D",
-              "text": "There is a bicycle park in the rack."
+              "text": "Bicycles are parked in a rack."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'are parked' (được đỗ/dựng lại)."
         },
@@ -258,11 +258,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The boats are sailing on the sea."
+              "text": "Boats are tied to the dock."
             },
             {
               "id": "B",
-              "text": "Boats are tied to the dock."
+              "text": "The boats are sailing on the sea."
             },
             {
               "id": "C",
@@ -274,7 +274,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'tied to the dock' (được buộc vào bến tàu)."
         },
@@ -298,11 +298,11 @@
           "options": [
             {
               "id": "A",
-              "text": "A rug has been laid on the wooden floor."
+              "text": "The floor is being washed."
             },
             {
               "id": "B",
-              "text": "The floor is being washed."
+              "text": "A rug has been laid on the wooden floor."
             },
             {
               "id": "C",
@@ -314,7 +314,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'has been laid' (đã được trải ra)."
         },
@@ -339,7 +339,7 @@
           "options": [
             {
               "id": "A",
-              "text": "White lines are painted on the road."
+              "text": "There is a white line paint on the road."
             },
             {
               "id": "B",
@@ -347,7 +347,7 @@
             },
             {
               "id": "C",
-              "text": "There is a white line paint on the road."
+              "text": "White lines are painted on the road."
             },
             {
               "id": "D",
@@ -355,7 +355,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Sử dụng bị động 'are painted'."
         },
@@ -384,7 +384,7 @@
             },
             {
               "id": "B",
-              "text": "There is a water fountain in the public square."
+              "text": "The public square is in the fountain."
             },
             {
               "id": "C",
@@ -392,11 +392,11 @@
             },
             {
               "id": "D",
-              "text": "The public square is in the fountain."
+              "text": "There is a water fountain in the public square."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'a water fountain' là số ít nên dùng 'There is'."
         },
@@ -504,11 +504,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Train tracks run through the forest."
+              "text": "Trains are running on the tracks."
             },
             {
               "id": "B",
-              "text": "Trains are running on the tracks."
+              "text": "Train tracks run through the forest."
             },
             {
               "id": "C",
@@ -520,7 +520,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Đường ray chạy xuyên qua rừng (dùng động từ thường miêu tả tĩnh vật cũng được)."
         }
@@ -541,11 +541,11 @@
             },
             {
               "id": "B",
-              "text": "Papers are scattered across the desk."
+              "text": "There is papers scattered across the desk."
             },
             {
               "id": "C",
-              "text": "There is papers scattered across the desk."
+              "text": "Papers are scattered across the desk."
             },
             {
               "id": "D",
@@ -553,7 +553,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "'are scattered' là bị động trạng thái (đã bị rải rác). Dùng 'are being' là sai vì không có người đang thực hiện hành động."
         },
@@ -577,7 +577,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Bricks have been piled up at the site."
+              "text": "Bricks are being piled up at the site."
             },
             {
               "id": "B",
@@ -589,11 +589,11 @@
             },
             {
               "id": "D",
-              "text": "Bricks are being piled up at the site."
+              "text": "Bricks have been piled up at the site."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'have been piled up' nhấn mạnh trạng thái kết quả của vật."
         },
@@ -699,7 +699,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Produce is neatly arranged in crates."
+              "text": "Produce is being neatly arranged in crates."
             },
             {
               "id": "B",
@@ -707,7 +707,7 @@
             },
             {
               "id": "C",
-              "text": "Produce is being neatly arranged in crates."
+              "text": "Produce is neatly arranged in crates."
             },
             {
               "id": "D",
@@ -715,7 +715,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'Produce' (nông sản) là danh từ không đếm được, dùng 'is', và bị động trạng thái."
         },
@@ -740,7 +740,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Vehicles are parked in a multi-story garage."
+              "text": "Vehicles park themselves in the garage."
             },
             {
               "id": "B",
@@ -752,11 +752,11 @@
             },
             {
               "id": "D",
-              "text": "Vehicles park themselves in the garage."
+              "text": "Vehicles are parked in a multi-story garage."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are parked' (được đỗ)."
         },
@@ -781,11 +781,11 @@
           "options": [
             {
               "id": "A",
-              "text": "There are snow covering the mountain peaks."
+              "text": "There is snow covering the mountain peaks."
             },
             {
               "id": "B",
-              "text": "There is snow covering the mountain peaks."
+              "text": "There are snow covering the mountain peaks."
             },
             {
               "id": "C",
@@ -797,7 +797,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'Snow' không đếm được nên dùng 'There is'."
         },
@@ -823,11 +823,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Tools are resting against the shed."
+              "text": "Tools are being rested against the shed."
             },
             {
               "id": "B",
-              "text": "Tools are being rested against the shed."
+              "text": "Tools are resting against the shed."
             },
             {
               "id": "C",
@@ -839,7 +839,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'are resting against' (tựa vào) miêu tả trạng thái tĩnh của đồ vật."
         },
@@ -864,7 +864,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Notices are pinned to the bulletin board."
+              "text": "Someone is pinning notices."
             },
             {
               "id": "B",
@@ -872,7 +872,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is pinning notices."
+              "text": "Notices are pinned to the bulletin board."
             },
             {
               "id": "D",
@@ -880,7 +880,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Được ghim lên: 'are pinned'."
         },
@@ -947,7 +947,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Books are piled high on the floor."
+              "text": "There is books piled high on the floor."
             },
             {
               "id": "B",
@@ -959,11 +959,11 @@
             },
             {
               "id": "D",
-              "text": "There is books piled high on the floor."
+              "text": "Books are piled high on the floor."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Được xếp cao: 'are piled high'."
         },
@@ -988,11 +988,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Ivy is grown on the brick wall."
+              "text": "Ivy is growing on the brick wall."
             },
             {
               "id": "B",
-              "text": "Ivy is growing on the brick wall."
+              "text": "Ivy is grown on the brick wall."
             },
             {
               "id": "C",
@@ -1004,7 +1004,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Cây thường xuân đang mọc/phát triển trên tường, dùng hiện tại tiếp diễn với thực vật là phổ biến."
         },
@@ -1030,11 +1030,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Windows are boarded up in the old building."
+              "text": "Windows are boarding up."
             },
             {
               "id": "B",
-              "text": "Windows are boarding up."
+              "text": "Windows are boarded up in the old building."
             },
             {
               "id": "C",
@@ -1046,7 +1046,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Các cửa sổ bị đóng ván kín: 'are boarded up'."
         }
@@ -1067,11 +1067,11 @@
             },
             {
               "id": "B",
-              "text": "Weeds are entangled in the fencing."
+              "text": "There is weeds entangled in the fencing."
             },
             {
               "id": "C",
-              "text": "There is weeds entangled in the fencing."
+              "text": "Weeds are entangled in the fencing."
             },
             {
               "id": "D",
@@ -1079,7 +1079,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "Bị động trạng thái: 'are entangled' (bị mắc kẹt/cuốn vào)."
         },
@@ -1105,7 +1105,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Detailed carvings are sculpted into the facade."
+              "text": "Carvings are being sculpted into the facade."
             },
             {
               "id": "B",
@@ -1117,11 +1117,11 @@
             },
             {
               "id": "D",
-              "text": "Carvings are being sculpted into the facade."
+              "text": "Detailed carvings are sculpted into the facade."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Các hình chạm khắc được điêu khắc vào bề mặt: 'are sculpted'."
         },
@@ -1228,7 +1228,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Scaffolding is erected around the historic monument."
+              "text": "Scaffolding is erecting around the historic monument."
             },
             {
               "id": "B",
@@ -1236,7 +1236,7 @@
             },
             {
               "id": "C",
-              "text": "Scaffolding is erecting around the historic monument."
+              "text": "Scaffolding is erected around the historic monument."
             },
             {
               "id": "D",
@@ -1244,7 +1244,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'Scaffolding' không đếm được, dùng 'is erected' (được dựng lên)."
         },
@@ -1272,7 +1272,7 @@
             },
             {
               "id": "B",
-              "text": "Exquisite centerpieces are arranged on circular tables."
+              "text": "The tables are arranged on the centerpieces."
             },
             {
               "id": "C",
@@ -1280,11 +1280,11 @@
             },
             {
               "id": "D",
-              "text": "The tables are arranged on the centerpieces."
+              "text": "Exquisite centerpieces are arranged on circular tables."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Bị động trạng thái tĩnh: 'are arranged'."
         },
@@ -1351,11 +1351,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Exotic foliage is cultivated within the glass enclosure."
+              "text": "Exotic foliage are cultivated within the glass enclosure."
             },
             {
               "id": "B",
-              "text": "Exotic foliage are cultivated within the glass enclosure."
+              "text": "Exotic foliage is cultivated within the glass enclosure."
             },
             {
               "id": "C",
@@ -1367,7 +1367,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Foliage' (tán lá/cây cối) không đếm được, dùng 'is cultivated' (được trồng trọt/chăm sóc)."
         },
@@ -1392,7 +1392,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Crumbling stones are scattered around the ancient ruins."
+              "text": "Someone is scattering stones."
             },
             {
               "id": "B",
@@ -1400,7 +1400,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is scattering stones."
+              "text": "Crumbling stones are scattered around the ancient ruins."
             },
             {
               "id": "D",
@@ -1408,7 +1408,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Được rải rác/rơi vãi: 'are scattered'."
         },
@@ -1433,7 +1433,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Safety warnings are stenciled onto the platform edge."
+              "text": "There is a safety warning stencil."
             },
             {
               "id": "B",
@@ -1445,11 +1445,11 @@
             },
             {
               "id": "D",
-              "text": "There is a safety warning stencil."
+              "text": "Safety warnings are stenciled onto the platform edge."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Được sơn qua khuôn thủng: 'are stenciled'."
         },
@@ -1558,11 +1558,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Grapevines are trained along parallel wires."
+              "text": "Grapevines train along parallel wires."
             },
             {
               "id": "B",
-              "text": "Grapevines train along parallel wires."
+              "text": "Grapevines are trained along parallel wires."
             },
             {
               "id": "C",
@@ -1574,7 +1574,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Trong nông nghiệp, 'train' (được uốn/hướng dẫn mọc theo giàn) thường dùng bị động 'are trained'."
         }

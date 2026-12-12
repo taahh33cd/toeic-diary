@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { isUsageExempt } from "@/lib/access";
 import { ContentLockModal } from "@/components/shared/ContentLockModal";
@@ -24,13 +24,12 @@ export default async function FullTestPage({ params }: Props) {
   const entry = getCatalogEntry(exam, testNumber);
   if (!entry || entry.locked) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const profile = user
     ? await prisma.profile
         .findUnique({
           where: { id: user.id },
-          select: { role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true },
+          select: { role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true },
         })
         .catch(() => null)
     : null;

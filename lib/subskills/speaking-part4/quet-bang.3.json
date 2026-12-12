@@ -28,11 +28,11 @@
           "instruction": "Giảng viên nào dạy hai lớp khác nhau?",
           "options": [
             { "id": "A", "text": "Sally Baker" },
-            { "id": "B", "text": "Erica Wallace" },
-            { "id": "C", "text": "Randy Halls" },
+            { "id": "B", "text": "Randy Halls" },
+            { "id": "C", "text": "Erica Wallace" },
             { "id": "D", "text": "Suzanne Harney" }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["B"],
           "explanation": "Randy Halls xuất hiện hai lần: Watercolor - Advanced (thứ Hai 7 p.m.) và Abstract Painting - Beginner (thứ Tư 11 a.m.). Tên lặp lại gần như chắc chắn sẽ là nội dung câu 10."
         },
         {
@@ -40,12 +40,12 @@
           "type": "multiple_choice",
           "instruction": "Hạn chót đăng ký là ngày nào?",
           "options": [
-            { "id": "A", "text": "March 21 (Sun)" },
+            { "id": "A", "text": "March 12 (Tue)" },
             { "id": "B", "text": "April 1 (Mon)" },
-            { "id": "C", "text": "March 12 (Tue)" },
+            { "id": "C", "text": "March 21 (Sun)" },
             { "id": "D", "text": "Bảng không ghi hạn đăng ký" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "Hai dòng có dấu * ở CUỐI bảng chứa hạn đăng ký và học phí. Nhiều bạn đọc hết lưới là dừng, bỏ sót phần chú thích — đó là chỗ câu 8 hay nhắm vào."
         },
         {
@@ -54,11 +54,11 @@
           "instruction": "Học phí mỗi lớp là bao nhiêu?",
           "options": [
             { "id": "A", "text": "$16 mỗi lớp" },
-            { "id": "B", "text": "$60 mỗi lớp" },
+            { "id": "B", "text": "$21 mỗi lớp" },
             { "id": "C", "text": "$60 cho cả khoá" },
-            { "id": "D", "text": "$21 mỗi lớp" }
+            { "id": "D", "text": "$60 mỗi lớp" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Chú thích ghi “Enrollment Fee: $60 / class” — dấu gạch chéo nghĩa là MỖI lớp, không phải trọn gói."
         },
         {
@@ -66,12 +66,12 @@
           "type": "multiple_choice",
           "instruction": "Lớp Oil & Acrylic Painting dành cho trình độ nào?",
           "options": [
-            { "id": "A", "text": "Beginner" },
+            { "id": "A", "text": "Advanced" },
             { "id": "B", "text": "All levels" },
-            { "id": "C", "text": "Advanced" },
+            { "id": "C", "text": "Beginner" },
             { "id": "D", "text": "Bảng không ghi trình độ" }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["A"],
           "explanation": "Trình độ nằm ngay sau tên lớp, sau dấu gạch ngang: “Oil & Acrylic Painting - Advanced”. Câu 9 rất hay bẫy đúng chi tiết này."
         }
       ]

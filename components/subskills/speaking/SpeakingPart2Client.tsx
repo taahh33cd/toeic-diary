@@ -64,6 +64,10 @@ export default function SpeakingPart2Client({
   const [imgError, setImgError] = useState(false);
   const [drafts, setDrafts] = useState<DraftsMap>({});
 
+  /** Số câu của một bộ ở cấp đang chọn (các bộ đã bỏ câu lặp nên không còn đều 25). */
+  const countOf = (tNum: number) =>
+    allTests[tNum - 1]?.levels.find((l) => l.level === DIFF_LEVEL[difficulty])?.exercises.length ?? 0;
+
   const bestMap = difficulty === "easy" ? easyBest : difficulty === "medium" ? mediumBest : hardBest;
 
   // Load localStorage drafts on mount
@@ -74,7 +78,9 @@ export default function SpeakingPart2Client({
         const raw = localStorage.getItem(`ss_sp2_${skillId}_${t}`);
         if (!raw) continue;
         const d = JSON.parse(raw) as DraftEntry;
-        if (typeof d.idx === "number" && typeof d.correctCount === "number" && d.diff) {
+        // Nháp trỏ quá số câu hiện có (bộ đã được gom lại) thì bỏ, tránh mở vào câu không tồn tại.
+        const len = allTests[t - 1]?.levels.find((l) => l.level === DIFF_LEVEL[d.diff])?.exercises.length ?? 0;
+        if (typeof d.idx === "number" && typeof d.correctCount === "number" && d.diff && d.idx < len) {
           loaded[t] = d;
         }
       } catch {
@@ -82,7 +88,7 @@ export default function SpeakingPart2Client({
       }
     }
     if (Object.keys(loaded).length > 0) setDrafts(loaded);
-  }, [skillId]);
+  }, [skillId, allTests]);
 
   function saveDraft(currentIdx: number, count: number, diff: Difficulty, tNum: number) {
     const entry: DraftEntry = { idx: currentIdx, correctCount: count, diff };
@@ -235,7 +241,7 @@ export default function SpeakingPart2Client({
                     </span>
                     {hasDraft && (
                       <span style={{ fontSize: FS.xs, fontWeight: 600, color: "var(--accent-primary)", background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.3)", borderRadius: 4, padding: "1px 6px" }}>
-                        đang làm · câu {draft.idx + 1}/{total || 25}
+                        đang làm · câu {draft.idx + 1}/{countOf(tNum)}
                       </span>
                     )}
                     {score !== null && (
@@ -245,7 +251,7 @@ export default function SpeakingPart2Client({
                     )}
                   </div>
                   <div style={{ fontSize: FS.xs, color: "var(--text-muted)", marginTop: 2 }}>
-                    25 câu · {DIFF_LABEL[difficulty]}
+                    {countOf(tNum)} câu · {DIFF_LABEL[difficulty]}
                   </div>
                 </div>
 

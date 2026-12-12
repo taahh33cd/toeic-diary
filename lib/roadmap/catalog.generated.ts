@@ -2,7 +2,7 @@
 // Sửa dải điểm / thời lượng / nhãn thì sửa lib/roadmap/catalog.meta.ts rồi chạy:
 //   npm run build:catalog
 //
-// Tổng: 591 mục.
+// Tổng: 817 mục.
 
 import type { CatalogItem } from "./types";
 
@@ -6998,6 +6998,85 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     }
   },
   {
+    "id": "sub.chunking.noi.l1",
+    "title": "Chunking nói · Thấy được chunk",
+    "href": "/subskills/chunking/noi/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "speaking"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "chunking-noi",
+      "questionWord": "l1",
+      "minScore": 75,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.chunking.noi.l2",
+    "title": "Chunking nói · Nghĩa của cụm & đỉnh nhấn",
+    "href": "/subskills/chunking/noi/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "speaking"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.chunking.noi.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "chunking-noi",
+      "questionWord": "l2",
+      "minScore": 75,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.chunking.noi.l3",
+    "title": "Chunking nói · Đọc & nói theo chunk",
+    "href": "/subskills/chunking/noi/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "speaking"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.chunking.noi.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "chunking-noi",
+      "questionWord": "l3",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
     "id": "sub.conn.bo-sung.l1",
     "title": "Từ nối · Bổ sung — Phân loại ngữ pháp",
     "href": "/subskills/reading/connectors/bo-sung/l1",
@@ -8061,6 +8140,624 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "source": "subskill",
       "part": "conn-tuong-phan",
       "questionWord": "l6",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.chi-tiet-co-ban",
+    "title": "Part 7 dạng câu hỏi · Chi tiết · Cơ bản",
+    "href": "/subskills/reading/part7-questions/chi-tiet-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "chi-tiet-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.chi-tiet-nang-cao",
+    "title": "Part 7 dạng câu hỏi · Chi tiết · Nâng cao",
+    "href": "/subskills/reading/part7-questions/chi-tiet-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.chi-tiet-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "chi-tiet-nang-cao",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.dien-cau-co-ban",
+    "title": "Part 7 dạng câu hỏi · Điền câu · Cơ bản",
+    "href": "/subskills/reading/part7-questions/dien-cau-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "dien-cau-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.dien-cau-nang-cao",
+    "title": "Part 7 dạng câu hỏi · Điền câu · Nâng cao",
+    "href": "/subskills/reading/part7-questions/dien-cau-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.dien-cau-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "dien-cau-nang-cao",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.doi-tuong-co-ban",
+    "title": "Part 7 dạng câu hỏi · Đối tượng · Cơ bản",
+    "href": "/subskills/reading/part7-questions/doi-tuong-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "doi-tuong-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.doi-tuong-nang-cao",
+    "title": "Part 7 dạng câu hỏi · Đối tượng · Nâng cao",
+    "href": "/subskills/reading/part7-questions/doi-tuong-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.doi-tuong-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "doi-tuong-nang-cao",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.dong-nghia-co-ban",
+    "title": "Part 7 dạng câu hỏi · Đồng nghĩa · Cơ bản",
+    "href": "/subskills/reading/part7-questions/dong-nghia-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "dong-nghia-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.dong-nghia-nang-cao",
+    "title": "Part 7 dạng câu hỏi · Đồng nghĩa · Nâng cao",
+    "href": "/subskills/reading/part7-questions/dong-nghia-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.dong-nghia-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "dong-nghia-nang-cao",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.indicated-co-ban",
+    "title": "Part 7 dạng câu hỏi · Indicated / True · Cơ bản",
+    "href": "/subskills/reading/part7-questions/indicated-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "indicated-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.indicated-nang-cao",
+    "title": "Part 7 dạng câu hỏi · Indicated / True · Nâng cao",
+    "href": "/subskills/reading/part7-questions/indicated-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.indicated-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "indicated-nang-cao",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.lien-ket-co-ban",
+    "title": "Part 7 dạng câu hỏi · Liên kết · Cơ bản",
+    "href": "/subskills/reading/part7-questions/lien-ket-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "lien-ket-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.lien-ket-nang-cao",
+    "title": "Part 7 dạng câu hỏi · Liên kết · Nâng cao",
+    "href": "/subskills/reading/part7-questions/lien-ket-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.lien-ket-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "lien-ket-nang-cao",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.muc-dich-co-ban",
+    "title": "Part 7 dạng câu hỏi · Mục đích · Cơ bản",
+    "href": "/subskills/reading/part7-questions/muc-dich-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "muc-dich-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.muc-dich-nang-cao",
+    "title": "Part 7 dạng câu hỏi · Mục đích · Nâng cao",
+    "href": "/subskills/reading/part7-questions/muc-dich-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.muc-dich-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "muc-dich-nang-cao",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.not-co-ban",
+    "title": "Part 7 dạng câu hỏi · NOT · Cơ bản",
+    "href": "/subskills/reading/part7-questions/not-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "not-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.not-nang-cao",
+    "title": "Part 7 dạng câu hỏi · NOT · Nâng cao",
+    "href": "/subskills/reading/part7-questions/not-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.not-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "not-nang-cao",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.suy-luan-co-ban",
+    "title": "Part 7 dạng câu hỏi · Suy luận · Cơ bản",
+    "href": "/subskills/reading/part7-questions/suy-luan-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "suy-luan-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.suy-luan-nang-cao",
+    "title": "Part 7 dạng câu hỏi · Suy luận · Nâng cao",
+    "href": "/subskills/reading/part7-questions/suy-luan-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.suy-luan-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "suy-luan-nang-cao",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.tong-hop-1",
+    "title": "Part 7 dạng câu hỏi · Tổng hợp 1",
+    "href": "/subskills/reading/part7-questions/tong-hop-1",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "tong-hop-1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.tong-hop-2",
+    "title": "Part 7 dạng câu hỏi · Tổng hợp 2",
+    "href": "/subskills/reading/part7-questions/tong-hop-2",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "tong-hop-2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.tong-hop-3",
+    "title": "Part 7 dạng câu hỏi · Tổng hợp 3",
+    "href": "/subskills/reading/part7-questions/tong-hop-3",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "tong-hop-3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.y-dinh-co-ban",
+    "title": "Part 7 dạng câu hỏi · Ý định người viết · Cơ bản",
+    "href": "/subskills/reading/part7-questions/y-dinh-co-ban",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "y-dinh-co-ban",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.p7q.y-dinh-nang-cao",
+    "title": "Part 7 dạng câu hỏi · Ý định người viết · Nâng cao",
+    "href": "/subskills/reading/part7-questions/y-dinh-nang-cao",
+    "kind": "subskill",
+    "parts": [
+      7
+    ],
+    "skill": "reading",
+    "tags": [
+      "reading-strategy"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.p7q.y-dinh-co-ban"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "p7q",
+      "questionWord": "y-dinh-nang-cao",
       "minScore": 80,
       "minExercises": 1
     }
@@ -12808,6 +13505,350 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     }
   },
   {
+    "id": "sub.part5.qua-khu-hoan-thanh.l1",
+    "title": "Part 5 · Quá khứ hoàn thành — Nhận diện thì",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l1",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 600,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l2",
+    "title": "Part 5 · Quá khứ hoàn thành — Dấu hiệu thời gian",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l2",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 650,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l1"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l3",
+    "title": "Part 5 · Quá khứ hoàn thành — Kết nối Việt–Anh",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l3",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 300,
+    "bandMax": 750,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l2"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l4",
+    "title": "Part 5 · Quá khứ hoàn thành — Chia động từ",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l4",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 350,
+    "bandMax": 800,
+    "estMinutes": 15,
+    "rank": 4,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l3"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l4",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l5",
+    "title": "Part 5 · Quá khứ hoàn thành — Phân biệt 2 thì",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l5",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 500,
+    "bandMax": 900,
+    "estMinutes": 15,
+    "rank": 5,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l4"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l5",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-hoan-thanh.l6",
+    "title": "Part 5 · Quá khứ hoàn thành — TOEIC Part 5",
+    "href": "/subskills/reading/part5/qua-khu-hoan-thanh/l6",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 550,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 6,
+    "prereq": [
+      "sub.part5.qua-khu-hoan-thanh.l5"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-hoan-thanh",
+      "questionWord": "l6",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l1",
+    "title": "Part 5 · Quá khứ tiếp diễn — Nhận diện thì",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l1",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 600,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l2",
+    "title": "Part 5 · Quá khứ tiếp diễn — Dấu hiệu thời gian",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l2",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 650,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l1"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l3",
+    "title": "Part 5 · Quá khứ tiếp diễn — Kết nối Việt–Anh",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l3",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 300,
+    "bandMax": 750,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l2"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l4",
+    "title": "Part 5 · Quá khứ tiếp diễn — Chia động từ",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l4",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 350,
+    "bandMax": 800,
+    "estMinutes": 15,
+    "rank": 4,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l3"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l4",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l5",
+    "title": "Part 5 · Quá khứ tiếp diễn — Phân biệt 2 thì",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l5",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 500,
+    "bandMax": 900,
+    "estMinutes": 15,
+    "rank": 5,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l4"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l5",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.qua-khu-tiep-dien.l6",
+    "title": "Part 5 · Quá khứ tiếp diễn — TOEIC Part 5",
+    "href": "/subskills/reading/part5/qua-khu-tiep-dien/l6",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 550,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 6,
+    "prereq": [
+      "sub.part5.qua-khu-tiep-dien.l5"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-qua-khu-tiep-dien",
+      "questionWord": "l6",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
     "id": "sub.part5.tuong-lai-don.l1",
     "title": "Part 5 · Tương lai đơn — Nhận diện thì",
     "href": "/subskills/reading/part5/tuong-lai-don/l1",
@@ -12976,6 +14017,2984 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "part": "r5-tuong-lai-don",
       "questionWord": "l6",
       "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l1",
+    "title": "Part 5 · Tương lai hoàn thành — Nhận diện thì",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l1",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 600,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l2",
+    "title": "Part 5 · Tương lai hoàn thành — Dấu hiệu thời gian",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l2",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 10,
+    "bandMax": 650,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l1"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l3",
+    "title": "Part 5 · Tương lai hoàn thành — Kết nối Việt–Anh",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l3",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 300,
+    "bandMax": 750,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l2"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l4",
+    "title": "Part 5 · Tương lai hoàn thành — Chia động từ",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l4",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 350,
+    "bandMax": 800,
+    "estMinutes": 15,
+    "rank": 4,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l3"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l4",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l5",
+    "title": "Part 5 · Tương lai hoàn thành — Phân biệt 2 thì",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l5",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 500,
+    "bandMax": 900,
+    "estMinutes": 15,
+    "rank": 5,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l4"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l5",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.part5.tuong-lai-hoan-thanh.l6",
+    "title": "Part 5 · Tương lai hoàn thành — TOEIC Part 5",
+    "href": "/subskills/reading/part5/tuong-lai-hoan-thanh/l6",
+    "kind": "subskill",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "tenses"
+    ],
+    "bandMin": 550,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 6,
+    "prereq": [
+      "sub.part5.tuong-lai-hoan-thanh.l5"
+    ],
+    "evidence": {
+      "source": "subskill",
+      "part": "r5-tuong-lai-hoan-thanh",
+      "questionWord": "l6",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sp1.ngat-nghi.easy",
+    "title": "Speaking P1 · Ngắt nghỉ — Dễ",
+    "href": "/subskills/speaking/part1/ngat-nghi",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-ngat-nghi",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.ngat-nghi.hard",
+    "title": "Speaking P1 · Ngắt nghỉ — Khó",
+    "href": "/subskills/speaking/part1/ngat-nghi",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp1.ngat-nghi.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-ngat-nghi-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.ngat-nghi.medium",
+    "title": "Speaking P1 · Ngắt nghỉ — Trung bình",
+    "href": "/subskills/speaking/part1/ngat-nghi",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp1.ngat-nghi.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-ngat-nghi-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.ngu-dieu.easy",
+    "title": "Speaking P1 · Ngữ điệu — Dễ",
+    "href": "/subskills/speaking/part1/ngu-dieu",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-ngu-dieu",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.ngu-dieu.hard",
+    "title": "Speaking P1 · Ngữ điệu — Khó",
+    "href": "/subskills/speaking/part1/ngu-dieu",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp1.ngu-dieu.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-ngu-dieu-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.ngu-dieu.medium",
+    "title": "Speaking P1 · Ngữ điệu — Trung bình",
+    "href": "/subskills/speaking/part1/ngu-dieu",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp1.ngu-dieu.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-ngu-dieu-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.noi-am.easy",
+    "title": "Speaking P1 · Nối âm — Dễ",
+    "href": "/subskills/speaking/part1/noi-am",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-noi-am",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.noi-am.hard",
+    "title": "Speaking P1 · Nối âm — Khó",
+    "href": "/subskills/speaking/part1/noi-am",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp1.noi-am.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-noi-am-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.noi-am.medium",
+    "title": "Speaking P1 · Nối âm — Trung bình",
+    "href": "/subskills/speaking/part1/noi-am",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp1.noi-am.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-noi-am-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.phat-am.easy",
+    "title": "Speaking P1 · Phát âm nền tảng — Dễ",
+    "href": "/subskills/speaking/part1/phat-am",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-phat-am",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.phat-am.hard",
+    "title": "Speaking P1 · Phát âm nền tảng — Khó",
+    "href": "/subskills/speaking/part1/phat-am",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp1.phat-am.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-phat-am-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.phat-am.medium",
+    "title": "Speaking P1 · Phát âm nền tảng — Trung bình",
+    "href": "/subskills/speaking/part1/phat-am",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp1.phat-am.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-phat-am-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.trong-am.easy",
+    "title": "Speaking P1 · Trọng âm câu — Dễ",
+    "href": "/subskills/speaking/part1/trong-am",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-trong-am",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.trong-am.hard",
+    "title": "Speaking P1 · Trọng âm câu — Khó",
+    "href": "/subskills/speaking/part1/trong-am",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp1.trong-am.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-trong-am-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp1.trong-am.medium",
+    "title": "Speaking P1 · Trọng âm câu — Trung bình",
+    "href": "/subskills/speaking/part1/trong-am",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp1.trong-am.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp1-trong-am-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.boi-canh.easy",
+    "title": "Speaking P2 · Xác định bối cảnh chung — Dễ",
+    "href": "/subskills/speaking/part2/boi-canh",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-boi-canh",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.boi-canh.hard",
+    "title": "Speaking P2 · Xác định bối cảnh chung — Khó",
+    "href": "/subskills/speaking/part2/boi-canh",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp2.boi-canh.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-boi-canh-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.boi-canh.medium",
+    "title": "Speaking P2 · Xác định bối cảnh chung — Trung bình",
+    "href": "/subskills/speaking/part2/boi-canh",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp2.boi-canh.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-boi-canh-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.mieu-nguoi.easy",
+    "title": "Speaking P2 · Miêu tả người — Hành động & Trang phục — Dễ",
+    "href": "/subskills/speaking/part2/mieu-nguoi",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-mieu-nguoi",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.mieu-nguoi.hard",
+    "title": "Speaking P2 · Miêu tả người — Hành động & Trang phục — Khó",
+    "href": "/subskills/speaking/part2/mieu-nguoi",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp2.mieu-nguoi.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-mieu-nguoi-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.mieu-nguoi.medium",
+    "title": "Speaking P2 · Miêu tả người — Hành động & Trang phục — Trung bình",
+    "href": "/subskills/speaking/part2/mieu-nguoi",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp2.mieu-nguoi.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-mieu-nguoi-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.mieu-vat.easy",
+    "title": "Speaking P2 · Miêu tả vật & Phong cảnh — Dễ",
+    "href": "/subskills/speaking/part2/mieu-vat",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-mieu-vat",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.mieu-vat.hard",
+    "title": "Speaking P2 · Miêu tả vật & Phong cảnh — Khó",
+    "href": "/subskills/speaking/part2/mieu-vat",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp2.mieu-vat.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-mieu-vat-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.mieu-vat.medium",
+    "title": "Speaking P2 · Miêu tả vật & Phong cảnh — Trung bình",
+    "href": "/subskills/speaking/part2/mieu-vat",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp2.mieu-vat.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-mieu-vat-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.suy-luan.easy",
+    "title": "Speaking P2 · Suy luận & Cảm nhận — Dễ",
+    "href": "/subskills/speaking/part2/suy-luan",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-suy-luan",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.suy-luan.hard",
+    "title": "Speaking P2 · Suy luận & Cảm nhận — Khó",
+    "href": "/subskills/speaking/part2/suy-luan",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp2.suy-luan.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-suy-luan-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.suy-luan.medium",
+    "title": "Speaking P2 · Suy luận & Cảm nhận — Trung bình",
+    "href": "/subskills/speaking/part2/suy-luan",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp2.suy-luan.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-suy-luan-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.vi-tri.easy",
+    "title": "Speaking P2 · Vị trí & Định hướng không gian — Dễ",
+    "href": "/subskills/speaking/part2/vi-tri",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-vi-tri",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.vi-tri.hard",
+    "title": "Speaking P2 · Vị trí & Định hướng không gian — Khó",
+    "href": "/subskills/speaking/part2/vi-tri",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp2.vi-tri.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-vi-tri-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp2.vi-tri.medium",
+    "title": "Speaking P2 · Vị trí & Định hướng không gian — Trung bình",
+    "href": "/subskills/speaking/part2/vi-tri",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp2.vi-tri.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp2-vi-tri-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.bang-thanh-cau.easy",
+    "title": "Speaking P4 · Đọc bảng thành câu hoàn chỉnh — Dễ",
+    "href": "/subskills/speaking/part4/bang-thanh-cau",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-bang-thanh-cau",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.bang-thanh-cau.hard",
+    "title": "Speaking P4 · Đọc bảng thành câu hoàn chỉnh — Khó",
+    "href": "/subskills/speaking/part4/bang-thanh-cau",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp4.bang-thanh-cau.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-bang-thanh-cau-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.bang-thanh-cau.medium",
+    "title": "Speaking P4 · Đọc bảng thành câu hoàn chỉnh — Trung bình",
+    "href": "/subskills/speaking/part4/bang-thanh-cau",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp4.bang-thanh-cau.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-bang-thanh-cau-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.bat-cau-hoi.easy",
+    "title": "Speaking P4 · Nghe bắt dạng câu hỏi — Dễ",
+    "href": "/subskills/speaking/part4/bat-cau-hoi",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-bat-cau-hoi",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.bat-cau-hoi.hard",
+    "title": "Speaking P4 · Nghe bắt dạng câu hỏi — Khó",
+    "href": "/subskills/speaking/part4/bat-cau-hoi",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp4.bat-cau-hoi.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-bat-cau-hoi-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.bat-cau-hoi.medium",
+    "title": "Speaking P4 · Nghe bắt dạng câu hỏi — Trung bình",
+    "href": "/subskills/speaking/part4/bat-cau-hoi",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp4.bat-cau-hoi.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-bat-cau-hoi-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.dinh-chinh.easy",
+    "title": "Speaking P4 · Xử lý thông tin sai · bị huỷ — Dễ",
+    "href": "/subskills/speaking/part4/dinh-chinh",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-dinh-chinh",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.dinh-chinh.hard",
+    "title": "Speaking P4 · Xử lý thông tin sai · bị huỷ — Khó",
+    "href": "/subskills/speaking/part4/dinh-chinh",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp4.dinh-chinh.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-dinh-chinh-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.dinh-chinh.medium",
+    "title": "Speaking P4 · Xử lý thông tin sai · bị huỷ — Trung bình",
+    "href": "/subskills/speaking/part4/dinh-chinh",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp4.dinh-chinh.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-dinh-chinh-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.giu-nhip.easy",
+    "title": "Speaking P4 · Giữ nhịp 30 giây — Dễ",
+    "href": "/subskills/speaking/part4/giu-nhip",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-giu-nhip",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.giu-nhip.hard",
+    "title": "Speaking P4 · Giữ nhịp 30 giây — Khó",
+    "href": "/subskills/speaking/part4/giu-nhip",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp4.giu-nhip.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-giu-nhip-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.giu-nhip.medium",
+    "title": "Speaking P4 · Giữ nhịp 30 giây — Trung bình",
+    "href": "/subskills/speaking/part4/giu-nhip",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp4.giu-nhip.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-giu-nhip-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.liet-ke.easy",
+    "title": "Speaking P4 · Liệt kê nhiều mục cho câu 10 — Dễ",
+    "href": "/subskills/speaking/part4/liet-ke",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-liet-ke",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.liet-ke.hard",
+    "title": "Speaking P4 · Liệt kê nhiều mục cho câu 10 — Khó",
+    "href": "/subskills/speaking/part4/liet-ke",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp4.liet-ke.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-liet-ke-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.liet-ke.medium",
+    "title": "Speaking P4 · Liệt kê nhiều mục cho câu 10 — Trung bình",
+    "href": "/subskills/speaking/part4/liet-ke",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp4.liet-ke.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-liet-ke-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.quet-bang.easy",
+    "title": "Speaking P4 · Quét bảng đúng ô — Dễ",
+    "href": "/subskills/speaking/part4/quet-bang",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-quet-bang",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.quet-bang.hard",
+    "title": "Speaking P4 · Quét bảng đúng ô — Khó",
+    "href": "/subskills/speaking/part4/quet-bang",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp4.quet-bang.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-quet-bang-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.quet-bang.medium",
+    "title": "Speaking P4 · Quét bảng đúng ô — Trung bình",
+    "href": "/subskills/speaking/part4/quet-bang",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp4.quet-bang.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-quet-bang-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.so-va-gio.easy",
+    "title": "Speaking P4 · Đọc số & thời gian thành lời — Dễ",
+    "href": "/subskills/speaking/part4/so-va-gio",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-so-va-gio",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.so-va-gio.hard",
+    "title": "Speaking P4 · Đọc số & thời gian thành lời — Khó",
+    "href": "/subskills/speaking/part4/so-va-gio",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp4.so-va-gio.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-so-va-gio-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.so-va-gio.medium",
+    "title": "Speaking P4 · Đọc số & thời gian thành lời — Trung bình",
+    "href": "/subskills/speaking/part4/so-va-gio",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp4.so-va-gio.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-so-va-gio-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.tra-loi-ngan.easy",
+    "title": "Speaking P4 · Mẫu câu trả lời ngắn — Dễ",
+    "href": "/subskills/speaking/part4/tra-loi-ngan",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-tra-loi-ngan",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.tra-loi-ngan.hard",
+    "title": "Speaking P4 · Mẫu câu trả lời ngắn — Khó",
+    "href": "/subskills/speaking/part4/tra-loi-ngan",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.sp4.tra-loi-ngan.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-tra-loi-ngan-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sp4.tra-loi-ngan.medium",
+    "title": "Speaking P4 · Mẫu câu trả lời ngắn — Trung bình",
+    "href": "/subskills/speaking/part4/tra-loi-ngan",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.sp4.tra-loi-ngan.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "sp4-tra-loi-ngan-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.sprint.customer.noi.l1",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Nói — Nói trọn câu từ khuôn",
+    "href": "/subskills/sentence-sprint/customer/noi/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-noi",
+      "questionWord": "l1",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.customer.noi.l2",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Nói — Thấy từ là bật câu",
+    "href": "/subskills/sentence-sprint/customer/noi/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.customer.noi.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-noi",
+      "questionWord": "l2",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.customer.noi.l3",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Nói — Nói theo tình huống",
+    "href": "/subskills/sentence-sprint/customer/noi/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.customer.noi.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-noi",
+      "questionWord": "l3",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.customer.noi.l4",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Nói — Nhồi nhiều từ vào 1 câu",
+    "href": "/subskills/sentence-sprint/customer/noi/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.customer.noi.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-noi",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.customer.noi.l5",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Nói — Chuỗi 3 câu",
+    "href": "/subskills/sentence-sprint/customer/noi/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.customer.noi.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-noi",
+      "questionWord": "l5",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.customer.viet.l1",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Viết — Điền đúng dạng",
+    "href": "/subskills/sentence-sprint/customer/viet/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-viet",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.customer.viet.l2",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Viết — Câu nào dùng đúng",
+    "href": "/subskills/sentence-sprint/customer/viet/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.customer.viet.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-viet",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.customer.viet.l3",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Viết — Ghép câu nhanh",
+    "href": "/subskills/sentence-sprint/customer/viet/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.customer.viet.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-viet",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.customer.viet.l4",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Viết — Tự viết 1 câu",
+    "href": "/subskills/sentence-sprint/customer/viet/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.customer.viet.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-viet",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.customer.viet.l5",
+    "title": "Đặt câu nhanh · Khách hàng & dịch vụ · Viết — Viết với 2–3 từ",
+    "href": "/subskills/sentence-sprint/customer/viet/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.customer.viet.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-customer-viet",
+      "questionWord": "l5",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.noi.l1",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Nói — Nói trọn câu từ khuôn",
+    "href": "/subskills/sentence-sprint/hr/noi/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-noi",
+      "questionWord": "l1",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.noi.l2",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Nói — Thấy từ là bật câu",
+    "href": "/subskills/sentence-sprint/hr/noi/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.hr.noi.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-noi",
+      "questionWord": "l2",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.noi.l3",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Nói — Nói theo tình huống",
+    "href": "/subskills/sentence-sprint/hr/noi/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.hr.noi.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-noi",
+      "questionWord": "l3",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.noi.l4",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Nói — Nhồi nhiều từ vào 1 câu",
+    "href": "/subskills/sentence-sprint/hr/noi/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.hr.noi.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-noi",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.noi.l5",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Nói — Chuỗi 3 câu",
+    "href": "/subskills/sentence-sprint/hr/noi/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.hr.noi.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-noi",
+      "questionWord": "l5",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.viet.l1",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Viết — Điền đúng dạng",
+    "href": "/subskills/sentence-sprint/hr/viet/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-viet",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.viet.l2",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Viết — Câu nào dùng đúng",
+    "href": "/subskills/sentence-sprint/hr/viet/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.hr.viet.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-viet",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.viet.l3",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Viết — Ghép câu nhanh",
+    "href": "/subskills/sentence-sprint/hr/viet/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.hr.viet.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-viet",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.viet.l4",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Viết — Tự viết 1 câu",
+    "href": "/subskills/sentence-sprint/hr/viet/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.hr.viet.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-viet",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.hr.viet.l5",
+    "title": "Đặt câu nhanh · Nhân sự & tuyển dụng · Viết — Viết với 2–3 từ",
+    "href": "/subskills/sentence-sprint/hr/viet/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.hr.viet.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-hr-viet",
+      "questionWord": "l5",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.noi.l1",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Nói — Nói trọn câu từ khuôn",
+    "href": "/subskills/sentence-sprint/meeting/noi/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-noi",
+      "questionWord": "l1",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.noi.l2",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Nói — Thấy từ là bật câu",
+    "href": "/subskills/sentence-sprint/meeting/noi/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.meeting.noi.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-noi",
+      "questionWord": "l2",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.noi.l3",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Nói — Nói theo tình huống",
+    "href": "/subskills/sentence-sprint/meeting/noi/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.meeting.noi.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-noi",
+      "questionWord": "l3",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.noi.l4",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Nói — Nhồi nhiều từ vào 1 câu",
+    "href": "/subskills/sentence-sprint/meeting/noi/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.meeting.noi.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-noi",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.noi.l5",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Nói — Chuỗi 3 câu",
+    "href": "/subskills/sentence-sprint/meeting/noi/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.meeting.noi.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-noi",
+      "questionWord": "l5",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.viet.l1",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Viết — Điền đúng dạng",
+    "href": "/subskills/sentence-sprint/meeting/viet/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-viet",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.viet.l2",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Viết — Câu nào dùng đúng",
+    "href": "/subskills/sentence-sprint/meeting/viet/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.meeting.viet.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-viet",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.viet.l3",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Viết — Ghép câu nhanh",
+    "href": "/subskills/sentence-sprint/meeting/viet/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.meeting.viet.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-viet",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.viet.l4",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Viết — Tự viết 1 câu",
+    "href": "/subskills/sentence-sprint/meeting/viet/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.meeting.viet.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-viet",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.meeting.viet.l5",
+    "title": "Đặt câu nhanh · Họp & lịch hẹn · Viết — Viết với 2–3 từ",
+    "href": "/subskills/sentence-sprint/meeting/viet/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.meeting.viet.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-meeting-viet",
+      "questionWord": "l5",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.noi.l1",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Nói — Nói trọn câu từ khuôn",
+    "href": "/subskills/sentence-sprint/office/noi/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-noi",
+      "questionWord": "l1",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.noi.l2",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Nói — Thấy từ là bật câu",
+    "href": "/subskills/sentence-sprint/office/noi/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.office.noi.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-noi",
+      "questionWord": "l2",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.noi.l3",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Nói — Nói theo tình huống",
+    "href": "/subskills/sentence-sprint/office/noi/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.office.noi.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-noi",
+      "questionWord": "l3",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.noi.l4",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Nói — Nhồi nhiều từ vào 1 câu",
+    "href": "/subskills/sentence-sprint/office/noi/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.office.noi.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-noi",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.noi.l5",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Nói — Chuỗi 3 câu",
+    "href": "/subskills/sentence-sprint/office/noi/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.office.noi.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-noi",
+      "questionWord": "l5",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.viet.l1",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Viết — Điền đúng dạng",
+    "href": "/subskills/sentence-sprint/office/viet/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-viet",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.viet.l2",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Viết — Câu nào dùng đúng",
+    "href": "/subskills/sentence-sprint/office/viet/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.office.viet.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-viet",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.viet.l3",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Viết — Ghép câu nhanh",
+    "href": "/subskills/sentence-sprint/office/viet/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.office.viet.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-viet",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.viet.l4",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Viết — Tự viết 1 câu",
+    "href": "/subskills/sentence-sprint/office/viet/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.office.viet.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-viet",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.office.viet.l5",
+    "title": "Đặt câu nhanh · Công việc & văn phòng · Viết — Viết với 2–3 từ",
+    "href": "/subskills/sentence-sprint/office/viet/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.office.viet.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-office-viet",
+      "questionWord": "l5",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.noi.l1",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Nói — Nói trọn câu từ khuôn",
+    "href": "/subskills/sentence-sprint/orders/noi/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-noi",
+      "questionWord": "l1",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.noi.l2",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Nói — Thấy từ là bật câu",
+    "href": "/subskills/sentence-sprint/orders/noi/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.orders.noi.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-noi",
+      "questionWord": "l2",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.noi.l3",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Nói — Nói theo tình huống",
+    "href": "/subskills/sentence-sprint/orders/noi/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.orders.noi.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-noi",
+      "questionWord": "l3",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.noi.l4",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Nói — Nhồi nhiều từ vào 1 câu",
+    "href": "/subskills/sentence-sprint/orders/noi/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.orders.noi.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-noi",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.noi.l5",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Nói — Chuỗi 3 câu",
+    "href": "/subskills/sentence-sprint/orders/noi/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "speaking",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.orders.noi.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-noi",
+      "questionWord": "l5",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.viet.l1",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Viết — Điền đúng dạng",
+    "href": "/subskills/sentence-sprint/orders/viet/l1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-viet",
+      "questionWord": "l1",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.viet.l2",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Viết — Câu nào dùng đúng",
+    "href": "/subskills/sentence-sprint/orders/viet/l2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 2,
+    "prereq": [
+      "sub.sprint.orders.viet.l1"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-viet",
+      "questionWord": "l2",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.viet.l3",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Viết — Ghép câu nhanh",
+    "href": "/subskills/sentence-sprint/orders/viet/l3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 3,
+    "prereq": [
+      "sub.sprint.orders.viet.l2"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-viet",
+      "questionWord": "l3",
+      "minScore": 80,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.viet.l4",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Viết — Tự viết 1 câu",
+    "href": "/subskills/sentence-sprint/orders/viet/l4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 4,
+    "prereq": [
+      "sub.sprint.orders.viet.l3"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-viet",
+      "questionWord": "l4",
+      "minScore": 70,
+      "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.sprint.orders.viet.l5",
+    "title": "Đặt câu nhanh · Đơn hàng & vận chuyển · Viết — Viết với 2–3 từ",
+    "href": "/subskills/sentence-sprint/orders/viet/l5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sentence-sprint"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 10,
+    "rank": 5,
+    "prereq": [
+      "sub.sprint.orders.viet.l4"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "ss-orders-viet",
+      "questionWord": "l5",
+      "minScore": 70,
       "minExercises": 1
     }
   },
@@ -15865,6 +19884,2138 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       "questionWord": "l6",
       "minScore": 80,
       "minExercises": 1
+    }
+  },
+  {
+    "id": "sub.wp1.tang1.easy",
+    "title": "Writing P1 · Tầng 1: Cấu trúc câu cơ bản — Dễ",
+    "href": "/subskills/writing/part1/tang1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang1",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang1.hard",
+    "title": "Writing P1 · Tầng 1: Cấu trúc câu cơ bản — Khó",
+    "href": "/subskills/writing/part1/tang1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp1.tang1.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang1-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang1.medium",
+    "title": "Writing P1 · Tầng 1: Cấu trúc câu cơ bản — Trung bình",
+    "href": "/subskills/writing/part1/tang1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp1.tang1.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang1-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang2.easy",
+    "title": "Writing P1 · Tầng 2: Thì động từ — Dễ",
+    "href": "/subskills/writing/part1/tang2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang2",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang2.hard",
+    "title": "Writing P1 · Tầng 2: Thì động từ — Khó",
+    "href": "/subskills/writing/part1/tang2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp1.tang2.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang2-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang2.medium",
+    "title": "Writing P1 · Tầng 2: Thì động từ — Trung bình",
+    "href": "/subskills/writing/part1/tang2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp1.tang2.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang2-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang3.easy",
+    "title": "Writing P1 · Tầng 3: Giới từ & Mạo từ — Dễ",
+    "href": "/subskills/writing/part1/tang3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang3",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang3.hard",
+    "title": "Writing P1 · Tầng 3: Giới từ & Mạo từ — Khó",
+    "href": "/subskills/writing/part1/tang3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp1.tang3.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang3-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang3.medium",
+    "title": "Writing P1 · Tầng 3: Giới từ & Mạo từ — Trung bình",
+    "href": "/subskills/writing/part1/tang3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp1.tang3.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang3-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang4.easy",
+    "title": "Writing P1 · Tầng 4: Từ vựng theo chủ đề ảnh — Dễ",
+    "href": "/subskills/writing/part1/tang4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang4",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang4.hard",
+    "title": "Writing P1 · Tầng 4: Từ vựng theo chủ đề ảnh — Khó",
+    "href": "/subskills/writing/part1/tang4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp1.tang4.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang4-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang4.medium",
+    "title": "Writing P1 · Tầng 4: Từ vựng theo chủ đề ảnh — Trung bình",
+    "href": "/subskills/writing/part1/tang4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp1.tang4.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang4-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang5.easy",
+    "title": "Writing P1 · Tầng 5: Kỹ năng đọc ảnh — Dễ",
+    "href": "/subskills/writing/part1/tang5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang5",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang5.hard",
+    "title": "Writing P1 · Tầng 5: Kỹ năng đọc ảnh — Khó",
+    "href": "/subskills/writing/part1/tang5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp1.tang5.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang5-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp1.tang5.medium",
+    "title": "Writing P1 · Tầng 5: Kỹ năng đọc ảnh — Trung bình",
+    "href": "/subskills/writing/part1/tang5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 10,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp1.tang5.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp1-tang5-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang0.easy",
+    "title": "Writing P2 · Tầng 0: Câu email nền — Dễ",
+    "href": "/subskills/writing/part2/tang0",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang0",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang0.hard",
+    "title": "Writing P2 · Tầng 0: Câu email nền — Khó",
+    "href": "/subskills/writing/part2/tang0",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp2.tang0.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang0-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang0.medium",
+    "title": "Writing P2 · Tầng 0: Câu email nền — Trung bình",
+    "href": "/subskills/writing/part2/tang0",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp2.tang0.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang0-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang1.easy",
+    "title": "Writing P2 · Tầng 2: Bóc tách đề bài — Dễ",
+    "href": "/subskills/writing/part2/tang1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang1",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang1.hard",
+    "title": "Writing P2 · Tầng 2: Bóc tách đề bài — Khó",
+    "href": "/subskills/writing/part2/tang1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp2.tang1.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang1-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang1.medium",
+    "title": "Writing P2 · Tầng 2: Bóc tách đề bài — Trung bình",
+    "href": "/subskills/writing/part2/tang1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp2.tang1.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang1-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang2.easy",
+    "title": "Writing P2 · Tầng 3: Bố cục email — Dễ",
+    "href": "/subskills/writing/part2/tang2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang2",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang2.hard",
+    "title": "Writing P2 · Tầng 3: Bố cục email — Khó",
+    "href": "/subskills/writing/part2/tang2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp2.tang2.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang2-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang2.medium",
+    "title": "Writing P2 · Tầng 3: Bố cục email — Trung bình",
+    "href": "/subskills/writing/part2/tang2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp2.tang2.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang2-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang3.easy",
+    "title": "Writing P2 · Tầng 1: Xưng hô, câu mở & lời chào kết — Dễ",
+    "href": "/subskills/writing/part2/tang3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang3",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang3.hard",
+    "title": "Writing P2 · Tầng 1: Xưng hô, câu mở & lời chào kết — Khó",
+    "href": "/subskills/writing/part2/tang3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp2.tang3.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang3-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang3.medium",
+    "title": "Writing P2 · Tầng 1: Xưng hô, câu mở & lời chào kết — Trung bình",
+    "href": "/subskills/writing/part2/tang3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp2.tang3.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang3-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang4.easy",
+    "title": "Writing P2 · Tầng 4: Kho diễn đạt theo mission — Dễ",
+    "href": "/subskills/writing/part2/tang4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang4",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang4.hard",
+    "title": "Writing P2 · Tầng 4: Kho diễn đạt theo mission — Khó",
+    "href": "/subskills/writing/part2/tang4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp2.tang4.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang4-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang4.medium",
+    "title": "Writing P2 · Tầng 4: Kho diễn đạt theo mission — Trung bình",
+    "href": "/subskills/writing/part2/tang4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp2.tang4.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang4-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang5.easy",
+    "title": "Writing P2 · Tầng 6: Dịch Việt → Anh — Dễ",
+    "href": "/subskills/writing/part2/tang5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang5",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang5.hard",
+    "title": "Writing P2 · Tầng 6: Dịch Việt → Anh — Khó",
+    "href": "/subskills/writing/part2/tang5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp2.tang5.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang5-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang5.medium",
+    "title": "Writing P2 · Tầng 6: Dịch Việt → Anh — Trung bình",
+    "href": "/subskills/writing/part2/tang5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp2.tang5.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang5-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang6.easy",
+    "title": "Writing P2 · Tầng 7: Chữa lỗi & so sánh — Dễ",
+    "href": "/subskills/writing/part2/tang6",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang6",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang6.hard",
+    "title": "Writing P2 · Tầng 7: Chữa lỗi & so sánh — Khó",
+    "href": "/subskills/writing/part2/tang6",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp2.tang6.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang6-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang6.medium",
+    "title": "Writing P2 · Tầng 7: Chữa lỗi & so sánh — Trung bình",
+    "href": "/subskills/writing/part2/tang6",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp2.tang6.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang6-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang7.easy",
+    "title": "Writing P2 · Tầng 5: Đúng loại yêu cầu — Dễ",
+    "href": "/subskills/writing/part2/tang7",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang7",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang7.hard",
+    "title": "Writing P2 · Tầng 5: Đúng loại yêu cầu — Khó",
+    "href": "/subskills/writing/part2/tang7",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp2.tang7.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang7-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang7.medium",
+    "title": "Writing P2 · Tầng 5: Đúng loại yêu cầu — Trung bình",
+    "href": "/subskills/writing/part2/tang7",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp2.tang7.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang7-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang8.easy",
+    "title": "Writing P2 · Tầng 8: Cắt cho gọn — Dễ",
+    "href": "/subskills/writing/part2/tang8",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang8",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang8.hard",
+    "title": "Writing P2 · Tầng 8: Cắt cho gọn — Khó",
+    "href": "/subskills/writing/part2/tang8",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp2.tang8.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang8-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp2.tang8.medium",
+    "title": "Writing P2 · Tầng 8: Cắt cho gọn — Trung bình",
+    "href": "/subskills/writing/part2/tang8",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 300,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp2.tang8.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp2-tang8-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang1.easy",
+    "title": "Writing P3 · Tầng 1: Giải mã đề — Dễ",
+    "href": "/subskills/writing/part3/tang1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang1",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang1.hard",
+    "title": "Writing P3 · Tầng 1: Giải mã đề — Khó",
+    "href": "/subskills/writing/part3/tang1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang1.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang1-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang1.medium",
+    "title": "Writing P3 · Tầng 1: Giải mã đề — Trung bình",
+    "href": "/subskills/writing/part3/tang1",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang1.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang1-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang10.easy",
+    "title": "Writing P3 · Tầng 10: Đa dạng cấu trúc — Dễ",
+    "href": "/subskills/writing/part3/tang10",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang10",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang10.hard",
+    "title": "Writing P3 · Tầng 10: Đa dạng cấu trúc — Khó",
+    "href": "/subskills/writing/part3/tang10",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang10.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang10-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang10.medium",
+    "title": "Writing P3 · Tầng 10: Đa dạng cấu trúc — Trung bình",
+    "href": "/subskills/writing/part3/tang10",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang10.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang10-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang11.easy",
+    "title": "Writing P3 · Tầng 11: Chọn từ — Dễ",
+    "href": "/subskills/writing/part3/tang11",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang11",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang11.hard",
+    "title": "Writing P3 · Tầng 11: Chọn từ — Khó",
+    "href": "/subskills/writing/part3/tang11",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang11.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang11-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang11.medium",
+    "title": "Writing P3 · Tầng 11: Chọn từ — Trung bình",
+    "href": "/subskills/writing/part3/tang11",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang11.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang11-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang12.easy",
+    "title": "Writing P3 · Tầng 12: Mở bài & kết bài — Dễ",
+    "href": "/subskills/writing/part3/tang12",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang12",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang12.hard",
+    "title": "Writing P3 · Tầng 12: Mở bài & kết bài — Khó",
+    "href": "/subskills/writing/part3/tang12",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang12.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang12-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang12.medium",
+    "title": "Writing P3 · Tầng 12: Mở bài & kết bài — Trung bình",
+    "href": "/subskills/writing/part3/tang12",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang12.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang12-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang2.easy",
+    "title": "Writing P3 · Tầng 2: Chọn phe & luận điểm — Dễ",
+    "href": "/subskills/writing/part3/tang2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang2",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang2.hard",
+    "title": "Writing P3 · Tầng 2: Chọn phe & luận điểm — Khó",
+    "href": "/subskills/writing/part3/tang2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang2.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang2-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang2.medium",
+    "title": "Writing P3 · Tầng 2: Chọn phe & luận điểm — Trung bình",
+    "href": "/subskills/writing/part3/tang2",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang2.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang2-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang3.easy",
+    "title": "Writing P3 · Tầng 3: Chuỗi lý do – ví dụ — Dễ",
+    "href": "/subskills/writing/part3/tang3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang3",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang3.hard",
+    "title": "Writing P3 · Tầng 3: Chuỗi lý do – ví dụ — Khó",
+    "href": "/subskills/writing/part3/tang3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang3.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang3-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang3.medium",
+    "title": "Writing P3 · Tầng 3: Chuỗi lý do – ví dụ — Trung bình",
+    "href": "/subskills/writing/part3/tang3",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang3.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang3-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang4.easy",
+    "title": "Writing P3 · Tầng 4: Khung bốn đoạn — Dễ",
+    "href": "/subskills/writing/part3/tang4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang4",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang4.hard",
+    "title": "Writing P3 · Tầng 4: Khung bốn đoạn — Khó",
+    "href": "/subskills/writing/part3/tang4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang4.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang4-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang4.medium",
+    "title": "Writing P3 · Tầng 4: Khung bốn đoạn — Trung bình",
+    "href": "/subskills/writing/part3/tang4",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang4.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang4-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang5.easy",
+    "title": "Writing P3 · Tầng 5: Từ chung chung sang cụ thể — Dễ",
+    "href": "/subskills/writing/part3/tang5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang5",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang5.hard",
+    "title": "Writing P3 · Tầng 5: Từ chung chung sang cụ thể — Khó",
+    "href": "/subskills/writing/part3/tang5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang5.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang5-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang5.medium",
+    "title": "Writing P3 · Tầng 5: Từ chung chung sang cụ thể — Trung bình",
+    "href": "/subskills/writing/part3/tang5",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang5.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang5-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang6.easy",
+    "title": "Writing P3 · Tầng 6: Mạch nối — Dễ",
+    "href": "/subskills/writing/part3/tang6",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang6",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang6.hard",
+    "title": "Writing P3 · Tầng 6: Mạch nối — Khó",
+    "href": "/subskills/writing/part3/tang6",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang6.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang6-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang6.medium",
+    "title": "Writing P3 · Tầng 6: Mạch nối — Trung bình",
+    "href": "/subskills/writing/part3/tang6",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang6.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang6-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang7.easy",
+    "title": "Writing P3 · Tầng 7: Cắt lặp và lạc ý — Dễ",
+    "href": "/subskills/writing/part3/tang7",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang7",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang7.hard",
+    "title": "Writing P3 · Tầng 7: Cắt lặp và lạc ý — Khó",
+    "href": "/subskills/writing/part3/tang7",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang7.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang7-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang7.medium",
+    "title": "Writing P3 · Tầng 7: Cắt lặp và lạc ý — Trung bình",
+    "href": "/subskills/writing/part3/tang7",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang7.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang7-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang8.easy",
+    "title": "Writing P3 · Tầng 8: Sạch lỗi trong bài dài — Dễ",
+    "href": "/subskills/writing/part3/tang8",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang8",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang8.hard",
+    "title": "Writing P3 · Tầng 8: Sạch lỗi trong bài dài — Khó",
+    "href": "/subskills/writing/part3/tang8",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang8.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang8-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang8.medium",
+    "title": "Writing P3 · Tầng 8: Sạch lỗi trong bài dài — Trung bình",
+    "href": "/subskills/writing/part3/tang8",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang8.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang8-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang9.easy",
+    "title": "Writing P3 · Tầng 9: Tốc độ sản xuất — Dễ",
+    "href": "/subskills/writing/part3/tang9",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 1,
+    "prereq": [],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang9",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang9.hard",
+    "title": "Writing P3 · Tầng 9: Tốc độ sản xuất — Khó",
+    "href": "/subskills/writing/part3/tang9",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 3,
+    "prereq": [
+      "sub.wp3.tang9.medium"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang9-hard",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
+    }
+  },
+  {
+    "id": "sub.wp3.tang9.medium",
+    "title": "Writing P3 · Tầng 9: Tốc độ sản xuất — Trung bình",
+    "href": "/subskills/writing/part3/tang9",
+    "kind": "subskill",
+    "parts": [],
+    "skill": "writing",
+    "tags": [
+      "sw",
+      "sw-subskill"
+    ],
+    "bandMin": 400,
+    "bandMax": 990,
+    "estMinutes": 15,
+    "rank": 2,
+    "prereq": [
+      "sub.wp3.tang9.easy"
+    ],
+    "addedOn": "2026-12-05",
+    "evidence": {
+      "source": "subskill",
+      "part": "wp3-tang9-medium",
+      "questionWord": "1",
+      "minScore": 80,
+      "minExercises": 1,
+      "finalOnly": true
     }
   },
   {

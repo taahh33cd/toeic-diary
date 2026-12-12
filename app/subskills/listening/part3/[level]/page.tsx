@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { PART3_LEVELS, getPart3Level, TRANSCRIPT_POLICY_VI, part3AttemptKey } from "@/lib/subskills/part3";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 
@@ -35,10 +35,7 @@ export default async function Part3LevelPage({ params }: Props) {
   const lv = getPart3Level(level);
   if (!lv) notFound();
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const attempts = user
     ? await prisma.subskillAttempt

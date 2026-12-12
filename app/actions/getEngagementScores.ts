@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 
 export interface EngagementRow {
   userId: string;
@@ -35,8 +35,7 @@ const startOfWeek = () => {
 export async function getEngagementScores(): Promise<EngagementRow[]> {
   if (!process.env.DATABASE_URL) return [];
   try {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return [];
   const role = (user.app_metadata?.role as string | undefined) ?? "student";
   if (role !== "teacher" && role !== "admin") return [];

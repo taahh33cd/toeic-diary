@@ -10,6 +10,77 @@
       "level": "Easy",
       "exercises": [
         {
+          "id": "p2_s2_e23",
+          "type": "multiple_choice",
+          "instruction": "Từ nào tả vị trí 'giữa 2 vật'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Between"
+            },
+            {
+              "id": "B",
+              "text": "Among"
+            },
+            {
+              "id": "C",
+              "text": "Middle"
+            },
+            {
+              "id": "D",
+              "text": "Centrally"
+            }
+          ],
+          "correct_answers": [
+            "A"
+          ],
+          "explanation": "Between (nằm giữa 2 vật thể).",
+          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Between",
+          "image_path": "images/part2/s2/between.jpg"
+        },
+        {
+          "id": "p2_s2_e24",
+          "type": "essay_typing",
+          "instruction": "Điền từ: Đứng GIỮA hai cái cây.",
+          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Between+Trees",
+          "image_path": "images/part2/s2/between_trees.jpg",
+          "content": "A man is standing ______ two trees.",
+          "options": [],
+          "correct_answers": [
+            "between"
+          ],
+          "explanation": "between."
+        },
+        {
+          "id": "p2_s2_e25",
+          "type": "multiple_choice",
+          "instruction": "Chọn câu mô tả đúng vị trí tiền cảnh.",
+          "options": [
+            {
+              "id": "A",
+              "text": "At the foreground, I can see a car."
+            },
+            {
+              "id": "B",
+              "text": "In the foreground, I can see a car."
+            },
+            {
+              "id": "C",
+              "text": "On the foreground, I can see a car."
+            },
+            {
+              "id": "D",
+              "text": "By the foreground, I can see a car."
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "In the foreground.",
+          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Check+Fg",
+          "image_path": "images/part2/s2/check_fg.jpg"
+        },
+        {
           "id": "p2_s2_t2_e1",
           "type": "essay_typing",
           "instruction": "Gõ lại cụm từ sau để ghi nhớ: 'In the background'",
@@ -31,7 +102,7 @@
           "options": [
             {
               "id": "A",
-              "text": "In the middle"
+              "text": "At the middle"
             },
             {
               "id": "B",
@@ -39,15 +110,15 @@
             },
             {
               "id": "C",
-              "text": "at"
+              "text": "In the middle"
             },
             {
               "id": "D",
-              "text": "in"
+              "text": "In the between"
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "In the middle (of the picture) = ở chính giữa."
         },
@@ -73,7 +144,7 @@
           "options": [
             {
               "id": "A",
-              "text": "right"
+              "text": "in front of"
             },
             {
               "id": "B",
@@ -85,11 +156,11 @@
             },
             {
               "id": "D",
-              "text": "in front of"
+              "text": "right"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "On the right side."
         },
@@ -157,11 +228,11 @@
           "options": [
             {
               "id": "A",
-              "text": "center"
+              "text": "at"
             },
             {
               "id": "B",
-              "text": "at"
+              "text": "center"
             },
             {
               "id": "C",
@@ -173,7 +244,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "In the center / middle of the picture."
         },
@@ -199,7 +270,7 @@
           "options": [
             {
               "id": "A",
-              "text": "on"
+              "text": "in front of"
             },
             {
               "id": "B",
@@ -207,7 +278,7 @@
             },
             {
               "id": "C",
-              "text": "in front of"
+              "text": "on"
             },
             {
               "id": "D",
@@ -215,7 +286,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Dùng 'on' cho bề mặt (tường, bàn, sàn nhà)."
         },
@@ -283,7 +354,7 @@
           "options": [
             {
               "id": "A",
-              "text": "next to"
+              "text": "near"
             },
             {
               "id": "B",
@@ -295,42 +366,13 @@
             },
             {
               "id": "D",
-              "text": "near"
+              "text": "next to"
             }
           ],
           "correct_answers": [
-            "D"
+            "A"
           ],
           "explanation": "Near (gần)."
-        },
-        {
-          "id": "p2_s2_t2_e15",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Cụm 'In front of' nghĩa là gì trong TOEIC?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Đằng sau"
-            },
-            {
-              "id": "B",
-              "text": "Bên cạnh"
-            },
-            {
-              "id": "C",
-              "text": "Ở giữa"
-            },
-            {
-              "id": "D",
-              "text": "Phía trước (che lấp vật phía sau)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "In front of (phía trước một vật khác).",
-          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Front",
-          "image_path": "images/part2/s2/front.jpg"
         },
         {
           "id": "p2_s2_t2_e16",
@@ -391,46 +433,17 @@
             },
             {
               "id": "C",
-              "text": "on"
+              "text": "next to"
             },
             {
               "id": "D",
-              "text": "next to"
+              "text": "on"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "on (trên bề mặt)."
-        },
-        {
-          "id": "p2_s2_t2_e19",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Câu nào đúng ngữ pháp khi dùng 'background'?",
-          "options": [
-            {
-              "id": "A",
-              "text": "In the background, there are mountains."
-            },
-            {
-              "id": "B",
-              "text": "On the background, there are mountains."
-            },
-            {
-              "id": "C",
-              "text": "At the background, there are mountains."
-            },
-            {
-              "id": "D",
-              "text": "By the background, there are mountains."
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Luôn dùng 'In the background / In the foreground'.",
-          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Bg+Grammar",
-          "image_path": "images/part2/s2/bg_grammar.jpg"
         },
         {
           "id": "p2_s2_t2_e20",
@@ -445,7 +458,7 @@
             },
             {
               "id": "B",
-              "text": "next to"
+              "text": "along"
             },
             {
               "id": "C",
@@ -453,11 +466,11 @@
             },
             {
               "id": "D",
-              "text": "along"
+              "text": "next to"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "along (dọc theo)."
         },
@@ -473,96 +486,85 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Around",
           "image_path": "images/part2/s2/around.jpg",
           "content": "_ _ _ _  _ _ _ _ _ "
-        },
-        {
-          "id": "p2_s2_t2_e22",
-          "type": "multiple_choice",
-          "instruction": "Chọn từ điền vào chỗ trống: They are sitting ___ a round table.",
-          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Around+Table",
-          "image_path": "images/part2/s2/around_table.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "on"
-            },
-            {
-              "id": "B",
-              "text": "around"
-            },
-            {
-              "id": "C",
-              "text": "next to"
-            },
-            {
-              "id": "D",
-              "text": "under"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "sitting around (ngồi quanh)."
-        },
-        {
-          "id": "p2_s2_t2_e23",
-          "type": "essay_typing",
-          "instruction": "Gõ lại cụm từ sau để ghi nhớ: 'Between'",
-          "options": [],
-          "correct_answers": [
-            "Between"
-          ],
-          "explanation": "Between (nằm giữa 2 vật thể).",
-          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Between",
-          "image_path": "images/part2/s2/between.jpg",
-          "content": "_ _ _ _ _ _ _ "
-        },
-        {
-          "id": "p2_s2_t2_e24",
-          "type": "multiple_choice",
-          "instruction": "Chọn từ điền vào chỗ trống: A man is standing ___ two trees.",
-          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Between+Trees",
-          "image_path": "images/part2/s2/between_trees.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "in front of"
-            },
-            {
-              "id": "B",
-              "text": "near"
-            },
-            {
-              "id": "C",
-              "text": "behind"
-            },
-            {
-              "id": "D",
-              "text": "between"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "between."
-        },
-        {
-          "id": "p2_s2_t2_e25",
-          "type": "essay_typing",
-          "instruction": "Gõ lại cụm từ sau để ghi nhớ: 'In the foreground, I can see a car.'",
-          "options": [],
-          "correct_answers": [
-            "In the foreground, I can see a car."
-          ],
-          "explanation": "In the foreground.",
-          "image_url": "https://placehold.co/800x600/1e293b/fff?text=Check+Fg",
-          "image_path": "images/part2/s2/check_fg.jpg",
-          "content": "_ _  _ _ _  _ _ _ _ _ _ _ _ _ _ , _  _ _ _  _ _ _  _  _ _ _ ."
         }
       ]
     },
     {
       "level": "Medium",
       "exercises": [
+        {
+          "id": "p2_s2_m23",
+          "type": "multiple_choice",
+          "instruction": "Để chuyển ý từ TỔNG QUAN (background) sang CHI TIẾT (foreground), dùng cấu trúc nào?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Looking back again at the background..."
+            },
+            {
+              "id": "B",
+              "text": "Moving to the front of the picture..."
+            },
+            {
+              "id": "C",
+              "text": "In addition to the background..."
+            },
+            {
+              "id": "D",
+              "text": "Therefore..."
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "'Moving to the front...' là cụm từ chỉ hướng nhìn của mắt.",
+          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Transition",
+          "image_path": "images/part2/s2/transition.jpg"
+        },
+        {
+          "id": "p2_s2_m24",
+          "type": "essay_typing",
+          "instruction": "Điền từ: HƯỚNG SỰ CHÚ Ý sang bên phải.",
+          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Looking",
+          "image_path": "images/part2/s2/looking.jpg",
+          "content": "______ to the right side, we can see a dog.",
+          "options": [],
+          "correct_answers": [
+            "Moving",
+            "Looking",
+            "Turning"
+          ],
+          "explanation": "Moving / Looking to the right."
+        },
+        {
+          "id": "p2_s2_m25",
+          "type": "multiple_choice",
+          "instruction": "Tả các đám mây trên bầu trời?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Clouds are on the sky."
+            },
+            {
+              "id": "B",
+              "text": "Clouds are at the sky."
+            },
+            {
+              "id": "C",
+              "text": "Clouds are in the sky."
+            },
+            {
+              "id": "D",
+              "text": "Clouds are over the sky."
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "In the sky (trên bầu trời).",
+          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Sky",
+          "image_path": "images/part2/s2/sky.jpg"
+        },
         {
           "id": "p2_s2_t2_m1",
           "type": "essay_typing",
@@ -585,11 +587,11 @@
           "options": [
             {
               "id": "A",
-              "text": "next to"
+              "text": "In the"
             },
             {
               "id": "B",
-              "text": "In the"
+              "text": "next to"
             },
             {
               "id": "C",
@@ -601,7 +603,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "In the bottom right corner. Điền 'In the' hoặc 'In the bottom' tùy cách gõ, chuẩn là 'In the'."
         },
@@ -631,7 +633,7 @@
             },
             {
               "id": "B",
-              "text": "in front of"
+              "text": "stacked"
             },
             {
               "id": "C",
@@ -639,11 +641,11 @@
             },
             {
               "id": "D",
-              "text": "stacked"
+              "text": "in front of"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "stacked (được xếp chồng)."
         },
@@ -669,7 +671,7 @@
           "options": [
             {
               "id": "A",
-              "text": "against"
+              "text": "next to"
             },
             {
               "id": "B",
@@ -677,7 +679,7 @@
             },
             {
               "id": "C",
-              "text": "next to"
+              "text": "against"
             },
             {
               "id": "D",
@@ -685,7 +687,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "leaning against."
         },
@@ -711,7 +713,7 @@
           "options": [
             {
               "id": "A",
-              "text": "hanging"
+              "text": "beside"
             },
             {
               "id": "B",
@@ -723,42 +725,13 @@
             },
             {
               "id": "D",
-              "text": "beside"
+              "text": "hanging"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "hanging on the wall."
-        },
-        {
-          "id": "p2_s2_t2_m9",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Vị trí 'Across from' khác 'Next to' như thế nào?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Across from = ở bên cạnh"
-            },
-            {
-              "id": "B",
-              "text": "Across from = ở bên dưới"
-            },
-            {
-              "id": "C",
-              "text": "Across from = ở đối diện"
-            },
-            {
-              "id": "D",
-              "text": "Across from = ở phía sau"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Across from = đối diện (thường bị ngăn cách bởi bàn/đường).",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Across+Diff",
-          "image_path": "images/part2/s2/across_diff.jpg"
         },
         {
           "id": "p2_s2_t2_m10",
@@ -773,11 +746,11 @@
             },
             {
               "id": "B",
-              "text": "in front of"
+              "text": "opposite"
             },
             {
               "id": "C",
-              "text": "opposite"
+              "text": "in front of"
             },
             {
               "id": "D",
@@ -785,7 +758,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "opposite = đối diện."
         },
@@ -811,7 +784,7 @@
           "options": [
             {
               "id": "A",
-              "text": "row"
+              "text": "in front of"
             },
             {
               "id": "B",
@@ -819,7 +792,7 @@
             },
             {
               "id": "C",
-              "text": "in front of"
+              "text": "row"
             },
             {
               "id": "D",
@@ -827,7 +800,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "in a row (thành một hàng)."
         },
@@ -853,7 +826,7 @@
           "options": [
             {
               "id": "A",
-              "text": "floating"
+              "text": "inside"
             },
             {
               "id": "B",
@@ -865,11 +838,11 @@
             },
             {
               "id": "D",
-              "text": "in"
+              "text": "floating"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "floating (nổi / lơ lửng trên mặt nước)."
         },
@@ -895,11 +868,11 @@
           "options": [
             {
               "id": "A",
-              "text": "above"
+              "text": "scattered"
             },
             {
               "id": "B",
-              "text": "scattered"
+              "text": "above"
             },
             {
               "id": "C",
@@ -911,38 +884,9 @@
             }
           ],
           "correct_answers": [
-            "B"
-          ],
-          "explanation": "scattered (vương vãi / rải rác)."
-        },
-        {
-          "id": "p2_s2_t2_m17",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Cách nối câu: Ở bên trái có A, TRONG KHI ĐÓ ở bên phải có B.",
-          "options": [
-            {
-              "id": "A",
-              "text": "On the left is A, while on the right is B."
-            },
-            {
-              "id": "B",
-              "text": "On the left is A, if on the right is B."
-            },
-            {
-              "id": "C",
-              "text": "On the left is A, so on the right is B."
-            },
-            {
-              "id": "D",
-              "text": "On the left is A, because on the right is B."
-            }
-          ],
-          "correct_answers": [
             "A"
           ],
-          "explanation": "Dùng 'while/meanwhile' để đối chiếu 2 phía của bức tranh.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=While",
-          "image_path": "images/part2/s2/while.jpg"
+          "explanation": "scattered (vương vãi / rải rác)."
         },
         {
           "id": "p2_s2_t2_m18",
@@ -999,7 +943,7 @@
             },
             {
               "id": "B",
-              "text": "hidden"
+              "text": "behind"
             },
             {
               "id": "C",
@@ -1007,11 +951,11 @@
             },
             {
               "id": "D",
-              "text": "behind"
+              "text": "hidden"
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "hidden / blocked."
         },
@@ -1027,106 +971,6 @@
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Surround",
           "image_path": "images/part2/s2/surround.jpg",
           "content": "_  _ _ _ _ _  _ _ _ _ _ _ _ _ _  _ _ _  _ _ _ _ _ ."
-        },
-        {
-          "id": "p2_s2_t2_m22",
-          "type": "multiple_choice",
-          "instruction": "Chọn từ điền vào chỗ trống: The lake is ___ by tall trees.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Surrounded",
-          "image_path": "images/part2/s2/surrounded.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "on"
-            },
-            {
-              "id": "B",
-              "text": "above"
-            },
-            {
-              "id": "C",
-              "text": "behind"
-            },
-            {
-              "id": "D",
-              "text": "surrounded"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "surrounded by."
-        },
-        {
-          "id": "p2_s2_t2_m23",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Để chuyển ý từ TỔNG QUAN (background) sang CHI TIẾT (foreground), dùng cấu trúc nào?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Therefore..."
-            },
-            {
-              "id": "B",
-              "text": "In addition..."
-            },
-            {
-              "id": "C",
-              "text": "Moving to the front of the picture..."
-            },
-            {
-              "id": "D",
-              "text": "Look back..."
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "'Moving to the front...' là cụm từ chỉ hướng nhìn của mắt.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Transition",
-          "image_path": "images/part2/s2/transition.jpg"
-        },
-        {
-          "id": "p2_s2_t2_m24",
-          "type": "multiple_choice",
-          "instruction": "Chọn từ điền vào chỗ trống: ___ to the right side, we can see a dog.",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Looking",
-          "image_path": "images/part2/s2/looking.jpg",
-          "options": [
-            {
-              "id": "A",
-              "text": "in"
-            },
-            {
-              "id": "B",
-              "text": "next to"
-            },
-            {
-              "id": "C",
-              "text": "Moving"
-            },
-            {
-              "id": "D",
-              "text": "in front of"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Moving / Looking to the right."
-        },
-        {
-          "id": "p2_s2_t2_m25",
-          "type": "essay_typing",
-          "instruction": "Gõ lại cụm từ sau để ghi nhớ: 'Clouds are in the sky.'",
-          "options": [],
-          "correct_answers": [
-            "Clouds are in the sky."
-          ],
-          "explanation": "In the sky (trên bầu trời).",
-          "image_url": "https://placehold.co/800x600/0f172a/fff?text=Sky",
-          "image_path": "images/part2/s2/sky.jpg",
-          "content": "_ _ _ _ _ _  _ _ _  _ _  _ _ _  _ _ _ ."
         }
       ]
     },
@@ -1134,33 +978,91 @@
       "level": "Hard",
       "exercises": [
         {
-          "id": "p2_s2_t2_h1",
+          "id": "p2_s2_h22",
+          "type": "essay_typing",
+          "instruction": "Điền từ: Những ngôi nhà mọc SAN SÁT nhau.",
+          "image_url": "https://placehold.co/800x600/312e81/fff?text=Packed",
+          "image_path": "images/part2/s2/packed.jpg",
+          "content": "The houses are ______ closely together.",
+          "options": [],
+          "correct_answers": [
+            "packed",
+            "built",
+            "grouped"
+          ],
+          "explanation": "packed closely."
+        },
+        {
+          "id": "p2_s2_h23",
           "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Ghép nối định hướng KHÔNG GIAN + HÀNH ĐỘNG phức tạp. Câu nào mượt nhất?",
+          "instruction": "Cách nối câu siêu việt: Tả phía trước, DẪN DẮT MẮT NGƯỜI NHÌN LÙI VỀ PHÍA SAU.",
           "options": [
             {
               "id": "A",
-              "text": "In the left, a man is taking book."
+              "text": "In the foreground is A. Further back, we can spot B."
             },
             {
               "id": "B",
-              "text": "Left side has a man. He wears blue. He takes a book from the top."
+              "text": "Foreground A. Background B."
             },
             {
               "id": "C",
-              "text": "On the left side, a man in a blue shirt is reaching for a book on the top shelf."
+              "text": "Here is A, and over there, far away, there is B."
             },
             {
               "id": "D",
-              "text": "A man is left and taking a book on top."
+              "text": "A is front, B is back, and B is behind A in picture."
             }
           ],
           "correct_answers": [
-            "C"
+            "A"
           ],
-          "explanation": "Sử dụng cụm từ định hướng (On the left side) + Mệnh đề tả chi tiết hành động (is reaching for).",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H1",
-          "image_path": "images/part2/s2/p2_s2_h1.jpg"
+          "explanation": "'Further back, we can spot...' (Xa hơn một chút về phía sau, ta có thể thấy...) là cấu trúc ăn điểm cực mạnh.",
+          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H23",
+          "image_path": "images/part2/s2/p2_s2_h23.jpg"
+        },
+        {
+          "id": "p2_s2_h24",
+          "type": "essay_typing",
+          "instruction": "Điền từ: XA HƠN về phía sau.",
+          "image_url": "https://placehold.co/800x600/312e81/fff?text=Further",
+          "image_path": "images/part2/s2/further.jpg",
+          "content": "______ back in the picture, there is a mountain.",
+          "options": [],
+          "correct_answers": [
+            "Further",
+            "Farther"
+          ],
+          "explanation": "Further back / Farther back."
+        },
+        {
+          "id": "p2_s2_h25",
+          "type": "multiple_choice",
+          "instruction": "Từ chỉ vị trí bao trùm: 'Một thứ gì đó CHIẾM PHẦN LỚN bức tranh'.",
+          "options": [
+            {
+              "id": "A",
+              "text": "is very big"
+            },
+            {
+              "id": "B",
+              "text": "takes up most of the space / dominates the picture"
+            },
+            {
+              "id": "C",
+              "text": "looks large in the picture / is very big in its size"
+            },
+            {
+              "id": "D",
+              "text": "covers everywhere / is all over the place"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "dominates the picture (chiếm thế chủ đạo / chiếm phần lớn không gian).",
+          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H25",
+          "image_path": "images/part2/s2/p2_s2_h25.jpg"
         },
         {
           "id": "p2_s2_t2_h2",
@@ -1171,7 +1073,7 @@
           "options": [
             {
               "id": "A",
-              "text": "reaching"
+              "text": "in"
             },
             {
               "id": "B",
@@ -1183,11 +1085,11 @@
             },
             {
               "id": "D",
-              "text": "in"
+              "text": "reaching"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "reaching for (vươn tay lấy)."
         },
@@ -1213,7 +1115,7 @@
           "options": [
             {
               "id": "A",
-              "text": "in"
+              "text": "distance"
             },
             {
               "id": "B",
@@ -1221,15 +1123,15 @@
             },
             {
               "id": "C",
-              "text": "above"
+              "text": "faraway"
             },
             {
               "id": "D",
-              "text": "distance"
+              "text": "in"
             }
           ],
           "correct_answers": [
-            "D"
+            "A"
           ],
           "explanation": "in the distance."
         },
@@ -1259,11 +1161,11 @@
             },
             {
               "id": "B",
-              "text": "next to"
+              "text": "casting"
             },
             {
               "id": "C",
-              "text": "casting"
+              "text": "next to"
             },
             {
               "id": "D",
@@ -1271,7 +1173,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "casting."
         },
@@ -1305,15 +1207,15 @@
             },
             {
               "id": "C",
-              "text": "in"
+              "text": "along"
             },
             {
               "id": "D",
-              "text": "along"
+              "text": "in"
             }
           ],
           "correct_answers": [
-            "D"
+            "C"
           ],
           "explanation": "along / down."
         },
@@ -1347,46 +1249,17 @@
             },
             {
               "id": "C",
-              "text": "overhead"
+              "text": "next to"
             },
             {
               "id": "D",
-              "text": "next to"
+              "text": "overhead"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "overhead."
-        },
-        {
-          "id": "p2_s2_t2_h11",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Tả hàng xe đỗ DỌC hai bên lề đường?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Cars are at both sides."
-            },
-            {
-              "id": "B",
-              "text": "Cars are parked on both sides of the street."
-            },
-            {
-              "id": "C",
-              "text": "Cars parked parallel."
-            },
-            {
-              "id": "D",
-              "text": "Cars are parked in two lines."
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "on both sides of the street (ở cả hai bên đường).",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H11",
-          "image_path": "images/part2/s2/p2_s2_h11.jpg"
         },
         {
           "id": "p2_s2_t2_h12",
@@ -1401,7 +1274,7 @@
             },
             {
               "id": "B",
-              "text": "behind"
+              "text": "parked"
             },
             {
               "id": "C",
@@ -1409,42 +1282,13 @@
             },
             {
               "id": "D",
-              "text": "parked"
+              "text": "behind"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "parked."
-        },
-        {
-          "id": "p2_s2_t2_h13",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Tả cảnh phản chiếu (reflection) trên mặt nước/cửa kính?",
-          "options": [
-            {
-              "id": "A",
-              "text": "The building reflects on the water."
-            },
-            {
-              "id": "B",
-              "text": "The water has building's reflection."
-            },
-            {
-              "id": "C",
-              "text": "The building is reflected in the water."
-            },
-            {
-              "id": "D",
-              "text": "Cả A và C đều tốt nhưng A tự nhiên hơn."
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "is reflected in the water (được phản chiếu dưới nước).",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H13",
-          "image_path": "images/part2/s2/p2_s2_h13.jpg"
         },
         {
           "id": "p2_s2_t2_h14",
@@ -1455,7 +1299,7 @@
           "options": [
             {
               "id": "A",
-              "text": "reflection"
+              "text": "at"
             },
             {
               "id": "B",
@@ -1463,15 +1307,15 @@
             },
             {
               "id": "C",
-              "text": "at"
+              "text": "reflection"
             },
             {
               "id": "D",
-              "text": "beside"
+              "text": "reflect"
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "reflection (hình bóng phản chiếu)."
         },
@@ -1505,46 +1349,17 @@
             },
             {
               "id": "C",
-              "text": "pile"
+              "text": "on"
             },
             {
               "id": "D",
-              "text": "on"
+              "text": "pile"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "pile / stack."
-        },
-        {
-          "id": "p2_s2_t2_h17",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Sử dụng 'Right next to' (Ngay sát cạnh) mang lại sắc thái gì?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Nhấn mạnh khoảng cách cực kỳ gần."
-            },
-            {
-              "id": "B",
-              "text": "Không có ý nghĩa đặc biệt."
-            },
-            {
-              "id": "C",
-              "text": "Chỉ vị trí bên phải."
-            },
-            {
-              "id": "D",
-              "text": "Chỉ hướng đi đúng."
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "'Right next to' nhấn mạnh sự tiếp xúc gần gũi (ngay sát bên cạnh).",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H17",
-          "image_path": "images/part2/s2/p2_s2_h17.jpg"
         },
         {
           "id": "p2_s2_t2_h18",
@@ -1559,7 +1374,7 @@
             },
             {
               "id": "B",
-              "text": "near"
+              "text": "right"
             },
             {
               "id": "C",
@@ -1567,42 +1382,13 @@
             },
             {
               "id": "D",
-              "text": "right"
+              "text": "near"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "right next to / just next to."
-        },
-        {
-          "id": "p2_s2_t2_h19",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Tả cấu trúc BẮC QUA sông (như cầu)?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Tất cả đều đúng, nhưng 'spanning' hoặc 'crossing' mang tính mô tả hành động tĩnh rất chuyên nghiệp."
-            },
-            {
-              "id": "B",
-              "text": "A bridge is over the river."
-            },
-            {
-              "id": "C",
-              "text": "A bridge crosses the river."
-            },
-            {
-              "id": "D",
-              "text": "A bridge is spanning the river."
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "spanning / crossing (bắc qua / vắt ngang qua).",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H19",
-          "image_path": "images/part2/s2/p2_s2_h19.jpg"
         },
         {
           "id": "p2_s2_t2_h20",
@@ -1621,46 +1407,17 @@
             },
             {
               "id": "C",
-              "text": "spanning"
+              "text": "under"
             },
             {
               "id": "D",
-              "text": "under"
+              "text": "spanning"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "spanning / crossing."
-        },
-        {
-          "id": "p2_s2_t2_h21",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Tả các tòa nhà chọc trời MỌC LÊN SÁT NHAU tạo thành đường chân trời (skyline)?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Buildings are packed closely together, forming a skyline."
-            },
-            {
-              "id": "B",
-              "text": "The sky has buildings."
-            },
-            {
-              "id": "C",
-              "text": "Buildings are near each other."
-            },
-            {
-              "id": "D",
-              "text": "Many buildings are tall."
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "packed closely together (nằm san sát nhau).",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H21",
-          "image_path": "images/part2/s2/p2_s2_h21.jpg"
         },
         {
           "id": "p2_s2_t2_h22",
@@ -1692,35 +1449,6 @@
           "explanation": "packed closely."
         },
         {
-          "id": "p2_s2_t2_h23",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Cách nối câu siêu việt: Tả phía trước, DẪN DẮT MẮT NGƯỜI NHÌN LÙI VỀ PHÍA SAU.",
-          "options": [
-            {
-              "id": "A",
-              "text": "A is front, B is back."
-            },
-            {
-              "id": "B",
-              "text": "Foreground A. Background B."
-            },
-            {
-              "id": "C",
-              "text": "In the foreground is A. Further back, we can spot B."
-            },
-            {
-              "id": "D",
-              "text": "Here is A, there is B."
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "'Further back, we can spot...' (Xa hơn một chút về phía sau, ta có thể thấy...) là cấu trúc ăn điểm cực mạnh.",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H23",
-          "image_path": "images/part2/s2/p2_s2_h23.jpg"
-        },
-        {
           "id": "p2_s2_t2_h24",
           "type": "multiple_choice",
           "instruction": "Chọn từ điền vào chỗ trống: ___ back in the picture, there is a mountain.",
@@ -1729,7 +1457,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Further"
+              "text": "near"
             },
             {
               "id": "B",
@@ -1741,42 +1469,13 @@
             },
             {
               "id": "D",
-              "text": "near"
+              "text": "Further"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Further back / Farther back."
-        },
-        {
-          "id": "p2_s2_t2_h25",
-          "type": "multiple_choice",
-          "instruction": "Chọn đáp án đúng nhất: Từ chỉ vị trí bao trùm: 'Một thứ gì đó CHIẾM PHẦN LỚN bức tranh'.",
-          "options": [
-            {
-              "id": "A",
-              "text": "takes up most of the space / dominates the picture"
-            },
-            {
-              "id": "B",
-              "text": "looks large in the picture"
-            },
-            {
-              "id": "C",
-              "text": "covers everywhere"
-            },
-            {
-              "id": "D",
-              "text": "is very big"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "dominates the picture (chiếm thế chủ đạo / chiếm phần lớn không gian).",
-          "image_url": "https://placehold.co/800x600/312e81/fff?text=P2+S2+H25",
-          "image_path": "images/part2/s2/p2_s2_h25.jpg"
         }
       ]
     }

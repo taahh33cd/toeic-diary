@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { redirect, notFound } from "next/navigation";
 import { TOPICS, getTestSlice } from "@/lib/grammar/topics";
@@ -29,10 +29,7 @@ export default async function GrammarTestPage({
 }) {
   const { topic, test } = await params;
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect(`/auth/login?next=/grammar/${topic}/${test}`);
 
   const topicConfig = TOPICS.find((t) => t.slug === topic);

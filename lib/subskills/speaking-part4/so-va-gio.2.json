@@ -15,11 +15,11 @@
           "instruction": "Tổng đơn hàng là $137.50. Cách đọc chuẩn nhất là gì?",
           "options": [
             { "id": "A", "text": "one hundred thirty-seven point fifty dollars" },
-            { "id": "B", "text": "one hundred thirty-seven dollars and fifty cents" },
-            { "id": "C", "text": "one hundred thirty-seven dollars fifty" },
+            { "id": "B", "text": "one hundred thirty-seven dollars fifty" },
+            { "id": "C", "text": "one hundred thirty-seven dollars and fifty cents" },
             { "id": "D", "text": "one hundred thirty-seven and a half dollar" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "Tiền lẻ sau dấu chấm là CENTS: $137.50 → “one hundred thirty-seven dollars and fifty cents”. Người bản xứ cũng nói tắt “a hundred thirty-seven fifty”, nhưng trong bài thi nên đọc đủ cho rõ."
         },
         {
@@ -27,12 +27,12 @@
           "type": "multiple_choice",
           "instruction": "Giờ mở cửa ghi “11:00 A.M. – 7:00 P.M.”. Nói thành câu thế nào?",
           "options": [
-            { "id": "A", "text": "from eleven a.m. to seven p.m." },
+            { "id": "A", "text": "at eleven a.m. to seven p.m." },
             { "id": "B", "text": "from eleven a.m. until seven a.m." },
             { "id": "C", "text": "between eleven to seven" },
-            { "id": "D", "text": "at eleven a.m. to seven p.m." }
+            { "id": "D", "text": "from eleven a.m. to seven p.m." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["D"],
           "explanation": "Khoảng thời gian dùng “from … to …” (hoặc “between … and …”). Chú ý giữ đúng a.m. / p.m. — đọc nhầm thành 7 a.m. là sai hẳn thông tin."
         },
         {
@@ -53,12 +53,12 @@
           "type": "multiple_choice",
           "instruction": "Hoa cúc giá $37.50. Đọc thế nào?",
           "options": [
-            { "id": "A", "text": "thirty-seven fifty cents" },
+            { "id": "A", "text": "thirty-seven dollars and fifty cents" },
             { "id": "B", "text": "thirty-seven dollars fifty" },
-            { "id": "C", "text": "thirty-seven dollars and fifty cents" },
+            { "id": "C", "text": "thirty-seven fifty cents" },
             { "id": "D", "text": "thirty-seven point five dollars" }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["A"],
           "explanation": "Cùng công thức: [số] dollars and [số] cents. Đọc “point five” là cách đọc số thập phân thường, không dùng cho tiền."
         },
         {

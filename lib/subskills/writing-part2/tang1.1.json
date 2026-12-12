@@ -63,12 +63,12 @@
           "emailRef": "A",
           "question": "Directions yêu cầu bạn làm bao nhiêu việc (mission) trong e-mail trả lời?",
           "options": [
-            { "id": "A", "text": "1 mission" },
+            { "id": "A", "text": "3 mission" },
             { "id": "B", "text": "2 mission" },
-            { "id": "C", "text": "3 mission" },
+            { "id": "C", "text": "1 mission" },
             { "id": "D", "text": "4 mission" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["A"],
           "explanation": "'make an apology' = 1 mission. 'ask TWO questions' = 2 mission nữa (mỗi câu hỏi tính riêng). Tổng cộng 3. Chữ TWO viết hoa chính là dấu hiệu giám khảo sẽ đếm."
         },
         {
@@ -77,12 +77,12 @@
           "emailRef": "A",
           "question": "Mission đầu tiên thuộc loại nào?",
           "options": [
-            { "id": "A", "text": "Xin lỗi (apologizing)" },
-            { "id": "B", "text": "Cung cấp thông tin (providing information)" },
+            { "id": "A", "text": "Cung cấp thông tin (providing information)" },
+            { "id": "B", "text": "Xin lỗi (apologizing)" },
             { "id": "C", "text": "Đề nghị / gợi ý (suggesting)" },
             { "id": "D", "text": "Phàn nàn (complaining)" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "'make an apology' = xin lỗi. Bạn đóng vai nhân viên cửa hàng, nên phải mở lời xin lỗi trước khi hỏi lại khách."
         },
         {
@@ -120,11 +120,11 @@
           "question": "Ngoài việc trả lời các câu hỏi của khách, Directions còn yêu cầu bạn làm gì?",
           "options": [
             { "id": "A", "text": "Xin lỗi khách" },
-            { "id": "B", "text": "Đưa ra một gợi ý" },
+            { "id": "B", "text": "Hỏi lại khách hai câu" },
             { "id": "C", "text": "Từ chối đặt phòng" },
-            { "id": "D", "text": "Hỏi lại khách hai câu" }
+            { "id": "D", "text": "Đưa ra một gợi ý" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'make ONE suggestion' = đưa ra một gợi ý. Ví dụ: gợi ý khách đặt sớm để có giá tốt, hoặc gợi ý phòng ở tầng trệt cho khách đi xe lăn."
         },
         {
@@ -133,12 +133,12 @@
           "emailRef": "C",
           "question": "Directions viết 'answer the guest's questionS' (số nhiều). Điều đó có nghĩa gì?",
           "options": [
-            { "id": "A", "text": "Chỉ cần trả lời câu hỏi đầu tiên là đủ" },
-            { "id": "B", "text": "Phải trả lời TẤT CẢ câu hỏi có trong thân e-mail đề" },
-            { "id": "C", "text": "Được tự chọn 2 trong số các câu hỏi" },
+            { "id": "A", "text": "Phải trả lời TẤT CẢ câu hỏi có trong thân e-mail đề" },
+            { "id": "B", "text": "Chỉ cần trả lời câu hỏi đầu tiên là đủ" },
+            { "id": "C", "text": "Được tự chọn 2 trong số các câu hỏi mà khách đã đặt ra" },
             { "id": "D", "text": "Không cần trả lời, chỉ cần gợi ý" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "Khi Directions dùng số nhiều mà không nêu con số cụ thể, bạn phải tự đếm câu hỏi trong thân e-mail và trả lời hết. Đây là dạng đề dễ mất điểm nhất."
         },
         {
@@ -148,11 +148,11 @@
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
             { "id": "A", "text": "1 mission" },
-            { "id": "B", "text": "2 mission" },
-            { "id": "C", "text": "3 mission" },
+            { "id": "B", "text": "3 mission" },
+            { "id": "C", "text": "2 mission" },
             { "id": "D", "text": "4 mission" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["B"],
           "explanation": "'state whether you can attend' = 1 + 'ask TWO questions' = 2. Tổng 3 mission."
         },
         {
@@ -181,11 +181,11 @@
           "question": "Trong e-mail trả lời, bạn đóng vai ai?",
           "options": [
             { "id": "A", "text": "Kimberly Young — người mua sách" },
-            { "id": "B", "text": "Nhân viên của The World's Biggest Bookstore" },
-            { "id": "C", "text": "Nhân viên công ty chuyển phát" },
+            { "id": "B", "text": "Nhân viên của công ty chuyển phát giao sách cho khách" },
+            { "id": "C", "text": "Nhân viên của The World's Biggest Bookstore" },
             { "id": "D", "text": "Nhà xuất bản cuốn sách" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'as if you were an employee at The World's Biggest Bookstore'. Sắm vai sai là hỏng toàn bộ bài — bạn sẽ xin lỗi nhầm người."
         },
         {
@@ -195,11 +195,11 @@
           "question": "Xưng hô nào phù hợp nhất cho e-mail trả lời?",
           "options": [
             { "id": "A", "text": "Hi Kimberly!" },
-            { "id": "B", "text": "Dear Ms. Young," },
+            { "id": "B", "text": "Dear Kimberly Young Sir," },
             { "id": "C", "text": "To Whom It May Concern," },
-            { "id": "D", "text": "Dear Kimberly Young Sir," }
+            { "id": "D", "text": "Dear Ms. Young," }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "E-mail đề đã nêu rõ tên → phải dùng Dear + Mr./Ms. + HỌ. 'Young' là họ. Không dùng 'To Whom It May Concern' khi đã biết tên, và không dùng 'Hi + tên riêng' với khách hàng."
         },
         {
@@ -208,12 +208,12 @@
           "emailRef": "B",
           "question": "Bạn đóng vai ai trong e-mail trả lời?",
           "options": [
-            { "id": "A", "text": "John Tucker — nhân viên bán hàng" },
-            { "id": "B", "text": "Khách hàng đã mua màn hình LCD 19 inch" },
+            { "id": "A", "text": "Khách hàng đã mua màn hình LCD 19 inch" },
+            { "id": "B", "text": "John Tucker — nhân viên bán hàng" },
             { "id": "C", "text": "Một nhà thiết kế đồ hoạ đang cân nhắc mua hàng" },
             { "id": "D", "text": "Quản lý cửa hàng Northgate" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'as if you were a customer of Northgate Home Electronics'. Vai khách hàng nên bạn PHÀN NÀN, không phải xin lỗi."
         },
         {
@@ -237,11 +237,11 @@
           "question": "Quan hệ giữa hai bên trong e-mail này là gì?",
           "options": [
             { "id": "A", "text": "Hai đồng nghiệp trong cùng công ty" },
-            { "id": "B", "text": "Doanh nghiệp (khách sạn) ↔ khách hàng" },
-            { "id": "C", "text": "Hai người bạn thân" },
+            { "id": "B", "text": "Hai người bạn thân" },
+            { "id": "C", "text": "Doanh nghiệp (khách sạn) ↔ khách hàng" },
             { "id": "D", "text": "Nhà cung cấp ↔ nhà phân phối" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "Xác định quan hệ để chọn mức trang trọng. Business ↔ customer thì luôn dùng ngôn ngữ trang trọng và xưng 'we' thay mặt khách sạn."
         },
         {
@@ -252,10 +252,10 @@
           "options": [
             { "id": "A", "text": "Sincerely," },
             { "id": "B", "text": "Best regards," },
-            { "id": "C", "text": "Talk to you later!" },
-            { "id": "D", "text": "Yours sincerely," }
+            { "id": "C", "text": "Yours sincerely," },
+            { "id": "D", "text": "Talk to you later!" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["D"],
           "explanation": "'Talk to you later!' thuộc mức casual, chỉ dùng với bạn bè. Trong e-mail khách sạn gửi khách phải dùng Sincerely / Best regards / Yours sincerely."
         },
         {
@@ -264,12 +264,12 @@
           "emailRef": "D",
           "question": "Bạn đóng vai ai và viết cho ai?",
           "options": [
-            { "id": "A", "text": "Nhân viên Nhân sự viết cho phòng Marketing" },
-            { "id": "B", "text": "Nhân viên Marketing viết cho phòng Nhân sự" },
+            { "id": "A", "text": "Nhân viên Marketing viết cho phòng Nhân sự" },
+            { "id": "B", "text": "Nhân viên Nhân sự viết cho phòng Marketing" },
             { "id": "C", "text": "Giám đốc viết cho toàn công ty" },
             { "id": "D", "text": "Khách hàng viết cho công ty" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'as if you were a member of the marketing staff' → bạn là người NHẬN thông báo, trả lời ngược lại cho phòng Nhân sự."
         },
         {
@@ -313,12 +313,12 @@
           "question": "Câu nào trong e-mail đề là THÔNG TIN NỀN, không tạo ra mission nào cho bạn?",
           "options": [
             { "id": "A", "text": "I haven't received my book yet." },
-            { "id": "B", "text": "The book I am buying is rare to find." },
-            { "id": "C", "text": "Please find out what happened to my order." },
+            { "id": "B", "text": "Please find out what happened to my order." },
+            { "id": "C", "text": "The book I am buying is rare to find." },
             { "id": "D", "text": "I already paid for the book." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "'Cuốn sách hiếm' chỉ là lời kể thêm. A, C, D đều là dữ kiện bạn phải xử lý: chưa nhận được hàng, yêu cầu tra soát, và đã thanh toán rồi (nên không được đòi tiền lần nữa)."
+          "correctAnswers": ["C"],
+          "explanation": "'Cuốn sách hiếm' chỉ là lời kể thêm. A, B, D đều là dữ kiện bạn phải xử lý: chưa nhận được hàng, yêu cầu tra soát, và đã thanh toán rồi (nên không được đòi tiền lần nữa)."
         },
         {
           "type": "mcq",
@@ -343,10 +343,10 @@
           "options": [
             { "id": "A", "text": "Có — bạn phải viết một câu cảm ơn vì lời mời liên hệ" },
             { "id": "B", "text": "Có — bạn phải hỏi số điện thoại của họ" },
-            { "id": "C", "text": "Không — đây chỉ là câu xã giao cuối thư, không phải yêu cầu" },
-            { "id": "D", "text": "Không — nhưng bạn buộc phải bỏ qua nó, không được nhắc lại" }
+            { "id": "C", "text": "Không — nhưng bạn buộc phải bỏ qua nó, không được nhắc lại" },
+            { "id": "D", "text": "Không — đây chỉ là câu xã giao cuối thư, không phải yêu cầu" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["D"],
           "explanation": "Phân biệt CÂU XÃ GIAO với YÊU CẦU. Chỉ những gì Directions ghi và những câu hỏi thật trong thân thư mới là mission. Nhắc lại nó cũng được, nhưng không bắt buộc."
         },
         {
@@ -355,12 +355,12 @@
           "emailRef": "C",
           "question": "Trong thân e-mail C có bao nhiêu câu hỏi ẩn mà bạn phải trả lời?",
           "options": [
-            { "id": "A", "text": "1 câu" },
+            { "id": "A", "text": "3 câu" },
             { "id": "B", "text": "2 câu" },
-            { "id": "C", "text": "3 câu" },
+            { "id": "C", "text": "1 câu" },
             { "id": "D", "text": "4 câu" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["A"],
           "explanation": "Bữa sáng có bao gồm không · Khách sạn có xe đưa đón sân bay không · Phòng có tiếp cận được cho xe lăn không. Cả 3 đều là câu hỏi, dù câu thứ ba viết dưới dạng 'please let me know whether...' chứ không có dấu hỏi."
         },
         {
@@ -385,11 +385,11 @@
           "question": "Ngoài 3 mission trong Directions, thân e-mail D còn có bao nhiêu yêu cầu ẩn?",
           "options": [
             { "id": "A", "text": "Không có yêu cầu ẩn nào" },
-            { "id": "B", "text": "1 yêu cầu ẩn" },
-            { "id": "C", "text": "2 yêu cầu ẩn" },
+            { "id": "B", "text": "2 yêu cầu ẩn" },
+            { "id": "C", "text": "1 yêu cầu ẩn" },
             { "id": "D", "text": "3 yêu cầu ẩn" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["B"],
           "explanation": "(1) 'If you are unable to attend, please reply' và (2) 'Let us know whether you would prefer a morning or an afternoon session'. Yêu cầu thứ hai rất dễ bị bỏ sót vì nằm ở câu cuối."
         },
         {

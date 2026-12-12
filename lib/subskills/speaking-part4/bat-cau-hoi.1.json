@@ -29,12 +29,12 @@
           "instruction": "Nghe câu hỏi 8. Câu này hỏi những thông tin nào?",
           "audio_url": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/speaking/q8-10/conference-4/q8.mp3",
           "options": [
-            { "id": "A", "text": "Địa điểm và ngày tổ chức" },
+            { "id": "A", "text": "Tên diễn giả và chủ đề" },
             { "id": "B", "text": "Giá vé và giờ bắt đầu" },
-            { "id": "C", "text": "Tên diễn giả và chủ đề" },
+            { "id": "C", "text": "Địa điểm và ngày tổ chức" },
             { "id": "D", "text": "Địa điểm và giá vé" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "Hai từ khoá cần bắt: “where … held” và “what the dates … are”. Câu 8 hầu như luôn hỏi HAI thông tin — nghe thấy “and” ở giữa là phải chuẩn bị trả lời hai vế."
         },
         {
@@ -44,11 +44,11 @@
           "audio_url": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/speaking/q8-10/conference-4/q9.mp3",
           "options": [
             { "id": "A", "text": "Hỏi mở về nội dung một phiên" },
-            { "id": "B", "text": "Xác nhận một thông tin — đúng hay sai" },
+            { "id": "B", "text": "Hỏi về chi phí" },
             { "id": "C", "text": "Yêu cầu liệt kê nhiều phiên" },
-            { "id": "D", "text": "Hỏi về chi phí" }
+            { "id": "D", "text": "Xác nhận một thông tin — đúng hay sai" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Dấu hiệu nhận dạng: câu kết thúc bằng “Is that correct?” hoặc “Am I right?”. Nghe thấy đuôi này thì việc đầu tiên là đối chiếu bảng — thông tin người gọi nêu thường SAI."
         },
         {
@@ -57,12 +57,12 @@
           "instruction": "Nghe câu hỏi 10. Người gọi yêu cầu gì?",
           "audio_url": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/speaking/q8-10/conference-4/q10.mp3",
           "options": [
-            { "id": "A", "text": "Chọn giúp phiên hay nhất" },
-            { "id": "B", "text": "Liệt kê toàn bộ các phiên của một ngày cụ thể" },
+            { "id": "A", "text": "Liệt kê toàn bộ các phiên của một ngày cụ thể" },
+            { "id": "B", "text": "Chọn giúp phiên hay nhất" },
             { "id": "C", "text": "So sánh hai ngày hội thảo" },
             { "id": "D", "text": "Giới thiệu về các diễn giả" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "Cụm khoá của câu 10: “give me all the details about…”. Vế trước đó nêu tiêu chí lọc — ở đây là “only … on Tuesday, November 10th”. Bắt được tiêu chí lọc là xong một nửa."
         },
         {

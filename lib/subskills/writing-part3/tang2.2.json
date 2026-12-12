@@ -42,12 +42,12 @@
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
             { "id": "A", "text": "Employers should pay for their staff to join a gym." },
-            { "id": "B", "text": "Health is one of the most important issues in modern working life." },
-            { "id": "C", "text": "I disagree that employers should pay for gym membership, because the money reaches only the staff who were already active." },
-            { "id": "D", "text": "Gym membership can be helpful for some employees but useless for others." }
+            { "id": "B", "text": "I disagree that employers should pay for gym membership, because the money reaches only the staff who were already active." },
+            { "id": "C", "text": "Health is one of the most important issues in modern working life, and many companies now spend money on it." },
+            { "id": "D", "text": "Gym membership can be helpful for some employees but useless for others, depending on their habits and schedules." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "A chép nguyên câu đề. B nói về sức khoẻ nói chung, không cho biết bạn nghĩ gì. D đứng giữa. C vừa nêu lập trường vừa hé sẵn lý do — và lý do đó đủ sắc để cả bài có hướng đi ngay từ mở bài."
+          "correctAnswers": ["B"],
+          "explanation": "A chép nguyên câu đề. C nói về sức khoẻ nói chung, không cho biết bạn nghĩ gì. D đứng giữa. B vừa nêu lập trường vừa hé sẵn lý do — và lý do đó đủ sắc để cả bài có hướng đi ngay từ mở bài."
         },
         {
           "type": "mcq",
@@ -55,7 +55,7 @@
           "passageRef": "p2",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Cooking at home and eating out both have their place in a busy life." },
+            { "id": "A", "text": "Cooking at home and eating out both have their place in a busy working life, depending on the day." },
             { "id": "B", "text": "Restaurants in my city have become noticeably more expensive this year." },
             { "id": "C", "text": "Cooking at home suits me better, mainly because of what it costs and what it teaches." },
             { "id": "D", "text": "It really depends on how much free time a person has after work." }
@@ -69,13 +69,13 @@
           "passageRef": "p3",
           "question": "Câu mở bài nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Night work is clearly harmful and should be avoided wherever possible." },
-            { "id": "B", "text": "Night shifts keep hospitals and factories running, and they change the lives of the people who staff them in ways that are not all bad or all good." },
+            { "id": "A", "text": "Night work is clearly harmful to health and family life, and it should be avoided by every company wherever possible." },
+            { "id": "B", "text": "Night work means working while most other people are asleep, usually between ten in the evening and six in the morning, in places such as hospitals." },
             { "id": "C", "text": "I believe night work is worth doing if the pay is high enough." },
-            { "id": "D", "text": "Night work means working while most other people are asleep." }
+            { "id": "D", "text": "Night shifts keep hospitals and factories running, and they change the lives of the people who staff them in ways that are not all bad or all good." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "Đây là dạng ưu–nhược nên A và C đều hỏng vì chọn phe ngay. D chỉ định nghĩa lại khái niệm — người chấm đã biết ca đêm là gì. B báo trước bài sẽ đi cả hai chiều mà vẫn có nội dung riêng."
+          "correctAnswers": ["D"],
+          "explanation": "Đây là dạng ưu–nhược nên A và C đều hỏng vì chọn phe ngay. B chỉ định nghĩa lại khái niệm — người chấm đã biết ca đêm là gì. D báo trước bài sẽ đi cả hai chiều mà vẫn có nội dung riêng."
         },
         {
           "type": "mcq",
@@ -83,13 +83,13 @@
           "passageRef": "p4",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "A subsidised canteen would make lunchtime much more pleasant for everyone." },
-            { "id": "B", "text": "All three benefits would improve the health of the staff in different ways." },
-            { "id": "C", "text": "Of the three benefits, the extra hour for exercise would reach the most people, because it costs staff nothing and fits any schedule." },
-            { "id": "D", "text": "Companies should think carefully about the health of their employees." }
+            { "id": "A", "text": "Of the three benefits, the extra hour for exercise would reach the most people, because it costs staff nothing and fits any schedule." },
+            { "id": "B", "text": "All three benefits would improve the health of the staff in different ways, and each has its own supporters." },
+            { "id": "C", "text": "A subsidised canteen would make lunchtime much more pleasant for everyone." },
+            { "id": "D", "text": "Companies should think carefully about the health and happiness of their employees before choosing any one of these three benefits." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "C là câu duy nhất vừa chọn, vừa cho thấy bạn biết đề có ba phương án, vừa nêu sẵn tiêu chí «reach the most people» để cả bài đo theo. A chọn nhưng nói như thể chỉ có một phương án. B không chọn. D né hẳn."
+          "correctAnswers": ["A"],
+          "explanation": "A là câu duy nhất vừa chọn, vừa cho thấy bạn biết đề có ba phương án, vừa nêu sẵn tiêu chí «reach the most people» để cả bài đo theo. C chọn nhưng nói như thể chỉ có một phương án. B không chọn. D né hẳn."
         },
         {
           "type": "mcq",
@@ -97,13 +97,13 @@
           "passageRef": "p5",
           "question": "Câu luận điểm nào dùng được cho đề này?",
           "options": [
-            { "id": "A", "text": "Smoking is bad for health and everyone knows this." },
-            { "id": "B", "text": "Yes, other cities should do it, because smoking is unpleasant." },
-            { "id": "C", "text": "Other cities should introduce the same ban, because outdoor seating is shared space and the cost of one person's habit lands on everyone at the next table." },
-            { "id": "D", "text": "Restaurants would lose customers if smoking were banned outdoors." }
+            { "id": "A", "text": "Smoking is bad for health, and everyone has known this for many years from doctors, from schools and from public campaigns on television." },
+            { "id": "B", "text": "Other cities should introduce the same ban, because outdoor seating is shared space and the cost of one person's habit lands on everyone at the next table." },
+            { "id": "C", "text": "Yes, other cities should do it, because smoking is unpleasant." },
+            { "id": "D", "text": "Restaurants would lose a large number of loyal customers if smoking were banned in their outdoor seating areas, especially in summer." }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "A đúng nhưng đề không hỏi thuốc lá có hại không. B có trả lời nhưng «unpleasant» quá mỏng để chống đỡ cả bài. D là một lý do phản đối, không phải một luận điểm. C trả lời dứt khoát và nêu sẵn nguyên tắc — không gian chung — đủ sức đỡ hai đoạn thân bài."
+          "correctAnswers": ["B"],
+          "explanation": "A đúng nhưng đề không hỏi thuốc lá có hại không. C có trả lời nhưng «unpleasant» quá mỏng để chống đỡ cả bài. D là một lý do phản đối, không phải một luận điểm. B trả lời dứt khoát và nêu sẵn nguyên tắc — không gian chung — đủ sức đỡ hai đoạn thân bài."
         }
       ]
     },

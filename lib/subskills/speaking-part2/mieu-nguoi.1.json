@@ -16,12 +16,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Writing",
           "image_path": "images/part2/s3/writing.jpg",
           "options": [
-            { "id": "A", "text": "She writes on the board." },
-            { "id": "B", "text": "She is writing on a whiteboard." },
+            { "id": "A", "text": "She is writing on a whiteboard." },
+            { "id": "B", "text": "She writes on the board." },
             { "id": "C", "text": "She was writing on the board." },
             { "id": "D", "text": "She writing on the board." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "A" ],
           "explanation": "Trong Part 2, hành động đang diễn ra trong tranh LUÔN LUÔN được miêu tả bằng thì Hiện tại tiếp diễn (S + is/are + V-ing)."
         },
         {
@@ -42,9 +42,9 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Holding+Pen",
           "image_path": "images/part2/s3/holding_pen.jpg",
           "options": [
-            { "id": "A", "text": "The man is hold a pen." },
+            { "id": "A", "text": "The man is hold a pen in his right hand." },
             { "id": "B", "text": "The man is holding a pen in his right hand." },
-            { "id": "C", "text": "The man holding a pen." },
+            { "id": "C", "text": "The man holding a pen in his right hand." },
             { "id": "D", "text": "The man holds a pen." }
           ],
           "correct_answers": [ "B" ],
@@ -121,11 +121,11 @@
           "image_path": "images/part2/s3/standing.jpg",
           "options": [
             { "id": "A", "text": "He is stands next to the desk." },
-            { "id": "B", "text": "He is standing next to the desk." },
+            { "id": "B", "text": "He is stand next to the desk." },
             { "id": "C", "text": "He standing by the desk." },
-            { "id": "D", "text": "He is stand next to the desk." }
+            { "id": "D", "text": "He is standing next to the desk." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "D" ],
           "explanation": "'is standing' là đúng cấu trúc hiện tại tiếp diễn để chỉ tư thế đứng."
         },
         {
@@ -198,12 +198,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Vest",
           "image_path": "images/part2/s3/vest.jpg",
           "options": [
-            { "id": "A", "text": "The man is wearing a grey vest." },
-            { "id": "B", "text": "The man wearing a grey vest." },
+            { "id": "A", "text": "The man wearing a grey vest." },
+            { "id": "B", "text": "The man is wearing a grey vest." },
             { "id": "C", "text": "The man is wear a grey vest." },
             { "id": "D", "text": "The man is wearing a safety vest." }
           ],
-          "correct_answers": [ "A" ],
+          "correct_answers": [ "B" ],
           "explanation": "Dùng 'is wearing' để miêu tả trang phục. 'Vest' ở đây là áo gi-lê (waistcoat), không phải safety vest (áo phản quang)."
         },
         {
@@ -250,12 +250,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Examining",
           "image_path": "images/part2/s3/examining.jpg",
           "options": [
-            { "id": "A", "text": "He is looking for his face." },
-            { "id": "B", "text": "He is examining himself in the mirror." },
+            { "id": "A", "text": "He is looking for his face in the big mirror." },
+            { "id": "B", "text": "He is seeing a mirror." },
             { "id": "C", "text": "He is watching himself." },
-            { "id": "D", "text": "He is seeing a mirror." }
+            { "id": "D", "text": "He is examining himself in the mirror." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "D" ],
           "explanation": "'Examining' có nghĩa là kiểm tra, xem xét kỹ lưỡng. Dùng kính lúp để soi gương cũng gọi là examining."
         },
         {
@@ -276,12 +276,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Pushing",
           "image_path": "images/part2/s3/pushing.jpg",
           "options": [
-            { "id": "A", "text": "They are pulling a cart." },
-            { "id": "B", "text": "They are pushing a truck." },
+            { "id": "A", "text": "They are pushing a truck." },
+            { "id": "B", "text": "They are pulling a cart." },
             { "id": "C", "text": "They are pushing a car." },
             { "id": "D", "text": "They are driving a truck." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "A" ],
           "explanation": "'Pushing' là đẩy. Ở đây có nhiều người (They) đang đẩy một chiếc xe tải (truck)."
         },
         {
@@ -302,12 +302,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Tie",
           "image_path": "images/part2/s3/tie.jpg",
           "options": [
-            { "id": "A", "text": "The woman is wearing a tie." },
-            { "id": "B", "text": "The woman is tieing." },
+            { "id": "A", "text": "The woman is tieing." },
+            { "id": "B", "text": "The woman is wearing a tie." },
             { "id": "C", "text": "The woman is putting a tie." },
             { "id": "D", "text": "The woman wearing a tie." }
           ],
-          "correct_answers": [ "A" ],
+          "correct_answers": [ "B" ],
           "explanation": "Dùng 'wearing a tie' (đang đeo cà vạt). Dù là nam hay nữ đều dùng được."
         },
         {
@@ -328,12 +328,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Reading",
           "image_path": "images/part2/s3/reading.jpg",
           "options": [
-            { "id": "A", "text": "She is reading a book." },
+            { "id": "A", "text": "She looking at a book." },
             { "id": "B", "text": "She reads a book." },
-            { "id": "C", "text": "She looking at a book." },
+            { "id": "C", "text": "She is reading a book." },
             { "id": "D", "text": "She is opening a book." }
           ],
-          "correct_answers": [ "A" ],
+          "correct_answers": [ "C" ],
           "explanation": "'reading a book' là hành động trực tiếp và chính xác nhất."
         }
       ]
@@ -349,12 +349,12 @@
           "image_path": "images/part2/s3/combined.jpg",
           "options": [
             { "id": "A", "text": "The man is wearing a suit and he is holding a bag." },
-            { "id": "B", "text": "A man wearing a suit is holding a bag." },
+            { "id": "B", "text": "The man holds a bag is wearing a suit." },
             { "id": "C", "text": "A man is wearing a suit holding a bag." },
-            { "id": "D", "text": "The man holds a bag is wearing a suit." }
+            { "id": "D", "text": "A man wearing a suit is holding a bag." }
           ],
-          "correct_answers": [ "B" ],
-          "explanation": "Câu B dùng mệnh đề quan hệ rút gọn 'wearing a suit' đóng vai trò tính từ bổ nghĩa cho 'A man', sau đó động từ chính là 'is holding'."
+          "correct_answers": [ "D" ],
+          "explanation": "Câu D dùng mệnh đề quan hệ rút gọn 'wearing a suit' đóng vai trò tính từ bổ nghĩa cho 'A man', sau đó động từ chính là 'is holding'."
         },
         {
           "id": "p2_s3_m2",
@@ -374,12 +374,12 @@
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Preposition",
           "image_path": "images/part2/s3/preposition.jpg",
           "options": [
-            { "id": "A", "text": "The man on a business suit..." },
-            { "id": "B", "text": "The man in a business suit..." },
+            { "id": "A", "text": "The man in a business suit..." },
+            { "id": "B", "text": "The man on a business suit..." },
             { "id": "C", "text": "The man with a business suit..." },
             { "id": "D", "text": "The man by a business suit..." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "A" ],
           "explanation": "Sử dụng 'in + trang phục/màu sắc' (VD: in a business suit, in black) là cách nói tự nhiên."
         },
         {
@@ -442,11 +442,11 @@
           "image_path": "images/part2/s3/lifting.jpg",
           "options": [
             { "id": "A", "text": "Carrying là đang nâng vật từ dưới lên, Lifting là mang vác đi lại." },
-            { "id": "B", "text": "Carrying là mang vác đồ vật, Lifting là nhấc vật từ dưới lên cao." },
-            { "id": "C", "text": "Carrying và Lifting là một." },
+            { "id": "B", "text": "Carrying và Lifting là một." },
+            { "id": "C", "text": "Carrying là mang vác đồ vật, Lifting là nhấc vật từ dưới lên cao." },
             { "id": "D", "text": "Không có động từ nào được dùng." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "C" ],
           "explanation": "'Lifting' nhấn mạnh hành động nâng lên, 'Carrying' nhấn mạnh hành động giữ vật và di chuyển."
         },
         {
@@ -467,12 +467,12 @@
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Buttoned",
           "image_path": "images/part2/s3/buttoned.jpg",
           "options": [
-            { "id": "A", "text": "He is wearing a button-up shirt." },
+            { "id": "A", "text": "He is wearing a suit." },
             { "id": "B", "text": "He is wearing an open shirt." },
             { "id": "C", "text": "He is wearing a formal t-shirt." },
-            { "id": "D", "text": "He is wearing a suit." }
+            { "id": "D", "text": "He is wearing a button-up shirt." }
           ],
-          "correct_answers": [ "A" ],
+          "correct_answers": [ "D" ],
           "explanation": "'button-up shirt' (hoặc buttoned-up) miêu tả loại áo sơ mi có cúc cài."
         },
         {
@@ -493,12 +493,12 @@
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Compare",
           "image_path": "images/part2/s3/compare.jpg",
           "options": [
-            { "id": "A", "text": "Some people are sitting and some people are standing." },
-            { "id": "B", "text": "Some people are sitting while others are standing." },
+            { "id": "A", "text": "Some people are sitting while others are standing." },
+            { "id": "B", "text": "Some people are sitting and some people are standing." },
             { "id": "C", "text": "People sit but others stand." },
             { "id": "D", "text": "The sitting people and standing people." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "A" ],
           "explanation": "Dùng 'while' (trong khi) và 'others' (những người khác) giúp câu mượt mà và tự nhiên hơn hẳn."
         },
         {
@@ -520,11 +520,11 @@
           "image_path": "images/part2/s3/one_of.jpg",
           "options": [
             { "id": "A", "text": "One of the woman is smiling." },
-            { "id": "B", "text": "One of the women are smiling." },
-            { "id": "C", "text": "One of the women is smiling." },
+            { "id": "B", "text": "One of the women is smiling." },
+            { "id": "C", "text": "One of the women are smiling." },
             { "id": "D", "text": "One women is smiling." }
           ],
-          "correct_answers": [ "C" ],
+          "correct_answers": [ "B" ],
           "explanation": "Cấu trúc đúng là 'One of the + N(số nhiều) + V(số ít)'. Do đó 'women is' là đúng."
         },
         {
@@ -572,11 +572,11 @@
           "image_path": "images/part2/s3/leaning.jpg",
           "options": [
             { "id": "A", "text": "He is standing against the wall." },
-            { "id": "B", "text": "He is leaning against the wall." },
-            { "id": "C", "text": "He is resting the wall." },
+            { "id": "B", "text": "He is resting the wall." },
+            { "id": "C", "text": "He is leaning against the wall." },
             { "id": "D", "text": "He is backing the wall." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "C" ],
           "explanation": "'leaning against' (tựa lưng/người vào) là cụm từ chuyên dụng."
         },
         {
@@ -597,12 +597,12 @@
           "image_url": "https://placehold.co/800x600/0f172a/fff?text=Folded+Arms",
           "image_path": "images/part2/s3/folded_arms.jpg",
           "options": [
-            { "id": "A", "text": "He is holding his arms." },
-            { "id": "B", "text": "He is standing with his arms folded." },
-            { "id": "C", "text": "He folding his arms." },
-            { "id": "D", "text": "He has folded arms." }
+            { "id": "A", "text": "He is holding his arms in front of him." },
+            { "id": "B", "text": "He has folded arms." },
+            { "id": "C", "text": "He folding his arms while standing." },
+            { "id": "D", "text": "He is standing with his arms folded." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "D" ],
           "explanation": "'with his arms folded' (hoặc crossed) miêu tả tư thế khoanh tay trước ngực."
         },
         {
@@ -733,11 +733,11 @@
           "image_path": "images/part2/s3/facing_away.jpg",
           "options": [
             { "id": "A", "text": "The man is facing back." },
-            { "id": "B", "text": "The man is facing away from the camera." },
+            { "id": "B", "text": "The camera is behind the man." },
             { "id": "C", "text": "The man's back is looking." },
-            { "id": "D", "text": "The camera is behind the man." }
+            { "id": "D", "text": "The man is facing away from the camera." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "D" ],
           "explanation": "'facing away from the camera' là cách biểu đạt tự nhiên nhất."
         },
         {
@@ -758,12 +758,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Commuting",
           "image_path": "images/part2/s3/commuting.jpg",
           "options": [
-            { "id": "A", "text": "They are going to work." },
-            { "id": "B", "text": "They are commuting to work." },
+            { "id": "A", "text": "They are commuting to work." },
+            { "id": "B", "text": "They are going to work." },
             { "id": "C", "text": "They are moving." },
             { "id": "D", "text": "They are traveling." }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "A" ],
           "explanation": "'Commuting' chuyên dùng cho việc đi từ nhà tới chỗ làm (bằng tàu xe, v.v)."
         },
         {
@@ -787,7 +787,7 @@
             { "id": "A", "text": "Many people stand." },
             { "id": "B", "text": "A group of people is gathered around the table." },
             { "id": "C", "text": "People are crowding." },
-            { "id": "D", "text": "The people is standing together." }
+            { "id": "D", "text": "The people is standing together around the big table." }
           ],
           "correct_answers": [ "B" ],
           "explanation": "'A group of people is gathered' (được tụ tập) diễn đạt một cảnh đông người một cách chuyên nghiệp."
@@ -838,10 +838,10 @@
           "options": [
             { "id": "A", "text": "A white shirt" },
             { "id": "B", "text": "A white jacket" },
-            { "id": "C", "text": "A lab coat" },
-            { "id": "D", "text": "A medical shirt" }
+            { "id": "C", "text": "A medical shirt" },
+            { "id": "D", "text": "A lab coat" }
           ],
-          "correct_answers": [ "C" ],
+          "correct_answers": [ "D" ],
           "explanation": "'Lab coat' (áo khoác phòng thí nghiệm) là thuật ngữ chuẩn."
         },
         {
@@ -888,12 +888,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Applauding",
           "image_path": "images/part2/s3/applauding.jpg",
           "options": [
-            { "id": "A", "text": "Cheering" },
-            { "id": "B", "text": "Applauding" },
+            { "id": "A", "text": "Applauding" },
+            { "id": "B", "text": "Cheering" },
             { "id": "C", "text": "Praising" },
             { "id": "D", "text": "Welcoming" }
           ],
-          "correct_answers": [ "B" ],
+          "correct_answers": [ "A" ],
           "explanation": "'Applauding' đồng nghĩa với 'clapping hands', rất hay gặp trong bối cảnh hội trường."
         },
         {
@@ -915,11 +915,11 @@
           "image_path": "images/part2/s3/wiping.jpg",
           "options": [
             { "id": "A", "text": "He is washing the table." },
-            { "id": "B", "text": "He is sweeping the table." },
-            { "id": "C", "text": "He is wiping the table." },
+            { "id": "B", "text": "He is wiping the table." },
+            { "id": "C", "text": "He is sweeping the table." },
             { "id": "D", "text": "He is clearing the table." }
           ],
-          "correct_answers": [ "C" ],
+          "correct_answers": [ "B" ],
           "explanation": "'Wiping' (lau bằng giẻ/khăn) chuyên dùng cho các bề mặt như bàn, kính."
         },
         {
@@ -966,12 +966,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Reaching",
           "image_path": "images/part2/s3/reaching.jpg",
           "options": [
-            { "id": "A", "text": "Đang lấy/vươn tay ra để với một vật." },
+            { "id": "A", "text": "Đang tìm kiếm một vật bị thất lạc ở đâu đó." },
             { "id": "B", "text": "Đang chạm vào một vật." },
-            { "id": "C", "text": "Đang tìm kiếm một vật." },
+            { "id": "C", "text": "Đang lấy/vươn tay ra để với một vật." },
             { "id": "D", "text": "Đang chỉ tay vào một vật." }
           ],
-          "correct_answers": [ "A" ],
+          "correct_answers": [ "C" ],
           "explanation": "'Reaching for' diễn tả khoảnh khắc cánh tay đang vươn ra để lấy thứ gì đó."
         },
         {
@@ -992,12 +992,12 @@
           "image_url": "https://placehold.co/800x600/1e293b/fff?text=Engaged",
           "image_path": "images/part2/s3/engaged.jpg",
           "options": [
-            { "id": "A", "text": "They are engaged in a conversation." },
+            { "id": "A", "text": "They are participating a chat." },
             { "id": "B", "text": "They are doing a conversation." },
             { "id": "C", "text": "They are making a conversation." },
-            { "id": "D", "text": "They are participating a chat." }
+            { "id": "D", "text": "They are engaged in a conversation." }
           ],
-          "correct_answers": [ "A" ],
+          "correct_answers": [ "D" ],
           "explanation": "'are engaged in a conversation' (đang say sưa trò chuyện/tham gia vào cuộc trò chuyện) là cụm idiom cao cấp trong TOEIC."
         }
       ]

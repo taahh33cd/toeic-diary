@@ -18,7 +18,7 @@
           "options": [
             {
               "id": "A",
-              "text": "supermarket"
+              "text": "clothing store"
             },
             {
               "id": "B",
@@ -30,11 +30,11 @@
             },
             {
               "id": "D",
-              "text": "clothing store"
+              "text": "supermarket"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Dựa vào bối cảnh các kệ hàng tạp hóa và thực phẩm, 'supermarket' (siêu thị) là lựa chọn chính xác nhất."
         },
@@ -61,11 +61,11 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture was taken in a cafe with a red chair."
+              "text": "This picture shows a scene in a cafe."
             },
             {
               "id": "B",
-              "text": "This picture shows a scene in a cafe."
+              "text": "This picture was taken in a cafe with a red chair."
             },
             {
               "id": "C",
@@ -77,7 +77,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Câu mở bài (Overview) nên khái quát bối cảnh chung (shows a scene in a cafe) trước khi đi vào chi tiết (bàn ghế, người pha chế)."
         },
@@ -147,7 +147,7 @@
           "options": [
             {
               "id": "A",
-              "text": "at"
+              "text": "in"
             },
             {
               "id": "B",
@@ -155,7 +155,7 @@
             },
             {
               "id": "C",
-              "text": "in"
+              "text": "at"
             },
             {
               "id": "D",
@@ -163,7 +163,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Đối với một địa điểm cụ thể mang tính chất nơi làm việc (công trường), ta sử dụng 'at a construction site'."
         },
@@ -194,7 +194,7 @@
             },
             {
               "id": "B",
-              "text": "This picture depicts a scene in a park."
+              "text": "This is taking in a park."
             },
             {
               "id": "C",
@@ -202,11 +202,11 @@
             },
             {
               "id": "D",
-              "text": "This is taking in a park."
+              "text": "This picture depicts a scene in a park."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'This picture depicts/shows a scene in...' là một trong những cấu trúc band điểm cao để thay thế."
         },
@@ -233,11 +233,11 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture was taken at an airport."
+              "text": "This picture was taken inside a large public building."
             },
             {
               "id": "B",
-              "text": "This picture was taken inside a large public building."
+              "text": "This picture was taken at an airport."
             },
             {
               "id": "C",
@@ -249,7 +249,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Nếu bối cảnh không rõ ràng, việc mô tả chung chung (a large public building) sẽ giúp bạn tránh bị sai lệch thông tin."
         },
@@ -275,11 +275,11 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture was taken in a library."
+              "text": "This is a library."
             },
             {
               "id": "B",
-              "text": "This is a library."
+              "text": "This picture was taken in a library."
             },
             {
               "id": "C",
@@ -291,7 +291,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Giám khảo luôn đánh giá cao cấu trúc 'This picture was taken in/at...' vì nó thể hiện kỹ năng mô tả tranh chuẩn mực."
         },
@@ -318,15 +318,15 @@
           "options": [
             {
               "id": "A",
-              "text": "Từ classroom viết sai chính tả."
+              "text": "Từ 'classroom' viết sai chính tả, phải tách thành 'class room'."
             },
             {
               "id": "B",
-              "text": "Nên dùng giới từ 'in' thay vì 'at' cho không gian phòng kín."
+              "text": "Nên dùng giới từ 'on' thay vì 'at' vì lớp học là một bề mặt."
             },
             {
               "id": "C",
-              "text": "Nên dùng 'on' thay vì 'at'."
+              "text": "Nên dùng giới từ 'in' thay vì 'at' cho không gian phòng kín."
             },
             {
               "id": "D",
@@ -334,7 +334,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "Đối với các không gian phòng kín (classroom, meeting room, office), giới từ 'in' là chính xác và tự nhiên nhất."
         },
@@ -368,15 +368,15 @@
             },
             {
               "id": "C",
-              "text": "at"
+              "text": "of"
             },
             {
               "id": "D",
-              "text": "of"
+              "text": "at"
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "Người bản xứ thường dùng 'at a train station' để chỉ địa điểm là một trạm dừng chân."
         },
@@ -403,11 +403,11 @@
           "options": [
             {
               "id": "A",
-              "text": "This picture happens in a park."
+              "text": "This picture was shot in a park."
             },
             {
               "id": "B",
-              "text": "This picture was shot in a park."
+              "text": "This picture happens in a park."
             },
             {
               "id": "C",
@@ -419,7 +419,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'was shot' là dạng bị động tương đương với 'was taken', nghe rất tự nhiên trong ngữ cảnh nhiếp ảnh."
         },
@@ -489,7 +489,7 @@
           "options": [
             {
               "id": "A",
-              "text": "lab"
+              "text": "labor"
             },
             {
               "id": "B",
@@ -497,7 +497,7 @@
             },
             {
               "id": "C",
-              "text": "labor"
+              "text": "lab"
             },
             {
               "id": "D",
@@ -505,7 +505,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Giám khảo TOEIC Speaking chấp nhận việc nói tắt 'lab' thay cho 'laboratory' để tăng độ lưu loát."
         },
@@ -531,7 +531,7 @@
           "options": [
             {
               "id": "A",
-              "text": "on a sidewalk"
+              "text": "by a sidewalk"
             },
             {
               "id": "B",
@@ -543,11 +543,11 @@
             },
             {
               "id": "D",
-              "text": "by a sidewalk"
+              "text": "on a sidewalk"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Cũng giống như 'on a street', với bề mặt như vỉa hè ta dùng giới từ 'on' (on a sidewalk/pavement)."
         }
@@ -579,11 +579,11 @@
           "options": [
             {
               "id": "A",
-              "text": "People are in a restaurant."
+              "text": "This picture shows people dining in a restaurant."
             },
             {
               "id": "B",
-              "text": "This picture shows people dining in a restaurant."
+              "text": "People are in a restaurant."
             },
             {
               "id": "C",
@@ -591,11 +591,11 @@
             },
             {
               "id": "D",
-              "text": "I can see people and a restaurant."
+              "text": "I can see people and a restaurant in this picture."
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Cấu trúc 'shows [ai đó] doing [gì đó] in [ở đâu]' là công thức cực kỳ mượt mà để ăn điểm."
         },
@@ -671,11 +671,11 @@
             },
             {
               "id": "B",
-              "text": "This is a hospital. In a room."
+              "text": "This is a hospital. In a room. A patient room maybe."
             },
             {
               "id": "C",
-              "text": "A hospital and a patient's room."
+              "text": "A hospital and a patient's room, specifically in this picture."
             },
             {
               "id": "D",
@@ -753,11 +753,11 @@
           "options": [
             {
               "id": "A",
-              "text": "This is a picture taken in a meeting room, there are people."
+              "text": "This is a picture taken in a meeting room, there are some people."
             },
             {
               "id": "B",
-              "text": "This picture shows some people having a meeting in an office."
+              "text": "People are in the picture taken at the office."
             },
             {
               "id": "C",
@@ -765,11 +765,11 @@
             },
             {
               "id": "D",
-              "text": "People are in the picture taken at the office."
+              "text": "This picture shows some people having a meeting in an office."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Kết hợp mượt mà hành động và bối cảnh: shows + people + having a meeting + in an office."
         },
@@ -850,7 +850,7 @@
             },
             {
               "id": "D",
-              "text": "on a stadium"
+              "text": "into a stadium area"
             }
           ],
           "correct_answers": [
@@ -923,11 +923,11 @@
           "options": [
             {
               "id": "A",
-              "text": "baggage claim"
+              "text": "luggage area"
             },
             {
               "id": "B",
-              "text": "luggage area"
+              "text": "baggage claim"
             },
             {
               "id": "C",
@@ -939,7 +939,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "baggage claim (băng chuyền nhận hành lý)."
         },
@@ -966,7 +966,7 @@
           "options": [
             {
               "id": "A",
-              "text": "on a farm / in a field"
+              "text": "at a farm / at a field"
             },
             {
               "id": "B",
@@ -974,7 +974,7 @@
             },
             {
               "id": "C",
-              "text": "at a farm / at a field"
+              "text": "on a farm / in a field"
             },
             {
               "id": "D",
@@ -982,7 +982,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "on a farm (trên nông trại) và in a field (trong cánh đồng)."
         },
@@ -1010,11 +1010,11 @@
           "options": [
             {
               "id": "A",
-              "text": "waiting room / waiting area"
+              "text": "restroom / toilet area"
             },
             {
               "id": "B",
-              "text": "sitting room"
+              "text": "sitting room / living room"
             },
             {
               "id": "C",
@@ -1022,11 +1022,11 @@
             },
             {
               "id": "D",
-              "text": "restroom"
+              "text": "waiting room / waiting area"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "waiting room / waiting area."
         },
@@ -1057,7 +1057,7 @@
             },
             {
               "id": "B",
-              "text": "fuel store"
+              "text": "fuel store / oil shop"
             },
             {
               "id": "C",
@@ -1065,7 +1065,7 @@
             },
             {
               "id": "D",
-              "text": "car station"
+              "text": "car wash / car station"
             }
           ],
           "correct_answers": [
@@ -1101,15 +1101,15 @@
           "options": [
             {
               "id": "A",
-              "text": "storage room"
-            },
-            {
-              "id": "B",
               "text": "closet"
             },
             {
+              "id": "B",
+              "text": "storage room"
+            },
+            {
               "id": "C",
-              "text": "basement"
+              "text": "mechanical room"
             },
             {
               "id": "D",
@@ -1117,7 +1117,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Storage room (phòng chứa đồ) thường gặp trong môi trường văn phòng."
         },
@@ -1143,7 +1143,7 @@
           "options": [
             {
               "id": "A",
-              "text": "walkway / path"
+              "text": "corridor / hallway"
             },
             {
               "id": "B",
@@ -1151,7 +1151,7 @@
             },
             {
               "id": "C",
-              "text": "corridor"
+              "text": "walkway / path"
             },
             {
               "id": "D",
@@ -1159,7 +1159,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Walkway hoặc path (đường đi bộ)."
         },
@@ -1187,7 +1187,7 @@
           "options": [
             {
               "id": "A",
-              "text": "at an outdoor event"
+              "text": "for an outdoor event"
             },
             {
               "id": "B",
@@ -1199,11 +1199,11 @@
             },
             {
               "id": "D",
-              "text": "for an outdoor event"
+              "text": "at an outdoor event"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "At an event (Tại một sự kiện)."
         },
@@ -1235,11 +1235,11 @@
             },
             {
               "id": "B",
-              "text": "This is a building lobby."
+              "text": "This is a building lobby, and some people are in it."
             },
             {
               "id": "C",
-              "text": "I see a lobby in a building."
+              "text": "I see a lobby in a building, and it is a commercial one."
             },
             {
               "id": "D",
@@ -1317,11 +1317,11 @@
           "options": [
             {
               "id": "A",
-              "text": "harbor / port"
+              "text": "airport"
             },
             {
               "id": "B",
-              "text": "airport"
+              "text": "harbor / port"
             },
             {
               "id": "C",
@@ -1333,7 +1333,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Harbor hoặc port."
         },
@@ -1350,11 +1350,11 @@
             },
             {
               "id": "B",
-              "text": "scattered"
+              "text": "focused"
             },
             {
               "id": "C",
-              "text": "focused"
+              "text": "scattered"
             },
             {
               "id": "D",
@@ -1362,7 +1362,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "Scattered (nằm rải rác, phân tán) trái nghĩa với gathered (tụ tập)."
         },
@@ -1418,7 +1418,7 @@
           "options": [
             {
               "id": "A",
-              "text": "People are gathered"
+              "text": "People are isolated"
             },
             {
               "id": "B",
@@ -1430,11 +1430,11 @@
             },
             {
               "id": "D",
-              "text": "People are isolated"
+              "text": "People are gathered"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "gathered (tụ tập lại)."
         },
@@ -1476,15 +1476,15 @@
           "options": [
             {
               "id": "A",
-              "text": "seminar / presentation"
+              "text": "festival / fair"
             },
             {
               "id": "B",
-              "text": "festival"
+              "text": "seminar / presentation"
             },
             {
               "id": "C",
-              "text": "ceremony"
+              "text": "ceremony / celebration"
             },
             {
               "id": "D",
@@ -1492,7 +1492,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Seminar (Hội thảo)."
         },
@@ -1519,15 +1519,15 @@
           "options": [
             {
               "id": "A",
-              "text": "This appears to be a picture taken in a lab."
+              "text": "I know this is a lab because I see equipment."
             },
             {
               "id": "B",
-              "text": "This is a lab."
+              "text": "This is a lab, and it is a picture taken there."
             },
             {
               "id": "C",
-              "text": "I know this is a lab."
+              "text": "This appears to be a picture taken in a lab."
             },
             {
               "id": "D",
@@ -1535,7 +1535,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Appears to be (Dường như là) thể hiện sự suy luận khéo léo."
         },
@@ -1561,7 +1561,7 @@
           "options": [
             {
               "id": "A",
-              "text": "peaceful / tranquil"
+              "text": "hectic"
             },
             {
               "id": "B",
@@ -1569,15 +1569,15 @@
             },
             {
               "id": "C",
-              "text": "bustling"
+              "text": "bustling / lively"
             },
             {
               "id": "D",
-              "text": "hectic"
+              "text": "peaceful / tranquil"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Peaceful hoặc tranquil (yên bình, thanh tĩnh)."
         },
@@ -1608,11 +1608,11 @@
             },
             {
               "id": "B",
-              "text": "residential area"
+              "text": "residential area / housing estate"
             },
             {
               "id": "C",
-              "text": "industrial park"
+              "text": "industrial park / factory zone"
             },
             {
               "id": "D",
@@ -1648,11 +1648,11 @@
           "options": [
             {
               "id": "A",
-              "text": "assembly line"
+              "text": "checkout counter"
             },
             {
               "id": "B",
-              "text": "checkout counter"
+              "text": "assembly line"
             },
             {
               "id": "C",
@@ -1664,7 +1664,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Assembly line (dây chuyền lắp ráp)."
         }

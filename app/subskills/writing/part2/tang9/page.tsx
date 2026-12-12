@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { isUsageExempt } from "@/lib/access";
 import { getSkillMetaP2 } from "@/lib/subskills/writing-part2";
 import WritingP2ComposeClient from "@/components/subskills/writing/WritingP2ComposeClient";
@@ -12,12 +12,11 @@ export const metadata: Metadata = { title: "Tầng 9: Viết thật & nộp ch�
 export default async function WritingP2Tang9Page() {
   const skill = getSkillMetaP2("tang9")!;
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const profile = user
     ? await prisma.profile
-        .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true } })
+        .findUnique({ where: { id: user.id }, select: { studentCode: true, role: true, enrolledCourses: true, premiumUntil: true } })
         .catch(() => null)
     : null;
 

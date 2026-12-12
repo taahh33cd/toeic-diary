@@ -19,11 +19,11 @@
             },
             {
               "id": "B",
-              "text": "Someone is writing information on a board."
+              "text": "The woman is erasing the whiteboard."
             },
             {
               "id": "C",
-              "text": "The woman is erasing the whiteboard."
+              "text": "Someone is writing information on a board."
             },
             {
               "id": "D",
@@ -31,7 +31,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "Ảnh chụp một người đang viết lên bảng. 'writing information on a board' là cách diễn đạt phù hợp."
         },
@@ -59,7 +59,7 @@
             },
             {
               "id": "B",
-              "text": "The man is holding a pen over a document."
+              "text": "The man is pointing at the text with his finger."
             },
             {
               "id": "C",
@@ -67,11 +67,11 @@
             },
             {
               "id": "D",
-              "text": "The man is pointing at the text with his finger."
+              "text": "The man is holding a pen over a document."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Người đàn ông đang cầm bút (holding a pen) phía trên tài liệu."
         },
@@ -97,11 +97,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He is taking off his hard hat."
+              "text": "He is wearing a hard hat for safety."
             },
             {
               "id": "B",
-              "text": "He is wearing a hard hat for safety."
+              "text": "He is taking off his hard hat."
             },
             {
               "id": "C",
@@ -113,7 +113,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'Hard hat' là một cách gọi khác phổ biến của 'safety helmet' (mũ bảo hộ)."
         },
@@ -141,11 +141,11 @@
             },
             {
               "id": "B",
-              "text": "The student is opening a backpack."
+              "text": "Someone is carrying a bag on their back."
             },
             {
               "id": "C",
-              "text": "Someone is carrying a bag on their back."
+              "text": "The student is opening a backpack."
             },
             {
               "id": "D",
@@ -153,7 +153,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "Đeo balo có thể miêu tả là 'carrying a bag on their back'."
         },
@@ -222,7 +222,7 @@
             },
             {
               "id": "B",
-              "text": "They are seated at a table."
+              "text": "They are moving the chairs."
             },
             {
               "id": "C",
@@ -230,11 +230,11 @@
             },
             {
               "id": "D",
-              "text": "They are moving the chairs."
+              "text": "They are seated at a table."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'Seated at a table' dùng dạng bị động/tính từ để chỉ trạng thái đang ngồi."
         },
@@ -340,7 +340,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A system alert is visible on the screen."
+              "text": "The computer is turned off."
             },
             {
               "id": "B",
@@ -348,7 +348,7 @@
             },
             {
               "id": "C",
-              "text": "The computer is turned off."
+              "text": "A system alert is visible on the screen."
             },
             {
               "id": "D",
@@ -356,7 +356,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Hình ảnh mang tên 'error' thường liên quan đến cảnh báo hệ thống (system alert)."
         },
@@ -390,15 +390,15 @@
             },
             {
               "id": "C",
-              "text": "He is looking at his reflection."
+              "text": "He is trying on new clothes."
             },
             {
               "id": "D",
-              "text": "He is trying on new clothes."
+              "text": "He is looking at his reflection."
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "'Looking at his reflection' (nhìn hình bóng của mình) đồng nghĩa với soi gương."
         },
@@ -422,7 +422,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The vehicle is being repaired."
+              "text": "A cart is being pushed forward."
             },
             {
               "id": "B",
@@ -430,7 +430,7 @@
             },
             {
               "id": "C",
-              "text": "A cart is being pushed forward."
+              "text": "The vehicle is being repaired."
             },
             {
               "id": "D",
@@ -438,7 +438,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "A"
           ],
           "explanation": "'A cart is being pushed' dùng dạng bị động mô tả chiếc xe đẩy đang được đẩy đi."
         },
@@ -537,7 +537,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Holding a bag, the man in the suit is standing."
+              "text": "A suit is wearing the man holding a bag."
             },
             {
               "id": "B",
@@ -545,7 +545,7 @@
             },
             {
               "id": "C",
-              "text": "A suit is wearing the man holding a bag."
+              "text": "Holding a bag, the man in the suit is standing."
             },
             {
               "id": "D",
@@ -553,7 +553,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Sử dụng phân từ 'Holding a bag' đứng đầu câu để rút gọn là cấu trúc nâng cao."
         },
@@ -581,7 +581,7 @@
             },
             {
               "id": "B",
-              "text": "The individual in professional attire is present."
+              "text": "The guy at the suit is talking."
             },
             {
               "id": "C",
@@ -589,11 +589,11 @@
             },
             {
               "id": "D",
-              "text": "The guy at the suit is talking."
+              "text": "The individual in professional attire is present."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'In professional attire' tương đương với 'in a business suit'."
         },
@@ -617,11 +617,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He is taking off his outerwear."
+              "text": "He is slipping into his jacket."
             },
             {
               "id": "B",
-              "text": "He is slipping into his jacket."
+              "text": "He is taking off his outerwear."
             },
             {
               "id": "C",
@@ -633,7 +633,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'Slipping into' (xỏ vào, mặc vào) đồng nghĩa với 'putting on'."
         },
@@ -700,7 +700,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The woman is seated adjacent to the glass."
+              "text": "The woman is looking under the window."
             },
             {
               "id": "B",
@@ -708,7 +708,7 @@
             },
             {
               "id": "C",
-              "text": "The woman is looking under the window."
+              "text": "The woman is seated adjacent to the glass."
             },
             {
               "id": "D",
@@ -716,7 +716,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'Adjacent to' đồng nghĩa với 'next to' hoặc 'beside'."
         },
@@ -745,7 +745,7 @@
             },
             {
               "id": "B",
-              "text": "They are clothed in professional business wear."
+              "text": "They are wearing matching hats."
             },
             {
               "id": "C",
@@ -753,11 +753,11 @@
             },
             {
               "id": "D",
-              "text": "They are wearing matching hats."
+              "text": "They are clothed in professional business wear."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'Clothed in professional business wear' đồng nghĩa với 'dressed in dark suits'."
         },
@@ -783,7 +783,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Only one man has a necktie."
+              "text": "Both individuals are sporting ties."
             },
             {
               "id": "B",
@@ -791,7 +791,7 @@
             },
             {
               "id": "C",
-              "text": "Both individuals are sporting ties."
+              "text": "Only one man has a necktie."
             },
             {
               "id": "D",
@@ -799,7 +799,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "A"
           ],
           "explanation": "'Sporting' là cách nói khác của 'wearing'. 'Both individuals are sporting ties'."
         },
@@ -825,11 +825,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The paper is gripped tightly in his right hand."
+              "text": "He dropped the document from his hand."
             },
             {
               "id": "B",
-              "text": "He dropped the document from his hand."
+              "text": "The paper is gripped tightly in his right hand."
             },
             {
               "id": "C",
@@ -841,7 +841,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Gripped tightly' (được cầm chặt) là một cách diễn đạt hay."
         },
@@ -869,11 +869,11 @@
             },
             {
               "id": "B",
-              "text": "She has turned her attention away from the monitor."
+              "text": "She is staring directly into the camera."
             },
             {
               "id": "C",
-              "text": "She is staring directly into the camera."
+              "text": "She has turned her attention away from the monitor."
             },
             {
               "id": "D",
@@ -881,7 +881,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "'Turned her attention away' là một cách nói trang trọng của 'looking away'."
         },
@@ -913,15 +913,15 @@
             },
             {
               "id": "C",
-              "text": "The individual is stooping to retrieve an item."
+              "text": "The person is sitting on the floor."
             },
             {
               "id": "D",
-              "text": "The person is sitting on the floor."
+              "text": "The individual is stooping to retrieve an item."
             }
           ],
           "correct_answers": [
-            "C"
+            "D"
           ],
           "explanation": "'Stooping to retrieve' (cúi người để nhặt lấy) đồng nghĩa với 'bending over to pick up'."
         },
@@ -946,11 +946,11 @@
           "options": [
             {
               "id": "A",
-              "text": "She is resting her feet on a stool."
+              "text": "One leg is resting over the other."
             },
             {
               "id": "B",
-              "text": "One leg is resting over the other."
+              "text": "She is resting her feet on a stool."
             },
             {
               "id": "C",
@@ -962,7 +962,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'One leg resting over the other' là cách diễn giải của tư thế vắt chéo chân."
         },
@@ -1067,7 +1067,7 @@
             },
             {
               "id": "B",
-              "text": "They are engaged in a dialogue."
+              "text": "They are listening to a lecture."
             },
             {
               "id": "C",
@@ -1075,11 +1075,11 @@
             },
             {
               "id": "D",
-              "text": "They are listening to a lecture."
+              "text": "They are engaged in a dialogue."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'Engaged in a dialogue' có sắc thái lịch sự, ngang với 'conversing'."
         },
@@ -1232,7 +1232,7 @@
             },
             {
               "id": "B",
-              "text": "A multitude of people have assembled together."
+              "text": "The room is completely deserted."
             },
             {
               "id": "C",
@@ -1240,11 +1240,11 @@
             },
             {
               "id": "D",
-              "text": "The room is completely deserted."
+              "text": "A multitude of people have assembled together."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'Have assembled together' là cụm từ cao cấp thay cho 'gathered'."
         },
@@ -1268,11 +1268,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He is sporting very casual garments."
+              "text": "The gentleman is outfitted in elegant apparel."
             },
             {
               "id": "B",
-              "text": "The gentleman is outfitted in elegant apparel."
+              "text": "He is sporting very casual garments."
             },
             {
               "id": "C",
@@ -1284,7 +1284,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'Outfitted in elegant apparel' mang sắc thái cực kỳ trang trọng (formal attire)."
         },
@@ -1309,11 +1309,11 @@
           "options": [
             {
               "id": "A",
-              "text": "A medical professional is wearing a white garment."
+              "text": "A chef is wearing an apron."
             },
             {
               "id": "B",
-              "text": "A chef is wearing an apron."
+              "text": "A medical professional is wearing a white garment."
             },
             {
               "id": "C",
@@ -1325,7 +1325,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'A white garment' có thể được dùng để chỉ áo blouse trắng trong ngữ cảnh y tế/nghiên cứu."
         },
@@ -1349,7 +1349,7 @@
           "options": [
             {
               "id": "A",
-              "text": "An item is being transferred between the two individuals."
+              "text": "One person is hiding a document from the other individual."
             },
             {
               "id": "B",
@@ -1357,7 +1357,7 @@
             },
             {
               "id": "C",
-              "text": "One person is hiding a document."
+              "text": "An item is being transferred between the two individuals."
             },
             {
               "id": "D",
@@ -1365,7 +1365,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'Being transferred' miêu tả hành động trao tay (handing)."
         },
@@ -1393,7 +1393,7 @@
             },
             {
               "id": "B",
-              "text": "The spectators are giving a round of applause."
+              "text": "They are waving small flags in the air to cheer."
             },
             {
               "id": "C",
@@ -1401,11 +1401,11 @@
             },
             {
               "id": "D",
-              "text": "They are waving flags in the air."
+              "text": "The spectators are giving a round of applause."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'Giving a round of applause' là cụm danh từ tương đương với 'applauding'."
         },
@@ -1430,11 +1430,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The table is being sprayed with water."
+              "text": "A cloth is being used to wipe down the surface."
             },
             {
               "id": "B",
-              "text": "A cloth is being used to wipe down the surface."
+              "text": "The table is being sprayed with water."
             },
             {
               "id": "C",
@@ -1446,7 +1446,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'Used to wipe down' (được dùng để lau chùi)."
         },
@@ -1513,7 +1513,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A person's arm is extended to grasp something."
+              "text": "Someone is pointing a finger at a sign."
             },
             {
               "id": "B",
@@ -1521,7 +1521,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is pointing a finger at a sign."
+              "text": "A person's arm is extended to grasp something."
             },
             {
               "id": "D",
@@ -1529,7 +1529,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'Arm is extended to grasp' (Cánh tay vươn ra để nắm lấy) = reaching for."
         },
@@ -1559,7 +1559,7 @@
             },
             {
               "id": "B",
-              "text": "The two parties are deeply absorbed in conversation."
+              "text": "One person is talking on a mobile device."
             },
             {
               "id": "C",
@@ -1567,11 +1567,11 @@
             },
             {
               "id": "D",
-              "text": "One person is talking on a mobile device."
+              "text": "The two parties are deeply absorbed in conversation."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'Deeply absorbed in conversation' là cách diễn đạt cực hay cho 'engaged in a conversation'."
         }

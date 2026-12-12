@@ -33,6 +33,8 @@ export type EvidenceSpec =
       exerciseIndex?: number;
       minScore: number;
       minExercises: number;
+      /** Chỉ tính bản ghi hoàn thành (item_idx null) — khu nào lưu cả lượt dở/từng câu thì bật. */
+      finalOnly?: boolean;
     }
   /** ipa_attempts (khu IPA có bảng riêng, không dùng subskill_attempts) */
   | {
@@ -135,6 +137,11 @@ export type CatalogItem = {
    * chiếu bằng chứng tính từ ngày giao, nên mỗi lần giao đòi một bài MỚI.
    */
   repeatable?: boolean;
+  /**
+   * "YYYY-MM-DD" — ngày khu này vào catalog. Lộ trình lập TRƯỚC ngày đó không
+   * nhận mục này khi xếp lại tuần (chủ dự án chốt: khu mới chỉ cho lộ trình mới).
+   */
+  addedOn?: string;
 
   evidence: EvidenceSpec;
 };

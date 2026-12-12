@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     const profile = await prisma.profile
       .findUnique({
         where: { id: user.id },
-        select: { role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true },
+        select: { role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true },
       })
       .catch(() => null);
     if (!isUsageExempt(profile)) {

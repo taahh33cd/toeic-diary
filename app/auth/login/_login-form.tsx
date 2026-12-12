@@ -311,7 +311,7 @@ export function LoginForm() {
 
           <p style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.84rem", color: SEPIA }}>
             Chưa có tài khoản?{" "}
-            <Link href="/auth/register" style={{ color: TERRA, fontWeight: 700, textDecoration: "none" }}>
+            <Link href={nextParam ? `/auth/register?next=${encodeURIComponent(nextParam)}` : "/auth/register"} style={{ color: TERRA, fontWeight: 700, textDecoration: "none" }}>
               Đăng ký ngay
             </Link>
           </p>

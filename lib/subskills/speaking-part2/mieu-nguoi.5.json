@@ -14,7 +14,7 @@
           "options": [
             {
               "id": "A",
-              "text": "They are moving a cart by pushing it."
+              "text": "They are washing a car."
             },
             {
               "id": "B",
@@ -26,11 +26,11 @@
             },
             {
               "id": "D",
-              "text": "They are washing a car."
+              "text": "They are moving a cart by pushing it."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Moving a cart by pushing it (di chuyển xe đẩy bằng cách đẩy).",
           "id": "p2_s3_t5_e01"
@@ -53,11 +53,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The instructor is erasing the board."
+              "text": "A woman is adding text to a whiteboard."
             },
             {
               "id": "B",
-              "text": "A woman is adding text to a whiteboard."
+              "text": "The instructor is erasing the board."
             },
             {
               "id": "C",
@@ -69,7 +69,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'Adding text to a whiteboard' là một cách nói khác của 'writing on a board'.",
           "id": "p2_s3_t5_e03"
@@ -133,7 +133,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The computer shows a warning message."
+              "text": "The screen is turned off."
             },
             {
               "id": "B",
@@ -141,7 +141,7 @@
             },
             {
               "id": "C",
-              "text": "The screen is turned off."
+              "text": "The computer shows a warning message."
             },
             {
               "id": "D",
@@ -149,7 +149,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Warning message (thông báo cảnh báo/lỗi).",
           "id": "p2_s3_t5_e07"
@@ -173,7 +173,7 @@
           "options": [
             {
               "id": "A",
-              "text": "He is clothed in a reflective vest."
+              "text": "He is removing his vest."
             },
             {
               "id": "B",
@@ -185,11 +185,11 @@
             },
             {
               "id": "D",
-              "text": "He is removing his vest."
+              "text": "He is clothed in a reflective vest."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Reflective vest (áo phản quang).",
           "id": "p2_s3_t5_e09"
@@ -242,11 +242,11 @@
           "options": [
             {
               "id": "A",
-              "text": "A knapsack is being carried on the student's back."
+              "text": "A backpack is being unzipped."
             },
             {
               "id": "B",
-              "text": "A backpack is being unzipped."
+              "text": "A knapsack is being carried on the student's back."
             },
             {
               "id": "C",
@@ -258,7 +258,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Knapsack' là từ đồng nghĩa của backpack.",
           "id": "p2_s3_t5_e12"
@@ -286,11 +286,11 @@
             },
             {
               "id": "B",
-              "text": "The chairs are occupied by several people."
+              "text": "The chairs are completely empty."
             },
             {
               "id": "C",
-              "text": "The chairs are completely empty."
+              "text": "The chairs are occupied by several people."
             },
             {
               "id": "D",
@@ -298,7 +298,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "The chairs are occupied (những chiếc ghế đang được ngồi/chiếm chỗ).",
           "id": "p2_s3_t5_e14"
@@ -365,7 +365,7 @@
             },
             {
               "id": "B",
-              "text": "He has a tie neatly knotted at his neck."
+              "text": "He is buying a striped tie."
             },
             {
               "id": "C",
@@ -373,11 +373,11 @@
             },
             {
               "id": "D",
-              "text": "He is buying a striped tie."
+              "text": "He has a tie neatly knotted at his neck."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Neatly knotted at his neck (được thắt gọn gàng ở cổ).",
           "id": "p2_s3_t5_e19"
@@ -402,11 +402,11 @@
           "options": [
             {
               "id": "A",
-              "text": "She is spilling her drink on the table."
+              "text": "She is hydrating herself with a drink."
             },
             {
               "id": "B",
-              "text": "She is hydrating herself with a drink."
+              "text": "She is spilling her drink on the table."
             },
             {
               "id": "C",
@@ -418,7 +418,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Hydrating herself (đang cấp nước cho bản thân/đang uống).",
           "id": "p2_s3_t5_e21"
@@ -430,11 +430,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The man is poised to write with a pen."
+              "text": "He is putting the pen in his pocket."
             },
             {
               "id": "B",
-              "text": "He is putting the pen in his pocket."
+              "text": "The man is poised to write with a pen."
             },
             {
               "id": "C",
@@ -446,7 +446,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Poised to write' (trong tư thế sẵn sàng viết).",
           "id": "p2_s3_t5_e22"
@@ -458,7 +458,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The construction worker has a hard hat on his head."
+              "text": "He is painting his helmet."
             },
             {
               "id": "B",
@@ -466,7 +466,7 @@
             },
             {
               "id": "C",
-              "text": "He is painting his helmet."
+              "text": "The construction worker has a hard hat on his head."
             },
             {
               "id": "D",
@@ -474,7 +474,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'Has a hard hat on his head' tương đương với wearing a safety helmet.",
           "id": "p2_s3_t5_e23"
@@ -501,7 +501,7 @@
             },
             {
               "id": "B",
-              "text": "He is checking his appearance in a mirror."
+              "text": "He is packing a mirror."
             },
             {
               "id": "C",
@@ -509,11 +509,11 @@
             },
             {
               "id": "D",
-              "text": "He is packing a mirror."
+              "text": "He is checking his appearance in a mirror."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Checking his appearance (kiểm tra diện mạo/vẻ ngoài).",
           "id": "p2_s3_t5_e25"
@@ -571,11 +571,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The woman clad in red is conversing."
+              "text": "A red dress is walking."
             },
             {
               "id": "B",
-              "text": "A red dress is walking."
+              "text": "The woman clad in red is conversing."
             },
             {
               "id": "C",
@@ -587,7 +587,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Clad in red' là cách dùng từ vựng rất cao để miêu tả trang phục màu đỏ.",
           "id": "p2_s3_t5_m03"
@@ -678,7 +678,7 @@
           "options": [
             {
               "id": "A",
-              "text": "They are preparing to cross the roadway."
+              "text": "They are sitting in a parked car."
             },
             {
               "id": "B",
@@ -686,7 +686,7 @@
             },
             {
               "id": "C",
-              "text": "They are sitting in a parked car."
+              "text": "They are preparing to cross the roadway."
             },
             {
               "id": "D",
@@ -694,7 +694,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Preparing to cross the roadway (chuẩn bị băng qua đường).",
           "id": "p2_s3_t5_m09"
@@ -717,7 +717,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The freelancer is typing on his laptop."
+              "text": "He is watching a movie at the cinema."
             },
             {
               "id": "B",
@@ -729,11 +729,11 @@
             },
             {
               "id": "D",
-              "text": "He is watching a movie at the cinema."
+              "text": "The freelancer is typing on his laptop."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Freelancer is typing (người làm tự do đang gõ máy).",
           "id": "p2_s3_t5_m11"
@@ -773,11 +773,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The shirt is completely fastened."
+              "text": "The shirt is torn at the seam."
             },
             {
               "id": "B",
-              "text": "The shirt is torn at the seam."
+              "text": "The shirt is completely fastened."
             },
             {
               "id": "C",
@@ -789,7 +789,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Completely fastened (được cài chặt hoàn toàn) = buttoned up.",
           "id": "p2_s3_t5_m13"
@@ -801,15 +801,15 @@
           "options": [
             {
               "id": "A",
-              "text": "His body is supported by the wall behind him."
+              "text": "He is jumping over a fence."
             },
             {
               "id": "B",
-              "text": "He is carrying the wall."
+              "text": "He is carrying the wall on his back with both hands."
             },
             {
               "id": "C",
-              "text": "He is jumping over a fence."
+              "text": "His body is supported by the wall behind him."
             },
             {
               "id": "D",
@@ -817,7 +817,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Supported by the wall (Được chống đỡ bởi bức tường) = leaning.",
           "id": "p2_s3_t5_m14"
@@ -899,7 +899,7 @@
             },
             {
               "id": "B",
-              "text": "While some are seated, one individual is standing."
+              "text": "While some are jumping, one is walking."
             },
             {
               "id": "C",
@@ -907,11 +907,11 @@
             },
             {
               "id": "D",
-              "text": "While some are jumping, one is walking."
+              "text": "While some are seated, one individual is standing."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Sử dụng 'while' để thể hiện sự tương phản giữa seated và standing.",
           "id": "p2_s3_t5_m19"
@@ -949,11 +949,11 @@
           "options": [
             {
               "id": "A",
-              "text": "They are listening to music together."
+              "text": "They are engaged in a verbal exchange."
             },
             {
               "id": "B",
-              "text": "They are engaged in a verbal exchange."
+              "text": "They are listening to music together."
             },
             {
               "id": "C",
@@ -965,7 +965,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Verbal exchange (Sự trao đổi bằng lời nói).",
           "id": "p2_s3_t5_m22"
@@ -977,11 +977,11 @@
           "options": [
             {
               "id": "A",
-              "text": "His arms are crossed firmly in front of him."
+              "text": "He is stretching his arms behind his back."
             },
             {
               "id": "B",
-              "text": "He is stretching his arms behind his back."
+              "text": "His arms are crossed firmly in front of him."
             },
             {
               "id": "C",
@@ -993,7 +993,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Crossed firmly (Được vắt chéo/khoanh lại chắc chắn).",
           "id": "p2_s3_t5_m23"
@@ -1047,7 +1047,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The man is garbed in exquisite formal wear."
+              "text": "The man is dressed for swimming."
             },
             {
               "id": "B",
@@ -1055,7 +1055,7 @@
             },
             {
               "id": "C",
-              "text": "The man is dressed for swimming."
+              "text": "The man is garbed in exquisite formal wear."
             },
             {
               "id": "D",
@@ -1063,7 +1063,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Garbed in exquisite formal wear (Khoác lên mình bộ trang phục trang trọng tinh tế).",
           "id": "p2_s3_t5_h02"
@@ -1098,7 +1098,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Paperwork is being passed from one to another."
+              "text": "The papers have blown away."
             },
             {
               "id": "B",
@@ -1110,11 +1110,11 @@
             },
             {
               "id": "D",
-              "text": "The papers have blown away."
+              "text": "Paperwork is being passed from one to another."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Being passed from one to another (Được chuyền từ người này sang người kia).",
           "id": "p2_s3_t5_h05"
@@ -1205,11 +1205,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The surface is being wiped clean with a cloth."
+              "text": "The table is being scratched."
             },
             {
               "id": "B",
-              "text": "The table is being scratched."
+              "text": "The surface is being wiped clean with a cloth."
             },
             {
               "id": "C",
@@ -1221,7 +1221,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Wiped clean with a cloth (được lau sạch bằng vải).",
           "id": "p2_s3_t5_h11"
@@ -1269,7 +1269,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The customer is leaning forward over the counter."
+              "text": "The customer is walking away from the desk."
             },
             {
               "id": "B",
@@ -1277,7 +1277,7 @@
             },
             {
               "id": "C",
-              "text": "The customer is walking away from the desk."
+              "text": "The customer is leaning forward over the counter."
             },
             {
               "id": "D",
@@ -1285,7 +1285,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Leaning forward over the counter (nhoài người về phía trước qua quầy).",
           "id": "p2_s3_t5_h15"
@@ -1297,7 +1297,7 @@
           "options": [
             {
               "id": "A",
-              "text": "They are deeply engrossed in a conversation."
+              "text": "They are whispering secrets."
             },
             {
               "id": "B",
@@ -1309,11 +1309,11 @@
             },
             {
               "id": "D",
-              "text": "They are whispering secrets."
+              "text": "They are deeply engrossed in a conversation."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Engrossed in a conversation (mải mê trò chuyện).",
           "id": "p2_s3_t5_h16"
@@ -1329,7 +1329,7 @@
             },
             {
               "id": "B",
-              "text": "They are hiking up a mountain."
+              "text": "They are hiking up a mountain on a weekend trip."
             },
             {
               "id": "C",
@@ -1353,11 +1353,11 @@
           "options": [
             {
               "id": "A",
-              "text": "An arm is extending towards an item."
+              "text": "An arm is being pulled back."
             },
             {
               "id": "B",
-              "text": "An arm is being pulled back."
+              "text": "An arm is extending towards an item."
             },
             {
               "id": "C",
@@ -1369,7 +1369,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Extending towards an item (đang vươn về phía một món đồ).",
           "id": "p2_s3_t5_h18"
@@ -1393,7 +1393,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The audience is clapping enthusiastically."
+              "text": "The audience has left the theater."
             },
             {
               "id": "B",
@@ -1401,7 +1401,7 @@
             },
             {
               "id": "C",
-              "text": "The audience has left the theater."
+              "text": "The audience is clapping enthusiastically."
             },
             {
               "id": "D",
@@ -1409,7 +1409,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Clapping enthusiastically (Vỗ tay một cách nhiệt liệt).",
           "id": "p2_s3_t5_h20"
@@ -1449,7 +1449,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The professional is donning a clinical white coat."
+              "text": "The professional is delivering mail."
             },
             {
               "id": "B",
@@ -1461,11 +1461,11 @@
             },
             {
               "id": "D",
-              "text": "The professional is delivering mail."
+              "text": "The professional is donning a clinical white coat."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Donning a clinical white coat (Đang khoác một chiếc áo blouse trắng).",
           "id": "p2_s3_t5_h22"

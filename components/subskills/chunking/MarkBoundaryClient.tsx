@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { FS } from "@/lib/ui/scale";
+import { fetchTtsBase64 } from "@/lib/tts";
 import { gradeMarkBoundary, type MarkBoundaryItem } from "@/lib/subskills/chunking/drills";
 import { attemptPart } from "@/lib/subskills/chunking";
 import { btn, card, GREEN, Progress, RED, ResultPanel, saveAttempt } from "./shell";
@@ -17,13 +18,8 @@ function useChunkReader() {
       for (const text of chunks) {
         let src = cacheRef.current.get(text);
         if (!src) {
-          const res = await fetch("/api/tts", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text }),
-          });
-          if (res.ok) {
-            const { audioContent } = await res.json();
+          const audioContent = await fetchTtsBase64(text);
+          if (audioContent) {
             src = `data:audio/mp3;base64,${audioContent}`;
             cacheRef.current.set(text, src);
           }

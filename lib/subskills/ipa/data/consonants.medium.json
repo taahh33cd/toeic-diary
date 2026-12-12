@@ -8,22 +8,22 @@
       "title": "Minimal pairs: /θ/ vs /s/",
       "instruction": "Nghe từ được phát, chọn đúng từ bạn nghe.",
       "items": [
-        { "kind": "audiochoice", "audio": "think", "options": ["think", "sink"], "correct": 0, "explanation": "/θ/ — think. sink có /s/." },
-        { "kind": "audiochoice", "audio": "sick", "options": ["thick", "sick"], "correct": 1, "explanation": "/s/ — sick. thick có /θ/." },
-        { "kind": "audiochoice", "audio": "mouth", "options": ["mouth", "mouse"], "correct": 0, "explanation": "/θ/ cuối — mouth. mouse có /s/." },
-        { "kind": "audiochoice", "audio": "sing", "options": ["thing", "sing"], "correct": 1, "explanation": "/s/ — sing. thing có /θ/." },
-        { "kind": "audiochoice", "audio": "path", "options": ["path", "pass"], "correct": 0, "explanation": "/θ/ cuối — path. pass có /s/." }
+        { "kind": "audiochoice", "audio": "think", "options": ["sink", "think"], "correct": 1, "explanation": "/θ/ — think. sink có /s/." },
+        { "kind": "audiochoice", "audio": "sick", "options": ["sick", "thick"], "correct": 0, "explanation": "/s/ — sick. thick có /θ/." },
+        { "kind": "audiochoice", "audio": "mouth", "options": ["mouse", "mouth"], "correct": 1, "explanation": "/θ/ cuối — mouth. mouse có /s/." },
+        { "kind": "audiochoice", "audio": "sing", "options": ["sing", "thing"], "correct": 0, "explanation": "/s/ — sing. thing có /θ/." },
+        { "kind": "audiochoice", "audio": "path", "options": ["pass", "path"], "correct": 1, "explanation": "/θ/ cuối — path. pass có /s/." }
       ]
     },
     {
       "title": "Minimal pairs: /ʃ/ vs /tʃ/",
       "instruction": "Nghe từ được phát, chọn đúng từ bạn nghe.",
       "items": [
-        { "kind": "audiochoice", "audio": "chip", "options": ["ship", "chip"], "correct": 1, "explanation": "/tʃ/ — chip. ship có /ʃ/." },
-        { "kind": "audiochoice", "audio": "share", "options": ["share", "chair"], "correct": 0, "explanation": "/ʃ/ — share. chair có /tʃ/." },
-        { "kind": "audiochoice", "audio": "watch", "options": ["wash", "watch"], "correct": 1, "explanation": "/tʃ/ cuối — watch. wash có /ʃ/." },
-        { "kind": "audiochoice", "audio": "cash", "options": ["cash", "catch"], "correct": 0, "explanation": "/ʃ/ cuối — cash. catch có /tʃ/." },
-        { "kind": "audiochoice", "audio": "cheap", "options": ["sheep", "cheap"], "correct": 1, "explanation": "/tʃ/ — cheap. sheep có /ʃ/." }
+        { "kind": "audiochoice", "audio": "chip", "options": ["chip", "ship"], "correct": 0, "explanation": "/tʃ/ — chip. ship có /ʃ/." },
+        { "kind": "audiochoice", "audio": "share", "options": ["chair", "share"], "correct": 1, "explanation": "/ʃ/ — share. chair có /tʃ/." },
+        { "kind": "audiochoice", "audio": "watch", "options": ["watch", "wash"], "correct": 0, "explanation": "/tʃ/ cuối — watch. wash có /ʃ/." },
+        { "kind": "audiochoice", "audio": "cash", "options": ["catch", "cash"], "correct": 1, "explanation": "/ʃ/ cuối — cash. catch có /tʃ/." },
+        { "kind": "audiochoice", "audio": "cheap", "options": ["cheap", "sheep"], "correct": 0, "explanation": "/tʃ/ — cheap. sheep có /ʃ/." }
       ]
     },
     {
@@ -33,7 +33,7 @@
         { "kind": "audiochoice", "audio": "free", "options": ["three", "free"], "correct": 1, "explanation": "/f/ — free. three có /θ/." },
         { "kind": "audiochoice", "audio": "thin", "options": ["thin", "fin"], "correct": 0, "explanation": "/θ/ — thin. fin có /f/." },
         { "kind": "audiochoice", "audio": "fought", "options": ["thought", "fought"], "correct": 1, "explanation": "/f/ — fought. thought có /θ/." },
-        { "kind": "audiochoice", "audio": "thirst", "options": ["first", "thirst"], "correct": 1, "explanation": "/θ/ — thirst. first có /f/." },
+        { "kind": "audiochoice", "audio": "thirst", "options": ["thirst", "first"], "correct": 0, "explanation": "/θ/ — thirst. first có /f/." },
         { "kind": "audiochoice", "audio": "death", "options": ["deaf", "death"], "correct": 1, "explanation": "/θ/ cuối — death. deaf có /f/." }
       ]
     },
@@ -63,11 +63,11 @@
       "title": "Minimal pairs: /l/ vs /r/",
       "instruction": "Nghe từ được phát, chọn đúng từ bạn nghe.",
       "items": [
-        { "kind": "audiochoice", "audio": "right", "options": ["light", "right"], "correct": 1, "explanation": "/r/ — right. light có /l/." },
-        { "kind": "audiochoice", "audio": "lead", "options": ["lead", "read"], "correct": 0, "explanation": "/l/ — lead. read có /r/." },
-        { "kind": "audiochoice", "audio": "grass", "options": ["glass", "grass"], "correct": 1, "explanation": "/r/ — grass. glass có /l/." },
-        { "kind": "audiochoice", "audio": "lock", "options": ["lock", "rock"], "correct": 0, "explanation": "/l/ — lock. rock có /r/." },
-        { "kind": "audiochoice", "audio": "correct", "options": ["collect", "correct"], "correct": 1, "explanation": "/r/ — correct. collect có /l/." }
+        { "kind": "audiochoice", "audio": "right", "options": ["right", "light"], "correct": 0, "explanation": "/r/ — right. light có /l/." },
+        { "kind": "audiochoice", "audio": "lead", "options": ["read", "lead"], "correct": 1, "explanation": "/l/ — lead. read có /r/." },
+        { "kind": "audiochoice", "audio": "grass", "options": ["grass", "glass"], "correct": 0, "explanation": "/r/ — grass. glass có /l/." },
+        { "kind": "audiochoice", "audio": "lock", "options": ["rock", "lock"], "correct": 1, "explanation": "/l/ — lock. rock có /r/." },
+        { "kind": "audiochoice", "audio": "correct", "options": ["correct", "collect"], "correct": 0, "explanation": "/r/ — correct. collect có /l/." }
       ]
     },
     {

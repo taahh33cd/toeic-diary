@@ -2,98 +2,1085 @@
   "course": "TOEIC Speaking Part 1",
   "skill": {
     "id": "skill_2",
-    "name": "Kỹ năng Ngắt nghỉ (Chunking & Pausing) - Test 2",
-    "description": "75 bài tập tập trung vào kỹ năng ngắt nghỉ cụm ý nghĩa (Chunking), chia làm 3 mức độ (mỗi mức 25 câu), trộn lẫn Trắc nghiệm 4 lựa chọn và Tự luận chèn dấu gạch chéo (/). (Test 2)"
+    "name": "Kỹ năng Ngắt nghỉ (Chunking & Pausing)",
+    "description": "74 câu luyện ngắt nghỉ theo cụm ý nghĩa (Chunking), chia 3 mức độ: đánh dấu mọi chỗ nên ngắt hơi trong câu."
   },
   "levels": [
     {
       "level": "Easy",
       "exercises": [
-        { "id": "s2_t2_e1", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "Please bring your laptop to the meeting.", "options": [ {"id": "A", "text": "Please bring / your laptop to the meeting."}, {"id": "B", "text": "Please bring your laptop / to the meeting."}, {"id": "C", "text": "Please / bring your laptop to the meeting."}, {"id": "D", "text": "Please bring your laptop to / the meeting."} ], "correct_answers": ["B"], "explanation": "Ngắt trước cụm giới từ chỉ địa điểm (to the meeting)." },
-        { "id": "s2_t2_e2", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "If you are tired, you should rest.", "options": [ {"id": "A", "text": "If you / are tired you should rest."}, {"id": "B", "text": "If you are tired / you should rest."}, {"id": "C", "text": "If you are / tired you should rest."}, {"id": "D", "text": "If / you are tired you should rest."} ], "correct_answers": ["B"], "explanation": "Ngắt giữa mệnh đề điều kiện (If) và mệnh đề chính." },
-        { "id": "s2_t2_e3", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "We will start in five minutes.", "options": [ {"id": "A", "text": "We will / start in five minutes."}, {"id": "B", "text": "We will start in / five minutes."}, {"id": "C", "text": "We will start / in five minutes."}, {"id": "D", "text": "We / will start in five minutes."} ], "correct_answers": ["C"], "explanation": "Ngắt trước cụm giới từ chỉ thời gian (in five minutes)." },
-        { "id": "s2_t2_e4", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "She bought a book and a pen.", "options": [ {"id": "A", "text": "She bought / a book and a pen."}, {"id": "B", "text": "She bought a book / and a pen."}, {"id": "C", "text": "She / bought a book and a pen."}, {"id": "D", "text": "She bought a book and / a pen."} ], "correct_answers": ["B"], "explanation": "Ngắt trước liên từ 'and' kết nối hai tân ngữ." },
-        { "id": "s2_t2_e5", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "The dog is sleeping on the sofa.", "options": [ {"id": "A", "text": "The dog / is sleeping on the sofa."}, {"id": "B", "text": "The dog is sleeping / on the sofa."}, {"id": "C", "text": "The dog is sleeping on / the sofa."}, {"id": "D", "text": "The / dog is sleeping on the sofa."} ], "correct_answers": ["B"], "explanation": "Ngắt trước cụm giới từ chỉ địa điểm (on the sofa)." },
-        { "id": "s2_t2_e6", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "To be successful you must work hard.", "options": [ {"id": "A", "text": "To be successful / you must work hard."}, {"id": "B", "text": "To be / successful you must work hard."}, {"id": "C", "text": "To be successful you / must work hard."}, {"id": "D", "text": "To / be successful you must work hard."} ], "correct_answers": ["A"], "explanation": "Ngắt sau cụm động từ chỉ mục đích (To be successful)." },
-        { "id": "s2_t2_e7", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "Because it is late we should go.", "options": [ {"id": "A", "text": "Because it is / late we should go."}, {"id": "B", "text": "Because it is late we / should go."}, {"id": "C", "text": "Because it is late / we should go."}, {"id": "D", "text": "Because / it is late we should go."} ], "correct_answers": ["C"], "explanation": "Ngắt giữa mệnh đề phụ (Because) và mệnh đề chính." },
-        { "id": "s2_t2_e8", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "The man in the red shirt is my uncle.", "options": [ {"id": "A", "text": "The man / in the red shirt is my uncle."}, {"id": "B", "text": "The man in the red shirt / is my uncle."}, {"id": "C", "text": "The man in the red / shirt is my uncle."}, {"id": "D", "text": "The man in / the red shirt is my uncle."} ], "correct_answers": ["B"], "explanation": "Ngắt giữa Chủ ngữ dài và Vị ngữ." },
-        { "id": "s2_t2_e9", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "He usually drinks coffee in the morning.", "options": [ {"id": "A", "text": "He usually drinks coffee / in the morning."}, {"id": "B", "text": "He usually / drinks coffee in the morning."}, {"id": "C", "text": "He usually drinks / coffee in the morning."}, {"id": "D", "text": "He / usually drinks coffee in the morning."} ], "correct_answers": ["A"], "explanation": "Ngắt trước cụm giới từ chỉ thời gian." },
-        { "id": "s2_t2_e10", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "My phone is out of battery.", "options": [ {"id": "A", "text": "My phone / is out of battery."}, {"id": "B", "text": "My phone is / out of battery."}, {"id": "C", "text": "My / phone is out of battery."}, {"id": "D", "text": "My phone is out / of battery."} ], "correct_answers": ["A"], "explanation": "Ngắt giữa Chủ ngữ và Vị ngữ." },
-        { "id": "s2_t2_e11", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "Due to traffic I arrived late.", "tts_text": "Due to traffic I arrived late.", "options": [], "correct_answers": ["traffic", "Traffic"], "explanation": "Ngắt sau 'traffic' vì kết thúc mệnh đề phụ." },
-        { "id": "s2_t2_e12", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "When it rains we stay indoors.", "tts_text": "When it rains we stay indoors.", "options": [], "correct_answers": ["rains", "Rains"], "explanation": "Ngắt sau 'rains' (hết mệnh đề chỉ thời gian)." },
-        { "id": "s2_t2_e13", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "As a result the company grew.", "tts_text": "As a result the company grew.", "options": [], "correct_answers": ["result", "Result"], "explanation": "Ngắt sau 'result'." },
-        { "id": "s2_t2_e14", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "After work we went to a cafe.", "tts_text": "After work we went to a cafe.", "options": [], "correct_answers": ["work", "Work"], "explanation": "Ngắt sau 'work'." },
-        { "id": "s2_t2_e15", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "To be clear I don't agree.", "tts_text": "To be clear I don't agree.", "options": [], "correct_answers": ["clear", "Clear"], "explanation": "Ngắt sau 'clear'." },
-        { "id": "s2_t2_e16", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "Moreover the cost is low.", "tts_text": "Moreover the cost is low.", "options": [], "correct_answers": ["Moreover", "moreover"], "explanation": "Ngắt sau trạng từ nối 'Moreover'." },
-        { "id": "s2_t2_e17", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "Besides I have no money.", "tts_text": "Besides I have no money.", "options": [], "correct_answers": ["Besides", "besides"], "explanation": "Ngắt sau trạng từ nối 'Besides'." },
-        { "id": "s2_t2_e18", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "First open the box.", "tts_text": "First open the box.", "options": [], "correct_answers": ["First", "first"], "explanation": "Ngắt sau từ chỉ thứ tự 'First'." },
-        { "id": "s2_t2_e19", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "For instance look at this graph.", "tts_text": "For instance look at this graph.", "options": [], "correct_answers": ["instance", "Instance"], "explanation": "Ngắt sau 'instance'." },
-        { "id": "s2_t2_e20", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "In summary the plan works.", "tts_text": "In summary the plan works.", "options": [], "correct_answers": ["summary", "Summary"], "explanation": "Ngắt sau 'summary'." },
-        { "id": "s2_t2_e21", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "Please wait outside the room.", "tts_text": "Please wait outside the room.", "options": [], "correct_answers": ["wait", "Wait"], "explanation": "Ngắt sau động từ 'wait' trước giới từ." },
-        { "id": "s2_t2_e22", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "The cat is under the table.", "tts_text": "The cat is under the table.", "options": [], "correct_answers": ["is", "Is"], "explanation": "Ngắt trước giới từ 'under'." },
-        { "id": "s2_t2_e23", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "He studies at the library.", "tts_text": "He studies at the library.", "options": [], "correct_answers": ["studies", "Studies"], "explanation": "Ngắt trước giới từ 'at'." },
-        { "id": "s2_t2_e24", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "They arrived on Monday.", "tts_text": "They arrived on Monday.", "options": [], "correct_answers": ["arrived", "Arrived"], "explanation": "Ngắt trước giới từ 'on'." },
-        { "id": "s2_t2_e25", "type": "essay_typing", "instruction": "Gõ lại TỪ mà bạn sẽ dừng lại (ngắt hơi) ngay sau từ đó.", "content": "She runs across the street.", "tts_text": "She runs across the street.", "options": [], "correct_answers": ["runs", "Runs"], "explanation": "Ngắt trước giới từ 'across'." }
+        {
+          "id": "ngat-nghi-2-e01",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Please bring your laptop to the meeting.",
+          "content": "Please bring your laptop to the meeting.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước cụm giới từ chỉ địa điểm (to the meeting)."
+        },
+        {
+          "id": "ngat-nghi-2-e02",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "If you are tired, you should rest.",
+          "content": "If you are tired, you should rest.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt giữa mệnh đề điều kiện (If) và mệnh đề chính."
+        },
+        {
+          "id": "ngat-nghi-2-e03",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "We will start in five minutes.",
+          "content": "We will start in five minutes.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước cụm giới từ chỉ thời gian (in five minutes)."
+        },
+        {
+          "id": "ngat-nghi-2-e04",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "She bought a book and a pen.",
+          "content": "She bought a book and a pen.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước liên từ 'and' kết nối hai tân ngữ."
+        },
+        {
+          "id": "ngat-nghi-2-e05",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The dog is sleeping on the sofa.",
+          "content": "The dog is sleeping on the sofa.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước cụm giới từ chỉ địa điểm (on the sofa)."
+        },
+        {
+          "id": "ngat-nghi-2-e06",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "To be successful you must work hard.",
+          "content": "To be successful you must work hard.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau cụm động từ chỉ mục đích (To be successful)."
+        },
+        {
+          "id": "ngat-nghi-2-e07",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Because it is late we should go.",
+          "content": "Because it is late we should go.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt giữa mệnh đề phụ (Because) và mệnh đề chính."
+        },
+        {
+          "id": "ngat-nghi-2-e08",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The man in the red shirt is my uncle.",
+          "content": "The man in the red shirt is my uncle.",
+          "pauses": {
+            "required": [
+              5
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt giữa Chủ ngữ dài và Vị ngữ."
+        },
+        {
+          "id": "ngat-nghi-2-e09",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "He usually drinks coffee in the morning.",
+          "content": "He usually drinks coffee in the morning.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước cụm giới từ chỉ thời gian."
+        },
+        {
+          "id": "ngat-nghi-2-e10",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "My phone is out of battery.",
+          "content": "My phone is out of battery.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt giữa Chủ ngữ và Vị ngữ."
+        },
+        {
+          "id": "ngat-nghi-2-e11",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Due to traffic I arrived late.",
+          "content": "Due to traffic I arrived late.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau 'traffic' vì kết thúc mệnh đề phụ."
+        },
+        {
+          "id": "ngat-nghi-2-e12",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "When it rains we stay indoors.",
+          "content": "When it rains we stay indoors.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau 'rains' (hết mệnh đề chỉ thời gian)."
+        },
+        {
+          "id": "ngat-nghi-2-e13",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "As a result the company grew.",
+          "content": "As a result the company grew.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau 'result'."
+        },
+        {
+          "id": "ngat-nghi-2-e14",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "After work we went to a cafe.",
+          "content": "After work we went to a cafe.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau 'work'."
+        },
+        {
+          "id": "ngat-nghi-2-e15",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "To be clear I don't agree.",
+          "content": "To be clear I don't agree.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau 'clear'."
+        },
+        {
+          "id": "ngat-nghi-2-e16",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Moreover the cost is low.",
+          "content": "Moreover the cost is low.",
+          "pauses": {
+            "required": [
+              0
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau trạng từ nối 'Moreover'."
+        },
+        {
+          "id": "ngat-nghi-2-e17",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Besides I have no money.",
+          "content": "Besides I have no money.",
+          "pauses": {
+            "required": [
+              0
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau trạng từ nối 'Besides'."
+        },
+        {
+          "id": "ngat-nghi-2-e18",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "First open the box.",
+          "content": "First open the box.",
+          "pauses": {
+            "required": [
+              0
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau từ chỉ thứ tự 'First'."
+        },
+        {
+          "id": "ngat-nghi-2-e19",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "For instance look at this graph.",
+          "content": "For instance look at this graph.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau 'instance'."
+        },
+        {
+          "id": "ngat-nghi-2-e20",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "In summary the plan works.",
+          "content": "In summary the plan works.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau 'summary'."
+        },
+        {
+          "id": "ngat-nghi-2-e21",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Please wait outside the room.",
+          "content": "Please wait outside the room.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau động từ 'wait' trước giới từ."
+        },
+        {
+          "id": "ngat-nghi-2-e22",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The cat is under the table.",
+          "content": "The cat is under the table.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước giới từ 'under'."
+        },
+        {
+          "id": "ngat-nghi-2-e23",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "He studies at the library.",
+          "content": "He studies at the library.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước giới từ 'at'."
+        },
+        {
+          "id": "ngat-nghi-2-e24",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "They arrived on Monday.",
+          "content": "They arrived on Monday.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước giới từ 'on'."
+        },
+        {
+          "id": "ngat-nghi-2-e25",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "She runs across the street.",
+          "content": "She runs across the street.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước giới từ 'across'."
+        }
       ]
     },
     {
       "level": "Medium",
       "exercises": [
-        { "id": "s2_t2_m1", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "The email that I sent you has an attachment.", "options": [ {"id": "A", "text": "The email / that I sent you / has an attachment."}, {"id": "B", "text": "The email that I sent / you has an / attachment."}, {"id": "C", "text": "The email that / I sent you has an / attachment."}, {"id": "D", "text": "The email that I / sent you / has an attachment."} ], "correct_answers": ["A"], "explanation": "Ngắt để tách mệnh đề quan hệ (that I sent you)." },
-        { "id": "s2_t2_m2", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "They provide services to many international clients.", "options": [ {"id": "A", "text": "They provide services to / many international / clients."}, {"id": "B", "text": "They provide services / to many international clients."}, {"id": "C", "text": "They provide / services to many international / clients."}, {"id": "D", "text": "They / provide services to many / international clients."} ], "correct_answers": ["B"], "explanation": "Ngắt trước cụm giới từ 'to many international clients'." },
-        { "id": "s2_t2_m3", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "Everyone who participated will receive a certificate.", "options": [ {"id": "A", "text": "Everyone who participated / will receive a certificate."}, {"id": "B", "text": "Everyone / who participated will receive / a certificate."}, {"id": "C", "text": "Everyone who / participated will receive / a certificate."}, {"id": "D", "text": "Everyone / who participated / will receive a certificate."} ], "correct_answers": ["A", "D"], "explanation": "Ngắt tách riêng mệnh đề quan hệ 'who participated'. Cách D rõ nhất." },
-        { "id": "s2_t2_m4", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "The final exam will take place next week.", "options": [ {"id": "A", "text": "The final exam / will take place / next week."}, {"id": "B", "text": "The final / exam will take place / next week."}, {"id": "C", "text": "The final exam will / take place next / week."}, {"id": "D", "text": "The final exam will take / place next week."} ], "correct_answers": ["A"], "explanation": "Ngắt Chủ ngữ / Vị ngữ / Trạng ngữ." },
-        { "id": "s2_t2_m5", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "I think we should hire a new assistant.", "options": [ {"id": "A", "text": "I think we / should hire a new / assistant."}, {"id": "B", "text": "I think / we should hire a new assistant."}, {"id": "C", "text": "I think we should / hire a new assistant."}, {"id": "D", "text": "I / think we should hire a / new assistant."} ], "correct_answers": ["B"], "explanation": "Ngắt trước mệnh đề phụ (that ẩn)." },
-        { "id": "s2_t2_m6", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "She left early to catch the train.", "options": [ {"id": "A", "text": "She left early to / catch the train."}, {"id": "B", "text": "She left / early to catch / the train."}, {"id": "C", "text": "She left early / to catch the train."}, {"id": "D", "text": "She / left early to catch the / train."} ], "correct_answers": ["C"], "explanation": "Ngắt trước cụm động từ chỉ mục đích (to V)." },
-        { "id": "s2_t2_m7", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "Because it was raining they cancelled the match.", "options": [ {"id": "A", "text": "Because it was / raining they cancelled / the match."}, {"id": "B", "text": "Because it / was raining they cancelled / the match."}, {"id": "C", "text": "Because it was raining they / cancelled the match."}, {"id": "D", "text": "Because it was raining / they cancelled the match."} ], "correct_answers": ["D"], "explanation": "Ngắt giữa hai vế của câu ghép." },
-        { "id": "s2_t2_m8", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "The movie which won an award is playing tonight.", "options": [ {"id": "A", "text": "The movie / which won an award / is playing tonight."}, {"id": "B", "text": "The movie which won / an award is / playing tonight."}, {"id": "C", "text": "The movie which / won an award is playing / tonight."}, {"id": "D", "text": "The / movie which won an award is / playing tonight."} ], "correct_answers": ["A"], "explanation": "Ngắt mệnh đề quan hệ ra khỏi câu chính." },
-        { "id": "s2_t2_m9", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "He asked for a cup of hot water.", "options": [ {"id": "A", "text": "He asked for a / cup of hot water."}, {"id": "B", "text": "He asked for / a cup of hot water."}, {"id": "C", "text": "He asked / for a cup of hot water."}, {"id": "D", "text": "He / asked for a cup / of hot water."} ], "correct_answers": ["B", "C"], "explanation": "Ngắt trước 'for' hoặc 'a cup' để tạo nhịp điệu." },
-        { "id": "s2_t2_m10", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất.", "tts_text": "To log in securely please use your password.", "options": [ {"id": "A", "text": "To log in / securely please / use your password."}, {"id": "B", "text": "To log in securely / please use your password."}, {"id": "C", "text": "To log / in securely please use / your password."}, {"id": "D", "text": "To log in securely please / use your password."} ], "correct_answers": ["B"], "explanation": "Ngắt trước mệnh đề chính." },
-        { "id": "s2_t2_m11", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "Before you begin read the instructions carefully.", "tts_text": "Before you begin read the instructions carefully.", "options": [], "correct_answers": ["Before you begin / read the instructions carefully.", "Before you begin/ read the instructions carefully.", "Before you begin /read the instructions carefully."], "explanation": "Ngắt sau mệnh đề thời gian." },
-        { "id": "s2_t2_m12", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "After the break we will resume.", "tts_text": "After the break we will resume.", "options": [], "correct_answers": ["After the break / we will resume.", "After the break/ we will resume."], "explanation": "Ngắt sau mệnh đề chỉ thời gian." },
-        { "id": "s2_t2_m13", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "If it snows we will stay home.", "tts_text": "If it snows we will stay home.", "options": [], "correct_answers": ["If it snows / we will stay home.", "If it snows/ we will stay home."], "explanation": "Ngắt sau mệnh đề điều kiện." },
-        { "id": "s2_t2_m14", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "In conclusion we need more funds.", "tts_text": "In conclusion we need more funds.", "options": [], "correct_answers": ["In conclusion / we need more funds.", "In conclusion/ we need more funds."], "explanation": "Ngắt sau cụm liên kết." },
-        { "id": "s2_t2_m15", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "As a result the project was delayed.", "tts_text": "As a result the project was delayed.", "options": [], "correct_answers": ["As a result / the project was delayed.", "As a result/ the project was delayed."], "explanation": "Ngắt sau cụm 'As a result'." },
-        { "id": "s2_t2_m16", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "The new software update is now available.", "tts_text": "The new software update is now available.", "options": [], "correct_answers": ["The new software update / is now available.", "The new software update/ is now available."], "explanation": "Ngắt giữa Chủ ngữ dài và Vị ngữ." },
-        { "id": "s2_t2_m17", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "The meeting room on the left is occupied.", "tts_text": "The meeting room on the left is occupied.", "options": [], "correct_answers": ["The meeting room on the left / is occupied.", "The meeting room on the left/ is occupied."], "explanation": "Ngắt sau Chủ ngữ 'The meeting room on the left'." },
-        { "id": "s2_t2_m18", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "All students in the class passed the exam.", "tts_text": "All students in the class passed the exam.", "options": [], "correct_answers": ["All students in the class / passed the exam.", "All students in the class/ passed the exam."], "explanation": "Ngắt sau Chủ ngữ dài." },
-        { "id": "s2_t2_m19", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "Employees with badges can enter the building.", "tts_text": "Employees with badges can enter the building.", "options": [], "correct_answers": ["Employees with badges / can enter the building.", "Employees with badges/ can enter the building."], "explanation": "Ngắt sau Chủ ngữ 'Employees with badges'." },
-        { "id": "s2_t2_m20", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "The files on your desk need to be signed.", "tts_text": "The files on your desk need to be signed.", "options": [], "correct_answers": ["The files on your desk / need to be signed.", "The files on your desk/ need to be signed."], "explanation": "Ngắt sau Chủ ngữ 'The files on your desk'." },
-        { "id": "s2_t2_m21", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "Please log in to check your messages.", "tts_text": "Please log in to check your messages.", "options": [], "correct_answers": ["Please log in / to check your messages.", "Please log in/ to check your messages."], "explanation": "Ngắt trước động từ chỉ mục đích (to V)." },
-        { "id": "s2_t2_m22", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "He drove fast to win the race.", "tts_text": "He drove fast to win the race.", "options": [], "correct_answers": ["He drove fast / to win the race.", "He drove fast/ to win the race."], "explanation": "Ngắt trước động từ chỉ mục đích." },
-        { "id": "s2_t2_m23", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "She stayed late to finish the work.", "tts_text": "She stayed late to finish the work.", "options": [], "correct_answers": ["She stayed late / to finish the work.", "She stayed late/ to finish the work."], "explanation": "Ngắt trước động từ chỉ mục đích." },
-        { "id": "s2_t2_m24", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "You must study hard to pass the test.", "tts_text": "You must study hard to pass the test.", "options": [], "correct_answers": ["You must study hard / to pass the test.", "You must study hard/ to pass the test."], "explanation": "Ngắt trước to V." },
-        { "id": "s2_t2_m25", "type": "essay_typing", "instruction": "Gõ lại câu và chèn MỘT dấu (/) vào vị trí bạn cho là cần ngắt hơi.", "content": "Click here to download the file.", "tts_text": "Click here to download the file.", "options": [], "correct_answers": ["Click here / to download the file.", "Click here/ to download the file."], "explanation": "Ngắt trước to V." }
+        {
+          "id": "ngat-nghi-2-m01",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Use this card to unlock the door.",
+          "content": "Use this card to unlock the door.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước to V."
+        },
+        {
+          "id": "ngat-nghi-2-m02",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The email that I sent you has an attachment.",
+          "content": "The email that I sent you has an attachment.",
+          "pauses": {
+            "required": [
+              1,
+              5
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt để tách mệnh đề quan hệ (that I sent you)."
+        },
+        {
+          "id": "ngat-nghi-2-m03",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "They provide services to many international clients.",
+          "content": "They provide services to many international clients.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước cụm giới từ 'to many international clients'."
+        },
+        {
+          "id": "ngat-nghi-2-m04",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The final exam will take place next week.",
+          "content": "The final exam will take place next week.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": [
+              5
+            ]
+          },
+          "explanation": "Ngắt: The final exam / will take place next week. Chỗ ghi “cũng được” ngắt hay không đều tự nhiên."
+        },
+        {
+          "id": "ngat-nghi-2-m05",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "I think we should hire a new assistant.",
+          "content": "I think we should hire a new assistant.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước mệnh đề phụ (that ẩn)."
+        },
+        {
+          "id": "ngat-nghi-2-m06",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "She left early to catch the train.",
+          "content": "She left early to catch the train.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước cụm động từ chỉ mục đích (to V)."
+        },
+        {
+          "id": "ngat-nghi-2-m07",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Because it was raining they cancelled the match.",
+          "content": "Because it was raining they cancelled the match.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt giữa hai vế của câu ghép."
+        },
+        {
+          "id": "ngat-nghi-2-m08",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The movie which won an award is playing tonight.",
+          "content": "The movie which won an award is playing tonight.",
+          "pauses": {
+            "required": [
+              1,
+              5
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt mệnh đề quan hệ ra khỏi câu chính."
+        },
+        {
+          "id": "ngat-nghi-2-m09",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "To log in securely please use your password.",
+          "content": "To log in securely please use your password.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước mệnh đề chính."
+        },
+        {
+          "id": "ngat-nghi-2-m10",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Before you begin read the instructions carefully.",
+          "content": "Before you begin read the instructions carefully.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau mệnh đề thời gian."
+        },
+        {
+          "id": "ngat-nghi-2-m11",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "After the break we will resume.",
+          "content": "After the break we will resume.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau mệnh đề chỉ thời gian."
+        },
+        {
+          "id": "ngat-nghi-2-m12",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "If it snows we will stay home.",
+          "content": "If it snows we will stay home.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau mệnh đề điều kiện."
+        },
+        {
+          "id": "ngat-nghi-2-m13",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "In conclusion we need more funds.",
+          "content": "In conclusion we need more funds.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau cụm liên kết."
+        },
+        {
+          "id": "ngat-nghi-2-m14",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "As a result the project was delayed.",
+          "content": "As a result the project was delayed.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau cụm 'As a result'."
+        },
+        {
+          "id": "ngat-nghi-2-m15",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The new software update is now available.",
+          "content": "The new software update is now available.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt giữa Chủ ngữ dài và Vị ngữ."
+        },
+        {
+          "id": "ngat-nghi-2-m16",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The meeting room on the left is occupied.",
+          "content": "The meeting room on the left is occupied.",
+          "pauses": {
+            "required": [
+              5
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau Chủ ngữ 'The meeting room on the left'."
+        },
+        {
+          "id": "ngat-nghi-2-m17",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "All students in the class passed the exam.",
+          "content": "All students in the class passed the exam.",
+          "pauses": {
+            "required": [
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau Chủ ngữ dài."
+        },
+        {
+          "id": "ngat-nghi-2-m18",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Employees with badges can enter the building.",
+          "content": "Employees with badges can enter the building.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau Chủ ngữ 'Employees with badges'."
+        },
+        {
+          "id": "ngat-nghi-2-m19",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The files on your desk need to be signed.",
+          "content": "The files on your desk need to be signed.",
+          "pauses": {
+            "required": [
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau Chủ ngữ 'The files on your desk'."
+        },
+        {
+          "id": "ngat-nghi-2-m20",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Please log in to check your messages.",
+          "content": "Please log in to check your messages.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước động từ chỉ mục đích (to V)."
+        },
+        {
+          "id": "ngat-nghi-2-m21",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "He drove fast to win the race.",
+          "content": "He drove fast to win the race.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước động từ chỉ mục đích."
+        },
+        {
+          "id": "ngat-nghi-2-m22",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "She stayed late to finish the work.",
+          "content": "She stayed late to finish the work.",
+          "pauses": {
+            "required": [
+              2
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước động từ chỉ mục đích."
+        },
+        {
+          "id": "ngat-nghi-2-m23",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "You must study hard to pass the test.",
+          "content": "You must study hard to pass the test.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước to V."
+        },
+        {
+          "id": "ngat-nghi-2-m24",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Click here to download the file.",
+          "content": "Click here to download the file.",
+          "pauses": {
+            "required": [
+              1
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước to V."
+        }
       ]
     },
     {
       "level": "Hard",
       "exercises": [
-        { "id": "s2_t2_h1", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "Thank you for attending our annual sales conference in Boston.", "options": [ {"id": "A", "text": "Thank you for attending / our annual sales conference / in Boston."}, {"id": "B", "text": "Thank you / for attending our annual / sales conference in Boston."}, {"id": "C", "text": "Thank you for attending our annual / sales conference in / Boston."}, {"id": "D", "text": "Thank you for / attending our annual sales / conference in Boston."} ], "correct_answers": ["A"], "explanation": "Ngắt trước cụm danh từ dài và trước giới từ chỉ địa điểm." },
-        { "id": "s2_t2_h2", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "Customers waiting for a table should sign their names on the list.", "options": [ {"id": "A", "text": "Customers waiting for a table / should sign their names / on the list."}, {"id": "B", "text": "Customers / waiting for a table should sign / their names on the list."}, {"id": "C", "text": "Customers waiting / for a table should sign their / names on the list."}, {"id": "D", "text": "Customers waiting for a table should / sign their / names on the list."} ], "correct_answers": ["A"], "explanation": "Ngắt sau Chủ ngữ lớn và trước trạng từ/giới từ." },
-        { "id": "s2_t2_h3", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "To access your account online please enter your user ID.", "options": [ {"id": "A", "text": "To access your account online / please enter / your user ID."}, {"id": "B", "text": "To access / your account online please / enter your user ID."}, {"id": "C", "text": "To access your account / online please enter your / user ID."}, {"id": "D", "text": "To / access your account online please enter / your user ID."} ], "correct_answers": ["A"], "explanation": "Ngắt sau mệnh đề phụ và trước bổ ngữ." },
-        { "id": "s2_t2_h4", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "We are excited to announce our partnership with a leading tech firm.", "options": [ {"id": "A", "text": "We are excited / to announce our partnership / with a leading tech firm."}, {"id": "B", "text": "We are excited to / announce our partnership with a / leading tech firm."}, {"id": "C", "text": "We are / excited to announce our partnership / with a leading tech firm."}, {"id": "D", "text": "We are excited to announce / our partnership / with a leading tech firm."} ], "correct_answers": ["A", "D"], "explanation": "Ngắt trước 'to V' và cụm giới từ 'with'." },
-        { "id": "s2_t2_h5", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "If you experience any technical issues please restart your computer.", "options": [ {"id": "A", "text": "If you experience / any technical issues please / restart your computer."}, {"id": "B", "text": "If you experience any technical issues / please restart / your computer."}, {"id": "C", "text": "If you experience any technical / issues please restart your / computer."}, {"id": "D", "text": "If / you experience any technical issues please restart / your computer."} ], "correct_answers": ["B"], "explanation": "Ngắt sau mệnh đề IF và giữa V/O." },
-        { "id": "s2_t2_h6", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "The budget proposal submitted yesterday was approved by the board.", "options": [ {"id": "A", "text": "The budget proposal / submitted yesterday / was approved by the board."}, {"id": "B", "text": "The budget / proposal submitted yesterday was / approved by the board."}, {"id": "C", "text": "The budget proposal submitted / yesterday was approved / by the board."}, {"id": "D", "text": "The budget proposal submitted yesterday / was approved by / the board."} ], "correct_answers": ["A"], "explanation": "Đóng khung mệnh đề rút gọn." },
-        { "id": "s2_t2_h7", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "Please be sure to complete all required forms before Friday.", "options": [ {"id": "A", "text": "Please be sure to / complete all your / required forms before Friday."}, {"id": "B", "text": "Please be sure to complete / all required forms / before Friday."}, {"id": "C", "text": "Please / be sure to complete all required / forms before Friday."}, {"id": "D", "text": "Please be sure / to complete all required forms / before Friday."} ], "correct_answers": ["D"], "explanation": "Ngắt trước 'to V' và trước cụm giới từ 'before'." },
-        { "id": "s2_t2_h8", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "As a result of the delay the flight will depart at midnight.", "options": [ {"id": "A", "text": "As a result of / the delay the flight / will depart at midnight."}, {"id": "B", "text": "As a result of the delay / the flight will depart / at midnight."}, {"id": "C", "text": "As a result / of the delay the flight will be / depart at midnight."}, {"id": "D", "text": "As / a result of the delay the flight will depart / at midnight."} ], "correct_answers": ["B"], "explanation": "Ngắt sau cụm nguyên nhân và trước cụm thời gian." },
-        { "id": "s2_t2_h9", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "Anyone who forgot their password must contact the IT department.", "options": [ {"id": "A", "text": "Anyone who / forgot their password / must contact the IT department."}, {"id": "B", "text": "Anyone / who forgot their password / must contact the IT department."}, {"id": "C", "text": "Anyone who forgot their password must / contact the / IT department."}, {"id": "D", "text": "Anyone who forgot / their password must contact / the IT department."} ], "correct_answers": ["B"], "explanation": "Ngắt để phân tách rõ mệnh đề quan hệ." },
-        { "id": "s2_t2_h10", "type": "multiple_choice", "instruction": "Chọn cách ngắt câu (/) tự nhiên nhất cho câu ghép phức tạp.", "tts_text": "After you review the document please sign at the bottom.", "options": [ {"id": "A", "text": "After you / review the document please / sign at the bottom."}, {"id": "B", "text": "After you review / the document please sign at / the bottom."}, {"id": "C", "text": "After you review the document / please sign / at the bottom."}, {"id": "D", "text": "After / you review the document please sign at / the bottom."} ], "correct_answers": ["C"], "explanation": "Ngắt sau mệnh đề thời gian và trước cụm giới từ." },
-        { "id": "s2_t2_h11", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "If you need assistance please press zero for an operator.", "tts_text": "If you need assistance please press zero for an operator.", "options": [], "correct_answers": ["If you need assistance / please press zero / for an operator."], "explanation": "Ngắt ở hết mệnh đề điều kiện và trước cụm giới từ 'for'." },
-        { "id": "s2_t2_h12", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "Visitors parking in the red zone will be ticketed.", "tts_text": "Visitors parking in the red zone will be ticketed.", "options": [], "correct_answers": ["Visitors parking in the red zone / will be ticketed.", "Visitors / parking in the red zone / will be ticketed."], "explanation": "Ngắt sau Chủ ngữ lớn." },
-        { "id": "s2_t2_h13", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "Due to high demand the tickets were sold out quickly.", "tts_text": "Due to high demand the tickets were sold out quickly.", "options": [], "correct_answers": ["Due to high demand / the tickets / were sold out quickly.", "Due to high demand / the tickets were sold out quickly."], "explanation": "Ngắt mệnh đề chỉ nguyên nhân và ngắt giữa CN/VN." },
-        { "id": "s2_t2_h14", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "To learn more about the event visit our official page.", "tts_text": "To learn more about the event visit our official page.", "options": [], "correct_answers": ["To learn more about the event / visit our official page.", "To learn more / about the event / visit our official page."], "explanation": "Ngắt sau cụm To V." },
-        { "id": "s2_t2_h15", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "The manager who joined yesterday is very experienced.", "tts_text": "The manager who joined yesterday is very experienced.", "options": [], "correct_answers": ["The manager / who joined yesterday / is very experienced."], "explanation": "Đóng khung mệnh đề quan hệ." },
-        { "id": "s2_t2_h16", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "Please be advised that the pool is closed for cleaning.", "tts_text": "Please be advised that the pool is closed for cleaning.", "options": [], "correct_answers": ["Please be advised / that the pool is closed / for cleaning."], "explanation": "Ngắt trước 'that' và trước giới từ chỉ lý do." },
-        { "id": "s2_t2_h17", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "On behalf of the team I would like to thank you.", "tts_text": "On behalf of the team I would like to thank you.", "options": [], "correct_answers": ["On behalf of the team / I would like / to thank you.", "On behalf of the team / I would like to thank you."], "explanation": "Ngắt sau cụm mào đầu." },
-        { "id": "s2_t2_h18", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "It is important that everyone submit their ideas on time.", "tts_text": "It is important that everyone submit their ideas on time.", "options": [], "correct_answers": ["It is important / that everyone submit their ideas / on time."], "explanation": "Ngắt trước chữ 'that' và cụm từ thời gian." },
-        { "id": "s2_t2_h19", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "In response to your request we have updated the files.", "tts_text": "In response to your request we have updated the files.", "options": [], "correct_answers": ["In response to your request / we have updated the files.", "In response to your request / we have updated / the files."], "explanation": "Ngắt sau mệnh đề bổ ngữ." },
-        { "id": "s2_t2_h20", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "When the bell rings students may leave the classroom.", "tts_text": "When the bell rings students may leave the classroom.", "options": [], "correct_answers": ["When the bell rings / students / may leave the classroom.", "When the bell rings / students may leave / the classroom."], "explanation": "Ngắt sau mệnh đề chỉ thời gian." },
-        { "id": "s2_t2_h21", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "Those interested in joining the club should sign here.", "tts_text": "Those interested in joining the club should sign here.", "options": [], "correct_answers": ["Those / interested in joining the club / should sign here.", "Those interested in joining the club / should sign here."], "explanation": "Mệnh đề quan hệ rút gọn được tách biệt." },
-        { "id": "s2_t2_h22", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "For further assistance with the app please call support.", "tts_text": "For further assistance with the app please call support.", "options": [], "correct_answers": ["For further assistance / with the app / please call support.", "For further assistance with the app / please call support."], "explanation": "Ngắt sau toàn bộ mệnh đề mào đầu." },
-        { "id": "s2_t2_h23", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "The pictures on the wall belong to a famous artist.", "tts_text": "The pictures on the wall belong to a famous artist.", "options": [], "correct_answers": ["The pictures / on the wall / belong to a famous artist.", "The pictures on the wall / belong to a famous artist."], "explanation": "Ngắt tách cụm giới từ." },
-        { "id": "s2_t2_h24", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "Despite the cold weather they decided to go hiking.", "tts_text": "Despite the cold weather they decided to go hiking.", "options": [], "correct_answers": ["Despite the cold weather / they decided / to go hiking.", "Despite the cold weather / they decided to go hiking."], "explanation": "Ngắt sau mệnh đề nhượng bộ." },
-        { "id": "s2_t2_h25", "type": "essay_typing", "instruction": "Chèn các dấu (/) vào các vị trí cần ngắt hơi trong câu sau.", "content": "Once the payment is confirmed we will ship the order.", "tts_text": "Once the payment is confirmed we will ship the order.", "options": [], "correct_answers": ["Once the payment is confirmed / we will ship the order.", "Once the payment is confirmed / we will ship / the order."], "explanation": "Ngắt sau mệnh đề thời gian." }
+        {
+          "id": "ngat-nghi-2-h01",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Thank you for attending our annual sales conference in Boston.",
+          "content": "Thank you for attending our annual sales conference in Boston.",
+          "pauses": {
+            "required": [
+              3,
+              7
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước cụm danh từ dài và trước giới từ chỉ địa điểm."
+        },
+        {
+          "id": "ngat-nghi-2-h02",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Customers waiting for a table should sign their names on the list.",
+          "content": "Customers waiting for a table should sign their names on the list.",
+          "pauses": {
+            "required": [
+              4,
+              8
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau Chủ ngữ lớn và trước trạng từ/giới từ."
+        },
+        {
+          "id": "ngat-nghi-2-h03",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "To access your account online please enter your user ID.",
+          "content": "To access your account online please enter your user ID.",
+          "pauses": {
+            "required": [
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt: To access your account online / please enter your user ID."
+        },
+        {
+          "id": "ngat-nghi-2-h04",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "If you experience any technical issues please restart your computer.",
+          "content": "If you experience any technical issues please restart your computer.",
+          "pauses": {
+            "required": [
+              5
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt: If you experience any technical issues / please restart your computer."
+        },
+        {
+          "id": "ngat-nghi-2-h05",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The budget proposal submitted yesterday was approved by the board.",
+          "content": "The budget proposal submitted yesterday was approved by the board.",
+          "pauses": {
+            "required": [
+              2,
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Đóng khung mệnh đề rút gọn."
+        },
+        {
+          "id": "ngat-nghi-2-h06",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Please be sure to complete all required forms before Friday.",
+          "content": "Please be sure to complete all required forms before Friday.",
+          "pauses": {
+            "required": [
+              2,
+              7
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước 'to V' và trước cụm giới từ 'before'."
+        },
+        {
+          "id": "ngat-nghi-2-h07",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "As a result of the delay the flight will depart at midnight.",
+          "content": "As a result of the delay the flight will depart at midnight.",
+          "pauses": {
+            "required": [
+              5,
+              9
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau cụm nguyên nhân và trước cụm thời gian."
+        },
+        {
+          "id": "ngat-nghi-2-h08",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Anyone who forgot their password must contact the IT department.",
+          "content": "Anyone who forgot their password must contact the IT department.",
+          "pauses": {
+            "required": [
+              0,
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt để phân tách rõ mệnh đề quan hệ."
+        },
+        {
+          "id": "ngat-nghi-2-h09",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "After you review the document please sign at the bottom.",
+          "content": "After you review the document please sign at the bottom.",
+          "pauses": {
+            "required": [
+              4
+            ],
+            "optional": [
+              6
+            ]
+          },
+          "explanation": "Ngắt: After you review the document / please sign at the bottom. Chỗ ghi “cũng được” ngắt hay không đều tự nhiên."
+        },
+        {
+          "id": "ngat-nghi-2-h10",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "If you need assistance please press zero for an operator.",
+          "content": "If you need assistance please press zero for an operator.",
+          "pauses": {
+            "required": [
+              3,
+              6
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt ở hết mệnh đề điều kiện và trước cụm giới từ 'for'."
+        },
+        {
+          "id": "ngat-nghi-2-h11",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Visitors parking in the red zone will be ticketed.",
+          "content": "Visitors parking in the red zone will be ticketed.",
+          "pauses": {
+            "required": [
+              5
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau Chủ ngữ lớn."
+        },
+        {
+          "id": "ngat-nghi-2-h12",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Due to high demand the tickets were sold out quickly.",
+          "content": "Due to high demand the tickets were sold out quickly.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": [
+              5
+            ]
+          },
+          "explanation": "Ngắt: Due to high demand / the tickets were sold out quickly. Chỗ ghi “cũng được” ngắt hay không đều tự nhiên."
+        },
+        {
+          "id": "ngat-nghi-2-h13",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "To learn more about the event visit our official page.",
+          "content": "To learn more about the event visit our official page.",
+          "pauses": {
+            "required": [
+              5
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau cụm To V."
+        },
+        {
+          "id": "ngat-nghi-2-h14",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The manager who joined yesterday is very experienced.",
+          "content": "The manager who joined yesterday is very experienced.",
+          "pauses": {
+            "required": [
+              1,
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Đóng khung mệnh đề quan hệ."
+        },
+        {
+          "id": "ngat-nghi-2-h15",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Please be advised that the pool is closed for cleaning.",
+          "content": "Please be advised that the pool is closed for cleaning.",
+          "pauses": {
+            "required": [
+              2,
+              7
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước 'that' và trước giới từ chỉ lý do."
+        },
+        {
+          "id": "ngat-nghi-2-h16",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "On behalf of the team I would like to thank you.",
+          "content": "On behalf of the team I would like to thank you.",
+          "pauses": {
+            "required": [
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt: On behalf of the team / I would like to thank you."
+        },
+        {
+          "id": "ngat-nghi-2-h17",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "It is important that everyone submit their ideas on time.",
+          "content": "It is important that everyone submit their ideas on time.",
+          "pauses": {
+            "required": [
+              2,
+              7
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước chữ 'that' và cụm từ thời gian."
+        },
+        {
+          "id": "ngat-nghi-2-h18",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "In response to your request we have updated the files.",
+          "content": "In response to your request we have updated the files.",
+          "pauses": {
+            "required": [
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau mệnh đề bổ ngữ."
+        },
+        {
+          "id": "ngat-nghi-2-h19",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "When the bell rings students may leave the classroom.",
+          "content": "When the bell rings students may leave the classroom.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": [
+              4
+            ]
+          },
+          "explanation": "Ngắt: When the bell rings / students may leave the classroom. Chỗ ghi “cũng được” ngắt hay không đều tự nhiên."
+        },
+        {
+          "id": "ngat-nghi-2-h20",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Those interested in joining the club should sign here.",
+          "content": "Those interested in joining the club should sign here.",
+          "pauses": {
+            "required": [
+              0,
+              5
+            ],
+            "optional": []
+          },
+          "explanation": "Mệnh đề quan hệ rút gọn được tách biệt."
+        },
+        {
+          "id": "ngat-nghi-2-h21",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "For further assistance with the app please call support.",
+          "content": "For further assistance with the app please call support.",
+          "pauses": {
+            "required": [
+              5
+            ],
+            "optional": [
+              2
+            ]
+          },
+          "explanation": "Ngắt: For further assistance with the app / please call support. Chỗ ghi “cũng được” ngắt hay không đều tự nhiên."
+        },
+        {
+          "id": "ngat-nghi-2-h22",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "The pictures on the wall belong to a famous artist.",
+          "content": "The pictures on the wall belong to a famous artist.",
+          "pauses": {
+            "required": [
+              1,
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt tách cụm giới từ."
+        },
+        {
+          "id": "ngat-nghi-2-h23",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Despite the cold weather they decided to go hiking.",
+          "content": "Despite the cold weather they decided to go hiking.",
+          "pauses": {
+            "required": [
+              3
+            ],
+            "optional": [
+              5
+            ]
+          },
+          "explanation": "Ngắt: Despite the cold weather / they decided to go hiking. Chỗ ghi “cũng được” ngắt hay không đều tự nhiên."
+        },
+        {
+          "id": "ngat-nghi-2-h24",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Once the payment is confirmed we will ship the order.",
+          "content": "Once the payment is confirmed we will ship the order.",
+          "pauses": {
+            "required": [
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt sau mệnh đề thời gian."
+        },
+        {
+          "id": "ngat-nghi-2-h25",
+          "type": "pause_marking",
+          "instruction": "Chạm vào khoảng trống giữa các từ để đánh dấu MỌI chỗ nên ngắt hơi (/). Đọc to câu theo cách bạn ngắt.",
+          "tts_text": "Welcome to the closing ceremony of our annual film festival.",
+          "content": "Welcome to the closing ceremony of our annual film festival.",
+          "pauses": {
+            "required": [
+              4
+            ],
+            "optional": []
+          },
+          "explanation": "Ngắt trước 'of'."
+        }
       ]
     }
   ]

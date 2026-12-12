@@ -197,7 +197,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is washing the vehicles."
+              "text": "Someone is washing the vehicles there."
             }
           ],
           "correct_answers": [
@@ -307,7 +307,7 @@
             },
             {
               "id": "B",
-              "text": "Artworks are mounted on the wall."
+              "text": "The artwork is broken."
             },
             {
               "id": "C",
@@ -315,11 +315,11 @@
             },
             {
               "id": "D",
-              "text": "The artwork is broken."
+              "text": "Artworks are mounted on the wall."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ]
         },
         {
@@ -541,7 +541,7 @@
             },
             {
               "id": "D",
-              "text": "There is a bin positioning the corner."
+              "text": "There is a garbage bin positioning the corner."
             },
             {
               "id": "C",
@@ -567,7 +567,7 @@
           "options": [
             {
               "id": "B",
-              "text": "Greenery is clung to the masonry."
+              "text": "Greenery is being clung to the masonry."
             },
             {
               "id": "D",
@@ -615,7 +615,7 @@
             },
             {
               "id": "C",
-              "text": "Visitors are showcased by pieces of art."
+              "text": "Visitors are being showcased by pieces of art."
             },
             {
               "id": "B",
@@ -785,11 +785,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Implements are propped against the wall."
+              "text": "Implements are propping the wall."
             },
             {
               "id": "B",
-              "text": "Implements are propping the wall."
+              "text": "Implements are propped against the wall."
             },
             {
               "id": "C",
@@ -801,7 +801,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ]
         },
         {
@@ -1090,7 +1090,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Hardcovers are piled on the ground."
+              "text": "Hardcovers pile the ground."
             },
             {
               "id": "B",
@@ -1098,7 +1098,7 @@
             },
             {
               "id": "C",
-              "text": "Hardcovers pile the ground."
+              "text": "Hardcovers are piled on the ground."
             },
             {
               "id": "D",
@@ -1106,7 +1106,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ]
         }
       ]
@@ -1377,7 +1377,7 @@
             },
             {
               "id": "C",
-              "text": "A trellis system is supported by the vines."
+              "text": "A trellis system is being supported by the vines."
             },
             {
               "id": "D",
@@ -1485,7 +1485,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Cautionary lines are marked on the floor."
+              "text": "The floor is marking cautionary lines."
             },
             {
               "id": "B",
@@ -1497,11 +1497,11 @@
             },
             {
               "id": "D",
-              "text": "The floor is marking cautionary lines."
+              "text": "Cautionary lines are marked on the floor."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ]
         },
         {
@@ -1645,11 +1645,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Precipitation has blanketed the path."
+              "text": "Precipitation is blanketing the path."
             },
             {
               "id": "B",
-              "text": "Precipitation is blanketing the path."
+              "text": "Precipitation has blanketed the path."
             },
             {
               "id": "C",
@@ -1661,7 +1661,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ]
         }
       ]

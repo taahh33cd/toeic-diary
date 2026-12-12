@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
-import { SPEAKING_SKILLS } from "@/lib/subskills/speaking";
+import { getCurrentUser } from "@/lib/supabase/server";
+import { SPEAKING_SKILLS, totalSkillSets } from "@/lib/subskills/speaking";
 import { SPEAKING_P2_SKILLS } from "@/lib/subskills/speaking-part2";
 import { SPEAKING_P4_SKILLS } from "@/lib/subskills/speaking-part4";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 
 export const metadata: Metadata = { title: "Speaking — Subskills TOEIC" };
 
-const P1_TESTS_PER_SKILL = 20;
 const P2_TESTS_PER_SKILL = 5;
 const P4_TESTS_PER_SKILL = 3;
 
 export default async function SpeakingPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const [p1Attempts, p2Attempts, p4Attempts, recordingRows] = user
     ? await Promise.all([
@@ -82,7 +80,7 @@ export default async function SpeakingPage() {
     ? Math.round(Math.max(...recordingRows.map((r) => r.overall_score)))
     : null;
 
-  const totalTests = SPEAKING_SKILLS.length * P1_TESTS_PER_SKILL; // 100
+  const totalTests = totalSkillSets();
 
   type PartConfig = {
     part: number;
@@ -104,7 +102,7 @@ export default async function SpeakingPage() {
       description: "Luyện 5 kỹ năng nền tảng: phát âm, ngắt nghỉ, ngữ điệu, trọng âm câu, nối âm. Mỗi kỹ năng có 5 bộ test × 3 cấp độ.",
       href: "/subskills/speaking/part1",
       active: true,
-      detail: `5 kỹ năng · ${P1_TESTS_PER_SKILL} bộ test/kỹ năng · 3 cấp độ`,
+      detail: `5 kỹ năng · ${totalSkillSets()} bộ test · 3 cấp độ`,
       skillsDone: p1SkillsDone,
       totalSkills: SPEAKING_SKILLS.length,
       testsPassed: p1TestsPassed,

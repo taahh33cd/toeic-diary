@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import Link from "next/link";
 import { TOPICS } from "@/lib/grammar/topics";
-import { grammarQuestions } from "@/lib/grammar/questions";
+import { grammarQuestionIndex } from "@/lib/grammar/question-index.generated";
 import { TEST_DIFFICULTY, DIFFICULTY_LABEL, type Difficulty } from "@/lib/grammar/test-difficulty";
 import { buildGrammarDashboard } from "@/lib/grammar/dashboard";
 import { GrammarDashboard, LevelChip, TrendMark } from "@/components/grammar/GrammarDashboard";
@@ -52,10 +52,7 @@ function calcStreak(dates: string[]): number {
 }
 
 export default async function GrammarPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return null; // layout handles redirect
 
   const [profile, attempts] = await Promise.all([
@@ -78,7 +75,7 @@ export default async function GrammarPage() {
   const streak = calcStreak(sortedDates);
 
   const dash = buildGrammarDashboard(attempts);
-  const totalQs = grammarQuestions.length;
+  const totalQs = grammarQuestionIndex.length;
   const totalCorrect = correctSet.size;
 
   // Completed tests = tests where every question has been seen

@@ -31,7 +31,7 @@ export async function POST(req: Request) {
       freeUsageSeconds: true,
       role: true,
       studentCode: true,
-      enrolledCourses: true,
+      enrolledCourses: true, premiumUntil: true,
     },
   });
 

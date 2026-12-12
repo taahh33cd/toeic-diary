@@ -14,11 +14,11 @@
           "options": [
             {
               "id": "A",
-              "text": "She is trying on a pair of pants."
+              "text": "She is wearing a flowing skirt."
             },
             {
               "id": "B",
-              "text": "She is wearing a flowing skirt."
+              "text": "She is trying on a pair of pants."
             },
             {
               "id": "C",
@@ -30,7 +30,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'Flowing skirt' là một chiếc váy dài xòe bay bổng.",
           "id": "p2_s3_t4_e01"
@@ -46,11 +46,11 @@
             },
             {
               "id": "B",
-              "text": "She is serving beverages to guests."
+              "text": "She is consuming a liquid from a container."
             },
             {
               "id": "C",
-              "text": "She is consuming a liquid from a container."
+              "text": "She is serving beverages to guests."
             },
             {
               "id": "D",
@@ -58,7 +58,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "B"
           ],
           "explanation": "'Consuming a liquid from a container' là cách nói gián tiếp cho việc đang uống (drinking).",
           "id": "p2_s3_t4_e02"
@@ -74,11 +74,11 @@
             },
             {
               "id": "B",
-              "text": "Individuals are making their way down the steps."
+              "text": "Someone is sweeping the staircase."
             },
             {
               "id": "C",
-              "text": "Someone is sweeping the staircase."
+              "text": "Individuals are making their way down the steps."
             },
             {
               "id": "D",
@@ -86,7 +86,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "'Making their way down the steps' có nghĩa là đi xuống các bậc thang.",
           "id": "p2_s3_t4_e03"
@@ -114,7 +114,7 @@
             },
             {
               "id": "B",
-              "text": "He is holding a heavy item on his shoulders."
+              "text": "He is opening a parcel."
             },
             {
               "id": "C",
@@ -122,11 +122,11 @@
             },
             {
               "id": "D",
-              "text": "He is opening a parcel."
+              "text": "He is holding a heavy item on his shoulders."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Mang vác trên vai hay đầu đều có thể miêu tả bằng 'holding a heavy item on his shoulders/head'.",
           "id": "p2_s3_t4_e05"
@@ -138,11 +138,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He is putting on his sunglasses."
+              "text": "He is wearing corrective eyewear."
             },
             {
               "id": "B",
-              "text": "He is wearing corrective eyewear."
+              "text": "He is putting on his sunglasses."
             },
             {
               "id": "C",
@@ -154,7 +154,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "'Corrective eyewear' là cách nói trang trọng để chỉ kính cận/kính thuốc.",
           "id": "p2_s3_t4_e06"
@@ -166,15 +166,15 @@
           "options": [
             {
               "id": "A",
-              "text": "They are occupying seats around the table."
-            },
-            {
-              "id": "B",
               "text": "They are unfolding the chairs."
             },
             {
+              "id": "B",
+              "text": "They are occupying seats around the table."
+            },
+            {
               "id": "C",
-              "text": "They are standing in a circle."
+              "text": "They are standing in a circle around the table."
             },
             {
               "id": "D",
@@ -182,7 +182,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Occupying seats' (đang ngồi vào ghế) là cách nói đồng nghĩa với sitting.",
           "id": "p2_s3_t4_e07"
@@ -194,15 +194,15 @@
           "options": [
             {
               "id": "A",
-              "text": "The floor is being washed with a mop."
+              "text": "The floor is being washed with a wet mop and some soapy water."
             },
             {
               "id": "B",
-              "text": "A broom is being used to clear dirt from the floor."
+              "text": "The dustpan is full of trash."
             },
             {
               "id": "C",
-              "text": "The dustpan is full of trash."
+              "text": "A broom is being used to clear dirt from the floor."
             },
             {
               "id": "D",
@@ -210,7 +210,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "'A broom is being used' (Chổi đang được sử dụng để quét sạch bụi).",
           "id": "p2_s3_t4_e08"
@@ -239,7 +239,7 @@
             },
             {
               "id": "B",
-              "text": "He is dressed in formal business clothing."
+              "text": "He is wearing a casual t-shirt."
             },
             {
               "id": "C",
@@ -247,11 +247,11 @@
             },
             {
               "id": "D",
-              "text": "He is wearing a casual t-shirt."
+              "text": "He is dressed in formal business clothing."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "'Dressed in formal business clothing' là cách diễn đạt đúng cho việc mặc áo vest.",
           "id": "p2_s3_t4_e10"
@@ -263,7 +263,7 @@
           "options": [
             {
               "id": "A",
-              "text": "He is repairing the computer."
+              "text": "He is focusing his attention on the display."
             },
             {
               "id": "B",
@@ -271,7 +271,7 @@
             },
             {
               "id": "C",
-              "text": "He is focusing his attention on the display."
+              "text": "He is repairing the computer."
             },
             {
               "id": "D",
@@ -279,7 +279,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "A"
           ],
           "explanation": "'Focusing his attention on the display' diễn đạt việc đang nhìn chằm chằm vào màn hình.",
           "id": "p2_s3_t4_e11"
@@ -346,11 +346,11 @@
           "options": [
             {
               "id": "A",
-              "text": "They are greeting each other with a handshake."
+              "text": "They are waving hello from a distance."
             },
             {
               "id": "B",
-              "text": "They are waving hello from a distance."
+              "text": "They are greeting each other with a handshake."
             },
             {
               "id": "C",
@@ -362,7 +362,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Greeting each other with a handshake' (chào nhau bằng cái bắt tay).",
           "id": "p2_s3_t4_e17"
@@ -402,11 +402,11 @@
             },
             {
               "id": "B",
-              "text": "Someone is engaged in a mobile conversation."
+              "text": "The phone has been left on the desk."
             },
             {
               "id": "C",
-              "text": "The phone has been left on the desk."
+              "text": "Someone is engaged in a mobile conversation."
             },
             {
               "id": "D",
@@ -414,7 +414,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "'Engaged in a mobile conversation' tương đương với việc nói chuyện qua điện thoại di động.",
           "id": "p2_s3_t4_e20"
@@ -488,7 +488,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A purse is being carried over her shoulder."
+              "text": "She is purchasing a new tote bag."
             },
             {
               "id": "B",
@@ -500,11 +500,11 @@
             },
             {
               "id": "D",
-              "text": "She is purchasing a new tote bag."
+              "text": "A purse is being carried over her shoulder."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Carried over her shoulder (đeo trên vai).",
           "id": "p2_s3_t4_m01"
@@ -539,15 +539,15 @@
           "options": [
             {
               "id": "A",
-              "text": "He is painting the wall."
+              "text": "A person is resting their weight against a flat surface."
             },
             {
               "id": "B",
-              "text": "The wall is being repaired."
+              "text": "The wall is being repaired by a worker standing next to it."
             },
             {
               "id": "C",
-              "text": "A person is resting their weight against a flat surface."
+              "text": "He is painting the wall."
             },
             {
               "id": "D",
@@ -555,7 +555,7 @@
             }
           ],
           "correct_answers": [
-            "C"
+            "A"
           ],
           "explanation": "Resting their weight against (Tựa sức nặng vào bề mặt).",
           "id": "p2_s3_t4_m04"
@@ -579,11 +579,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He is drinking coffee while looking down at a device."
+              "text": "He is staring at the sky and drinking tea."
             },
             {
               "id": "B",
-              "text": "He is staring at the sky and drinking tea."
+              "text": "He is drinking coffee while looking down at a device."
             },
             {
               "id": "C",
@@ -595,7 +595,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'while looking down at a device' (trong khi nhìn xuống thiết bị).",
           "id": "p2_s3_t4_m06"
@@ -611,11 +611,11 @@
             },
             {
               "id": "B",
-              "text": "A box is being hoisted from the floor."
+              "text": "He is dragging a carton."
             },
             {
               "id": "C",
-              "text": "He is dragging a carton."
+              "text": "A box is being hoisted from the floor."
             },
             {
               "id": "D",
@@ -623,7 +623,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "'A box is being hoisted' dùng bị động thay thế cho lifting.",
           "id": "p2_s3_t4_m07"
@@ -650,7 +650,7 @@
             },
             {
               "id": "B",
-              "text": "His collar is completely buttoned up."
+              "text": "He is rolling up his sleeves."
             },
             {
               "id": "C",
@@ -658,11 +658,11 @@
             },
             {
               "id": "D",
-              "text": "He is rolling up his sleeves."
+              "text": "His collar is completely buttoned up."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Buttoned up (được cài cúc kín).",
           "id": "p2_s3_t4_m09"
@@ -789,11 +789,11 @@
             },
             {
               "id": "B",
-              "text": "The lady in the red dress is speaking."
+              "text": "She puts on a red dress."
             },
             {
               "id": "C",
-              "text": "She puts on a red dress."
+              "text": "The lady in the red dress is speaking."
             },
             {
               "id": "D",
@@ -801,7 +801,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "'The lady in the red dress' là cụm danh từ rút gọn cực kỳ tự nhiên.",
           "id": "p2_s3_t4_m17"
@@ -817,7 +817,7 @@
             },
             {
               "id": "B",
-              "text": "An exchange of words is taking place between them."
+              "text": "One person is whispering a secret to the other one quietly."
             },
             {
               "id": "C",
@@ -825,11 +825,11 @@
             },
             {
               "id": "D",
-              "text": "One person is whispering a secret."
+              "text": "An exchange of words is taking place between them."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "An exchange of words (sự trao đổi lời nói) bằng với cuộc hội thoại.",
           "id": "p2_s3_t4_m18"
@@ -841,11 +841,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He is pointing at someone."
+              "text": "His arms are securely interlocked in front of him."
             },
             {
               "id": "B",
-              "text": "His arms are securely interlocked in front of him."
+              "text": "He is pointing at someone."
             },
             {
               "id": "C",
@@ -853,11 +853,11 @@
             },
             {
               "id": "D",
-              "text": "He is holding a thick book."
+              "text": "He is holding a thick book in front of him with both hands."
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Arms securely interlocked (Hai tay khóa chặt/khoanh lại trước mặt).",
           "id": "p2_s3_t4_m19"
@@ -946,11 +946,11 @@
             },
             {
               "id": "B",
-              "text": "He is busy operating his portable computer."
+              "text": "He is unplugging the charger."
             },
             {
               "id": "C",
-              "text": "He is unplugging the charger."
+              "text": "He is busy operating his portable computer."
             },
             {
               "id": "D",
@@ -958,7 +958,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "Operating his portable computer (sử dụng máy tính xách tay).",
           "id": "p2_s3_t4_m25"
@@ -979,7 +979,7 @@
             },
             {
               "id": "B",
-              "text": "They are taking a relaxed walk through the greenery."
+              "text": "They are resting on the grass."
             },
             {
               "id": "C",
@@ -987,11 +987,11 @@
             },
             {
               "id": "D",
-              "text": "They are resting on the grass."
+              "text": "They are taking a relaxed walk through the greenery."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Taking a relaxed walk (đi bộ thư giãn) = strolling.",
           "id": "p2_s3_t4_h01"
@@ -1016,11 +1016,11 @@
           "options": [
             {
               "id": "A",
-              "text": "They are sitting shoulder to shoulder."
+              "text": "They are seated directly opposite one another."
             },
             {
               "id": "B",
-              "text": "They are seated directly opposite one another."
+              "text": "They are sitting shoulder to shoulder."
             },
             {
               "id": "C",
@@ -1032,7 +1032,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Directly opposite one another (trực tiếp đối diện nhau).",
           "id": "p2_s3_t4_h03"
@@ -1110,7 +1110,7 @@
           "options": [
             {
               "id": "A",
-              "text": "They are moving forward in tandem."
+              "text": "They are stepping on each other's feet."
             },
             {
               "id": "B",
@@ -1118,7 +1118,7 @@
             },
             {
               "id": "C",
-              "text": "They are stepping on each other's feet."
+              "text": "They are moving forward in tandem."
             },
             {
               "id": "D",
@@ -1126,7 +1126,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Moving forward in tandem (Tiến về phía trước song hành cùng nhau).",
           "id": "p2_s3_t4_h08"
@@ -1142,7 +1142,7 @@
             },
             {
               "id": "B",
-              "text": "She is sporting everyday, relaxed clothing."
+              "text": "She is wearing a protective suit."
             },
             {
               "id": "C",
@@ -1150,11 +1150,11 @@
             },
             {
               "id": "D",
-              "text": "She is wearing a protective suit."
+              "text": "She is sporting everyday, relaxed clothing."
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
           "explanation": "Everyday, relaxed clothing (Quần áo thư giãn, thường ngày).",
           "id": "p2_s3_t4_h09"
@@ -1177,11 +1177,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The items are scattered randomly."
+              "text": "Boxes are piled one on top of the other."
             },
             {
               "id": "B",
-              "text": "Boxes are piled one on top of the other."
+              "text": "The items are scattered randomly."
             },
             {
               "id": "C",
@@ -1193,7 +1193,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "A"
           ],
           "explanation": "Piled one on top of the other (Xếp chồng cái nọ lên cái kia).",
           "id": "p2_s3_t4_h11"
@@ -1248,11 +1248,11 @@
             },
             {
               "id": "B",
-              "text": "Remarks are being directed to an assembled group."
+              "text": "The audience is ignoring the speaker."
             },
             {
               "id": "C",
-              "text": "The audience is ignoring the speaker."
+              "text": "Remarks are being directed to an assembled group."
             },
             {
               "id": "D",
@@ -1260,7 +1260,7 @@
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
           "explanation": "Remarks are being directed to an assembled group (Những lời phát biểu đang được nhắm tới nhóm người tụ họp).",
           "id": "p2_s3_t4_h14"
@@ -1284,7 +1284,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Shoppers are casually inspecting retail items."
+              "text": "The store is currently closed."
             },
             {
               "id": "B",
@@ -1296,11 +1296,11 @@
             },
             {
               "id": "D",
-              "text": "The store is currently closed."
+              "text": "Shoppers are casually inspecting retail items."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Inspecting retail items (Kiểm tra/xem xét các mặt hàng bán lẻ) = browsing.",
           "id": "p2_s3_t4_h16"
@@ -1340,11 +1340,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The blueprint is being thoroughly scrutinized."
+              "text": "He is rolling up a poster."
             },
             {
               "id": "B",
-              "text": "He is rolling up a poster."
+              "text": "The blueprint is being thoroughly scrutinized."
             },
             {
               "id": "C",
@@ -1356,7 +1356,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Thoroughly scrutinized (được xem xét kỹ lưỡng) là cấu trúc bị động mức độ Hard.",
           "id": "p2_s3_t4_h18"
@@ -1431,7 +1431,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Safety equipment is being utilized by the worker."
+              "text": "He is manufacturing safety helmets."
             },
             {
               "id": "B",
@@ -1439,7 +1439,7 @@
             },
             {
               "id": "C",
-              "text": "He is manufacturing safety helmets."
+              "text": "Safety equipment is being utilized by the worker."
             },
             {
               "id": "D",
@@ -1447,7 +1447,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Safety equipment is being utilized (Thiết bị an toàn đang được sử dụng).",
           "id": "p2_s3_t4_h24"

@@ -67,6 +67,14 @@ function seededShuffle<T>(arr: T[], seed: string): T[] {
   return out;
 }
 
+/**
+ * Thứ tự hiển thị các chiến lược. Dữ liệu gần như luôn ghi đáp án đúng ở vị trí
+ * đầu (90% — audit 2026-12), nên phải xáo; xáo theo id để mỗi lần render giống nhau.
+ */
+function strategyOrder<S extends string>(item: { id: string; strategy: { options: S[] } }): S[] {
+  return seededShuffle(item.strategy.options, `${item.id}#chien-luoc`);
+}
+
 function itemScore(r: ItemResult): { score: number; passed: boolean; bits: number } {
   const keys = Object.keys(r) as StepKey[];
   const ok = keys.filter((k) => r[k]);
@@ -437,11 +445,11 @@ export function Part7QuestionsClient({ lessonSlug, title, items, card, guide, in
           n={stepNo}
           prompt={expected}
           question="Nên đọc bài theo cách nào?"
-          options={item.strategy.options.map((s) => ({ main: `${s} · ${STRATEGIES[s]}`, short: s }))}
-          correctIdx={item.strategy.options.indexOf(item.strategy.correct)}
+          options={strategyOrder(item).map((s) => ({ main: `${s} · ${STRATEGIES[s]}`, short: s }))}
+          correctIdx={strategyOrder(item).indexOf(item.strategy.correct)}
           choice={choice}
           why={item.strategy.why}
-          onChoose={(i) => { setChoice(i); record("chien-luoc", item.strategy.options[i] === item.strategy.correct); }}
+          onChoose={(i) => { setChoice(i); record("chien-luoc", strategyOrder(item)[i] === item.strategy.correct); }}
         />
       )}
 
@@ -853,8 +861,8 @@ function DemoWalkthrough({ demo, doneLabel, onDone }: { demo: P7QDemo; doneLabel
           n={i + 1}
           prompt={expected}
           question="Nên đọc bài theo cách nào?"
-          options={item.strategy.options.map((s) => ({ main: `${s} · ${STRATEGIES[s]}`, short: s }))}
-          correctIdx={item.strategy.options.indexOf(item.strategy.correct)}
+          options={strategyOrder(item).map((s) => ({ main: `${s} · ${STRATEGIES[s]}`, short: s }))}
+          correctIdx={strategyOrder(item).indexOf(item.strategy.correct)}
           choice={null}
           why=""
           onChoose={noop}
@@ -944,8 +952,8 @@ function PracticeRunner({ demo, doneLabel, onDone }: { demo: P7QDemo; doneLabel:
           n={i + 1}
           prompt={expected}
           question="Nên đọc bài theo cách nào?"
-          options={item.strategy.options.map((s) => ({ main: `${s} · ${STRATEGIES[s]}`, short: s }))}
-          correctIdx={item.strategy.options.indexOf(item.strategy.correct)}
+          options={strategyOrder(item).map((s) => ({ main: `${s} · ${STRATEGIES[s]}`, short: s }))}
+          correctIdx={strategyOrder(item).indexOf(item.strategy.correct)}
           choice={choice}
           why={item.strategy.why}
           onChoose={(k) => setChoice(k)}

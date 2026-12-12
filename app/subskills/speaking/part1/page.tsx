@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
-import { SPEAKING_SKILLS } from "@/lib/subskills/speaking";
+import { getCurrentUser } from "@/lib/supabase/server";
+import { SPEAKING_SKILLS, getSkillTests, totalSkillSets } from "@/lib/subskills/speaking";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 
 export const metadata: Metadata = { title: "Speaking Part 1 — Subskills TOEIC" };
 
-const TESTS_PER_SKILL = 20;
 
 export default async function SpeakingPart1Page() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   // Fetch all speaking-part1 attempts for this user
   const attempts = user
@@ -70,10 +68,10 @@ export default async function SpeakingPart1Page() {
           Speaking · Part 1
         </p>
         <h1 style={{ fontSize: "clamp(1.3rem, 3vw, 1.7rem)", fontWeight: 700, color: "var(--text-primary)", letterSpacing: "-0.02em", lineHeight: 1.2, margin: 0 }}>
-          Đọc văn bản to — 5 kỹ năng nền tảng, 20 bộ test mỗi kỹ năng
+          Đọc văn bản to — 5 kỹ năng nền tảng, {totalSkillSets()} bộ test
         </h1>
         <p style={{ marginTop: "0.5rem", fontSize: FS.sm, color: "var(--text-secondary)", lineHeight: 1.6 }}>
-          Mỗi kỹ năng có 20 bộ test, mỗi bộ gồm 3 cấp độ (Easy → Medium → Hard), 25 câu/cấp.
+          Mỗi bộ gồm 3 cấp độ (Easy → Medium → Hard), khoảng 25 câu/cấp, không lặp câu giữa các bộ.
         </p>
       </div>
 
@@ -94,6 +92,7 @@ export default async function SpeakingPart1Page() {
       >
         {SPEAKING_SKILLS.map((skill, idx) => {
           const stats = statsMap[skill.id] ?? { passedTests: 0, doneTests: 0 };
+          const TESTS_PER_SKILL = getSkillTests(skill.id)?.length ?? 1;
           const pct   = Math.round((stats.doneTests / TESTS_PER_SKILL) * 100);
           const allPassed = stats.passedTests === TESTS_PER_SKILL;
           const anyDone   = stats.doneTests > 0;

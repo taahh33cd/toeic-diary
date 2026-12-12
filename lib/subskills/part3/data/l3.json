@@ -1,6 +1,5 @@
 {
  "level": "l3",
- "band": "500-700",
  "title": "Paraphrase",
  "goal": "Bẫy lớn nhất của Part 3/4 không phải nghe không kịp, mà là đáp án luôn diễn đạt lại chứ không lặp từ trong bài. Cấp này đánh thẳng vào đó.",
  "passThreshold": 70,

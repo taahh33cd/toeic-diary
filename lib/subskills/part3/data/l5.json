@@ -1,6 +1,5 @@
 {
  "level": "l5",
- "band": "900+",
  "title": "Chống nhiễu",
  "goal": "Mô phỏng đúng điều kiện thi trên máy: nghe một lần, không tua, không transcript, tốc độ nhanh hơn đề thật. Qua được cấp này là qua được phòng thi.",
  "passThreshold": 85,

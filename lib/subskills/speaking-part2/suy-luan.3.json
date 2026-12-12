@@ -19,7 +19,7 @@
           "options": [
             {
               "id": "A",
-              "text": "looks"
+              "text": "looking"
             },
             {
               "id": "B",
@@ -31,11 +31,11 @@
             },
             {
               "id": "D",
-              "text": "looking"
+              "text": "looks"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Chủ ngữ 'He' số ít dùng 'looks' + tính từ để diễn tả cảm nhận."
         },
@@ -79,11 +79,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The office seems productive."
+              "text": "The office looks like a beach."
             },
             {
               "id": "B",
-              "text": "The office looks like a beach."
+              "text": "The office seems productive."
             },
             {
               "id": "C",
@@ -95,7 +95,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Nhiều người làm việc tạo cảm giác văn phòng có năng suất cao."
         },
@@ -109,7 +109,7 @@
           "options": [
             {
               "id": "A",
-              "text": "He seems to be paying."
+              "text": "He seems like a teacher."
             },
             {
               "id": "B",
@@ -117,7 +117,7 @@
             },
             {
               "id": "C",
-              "text": "He seems like a teacher."
+              "text": "He seems to be paying."
             },
             {
               "id": "D",
@@ -125,7 +125,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Đứng ở quầy thanh toán thường là đang trả tiền."
         },
@@ -139,7 +139,7 @@
           "options": [
             {
               "id": "A",
-              "text": "She looks like a staff member."
+              "text": "She looks like a doctor."
             },
             {
               "id": "B",
@@ -151,11 +151,11 @@
             },
             {
               "id": "D",
-              "text": "She looks like a doctor."
+              "text": "She looks like a staff member."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Mặc đồng phục và phục vụ đồ ăn gợi ý cô ấy là nhân viên."
         },
@@ -199,11 +199,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He looks confused."
+              "text": "He looks relaxed at home."
             },
             {
               "id": "B",
-              "text": "He looks relaxed at home."
+              "text": "He looks confused."
             },
             {
               "id": "C",
@@ -215,7 +215,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Cầm bản đồ và nhìn quanh thường thể hiện sự bối rối hoặc đang tìm đường."
         },
@@ -229,7 +229,7 @@
           "options": [
             {
               "id": "A",
-              "text": "patient"
+              "text": "cooks"
             },
             {
               "id": "B",
@@ -237,7 +237,7 @@
             },
             {
               "id": "C",
-              "text": "cooks"
+              "text": "patient"
             },
             {
               "id": "D",
@@ -245,7 +245,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Sau 'seem' dùng tính từ; xếp hàng thể hiện sự kiên nhẫn."
         },
@@ -259,7 +259,7 @@
           "options": [
             {
               "id": "A",
-              "text": "rest"
+              "text": "working"
             },
             {
               "id": "B",
@@ -271,11 +271,11 @@
             },
             {
               "id": "D",
-              "text": "working"
+              "text": "rest"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Sau 'needs' dùng danh từ; người mệt mỏi cần nghỉ ngơi (rest)."
         },
@@ -319,11 +319,11 @@
           "options": [
             {
               "id": "A",
-              "text": "They seem to be having fun."
+              "text": "They seems to be having fun."
             },
             {
               "id": "B",
-              "text": "They seems to be having fun."
+              "text": "They seem to be having fun."
             },
             {
               "id": "C",
@@ -335,7 +335,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Cấu trúc đúng: They (số nhiều) + seem + to be + V-ing."
         },
@@ -349,7 +349,7 @@
           "options": [
             {
               "id": "A",
-              "text": "She seems to be concentrating."
+              "text": "She seems like a chair."
             },
             {
               "id": "B",
@@ -357,7 +357,7 @@
             },
             {
               "id": "C",
-              "text": "She seems like a chair."
+              "text": "She seems to be concentrating."
             },
             {
               "id": "D",
@@ -365,7 +365,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Chăm chú nhìn màn hình thể hiện sự tập trung."
         },
@@ -379,7 +379,7 @@
           "options": [
             {
               "id": "A",
-              "text": "popular"
+              "text": "customers"
             },
             {
               "id": "B",
@@ -391,11 +391,11 @@
             },
             {
               "id": "D",
-              "text": "customers"
+              "text": "popular"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Sau 'looks' dùng tính từ; cửa hàng đông khách nghĩa là phổ biến (popular)."
         },
@@ -413,7 +413,7 @@
             },
             {
               "id": "B",
-              "text": "They seem angry at each other."
+              "text": "They seem angry at each other during the conversation."
             },
             {
               "id": "C",
@@ -439,11 +439,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Overall"
+              "text": "First"
             },
             {
               "id": "B",
-              "text": "First"
+              "text": "Overall"
             },
             {
               "id": "C",
@@ -455,7 +455,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Overall' dùng để bắt đầu câu nhận xét tổng quát khi kết bài."
         },
@@ -469,7 +469,7 @@
           "options": [
             {
               "id": "A",
-              "text": "He looks like he is at work."
+              "text": "He looks like a tourist."
             },
             {
               "id": "B",
@@ -477,7 +477,7 @@
             },
             {
               "id": "C",
-              "text": "He looks like a tourist."
+              "text": "He looks like he is at work."
             },
             {
               "id": "D",
@@ -485,7 +485,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Mũ bảo hộ và công trường cho thấy anh ấy đang đi làm."
         },
@@ -499,7 +499,7 @@
           "options": [
             {
               "id": "A",
-              "text": "a traveler"
+              "text": "a gardener"
             },
             {
               "id": "B",
@@ -511,11 +511,11 @@
             },
             {
               "id": "D",
-              "text": "a gardener"
+              "text": "a traveler"
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Vali và sân bay cho thấy cô ấy có thể là hành khách / khách du lịch."
         },
@@ -559,11 +559,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He looks energetic."
+              "text": "He looks like a chair."
             },
             {
               "id": "B",
-              "text": "He looks like a chair."
+              "text": "He looks energetic."
             },
             {
               "id": "C",
@@ -575,7 +575,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Tập thể dục ngoài trời thể hiện sức sống và năng lượng (energetic)."
         },
@@ -589,7 +589,7 @@
           "options": [
             {
               "id": "A",
-              "text": "They seem to be in a meeting."
+              "text": "They seem to be children at play."
             },
             {
               "id": "B",
@@ -597,7 +597,7 @@
             },
             {
               "id": "C",
-              "text": "They seem to be children at play."
+              "text": "They seem to be in a meeting."
             },
             {
               "id": "D",
@@ -605,7 +605,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Đồ công sở và phòng họp cho thấy họ đang trong buổi họp."
         },
@@ -619,7 +619,7 @@
           "options": [
             {
               "id": "A",
-              "text": "He seems to need help."
+              "text": "He need seem help."
             },
             {
               "id": "B",
@@ -631,11 +631,11 @@
             },
             {
               "id": "D",
-              "text": "He need seem help."
+              "text": "He seems to need help."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Cấu trúc đúng: He (số ít) + seems + to + động từ nguyên thể."
         },
@@ -679,11 +679,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Overall, it seems like a pleasant place."
+              "text": "Overall, it seems like a busy factory."
             },
             {
               "id": "B",
-              "text": "Overall, it seems like a busy factory."
+              "text": "Overall, it seems like a pleasant place."
             },
             {
               "id": "C",
@@ -695,7 +695,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Công viên thư giãn phù hợp với 'pleasant place'."
         },
@@ -709,7 +709,7 @@
           "options": [
             {
               "id": "A",
-              "text": "She seems to be a customer."
+              "text": "She seems to be sleeping."
             },
             {
               "id": "B",
@@ -717,7 +717,7 @@
             },
             {
               "id": "C",
-              "text": "She seems to be sleeping."
+              "text": "She seems to be a customer."
             },
             {
               "id": "D",
@@ -725,7 +725,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Nhìn thực đơn trong nhà hàng thường là hành động của khách hàng."
         },
@@ -739,7 +739,7 @@
           "options": [
             {
               "id": "A",
-              "text": "She looks delighted."
+              "text": "She looks asleep."
             },
             {
               "id": "B",
@@ -751,11 +751,11 @@
             },
             {
               "id": "D",
-              "text": "She looks asleep."
+              "text": "She looks delighted."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Cười khi nhận quà thể hiện sự vui mừng (delighted)."
         }
@@ -804,11 +804,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He is probably checking the train schedule."
+              "text": "He is probably cooking dinner."
             },
             {
               "id": "B",
-              "text": "He is probably cooking dinner."
+              "text": "He is probably checking the train schedule."
             },
             {
               "id": "C",
@@ -820,7 +820,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Nhìn bảng thông tin ở nhà ga thường là kiểm tra lịch tàu."
         },
@@ -834,7 +834,7 @@
           "options": [
             {
               "id": "A",
-              "text": "She is probably an employee at the cafe."
+              "text": "She is probably a student doing homework."
             },
             {
               "id": "B",
@@ -842,7 +842,7 @@
             },
             {
               "id": "C",
-              "text": "She is probably a student doing homework."
+              "text": "She is probably an employee at the cafe."
             },
             {
               "id": "D",
@@ -850,7 +850,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Đứng sau quầy cà phê thường là nhân viên, không phải khách."
         },
@@ -864,7 +864,7 @@
           "options": [
             {
               "id": "A",
-              "text": "He seems to be in a hurry."
+              "text": "He seems to be swimming."
             },
             {
               "id": "B",
@@ -876,11 +876,11 @@
             },
             {
               "id": "D",
-              "text": "He seems to be swimming."
+              "text": "He seems to be in a hurry."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Nhìn đồng hồ ở sân bay thường cho thấy người đó đang vội."
         },
@@ -924,15 +924,15 @@
           "options": [
             {
               "id": "A",
-              "text": "probably"
-            },
-            {
-              "id": "B",
               "text": "looks"
             },
             {
+              "id": "B",
+              "text": "probably"
+            },
+            {
               "id": "C",
-              "text": "seems"
+              "text": "apparent"
             },
             {
               "id": "D",
@@ -940,7 +940,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Probably' dùng để phỏng đoán sau 'are'; looks/seems không đứng giữa 'are' và tính từ."
         },
@@ -954,7 +954,7 @@
           "options": [
             {
               "id": "A",
-              "text": "looks"
+              "text": "overall"
             },
             {
               "id": "B",
@@ -962,7 +962,7 @@
             },
             {
               "id": "C",
-              "text": "overall"
+              "text": "looks"
             },
             {
               "id": "D",
@@ -970,7 +970,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'It looks like + danh từ/mệnh đề' là cấu trúc đúng."
         },
@@ -984,7 +984,7 @@
           "options": [
             {
               "id": "A",
-              "text": "He might be a customer or an employee."
+              "text": "He is never at the store."
             },
             {
               "id": "B",
@@ -996,11 +996,11 @@
             },
             {
               "id": "D",
-              "text": "He is never at the store."
+              "text": "He might be a customer or an employee."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'Might' thể hiện sự không chắc chắn, phù hợp khi chưa rõ vai trò."
         },
@@ -1044,11 +1044,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Overall, she seems to be getting ready for a trip."
+              "text": "Overall, she seems to be cooking in a kitchen."
             },
             {
               "id": "B",
-              "text": "Overall, she seems to be cooking in a kitchen."
+              "text": "Overall, she seems to be getting ready for a trip."
             },
             {
               "id": "C",
@@ -1060,7 +1060,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Vali và phòng chờ gợi ý cô ấy đang chuẩn bị cho chuyến đi."
         },
@@ -1074,7 +1074,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The people seem to be relaxing."
+              "text": "The people seem a cafe."
             },
             {
               "id": "B",
@@ -1082,7 +1082,7 @@
             },
             {
               "id": "C",
-              "text": "The people seem a cafe."
+              "text": "The people seem to be relaxing."
             },
             {
               "id": "D",
@@ -1090,7 +1090,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'The people' số nhiều dùng 'seem'; cấu trúc seem + to be + V-ing."
         },
@@ -1104,7 +1104,7 @@
           "options": [
             {
               "id": "A",
-              "text": "It might be a popular shopping destination."
+              "text": "It might be a small bedroom."
             },
             {
               "id": "B",
@@ -1112,15 +1112,15 @@
             },
             {
               "id": "C",
-              "text": "It might be an empty library."
+              "text": "It might be an empty library late in the evening."
             },
             {
               "id": "D",
-              "text": "It might be a small bedroom."
+              "text": "It might be a popular shopping destination."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Siêu thị đông người cho thấy đây có thể là điểm mua sắm phổ biến."
         },
@@ -1164,11 +1164,11 @@
           "options": [
             {
               "id": "A",
-              "text": "They seem to be doing research."
+              "text": "They seem to be waiters."
             },
             {
               "id": "B",
-              "text": "They seem to be waiters."
+              "text": "They seem to be doing research."
             },
             {
               "id": "C",
@@ -1180,7 +1180,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Áo blouse trắng và phòng thí nghiệm cho thấy họ đang nghiên cứu."
         },
@@ -1194,7 +1194,7 @@
           "options": [
             {
               "id": "A",
-              "text": "It seems like they are collaborating."
+              "text": "They seems collaborating."
             },
             {
               "id": "B",
@@ -1202,7 +1202,7 @@
             },
             {
               "id": "C",
-              "text": "They seems collaborating."
+              "text": "It seems like they are collaborating."
             },
             {
               "id": "D",
@@ -1210,7 +1210,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Cấu trúc đúng: It seems like + mệnh đề đầy đủ."
         },
@@ -1224,11 +1224,11 @@
           "options": [
             {
               "id": "A",
-              "text": "He seems to be unfamiliar with the building."
+              "text": "He seems to be sleeping."
             },
             {
               "id": "B",
-              "text": "He seems to be washing dishes."
+              "text": "He seems to be washing dishes in the building kitchen."
             },
             {
               "id": "C",
@@ -1236,11 +1236,11 @@
             },
             {
               "id": "D",
-              "text": "He seems to be sleeping."
+              "text": "He seems to be unfamiliar with the building."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Đọc biển chỉ dẫn cho thấy anh ấy không quen với tòa nhà."
         },
@@ -1262,7 +1262,7 @@
             },
             {
               "id": "C",
-              "text": "They might be studying a map."
+              "text": "They might be studying a map of the city together."
             },
             {
               "id": "D",
@@ -1284,11 +1284,11 @@
           "options": [
             {
               "id": "A",
-              "text": "might"
+              "text": "seems"
             },
             {
               "id": "B",
-              "text": "seems"
+              "text": "might"
             },
             {
               "id": "C",
@@ -1300,7 +1300,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'Might be + V-ing' dùng để phỏng đoán hành động đang xảy ra."
         },
@@ -1314,7 +1314,7 @@
           "options": [
             {
               "id": "A",
-              "text": "looks"
+              "text": "are"
             },
             {
               "id": "B",
@@ -1322,7 +1322,7 @@
             },
             {
               "id": "C",
-              "text": "are"
+              "text": "looks"
             },
             {
               "id": "D",
@@ -1330,7 +1330,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'The atmosphere' số ít dùng 'looks' + tính từ."
         },
@@ -1344,7 +1344,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Overall, she seems to be a book lover."
+              "text": "Overall, she seems to be waiting at a beach."
             },
             {
               "id": "B",
@@ -1356,11 +1356,11 @@
             },
             {
               "id": "D",
-              "text": "Overall, she seems to be waiting at a beach."
+              "text": "Overall, she seems to be a book lover."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Đứng trước kệ sách trong thư viện gợi ý người đó yêu sách."
         },
@@ -1378,7 +1378,7 @@
             },
             {
               "id": "B",
-              "text": "It is definitely a hospital."
+              "text": "It is definitely a hospital, without any doubt at all."
             },
             {
               "id": "C",
@@ -1404,11 +1404,11 @@
           "options": [
             {
               "id": "A",
-              "text": "She seems confident in front of the crowd."
+              "text": "She seems to be washing clothes."
             },
             {
               "id": "B",
-              "text": "She seems to be washing clothes."
+              "text": "She seems confident in front of the crowd."
             },
             {
               "id": "C",
@@ -1420,7 +1420,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Cầm micro trước đám đông thể hiện sự tự tin."
         },
@@ -1434,7 +1434,7 @@
           "options": [
             {
               "id": "A",
-              "text": "He might be a mechanic or a cyclist."
+              "text": "He might be reading a menu."
             },
             {
               "id": "B",
@@ -1442,7 +1442,7 @@
             },
             {
               "id": "C",
-              "text": "He might be reading a menu."
+              "text": "He might be a mechanic or a cyclist."
             },
             {
               "id": "D",
@@ -1450,7 +1450,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "Sửa xe đạp có thể là thợ cơ khí hoặc người đi xe đạp."
         },
@@ -1464,7 +1464,7 @@
           "options": [
             {
               "id": "A",
-              "text": "It seems like it might be rush hour."
+              "text": "It seems like a classroom."
             },
             {
               "id": "B",
@@ -1476,11 +1476,11 @@
             },
             {
               "id": "D",
-              "text": "It seems like a classroom."
+              "text": "It seems like it might be rush hour."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "Đường phố đông xe có thể là giờ cao điểm (rush hour)."
         },

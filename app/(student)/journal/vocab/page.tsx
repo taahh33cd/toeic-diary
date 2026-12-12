@@ -13,21 +13,27 @@ import TodayCard from "@/components/vocab/home/TodayCard";
 import WordsTab from "@/components/vocab/home/WordsTab";
 import DecksTab from "@/components/vocab/home/DecksTab";
 import LibraryTab from "@/components/vocab/home/LibraryTab";
-import { tagWordLevels, wordIsDue, type WordRow } from "@/lib/vocab/client";
+import { getGameStats, tagWordLevels, wordIsDue, xepThuTuOn, type GameStats, type WordRow } from "@/lib/vocab/client";
 
 type Tab = "words" | "decks" | "library";
-
-const isToday = (iso: string | null) => !!iso && new Date(iso).toDateString() === new Date().toDateString();
 
 /**
  * Sổ từ vựng — một trang, hai trụ cột:
  *   1. Tra từ & học từ đã lưu (ô tra duy nhất + danh sách có lọc, phân trang)
  *   2. Bộ thẻ (tab Bộ thẻ / Thư viện)
- * Việc chính mỗi ngày nằm ở một nút: "Bắt đầu ôn" trong khối Hôm nay.
+ * Việc chính mỗi ngày nằm ở một nút: "Ôn 10 từ" trong khối Hôm nay.
  */
 export default function VocabPage() {
   const { profile, loading: profileLoading } = useProfile();
-  const { words: rows, loading: vocabLoading } = useVocabWords(!!profile?.studentCode);
+  // Khoá 0 trở lên dùng đủ sổ; tài khoản miễn phí chỉ thấy Thư viện (bị khoá).
+  const [canUse, setCanUse] = useState<boolean | null>(null);
+  useEffect(() => {
+    fetch("/api/vocab/access")
+      .then((r) => r.json())
+      .then((j) => setCanUse(!!j.canUse))
+      .catch(() => setCanUse(true));
+  }, []);
+  const { words: rows, loading: vocabLoading } = useVocabWords(canUse === true);
   const { decks } = useDecks();
   const { cho: choGui, day: thuGuiLai } = useVocabQueue();
   // Cho phép mở thẳng một tab: /journal/vocab?tab=decks. Đọc lúc khởi tạo là
@@ -75,21 +81,20 @@ export default function VocabPage() {
         .sort((a, b) => (a.dueAt ? new Date(a.dueAt).getTime() : 0) - (b.dueAt ? new Date(b.dueAt).getTime() : 0)),
     [words]
   );
-  const upcoming = useMemo(
-    () =>
-      words
-        .filter((w) => !w.mastered && !wordIsDue(w))
-        .sort((a, b) => new Date(a.dueAt ?? 0).getTime() - new Date(b.dueAt ?? 0).getTime()),
-    [words]
-  );
-  const reviewedToday = useMemo(() => words.filter((w) => isToday(w.lastReview)).length, [words]);
+  const thuTu = useMemo(() => xepThuTuOn(words), [words]);
+  // XP từ vựng hôm nay + chuỗi ngày; tải lại khi vừa ôn xong
+  const [gstats, setGstats] = useState<GameStats | null>(null);
+  useEffect(() => {
+    if (!canUse || study) return;
+    getGameStats().then(setGstats).catch(() => undefined);
+  }, [canUse, study]);
   const mastered = words.filter((w) => w.mastered).length;
 
   function startStudy(list: WordRow[], title = "Ôn từ vựng") {
     if (list.length) setStudy({ words: list, title });
   }
 
-  if (profileLoading || vocabLoading) {
+  if (profileLoading || vocabLoading || canUse === null) {
     return (
       <div className="space-y-4 animate-pulse">
         <div className="h-10 w-48 rounded-lg" style={{ background: "var(--border)" }} />
@@ -100,13 +105,34 @@ export default function VocabPage() {
     );
   }
 
-  if (!profile?.studentCode) {
+  if (!profile) {
     return (
       <div className="text-center py-12">
         <p className="font-semibold">Chưa có hồ sơ học viên</p>
-        <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
-          Tài khoản chưa được liên kết mã học viên.
-        </p>
+      </div>
+    );
+  }
+
+  if (!canUse) {
+    return (
+      <div className="flex flex-col gap-5 max-w-5xl">
+        <PageHeading title="Sổ từ vựng" note="Thư viện bộ từ vựng TOEIC soạn sẵn" />
+        <div className="rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:items-center" style={{ background: "var(--bg-elevated)", border: "1.5px solid var(--accent-primary)" }}>
+          <div className="flex-1">
+            <p className="font-bold" style={{ color: "var(--text-primary)" }}>🔒 Sổ từ vựng dành cho học viên Khoá 0 trở lên</p>
+            <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
+              Đăng ký Gói Tự luyện để thêm các bộ dưới đây vào sổ, ôn theo lịch nhắc và chơi game từ vựng.
+            </p>
+          </div>
+          <Link
+            href="/course/khoa-0"
+            className="rounded-lg px-4 text-sm font-bold flex items-center justify-center"
+            style={{ minHeight: 44, background: "var(--accent-primary)", color: "#fff" }}
+          >
+            Xem Gói Tự luyện
+          </Link>
+        </div>
+        <LibraryTab />
       </div>
     );
   }
@@ -152,16 +178,6 @@ export default function VocabPage() {
             ? "Chưa có từ nào — tra từ đầu tiên ở ô bên dưới."
             : `${words.length} từ · ${decks.length} bộ thẻ · ${mastered} đã thuộc`
         }
-        actions={
-          <Link
-            href="/journal/vocab/stats"
-            className="px-3 rounded-lg text-sm font-semibold flex items-center gap-1.5"
-            style={{ minHeight: 40, background: "var(--bg-elevated)", color: "var(--text-primary)", border: "1px solid var(--border)" }}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6" /></svg>
-            Tiến độ
-          </Link>
-        }
       />
 
       {choGui > 0 && (
@@ -180,9 +196,10 @@ export default function VocabPage() {
       {words.length > 0 && (
         <TodayCard
           dueCount={due.length}
-          reviewedToday={reviewedToday}
-          upcomingCount={upcoming.length}
-          onStart={(scope) => startStudy(scope === "due" ? due : upcoming, scope === "due" ? "Ôn hôm nay" : "Học trước")}
+          todayXp={gstats?.todayXp ?? 0}
+          goal={gstats?.goal ?? 50}
+          streak={gstats?.streak ?? 0}
+          onStart={() => startStudy(thuTu, "Ôn 10 từ")}
         />
       )}
 

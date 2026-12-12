@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ViewTransition } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { Brand } from "@/components/shared/Brand";
 import { NavSwitcher } from "@/components/shared/NavSwitcher";
@@ -30,8 +30,7 @@ export default async function JournalLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/journal");
 
   const profile = await prisma.profile.findUnique({
@@ -39,7 +38,11 @@ export default async function JournalLayout({
     select: { studentCode: true, displayName: true, journalTheme: true },
   });
 
-  if (!profile?.studentCode) redirect("/auth/onboarding-incomplete");
+  if (!profile) redirect("/auth/onboarding-incomplete");
+  // Chưa có mã học viên (Khoá 0, tài khoản miễn phí): chỉ vào được Sổ từ vựng —
+  // các trang khác nằm trong (enrolled) và vẫn đòi mã. Bỏ phần điều hướng nhật ký.
+  const studentCode = profile.studentCode ?? "";
+  const enrolled = studentCode !== "";
 
   return (
     <LocaleProvider>
@@ -93,21 +96,29 @@ export default async function JournalLayout({
             {profile.studentCode && (
               <JournalNotificationBell studentCode={profile.studentCode} />
             )}
-            <div className="lg:hidden">
-              <JournalMobileNav />
-            </div>
+            {enrolled && (
+              <div className="lg:hidden">
+                <JournalMobileNav />
+              </div>
+            )}
           </div>
         </div>
       </header>
 
       {/* ── Tab chỉ mục 5 chương (desktop) + dải trang con (mọi cỡ) ── */}
-      <ChapterTabs studentCode={profile.studentCode} />
+      {enrolled ? (
+        <>
+          <ChapterTabs studentCode={profile.studentCode} />
 
-      {/* ── Push notification prompt ── */}
-      <PushPromptBanner
-        studentCode={profile.studentCode}
-        description="Bật thông báo để nhận lịch học, nhận xét và bài tập mới từ thầy"
-      />
+          {/* ── Push notification prompt ── */}
+          <PushPromptBanner
+            studentCode={studentCode}
+            description="Bật thông báo để nhận lịch học, nhận xét và bài tập mới từ thầy"
+          />
+        </>
+      ) : (
+        <PushPromptBanner description="Bật thông báo để biết khi có bộ từ vựng mới" />
+      )}
 
       {/* ── Page content ── */}
       <main id="main-content" className="journal-canvas flex-1 max-w-[1400px] mx-auto w-full px-4 md:px-6 py-4 md:py-6">
@@ -117,16 +128,19 @@ export default async function JournalLayout({
       </main>
 
       {/* ── Realtime notification watcher ── */}
-      <NotificationWatcher studentCode={profile.studentCode} />
+      {enrolled && <NotificationWatcher studentCode={studentCode} />}
 
       {/* ── PWA install banner ── */}
       <InstallBanner />
 
       {/* ── Mobile bottom nav ── */}
-      <MobileBottomNav studentCode={profile.studentCode} />
-
-      {/* Spacer for mobile nav */}
-      <div className="md:hidden h-16" aria-hidden="true" />
+      {enrolled && (
+        <>
+          <MobileBottomNav studentCode={profile.studentCode} />
+          {/* Spacer for mobile nav */}
+          <div className="md:hidden h-16" aria-hidden="true" />
+        </>
+      )}
     </JournalThemeWrapper>
     </LocaleProvider>
   );

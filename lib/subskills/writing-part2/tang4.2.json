@@ -10,7 +10,7 @@
           "question": "Câu này thuộc nhóm chức năng nào? «I'd like to give you information on our summer programs.»",
           "options": [
             { "id": "A", "text": "Cung cấp thông tin" },
-            { "id": "B", "text": "Hỏi thông tin" },
+            { "id": "B", "text": "Hỏi thêm thông tin" },
             { "id": "C", "text": "Xin lỗi" },
             { "id": "D", "text": "Câu kết" }
           ],
@@ -23,9 +23,9 @@
           "question": "Câu này thuộc nhóm chức năng nào? «In my opinion, it would be good to start with the basic level.»",
           "options": [
             { "id": "A", "text": "Đề nghị / gợi ý" },
-            { "id": "B", "text": "Phàn nàn" },
-            { "id": "C", "text": "Xin lỗi" },
-            { "id": "D", "text": "Xưng hô" }
+            { "id": "B", "text": "Phàn nàn / khiếu nại" },
+            { "id": "C", "text": "Xin lỗi / nhận lỗi" },
+            { "id": "D", "text": "Xưng hô người nhận" }
           ],
           "correctAnswers": ["A"],
           "explanation": "Khuôn C của mục Đề nghị/Gợi ý: «In my opinion, it would be good to…»"
@@ -48,12 +48,12 @@
           "id": "t4-2-e4",
           "question": "Directions ghi «describe TWO problems». Bạn nên tách chúng thế nào?",
           "options": [
-            { "id": "A", "text": "Hai câu riêng, nối bằng «Unfortunately…» và «In addition…»" },
-            { "id": "B", "text": "Gộp cả hai vào một câu dài duy nhất" },
+            { "id": "A", "text": "Gộp cả hai vấn đề vào một câu dài duy nhất bằng «and»" },
+            { "id": "B", "text": "Hai câu riêng, nối bằng «Unfortunately…» và «In addition…»" },
             { "id": "C", "text": "Chỉ nêu vấn đề nghiêm trọng hơn" },
-            { "id": "D", "text": "Nêu ở hai đoạn cách xa nhau trong thư" }
+            { "id": "D", "text": "Nêu ở hai đoạn cách xa nhau, một ở đầu và một ở cuối thư" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Tách rõ hai câu để giám khảo đếm được 2 mission. Gộp thành một câu dài rất dễ bị tính là 1."
         },
         {
@@ -61,12 +61,12 @@
           "id": "t4-2-e5",
           "question": "Từ nối nào dùng để thêm vấn đề THỨ HAI?",
           "options": [
-            { "id": "A", "text": "In addition," },
+            { "id": "A", "text": "Therefore," },
             { "id": "B", "text": "However," },
-            { "id": "C", "text": "Therefore," },
+            { "id": "C", "text": "In addition," },
             { "id": "D", "text": "Otherwise," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "«In addition» / «Also» / «Furthermore» dùng để bổ sung. «However» là tương phản, «Therefore» là kết quả, «Otherwise» là phương án thay thế."
         },
         {
@@ -74,12 +74,12 @@
           "id": "t4-2-e6",
           "question": "Từ nối nào dùng để đưa ra PHƯƠNG ÁN THAY THẾ?",
           "options": [
-            { "id": "A", "text": "Otherwise," },
+            { "id": "A", "text": "As a result," },
             { "id": "B", "text": "In addition," },
             { "id": "C", "text": "For example," },
-            { "id": "D", "text": "As a result," }
+            { "id": "D", "text": "Otherwise," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "«Otherwise» và «Alternatively» đều dùng khi bạn vừa nêu phương án 1 và chuyển sang phương án 2. Bài mẫu trong giáo trình dùng đúng «Otherwise»."
         },
         {
@@ -88,8 +88,8 @@
           "question": "Directions ghi «explain why the problem happened». Câu nào hoàn thành mission này?",
           "options": [
             { "id": "A", "text": "Our computer showed that there was one book left, but that turned out to be wrong." },
-            { "id": "B", "text": "I would like to apologize for the problem." },
-            { "id": "C", "text": "Would you like a refund?" },
+            { "id": "B", "text": "I would like to apologize for the problem with your recent book order." },
+            { "id": "C", "text": "Would you like a full refund or a replacement copy of the book?" },
             { "id": "D", "text": "Sincerely yours," }
           ],
           "correctAnswers": ["A"],
@@ -100,13 +100,13 @@
           "id": "t4-2-e8",
           "question": "Câu nào thuộc nhóm HỎI THÔNG TIN?",
           "options": [
-            { "id": "A", "text": "Could you tell me how much the annual fee is?" },
-            { "id": "B", "text": "Our annual fee is 540 dollars." },
+            { "id": "A", "text": "Our annual fee is 540 dollars." },
+            { "id": "B", "text": "Could you tell me how much the annual fee is?" },
             { "id": "C", "text": "I am attaching our price list." },
             { "id": "D", "text": "We have full assurance that it will not happen again." }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "B và C là CUNG CẤP thông tin, D là câu kết trấn an. Chỉ A là đi hỏi."
+          "correctAnswers": ["B"],
+          "explanation": "A và C là CUNG CẤP thông tin, D là câu kết trấn an. Chỉ B là đi hỏi."
         }
       ]
     },

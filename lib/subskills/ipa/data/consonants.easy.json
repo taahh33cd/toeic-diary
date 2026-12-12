@@ -30,11 +30,11 @@
       "title": "Minimal pairs: /t/ vs /d/",
       "instruction": "Nghe từ được phát, chọn đúng từ bạn nghe.",
       "items": [
-        { "kind": "audiochoice", "audio": "dime", "options": ["time", "dime"], "correct": 1, "explanation": "/d/ — dime. time có /t/." },
-        { "kind": "audiochoice", "audio": "tie", "options": ["tie", "die"], "correct": 0, "explanation": "/t/ — tie. die có /d/." },
-        { "kind": "audiochoice", "audio": "den", "options": ["ten", "den"], "correct": 1, "explanation": "/d/ — den. ten có /t/." },
-        { "kind": "audiochoice", "audio": "town", "options": ["town", "down"], "correct": 0, "explanation": "/t/ — town. down có /d/." },
-        { "kind": "audiochoice", "audio": "code", "options": ["coat", "code"], "correct": 1, "explanation": "/d/ cuối — code. coat có /t/." }
+        { "kind": "audiochoice", "audio": "dime", "options": ["dime", "time"], "correct": 0, "explanation": "/d/ — dime. time có /t/." },
+        { "kind": "audiochoice", "audio": "tie", "options": ["die", "tie"], "correct": 1, "explanation": "/t/ — tie. die có /d/." },
+        { "kind": "audiochoice", "audio": "den", "options": ["den", "ten"], "correct": 0, "explanation": "/d/ — den. ten có /t/." },
+        { "kind": "audiochoice", "audio": "town", "options": ["down", "town"], "correct": 1, "explanation": "/t/ — town. down có /d/." },
+        { "kind": "audiochoice", "audio": "code", "options": ["code", "coat"], "correct": 0, "explanation": "/d/ cuối — code. coat có /t/." }
       ]
     },
     {
@@ -52,9 +52,9 @@
       "title": "Minimal pairs: /s/ vs /z/",
       "instruction": "Nghe từ được phát, chọn đúng từ bạn nghe.",
       "items": [
-        { "kind": "audiochoice", "audio": "zip", "options": ["sip", "zip"], "correct": 1, "explanation": "/z/ — zip. sip có /s/." },
-        { "kind": "audiochoice", "audio": "sue", "options": ["sue", "zoo"], "correct": 0, "explanation": "/s/ — sue. zoo có /z/." },
-        { "kind": "audiochoice", "audio": "buzz", "options": ["bus", "buzz"], "correct": 1, "explanation": "/z/ cuối — buzz. bus có /s/." },
+        { "kind": "audiochoice", "audio": "zip", "options": ["zip", "sip"], "correct": 0, "explanation": "/z/ — zip. sip có /s/." },
+        { "kind": "audiochoice", "audio": "sue", "options": ["zoo", "sue"], "correct": 1, "explanation": "/s/ — sue. zoo có /z/." },
+        { "kind": "audiochoice", "audio": "buzz", "options": ["buzz", "bus"], "correct": 0, "explanation": "/z/ cuối — buzz. bus có /s/." },
         { "kind": "audiochoice", "audio": "prize", "options": ["price", "prize"], "correct": 1, "explanation": "/z/ cuối — prize. price có /s/." },
         { "kind": "audiochoice", "audio": "race", "options": ["race", "raise"], "correct": 0, "explanation": "/s/ cuối — race. raise có /z/." }
       ]
@@ -63,11 +63,11 @@
       "title": "Sound ID: phụ âm đầu",
       "instruction": "Đọc từ và chọn phụ âm ĐẦU của từ.",
       "items": [
-        { "kind": "soundid", "display": "photo", "options": ["/f/", "/p/"], "correct": 0, "explanation": "photo — /ˈfoʊtoʊ/, 'ph' đọc /f/." },
+        { "kind": "soundid", "display": "photo", "options": ["/p/", "/f/"], "correct": 1, "explanation": "photo — /ˈfoʊtoʊ/, 'ph' đọc /f/." },
         { "kind": "soundid", "display": "vehicle", "options": ["/v/", "/f/"], "correct": 0, "explanation": "vehicle — /ˈviːɪkəl/, đầu /v/." },
-        { "kind": "soundid", "display": "chemical", "options": ["/k/", "/tʃ/"], "correct": 0, "explanation": "chemical — /ˈkemɪkəl/, 'ch' đọc /k/." },
+        { "kind": "soundid", "display": "chemical", "options": ["/tʃ/", "/k/"], "correct": 1, "explanation": "chemical — /ˈkemɪkəl/, 'ch' đọc /k/." },
         { "kind": "soundid", "display": "guarantee", "options": ["/ɡ/", "/dʒ/"], "correct": 0, "explanation": "guarantee — /ˌɡærənˈtiː/, đầu /ɡ/." },
-        { "kind": "soundid", "display": "receipt", "options": ["/r/", "/s/"], "correct": 0, "explanation": "receipt — /rɪˈsiːt/, đầu /r/." }
+        { "kind": "soundid", "display": "receipt", "options": ["/s/", "/r/"], "correct": 1, "explanation": "receipt — /rɪˈsiːt/, đầu /r/." }
       ]
     },
     {
@@ -75,9 +75,9 @@
       "instruction": "Chọn phụ âm ĐẦU thực sự được phát âm.",
       "items": [
         { "kind": "soundid", "display": "knife", "options": ["/n/", "/k/"], "correct": 0, "explanation": "knife — /naɪf/, 'k' câm → /n/." },
-        { "kind": "soundid", "display": "write", "options": ["/r/", "/w/"], "correct": 0, "explanation": "write — /raɪt/, 'w' câm → /r/." },
+        { "kind": "soundid", "display": "write", "options": ["/w/", "/r/"], "correct": 1, "explanation": "write — /raɪt/, 'w' câm → /r/." },
         { "kind": "soundid", "display": "psychology", "options": ["/s/", "/p/"], "correct": 0, "explanation": "psychology — /saɪˈkɑːlədʒi/, 'p' câm → /s/." },
-        { "kind": "soundid", "display": "science", "options": ["/s/", "/sk/"], "correct": 0, "explanation": "science — /ˈsaɪəns/, 'sc' đọc /s/." },
+        { "kind": "soundid", "display": "science", "options": ["/sk/", "/s/"], "correct": 1, "explanation": "science — /ˈsaɪəns/, 'sc' đọc /s/." },
         { "kind": "soundid", "display": "honest", "options": ["/ɑː/", "/h/"], "correct": 0, "explanation": "honest — /ˈɑːnɪst/, 'h' câm → bắt đầu bằng nguyên âm." }
       ]
     },
@@ -96,10 +96,10 @@
       "title": "Odd one out: phụ âm đầu khác",
       "instruction": "Chọn từ có phụ âm ĐẦU khác ba từ còn lại.",
       "items": [
-        { "kind": "oddoneout", "options": ["photo", "phone", "point", "fun"], "correct": 2, "explanation": "point đầu /p/; photo, phone, fun đều /f/." },
-        { "kind": "oddoneout", "options": ["city", "cent", "cell", "cat"], "correct": 3, "explanation": "cat đầu /k/; city, cent, cell đều /s/." },
-        { "kind": "oddoneout", "options": ["give", "gym", "goal", "gate"], "correct": 1, "explanation": "gym đầu /dʒ/; give, goal, gate đều /ɡ/." },
-        { "kind": "oddoneout", "options": ["hour", "honest", "house", "heir"], "correct": 2, "explanation": "house phát âm /h/; hour, honest, heir có 'h' câm." },
+        { "kind": "oddoneout", "options": ["point", "phone", "photo", "fun"], "correct": 0, "explanation": "point đầu /p/; photo, phone, fun đều /f/." },
+        { "kind": "oddoneout", "options": ["city", "cat", "cell", "cent"], "correct": 1, "explanation": "cat đầu /k/; city, cent, cell đều /s/." },
+        { "kind": "oddoneout", "options": ["give", "goal", "gym", "gate"], "correct": 2, "explanation": "gym đầu /dʒ/; give, goal, gate đều /ɡ/." },
+        { "kind": "oddoneout", "options": ["hour", "honest", "heir", "house"], "correct": 3, "explanation": "house phát âm /h/; hour, honest, heir có 'h' câm." },
         { "kind": "oddoneout", "options": ["chef", "chair", "cheese", "check"], "correct": 0, "explanation": "chef đầu /ʃ/; chair, cheese, check đều /tʃ/." }
       ]
     },
@@ -109,9 +109,9 @@
       "items": [
         { "kind": "oddoneout", "options": ["cat", "cent", "cut", "cost"], "correct": 1, "explanation": "cent đầu /s/; cat, cut, cost đều /k/." },
         { "kind": "oddoneout", "options": ["gym", "giant", "gate", "general"], "correct": 2, "explanation": "gate đầu /ɡ/; gym, giant, general đều /dʒ/." },
-        { "kind": "oddoneout", "options": ["sure", "sugar", "sun", "session"], "correct": 2, "explanation": "sun đầu /s/; sure, sugar, session đều /ʃ/." },
-        { "kind": "oddoneout", "options": ["cell", "circle", "cake", "cinema"], "correct": 2, "explanation": "cake đầu /k/; cell, circle, cinema đều /s/." },
-        { "kind": "oddoneout", "options": ["chef", "shop", "chair", "shine"], "correct": 2, "explanation": "chair đầu /tʃ/; chef, shop, shine đều /ʃ/." }
+        { "kind": "oddoneout", "options": ["sure", "sugar", "session", "sun"], "correct": 3, "explanation": "sun đầu /s/; sure, sugar, session đều /ʃ/." },
+        { "kind": "oddoneout", "options": ["cake", "circle", "cell", "cinema"], "correct": 0, "explanation": "cake đầu /k/; cell, circle, cinema đều /s/." },
+        { "kind": "oddoneout", "options": ["chef", "chair", "shop", "shine"], "correct": 1, "explanation": "chair đầu /tʃ/; chef, shop, shine đều /ʃ/." }
       ]
     }
   ]

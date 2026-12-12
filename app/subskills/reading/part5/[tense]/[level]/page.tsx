@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { getTenseConfig, isLevelUnlocked } from "@/lib/subskills/reading";
 import { tenseToPartKey, type LevelSlug, type BestScore } from "@/lib/subskills/reading/types";
@@ -35,8 +35,7 @@ export default async function LevelQuizPage({ params }: Props) {
   const levelConfig = config.levels.find((l) => l.slug === levelSlug);
 
   // Auth check
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect(`/auth/login?next=/subskills/reading/part5/${tense}/${level}`);
 
   // Check TEST account

@@ -10,8 +10,8 @@
       "items": [
         { "kind": "audiochoice", "audio": "pool", "options": ["pull", "pool"], "correct": 1, "explanation": "/uː/ dài — pool. pull có /ʊ/ ngắn." },
         { "kind": "audiochoice", "audio": "full", "options": ["full", "fool"], "correct": 0, "explanation": "/ʊ/ ngắn — full. fool có /uː/ dài." },
-        { "kind": "audiochoice", "audio": "look", "options": ["look", "Luke"], "correct": 0, "explanation": "/ʊ/ ngắn — look. Luke có /uː/ dài." },
-        { "kind": "audiochoice", "audio": "suit", "options": ["soot", "suit"], "correct": 1, "explanation": "/uː/ dài — suit. soot có /ʊ/ ngắn." },
+        { "kind": "audiochoice", "audio": "look", "options": ["Luke", "look"], "correct": 1, "explanation": "/ʊ/ ngắn — look. Luke có /uː/ dài." },
+        { "kind": "audiochoice", "audio": "suit", "options": ["suit", "soot"], "correct": 0, "explanation": "/uː/ dài — suit. soot có /ʊ/ ngắn." },
         { "kind": "audiochoice", "audio": "food", "options": ["foot", "food"], "correct": 1, "explanation": "/uː/ dài — food. foot có /ʊ/ ngắn." }
       ]
     },
@@ -19,19 +19,19 @@
       "title": "Minimal pairs: /ɔː/ vs /oʊ/",
       "instruction": "Nghe từ được phát, chọn đúng từ bạn nghe.",
       "items": [
-        { "kind": "audiochoice", "audio": "coat", "options": ["caught", "coat"], "correct": 1, "explanation": "/oʊ/ — coat. caught có /ɔː/." },
-        { "kind": "audiochoice", "audio": "ball", "options": ["ball", "bowl"], "correct": 0, "explanation": "/ɔː/ — ball. bowl có /oʊ/." },
-        { "kind": "audiochoice", "audio": "low", "options": ["law", "low"], "correct": 1, "explanation": "/oʊ/ — low. law có /ɔː/." },
-        { "kind": "audiochoice", "audio": "bought", "options": ["bought", "boat"], "correct": 0, "explanation": "/ɔː/ — bought. boat có /oʊ/." },
-        { "kind": "audiochoice", "audio": "so", "options": ["saw", "so"], "correct": 1, "explanation": "/oʊ/ — so. saw có /ɔː/." }
+        { "kind": "audiochoice", "audio": "coat", "options": ["coat", "caught"], "correct": 0, "explanation": "/oʊ/ — coat. caught có /ɔː/." },
+        { "kind": "audiochoice", "audio": "ball", "options": ["bowl", "ball"], "correct": 1, "explanation": "/ɔː/ — ball. bowl có /oʊ/." },
+        { "kind": "audiochoice", "audio": "low", "options": ["low", "law"], "correct": 0, "explanation": "/oʊ/ — low. law có /ɔː/." },
+        { "kind": "audiochoice", "audio": "bought", "options": ["boat", "bought"], "correct": 1, "explanation": "/ɔː/ — bought. boat có /oʊ/." },
+        { "kind": "audiochoice", "audio": "so", "options": ["so", "saw"], "correct": 0, "explanation": "/oʊ/ — so. saw có /ɔː/." }
       ]
     },
     {
       "title": "Minimal pairs: /æ/ vs /ɑː/",
       "instruction": "Nghe từ được phát, chọn đúng từ bạn nghe.",
       "items": [
-        { "kind": "audiochoice", "audio": "cat", "options": ["cat", "cot"], "correct": 0, "explanation": "/æ/ — cat. cot có /ɑː/." },
-        { "kind": "audiochoice", "audio": "lock", "options": ["lack", "lock"], "correct": 1, "explanation": "/ɑː/ — lock. lack có /æ/." },
+        { "kind": "audiochoice", "audio": "cat", "options": ["cot", "cat"], "correct": 1, "explanation": "/æ/ — cat. cot có /ɑː/." },
+        { "kind": "audiochoice", "audio": "lock", "options": ["lock", "lack"], "correct": 0, "explanation": "/ɑː/ — lock. lack có /æ/." },
         { "kind": "audiochoice", "audio": "cop", "options": ["cap", "cop"], "correct": 1, "explanation": "/ɑː/ — cop. cap có /æ/." },
         { "kind": "audiochoice", "audio": "stack", "options": ["stack", "stock"], "correct": 0, "explanation": "/æ/ — stack. stock có /ɑː/." },
         { "kind": "audiochoice", "audio": "top", "options": ["tap", "top"], "correct": 1, "explanation": "/ɑː/ — top. tap có /æ/." }
@@ -78,7 +78,7 @@
         { "kind": "soundid", "display": "cover", "options": ["/ʊ/", "/ʌ/"], "correct": 1, "explanation": "cover — /ˈkʌvər/, /ʌ/." },
         { "kind": "soundid", "display": "sugar", "options": ["/ʊ/", "/ʌ/"], "correct": 0, "explanation": "sugar — /ˈʃʊɡər/, /ʊ/." },
         { "kind": "soundid", "display": "money", "options": ["/ʊ/", "/ʌ/"], "correct": 1, "explanation": "money — /ˈmʌni/, /ʌ/." },
-        { "kind": "soundid", "display": "put", "options": ["/ʊ/", "/ʌ/"], "correct": 0, "explanation": "put — /pʊt/, /ʊ/." }
+        { "kind": "soundid", "display": "put", "options": ["/ʌ/", "/ʊ/"], "correct": 1, "explanation": "put — /pʊt/, /ʊ/." }
       ]
     },
     {
@@ -96,11 +96,11 @@
       "title": "Odd one out: nguyên âm khác",
       "instruction": "Chọn từ có nguyên âm KHÁC ba từ còn lại.",
       "items": [
-        { "kind": "oddoneout", "options": ["pool", "move", "good", "tune"], "correct": 2, "explanation": "good có /ʊ/; pool, move, tune đều /uː/." },
-        { "kind": "oddoneout", "options": ["book", "cook", "look", "moon"], "correct": 3, "explanation": "moon có /uː/; book, cook, look đều /ʊ/." },
+        { "kind": "oddoneout", "options": ["pool", "good", "move", "tune"], "correct": 1, "explanation": "good có /ʊ/; pool, move, tune đều /uː/." },
+        { "kind": "oddoneout", "options": ["book", "cook", "moon", "look"], "correct": 2, "explanation": "moon có /uː/; book, cook, look đều /ʊ/." },
         { "kind": "oddoneout", "options": ["ball", "call", "tall", "cool"], "correct": 3, "explanation": "cool có /uː/; ball, call, tall đều /ɔː/." },
-        { "kind": "oddoneout", "options": ["note", "road", "cost", "soap"], "correct": 2, "explanation": "cost có /ɔː/; note, road, soap đều /oʊ/." },
-        { "kind": "oddoneout", "options": ["boat", "home", "gold", "gone"], "correct": 3, "explanation": "gone có /ɔː/; boat, home, gold đều /oʊ/." }
+        { "kind": "oddoneout", "options": ["cost", "road", "note", "soap"], "correct": 0, "explanation": "cost có /ɔː/; note, road, soap đều /oʊ/." },
+        { "kind": "oddoneout", "options": ["boat", "gone", "gold", "home"], "correct": 1, "explanation": "gone có /ɔː/; boat, home, gold đều /oʊ/." }
       ]
     },
     {
@@ -108,9 +108,9 @@
       "instruction": "Chọn từ có nguyên âm KHÁC ba từ còn lại.",
       "items": [
         { "kind": "oddoneout", "options": ["food", "room", "good", "school"], "correct": 2, "explanation": "good có /ʊ/; food, room, school đều /uː/." },
-        { "kind": "oddoneout", "options": ["four", "more", "note", "door"], "correct": 2, "explanation": "note có /oʊ/; four, more, door đều /ɔː/." },
-        { "kind": "oddoneout", "options": ["nut", "cut", "put", "sun"], "correct": 2, "explanation": "put có /ʊ/; nut, cut, sun đều /ʌ/." },
-        { "kind": "oddoneout", "options": ["work", "word", "warm", "world"], "correct": 2, "explanation": "warm có /ɔː/; work, word, world đều /ɜː/." },
+        { "kind": "oddoneout", "options": ["four", "more", "door", "note"], "correct": 3, "explanation": "note có /oʊ/; four, more, door đều /ɔː/." },
+        { "kind": "oddoneout", "options": ["put", "cut", "nut", "sun"], "correct": 0, "explanation": "put có /ʊ/; nut, cut, sun đều /ʌ/." },
+        { "kind": "oddoneout", "options": ["work", "warm", "word", "world"], "correct": 1, "explanation": "warm có /ɔː/; work, word, world đều /ɜː/." },
         { "kind": "oddoneout", "options": ["boot", "suit", "foot", "true"], "correct": 2, "explanation": "foot có /ʊ/; boot, suit, true đều /uː/." }
       ]
     }

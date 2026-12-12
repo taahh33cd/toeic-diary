@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { PRODUCT_NAME, fmtDateVn } from "@/lib/payment/khoa0-plans";
 
 const TERRA = "#C4622D";
 const INK = "#3D2B1F";
@@ -17,6 +18,7 @@ const CONFETTI = ["#C4622D", "#4A7C59", "#E0A458", "#6366f1", "#e55a6b"];
  */
 export function CourseUnlockCelebration() {
   const [show, setShow] = useState(false);
+  const [until, setUntil] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -24,7 +26,10 @@ export function CourseUnlockCelebration() {
       try {
         const res = await fetch("/api/me/course-unlock");
         const data = await res.json();
-        if (!cancelled && data.celebrate) setShow(true);
+        if (!cancelled && data.celebrate) {
+          setUntil(data.premiumUntil ?? null);
+          setShow(true);
+        }
       } catch {
         /* ignore */
       }
@@ -87,7 +92,8 @@ export function CourseUnlockCelebration() {
           Chúc mừng! Bạn đã được mở khoá
         </h2>
         <p style={{ fontSize: "0.9rem", color: SEPIA, lineHeight: 1.7, marginBottom: "1.75rem" }}>
-          Tài khoản của bạn đã kích hoạt <strong>Khoá 0 — Tự luyện trọn đời</strong>.
+          Tài khoản của bạn đã kích hoạt{" "}
+          <strong>{until ? `${PRODUCT_NAME} đến ${fmtDateVn(until)}` : `${PRODUCT_NAME} trọn đời`}</strong>.
           Toàn bộ bài luyện nghe Part 1–4, ngữ pháp và đọc hiểu giờ đã mở khoá không
           giới hạn. Chúc bạn học vui! 🚀
         </p>

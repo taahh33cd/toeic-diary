@@ -70,6 +70,7 @@ export async function checkEvidence(
             : {}),
           score: { gte: spec.minScore },
           completedAt: { gte: since },
+          ...(spec.finalOnly ? { itemIdx: null } : {}),
         },
         select: { id: true, exerciseIndex: true, score: true, completedAt: true },
         orderBy: { completedAt: "desc" },

@@ -28,11 +28,11 @@
           "instruction": "Nếu nói hết ý mà vẫn còn 8 giây, nên làm gì?",
           "options": [
             { "id": "A", "text": "Im lặng chờ hết giờ" },
-            { "id": "B", "text": "Nhắc lại thông tin quan trọng nhất rồi thêm câu chốt lịch sự" },
-            { "id": "C", "text": "Nói “um…” cho tới khi hết giờ" },
+            { "id": "B", "text": "Nói “um…” cho tới khi hết giờ" },
+            { "id": "C", "text": "Nhắc lại thông tin quan trọng nhất rồi thêm câu chốt lịch sự" },
             { "id": "D", "text": "Bịa thêm một mục không có trên hồ sơ" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "“Let me repeat that…” hoặc “Would you like me to repeat any of that?” lấp chỗ trống rất tự nhiên. Bịa thông tin thì mất điểm nội dung ngay."
         },
         {
@@ -41,11 +41,11 @@
           "instruction": "Ứng viên có mấy bằng cấp trong mục Education?",
           "options": [
             { "id": "A", "text": "Một" },
-            { "id": "B", "text": "Hai" },
+            { "id": "B", "text": "Không ghi" },
             { "id": "C", "text": "Ba" },
-            { "id": "D", "text": "Không ghi" }
+            { "id": "D", "text": "Hai" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Bachelor's in culinary arts, Boston University (2013) và Associate's in hospitality management, Boston Community College (2009). Hai mục là vừa đủ cho 30 giây."
         },
         {
@@ -53,12 +53,12 @@
           "type": "multiple_choice",
           "instruction": "Cách nào KHÔNG nên dùng để kéo dài câu trả lời?",
           "options": [
-            { "id": "A", "text": "Nói đầy đủ tên trường thay vì nói tắt" },
+            { "id": "A", "text": "Lặp đi lặp lại “and… and… and…”" },
             { "id": "B", "text": "Thêm năm tốt nghiệp cho mỗi bằng" },
-            { "id": "C", "text": "Lặp đi lặp lại “and… and… and…”" },
+            { "id": "C", "text": "Nói đầy đủ tên trường thay vì nói tắt" },
             { "id": "D", "text": "Thêm câu tổng quan mở đầu" }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["A"],
           "explanation": "Lặp từ nối là dấu hiệu ngập ngừng, bị trừ điểm độ trôi chảy. Kéo dài phải bằng thông tin thật, không bằng từ đệm."
         },
         {

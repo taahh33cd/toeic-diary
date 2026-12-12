@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { prisma } from "@/lib/db/prisma";
+import { tuLuyenStatus } from "@/components/course/TuLuyenPlans";
+import { PRODUCT_NAME, daysLeft, fmtDateVn } from "@/lib/payment/khoa0-plans";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 
 export const metadata = {
   title: "Đăng ký khoá học | Anh Hiếu²",
@@ -41,12 +44,18 @@ const COURSES = [
 ];
 
 export default async function OnboardingIncompletePage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/journal");
 
   const role = (user.app_metadata?.role as string | undefined) ?? "student";
   if (role === "teacher" || role === "admin") redirect("/admin");
+
+  const profile = await prisma.profile
+    .findUnique({ where: { id: user.id }, select: { enrolledCourses: true, premiumUntil: true } })
+    .catch(() => null);
+  const plan = tuLuyenStatus(profile);
+  const left = plan.kind === "active" ? daysLeft(plan.until) : null;
+  const renewSoon = left !== null && left <= 3;
 
   return (
     <div
@@ -61,6 +70,60 @@ export default async function OnboardingIncompletePage() {
       }}
     >
       <div style={{ width: "100%", maxWidth: 480 }}>
+
+        {/* Gói Tự luyện — status / renewal / pitch */}
+        <div
+          style={{
+            background: "#FAE8DB",
+            borderRadius: 16,
+            border: "1.5px solid #C4622D55",
+            borderTop: "3px solid #C4622D",
+            padding: "1.25rem 1.25rem 1.1rem",
+            marginBottom: "1rem",
+            textAlign: "center",
+          }}
+        >
+          <p style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C4622D", marginBottom: 6 }}>
+            ☕ {PRODUCT_NAME}
+          </p>
+          {plan.kind === "lifetime" || plan.kind === "active" ? (
+            <>
+              <p style={{ fontWeight: 700, fontSize: "1.05rem", color: "#3D2B1F", marginBottom: 4 }}>
+                {plan.kind === "lifetime" ? "Gói trọn đời — học không giới hạn" : `Còn ${left} ngày · đến ${fmtDateVn(plan.until)}`}
+              </p>
+              {renewSoon && (
+                <p style={{ fontSize: "0.82rem", color: "#a8421a", marginBottom: 6 }}>
+                  Sắp hết hạn — gia hạn sớm vẫn được cộng nối tiếp.
+                </p>
+              )}
+              <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap", marginTop: 10 }}>
+                <Link href="/dictation" style={{ padding: "10px 20px", borderRadius: 8, background: "#C4622D", color: "#fff", fontWeight: 700, fontSize: "0.88rem", textDecoration: "none" }}>
+                  Vào luyện ngay →
+                </Link>
+                {plan.kind === "active" && (
+                  <Link href="/course/khoa-0?plan=12" style={{ padding: "10px 20px", borderRadius: 8, border: "2px solid #C4622D", color: "#C4622D", fontWeight: 700, fontSize: "0.88rem", textDecoration: "none" }}>
+                    Gia hạn
+                  </Link>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <p style={{ fontWeight: 700, fontSize: "1.05rem", color: "#3D2B1F", marginBottom: 4 }}>
+                {plan.kind === "expired" ? `Gói đã hết hạn ngày ${fmtDateVn(plan.until)}` : "Luyện không giới hạn — chỉ từ 25k/tháng"}
+              </p>
+              <p style={{ fontSize: "0.82rem", color: "#6B4C2A", lineHeight: 1.6, marginBottom: 10 }}>
+                Toàn bộ đề ETS, nghe chép Part 1–4, ngữ pháp, đọc hiểu và AI chấm Writing/Speaking.
+              </p>
+              <Link href="/course/khoa-0?plan=12" style={{ display: "block", padding: "12px 20px", borderRadius: 8, background: "#C4622D", color: "#fff", fontWeight: 700, fontSize: "0.92rem", textDecoration: "none" }}>
+                {plan.kind === "expired" ? "Gia hạn Gói Tự luyện →" : "Mở khoá Gói Tự luyện →"}
+              </Link>
+              <Link href="/dictation" style={{ display: "inline-block", marginTop: 8, fontSize: "0.8rem", color: "#9A8672", textDecoration: "none" }}>
+                Hoặc dùng thử miễn phí 120 phút
+              </Link>
+            </>
+          )}
+        </div>
 
         {/* Card */}
         <div
@@ -169,7 +232,7 @@ export default async function OnboardingIncompletePage() {
               boxSizing: "border-box",
             }}
           >
-            Xem chi tiết & đăng ký →
+            Xem khoá học có giáo viên →
           </Link>
 
           {/* Logout */}

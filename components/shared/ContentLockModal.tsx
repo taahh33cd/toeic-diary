@@ -73,13 +73,13 @@ export function ContentLockModal() {
             marginBottom: "1.75rem",
           }}
         >
-          Bạn chưa đăng ký khoá học nào. Hãy xem các gói học và đăng ký để
-          truy cập toàn bộ nội dung Dictation, Ngữ pháp và Reading.
+          Mở khoá Gói Tự luyện — chỉ từ 25k/tháng — để truy cập toàn bộ nội dung
+          Dictation, Ngữ pháp và Reading.
         </p>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
           <Link
-            href="/course"
+            href="/course/khoa-0?plan=12"
             style={{
               display: "block",
               padding: "12px 24px",
@@ -94,7 +94,7 @@ export function ContentLockModal() {
             onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = "0.88"; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = "1"; }}
           >
-            Xem khoá học →
+            Mở khoá Gói Tự luyện →
           </Link>
 
           <Link

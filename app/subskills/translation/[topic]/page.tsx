@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Lock, CheckCircle2, Sparkles } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { getTopicConfig, isLevelUnlocked } from "@/lib/subskills/translation";
 import { topicToPartKey, type BestScore } from "@/lib/subskills/translation/types";
@@ -21,10 +21,7 @@ export default async function TranslationTopicPage({ params }: Props) {
   const config = getTopicConfig(topic);
   if (!config) notFound();
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect(`/auth/login?next=/subskills/translation/${topic}`);
 
   const profile = await prisma.profile

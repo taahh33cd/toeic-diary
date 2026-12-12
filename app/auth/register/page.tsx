@@ -15,6 +15,13 @@ const BORDER = "#D9C9B8";
 const SERIF  = "'Lora', Georgia, serif";
 const GRAIN  = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E")`;
 
+/** `?next=/path` survives sign-up so e.g. a buyer lands back on checkout. */
+function callbackUrl(): string {
+  const next = new URLSearchParams(window.location.search).get("next");
+  const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+  return `${window.location.origin}/api/auth/callback${safe ? `?next=${encodeURIComponent(safe)}` : ""}`;
+}
+
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
@@ -53,6 +60,14 @@ export default function RegisterPage() {
   const [displayName, setDisplayName] = useState("");
   const [loading, setLoading]         = useState(false);
   const [error, setError]             = useState("");
+  // Carry `?next=` over to login (e.g. a buyer who already has an account).
+  const toLogin = (e: React.MouseEvent) => {
+    const next = new URLSearchParams(window.location.search).get("next");
+    if (next?.startsWith("/") && !next.startsWith("//")) {
+      e.preventDefault();
+      window.location.href = `/auth/login?next=${encodeURIComponent(next)}`;
+    }
+  };
   const [success, setSuccess]         = useState(false);
   const [focused, setFocused]         = useState<string | null>(null);
 
@@ -66,7 +81,7 @@ export default function RegisterPage() {
       password,
       options: {
         data: { full_name: displayName },
-        emailRedirectTo: `${window.location.origin}/api/auth/callback`,
+        emailRedirectTo: callbackUrl(),
       },
     });
     if (error) { setError(error.message); setLoading(false); }
@@ -77,7 +92,7 @@ export default function RegisterPage() {
     const supabase = createClient();
     await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/api/auth/callback` },
+      options: { redirectTo: callbackUrl() },
     });
   };
 
@@ -131,7 +146,7 @@ export default function RegisterPage() {
               Kiểm tra hộp thư và click vào link để kích hoạt tài khoản.
             </p>
             <Link
-              href="/auth/login"
+              href="/auth/login" onClick={toLogin}
               style={{
                 display: "inline-flex",
                 padding: "10px 24px",
@@ -269,7 +284,7 @@ export default function RegisterPage() {
 
         <p style={{ textAlign: "center", marginTop: "1rem", fontSize: "0.84rem", color: SEPIA }}>
           Đã có tài khoản?{" "}
-          <Link href="/auth/login" style={{ color: TERRA, fontWeight: 700, textDecoration: "none" }}>
+          <Link href="/auth/login" onClick={toLogin} style={{ color: TERRA, fontWeight: 700, textDecoration: "none" }}>
             Đăng nhập
           </Link>
         </p>

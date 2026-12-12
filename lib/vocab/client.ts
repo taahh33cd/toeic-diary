@@ -46,6 +46,8 @@ export interface DeckDetail {
   progress: ProgressRow[];
   /** wordKey → cấp TOEIC (chỉ những từ đã gắn cấp) */
   levels?: Record<string, string>;
+  /** Bộ thêm từ thư viện: tự cập nhật theo bản gốc nên không sửa/chia sẻ được */
+  managed?: boolean;
 }
 
 export interface CardDraft {
@@ -193,6 +195,15 @@ export function wordIsDue(w: Pick<WordRow, "mastered" | "dueAt">): boolean {
   return w.dueAt === null || new Date(w.dueAt) <= new Date();
 }
 
+/** Thứ tự ôn: đến hạn (lâu nhất trước) → đang học (sắp đến hạn trước) → đã thuộc. */
+export function xepThuTuOn(words: WordRow[]): WordRow[] {
+  const t = (w: WordRow) => (w.dueAt ? new Date(w.dueAt).getTime() : 0);
+  const due = words.filter(wordIsDue).sort((a, b) => t(a) - t(b));
+  const learning = words.filter((w) => !w.mastered && !wordIsDue(w)).sort((a, b) => t(a) - t(b));
+  const mastered = words.filter((w) => w.mastered);
+  return [...due, ...learning, ...mastered];
+}
+
 // ── Tra từ & cấp độ ─────────────────────────────────────────────────────────
 
 export type Level = "550" | "650" | "750" | "850";
@@ -288,22 +299,21 @@ export interface LibraryDeck {
   id: string;
   title: string;
   description: string | null;
-  slug: string;
+  /** null khi tài khoản chưa mở khoá (không cho xem trước) */
+  slug: string | null;
   part: number | null;
   cardCount: number;
-  /** Cấp chiếm nhiều nhất trong bộ; null = chưa gắn cấp */
-  level: string | null;
-  tacGia: string | null;
   capNhat: string;
+  dangLuc: string | null;
   /** Số từ trong bộ mà mình đã học rồi — tiến độ gắn theo từ nên không mất. */
   daHocTrongBo: number;
-  /** Id bản sao trong kho của mình, null nếu chưa lấy. */
+  /** Id bản trong sổ của mình, null nếu chưa thêm. */
   banSaoCuaToi: string | null;
 }
 
 export function listLibrary(part?: number) {
   const q = part ? `?part=${part}` : "";
-  return call<{ decks: LibraryDeck[] }>(`/api/flashcards/library${q}`);
+  return call<{ decks: LibraryDeck[]; locked: boolean }>(`/api/flashcards/library${q}`);
 }
 
 export async function cloneDeck(id: string) {
@@ -358,4 +368,130 @@ export function reportWordForm(id: string, note?: string) {
     method: "POST",
     body: JSON.stringify({ id, note }),
   });
+}
+
+// ── Game ôn từ ──────────────────────────────────────────────────────────────
+
+export type GameFinishInput =
+  | { kind: "session"; results: boolean[]; extra?: number; allMastered?: boolean; mastered?: number; preset?: "normal" | "quick" }
+  | { kind: "match"; timeMs: number; pairs: number; misses: number }
+  | { kind: "synonym"; correct: number; total: number; leftSec: number }
+  | { kind: "wordform"; correct: number; total: number }
+  | { kind: "rain"; cleared: number; level: number }
+  | { kind: "daily"; guesses: string[] };
+
+export interface GameFinishResult {
+  xp: number;
+  capped: boolean;
+  record: boolean;
+  previousBest: number | null;
+  bestCombo?: number;
+  todayXp: number;
+  goal: number;
+  streak: number;
+  rank: number | null;
+}
+
+export function finishGame(body: GameFinishInput) {
+  return call<GameFinishResult>("/api/vocab/games/finish", { method: "POST", body: JSON.stringify(body) });
+}
+
+export interface BoardRow {
+  rank: number;
+  name: string;
+  xp: number;
+  move: number | null;
+  isMe: boolean;
+}
+
+export interface GameStats {
+  todayXp: number;
+  goal: number;
+  streak: number;
+  bestMatchMs: number | null;
+  bestCombo: number;
+  top: BoardRow[];
+  me: BoardRow | null;
+  bestWordform: number | null;
+  bestRain: number | null;
+  daily: DailyStats;
+}
+
+export function getGameStats() {
+  return call<GameStats>("/api/vocab/games/stats");
+}
+
+export interface Leaderboard {
+  period: "week" | "month";
+  reset: string;
+  rows: BoardRow[];
+  me: BoardRow | null;
+  above: { name: string; gap: number } | null;
+  total: number;
+}
+
+export function getLeaderboard(period: "week" | "month") {
+  return call<Leaderboard>(`/api/vocab/leaderboard?period=${period}`);
+}
+
+export interface SynonymQuestion {
+  wordKey: string;
+  word: string;
+  meaningVi: string | null;
+  before: string;
+  target: string;
+  after: string;
+  options: string[];
+  answer: string;
+  note: string;
+}
+
+export function getSynonymRound() {
+  return call<{ questions: SynonymQuestion[]; message?: string }>("/api/vocab/games/synonym");
+}
+
+export function reportSynonym(wordKey: string, note?: string) {
+  return call<{ ok: true }>("/api/vocab/games/synonym/report", { method: "POST", body: JSON.stringify({ wordKey, note }) });
+}
+
+export interface WordformQuestion {
+  id: string;
+  wordKey: string;
+  cloze: string;
+  answer: string;
+  options: string[];
+  mine: boolean;
+}
+
+export function getWordformRound() {
+  return call<{ questions: WordformQuestion[] }>("/api/vocab/games/wordform");
+}
+
+export interface DailyStats {
+  day: string;
+  length: number;
+  played: number;
+  solvedCount: number;
+  avgTries: number | null;
+  mine: { solved: boolean; tries: number } | null;
+}
+
+export type DailyMark = "dung" | "co" | "khong";
+
+export interface DailyCheck {
+  length: number;
+  rows: { guess: string; marks: DailyMark[] }[];
+  solved: boolean;
+  over: boolean;
+  hint: string | null;
+  level: string;
+  answer: { word: string; meaning: string } | null;
+}
+
+export function getDaily() {
+  return call<DailyStats>("/api/vocab/games/daily");
+}
+
+export function checkDaily(guesses: string[]) {
+  return call<DailyCheck>("/api/vocab/games/daily", { method: "POST", body: JSON.stringify({ guesses }) });
 }

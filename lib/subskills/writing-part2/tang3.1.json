@@ -9,12 +9,12 @@
           "id": "t3-1-e1",
           "question": "E-mail đề ký tên «Kimberly Young». Xưng hô nào đúng?",
           "options": [
-            { "id": "A", "text": "Dear Ms. Young," },
+            { "id": "A", "text": "Dear Ms. Kimberly," },
             { "id": "B", "text": "Dear Kimberly," },
-            { "id": "C", "text": "Dear Ms. Kimberly," },
+            { "id": "C", "text": "Dear Ms. Young," },
             { "id": "D", "text": "To Whom It May Concern," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Quy tắc: Dear + Mr./Ms. + HỌ. «Young» là họ, «Kimberly» là tên riêng. Không bao giờ ghép Mr./Ms. với tên riêng."
         },
         {
@@ -22,12 +22,12 @@
           "id": "t3-1-e2",
           "question": "E-mail đề không ghi tên người gửi, chỉ ghi «Customer Service Department». Xưng hô nào đúng?",
           "options": [
-            { "id": "A", "text": "To the Customer Service Department," },
-            { "id": "B", "text": "Dear Mr. Customer Service," },
+            { "id": "A", "text": "Dear Sir," },
+            { "id": "B", "text": "Dear Mr. Customer Service Department," },
             { "id": "C", "text": "Hi Customer Service," },
-            { "id": "D", "text": "Dear Sir," }
+            { "id": "D", "text": "To the Customer Service Department," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "Chỉ biết tên bộ phận thì dùng «To the + tên bộ phận». Không bịa ra tên người, cũng không mặc định người nhận là nam («Dear Sir»)."
         },
         {
@@ -36,8 +36,8 @@
           "question": "Bạn viết thư gửi một công ty mà hoàn toàn không biết ai sẽ đọc. Xưng hô nào phù hợp nhất?",
           "options": [
             { "id": "A", "text": "To Whom It May Concern," },
-            { "id": "B", "text": "Dear Friend," },
-            { "id": "C", "text": "Hello there," },
+            { "id": "B", "text": "Dear Friend at the Company," },
+            { "id": "C", "text": "Hello there, whoever reads this," },
             { "id": "D", "text": "Dear Company," }
           ],
           "correctAnswers": ["A"],
@@ -48,12 +48,12 @@
           "id": "t3-1-e4",
           "question": "E-mail đề ký «John Tucker — Sales representative». Bạn là khách hàng viết trả lời. Xưng hô nào đúng?",
           "options": [
-            { "id": "A", "text": "Dear Mr. Tucker," },
-            { "id": "B", "text": "Dear Sales Representative," },
+            { "id": "A", "text": "Dear Sales Representative," },
+            { "id": "B", "text": "Dear Mr. Tucker," },
             { "id": "C", "text": "Dear valued customers," },
             { "id": "D", "text": "Hi John!" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Luôn nhìn xuống CHỮ KÝ cuối thư để tìm tên người nhận thật. «Dear valued customers» là cách họ gọi bạn — đừng nhại lại."
         },
         {
@@ -61,12 +61,12 @@
           "id": "t3-1-e5",
           "question": "Câu nào là câu chào hỏi mở đầu LỊCH SỰ, dùng được trong bài thi?",
           "options": [
-            { "id": "A", "text": "Thank you for your e-mail dated August 29." },
+            { "id": "A", "text": "Good morning, buddy, hope you are doing well." },
             { "id": "B", "text": "Hi! What's up?" },
-            { "id": "C", "text": "Good morning, buddy." },
-            { "id": "D", "text": "Long time no see!" }
+            { "id": "C", "text": "Thank you for your e-mail dated August 29." },
+            { "id": "D", "text": "Long time no see! How have you been lately?" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Câu chào lịch sự luôn nhắc lại ngày hoặc chủ đề e-mail của họ. Ba đáp án còn lại thuộc mức suồng sã, không dùng trong e-mail công việc."
         },
         {
@@ -74,12 +74,12 @@
           "id": "t3-1-e6",
           "question": "Bạn mở thư bằng «Dear Sir or Madam,». Lời chào cuối nào đúng theo chuẩn Anh-Anh?",
           "options": [
-            { "id": "A", "text": "Yours faithfully," },
+            { "id": "A", "text": "See you soon," },
             { "id": "B", "text": "Yours sincerely," },
             { "id": "C", "text": "Talk to you later!" },
-            { "id": "D", "text": "See you soon," }
+            { "id": "D", "text": "Yours faithfully," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "Không biết tên → «Dear Sir or Madam» → «Yours faithfully». Biết tên → «Dear Mr. Kim» → «Yours sincerely». Đây là cặp cố định."
         },
         {
@@ -100,12 +100,12 @@
           "id": "t3-1-e8",
           "question": "Lời chào cuối nào KHÔNG dùng được trong e-mail gửi khách hàng?",
           "options": [
-            { "id": "A", "text": "Talk to you later!" },
-            { "id": "B", "text": "Best regards," },
+            { "id": "A", "text": "Best regards," },
+            { "id": "B", "text": "Talk to you later!" },
             { "id": "C", "text": "Sincerely," },
-            { "id": "D", "text": "Yours truly," }
+            { "id": "D", "text": "Yours very truly," }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "«Talk to you later!» nằm ở đầu casual của thang trang trọng, chỉ dùng với bạn bè. Ba đáp án còn lại đều an toàn trong e-mail công việc."
         }
       ]

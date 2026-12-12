@@ -52,7 +52,7 @@
           "options": [
             { "id": "A", "text": "This is a really good thing for the company." },
             { "id": "B", "text": "This arrangement benefits the company in several concrete ways." },
-            { "id": "C", "text": "This is a very very good thing for the company." },
+            { "id": "C", "text": "This is a very, very good thing for the company and its staff." },
             { "id": "D", "text": "This is a beneficial thing for the company." }
           ],
           "correctAnswers": ["B"],
@@ -64,11 +64,11 @@
           "question": "Câu nào hợp với giọng văn của một bài luận thi?",
           "options": [
             { "id": "A", "text": "Lots of companies are kind of okay with this stuff nowadays." },
-            { "id": "B", "text": "A growing number of companies now accept this practice." },
-            { "id": "C", "text": "Tons of companies are totally fine with it these days." },
+            { "id": "B", "text": "Tons of companies are totally fine with it these days." },
+            { "id": "C", "text": "A growing number of companies now accept this practice." },
             { "id": "D", "text": "Companies are, like, mostly fine with this now." }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "«Lots of», «tons of», «kind of», «stuff», «like» đều thuộc giọng nói chuyện. Bài luận TOEIC không cần trang trọng tới mức cứng nhắc, nhưng phải ở giọng trung tính. «A growing number of» còn cho thêm thông tin về xu hướng mà «lots of» không có."
         },
         {
@@ -77,24 +77,24 @@
           "question": "Thay «The situation was very bad for new employees» bằng câu nào?",
           "options": [
             { "id": "A", "text": "The situation was extremely bad for new employees." },
-            { "id": "B", "text": "New employees were left without anyone to learn from." },
+            { "id": "B", "text": "It was a bad situation for the new employees who worked there." },
             { "id": "C", "text": "The situation was not good at all for new employees." },
-            { "id": "D", "text": "It was a bad situation for the new employees who worked there." }
+            { "id": "D", "text": "New employees were left without anyone to learn from." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "A, C, D đều loay hoay quanh chữ «bad» mà không nói bad ở chỗ nào. B bỏ hẳn tính từ đánh giá và nói ra sự việc — người đọc tự kết luận là xấu. Đây cũng chính là bài học của Tầng 5, lần này ở cấp độ chọn từ."
+          "correctAnswers": ["D"],
+          "explanation": "A, C, B đều loay hoay quanh chữ «bad» mà không nói bad ở chỗ nào. D bỏ hẳn tính từ đánh giá và nói ra sự việc — người đọc tự kết luận là xấu. Đây cũng chính là bài học của Tầng 5, lần này ở cấp độ chọn từ."
         },
         {
           "type": "mcq",
           "id": "t11-1-m4",
           "question": "Từ nào KHÔNG nên dùng trong bài luận thi?",
           "options": [
-            { "id": "A", "text": "considerable" },
-            { "id": "B", "text": "gonna" },
+            { "id": "A", "text": "gonna" },
+            { "id": "B", "text": "considerable" },
             { "id": "C", "text": "nevertheless" },
             { "id": "D", "text": "substantial" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "«Gonna», «wanna», «kinda» là dạng viết của lời nói, không bao giờ dùng trong văn viết công việc. Cũng nên tránh viết tắt kiểu «don't», «it's» — không sai, nhưng bài luận thi dùng dạng đầy đủ thì giọng chắc hơn."
         },
         {

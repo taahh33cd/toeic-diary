@@ -12,18 +12,18 @@
         { "kind": "audiochoice", "audio": "men", "options": ["men", "man"], "correct": 0, "explanation": "/e/ — men. man có /æ/." },
         { "kind": "audiochoice", "audio": "sad", "options": ["said", "sad"], "correct": 1, "explanation": "/æ/ — sad. said đọc /sed/ (/e/)." },
         { "kind": "audiochoice", "audio": "pen", "options": ["pen", "pan"], "correct": 0, "explanation": "/e/ — pen. pan có /æ/." },
-        { "kind": "audiochoice", "audio": "dead", "options": ["dead", "dad"], "correct": 0, "explanation": "/e/ — dead. dad có /æ/." }
+        { "kind": "audiochoice", "audio": "dead", "options": ["dad", "dead"], "correct": 1, "explanation": "/e/ — dead. dad có /æ/." }
       ]
     },
     {
       "title": "Minimal pairs: /ɪ/ vs /iː/ (nhanh)",
       "instruction": "Nghe từ được phát, chọn đúng từ bạn nghe.",
       "items": [
-        { "kind": "audiochoice", "audio": "greed", "options": ["grid", "greed"], "correct": 1, "explanation": "/iː/ — greed. grid có /ɪ/." },
-        { "kind": "audiochoice", "audio": "pick", "options": ["pick", "peak"], "correct": 0, "explanation": "/ɪ/ — pick. peak có /iː/." },
-        { "kind": "audiochoice", "audio": "neat", "options": ["knit", "neat"], "correct": 1, "explanation": "/iː/ — neat. knit có /ɪ/." },
-        { "kind": "audiochoice", "audio": "rid", "options": ["rid", "read"], "correct": 0, "explanation": "/ɪ/ — rid. read (hiện tại) có /iː/." },
-        { "kind": "audiochoice", "audio": "dean", "options": ["din", "dean"], "correct": 1, "explanation": "/iː/ — dean. din có /ɪ/." }
+        { "kind": "audiochoice", "audio": "greed", "options": ["greed", "grid"], "correct": 0, "explanation": "/iː/ — greed. grid có /ɪ/." },
+        { "kind": "audiochoice", "audio": "pick", "options": ["peak", "pick"], "correct": 1, "explanation": "/ɪ/ — pick. peak có /iː/." },
+        { "kind": "audiochoice", "audio": "neat", "options": ["neat", "knit"], "correct": 0, "explanation": "/iː/ — neat. knit có /ɪ/." },
+        { "kind": "audiochoice", "audio": "rid", "options": ["read", "rid"], "correct": 1, "explanation": "/ɪ/ — rid. read (hiện tại) có /iː/." },
+        { "kind": "audiochoice", "audio": "dean", "options": ["dean", "din"], "correct": 0, "explanation": "/iː/ — dean. din có /ɪ/." }
       ]
     },
     {
@@ -33,8 +33,8 @@
         { "kind": "audiochoice", "audio": "look", "options": ["luck", "look"], "correct": 1, "explanation": "/ʊ/ — look. luck có /ʌ/." },
         { "kind": "audiochoice", "audio": "buck", "options": ["buck", "book"], "correct": 0, "explanation": "/ʌ/ — buck. book có /ʊ/." },
         { "kind": "audiochoice", "audio": "took", "options": ["tuck", "took"], "correct": 1, "explanation": "/ʊ/ — took. tuck có /ʌ/." },
-        { "kind": "audiochoice", "audio": "put", "options": ["putt", "put"], "correct": 1, "explanation": "/ʊ/ — put. putt có /ʌ/." },
-        { "kind": "audiochoice", "audio": "stud", "options": ["stud", "stood"], "correct": 0, "explanation": "/ʌ/ — stud. stood có /ʊ/." }
+        { "kind": "audiochoice", "audio": "put", "options": ["put", "putt"], "correct": 0, "explanation": "/ʊ/ — put. putt có /ʌ/." },
+        { "kind": "audiochoice", "audio": "stud", "options": ["stood", "stud"], "correct": 1, "explanation": "/ʌ/ — stud. stood có /ʊ/." }
       ]
     },
     {
@@ -42,9 +42,9 @@
       "instruction": "Chọn cách phiên âm đúng (giọng Mỹ) của từ.",
       "items": [
         { "kind": "transcription", "display": "purchase", "options": ["/ˈpɜːrtʃəs/", "/pɜːrˈtʃeɪs/"], "correct": 0, "explanation": "purchase — /ˈpɜːrtʃəs/, nhấn âm đầu, đuôi /əs/." },
-        { "kind": "transcription", "display": "receipt", "options": ["/rɪˈsiːt/", "/rɪˈsept/"], "correct": 0, "explanation": "receipt — /rɪˈsiːt/, 'p' câm, /iː/ dài." },
+        { "kind": "transcription", "display": "receipt", "options": ["/rɪˈsept/", "/rɪˈsiːt/"], "correct": 1, "explanation": "receipt — /rɪˈsiːt/, 'p' câm, /iː/ dài." },
         { "kind": "transcription", "display": "colleague", "options": ["/ˈkɑːliːɡ/", "/kəˈleɪɡ/"], "correct": 0, "explanation": "colleague — /ˈkɑːliːɡ/, nhấn âm đầu." },
-        { "kind": "transcription", "display": "invoice", "options": ["/ˈɪnvɔɪs/", "/ɪnˈvaɪs/"], "correct": 0, "explanation": "invoice — /ˈɪnvɔɪs/, có /ɔɪ/." },
+        { "kind": "transcription", "display": "invoice", "options": ["/ɪnˈvaɪs/", "/ˈɪnvɔɪs/"], "correct": 1, "explanation": "invoice — /ˈɪnvɔɪs/, có /ɔɪ/." },
         { "kind": "transcription", "display": "manager", "options": ["/ˈmænɪdʒər/", "/məˈnædʒər/"], "correct": 0, "explanation": "manager — /ˈmænɪdʒər/, nhấn /æ/." }
       ]
     },
@@ -52,11 +52,11 @@
       "title": "Transcription: từ nhiều âm tiết",
       "instruction": "Chọn cách phiên âm đúng (giọng Mỹ) của từ.",
       "items": [
-        { "kind": "transcription", "display": "vehicle", "options": ["/ˈviːɪkəl/", "/vɪˈhɪkəl/"], "correct": 0, "explanation": "vehicle — /ˈviːɪkəl/, 'h' câm." },
+        { "kind": "transcription", "display": "vehicle", "options": ["/vɪˈhɪkəl/", "/ˈviːɪkəl/"], "correct": 1, "explanation": "vehicle — /ˈviːɪkəl/, 'h' câm." },
         { "kind": "transcription", "display": "comfortable", "options": ["/ˈkʌmftərbəl/", "/kəmˈfɔːrtəbəl/"], "correct": 0, "explanation": "comfortable — /ˈkʌmftərbəl/, nuốt âm giữa." },
-        { "kind": "transcription", "display": "vegetable", "options": ["/ˈvedʒtəbəl/", "/ˈveɡɪteɪbəl/"], "correct": 0, "explanation": "vegetable — /ˈvedʒtəbəl/, 3 âm tiết." },
+        { "kind": "transcription", "display": "vegetable", "options": ["/ˈveɡɪteɪbəl/", "/ˈvedʒtəbəl/"], "correct": 1, "explanation": "vegetable — /ˈvedʒtəbəl/, 3 âm tiết." },
         { "kind": "transcription", "display": "average", "options": ["/ˈævərɪdʒ/", "/əˈverɪdʒ/"], "correct": 0, "explanation": "average — /ˈævərɪdʒ/, nhấn /æ/ đầu." },
-        { "kind": "transcription", "display": "category", "options": ["/ˈkætəɡɔːri/", "/kəˈteɡəri/"], "correct": 0, "explanation": "category — /ˈkætəɡɔːri/, nhấn /æ/ đầu." }
+        { "kind": "transcription", "display": "category", "options": ["/kəˈteɡəri/", "/ˈkætəɡɔːri/"], "correct": 1, "explanation": "category — /ˈkætəɡɔːri/, nhấn /æ/ đầu." }
       ]
     },
     {
@@ -75,7 +75,7 @@
       "instruction": "Chọn nguyên âm ở âm tiết được nhấn.",
       "items": [
         { "kind": "soundid", "display": "purpose", "options": ["/ɜː/", "/ɑː/"], "correct": 0, "explanation": "purpose — /ˈpɜːrpəs/, /ɜː/." },
-        { "kind": "soundid", "display": "market", "options": ["/ɜː/", "/ɑː/"], "correct": 1, "explanation": "market — /ˈmɑːrkɪt/, /ɑː/." },
+        { "kind": "soundid", "display": "market", "options": ["/ɑː/", "/ɜː/"], "correct": 0, "explanation": "market — /ˈmɑːrkɪt/, /ɑː/." },
         { "kind": "soundid", "display": "further", "options": ["/ɜː/", "/ɑː/"], "correct": 0, "explanation": "further — /ˈfɜːrðər/, /ɜː/." },
         { "kind": "soundid", "display": "partner", "options": ["/ɜː/", "/ɑː/"], "correct": 1, "explanation": "partner — /ˈpɑːrtnər/, /ɑː/." },
         { "kind": "soundid", "display": "concern", "options": ["/ɜː/", "/ɑː/"], "correct": 0, "explanation": "concern — /kənˈsɜːrn/, /ɜː/." }
@@ -96,11 +96,11 @@
       "title": "Odd one out: nguyên âm khác",
       "instruction": "Chọn từ có nguyên âm KHÁC ba từ còn lại.",
       "items": [
-        { "kind": "oddoneout", "options": ["purchase", "service", "further", "market"], "correct": 3, "explanation": "market có /ɑː/; purchase, service, further đều /ɜː/." },
-        { "kind": "oddoneout", "options": ["product", "common", "profit", "program"], "correct": 3, "explanation": "program có /oʊ/; product, common, profit đều /ɑː/." },
-        { "kind": "oddoneout", "options": ["month", "some", "won", "phone"], "correct": 3, "explanation": "phone có /oʊ/; month, some, won đều /ʌ/." },
-        { "kind": "oddoneout", "options": ["earn", "learn", "heart", "term"], "correct": 2, "explanation": "heart có /ɑː/; earn, learn, term đều /ɜː/." },
-        { "kind": "oddoneout", "options": ["cause", "law", "coast", "fault"], "correct": 2, "explanation": "coast có /oʊ/; cause, law, fault đều /ɔː/." }
+        { "kind": "oddoneout", "options": ["market", "service", "further", "purchase"], "correct": 0, "explanation": "market có /ɑː/; purchase, service, further đều /ɜː/." },
+        { "kind": "oddoneout", "options": ["product", "program", "profit", "common"], "correct": 1, "explanation": "program có /oʊ/; product, common, profit đều /ɑː/." },
+        { "kind": "oddoneout", "options": ["month", "some", "phone", "won"], "correct": 2, "explanation": "phone có /oʊ/; month, some, won đều /ʌ/." },
+        { "kind": "oddoneout", "options": ["earn", "learn", "term", "heart"], "correct": 3, "explanation": "heart có /ɑː/; earn, learn, term đều /ɜː/." },
+        { "kind": "oddoneout", "options": ["coast", "law", "cause", "fault"], "correct": 0, "explanation": "coast có /oʊ/; cause, law, fault đều /ɔː/." }
       ]
     }
   ]

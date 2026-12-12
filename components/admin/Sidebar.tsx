@@ -25,6 +25,7 @@ const NAV = [
   { href: "/admin/shadow",     icon: "record_voice_over", label: "Shadow" },
   { href: "/admin/settings",   icon: "settings",     label: "Cài đặt" },
   { href: "/admin/teachers",   icon: "badge",        label: "Giáo viên", adminOnly: true },
+  { href: "/hq",               icon: "space_dashboard", label: "Web admin", adminOnly: true },
 ];
 
 interface SidebarProps {

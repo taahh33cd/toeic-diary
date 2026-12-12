@@ -41,6 +41,10 @@ const imageLimit = taoLimit(60, "1 h", "image");
  */
 const lookupLimit = taoLimit(50, "1 d", "lookup");
 const lookupViLimit = taoLimit(30, "1 d", "lookup-vi");
+/** Soạn câu hỏi "Săn từ đồng nghĩa": mỗi lượt tối đa 8 từ, chỉ tính khi phải gọi AI. */
+const synonymLimit = taoLimit(15, "1 d", "synonym");
+/** Ghi kết quả game (XP). Đủ rộng cho chơi nhiều, chặn script bắn liên tục. */
+const gameFinishLimit = taoLimit(150, "1 d", "game-finish");
 /** AI gợi ý bộ theo chủ đề: mỗi lượt tối đa 30 từ. */
 const suggestLimit = taoLimit(3, "1 d", "suggest");
 /** Gắn cấp hàng loạt: mỗi lượt tối đa 40 từ. */
@@ -51,7 +55,7 @@ const levelsLimit = taoLimit(30, "1 d", "levels");
  */
 const aiGlobalLimit = taoLimit(4000, "1 d", "ai-global");
 
-export type LimitKind = "enrich" | "content" | "image" | "lookup" | "lookup-vi" | "levels" | "suggest" | "ai-global";
+export type LimitKind = "enrich" | "content" | "image" | "lookup" | "lookup-vi" | "levels" | "suggest" | "synonym" | "game-finish" | "ai-global";
 
 const BANG: Record<LimitKind, Ratelimit | null> = {
   enrich: enrichLimit,
@@ -61,6 +65,8 @@ const BANG: Record<LimitKind, Ratelimit | null> = {
   "lookup-vi": lookupViLimit,
   levels: levelsLimit,
   suggest: suggestLimit,
+  synonym: synonymLimit,
+  "game-finish": gameFinishLimit,
   "ai-global": aiGlobalLimit,
 };
 
@@ -72,6 +78,8 @@ const NHAN: Record<LimitKind, string> = {
   "lookup-vi": "tra Việt → Anh",
   levels: "gắn cấp độ",
   suggest: "AI gợi ý bộ từ",
+  synonym: "soạn câu đồng nghĩa",
+  "game-finish": "ghi kết quả game",
   "ai-global": "AI của hệ thống",
 };
 

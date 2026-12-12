@@ -14,12 +14,12 @@
           "type": "multiple_choice",
           "instruction": "Câu 10 hỏi về các bữa buffet. Có bao nhiêu hoạt động “Socializing Buffet” trong lịch?",
           "options": [
-            { "id": "A", "text": "Một" },
-            { "id": "B", "text": "Hai" },
+            { "id": "A", "text": "Hai" },
+            { "id": "B", "text": "Một" },
             { "id": "C", "text": "Ba" },
             { "id": "D", "text": "Bốn" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "Socializing Buffet Dinner (ngày 1) và Socializing Buffet Breakfast (ngày 3). Đếm đúng số mục trước khi nói là bước bắt buộc của câu 10."
         },
         {
@@ -27,12 +27,12 @@
           "type": "multiple_choice",
           "instruction": "Khi liệt kê các hoạt động trải dài nhiều ngày, nên sắp xếp thế nào?",
           "options": [
-            { "id": "A", "text": "Theo thứ tự thời gian, nói rõ ngày của từng mục" },
-            { "id": "B", "text": "Theo thứ tự bảng chữ cái" },
+            { "id": "A", "text": "Theo thứ tự bảng chữ cái" },
+            { "id": "B", "text": "Theo thứ tự thời gian, nói rõ ngày của từng mục" },
             { "id": "C", "text": "Nói mục quan trọng nhất trước" },
             { "id": "D", "text": "Nói gộp tất cả vào một câu dài" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "Bảng lịch trình luôn xếp theo thời gian — cứ theo đó mà nói. Nhớ gắn ngày vào mỗi mục, vì các mục nằm ở những ngày khác nhau."
         },
         {
@@ -40,12 +40,12 @@
           "type": "multiple_choice",
           "instruction": "Bữa buffet tối ngày đầu diễn ra khi nào và ở đâu?",
           "options": [
-            { "id": "A", "text": "6 – 8 p.m., Emperor Dining Hall" },
+            { "id": "A", "text": "6 – 8 p.m., Emperor Ballroom" },
             { "id": "B", "text": "7 – 9 a.m., Emperor Dining Hall" },
-            { "id": "C", "text": "6 – 8 p.m., Emperor Ballroom" },
+            { "id": "C", "text": "6 – 8 p.m., Emperor Dining Hall" },
             { "id": "D", "text": "3 p.m., Emperor Hotel" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "Ngày 1, thứ Sáu 3/5: 6 – 8 p.m., Socializing Buffet Dinner, Emperor Dining Hall. Bữa 7 – 9 a.m. là buffet sáng của ngày 3."
         },
         {
@@ -54,11 +54,11 @@
           "instruction": "Câu nào nối hai mục buffet mượt nhất?",
           "options": [
             { "id": "A", "text": "There are two. The dinner. The breakfast." },
-            { "id": "B", "text": "There are two buffet events: a dinner on Friday, and a breakfast on Sunday." },
+            { "id": "B", "text": "One buffet and also another buffet too." },
             { "id": "C", "text": "Buffet dinner Friday buffet breakfast Sunday." },
-            { "id": "D", "text": "One buffet and also another buffet too." }
+            { "id": "D", "text": "There are two buffet events: a dinner on Friday, and a breakfast on Sunday." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Nêu số lượng, dấu hai chấm, rồi liệt kê nối bằng “and”. Câu A đúng thông tin nhưng đứt quãng, mất điểm mạch lạc."
         },
         {
@@ -66,12 +66,12 @@
           "type": "multiple_choice",
           "instruction": "Ngày thứ Bảy có mấy hoạt động?",
           "options": [
-            { "id": "A", "text": "Hai" },
-            { "id": "B", "text": "Ba" },
+            { "id": "A", "text": "Ba" },
+            { "id": "B", "text": "Hai" },
             { "id": "C", "text": "Bốn" },
             { "id": "D", "text": "Năm" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "Guided Trail Hike, Group Fishing Trip và Evening Dance Party. Đếm theo khối “Day 2” chứ đừng đếm cả bảng."
         }
       ]

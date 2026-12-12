@@ -14,28 +14,42 @@ function roleHome(role?: string) {
 const STUDENT_URL =
   process.env.NEXT_PUBLIC_STUDENT_URL ?? 'https://toeic-dictation-diary.vercel.app'
 
+// Web admin (/hq) chạy chung bản deploy với web giáo viên. Nếu gắn thêm một tên
+// miền riêng cho nó (vd toeic-hq.vercel.app) thì trên tên miền đó "/" dẫn vào
+// /hq; /admin vẫn mở để admin sang web giáo viên.
+const HQ_HOST = process.env.HQ_HOST ?? 'toeic-hq.vercel.app'
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // ── Domain separation ─────────────────────────────────────────────────────────
   if (process.env.SITE_MODE === 'admin') {
-    // Root "/" → vào thẳng admin dashboard
+    const hqHost = request.nextUrl.hostname === HQ_HOST
+    // Root "/" → vào thẳng admin dashboard (hoặc web admin trên tên miền HQ)
     if (pathname === '/') {
       const url = request.nextUrl.clone()
-      url.pathname = '/admin'
+      url.pathname = hqHost ? '/hq' : '/admin'
+      url.search = ''
       return NextResponse.redirect(url)
     }
-    // Admin-only site: only /admin, /auth, /api, /invite allowed
+    // Admin-only site: only /admin, /hq, /auth, /api, /invite allowed
     const allowed =
       pathname.startsWith('/admin') ||
+      pathname === '/hq' || pathname.startsWith('/hq/') ||
       pathname.startsWith('/auth') ||
       pathname.startsWith('/api') ||
       pathname.startsWith('/invite')
     if (!allowed) return NextResponse.redirect(STUDENT_URL + pathname)
-  } else if (pathname.startsWith('/admin')) {
-    // Student site: hide /admin completely (404, don't reveal it exists)
+  } else if (pathname.startsWith('/admin') || pathname === '/hq' || pathname.startsWith('/hq/')) {
+    // Student site: hide /admin and /hq completely (404, don't reveal they exist)
     return NextResponse.rewrite(new URL('/not-found', request.url))
   }
+
+  // ── Trang giới thiệu: không cần biết là ai ───────────────────────────────────
+  // /home mở cho tất cả, kể cả admin đã đăng nhập (xem isPublicForAdmin ở cuối).
+  // Mọi nhánh bên dưới đều không đụng tới /home, nên gọi getUser() ở đây chỉ tổ
+  // tốn một lượt hỏi Supabase Auth cho mỗi lượt khách lạ và mỗi lượt bot crawl.
+  if (pathname === "/home") return NextResponse.next({ request });
 
   let supabaseResponse = NextResponse.next({ request });
 
@@ -83,6 +97,18 @@ export async function proxy(request: NextRequest) {
   // ── Auth pages: redirect logged-in users to their home ───────────────────────
   if (pathname === "/auth/login" || pathname === "/auth/register") {
     if (user) return redirectTo(roleHome(role));
+    return supabaseResponse;
+  }
+
+  // ── Web admin (/hq): chỉ admin, giáo viên không vào ─────────────────────────
+  if (pathname === "/hq" || pathname.startsWith("/hq/")) {
+    if (!user) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/auth/login";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    if (role !== "admin") return redirectTo(roleHome(role));
     return supabaseResponse;
   }
 

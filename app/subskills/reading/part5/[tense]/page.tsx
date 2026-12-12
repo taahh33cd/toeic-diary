@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Lock, CheckCircle2, Star } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { getTenseConfig, buildLevelMeta, isLevelUnlocked } from "@/lib/subskills/reading";
 import { tenseToPartKey, type LevelSlug, type BestScore } from "@/lib/subskills/reading/types";
@@ -29,8 +29,7 @@ export default async function TensePage({ params }: Props) {
   const config = getTenseConfig(tense);
   if (!config) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const profile = user
     ? await prisma.profile

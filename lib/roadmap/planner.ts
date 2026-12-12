@@ -64,6 +64,8 @@ export type PlanWeekInput = {
   used?: Set<string>;
   /** Ngày có BTVN của giáo viên hoặc buổi học trên lớp → giảm tải. */
   busyDates?: Set<string>;
+  /** Ngày lập lộ trình ("YYYY-MM-DD"). Bỏ trống = lộ trình mới, nhận mọi khu. */
+  planCreatedOn?: string;
   /** Tuần này có mốc kiểm tra tháng (thi thử trọn đề) không. */
   monthCheckpoint?: boolean;
   /**
@@ -127,9 +129,10 @@ export function planWeek(input: PlanWeekInput): DraftWeek {
    * dễ. Giữ nguyên thứ tự nên bài đúng tầm luôn được bốc trước.
    */
   const poolFor = (opts: Omit<Parameters<typeof filterCatalog>[0], "band">) => {
-    const strict = sortForPlanner(filterCatalog({ ...opts, band }));
+    const planCreatedOn = input.planCreatedOn;
+    const strict = sortForPlanner(filterCatalog({ ...opts, band, planCreatedOn }));
     const relaxed = sortForPlanner(
-      filterCatalog({ ...opts, band, ignoreBandMax: true }),
+      filterCatalog({ ...opts, band, ignoreBandMax: true, planCreatedOn }),
     );
     const seen = new Set(strict.map((i) => i.id));
     return [...strict, ...relaxed.filter((i) => !seen.has(i.id))];
@@ -155,9 +158,13 @@ export function planWeek(input: PlanWeekInput): DraftWeek {
     sw: intake.wantsSpeakingWriting
       ? sortForPlanner(
           filterCatalog({
-            kinds: ["submission"],
+            // Bài nộp chấm + subskill Nói/Viết (tag "sw"): Speaking/Writing Part n,
+            // Đặt câu nhanh, Chunking Nói.
+            kinds: ["submission", "subskill"],
+            anyTag: ["sw"],
             exclude: usedForPools,
             completed,
+            planCreatedOn: input.planCreatedOn,
           }),
         )
       : [],

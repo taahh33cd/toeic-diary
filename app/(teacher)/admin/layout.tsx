@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { Sidebar } from "@/components/admin/Sidebar";
 import { MobileNav } from "@/components/admin/MobileNav";
 import { AdminTopBar } from "@/components/admin/AdminTopBar";
@@ -21,8 +21,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const role = user?.app_metadata?.role as string | undefined;
   if (!user || (role !== "admin" && role !== "teacher")) redirect("/auth/login");
 
@@ -44,12 +43,12 @@ export default async function AdminLayout({
       </a>
 
       {/* ── Sidebar (desktop) ── */}
-      <Sidebar role="admin" />
+      <Sidebar role={role} />
 
       {/* ── Main content ── */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Mobile top bar + drawer */}
-        <MobileNav role="admin" />
+        <MobileNav role={role} />
 
         {/* Desktop sticky top bar */}
         <AdminTopBar />

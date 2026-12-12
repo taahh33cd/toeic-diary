@@ -22,12 +22,12 @@
           "id": "t4-5-e2",
           "question": "Câu này thuộc nhóm chức năng nào? «We expect that you will continue to use our services.»",
           "options": [
-            { "id": "A", "text": "Câu kết của thư xin lỗi" },
-            { "id": "B", "text": "Cung cấp thông tin" },
+            { "id": "A", "text": "Cung cấp thông tin cho khách" },
+            { "id": "B", "text": "Câu kết của thư xin lỗi" },
             { "id": "C", "text": "Phàn nàn" },
             { "id": "D", "text": "Xưng hô" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Câu kết thiện chí, dùng khi bạn vừa xin lỗi và muốn giữ chân khách hàng."
         },
         {
@@ -35,12 +35,12 @@
           "id": "t4-5-e3",
           "question": "Bạn phải nêu MỘT lý do khiến sự cố xảy ra. Cách viết nào tốt nhất?",
           "options": [
-            { "id": "A", "text": "Nêu nguyên nhân cụ thể: «A burst pipe on the fourth floor forced us to close six rooms.»" },
-            { "id": "B", "text": "Nêu chung chung: «Due to some problems, we had to close rooms.»" },
-            { "id": "C", "text": "Không giải thích, chỉ xin lỗi" },
+            { "id": "A", "text": "Không giải thích, chỉ xin lỗi" },
+            { "id": "B", "text": "Nêu chung chung: «Due to some problems in the hotel, we had to close several of our rooms.»" },
+            { "id": "C", "text": "Nêu nguyên nhân cụ thể: «A burst pipe on the fourth floor forced us to close six rooms.»" },
             { "id": "D", "text": "Đổ lỗi cho khách hàng" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Lý do càng cụ thể càng đáng tin. «Due to some problems» là câu rỗng — giám khảo không tính là đã hoàn thành mission «explain»."
         },
         {
@@ -48,12 +48,12 @@
           "id": "t4-5-e4",
           "question": "Bạn hứa khắc phục sự cố. Điều gì BẮT BUỘC phải có trong lời hứa?",
           "options": [
-            { "id": "A", "text": "Mốc thời gian cụ thể" },
+            { "id": "A", "text": "Lịch sử công ty" },
             { "id": "B", "text": "Lời xin lỗi lặp lại" },
             { "id": "C", "text": "Tên của giám đốc" },
-            { "id": "D", "text": "Lịch sử công ty" }
+            { "id": "D", "text": "Mốc thời gian cụ thể" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "«We will reprint the cards by October 7» mạnh hơn nhiều so với «We will reprint the cards soon». Lời hứa không có mốc là lời hứa suông."
         },
         {
@@ -62,8 +62,8 @@
           "question": "Câu nào phù hợp làm câu bồi thường (mission «make an offer»)?",
           "options": [
             { "id": "A", "text": "To compensate for the inconvenience, we would like to offer you a complimentary dinner." },
-            { "id": "B", "text": "I am writing to complain about the cold food." },
-            { "id": "C", "text": "Could you tell me what time you arrived?" },
+            { "id": "B", "text": "I am writing to complain about the cold food served at your restaurant." },
+            { "id": "C", "text": "Could you tell me what time you arrived at the restaurant that evening?" },
             { "id": "D", "text": "Dear Ms. Benson," }
           ],
           "correctAnswers": ["A"],
@@ -74,12 +74,12 @@
           "id": "t4-5-e6",
           "question": "Trong thư PHÀN NÀN, chi tiết nào làm thư có sức nặng nhất?",
           "options": [
-            { "id": "A", "text": "Ngày giờ, số tiền, mã đơn hàng cụ thể" },
-            { "id": "B", "text": "Nhiều tính từ chỉ sự tức giận" },
+            { "id": "A", "text": "Thật nhiều tính từ chỉ sự tức giận của bạn" },
+            { "id": "B", "text": "Ngày giờ, số tiền, mã đơn hàng cụ thể" },
             { "id": "C", "text": "Doạ sẽ kiện ra toà" },
             { "id": "D", "text": "Viết chữ in hoa cho nổi bật" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Thư phàn nàn hiệu quả dựa trên DỮ KIỆN chứ không phải cảm xúc. «The bill was 90 dollars higher than the estimate» mạnh hơn «I was very angry»."
         },
         {
@@ -87,12 +87,12 @@
           "id": "t4-5-e7",
           "question": "Câu nào là cách từ chối LỊCH SỰ nhất?",
           "options": [
-            { "id": "A", "text": "I am afraid I will not be able to attend, as I will be abroad on that date." },
-            { "id": "B", "text": "I cannot come." },
-            { "id": "C", "text": "No." },
-            { "id": "D", "text": "Maybe I will come, maybe not." }
+            { "id": "A", "text": "No." },
+            { "id": "B", "text": "I cannot come to the party because I do not want to." },
+            { "id": "C", "text": "I am afraid I will not be able to attend, as I will be abroad on that date." },
+            { "id": "D", "text": "Maybe I will come, maybe not, it depends on my mood that day." }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Từ chối lịch sự = đệm («I am afraid») + từ chối rõ ràng + lý do ngắn. D vừa cộc lốc vừa mơ hồ."
         },
         {
@@ -100,12 +100,12 @@
           "id": "t4-5-e8",
           "question": "Sau khi từ chối một lời mời, câu nào nên có để giữ quan hệ?",
           "options": [
-            { "id": "A", "text": "I hope you will consider me for a future event." },
+            { "id": "A", "text": "I am writing to inquire about your services." },
             { "id": "B", "text": "Please do not contact me again." },
             { "id": "C", "text": "An early reply would be greatly appreciated." },
-            { "id": "D", "text": "I am writing to inquire about your services." }
+            { "id": "D", "text": "I hope you will consider me for a future event." }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "Từ chối xong nên để ngỏ cho lần sau. Đây là chi tiết nhỏ nhưng làm thư chuyên nghiệp hơn hẳn."
         }
       ]

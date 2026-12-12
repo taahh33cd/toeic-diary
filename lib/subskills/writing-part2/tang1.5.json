@@ -64,11 +64,11 @@
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
             { "id": "A", "text": "1 mission" },
-            { "id": "B", "text": "2 mission" },
-            { "id": "C", "text": "3 mission" },
+            { "id": "B", "text": "3 mission" },
+            { "id": "C", "text": "2 mission" },
             { "id": "D", "text": "4 mission" }
           ],
-          "correctAnswers": ["C"],
+          "correctAnswers": ["B"],
           "explanation": "'confirm whether you made the transactions' = 1 + 'ask TWO questions' = 2. Tổng 3 mission."
         },
         {
@@ -77,12 +77,12 @@
           "emailRef": "A",
           "question": "Mission 1 yêu cầu bạn làm gì?",
           "options": [
-            { "id": "A", "text": "Nói rõ bạn CÓ hay KHÔNG thực hiện hai giao dịch đó" },
-            { "id": "B", "text": "Yêu cầu ngân hàng hoàn tiền" },
-            { "id": "C", "text": "Phàn nàn về việc khoá thẻ" },
+            { "id": "A", "text": "Phàn nàn với ngân hàng về việc thẻ bị khoá đột ngột" },
+            { "id": "B", "text": "Yêu cầu ngân hàng hoàn lại tiền hai giao dịch đó" },
+            { "id": "C", "text": "Nói rõ bạn CÓ hay KHÔNG thực hiện hai giao dịch đó" },
             { "id": "D", "text": "Xin cấp lại thẻ mới" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "'confirm WHETHER' = xác nhận có hay không. Phải trả lời dứt khoát một trong hai, không được để mập mờ."
         },
         {
@@ -92,11 +92,11 @@
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
             { "id": "A", "text": "2 mission" },
-            { "id": "B", "text": "3 mission" },
+            { "id": "B", "text": "1 mission" },
             { "id": "C", "text": "4 mission" },
-            { "id": "D", "text": "1 mission" }
+            { "id": "D", "text": "3 mission" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "Khách hỏi 2 điều ('answer the member's questions' = 2 mission) + 'make ONE offer' = 1. Tổng 3."
         },
         {
@@ -106,7 +106,7 @@
           "question": "'Make ONE offer' trong bối cảnh này nghĩa là gì?",
           "options": [
             { "id": "A", "text": "Đưa ra một đề nghị giữ chân hoặc hỗ trợ hội viên" },
-            { "id": "B", "text": "Xin lỗi vì hội viên phải chuyển đi" },
+            { "id": "B", "text": "Xin lỗi vì hội viên phải chuyển đi nơi khác sống" },
             { "id": "C", "text": "Từ chối cho huỷ thẻ hội viên" },
             { "id": "D", "text": "Hỏi hội viên một câu" }
           ],
@@ -134,11 +134,11 @@
           "question": "Mission 1 yêu cầu bạn mô tả gì?",
           "options": [
             { "id": "A", "text": "Toàn bộ doanh số quý của chi nhánh" },
-            { "id": "B", "text": "Một kết quả bất thường tại chi nhánh của bạn" },
-            { "id": "C", "text": "Giờ mở cửa mới của chi nhánh" },
+            { "id": "B", "text": "Giờ mở cửa mới của chi nhánh trong quý tới" },
+            { "id": "C", "text": "Một kết quả bất thường tại chi nhánh của bạn" },
             { "id": "D", "text": "Mẫu báo cáo mới khác gì mẫu cũ" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "'describe ONE unusual result' — chỉ MỘT, và phải là kết quả BẤT THƯỜNG. Ví dụ: doanh số tháng Hai giảm 30% do sửa chữa cửa hàng."
         },
         {
@@ -148,11 +148,11 @@
           "question": "Directions yêu cầu bạn làm bao nhiêu mission?",
           "options": [
             { "id": "A", "text": "2 mission" },
-            { "id": "B", "text": "3 mission" },
+            { "id": "B", "text": "1 mission" },
             { "id": "C", "text": "4 mission" },
-            { "id": "D", "text": "1 mission" }
+            { "id": "D", "text": "3 mission" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'apologize' + 'explain what you will do' + 'ask ONE question' = 3 mission. Dạng tổng hợp giống bài mẫu trong giáo trình."
         },
         {
@@ -161,12 +161,12 @@
           "emailRef": "D",
           "question": "Mission 2 ('explain what you will do') yêu cầu bạn viết gì?",
           "options": [
-            { "id": "A", "text": "Giải thích vì sao lỗi xảy ra" },
-            { "id": "B", "text": "Nêu rõ hành động bạn sẽ làm để khắc phục" },
+            { "id": "A", "text": "Nêu rõ hành động bạn sẽ làm để khắc phục" },
+            { "id": "B", "text": "Giải thích vì sao lỗi xảy ra trong lần giao hàng trước" },
             { "id": "C", "text": "Hỏi khách muốn màu gì" },
             { "id": "D", "text": "Xin lỗi thêm lần nữa" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "'what you WILL DO' = hành động sắp tới, thì tương lai. Ví dụ: 'We will reprint all five hundred cards free of charge by October 7.'"
         }
       ]
@@ -194,12 +194,12 @@
           "emailRef": "A",
           "question": "E-mail đề ký tên 'Customer Support — Willowbank Bank', không có tên người. Nên xưng hô thế nào?",
           "options": [
-            { "id": "A", "text": "Dear Mr. Support," },
-            { "id": "B", "text": "Dear Customer Support Team," },
-            { "id": "C", "text": "Hi there," },
+            { "id": "A", "text": "Dear Mr. Customer Support," },
+            { "id": "B", "text": "Hi there, Support Team," },
+            { "id": "C", "text": "Dear Customer Support Team," },
             { "id": "D", "text": "Dear Mr. Cole," }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "Chỉ biết tên bộ phận thì dùng 'Dear + tên bộ phận + Team' hoặc 'To Whom It May Concern'. Đáp án D là tên CỦA BẠN — bẫy rất hay gặp khi làm nhanh."
         },
         {
@@ -209,11 +209,11 @@
           "question": "Bạn đóng vai ai?",
           "options": [
             { "id": "A", "text": "Naomi Fischer — hội viên muốn huỷ thẻ" },
-            { "id": "B", "text": "Nhân viên bộ phận hội viên của Ardent Fitness" },
+            { "id": "B", "text": "Nhân viên phòng tập ở thành phố mới" },
             { "id": "C", "text": "Huấn luyện viên cá nhân của Naomi" },
-            { "id": "D", "text": "Nhân viên phòng tập ở thành phố mới" }
+            { "id": "D", "text": "Nhân viên bộ phận hội viên của Ardent Fitness" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'as if you were a member of the Ardent Fitness membership team'. Bạn thay mặt phòng tập trả lời, xưng 'we'."
         },
         {
@@ -222,12 +222,12 @@
           "emailRef": "B",
           "question": "Hội viên đã gắn bó hai năm. Chi tiết này nên ảnh hưởng thế nào tới giọng văn của bạn?",
           "options": [
-            { "id": "A", "text": "Không ảnh hưởng, cứ trả lời khô khan theo quy định" },
-            { "id": "B", "text": "Nên cảm ơn vì hai năm gắn bó trước khi trả lời phần thủ tục" },
+            { "id": "A", "text": "Nên cảm ơn vì hai năm gắn bó trước khi trả lời phần thủ tục" },
+            { "id": "B", "text": "Không ảnh hưởng, cứ trả lời khô khan theo quy định" },
             { "id": "C", "text": "Nên trách hội viên vì huỷ thẻ" },
             { "id": "D", "text": "Nên từ chối cho huỷ vì hợp đồng dài hạn" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "Chi tiết cảm xúc trong đề luôn là cơ hội ghi điểm văn phong. Một câu 'Thank you for being a member for the past two years' làm thư ấm hẳn lên."
         },
         {
@@ -238,8 +238,8 @@
           "options": [
             { "id": "A", "text": "Doanh nghiệp ↔ khách hàng" },
             { "id": "B", "text": "Cấp trên ↔ cấp dưới trong cùng công ty" },
-            { "id": "C", "text": "Hai công ty đối tác" },
-            { "id": "D", "text": "Nhà tuyển dụng ↔ ứng viên" }
+            { "id": "C", "text": "Hai công ty đối tác ký hợp đồng với nhau" },
+            { "id": "D", "text": "Nhà tuyển dụng ↔ ứng viên xin việc" }
           ],
           "correctAnswers": ["B"],
           "explanation": "Regional Manager gửi cho Branch Supervisors. Trả lời cấp trên cần trang trọng và rõ ràng, không dùng 'Hi Victor'."
@@ -251,11 +251,11 @@
           "question": "Xưng hô nào phù hợp nhất khi trả lời quản lý vùng?",
           "options": [
             { "id": "A", "text": "Dear Supervisors," },
-            { "id": "B", "text": "Dear Mr. Lam," },
-            { "id": "C", "text": "Hi Victor," },
+            { "id": "B", "text": "Hi Victor," },
+            { "id": "C", "text": "Dear Mr. Lam," },
             { "id": "D", "text": "To Whom It May Concern," }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "Người ký tên là Victor Lam → 'Dear Mr. Lam'. 'Dear Supervisors' là cách ông ấy gọi nhóm của bạn, không phải cách bạn gọi ông ấy."
         },
         {
@@ -265,11 +265,11 @@
           "question": "Bạn đóng vai ai?",
           "options": [
             { "id": "A", "text": "Sofia Marchetti — khách đặt in" },
-            { "id": "B", "text": "Quản lý xưởng in Halcyon" },
+            { "id": "B", "text": "Ban tổ chức hội nghị ngày 9 tháng 10" },
             { "id": "C", "text": "Nhân viên thiết kế logo" },
-            { "id": "D", "text": "Ban tổ chức hội nghị ngày 9 tháng 10" }
+            { "id": "D", "text": "Quản lý xưởng in Halcyon" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["D"],
           "explanation": "'as if you were the manager of Halcyon Print Studio'. Bạn là bên gây ra lỗi in sai màu, nên phải xin lỗi và khắc phục."
         },
         {
@@ -278,12 +278,12 @@
           "emailRef": "D",
           "question": "Khách mở bằng 'Dear Sir or Madam' và kết bằng 'Yours faithfully'. Khi trả lời, bạn nên dùng cặp nào?",
           "options": [
-            { "id": "A", "text": "Dear Sir or Madam, ... Yours faithfully," },
-            { "id": "B", "text": "Dear Ms. Marchetti, ... Yours sincerely," },
+            { "id": "A", "text": "Dear Ms. Marchetti, ... Yours sincerely," },
+            { "id": "B", "text": "Dear Sir or Madam, ... Yours faithfully," },
             { "id": "C", "text": "Hi Sofia, ... Talk to you later!" },
             { "id": "D", "text": "Dear Ms. Marchetti, ... Yours faithfully," }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["A"],
           "explanation": "Bạn ĐÃ biết tên khách nên mở bằng 'Dear Ms. Marchetti'. Theo quy tắc Anh-Anh, mở bằng tên cụ thể thì phải kết bằng 'Yours sincerely', không phải 'Yours faithfully'."
         }
       ]
@@ -341,12 +341,12 @@
           "emailRef": "B",
           "question": "Hội viên viết 'I understand there may be a notice period.' Câu này ngụ ý gì?",
           "options": [
-            { "id": "A", "text": "Hội viên đang phàn nàn về quy định báo trước" },
-            { "id": "B", "text": "Hội viên đã lường trước việc phải báo trước — bạn cần nêu rõ thời hạn cụ thể" },
-            { "id": "C", "text": "Hội viên yêu cầu miễn thời gian báo trước" },
+            { "id": "A", "text": "Hội viên đang phàn nàn rằng quy định báo trước của câu lạc bộ là bất hợp lý" },
+            { "id": "B", "text": "Hội viên muốn được miễn thời gian báo trước vì đã là khách lâu năm" },
+            { "id": "C", "text": "Hội viên đã lường trước việc phải báo trước — bạn cần nêu rõ thời hạn cụ thể" },
             { "id": "D", "text": "Câu này không liên quan đến mission nào" }
           ],
-          "correctAnswers": ["B"],
+          "correctAnswers": ["C"],
           "explanation": "Khách chủ động mở đường cho bạn nói về notice period. Đây chính là chỗ để trả lời câu hỏi 'ngày cuối cùng bị tính phí' một cách thuyết phục."
         },
         {
@@ -370,12 +370,12 @@
           "emailRef": "C",
           "question": "E-mail đề viết: 'If your branch has changed its opening hours during the quarter, mention this.' Đây là gì?",
           "options": [
-            { "id": "A", "text": "Một yêu cầu có điều kiện — chỉ áp dụng nếu chi nhánh bạn có đổi giờ" },
-            { "id": "B", "text": "Một mission bắt buộc với mọi chi nhánh" },
+            { "id": "A", "text": "Một câu hỏi trực tiếp bạn bắt buộc phải trả lời trong e-mail" },
+            { "id": "B", "text": "Một mission bắt buộc với mọi chi nhánh, kể cả khi giờ mở cửa không đổi" },
             { "id": "C", "text": "Một câu xã giao, không cần xử lý" },
-            { "id": "D", "text": "Một câu hỏi bạn phải trả lời trong e-mail" }
+            { "id": "D", "text": "Một yêu cầu có điều kiện — chỉ áp dụng nếu chi nhánh bạn có đổi giờ" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "Chữ 'If' làm nên tất cả. Đây là yêu cầu CÓ ĐIỀU KIỆN dành cho báo cáo, không phải mission của e-mail. Nhận diện được điều kiện giúp bạn không viết thừa."
         },
         {
@@ -385,9 +385,9 @@
           "question": "Câu hỏi duy nhất bạn được đặt nên nhắm vào đâu?",
           "options": [
             { "id": "A", "text": "Would you like us to deliver the corrected cards to your office or to the conference venue?" },
-            { "id": "B", "text": "How many cards did you order?" },
-            { "id": "C", "text": "When is your conference?" },
-            { "id": "D", "text": "Are you sure the proof said dark navy?" }
+            { "id": "B", "text": "How many cards did you order, and which design did you choose for them?" },
+            { "id": "C", "text": "When is your conference, and how many guests are you expecting there?" },
+            { "id": "D", "text": "Are you completely sure that the proof you approved last week really showed dark navy?" }
           ],
           "correctAnswers": ["A"],
           "explanation": "B và C đã có trong đề ('five hundred', 'October 9'). D chất vấn khách trong khi khách còn giữ bản duyệt có chữ ký — vừa sai văn phong vừa sai sự thật."

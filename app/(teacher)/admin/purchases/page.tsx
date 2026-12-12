@@ -10,6 +10,8 @@ type Purchase = {
   status: "pending" | "submitted";
   submittedAt: string | null;
   createdAt: string;
+  planMonths: number | null;
+  provider: string;
 };
 
 function fmtVnd(n: number) {
@@ -79,10 +81,10 @@ export default function PurchasesPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>
-          💳 Mở khoá — Khoá 0
+          💳 Đơn Gói Tự luyện
         </h1>
         <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
-          Kiểm tra tiền về tài khoản Techcombank rồi bấm <strong>Duyệt</strong> để mở khoá cho học viên.
+          Đơn payOS tự kích hoạt khi tiền về. Đơn chuyển khoản tay (Techcombank): kiểm tra tiền về rồi bấm <strong>Duyệt</strong> — gói được cộng nối tiếp vào hạn hiện tại.
         </p>
       </div>
 
@@ -153,6 +155,7 @@ function PurchaseRow({
         </div>
         <div className="flex gap-4 mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
           <span style={{ color: "var(--accent-primary)", fontWeight: 600 }}>{fmtVnd(p.amount)}</span>
+          <span>{p.planMonths ? `${p.planMonths} tháng` : "Trọn đời"}{p.provider === "payos" ? " · payOS" : ""}</span>
           <span>{p.status === "submitted" ? `Báo CK: ${fmtTime(p.submittedAt)}` : `Tạo: ${fmtTime(p.createdAt)}`}</span>
         </div>
       </div>

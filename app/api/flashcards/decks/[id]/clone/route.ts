@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db/prisma";
 import { requireVocabUser } from "@/lib/vocab/guard";
 import { makeId, makeSlug } from "@/lib/vocab/deck";
+import { visibleLibraryWhere } from "@/lib/vocab/library-server";
 
 export const dynamic = "force-dynamic";
 
@@ -27,8 +28,9 @@ export async function POST(_req: NextRequest, { params }: Ctx) {
       where: {
         id,
         // Lấy được bộ trong thư viện, bộ đang chia sẻ link, hoặc bộ của chính mình
+        // Bộ thư viện phải đã đăng và tới giờ (không lấy trước bộ đang hẹn giờ)
         OR: [
-          { visibility: "library" },
+          visibleLibraryWhere(),
           { visibility: "link" },
           { ownerId: gate.userId },
         ],

@@ -222,13 +222,13 @@
           "passageRef": "p8",
           "question": "Bài nào trả lời ĐÚNG việc đề giao?",
           "options": [
-            { "id": "A", "text": "Một bài giải thích vì sao kỹ năng máy tính quan trọng trong công việc hiện nay." },
-            { "id": "B", "text": "Một bài lập luận rằng phép so sánh này quá mạnh, vì người không dùng máy tính vẫn sống và làm việc được, kèm ví dụ." },
-            { "id": "C", "text": "Một bài kể lại lịch sử xoá mù chữ ở thế kỷ trước." },
+            { "id": "A", "text": "Một bài giải thích vì sao kỹ năng máy tính ngày càng quan trọng trong công việc hiện nay, kèm nhiều số liệu." },
+            { "id": "B", "text": "Một bài kể lại lịch sử xoá mù chữ ở thế kỷ trước." },
+            { "id": "C", "text": "Một bài lập luận rằng phép so sánh này quá mạnh, vì người không dùng máy tính vẫn sống và làm việc được, kèm ví dụ." },
             { "id": "D", "text": "Một bài hướng dẫn người lớn tuổi cách bắt đầu học máy tính." }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "A là bài mà đa số sẽ viết, và nó SAI — nó chứng minh một điều đề không hỏi. Đề hỏi phép so sánh có đứng vững không, nên bài đúng phải cân hai vế của phép so sánh, như B làm. Đây là kiểu lệch việc tinh vi nhất trong sáu dạng."
+          "correctAnswers": ["C"],
+          "explanation": "A là bài mà đa số sẽ viết, và nó SAI — nó chứng minh một điều đề không hỏi. Đề hỏi phép so sánh có đứng vững không, nên bài đúng phải cân hai vế của phép so sánh, như C làm. Đây là kiểu lệch việc tinh vi nhất trong sáu dạng."
         }
       ]
     },

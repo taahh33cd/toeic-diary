@@ -1,7 +1,9 @@
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
 import { CourseCards } from "@/components/course/CourseCards";
+import { tuLuyenStatus } from "@/components/course/TuLuyenPlans";
+import { prisma } from "@/lib/db/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -14,9 +16,13 @@ const SERIF  = "var(--font-display,'Lora',Georgia,serif)";
 const GRAIN_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E")`;
 
 export default async function CoursePage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const isLoggedIn = !!user;
+  const profile = user
+    ? await prisma.profile
+        .findUnique({ where: { id: user.id }, select: { enrolledCourses: true, premiumUntil: true } })
+        .catch(() => null)
+    : null;
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: CREAM, color: INK }}>
@@ -69,14 +75,14 @@ export default async function CoursePage() {
               lineHeight: 1.8,
             }}
           >
-            4 hình thức học — tự luyện online, 1-1 cá nhân, tự học có hướng dẫn, và nhóm nhỏ offline.
+            Gói Tự luyện online từ 25k/tháng, hoặc học có giáo viên: 1-1 cá nhân, tự học có hướng dẫn, nhóm nhỏ offline.
             <br />
             Chọn cái phù hợp với lịch và mục tiêu của bạn.
           </p>
         </section>
 
         {/* Course cards + shared benefits + contact modal */}
-        <CourseCards />
+        <CourseCards planStatus={tuLuyenStatus(profile)} />
 
       </main>
 

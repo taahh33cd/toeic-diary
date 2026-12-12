@@ -42,10 +42,10 @@
           "options": [
             { "id": "A", "text": "two hundred fifty dollar" },
             { "id": "B", "text": "two hundreds fifty dollars" },
-            { "id": "C", "text": "two hundred and fifty dollars" },
-            { "id": "D", "text": "two fifty dollar" }
+            { "id": "C", "text": "two fifty dollar" },
+            { "id": "D", "text": "two hundred and fifty dollars" }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["D"],
           "explanation": "“hundred” đứng sau số đếm thì KHÔNG thêm -s (two hundred, không phải two hundreds); còn “dollar” phải có -s vì hơn 1 đô. Cả “two hundred fifty dollars” (Mỹ) lẫn “two hundred and fifty dollars” đều được chấp nhận."
         },
         {
@@ -66,12 +66,12 @@
           "type": "multiple_choice",
           "instruction": "Bảng ghi “July 15th (Sat)”. Cách nói trọn vẹn cả thứ và ngày là gì?",
           "options": [
-            { "id": "A", "text": "on Saturday, July fifteenth" },
-            { "id": "B", "text": "in Saturday, July fifteen" },
+            { "id": "A", "text": "in Saturday, July fifteen" },
+            { "id": "B", "text": "on Saturday, July fifteenth" },
             { "id": "C", "text": "at Saturday, July fifteenth" },
             { "id": "D", "text": "on Saturday, the July fifteen" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "Thứ và ngày đi với ON, ngày đọc số thứ tự: “on Saturday, July fifteenth”. Đây là cụm bạn sẽ dùng đi dùng lại ở câu 10."
         }
       ]

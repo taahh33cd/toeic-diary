@@ -14,25 +14,25 @@
           "type": "multiple_choice",
           "instruction": "Người gọi hỏi học phí. Bảng ghi “Free Summer Class”. Trả lời thế nào cho tự nhiên?",
           "options": [
-            { "id": "A", "text": "Free." },
+            { "id": "A", "text": "The classes are completely free of charge." },
             { "id": "B", "text": "It has no money." },
-            { "id": "C", "text": "The classes are completely free of charge." },
+            { "id": "C", "text": "Free." },
             { "id": "D", "text": "You don't pay the class." }
           ],
-          "correct_answers": ["C"],
-          "explanation": "“Free of charge” là cách nói chuẩn. Đáp án A đúng nhưng cụt; B và D sai cấu trúc — “pay FOR the class” mới đúng."
+          "correct_answers": ["A"],
+          "explanation": "“Free of charge” là cách nói chuẩn. Đáp án C đúng nhưng cụt; B và D sai cấu trúc — “pay FOR the class” mới đúng."
         },
         {
           "id": "p4_tn_t2_e2",
           "type": "multiple_choice",
           "instruction": "Người gọi hỏi chương trình kéo dài từ ngày nào tới ngày nào. Câu nào đúng?",
           "options": [
-            { "id": "A", "text": "The program runs from July thirteenth to July seventeenth." },
-            { "id": "B", "text": "The program runs in July thirteen until July seventeen." },
+            { "id": "A", "text": "The program runs in July thirteen until July seventeen." },
+            { "id": "B", "text": "The program runs from July thirteenth to July seventeenth." },
             { "id": "C", "text": "The program runs between July thirteenth to seventeenth." },
             { "id": "D", "text": "The program is July 13-17." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "Khoảng ngày dùng “from … to …” và đọc số thứ tự. Đáp án D là đọc y như trên bảng — nghe như đang đọc chứ không phải đang nói."
         },
         {
@@ -40,12 +40,12 @@
           "type": "multiple_choice",
           "instruction": "Câu trả lời nào nêu đúng lớp học ngày 17/7?",
           "options": [
-            { "id": "A", "text": "On July seventeenth, there's Sculpting with Matt Evans from one to three p.m." },
+            { "id": "A", "text": "On July seventh, there's Sculpting with Matt Evans." },
             { "id": "B", "text": "On July seventeenth, there's Sculpting with Adam Jonson from one to three p.m." },
-            { "id": "C", "text": "On July seventh, there's Sculpting with Matt Evans." },
+            { "id": "C", "text": "On July seventeenth, there's Sculpting with Matt Evans from one to three p.m." },
             { "id": "D", "text": "Sculpting is at three p.m. on July seventeenth." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "July 17 (1 – 3 p.m.), Sculpting, Matt Evans. Đáp án D lấy nhầm giờ KẾT THÚC làm giờ bắt đầu."
         },
         {
@@ -54,11 +54,11 @@
           "instruction": "Lớp Drawing 3D Art bắt đầu lúc mấy giờ? Chọn câu trả lời đúng và đủ.",
           "options": [
             { "id": "A", "text": "At three." },
-            { "id": "B", "text": "It starts at three p.m. on July fourteenth." },
+            { "id": "B", "text": "Three o'clock July fourteen." },
             { "id": "C", "text": "It starts on three p.m." },
-            { "id": "D", "text": "Three o'clock July fourteen." }
+            { "id": "D", "text": "It starts at three p.m. on July fourteenth." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Giờ đi với AT, ngày đi với ON, và ngày đọc số thứ tự. Thêm ngày vào cho chắc, vì hôm 14/7 có tới hai lớp."
         },
         {
@@ -66,12 +66,12 @@
           "type": "multiple_choice",
           "instruction": "Người gọi hỏi ai dạy lớp Colored Pencil Drawing. Câu nào đúng?",
           "options": [
-            { "id": "A", "text": "Jennifer Shiling teach it." },
-            { "id": "B", "text": "It is taught by Jennifer Shiling." },
+            { "id": "A", "text": "It is taught by Jennifer Shiling." },
+            { "id": "B", "text": "Jennifer Shiling teach it." },
             { "id": "C", "text": "Jennifer Shiling is taught it." },
             { "id": "D", "text": "It teaches Jennifer Shiling." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["A"],
           "explanation": "Chủ động: “Jennifer Shiling teaches it.” Bị động: “It is taught by Jennifer Shiling.” Đừng trộn hai cấu trúc thành C hay D."
         }
       ]

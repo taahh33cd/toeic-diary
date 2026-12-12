@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db/prisma";
 import { sendPushToAdminSubs } from "@/lib/push";
+import { weeklySummary } from "@/lib/hq/weekly";
 
 export const runtime = "nodejs";
 
@@ -11,6 +12,9 @@ export async function GET(request: NextRequest) {
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  // Thứ 2 (giờ VN): gửi admin bản tóm tắt tuần qua, trỏ về Tổng quan web admin.
+  await weeklySummary().catch((e) => console.error("[cron] weekly summary failed:", e));
 
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - INACTIVE_DAYS);

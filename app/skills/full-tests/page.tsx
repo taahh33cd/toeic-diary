@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { isUsageExempt } from "@/lib/access";
 import { EXAM_SETS, isTestFree, listTests, PARTS } from "@/lib/full-tests";
@@ -19,13 +19,12 @@ const C = {
 };
 
 export default async function FullTestsLanding() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   const profile = user
     ? await prisma.profile
         .findUnique({
           where: { id: user.id },
-          select: { role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true },
+          select: { role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true },
         })
         .catch(() => null)
     : null;

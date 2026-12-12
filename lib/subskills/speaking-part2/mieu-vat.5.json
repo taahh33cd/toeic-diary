@@ -56,7 +56,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Power lines are connected between the poles along the road."
+              "text": "The poles are connecting power lines."
             },
             {
               "id": "B",
@@ -68,11 +68,11 @@
             },
             {
               "id": "D",
-              "text": "The poles are connecting power lines."
+              "text": "Power lines are connected between the poles along the road."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are connected between' – bị động trạng thái, dây điện được nối giữa các cột."
         },
@@ -139,11 +139,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Containers are stacked one on top of another in the port."
+              "text": "Containers are stacking one on top of another."
             },
             {
               "id": "B",
-              "text": "Containers are stacking one on top of another."
+              "text": "Containers are stacked one on top of another in the port."
             },
             {
               "id": "C",
@@ -155,7 +155,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'are stacked one on top of another' – bị động trạng thái, container được xếp chồng lên nhau."
         },
@@ -181,7 +181,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The tracks stretch far into the distance through the landscape."
+              "text": "There is tracks stretching into the distance."
             },
             {
               "id": "B",
@@ -189,7 +189,7 @@
             },
             {
               "id": "C",
-              "text": "There is tracks stretching into the distance."
+              "text": "The tracks stretch far into the distance through the landscape."
             },
             {
               "id": "D",
@@ -197,7 +197,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'stretch far into the distance' – hiện tại đơn mô tả đường ray kéo dài về phía xa."
         },
@@ -221,7 +221,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Parasols are opened above each table at the outdoor café."
+              "text": "Someone is opening parasols."
             },
             {
               "id": "B",
@@ -233,11 +233,11 @@
             },
             {
               "id": "D",
-              "text": "Someone is opening parasols."
+              "text": "Parasols are opened above each table at the outdoor café."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are opened above' – bị động trạng thái, ô dù đã được mở phía trên mỗi bàn."
         },
@@ -305,11 +305,11 @@
           "options": [
             {
               "id": "A",
-              "text": "There are fishing boats moored alongside the dock."
+              "text": "There is fishing boats moored alongside the dock."
             },
             {
               "id": "B",
-              "text": "There is fishing boats moored alongside the dock."
+              "text": "There are fishing boats moored alongside the dock."
             },
             {
               "id": "C",
@@ -321,7 +321,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'fishing boats' là số nhiều nên dùng 'There are'; 'moored alongside' – bị động trạng thái."
         },
@@ -345,7 +345,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Solar panels are fitted onto the roof of the building."
+              "text": "There are a solar panel fitted onto the roof."
             },
             {
               "id": "B",
@@ -353,7 +353,7 @@
             },
             {
               "id": "C",
-              "text": "There are a solar panel fitted onto the roof."
+              "text": "Solar panels are fitted onto the roof of the building."
             },
             {
               "id": "D",
@@ -361,7 +361,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'are fitted onto' – bị động trạng thái, tấm pin mặt trời được lắp lên mái nhà."
         },
@@ -388,7 +388,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Shelves filled with goods line every wall of the warehouse."
+              "text": "Goods are lining the shelves."
             },
             {
               "id": "B",
@@ -400,11 +400,11 @@
             },
             {
               "id": "D",
-              "text": "Goods are lining the shelves."
+              "text": "Shelves filled with goods line every wall of the warehouse."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'Shelves … line every wall' – hiện tại đơn mô tả trạng thái kho hàng."
         },
@@ -473,11 +473,11 @@
           "options": [
             {
               "id": "A",
-              "text": "A row of bicycles is lined up against the fence."
+              "text": "A row of bicycles are lined up against the fence."
             },
             {
               "id": "B",
-              "text": "A row of bicycles are lined up against the fence."
+              "text": "A row of bicycles is lined up against the fence."
             },
             {
               "id": "C",
@@ -489,7 +489,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'A row of bicycles is' – 'a row' là số ít; 'is lined up against' – bị động trạng thái."
         },
@@ -515,7 +515,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A collection of framed pictures is displayed on the wall."
+              "text": "Framed pictures are displaying on the wall."
             },
             {
               "id": "B",
@@ -523,7 +523,7 @@
             },
             {
               "id": "C",
-              "text": "Framed pictures are displaying on the wall."
+              "text": "A collection of framed pictures is displayed on the wall."
             },
             {
               "id": "D",
@@ -531,7 +531,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'A collection of' là cụm số ít, dùng 'is'; 'is displayed on' – bị động trạng thái."
         }
@@ -562,7 +562,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The desk is cluttered with a laptop and various documents."
+              "text": "There are a desk cluttered with documents."
             },
             {
               "id": "B",
@@ -574,11 +574,11 @@
             },
             {
               "id": "D",
-              "text": "There are a desk cluttered with documents."
+              "text": "The desk is cluttered with a laptop and various documents."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'is cluttered with' – bị động trạng thái, bàn làm việc bừa bộn với laptop và giấy tờ."
         },
@@ -646,11 +646,11 @@
           "options": [
             {
               "id": "A",
-              "text": "An extensive collection of books is arranged on the shelves."
+              "text": "An extensive collection of books are arranged on the shelves."
             },
             {
               "id": "B",
-              "text": "An extensive collection of books are arranged on the shelves."
+              "text": "An extensive collection of books is arranged on the shelves."
             },
             {
               "id": "C",
@@ -662,7 +662,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'An extensive collection of' là cụm số ít, dùng 'is'; 'is arranged on' – bị động trạng thái."
         },
@@ -689,7 +689,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A spiral staircase winds its way up to the next floor."
+              "text": "Someone is winding the staircase."
             },
             {
               "id": "B",
@@ -697,7 +697,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is winding the staircase."
+              "text": "A spiral staircase winds its way up to the next floor."
             },
             {
               "id": "D",
@@ -705,7 +705,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'winds its way up' – hiện tại đơn mô tả cầu thang xoắn ốc uốn dẫn lên tầng trên."
         },
@@ -730,11 +730,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The shop's name is printed in bold letters on the sign above."
+              "text": "There is the shop's name print on the sign."
             },
             {
               "id": "B",
-              "text": "The shop's name is printing in bold letters."
+              "text": "The shop's name is printing in bold letters on the sign above the door."
             },
             {
               "id": "C",
@@ -742,11 +742,11 @@
             },
             {
               "id": "D",
-              "text": "There is the shop's name print on the sign."
+              "text": "The shop's name is printed in bold letters on the sign above."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'is printed in bold letters on' – bị động trạng thái, tên cửa hàng được in chữ đậm trên biển."
         },
@@ -814,11 +814,11 @@
           "options": [
             {
               "id": "A",
-              "text": "Towering cranes are used to load and unload cargo at the port."
+              "text": "Towering cranes are using to load and unload cargo."
             },
             {
               "id": "B",
-              "text": "Towering cranes are using to load and unload cargo."
+              "text": "Towering cranes are used to load and unload cargo at the port."
             },
             {
               "id": "C",
@@ -830,7 +830,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'are used to load and unload' – bị động mô tả chức năng của cần cẩu."
         },
@@ -856,7 +856,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A wicker basket overflowing with fresh fruit sits on the counter."
+              "text": "Fresh fruit overflows the wicker basket."
             },
             {
               "id": "B",
@@ -864,7 +864,7 @@
             },
             {
               "id": "C",
-              "text": "Fresh fruit overflows the wicker basket."
+              "text": "A wicker basket overflowing with fresh fruit sits on the counter."
             },
             {
               "id": "D",
@@ -872,7 +872,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'overflowing with fresh fruit … sits on the counter' – giỏ đầy ắp quả tươi đặt trên mặt bếp."
         },
@@ -898,7 +898,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The night skyline is ablaze with the lights of hundreds of buildings."
+              "text": "There are the night skyline ablaze with the lights of many tall buildings."
             },
             {
               "id": "B",
@@ -910,11 +910,11 @@
             },
             {
               "id": "D",
-              "text": "There are the night skyline ablaze with lights."
+              "text": "The night skyline is ablaze with the lights of hundreds of buildings."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'is ablaze with the lights of' – đường chân trời đêm sáng rực với ánh đèn của hàng trăm tòa nhà."
         },
@@ -983,11 +983,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The waiting room is equipped with rows of seats and a coffee table."
+              "text": "The waiting room is equipping with rows of seats and a small coffee table."
             },
             {
               "id": "B",
-              "text": "The waiting room is equipping with rows of seats."
+              "text": "The waiting room is equipped with rows of seats and a coffee table."
             },
             {
               "id": "C",
@@ -999,7 +999,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'is equipped with' – bị động trạng thái, phòng chờ được trang bị hàng ghế và bàn cà phê."
         },
@@ -1034,7 +1034,7 @@
             },
             {
               "id": "C",
-              "text": "Snow is blanketing the driveway at the moment."
+              "text": "Snow is blanketing the driveway at the moment, falling from the sky."
             },
             {
               "id": "D",
@@ -1073,15 +1073,15 @@
           "options": [
             {
               "id": "A",
-              "text": "A waste bin is positioned strategically near the office entrance for convenience."
+              "text": "Someone is positioning a waste bin near the office entrance for convenience."
             },
             {
               "id": "B",
-              "text": "A waste bin is positioning near the office entrance."
+              "text": "A waste bin is positioning near the office entrance for the convenience."
             },
             {
               "id": "C",
-              "text": "Someone is positioning a waste bin near the entrance."
+              "text": "A waste bin is positioned strategically near the office entrance for convenience."
             },
             {
               "id": "D",
@@ -1089,7 +1089,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'is positioned strategically … for convenience' – thùng rác được đặt có chủ đích gần lối vào để thuận tiện sử dụng."
         },
@@ -1116,7 +1116,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Ornate reliefs are painstakingly chiseled into the limestone facade."
+              "text": "There are ornate reliefs being chiseled into the facade."
             },
             {
               "id": "B",
@@ -1128,11 +1128,11 @@
             },
             {
               "id": "D",
-              "text": "There are ornate reliefs being chiseled into the facade."
+              "text": "Ornate reliefs are painstakingly chiseled into the limestone facade."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are painstakingly chiseled into' – bị động trạng thái, những phù điêu được chạm khắc tỉ mỉ vào mặt tiền đá vôi."
         },
@@ -1167,7 +1167,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is bracing steel scaffolding against the building."
+              "text": "Someone is bracing steel scaffolding against the exterior of the building under renovation."
             },
             {
               "id": "D",
@@ -1201,15 +1201,15 @@
           "options": [
             {
               "id": "A",
-              "text": "The overpass is engineered to channel traffic flow across multiple intersecting lanes."
+              "text": "The overpass is engineering to channel traffic flow across multiple lanes."
             },
             {
               "id": "B",
-              "text": "The overpass is engineering to channel traffic."
+              "text": "The overpass is engineered to channel traffic flow across multiple intersecting lanes."
             },
             {
               "id": "C",
-              "text": "Traffic is engineering the overpass."
+              "text": "Traffic is engineering the overpass across multiple intersecting lanes."
             },
             {
               "id": "D",
@@ -1217,7 +1217,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'is engineered to channel' – bị động, cầu vượt được thiết kế để điều phối dòng xe qua nhiều làn đường giao nhau."
         },
@@ -1243,7 +1243,7 @@
           "options": [
             {
               "id": "A",
-              "text": "A fleet of luxury yachts is moored in an orderly arrangement at the marina."
+              "text": "Luxury yachts are mooring at the marina."
             },
             {
               "id": "B",
@@ -1251,7 +1251,7 @@
             },
             {
               "id": "C",
-              "text": "Luxury yachts are mooring at the marina."
+              "text": "A fleet of luxury yachts is moored in an orderly arrangement at the marina."
             },
             {
               "id": "D",
@@ -1259,7 +1259,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'A fleet of' là cụm đơn vị số ít, dùng 'is'; 'is moored in an orderly arrangement' – đội thuyền cao cấp neo đậu ngăn nắp."
         },
@@ -1286,7 +1286,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Towers of books are precariously balanced on the floor of the study."
+              "text": "There is towers of books balanced on the floor."
             },
             {
               "id": "B",
@@ -1298,11 +1298,11 @@
             },
             {
               "id": "D",
-              "text": "There is towers of books balanced on the floor."
+              "text": "Towers of books are precariously balanced on the floor of the study."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are precariously balanced on' – bị động trạng thái, những chồng sách được xếp cân bằng bấp bênh trên sàn phòng làm việc."
         },
@@ -1333,7 +1333,7 @@
             },
             {
               "id": "B",
-              "text": "The tarmac is dotting with aircraft in various stages."
+              "text": "The tarmac is dotting with aircraft in various stages of preparation."
             },
             {
               "id": "C",
@@ -1341,7 +1341,7 @@
             },
             {
               "id": "D",
-              "text": "There are aircraft dotted at the tarmac."
+              "text": "There are aircraft dotted at the tarmac, preparing for their departure."
             }
           ],
           "correct_answers": [
@@ -1372,11 +1372,11 @@
           "options": [
             {
               "id": "A",
-              "text": "A labyrinthine network of pipes is routed throughout the factory infrastructure."
+              "text": "A labyrinthine network of pipes are routed throughout the factory."
             },
             {
               "id": "B",
-              "text": "A labyrinthine network of pipes are routed throughout the factory."
+              "text": "A labyrinthine network of pipes is routed throughout the factory infrastructure."
             },
             {
               "id": "C",
@@ -1388,7 +1388,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'A labyrinthine network of pipes is' – cụm đơn vị số ít; 'is routed throughout' – bị động trạng thái."
         },
@@ -1415,7 +1415,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Rare and exotic plant species are cultivated under carefully controlled conditions."
+              "text": "Someone is cultivating rare plant species."
             },
             {
               "id": "B",
@@ -1423,7 +1423,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is cultivating rare plant species."
+              "text": "Rare and exotic plant species are cultivated under carefully controlled conditions."
             },
             {
               "id": "D",
@@ -1431,7 +1431,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'are cultivated under carefully controlled conditions' – bị động trạng thái, các loài thực vật quý hiếm được trồng trong điều kiện kiểm soát chặt chẽ."
         },
@@ -1457,7 +1457,7 @@
           "options": [
             {
               "id": "A",
-              "text": "Vibrant market stalls are festooned with colorful awnings and merchandise."
+              "text": "There is market stalls festooned with awnings."
             },
             {
               "id": "B",
@@ -1469,11 +1469,11 @@
             },
             {
               "id": "D",
-              "text": "There is market stalls festooned with awnings."
+              "text": "Vibrant market stalls are festooned with colorful awnings and merchandise."
             }
           ],
           "correct_answers": [
-            "A"
+            "D"
           ],
           "explanation": "'are festooned with' – bị động trạng thái, các gian hàng náo nhiệt được trang trí bằng mái che và hàng hóa đầy màu sắc."
         },
@@ -1508,7 +1508,7 @@
             },
             {
               "id": "C",
-              "text": "Someone is cramming antique treasures into the shop."
+              "text": "Someone is cramming an eclectic assortment of antique treasures into the shop."
             },
             {
               "id": "D",
@@ -1543,11 +1543,11 @@
           "options": [
             {
               "id": "A",
-              "text": "The intersection is governed by a complex system of traffic lights and road markings."
+              "text": "The intersection is governing a complex system of traffic lights."
             },
             {
               "id": "B",
-              "text": "The intersection is governing a complex system of traffic lights."
+              "text": "The intersection is governed by a complex system of traffic lights and road markings."
             },
             {
               "id": "C",
@@ -1559,7 +1559,7 @@
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "'is governed by' – bị động trạng thái, ngã tư được điều phối bởi hệ thống đèn giao thông và vạch kẻ đường phức tạp."
         },
@@ -1585,7 +1585,7 @@
           "options": [
             {
               "id": "A",
-              "text": "The station concourse is bustling with commuters arriving and departing."
+              "text": "Commuters are bustling the station concourse, arriving and departing."
             },
             {
               "id": "B",
@@ -1593,15 +1593,15 @@
             },
             {
               "id": "C",
-              "text": "Commuters are bustling the station concourse."
+              "text": "The station concourse is bustling with commuters arriving and departing."
             },
             {
               "id": "D",
-              "text": "There is commuters bustling at the station."
+              "text": "There is commuters bustling at the station concourse, arriving and leaving."
             }
           ],
           "correct_answers": [
-            "A"
+            "C"
           ],
           "explanation": "'is bustling with commuters arriving and departing' – sảnh ga nhộn nhịp với hành khách đến và đi."
         }

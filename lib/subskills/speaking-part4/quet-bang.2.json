@@ -15,11 +15,11 @@
           "instruction": "Phiên diễn ra lúc 11:30 – 12:30 là phiên nào?",
           "options": [
             { "id": "A", "text": "Using various marketing options" },
-            { "id": "B", "text": "Social media advertising" },
+            { "id": "B", "text": "Allocating assets" },
             { "id": "C", "text": "Print media advertising" },
-            { "id": "D", "text": "Allocating assets" }
+            { "id": "D", "text": "Social media advertising" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "Bảng này dùng khung giờ lẻ (9:30, 10:45, 11:30…) nên phải dò kỹ. 11:30 – 12:30 → Social media advertising."
         },
         {
@@ -27,12 +27,12 @@
           "type": "multiple_choice",
           "instruction": "Ai dẫn phần Orientation?",
           "options": [
-            { "id": "A", "text": "James Moore" },
+            { "id": "A", "text": "Sebastian Pipers" },
             { "id": "B", "text": "Christina Wong" },
-            { "id": "C", "text": "Sebastian Pipers" },
+            { "id": "C", "text": "James Moore" },
             { "id": "D", "text": "Katherine Garner" }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["A"],
           "explanation": "Orientation là dòng đầu tiên (9:30 – 10:45) → Sebastian Pipers. Katherine Garner ở dòng cuối cùng."
         },
         {
@@ -54,11 +54,11 @@
           "instruction": "Bữa trưa có nằm trong phí tham dự không?",
           "options": [
             { "id": "A", "text": "Có, đã bao gồm trong $120" },
-            { "id": "B", "text": "Không, tốn thêm $20" },
-            { "id": "C", "text": "Không, nhưng bảng không ghi giá" },
+            { "id": "B", "text": "Không, nhưng bảng không ghi giá" },
+            { "id": "C", "text": "Không, tốn thêm $20" },
             { "id": "D", "text": "Bảng không nhắc tới bữa trưa" }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["C"],
           "explanation": "Dòng Lunch ghi kèm “(Price: $20)” — thông tin trong ngoặc luôn đáng đọc. Đây là kiểu chi tiết câu 8 hay hỏi."
         },
         {
@@ -68,10 +68,10 @@
           "options": [
             { "id": "A", "text": "3:30 p.m." },
             { "id": "B", "text": "4:00 p.m." },
-            { "id": "C", "text": "4:30 p.m." },
-            { "id": "D", "text": "5:00 p.m." }
+            { "id": "C", "text": "5:00 p.m." },
+            { "id": "D", "text": "4:30 p.m." }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["D"],
           "explanation": "Lấy giờ KẾT THÚC của dòng cuối (3:30 – 4:30) chứ không phải giờ bắt đầu. Nhầm chỗ này là mất trọn câu trả lời."
         }
       ]

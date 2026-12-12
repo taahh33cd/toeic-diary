@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AudioPlayer } from "./AudioPlayer";
 import { Level1Practice } from "./Level1Practice";
 import { Level2Practice } from "./Level2Practice";
@@ -60,6 +60,8 @@ interface Props {
   progressByLevel: Record<number, LevelProgress>;
   nextLessonUrl?: string | null;
   keyVocab: VocabItem[] | null;
+  /** Mở thẳng level này (từ nút "Tiếp tục" ở /dictation, ?level=N). */
+  initialLevel?: number;
 }
 
 // Part 1 & 2: Level 1 (2 blanks, DB) + Level 2 (full dictation)
@@ -87,14 +89,27 @@ function LevelIcon({ level, active }: { level: number; active: boolean }) {
 
 type ActiveLevel = 1 | 2 | 3 | 4;
 
-export function PracticeClient({ lesson, userId, progressByLevel, nextLessonUrl, keyVocab }: Props) {
+export function PracticeClient({ lesson, userId, progressByLevel, nextLessonUrl, keyVocab, initialLevel }: Props) {
   const isPart12 = lesson.partNumber === 1 || lesson.partNumber === 2;
   const LEVEL_INFO = isPart12 ? LEVEL_INFO_12 : LEVEL_INFO_34;
 
   const [warmupDone, setWarmupDone] = useState(false);
-  const [activeLevel, setActiveLevel] = useState<ActiveLevel>(1);
+  const maxLevel = isPart12 ? 2 : 4;
+  const [activeLevel, setActiveLevel] = useState<ActiveLevel>(
+    initialLevel && initialLevel >= 1 && initialLevel <= maxLevel ? (initialLevel as ActiveLevel) : 1,
+  );
   const [sessionScores, setSessionScores] = useState<Record<number, number>>({});
   const { startSession, startTime } = usePracticeStore();
+
+  // Level mở sẵn (L1 hoặc ?level=) cũng phải bấm giờ — trước đây chỉ bấm khi chọn level
+  // nên gần như mọi lượt L1 lưu 0 giây. Bắt đầu sau phần khởi động từ vựng.
+  const needsWarmup = !!keyVocab && keyVocab.length > 0;
+  const timerStarted = useRef(false);
+  useEffect(() => {
+    if (timerStarted.current || (needsWarmup && !warmupDone)) return;
+    timerStarted.current = true;
+    startSession(lesson.id, activeLevel);
+  }, [needsWarmup, warmupDone, startSession, lesson.id, activeLevel]);
 
   function handleSelectLevel(level: ActiveLevel) {
     setActiveLevel(level);

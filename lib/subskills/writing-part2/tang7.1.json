@@ -36,12 +36,12 @@
           "id": "t7-1-e1",
           "question": "Câu này thuộc loại nào? «What is your product's serial number?»",
           "options": [
-            { "id": "A", "text": "Thông tin — cho người ta biết một điều gì đó" },
+            { "id": "A", "text": "Câu hỏi — xin người ta một THÔNG TIN" },
             { "id": "B", "text": "Đề xuất — gợi ý người ta nên làm gì" },
             { "id": "C", "text": "Yêu cầu — bảo người ta LÀM một việc" },
-            { "id": "D", "text": "Câu hỏi — xin người ta một THÔNG TIN" }
+            { "id": "D", "text": "Thông tin — cho người ta biết một điều gì đó" }
           ],
-          "correctAnswers": ["D"],
+          "correctAnswers": ["A"],
           "explanation": "Bắt đầu bằng WH-word, kết thúc bằng dấu hỏi, và thứ mình muốn nhận về là một MẨU THÔNG TIN (dãy số) → đúng chuẩn câu hỏi. Nếu Directions ghi «ask ONE question» thì câu này ăn trọn điểm."
         },
         {
@@ -62,25 +62,25 @@
           "id": "t7-1-e3",
           "question": "Câu này thuộc loại nào? «I would recommend visiting our branch on Fifth Avenue instead.»",
           "options": [
-            { "id": "A", "text": "Đề xuất — gợi ý người ta nên làm gì" },
+            { "id": "A", "text": "Thông tin — cho biết địa chỉ chi nhánh" },
             { "id": "B", "text": "Yêu cầu — bảo người ta LÀM một việc" },
-            { "id": "C", "text": "Thông tin — cho biết địa chỉ chi nhánh" },
+            { "id": "C", "text": "Đề xuất — gợi ý người ta nên làm gì" },
             { "id": "D", "text": "Câu hỏi — hỏi xem họ có muốn đến không" }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "«I would recommend…» là dấu hiệu ĐỀ XUẤT rõ nhất. Khác yêu cầu ở chỗ: đề xuất thì người ta được quyền từ chối, còn yêu cầu thì mình đang trông chờ họ làm.\n(C) sai — câu có chứa thông tin (Fifth Avenue) nhưng chức năng chính vẫn là khuyên nên đi đâu."
+          "correctAnswers": ["C"],
+          "explanation": "«I would recommend…» là dấu hiệu ĐỀ XUẤT rõ nhất. Khác yêu cầu ở chỗ: đề xuất thì người ta được quyền từ chối, còn yêu cầu thì mình đang trông chờ họ làm.\n(A) sai — câu có chứa thông tin (Fifth Avenue) nhưng chức năng chính vẫn là khuyên nên đi đâu."
         },
         {
           "type": "mcq",
           "id": "t7-1-e4",
           "question": "Câu này thuộc loại nào? «Our office will be closed on July 4th for the national holiday.»",
           "options": [
-            { "id": "A", "text": "Thông tin — cho người ta biết một điều gì đó" },
+            { "id": "A", "text": "Câu hỏi" },
             { "id": "B", "text": "Đề xuất — gợi ý người ta nên nghỉ" },
-            { "id": "C", "text": "Yêu cầu — bảo người ta đừng đến" },
-            { "id": "D", "text": "Câu hỏi" }
+            { "id": "C", "text": "Yêu cầu — bảo người ta đừng đến văn phòng hôm đó" },
+            { "id": "D", "text": "Thông tin — cho người ta biết một điều gì đó" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["D"],
           "explanation": "Câu trần thuật thuần tuý, không đòi hỏi người nhận làm gì → THÔNG TIN. Directions ghi «provide ONE piece of information» thì đây là mẫu chuẩn.\n(C) sai — có thể suy ra ngụ ý «đừng đến», nhưng chấm bài chấm cái mình VIẾT RA, không chấm cái mình ngụ ý."
         },
         {
@@ -101,12 +101,12 @@
           "id": "t7-1-e6",
           "question": "Câu này thuộc loại nào? «Where can I find the model number on the device?»",
           "options": [
-            { "id": "A", "text": "Câu hỏi — xin người ta một THÔNG TIN" },
-            { "id": "B", "text": "Yêu cầu — bảo người ta chỉ đường" },
+            { "id": "A", "text": "Yêu cầu — bảo người ta chỉ đường" },
+            { "id": "B", "text": "Câu hỏi — xin người ta một THÔNG TIN" },
             { "id": "C", "text": "Đề xuất" },
             { "id": "D", "text": "Thông tin" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["B"],
           "explanation": "Trả lời được bằng một dữ kiện («On the bottom panel») → CÂU HỎI. Đây chính là cách chữa cho câu «Can you provide your product's serial number?» ở bài 2: đổi thành WH-question là thành question thật."
         },
         {
@@ -127,12 +127,12 @@
           "id": "t7-1-e8",
           "question": "Câu này thuộc loại nào? «Please note that the refund will appear on your statement within five business days.»",
           "options": [
-            { "id": "A", "text": "Thông tin — cho người ta biết một điều gì đó" },
+            { "id": "A", "text": "Đề xuất — gợi ý một hướng giải quyết" },
             { "id": "B", "text": "Yêu cầu — vì có chữ «Please»" },
-            { "id": "C", "text": "Đề xuất" },
-            { "id": "D", "text": "Câu hỏi" }
+            { "id": "C", "text": "Thông tin — cho người ta biết một điều gì đó" },
+            { "id": "D", "text": "Câu hỏi — cần người đọc trả lời lại" }
           ],
-          "correctAnswers": ["A"],
+          "correctAnswers": ["C"],
           "explanation": "Bẫy chữ «Please». «Please note that…» chỉ là cách nói lịch sự để mở đầu một THÔNG TIN, không bắt người ta làm gì cả. So sánh: «Please send us the receipt» mới là yêu cầu thật.\n(B) sai — «Please» đứng trước «note that» thì cả cụm chỉ có tác dụng nhấn mạnh, không tạo ra hành động nào cho người nhận."
         }
       ]
@@ -147,12 +147,12 @@
           "question": "Directions ghi «ask ONE question». Câu nào hoàn thành ĐÚNG mission này?",
           "options": [
             { "id": "A", "text": "Can you provide your product's serial number, so I can check whether it's eligible for an exchange?" },
-            { "id": "B", "text": "What is the serial number printed on the bottom of your blender?" },
+            { "id": "B", "text": "I would recommend checking the serial number on the back of the device." },
             { "id": "C", "text": "Please send us a photo of the receipt at your earliest convenience." },
-            { "id": "D", "text": "I would recommend checking the serial number on the back of the device." }
+            { "id": "D", "text": "What is the serial number printed on the bottom of your blender?" }
           ],
-          "correctAnswers": ["B"],
-          "explanation": "(B) ✅ WH-question, thứ nhận về là một dãy số → câu hỏi thật.\n(A) ❌ Có dấu hỏi nhưng là YÊU CẦU (bảo khách đi lấy số rồi gửi). Đây là lỗi bị mất điểm nhiều nhất ở Q6-7.\n(C) ❌ Yêu cầu lộ liễu, không có dấu hỏi.\n(D) ❌ Đề xuất — lạc hẳn khỏi mission."
+          "correctAnswers": ["D"],
+          "explanation": "(D) ✅ WH-question, thứ nhận về là một dãy số → câu hỏi thật.\n(A) ❌ Có dấu hỏi nhưng là YÊU CẦU (bảo khách đi lấy số rồi gửi). Đây là lỗi bị mất điểm nhiều nhất ở Q6-7.\n(C) ❌ Yêu cầu lộ liễu, không có dấu hỏi.\n(B) ❌ Đề xuất — lạc hẳn khỏi mission."
         },
         {
           "type": "mcq",
@@ -175,13 +175,13 @@
           "emailRef": "B",
           "question": "Directions ghi «make ONE suggestion». Câu nào hoàn thành đúng mission?",
           "options": [
-            { "id": "A", "text": "I will attend the Tuesday morning session." },
-            { "id": "B", "text": "Could you print the materials for everyone in my team?" },
-            { "id": "C", "text": "It might be helpful to run a short hands-on demonstration after the slides." },
+            { "id": "A", "text": "It might be helpful to run a short hands-on demonstration after the slides." },
+            { "id": "B", "text": "Could you print the training materials for everyone in my team before Tuesday?" },
+            { "id": "C", "text": "I will attend the Tuesday morning session." },
             { "id": "D", "text": "How many people have signed up for the Thursday session?" }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "(C) ✅ «It might be helpful to…» — khuôn đề xuất chuẩn, êm tai và không ra lệnh cho cấp trên.\n(A) ❌ Thông tin (đúng mission khác của đề này, nhưng không phải suggestion).\n(B) ❌ Yêu cầu.\n(D) ❌ Câu hỏi."
+          "correctAnswers": ["A"],
+          "explanation": "(A) ✅ «It might be helpful to…» — khuôn đề xuất chuẩn, êm tai và không ra lệnh cho cấp trên.\n(C) ❌ Thông tin (đúng mission khác của đề này, nhưng không phải suggestion).\n(B) ❌ Yêu cầu.\n(D) ❌ Câu hỏi."
         },
         {
           "type": "mcq",
@@ -205,7 +205,7 @@
           "options": [
             { "id": "A", "text": "Có — vì nó là câu hỏi Yes/No hoàn chỉnh" },
             { "id": "B", "text": "Không — vì đây là lời ĐỀ NGHỊ GIÚP (offer), không phải xin thông tin" },
-            { "id": "C", "text": "Không — vì câu hỏi bắt buộc phải bắt đầu bằng WH-word" },
+            { "id": "C", "text": "Không — vì câu hỏi trong bài thi bắt buộc phải bắt đầu bằng một WH-word như What, Where" },
             { "id": "D", "text": "Có — vì bất kỳ câu nào có dấu hỏi cũng tính là question" }
           ],
           "correctAnswers": ["B"],
@@ -232,26 +232,26 @@
           "emailRef": "A",
           "question": "Directions của e-mail A chỉ yêu cầu ONE request + ONE question. Câu nào KHÔNG hoàn thành mission nào cả?",
           "options": [
-            { "id": "A", "text": "We are very sorry that your new blender stopped working so soon." },
+            { "id": "A", "text": "What is the serial number on the bottom of the unit?" },
             { "id": "B", "text": "Please send us a photo of the receipt." },
-            { "id": "C", "text": "What is the serial number on the bottom of the unit?" },
+            { "id": "C", "text": "We are very sorry that your new blender stopped working so soon." },
             { "id": "D", "text": "Could you tell us which outlet you tested it with?" }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "(A) ❌ là lời XIN LỖI. Câu này viết ra thì hay, nhưng Directions không giao mission «apologize» nên nó không được tính điểm mission.\n(B) ✅ request. (C) ✅ question. (D) ✅ cũng là question (xin một dữ kiện).\nBài học: viết thêm câu lịch sự thì không sao, nhưng đừng tưởng viết thêm là đã đủ mission."
+          "correctAnswers": ["C"],
+          "explanation": "(C) ❌ là lời XIN LỖI. Câu này viết ra thì hay, nhưng Directions không giao mission «apologize» nên nó không được tính điểm mission.\n(B) ✅ request. (A) ✅ question. (D) ✅ cũng là question (xin một dữ kiện).\nBài học: viết thêm câu lịch sự thì không sao, nhưng đừng tưởng viết thêm là đã đủ mission."
         },
         {
           "type": "mcq",
           "id": "t7-1-m8",
           "question": "Cặp nào dưới đây là MỘT câu hỏi và MỘT yêu cầu, theo đúng thứ tự đó?",
           "options": [
-            { "id": "A", "text": "«How long is the warranty period?» / «Please attach the warranty card to your reply.»" },
+            { "id": "A", "text": "«How long is the warranty period?» / «What does the warranty cover?»" },
             { "id": "B", "text": "«Could you attach the warranty card?» / «How long is the warranty period?»" },
             { "id": "C", "text": "«Please attach the warranty card.» / «Could you attach it today?»" },
-            { "id": "D", "text": "«How long is the warranty period?» / «What does the warranty cover?»" }
+            { "id": "D", "text": "«How long is the warranty period?» / «Please attach the warranty card to your reply.»" }
           ],
-          "correctAnswers": ["A"],
-          "explanation": "(A) ✅ đúng thứ tự: hỏi thông tin trước, sau đó bảo họ làm một việc.\n(B) ❌ ngược thứ tự — request trước, question sau.\n(C) ❌ hai câu đều là request.\n(D) ❌ hai câu đều là question."
+          "correctAnswers": ["D"],
+          "explanation": "(D) ✅ đúng thứ tự: hỏi thông tin trước, sau đó bảo họ làm một việc.\n(B) ❌ ngược thứ tự — request trước, question sau.\n(C) ❌ hai câu đều là request.\n(A) ❌ hai câu đều là question."
         }
       ]
     },
@@ -306,13 +306,13 @@
           "emailRef": "B",
           "question": "Directions ghi «make ONE suggestion» và bạn đang viết cho CẤP TRÊN. Câu nào vừa đúng loại vừa đúng mức lịch sự?",
           "options": [
-            { "id": "A", "text": "You should hold the session in the afternoon so that more people can come." },
+            { "id": "A", "text": "It might be worth scheduling both sessions in the afternoon, since the morning shift is usually busiest." },
             { "id": "B", "text": "You must change the schedule because Tuesday morning is too busy." },
-            { "id": "C", "text": "It might be worth scheduling both sessions in the afternoon, since the morning shift is usually busiest." },
+            { "id": "C", "text": "You should hold both sessions in the afternoon so that more people from the team can come." },
             { "id": "D", "text": "Can you change the schedule to the afternoon?" }
           ],
-          "correctAnswers": ["C"],
-          "explanation": "(C) ✅ «It might be worth + V-ing» — đúng loại đề xuất, lại đủ mềm để nói với quản lý, và có kèm lý do nên thuyết phục hơn.\n(A) ❌ đúng loại nhưng «You should» nói với cấp trên thì cộc.\n(B) ❌ «You must» là ra lệnh — sai cả loại lẫn vai.\n(D) ❌ đây là REQUEST chứ không phải suggestion."
+          "correctAnswers": ["A"],
+          "explanation": "(A) ✅ «It might be worth + V-ing» — đúng loại đề xuất, lại đủ mềm để nói với quản lý, và có kèm lý do nên thuyết phục hơn.\n(C) ❌ đúng loại nhưng «You should» nói với cấp trên thì cộc.\n(B) ❌ «You must» là ra lệnh — sai cả loại lẫn vai.\n(D) ❌ đây là REQUEST chứ không phải suggestion."
         },
         {
           "type": "mcq",
@@ -362,10 +362,10 @@
           "options": [
             { "id": "A", "text": "«Please send us the serial number.» → bỏ Please vẫn là yêu cầu" },
             { "id": "B", "text": "«Please note that our office closes at 5 p.m.» → bỏ Please vẫn là thông tin" },
-            { "id": "C", "text": "«Please let me know which session you prefer.» → bỏ Please vẫn là yêu cầu" },
-            { "id": "D", "text": "Không câu nào đổi loại — «Please» chưa bao giờ quyết định loại câu" }
+            { "id": "C", "text": "Không câu nào đổi loại — «Please» chưa bao giờ quyết định loại câu" },
+            { "id": "D", "text": "«Please let me know which session you prefer.» → bỏ Please vẫn là yêu cầu" }
           ],
-          "correctAnswers": ["D"],
+          "correctAnswers": ["C"],
           "explanation": "Đây là bài chốt của cả tầng. «Please» chỉ làm câu lịch sự hơn, không tạo ra hay xoá đi chức năng nào. Cái quyết định loại câu luôn là: mình đang muốn nhận về THÔNG TIN (question), HÀNH ĐỘNG (request), hay chỉ đang ĐƯA RA dữ kiện (information) / gợi ý (suggestion).\nNhớ được điều này thì không còn nhầm «Can you provide…?» với câu hỏi nữa."
         }
       ]

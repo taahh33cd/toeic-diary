@@ -14,12 +14,12 @@
           "type": "multiple_choice",
           "instruction": "Dòng của Joseph Baldwin bị gạch ngang. Điều đó nghĩa là gì?",
           "options": [
-            { "id": "A", "text": "Buổi phỏng vấn đó đã bị huỷ" },
+            { "id": "A", "text": "Buổi đó quan trọng nhất" },
             { "id": "B", "text": "Ứng viên đó đã được nhận" },
-            { "id": "C", "text": "Buổi đó quan trọng nhất" },
+            { "id": "C", "text": "Buổi phỏng vấn đó đã bị huỷ" },
             { "id": "D", "text": "Buổi đó đã diễn ra xong" }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["C"],
           "explanation": "Gạch ngang qua cả dòng = đã huỷ. Đây là quy ước cố định của đề Q8-10, và câu 9 gần như luôn hỏi đúng dòng bị gạch."
         },
         {
@@ -28,11 +28,11 @@
           "instruction": "Người gọi hỏi: “I have an interview with Joseph Baldwin at 2:30. Is that still on the schedule?” Trả lời thế nào?",
           "options": [
             { "id": "A", "text": "Yes, it is at two thirty." },
-            { "id": "B", "text": "I'm afraid that interview has been cancelled." },
+            { "id": "B", "text": "Joseph Baldwin is not here today maybe." },
             { "id": "C", "text": "No." },
-            { "id": "D", "text": "Joseph Baldwin is not here today maybe." }
+            { "id": "D", "text": "I'm afraid that interview has been cancelled." }
           ],
-          "correct_answers": ["B"],
+          "correct_answers": ["D"],
           "explanation": "“I'm afraid…” làm tin xấu nhẹ đi, “has been cancelled” là bị động hoàn thành — đúng cấu trúc cho việc vừa bị huỷ."
         },
         {
@@ -40,12 +40,12 @@
           "type": "multiple_choice",
           "instruction": "Sau khi báo buổi phỏng vấn bị huỷ, nên nói thêm gì?",
           "options": [
-            { "id": "A", "text": "Không nói gì thêm, chờ hết giờ" },
+            { "id": "A", "text": "Nêu buổi phỏng vấn kế tiếp để người gọi biết lịch tiếp theo" },
             { "id": "B", "text": "Xin lỗi thật dài dòng" },
-            { "id": "C", "text": "Nêu buổi phỏng vấn kế tiếp để người gọi biết lịch tiếp theo" },
+            { "id": "C", "text": "Không nói gì thêm, chờ hết giờ" },
             { "id": "D", "text": "Nói lại toàn bộ bảng từ đầu" }
           ],
-          "correct_answers": ["C"],
+          "correct_answers": ["A"],
           "explanation": "Còn dư thời gian thì bù bằng thông tin hữu ích. Câu 9 chỉ có 15 giây, nói thêm một ý là vừa đủ — thêm hai ý là hụt hơi."
         },
         {
@@ -53,12 +53,12 @@
           "type": "multiple_choice",
           "instruction": "Buổi phỏng vấn đầu tiên trong ngày là với ai và lúc mấy giờ?",
           "options": [
-            { "id": "A", "text": "Christopher Wise, 10:30 a.m." },
-            { "id": "B", "text": "Dave Madden, 11:15 a.m." },
+            { "id": "A", "text": "Dave Madden, 11:15 a.m." },
+            { "id": "B", "text": "Christopher Wise, 10:30 a.m." },
             { "id": "C", "text": "Margie Olsen, 1 p.m." },
             { "id": "D", "text": "Joseph Baldwin, 2:30 p.m." }
           ],
-          "correct_answers": ["A"],
+          "correct_answers": ["B"],
           "explanation": "Dòng đầu tiên còn hiệu lực: 10:30 – 11 a.m., Christopher Wise, Network Administrator. Lưu ý lịch này bắt đầu lúc 10:30 chứ không phải 9 giờ."
         },
         {
@@ -68,10 +68,10 @@
           "options": [
             { "id": "A", "text": "That interview has been cancelled." },
             { "id": "B", "text": "That interview is no longer on the schedule." },
-            { "id": "C", "text": "That interview was removed from the list." },
-            { "id": "D", "text": "That interview is not correct." }
+            { "id": "C", "text": "That interview is not correct." },
+            { "id": "D", "text": "That interview was removed from the list." }
           ],
-          "correct_answers": ["D"],
+          "correct_answers": ["C"],
           "explanation": "“Not correct” nghĩa là thông tin sai, không phải bị huỷ. Phải phân biệt hai tình huống: người gọi NHỚ NHẦM và lịch BỊ HUỶ."
         }
       ]

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { MonthStrip } from "@/components/roadmap/MonthStrip";
 import { PartBars } from "@/components/roadmap/PartBars";
 import { WeekSchedule } from "@/components/roadmap/WeekSchedule";
@@ -20,10 +20,7 @@ export const metadata = { title: "Kết quả chẩn đoán" };
  * hai bản lệch nhau.
  */
 export default async function RoadmapResultPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/roadmap/result");
 
   const plan = await prisma.studyPlan.findFirst({

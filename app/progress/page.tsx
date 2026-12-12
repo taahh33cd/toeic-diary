@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -12,8 +12,7 @@ import { getShadowSummary } from "@/lib/shadow/progress";
 import { Flame, Clock, Star, BookCheck, TrendingUp, RotateCcw } from "lucide-react";
 
 export default async function ProgressPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login");
 
   const [profile, allProgress, allLessons, seriesList, shadow] = await Promise.all([

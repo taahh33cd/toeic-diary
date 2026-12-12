@@ -5,6 +5,8 @@
  * Tách ra từ app/(student)/journal/vocab/page.tsx để màn luyện và màn soạn bộ
  * dùng chung một đường, không ai tự viết lại rồi lệch hành vi.
  */
+import { fetchTtsBase64 } from "@/lib/tts";
+
 export async function playWord(word: string, audioUrl?: string): Promise<void> {
   if (audioUrl) {
     try {
@@ -15,21 +17,14 @@ export async function playWord(word: string, audioUrl?: string): Promise<void> {
     }
   }
 
-  try {
-    const res = await fetch("/api/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: word }),
-    });
-    if (res.ok) {
-      const { audioContent } = (await res.json()) as { audioContent?: string };
-      if (audioContent) {
-        await new Audio(`data:audio/mp3;base64,${audioContent}`).play();
-        return;
-      }
+  const audioContent = await fetchTtsBase64(word);
+  if (audioContent) {
+    try {
+      await new Audio(`data:audio/mp3;base64,${audioContent}`).play();
+      return;
+    } catch {
+      /* audio bị chặn — rơi xuống Web Speech */
     }
-  } catch {
-    /* TTS chưa cấu hình hoặc lỗi mạng */
   }
 
   playWebSpeech(word);

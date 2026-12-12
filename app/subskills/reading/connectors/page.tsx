@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Star } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { CONNECTOR_GROUPS } from "@/lib/subskills/connectors";
 import { groupToPartKey, CONN_KIND_LABEL, type ConnKind } from "@/lib/subskills/connectors/types";
@@ -19,8 +19,7 @@ const KIND_COLOR: Record<ConnKind, { bg: string; color: string; border: string; 
 };
 
 export default async function ConnectorsGroupListPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const attempts = user
     ? await prisma.subskillAttempt

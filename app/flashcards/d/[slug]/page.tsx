@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import PublicDeck from "@/components/vocab/PublicDeck";
+import { isKhoa0Plus, visibleLibraryWhere } from "@/lib/vocab/library-server";
 
 export const dynamic = "force-dynamic";
 
@@ -14,9 +15,12 @@ type Props = { params: Promise<{ slug: string }> };
  */
 async function layBo(slug: string) {
   return prisma.vocabDeck.findFirst({
-    where: { slug, visibility: "link" },
+    // Bộ thư viện (đã đăng, tới giờ) cũng xem trước được — trang chặn tiếp
+    // nếu người xem chưa phải Khoá 0 trở lên.
+    where: { slug, OR: [{ visibility: "link" }, visibleLibraryWhere()] },
     select: {
       id: true,
+      visibility: true,
       title: true,
       description: true,
       cardCount: true,
@@ -60,10 +64,8 @@ export default async function PublicDeckPage({ params }: Props) {
   // Người đã đăng nhập mở link của người khác thì vẫn ghi tiến độ thật vào tài
   // khoản họ: tiến độ gắn theo TỪ chứ không theo bộ, nên học từ bộ của ai cũng
   // được tính. Đẩy vào localStorage là vứt công ôn của họ đi.
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
+  if (deck.visibility === "library" && (!user || !(await isKhoa0Plus(user.id)))) notFound();
 
   return (
     <PublicDeck

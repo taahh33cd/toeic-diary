@@ -3,658 +3,14 @@
   "skill": {
     "id": "skill_3",
     "name": "Kỹ năng Ngữ điệu (Intonation)",
-    "description": "75 bài tập tập trung vào ngữ điệu Lên giọng (↗) và Xuống giọng (↘), pha trộn câu hỏi trắc nghiệm (4 đáp án) và tự luận."
+    "description": "72 bài tập tập trung vào ngữ điệu Lên giọng (↗) và Xuống giọng (↘), pha trộn câu hỏi trắc nghiệm (4 đáp án) và tự luận."
   },
   "levels": [
     {
       "level": "Easy",
       "exercises": [
         {
-          "id": "s3_t7_e1",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Have you finished?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "B",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "C",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "D",
-              "text": "Giữ ngang (→)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
-        },
-        {
-          "id": "s3_t7_e2",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Did you call him?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "B",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "D",
-              "text": "Lên rồi xuống (↗↘)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
-        },
-        {
-          "id": "s3_t7_e3",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Would you like some tea?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "B",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "C",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "D",
-              "text": "Xuống giọng (↘)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
-        },
-        {
-          "id": "s3_t7_e4",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Is the office open?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "B",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "C",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "D",
-              "text": "Lên giọng (↗)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
-        },
-        {
-          "id": "s3_t7_e5",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Are they coming?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "B",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "C",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "D",
-              "text": "Giữ ngang (→)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
-        },
-        {
-          "id": "s3_t7_e6",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Do we have a meeting?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "B",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "D",
-              "text": "Xuống giọng (↘)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
-        },
-        {
-          "id": "s3_t7_e7",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Can I sit here?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "B",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "D",
-              "text": "Giữ ngang (→)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
-        },
-        {
-          "id": "s3_t7_e8",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Has the train left?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "B",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "D",
-              "text": "Xuống giọng (↘)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
-        },
-        {
-          "id": "s3_t7_e9",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Will you join us?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "B",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "C",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "D",
-              "text": "Giữ ngang (→)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
-        },
-        {
-          "id": "s3_t7_e10",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "How was your trip?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "B",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "C",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "D",
-              "text": "Xuống giọng (↘)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
-        },
-        {
-          "id": "s3_t7_e11",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "What are you doing?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "B",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "D",
-              "text": "Giữ ngang (→)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
-        },
-        {
-          "id": "s3_t7_e12",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "What is your name?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "B",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "C",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "D",
-              "text": "Lên rồi xuống (↗↘)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
-        },
-        {
-          "id": "s3_t7_e13",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Where do you live?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "B",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "C",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "D",
-              "text": "Lên giọng (↗)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
-        },
-        {
-          "id": "s3_t7_e14",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Who called you?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "B",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "D",
-              "text": "Xuống giọng (↘)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
-        },
-        {
-          "id": "s3_t7_e15",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "When does it start?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "B",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "C",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "D",
-              "text": "Lên giọng (↗)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
-        },
-        {
-          "id": "s3_t7_e16",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "Why are you late?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "B",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "C",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "D",
-              "text": "Lên rồi xuống (↗↘)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
-        },
-        {
-          "id": "s3_t7_e17",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
-          "tts_text": "How much is it?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "B",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "D",
-              "text": "Lên rồi xuống (↗↘)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
-        },
-        {
-          "id": "s3_t7_e18",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
-          "tts_text": "We appreciate your help.",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "B",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "C",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "D",
-              "text": "Giữ ngang (→)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_e19",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
-          "tts_text": "The project is complete.",
-          "options": [
-            {
-              "id": "A",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "B",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "C",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "D",
-              "text": "Lên giọng (↗)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_e20",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
-          "tts_text": "I like coffee.",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "B",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "C",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "D",
-              "text": "Lên rồi xuống (↗↘)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_e21",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
-          "tts_text": "Please sit down.",
-          "options": [
-            {
-              "id": "A",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "B",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "D",
-              "text": "Xuống giọng (↘)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_e22",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
-          "tts_text": "The store is closed.",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "B",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "C",
-              "text": "Xuống giọng (↘)"
-            },
-            {
-              "id": "D",
-              "text": "Lên rồi xuống (↗↘)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_e23",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
-          "tts_text": "She works here.",
-          "options": [
-            {
-              "id": "A",
-              "text": "Lên rồi xuống (↗↘)"
-            },
-            {
-              "id": "B",
-              "text": "Lên giọng (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Giữ ngang (→)"
-            },
-            {
-              "id": "D",
-              "text": "Xuống giọng (↘)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_e24",
+          "id": "ngu-dieu-7-e01",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
           "tts_text": "We are ready.",
@@ -682,7 +38,7 @@
           "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_e25",
+          "id": "ngu-dieu-7-e02",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
           "tts_text": "Turn off the lights.",
@@ -708,6 +64,706 @@
             "D"
           ],
           "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-e03",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Is it raining?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "B",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "C",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "D",
+              "text": "Xuống giọng (↘)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e04",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Do you need help?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "B",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "D",
+              "text": "Lên giọng (↗)"
+            }
+          ],
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e05",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Are you from Canada?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "B",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "C",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "D",
+              "text": "Xuống giọng (↘)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e06",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Did she arrive?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "B",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "C",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "D",
+              "text": "Lên rồi xuống (↗↘)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e07",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Is dinner ready?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "B",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "D",
+              "text": "Xuống giọng (↘)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e08",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Can they wait?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "B",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "C",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "D",
+              "text": "Lên giọng (↗)"
+            }
+          ],
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e09",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Do you understand?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "B",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "C",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "D",
+              "text": "Lên rồi xuống (↗↘)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Câu hỏi Yes/No → Lên giọng (↗) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e10",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "What time is the meeting?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "B",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "D",
+              "text": "Lên rồi xuống (↗↘)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e11",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Where is the station?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "B",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "D",
+              "text": "Giữ ngang (→)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e12",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Who is the manager?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "B",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "C",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "D",
+              "text": "Lên giọng (↗)"
+            }
+          ],
+          "correct_answers": [
+            "A"
+          ],
+          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e13",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "How do I get there?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "B",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "C",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "D",
+              "text": "Xuống giọng (↘)"
+            }
+          ],
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e14",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "What does it mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "B",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "D",
+              "text": "Giữ ngang (→)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e15",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Where did you go?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "B",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "C",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "D",
+              "text": "Giữ ngang (→)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e16",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "When will it arrive?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "B",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "D",
+              "text": "Xuống giọng (↘)"
+            }
+          ],
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e17",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "Why did he leave?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "B",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "C",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "D",
+              "text": "Lên giọng (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e18",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
+          "tts_text": "It is raining.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "B",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "C",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "D",
+              "text": "Giữ ngang (→)"
+            }
+          ],
+          "correct_answers": [
+            "A"
+          ],
+          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-e19",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
+          "tts_text": "He lives nearby.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "B",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "D",
+              "text": "Giữ ngang (→)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-e20",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
+          "tts_text": "The meeting is over.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "B",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "D",
+              "text": "Xuống giọng (↘)"
+            }
+          ],
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-e21",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
+          "tts_text": "Take a seat.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "B",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "C",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "D",
+              "text": "Lên giọng (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-e22",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
+          "tts_text": "They arrived early.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "B",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "C",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "D",
+              "text": "Lên rồi xuống (↗↘)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-e23",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
+          "tts_text": "The food is delicious.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "B",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "D",
+              "text": "Lên giọng (↗)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-e24",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
+          "tts_text": "Close the door.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "B",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "C",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "D",
+              "text": "Lên rồi xuống (↗↘)"
+            }
+          ],
+          "correct_answers": [
+            "A"
+          ],
+          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-e25",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
+          "tts_text": "I understand.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "B",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "C",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "D",
+              "text": "Xuống giọng (↘)"
+            }
+          ],
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-e26",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu sau đây là gì?",
+          "tts_text": "How many people came?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên giọng (↗)"
+            },
+            {
+              "id": "B",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "C",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "D",
+              "text": "Giữ ngang (→)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Câu hỏi Wh- → Xuống giọng (↘) ở cuối."
+        },
+        {
+          "id": "ngu-dieu-7-e27",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu ở cuối câu trần thuật/mệnh lệnh sau là gì?",
+          "tts_text": "The report is finished.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Lên rồi xuống (↗↘)"
+            },
+            {
+              "id": "B",
+              "text": "Giữ ngang (→)"
+            },
+            {
+              "id": "C",
+              "text": "Xuống giọng (↘)"
+            },
+            {
+              "id": "D",
+              "text": "Lên giọng (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Câu trần thuật/mệnh lệnh → Xuống giọng (↘)."
         }
       ]
     },
@@ -715,455 +771,7 @@
       "level": "Medium",
       "exercises": [
         {
-          "id": "s3_t7_m1",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "We provide breakfast, lunch, and dinner.",
-          "options": [
-            {
-              "id": "A",
-              "text": "breakfast (↘), lunch (↘), and dinner (↘)"
-            },
-            {
-              "id": "B",
-              "text": "breakfast (↘), lunch (↗), and dinner (↗)"
-            },
-            {
-              "id": "C",
-              "text": "breakfast (↗), lunch (↘), and dinner (↗)"
-            },
-            {
-              "id": "D",
-              "text": "breakfast (↗), lunch (↗), and dinner (↘)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m2",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "The report covers sales, costs, and profits.",
-          "options": [
-            {
-              "id": "A",
-              "text": "sales (↘), costs (↘), and profits (↘)"
-            },
-            {
-              "id": "B",
-              "text": "sales (↘), costs (↗), and profits (↗)"
-            },
-            {
-              "id": "C",
-              "text": "sales (↗), costs (↗), and profits (↘)"
-            },
-            {
-              "id": "D",
-              "text": "sales (↗), costs (↘), and profits (↗)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m3",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "I bought apples, bananas, and oranges.",
-          "options": [
-            {
-              "id": "A",
-              "text": "apples (↗), bananas (↘), and oranges (↗)"
-            },
-            {
-              "id": "B",
-              "text": "apples (↘), bananas (↗), and oranges (↗)"
-            },
-            {
-              "id": "C",
-              "text": "apples (↗), bananas (↗), and oranges (↘)"
-            },
-            {
-              "id": "D",
-              "text": "apples (↘), bananas (↘), and oranges (↘)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m4",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "We need pens, pencils, and paper.",
-          "options": [
-            {
-              "id": "A",
-              "text": "pens (↗), pencils (↘), and paper (↗)"
-            },
-            {
-              "id": "B",
-              "text": "pens (↗), pencils (↗), and paper (↘)"
-            },
-            {
-              "id": "C",
-              "text": "pens (↘), pencils (↘), and paper (↘)"
-            },
-            {
-              "id": "D",
-              "text": "pens (↘), pencils (↗), and paper (↗)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m5",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "She speaks English, French, and Spanish.",
-          "options": [
-            {
-              "id": "A",
-              "text": "English (↘), French (↘), and Spanish (↘)"
-            },
-            {
-              "id": "B",
-              "text": "English (↗), French (↘), and Spanish (↗)"
-            },
-            {
-              "id": "C",
-              "text": "English (↗), French (↗), and Spanish (↘)"
-            },
-            {
-              "id": "D",
-              "text": "English (↘), French (↗), and Spanish (↗)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m6",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "The kit includes a manual, a cable, and a charger.",
-          "options": [
-            {
-              "id": "A",
-              "text": "manual (↗), cable (↗), and charger (↘)"
-            },
-            {
-              "id": "B",
-              "text": "manual (↗), cable (↘), and charger (↗)"
-            },
-            {
-              "id": "C",
-              "text": "manual (↘), cable (↘), and charger (↘)"
-            },
-            {
-              "id": "D",
-              "text": "manual (↘), cable (↗), and charger (↗)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m7",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "We offer coffee, tea, and juice.",
-          "options": [
-            {
-              "id": "A",
-              "text": "coffee (↗), tea (↘), and juice (↗)"
-            },
-            {
-              "id": "B",
-              "text": "coffee (↗), tea (↗), and juice (↘)"
-            },
-            {
-              "id": "C",
-              "text": "coffee (↘), tea (↘), and juice (↘)"
-            },
-            {
-              "id": "D",
-              "text": "coffee (↘), tea (↗), and juice (↗)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m8",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "Please bring your passport, ticket, and visa.",
-          "options": [
-            {
-              "id": "A",
-              "text": "passport (↘), ticket (↗), and visa (↗)"
-            },
-            {
-              "id": "B",
-              "text": "passport (↗), ticket (↗), and visa (↘)"
-            },
-            {
-              "id": "C",
-              "text": "passport (↘), ticket (↘), and visa (↘)"
-            },
-            {
-              "id": "D",
-              "text": "passport (↗), ticket (↘), and visa (↗)"
-            }
-          ],
-          "correct_answers": [
-            "B"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m9",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "The menu has soup, salad, and bread.",
-          "options": [
-            {
-              "id": "A",
-              "text": "soup (↗), salad (↗), and bread (↘)"
-            },
-            {
-              "id": "B",
-              "text": "soup (↗), salad (↘), and bread (↗)"
-            },
-            {
-              "id": "C",
-              "text": "soup (↘), salad (↗), and bread (↗)"
-            },
-            {
-              "id": "D",
-              "text": "soup (↘), salad (↘), and bread (↘)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m10",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "He visited Rome, Paris, and Berlin.",
-          "options": [
-            {
-              "id": "A",
-              "text": "Rome (↗), Paris (↗), and Berlin (↘)"
-            },
-            {
-              "id": "B",
-              "text": "Rome (↗), Paris (↘), and Berlin (↗)"
-            },
-            {
-              "id": "C",
-              "text": "Rome (↘), Paris (↗), and Berlin (↗)"
-            },
-            {
-              "id": "D",
-              "text": "Rome (↘), Paris (↘), and Berlin (↘)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m11",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "Our goals are quality, speed, and safety.",
-          "options": [
-            {
-              "id": "A",
-              "text": "quality (↗), speed (↘), and safety (↗)"
-            },
-            {
-              "id": "B",
-              "text": "quality (↘), speed (↗), and safety (↗)"
-            },
-            {
-              "id": "C",
-              "text": "quality (↗), speed (↗), and safety (↘)"
-            },
-            {
-              "id": "D",
-              "text": "quality (↘), speed (↘), and safety (↘)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m12",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "The box contains screws, bolts, and nails.",
-          "options": [
-            {
-              "id": "A",
-              "text": "screws (↗), bolts (↗), and nails (↘)"
-            },
-            {
-              "id": "B",
-              "text": "screws (↘), bolts (↘), and nails (↘)"
-            },
-            {
-              "id": "C",
-              "text": "screws (↗), bolts (↘), and nails (↗)"
-            },
-            {
-              "id": "D",
-              "text": "screws (↘), bolts (↗), and nails (↗)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m13",
-          "type": "multiple_choice",
-          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
-          "tts_text": "I need milk, eggs, and butter.",
-          "options": [
-            {
-              "id": "A",
-              "text": "milk (↗), eggs (↘), and butter (↗)"
-            },
-            {
-              "id": "B",
-              "text": "milk (↘), eggs (↗), and butter (↗)"
-            },
-            {
-              "id": "C",
-              "text": "milk (↗), eggs (↗), and butter (↘)"
-            },
-            {
-              "id": "D",
-              "text": "milk (↘), eggs (↘), and butter (↘)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
-        },
-        {
-          "id": "s3_t7_m14",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
-          "tts_text": "Before the show starts, take your seats.",
-          "options": [
-            {
-              "id": "A",
-              "text": "starts (↗), seats (↗)"
-            },
-            {
-              "id": "B",
-              "text": "starts (↘), seats (↗)"
-            },
-            {
-              "id": "C",
-              "text": "starts (↘), seats (↘)"
-            },
-            {
-              "id": "D",
-              "text": "starts (↗), seats (↘)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_m15",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
-          "tts_text": "After you register, collect your badge.",
-          "options": [
-            {
-              "id": "A",
-              "text": "register (↗), badge (↘)"
-            },
-            {
-              "id": "B",
-              "text": "register (↗), badge (↗)"
-            },
-            {
-              "id": "C",
-              "text": "register (↘), badge (↗)"
-            },
-            {
-              "id": "D",
-              "text": "register (↘), badge (↘)"
-            }
-          ],
-          "correct_answers": [
-            "A"
-          ],
-          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_m16",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
-          "tts_text": "Because of the delay, we apologized.",
-          "options": [
-            {
-              "id": "A",
-              "text": "delay (↗), apologized (↗)"
-            },
-            {
-              "id": "B",
-              "text": "delay (↘), apologized (↘)"
-            },
-            {
-              "id": "C",
-              "text": "delay (↗), apologized (↘)"
-            },
-            {
-              "id": "D",
-              "text": "delay (↘), apologized (↗)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_m17",
+          "id": "ngu-dieu-7-m01",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
           "tts_text": "If you are ready, we will start.",
@@ -1191,35 +799,35 @@
           "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_m18",
+          "id": "ngu-dieu-7-m02",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
           "tts_text": "When the bell rings, please leave.",
           "options": [
             {
               "id": "A",
-              "text": "rings (↗), leave (↗)"
-            },
-            {
-              "id": "B",
               "text": "rings (↘), leave (↗)"
             },
             {
+              "id": "B",
+              "text": "rings (↗), leave (↘)"
+            },
+            {
               "id": "C",
-              "text": "rings (↘), leave (↘)"
+              "text": "rings (↗), leave (↗)"
             },
             {
               "id": "D",
-              "text": "rings (↗), leave (↘)"
+              "text": "rings (↘), leave (↘)"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_m19",
+          "id": "ngu-dieu-7-m03",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
           "tts_text": "Before you go, sign the form.",
@@ -1230,7 +838,7 @@
             },
             {
               "id": "B",
-              "text": "go (↘), form (↗)"
+              "text": "go (↗), form (↘)"
             },
             {
               "id": "C",
@@ -1238,63 +846,7 @@
             },
             {
               "id": "D",
-              "text": "go (↗), form (↘)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_m20",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
-          "tts_text": "After the meeting, we had lunch.",
-          "options": [
-            {
-              "id": "A",
-              "text": "meeting (↗), lunch (↗)"
-            },
-            {
-              "id": "B",
-              "text": "meeting (↘), lunch (↗)"
-            },
-            {
-              "id": "C",
-              "text": "meeting (↘), lunch (↘)"
-            },
-            {
-              "id": "D",
-              "text": "meeting (↗), lunch (↘)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
-        },
-        {
-          "id": "s3_t7_m21",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
-          "tts_text": "Because it was late, we left.",
-          "options": [
-            {
-              "id": "A",
-              "text": "late (↘), left (↗)"
-            },
-            {
-              "id": "B",
-              "text": "late (↗), left (↘)"
-            },
-            {
-              "id": "C",
-              "text": "late (↘), left (↘)"
-            },
-            {
-              "id": "D",
-              "text": "late (↗), left (↗)"
+              "text": "go (↘), form (↗)"
             }
           ],
           "correct_answers": [
@@ -1303,46 +855,102 @@
           "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_m22",
+          "id": "ngu-dieu-7-m04",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
+          "tts_text": "After the meeting, we had lunch.",
+          "options": [
+            {
+              "id": "A",
+              "text": "meeting (↘), lunch (↘)"
+            },
+            {
+              "id": "B",
+              "text": "meeting (↗), lunch (↗)"
+            },
+            {
+              "id": "C",
+              "text": "meeting (↗), lunch (↘)"
+            },
+            {
+              "id": "D",
+              "text": "meeting (↘), lunch (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-m05",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
+          "tts_text": "Because it was late, we left.",
+          "options": [
+            {
+              "id": "A",
+              "text": "late (↘), left (↘)"
+            },
+            {
+              "id": "B",
+              "text": "late (↗), left (↗)"
+            },
+            {
+              "id": "C",
+              "text": "late (↗), left (↘)"
+            },
+            {
+              "id": "D",
+              "text": "late (↘), left (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-m06",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
           "tts_text": "Although it rained, we continued.",
           "options": [
             {
               "id": "A",
-              "text": "rained (↗), continued (↘)"
-            },
-            {
-              "id": "B",
               "text": "rained (↘), continued (↗)"
             },
             {
+              "id": "B",
+              "text": "rained (↗), continued (↘)"
+            },
+            {
               "id": "C",
-              "text": "rained (↗), continued (↗)"
+              "text": "rained (↘), continued (↘)"
             },
             {
               "id": "D",
-              "text": "rained (↘), continued (↘)"
+              "text": "rained (↗), continued (↗)"
             }
           ],
           "correct_answers": [
-            "A"
+            "B"
           ],
           "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_m23",
+          "id": "ngu-dieu-7-m07",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
           "tts_text": "Once you finish, let me know.",
           "options": [
             {
               "id": "A",
-              "text": "finish (↘), know (↘)"
+              "text": "finish (↗), know (↗)"
             },
             {
               "id": "B",
-              "text": "finish (↗), know (↗)"
+              "text": "finish (↗), know (↘)"
             },
             {
               "id": "C",
@@ -1350,31 +958,31 @@
             },
             {
               "id": "D",
-              "text": "finish (↗), know (↘)"
+              "text": "finish (↘), know (↘)"
             }
           ],
           "correct_answers": [
-            "D"
+            "B"
           ],
           "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_m24",
+          "id": "ngu-dieu-7-m08",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
           "tts_text": "Since you asked, I will explain.",
           "options": [
             {
               "id": "A",
-              "text": "asked (↗), explain (↗)"
-            },
-            {
-              "id": "B",
               "text": "asked (↘), explain (↘)"
             },
             {
-              "id": "C",
+              "id": "B",
               "text": "asked (↘), explain (↗)"
+            },
+            {
+              "id": "C",
+              "text": "asked (↗), explain (↗)"
             },
             {
               "id": "D",
@@ -1387,30 +995,394 @@
           "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_m25",
+          "id": "ngu-dieu-7-m09",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
           "tts_text": "While I cook, you can rest.",
           "options": [
             {
               "id": "A",
-              "text": "cook (↗), rest (↗)"
-            },
-            {
-              "id": "B",
               "text": "cook (↘), rest (↗)"
             },
             {
-              "id": "C",
+              "id": "B",
               "text": "cook (↘), rest (↘)"
             },
             {
-              "id": "D",
+              "id": "C",
               "text": "cook (↗), rest (↘)"
+            },
+            {
+              "id": "D",
+              "text": "cook (↗), rest (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-m10",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
+          "tts_text": "As soon as it opens, we will enter.",
+          "options": [
+            {
+              "id": "A",
+              "text": "opens (↗), enter (↘)"
+            },
+            {
+              "id": "B",
+              "text": "opens (↘), enter (↗)"
+            },
+            {
+              "id": "C",
+              "text": "opens (↗), enter (↗)"
+            },
+            {
+              "id": "D",
+              "text": "opens (↘), enter (↘)"
+            }
+          ],
+          "correct_answers": [
+            "A"
+          ],
+          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-m11",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
+          "tts_text": "If the price drops, we will buy.",
+          "options": [
+            {
+              "id": "A",
+              "text": "drops (↗), buy (↗)"
+            },
+            {
+              "id": "B",
+              "text": "drops (↗), buy (↘)"
+            },
+            {
+              "id": "C",
+              "text": "drops (↘), buy (↘)"
+            },
+            {
+              "id": "D",
+              "text": "drops (↘), buy (↗)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-m12",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
+          "tts_text": "When you arrive, call the office.",
+          "options": [
+            {
+              "id": "A",
+              "text": "arrive (↘), office (↘)"
+            },
+            {
+              "id": "B",
+              "text": "arrive (↗), office (↗)"
+            },
+            {
+              "id": "C",
+              "text": "arrive (↗), office (↘)"
+            },
+            {
+              "id": "D",
+              "text": "arrive (↘), office (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-m13",
+          "type": "multiple_choice",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "We provide breakfast, lunch, and dinner.",
+          "options": [
+            {
+              "id": "A",
+              "text": "breakfast (↘), lunch (↘), and dinner (↘)"
+            },
+            {
+              "id": "B",
+              "text": "breakfast (↘), lunch (↗), and dinner (↗)"
+            },
+            {
+              "id": "C",
+              "text": "breakfast (↗), lunch (↘), and dinner (↗)"
+            },
+            {
+              "id": "D",
+              "text": "breakfast (↗), lunch (↗), and dinner (↘)"
             }
           ],
           "correct_answers": [
             "D"
+          ],
+          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
+        },
+        {
+          "id": "ngu-dieu-7-m14",
+          "type": "multiple_choice",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "The report covers sales, costs, and profits.",
+          "options": [
+            {
+              "id": "A",
+              "text": "sales (↘), costs (↘), and profits (↘)"
+            },
+            {
+              "id": "B",
+              "text": "sales (↘), costs (↗), and profits (↗)"
+            },
+            {
+              "id": "C",
+              "text": "sales (↗), costs (↗), and profits (↘)"
+            },
+            {
+              "id": "D",
+              "text": "sales (↗), costs (↘), and profits (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
+        },
+        {
+          "id": "ngu-dieu-7-m15",
+          "type": "multiple_choice",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "I bought apples, bananas, and oranges.",
+          "options": [
+            {
+              "id": "A",
+              "text": "apples (↗), bananas (↘), and oranges (↗)"
+            },
+            {
+              "id": "B",
+              "text": "apples (↘), bananas (↗), and oranges (↗)"
+            },
+            {
+              "id": "C",
+              "text": "apples (↗), bananas (↗), and oranges (↘)"
+            },
+            {
+              "id": "D",
+              "text": "apples (↘), bananas (↘), and oranges (↘)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
+        },
+        {
+          "id": "ngu-dieu-7-m16",
+          "type": "multiple_choice",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "We need pens, pencils, and paper.",
+          "options": [
+            {
+              "id": "A",
+              "text": "pens (↗), pencils (↘), and paper (↗)"
+            },
+            {
+              "id": "B",
+              "text": "pens (↗), pencils (↗), and paper (↘)"
+            },
+            {
+              "id": "C",
+              "text": "pens (↘), pencils (↘), and paper (↘)"
+            },
+            {
+              "id": "D",
+              "text": "pens (↘), pencils (↗), and paper (↗)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
+        },
+        {
+          "id": "ngu-dieu-7-m17",
+          "type": "multiple_choice",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "She speaks English, French, and Spanish.",
+          "options": [
+            {
+              "id": "A",
+              "text": "English (↘), French (↘), and Spanish (↘)"
+            },
+            {
+              "id": "B",
+              "text": "English (↗), French (↘), and Spanish (↗)"
+            },
+            {
+              "id": "C",
+              "text": "English (↗), French (↗), and Spanish (↘)"
+            },
+            {
+              "id": "D",
+              "text": "English (↘), French (↗), and Spanish (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
+          ],
+          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
+        },
+        {
+          "id": "ngu-dieu-7-m18",
+          "type": "multiple_choice",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "The kit includes a manual, a cable, and a charger.",
+          "options": [
+            {
+              "id": "A",
+              "text": "manual (↗), cable (↗), and charger (↘)"
+            },
+            {
+              "id": "B",
+              "text": "manual (↗), cable (↘), and charger (↗)"
+            },
+            {
+              "id": "C",
+              "text": "manual (↘), cable (↘), and charger (↘)"
+            },
+            {
+              "id": "D",
+              "text": "manual (↘), cable (↗), and charger (↗)"
+            }
+          ],
+          "correct_answers": [
+            "A"
+          ],
+          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
+        },
+        {
+          "id": "ngu-dieu-7-m19",
+          "type": "multiple_choice",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "We offer coffee, tea, and juice.",
+          "options": [
+            {
+              "id": "A",
+              "text": "coffee (↗), tea (↘), and juice (↗)"
+            },
+            {
+              "id": "B",
+              "text": "coffee (↗), tea (↗), and juice (↘)"
+            },
+            {
+              "id": "C",
+              "text": "coffee (↘), tea (↘), and juice (↘)"
+            },
+            {
+              "id": "D",
+              "text": "coffee (↘), tea (↗), and juice (↗)"
+            }
+          ],
+          "correct_answers": [
+            "B"
+          ],
+          "explanation": "Liệt kê: Lên giọng ở các mục đầu/giữa, Xuống giọng ở mục cuối."
+        },
+        {
+          "id": "ngu-dieu-7-m20",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
+          "tts_text": "Before the show starts, take your seats.",
+          "options": [
+            {
+              "id": "A",
+              "text": "starts (↗), seats (↗)"
+            },
+            {
+              "id": "B",
+              "text": "starts (↘), seats (↗)"
+            },
+            {
+              "id": "C",
+              "text": "starts (↘), seats (↘)"
+            },
+            {
+              "id": "D",
+              "text": "starts (↗), seats (↘)"
+            }
+          ],
+          "correct_answers": [
+            "D"
+          ],
+          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-m21",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
+          "tts_text": "After you register, collect your badge.",
+          "options": [
+            {
+              "id": "A",
+              "text": "register (↗), badge (↘)"
+            },
+            {
+              "id": "B",
+              "text": "register (↗), badge (↗)"
+            },
+            {
+              "id": "C",
+              "text": "register (↘), badge (↗)"
+            },
+            {
+              "id": "D",
+              "text": "register (↘), badge (↘)"
+            }
+          ],
+          "correct_answers": [
+            "A"
+          ],
+          "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
+        },
+        {
+          "id": "ngu-dieu-7-m22",
+          "type": "multiple_choice",
+          "instruction": "Ngữ điệu trước và sau dấu phẩy trong câu sau là gì?",
+          "tts_text": "Because of the delay, we apologized.",
+          "options": [
+            {
+              "id": "A",
+              "text": "delay (↗), apologized (↗)"
+            },
+            {
+              "id": "B",
+              "text": "delay (↘), apologized (↘)"
+            },
+            {
+              "id": "C",
+              "text": "delay (↗), apologized (↘)"
+            },
+            {
+              "id": "D",
+              "text": "delay (↘), apologized (↗)"
+            }
+          ],
+          "correct_answers": [
+            "C"
           ],
           "explanation": "Chưa hết ý (trước phẩy) → Lên giọng (↗); kết thúc câu → Xuống giọng (↘)."
         }
@@ -1420,287 +1392,231 @@
       "level": "Hard",
       "exercises": [
         {
-          "id": "s3_t7_h1",
+          "id": "ngu-dieu-7-h01",
           "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "You haven't seen my keys, have you?",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "She speaks English, French, and Spanish.",
           "options": [
             {
               "id": "A",
-              "text": "keys (↘), have you (↗)"
+              "text": "English (↗), French (↗), and Spanish (↘)"
             },
             {
               "id": "B",
-              "text": "keys (↗), have you (↘)"
+              "text": "English (↗), French (↘), and Spanish (↘)"
             },
             {
               "id": "C",
-              "text": "keys (↘), have you (↘)"
+              "text": "English (↘), French (↗), and Spanish (↗)"
             },
             {
               "id": "D",
-              "text": "keys (↗), have you (↗)"
+              "text": "English (↘), French (↘), and Spanish (↗)"
             }
           ],
           "correct_answers": [
             "A"
           ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
+          "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h2",
+          "id": "ngu-dieu-7-h02",
           "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "She is the manager, isn't she?",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "The kit includes a manual, a cable, and a charger.",
           "options": [
             {
               "id": "A",
-              "text": "manager (↗), isn't she (↘)"
+              "text": "manual (↘), cable (↗), and charger (↗)"
             },
             {
               "id": "B",
-              "text": "manager (↘), isn't she (↘)"
+              "text": "manual (↗), cable (↗), and charger (↘)"
             },
             {
               "id": "C",
-              "text": "manager (↗), isn't she (↗)"
+              "text": "manual (↘), cable (↘), and charger (↗)"
             },
             {
               "id": "D",
-              "text": "manager (↘), isn't she (↗)"
-            }
-          ],
-          "correct_answers": [
-            "D"
-          ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
-        },
-        {
-          "id": "s3_t7_h3",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "They didn't call, did they?",
-          "options": [
-            {
-              "id": "A",
-              "text": "call (↗), did they (↗)"
-            },
-            {
-              "id": "B",
-              "text": "call (↘), did they (↗)"
-            },
-            {
-              "id": "C",
-              "text": "call (↗), did they (↘)"
-            },
-            {
-              "id": "D",
-              "text": "call (↘), did they (↘)"
+              "text": "manual (↗), cable (↘), and charger (↘)"
             }
           ],
           "correct_answers": [
             "B"
           ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
+          "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h4",
+          "id": "ngu-dieu-7-h03",
           "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "You can swim, can't you?",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "We offer coffee, tea, and juice.",
           "options": [
             {
               "id": "A",
-              "text": "swim (↘), can't you (↗)"
+              "text": "coffee (↗), tea (↗), and juice (↘)"
             },
             {
               "id": "B",
-              "text": "swim (↗), can't you (↘)"
+              "text": "coffee (↘), tea (↗), and juice (↗)"
             },
             {
               "id": "C",
-              "text": "swim (↘), can't you (↘)"
+              "text": "coffee (↗), tea (↘), and juice (↘)"
             },
             {
               "id": "D",
-              "text": "swim (↗), can't you (↗)"
+              "text": "coffee (↘), tea (↘), and juice (↗)"
             }
           ],
           "correct_answers": [
             "A"
           ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
+          "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h5",
+          "id": "ngu-dieu-7-h04",
           "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "He works here, doesn't he?",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "Please bring your passport, ticket, and visa.",
           "options": [
             {
               "id": "A",
-              "text": "here (↘), doesn't he (↘)"
+              "text": "passport (↗), ticket (↘), and visa (↘)"
             },
             {
               "id": "B",
-              "text": "here (↗), doesn't he (↘)"
+              "text": "passport (↘), ticket (↗), and visa (↗)"
             },
             {
               "id": "C",
-              "text": "here (↘), doesn't he (↗)"
+              "text": "passport (↗), ticket (↗), and visa (↘)"
             },
             {
               "id": "D",
-              "text": "here (↗), doesn't he (↗)"
+              "text": "passport (↘), ticket (↘), and visa (↗)"
             }
           ],
           "correct_answers": [
             "C"
           ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
+          "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h6",
+          "id": "ngu-dieu-7-h05",
           "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "We are late, aren't we?",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "The menu has soup, salad, and bread.",
           "options": [
             {
               "id": "A",
-              "text": "late (↗), aren't we (↗)"
+              "text": "soup (↗), salad (↗), and bread (↘)"
             },
             {
               "id": "B",
-              "text": "late (↘), aren't we (↘)"
+              "text": "soup (↘), salad (↘), and bread (↗)"
             },
             {
               "id": "C",
-              "text": "late (↘), aren't we (↗)"
+              "text": "soup (↘), salad (↗), and bread (↗)"
             },
             {
               "id": "D",
-              "text": "late (↗), aren't we (↘)"
+              "text": "soup (↗), salad (↘), and bread (↘)"
             }
           ],
           "correct_answers": [
-            "C"
+            "A"
           ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
+          "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h7",
+          "id": "ngu-dieu-7-h06",
           "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "You won't forget, will you?",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "He visited Rome, Paris, and Berlin.",
           "options": [
             {
               "id": "A",
-              "text": "forget (↗), will you (↘)"
+              "text": "Rome (↘), Paris (↗), and Berlin (↗)"
             },
             {
               "id": "B",
-              "text": "forget (↗), will you (↗)"
+              "text": "Rome (↗), Paris (↘), and Berlin (↘)"
             },
             {
               "id": "C",
-              "text": "forget (↘), will you (↗)"
+              "text": "Rome (↘), Paris (↘), and Berlin (↗)"
             },
             {
               "id": "D",
-              "text": "forget (↘), will you (↘)"
-            }
-          ],
-          "correct_answers": [
-            "C"
-          ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
-        },
-        {
-          "id": "s3_t7_h8",
-          "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "It wasn't easy, was it?",
-          "options": [
-            {
-              "id": "A",
-              "text": "easy (↗), was it (↗)"
-            },
-            {
-              "id": "B",
-              "text": "easy (↗), was it (↘)"
-            },
-            {
-              "id": "C",
-              "text": "easy (↘), was it (↘)"
-            },
-            {
-              "id": "D",
-              "text": "easy (↘), was it (↗)"
+              "text": "Rome (↗), Paris (↗), and Berlin (↘)"
             }
           ],
           "correct_answers": [
             "D"
           ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
+          "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h9",
+          "id": "ngu-dieu-7-h07",
           "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "They have arrived, haven't they?",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "Our goals are quality, speed, and safety.",
           "options": [
             {
               "id": "A",
-              "text": "arrived (↗), haven't they (↘)"
+              "text": "quality (↘), speed (↘), and safety (↗)"
             },
             {
               "id": "B",
-              "text": "arrived (↘), haven't they (↗)"
+              "text": "quality (↘), speed (↗), and safety (↗)"
             },
             {
               "id": "C",
-              "text": "arrived (↘), haven't they (↘)"
+              "text": "quality (↗), speed (↘), and safety (↘)"
             },
             {
               "id": "D",
-              "text": "arrived (↗), haven't they (↗)"
+              "text": "quality (↗), speed (↗), and safety (↘)"
             }
           ],
           "correct_answers": [
-            "B"
+            "D"
           ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
+          "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h10",
+          "id": "ngu-dieu-7-h08",
           "type": "multiple_choice",
-          "instruction": "Ngữ điệu câu hỏi đuôi khi THỰC SỰ MUỐN HỎI (không chắc chắn) là gì?",
-          "tts_text": "You like it, don't you?",
+          "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
+          "tts_text": "The box contains screws, bolts, and nails.",
           "options": [
             {
               "id": "A",
-              "text": "it (↗), don't you (↘)"
+              "text": "screws (↘), bolts (↗), and nails (↗)"
             },
             {
               "id": "B",
-              "text": "it (↘), don't you (↗)"
+              "text": "screws (↘), bolts (↘), and nails (↗)"
             },
             {
               "id": "C",
-              "text": "it (↘), don't you (↘)"
+              "text": "screws (↗), bolts (↗), and nails (↘)"
             },
             {
               "id": "D",
-              "text": "it (↗), don't you (↗)"
+              "text": "screws (↗), bolts (↘), and nails (↘)"
             }
           ],
           "correct_answers": [
-            "B"
+            "C"
           ],
-          "explanation": "Không chắc chắn → Xuống ở vế đầu, LÊN giọng ở câu hỏi đuôi (↗)."
+          "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h11",
+          "id": "ngu-dieu-7-h09",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu câu hỏi đuôi khi CHỈ MUỐN XÁC NHẬN (đã chắc chắn) là gì?",
           "tts_text": "We are late, aren't we?",
@@ -1728,7 +1644,7 @@
           "explanation": "Đã chắc chắn, chỉ xác nhận → Xuống giọng ở cả hai vế (↘)."
         },
         {
-          "id": "s3_t7_h12",
+          "id": "ngu-dieu-7-h10",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu câu hỏi đuôi khi CHỈ MUỐN XÁC NHẬN (đã chắc chắn) là gì?",
           "tts_text": "You won't forget, will you?",
@@ -1756,7 +1672,7 @@
           "explanation": "Đã chắc chắn, chỉ xác nhận → Xuống giọng ở cả hai vế (↘)."
         },
         {
-          "id": "s3_t7_h13",
+          "id": "ngu-dieu-7-h11",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu câu hỏi đuôi khi CHỈ MUỐN XÁC NHẬN (đã chắc chắn) là gì?",
           "tts_text": "It wasn't easy, was it?",
@@ -1784,7 +1700,7 @@
           "explanation": "Đã chắc chắn, chỉ xác nhận → Xuống giọng ở cả hai vế (↘)."
         },
         {
-          "id": "s3_t7_h14",
+          "id": "ngu-dieu-7-h12",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu câu hỏi đuôi khi CHỈ MUỐN XÁC NHẬN (đã chắc chắn) là gì?",
           "tts_text": "They have arrived, haven't they?",
@@ -1812,7 +1728,7 @@
           "explanation": "Đã chắc chắn, chỉ xác nhận → Xuống giọng ở cả hai vế (↘)."
         },
         {
-          "id": "s3_t7_h15",
+          "id": "ngu-dieu-7-h13",
           "type": "multiple_choice",
           "instruction": "Ngữ điệu câu hỏi đuôi khi CHỈ MUỐN XÁC NHẬN (đã chắc chắn) là gì?",
           "tts_text": "You like it, don't you?",
@@ -1840,7 +1756,7 @@
           "explanation": "Đã chắc chắn, chỉ xác nhận → Xuống giọng ở cả hai vế (↘)."
         },
         {
-          "id": "s3_t7_h16",
+          "id": "ngu-dieu-7-h14",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "I need milk, eggs, and butter.",
@@ -1868,7 +1784,7 @@
           "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h17",
+          "id": "ngu-dieu-7-h15",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "They sell shirts, pants, and shoes.",
@@ -1896,7 +1812,7 @@
           "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h18",
+          "id": "ngu-dieu-7-h16",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "The course covers reading, writing, and speaking.",
@@ -1924,7 +1840,7 @@
           "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h19",
+          "id": "ngu-dieu-7-h17",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "We accept cash, cards, and checks.",
@@ -1952,7 +1868,7 @@
           "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h20",
+          "id": "ngu-dieu-7-h18",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "The team includes John, Mary, and Paul.",
@@ -1980,7 +1896,7 @@
           "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h21",
+          "id": "ngu-dieu-7-h19",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "Please review the budget, schedule, and plan.",
@@ -2008,7 +1924,7 @@
           "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h22",
+          "id": "ngu-dieu-7-h20",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "The tour visits the museum, the park, and the castle.",
@@ -2036,7 +1952,7 @@
           "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h23",
+          "id": "ngu-dieu-7-h21",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "She teaches math, science, and history.",
@@ -2064,7 +1980,7 @@
           "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h24",
+          "id": "ngu-dieu-7-h22",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "We provide breakfast, lunch, and dinner.",
@@ -2092,7 +2008,7 @@
           "explanation": "Các mục đầu/giữa Lên giọng (↗), mục cuối Xuống giọng (↘)."
         },
         {
-          "id": "s3_t7_h25",
+          "id": "ngu-dieu-7-h23",
           "type": "multiple_choice",
           "instruction": "Chọn chuỗi ngữ điệu đúng cho câu liệt kê sau.",
           "tts_text": "The report covers sales, costs, and profits.",

@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
@@ -25,8 +25,7 @@ function formatDuration(seconds: number) {
 export default async function TestPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/auth/login");
 
   const testSet = await prisma.testSet.findUnique({
@@ -82,7 +81,7 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
 
   const profile = await prisma.profile.findUnique({
     where: { id: user.id },
-    select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, freeUsageSeconds: true },
+    select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true },
   });
 
   const totalLessons = lessonIds.length;
