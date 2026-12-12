@@ -93156,7 +93156,7 @@ export const grammarQuestions = [
       "A": "unmistakable",
       "B": "incomplete",
       "C": "unused",
-      "D": "unused1. Câu hỏi: Danton Estate Brokerage offers an online educational program to help ______ home buyers choose a property. A. unmistakable B. incomplete C. unused D. unexperienced"
+      "D": "inexperienced"
     },
     "correct_answer": "D",
     "grammar_type": "Part 5 tổng hợp",
@@ -99429,7 +99429,7 @@ export const grammarQuestions = [
     "question": "Evergreen Hotel was built at a time when Baldwin City ______ strong growth, but it may close if the recession continues.",
     "options": {
       "A": "undergoes",
-      "B": "s undergoing (Có thể là lỗi đánh máy trong đề, đáng lẽ là \"is undergoing\")",
+      "B": "is undergoing",
       "C": "will undergo",
       "D": "was undergoing"
     },
@@ -107177,7 +107177,7 @@ export const grammarQuestions = [
     "options": {
       "A": "Supplementary",
       "B": "Consequential",
-      "C": "Persisten (Sai chính tả, đúng là Persistent)",
+      "C": "Persistent",
       "D": "Cooperative"
     },
     "correct_answer": "A",

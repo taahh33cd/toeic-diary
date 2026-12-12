@@ -21,6 +21,15 @@ const QUESTION_INDEX_TS = path.join(process.cwd(), "lib/grammar/question-index.g
 const TOPICS_TS = path.join(process.cwd(), "lib/grammar/topics.ts");
 const WRITE = process.argv.includes("--write");
 
+// Đáp án bị dính ghi chú/đề khi bóc từ Docs. Sửa lúc XUẤT (sau khi chấm điểm
+// và xếp thứ tự) chứ không sửa parsed.json: điểm "gây nhiễu" tính trên chữ
+// của đáp án, đổi chữ ở nguồn sẽ xáo lại ~40 câu giữa các test.
+const OPTION_FIXES = {
+  d0078: { B: "is undergoing" },
+  d0161: { D: "inexperienced" },
+  d0164: { C: "Persistent" },
+};
+
 /* ------------------------------------------------------------------ rubric */
 
 /**
@@ -571,6 +580,7 @@ for (const test of allTests) {
     // Chỉ `difficulty` đi lên web. Điểm chi tiết và nhãn gốc từ Docs nằm ở
     // difficulty-report.csv và parsed.json, không nhồi vào bundle.
     const out = { ...item.q, difficulty: band };
+    if (OPTION_FIXES[out.id]) out.options = { ...out.options, ...OPTION_FIXES[out.id] };
     delete out.source;
     delete out.docs_category;
     delete out.options_from_override;
