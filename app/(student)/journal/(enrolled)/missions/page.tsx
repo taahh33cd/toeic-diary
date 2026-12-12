@@ -375,6 +375,7 @@ function HwCard({
     <div style={{
       background: "var(--bg-elevated,#FBF7F2)",
       border: `1px solid ${statusColors.border}`,
+      borderRadius: 20,
       marginBottom: ".7rem",
       overflow: "hidden",
     }}>

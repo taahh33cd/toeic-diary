@@ -98,6 +98,7 @@ export function RoadmapTodayBlock() {
     <section
       style={{
         border: "1px solid rgba(15,118,110,.35)",
+        borderRadius: 20,
         background: "rgba(15,118,110,.06)",
         padding: ".85rem 1rem",
         marginBottom: "1rem",

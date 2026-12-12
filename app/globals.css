@@ -1463,7 +1463,20 @@ a[aria-disabled="true"] {
   box-shadow:  0 2px 8px rgba(44, 30, 15, 0.06);
 }
 
-/* Journal theme dùng góc bo tròn như code viết (trước đây ép vuông hết). */
+/* Journal theme bo tròn (trước đây ép vuông hết).
+   Nhiều khối cũ vẽ viền bằng style inline mà không đặt bo góc — bo mặc định
+   cho chúng ở đây; khối nào tự đặt borderRadius inline thì vẫn giữ của nó. */
+.theme-journal #main-content [style*="border: 1px solid"],
+.theme-journal #main-content [style*="border: 1.5px solid"],
+.theme-journal #main-content [style*="border: 2px solid"],
+.theme-journal #main-content [style*="border: 1px dashed"],
+.theme-journal #main-content [style*="border: 1.5px dashed"],
+.theme-journal #main-content [style*="border: 2px dashed"] {
+  /* ô nhỏ (checkbox, ô ngày) chỉ bo nhẹ, khối lớn bo 14px */
+  border-radius: min(14px, 25%);
+}
+/* Góc gấp giấy không hợp với góc bo — bỏ. */
+.paper-sheet--fold::after { display: none; }
 
 /* ── Journal utility classes ── */
 .journal-page-hd {
@@ -1648,6 +1661,7 @@ a[aria-disabled="true"] {
 /* ── Tờ giấy ── */
 .paper-sheet {
   position: relative;
+  border-radius: 20px;
   background: var(--paper-sheet);
   border: 1px solid var(--border);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 7%, transparent);
