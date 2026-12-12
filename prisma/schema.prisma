@@ -740,6 +740,13 @@ model VocabDeck {
   publishedAt   DateTime? @map("published_at")
   /// Còn phải gửi push "Bộ mới" khi tới giờ (cron daily-student gửi)
   notifyPending Boolean   @default(false) @map("notify_pending")
+  /// Hàng chờ duyệt (sub-admin gửi): null | "pending" | "returned". Bản chờ duyệt là cột sheet.
+  reviewStatus      String?   @map("review_status")
+  /// Ghi chú khi trả lại
+  reviewNote        String?   @map("review_note") @db.Text
+  reviewRequestedBy String?   @map("review_requested_by")
+  reviewRequestedAt DateTime? @map("review_requested_at")
+  lastEditedBy      String?   @map("last_edited_by")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -1245,4 +1252,36 @@ model PartGoal {
   @@id([studentCode, month])
   @@index([month])
   @@map("part_goals")
+}
+
+/// Web admin (/hq): sub-admin do admin tổng tạo (role "staff" trong app_metadata).
+/// perms: "review" | "overview" | "revenue" | "students". disabled = đã khoá
+/// (cũng dùng để khoá một tài khoản admin khác).
+model HqMember {
+  userId             String   @id @map("user_id")
+  email              String
+  name               String
+  perms              String[] @default([])
+  disabled           Boolean  @default(false)
+  mustChangePassword Boolean  @default(true) @map("must_change_password")
+  createdBy          String?  @map("created_by")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("hq_members")
+}
+
+/// Nhật ký thao tác trong web admin.
+model HqAudit {
+  id         BigInt   @id @default(autoincrement())
+  actorId    String   @map("actor_id")
+  action     String
+  deckId     String?  @map("deck_id")
+  targetUser String?  @map("target_user")
+  detail     Json?
+  at         DateTime @default(now())
+
+  @@index([at(sort: Desc)])
+  @@index([actorId, at(sort: Desc)])
+  @@map("hq_audit")
 }

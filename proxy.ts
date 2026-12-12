@@ -8,6 +8,7 @@ function isAdminRole(role?: string) {
 }
 
 function roleHome(role?: string) {
+  if (role === "staff") return "/hq";
   return isAdminRole(role) ? "/admin" : "/journal";
 }
 
@@ -88,15 +89,21 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Trang chủ theo vai trò. Sub-admin ở web học viên (không có /hq) → sang web admin.
+  function goHome(r?: string) {
+    if (r === "staff" && process.env.SITE_MODE !== "admin") return NextResponse.redirect(`https://${HQ_HOST}/hq`);
+    return redirectTo(roleHome(r));
+  }
+
   // ── Root "/" ─────────────────────────────────────────────────────────────────
   if (pathname === "/") {
     if (!user) return redirectTo("/home");
-    return redirectTo(roleHome(role));
+    return goHome(role);
   }
 
   // ── Auth pages: redirect logged-in users to their home ───────────────────────
   if (pathname === "/auth/login" || pathname === "/auth/register") {
-    if (user) return redirectTo(roleHome(role));
+    if (user) return goHome(role);
     return supabaseResponse;
   }
 
@@ -108,8 +115,13 @@ export async function proxy(request: NextRequest) {
       url.search = "";
       return NextResponse.redirect(url);
     }
-    if (role !== "admin") return redirectTo(roleHome(role));
+    if (role !== "admin" && role !== "staff") return redirectTo(roleHome(role));
     return supabaseResponse;
+  }
+
+  // ── Sub-admin (staff): chỉ dùng web admin /hq ────────────────────────────────
+  if (user && role === "staff" && !pathname.startsWith("/auth/") && pathname !== "/home") {
+    return goHome(role);
   }
 
   // ── Admin routes ─────────────────────────────────────────────────────────────

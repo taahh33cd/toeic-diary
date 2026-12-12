@@ -29,6 +29,14 @@ interface Loaded {
   publishedAt: string | null;
   cardCount: number;
   clones: number;
+  review: "pending" | "returned" | null;
+  reviewNote: string | null;
+  reviewBy: string | null;
+  reviewAt: string | null;
+  creator: string | null;
+  editor: string | null;
+  canReview: boolean;
+  canDelete: boolean;
 }
 
 const GREEN = "#0f7a4f";
@@ -67,9 +75,13 @@ export function DeckEditor({ id }: { id: string }) {
   const [dialog, setDialog] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [returning, setReturning] = useState(false);
+  const [conflict, setConflict] = useState("");
 
   const version = useRef(0);
   const savedVersion = useRef(0);
+  /** updatedAt bản đang mở: gửi kèm khi lưu/đăng để không ghi đè sửa đổi của người khác */
+  const base = useRef<string | null>(null);
   const scrollers = useRef<(HTMLElement | null)[]>([]);
 
   // ── Tải ────────────────────────────────────────────────────────────────────
@@ -80,9 +92,12 @@ export function DeckEditor({ id }: { id: string }) {
         if (!r.ok) throw new Error(j.error ?? "Không tải được bộ");
         setMeta(j.meta);
         setSheet(j.sheet);
+        base.current = j.updatedAt;
         setInfo({
           status: j.status, dirty: j.dirty, publishAt: j.publishAt, publishedAt: j.publishedAt,
-          cardCount: j.cardCount, clones: j.clones,
+          cardCount: j.cardCount, clones: j.clones, review: j.review, reviewNote: j.reviewNote,
+          reviewBy: j.reviewBy, reviewAt: j.reviewAt, creator: j.creator, editor: j.editor,
+          canReview: j.canReview, canDelete: j.canDelete,
         });
       })
       .catch((e) => setLoadErr(e.message));
@@ -91,16 +106,23 @@ export function DeckEditor({ id }: { id: string }) {
   // ── Tự lưu ─────────────────────────────────────────────────────────────────
   const flush = useCallback(async (): Promise<boolean> => {
     if (savedVersion.current === version.current) return true;
+    if (conflict) return false;
     const v = version.current;
     setSave({ state: "saving" });
     try {
       const r = await fetch(`/api/hq/vocab/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ meta, sheet }),
+        body: JSON.stringify({ meta, sheet, ...(base.current ? { base: base.current } : {}) }),
       });
       const j = await r.json().catch(() => ({}));
+      if (r.status === 409 && j.conflict) {
+        setConflict(j.error);
+        setSave({ state: "error", msg: "chưa lưu, có người khác vừa sửa" });
+        return false;
+      }
       if (!r.ok) throw new Error(j.error ?? "Lưu thất bại");
+      base.current = j.updatedAt;
       savedVersion.current = v;
       setSave({ state: "saved", at: new Date() });
       setInfo((i) => (i ? { ...i, dirty: j.dirty } : i));
@@ -109,7 +131,7 @@ export function DeckEditor({ id }: { id: string }) {
       setSave({ state: "error", msg: e instanceof Error ? e.message : "Lưu thất bại" });
       return false;
     }
-  }, [id, meta, sheet]);
+  }, [id, meta, sheet, conflict]);
 
   useEffect(() => {
     if (!info || version.current === 0) return;
@@ -172,10 +194,12 @@ export function DeckEditor({ id }: { id: string }) {
       const r = await fetch(`/api/hq/vocab/${id}/publish`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+        body: JSON.stringify({ ...body, ...(base.current ? { base: base.current } : {}) }),
       });
       const j = await r.json().catch(() => ({}));
+      if (r.status === 409 && j.conflict) setConflict(j.error);
       if (!r.ok) throw new Error([j.error, ...(j.errors ?? [])].filter(Boolean).join("\n"));
+      if (j.updatedAt) base.current = j.updatedAt;
       const live = info?.status === "published";
       setInfo((i) =>
         i
@@ -186,6 +210,8 @@ export function DeckEditor({ id }: { id: string }) {
               cardCount: j.cards,
               publishAt: live ? i.publishAt : j.publishAt ?? null,
               publishedAt: live ? i.publishedAt : new Date().toISOString(),
+              review: null,
+              reviewNote: null,
             }
           : i
       );
@@ -202,6 +228,39 @@ export function DeckEditor({ id }: { id: string }) {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function submit() {
+    setBusy(true);
+    try {
+      if (!(await flush())) throw new Error("Chưa lưu được bản soạn, thử lại");
+      const r = await fetch(`/api/hq/vocab/${id}/submit`, { method: "POST" });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error([j.error, ...(j.errors ?? [])].filter(Boolean).join("\n"));
+      base.current = j.updatedAt;
+      setInfo((i) => (i ? { ...i, review: "pending", reviewNote: null, reviewBy: "Bạn", reviewAt: new Date().toISOString() } : i));
+      setNotice("Đã gửi duyệt. Người duyệt nhận được thông báo; bạn vẫn sửa tiếp được, người duyệt sẽ xem bản mới nhất.");
+    } catch (e) {
+      setNotice(e instanceof Error ? e.message : "Gửi duyệt thất bại");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function sendBack(note: string) {
+    setBusy(true);
+    const r = await fetch(`/api/hq/vocab/${id}/return`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ note }),
+    });
+    const j = await r.json().catch(() => ({}));
+    setBusy(false);
+    if (!r.ok) return setNotice(j.error ?? "Trả lại thất bại");
+    base.current = j.updatedAt;
+    setInfo((i) => (i ? { ...i, review: "returned", reviewNote: note } : i));
+    setReturning(false);
+    setNotice("Đã trả bộ lại kèm ghi chú. Người gửi nhận được thông báo.");
   }
 
   async function unpublish() {
@@ -230,6 +289,7 @@ export function DeckEditor({ id }: { id: string }) {
   if (!info) return <p className="p-8 text-sm" style={{ color: MUTED }}>Đang tải…</p>;
 
   const scheduled = info.status === "published" && info.publishAt && new Date(info.publishAt) > new Date();
+  const pending = info.review === "pending";
   const statusText =
     info.status === "draft"
       ? "Nháp"
@@ -264,29 +324,108 @@ export function DeckEditor({ id }: { id: string }) {
             {statusText}
           </span>
           {info.status === "published" ? (
-            <>
-              <button onClick={unpublish} disabled={busy} className="hq-b">Gỡ khỏi thư viện</button>
+            info.canReview ? (
+              <>
+                <button onClick={unpublish} disabled={busy} className="hq-b">Gỡ khỏi thư viện</button>
+                <button
+                  onClick={() => publish({ mode: "now", push: false })}
+                  disabled={busy || !info.dirty || !report.canPublish}
+                  className="hq-bp"
+                  title={!info.dirty ? "Chưa có sửa đổi mới" : undefined}
+                >
+                  {pending ? "Duyệt & cập nhật bản đăng" : "Cập nhật bản đăng"}
+                </button>
+              </>
+            ) : (
               <button
-                onClick={() => publish({ mode: "now", push: false })}
-                disabled={busy || !info.dirty || !report.canPublish}
+                onClick={submit}
+                disabled={busy || !info.dirty || pending || !report.canPublish}
                 className="hq-bp"
-                title={!info.dirty ? "Chưa có sửa đổi mới" : undefined}
+                title={!info.dirty ? "Chưa có sửa đổi mới" : pending ? "Đang chờ duyệt" : undefined}
               >
-                Cập nhật bản đăng
+                {pending ? "Đang chờ duyệt" : info.review === "returned" ? "Gửi duyệt lại" : "Gửi duyệt bản sửa"}
               </button>
-            </>
+            )
           ) : (
             <>
-              <button onClick={remove} disabled={busy} className="hq-b" style={{ color: "#a3261c" }}>Xoá</button>
-              <button onClick={() => setDialog(true)} disabled={busy} className="hq-bp">Đăng bộ…</button>
+              {info.canDelete && <button onClick={remove} disabled={busy} className="hq-b" style={{ color: "#a3261c" }}>Xoá</button>}
+              {info.canReview ? (
+                <button onClick={() => setDialog(true)} disabled={busy} className="hq-bp">
+                  {pending ? "Duyệt & đăng…" : "Đăng bộ…"}
+                </button>
+              ) : (
+                <button
+                  onClick={submit}
+                  disabled={busy || pending || !report.canPublish}
+                  className="hq-bp"
+                  title={!report.canPublish ? "Bảng còn lỗi hoặc chưa có từ" : undefined}
+                >
+                  {pending ? "Đang chờ duyệt" : info.review === "returned" ? "Gửi duyệt lại" : "Gửi duyệt"}
+                </button>
+              )}
             </>
           )}
         </div>
       </div>
 
-      {info.status === "published" && info.dirty && (
+      {(info.creator || info.editor) && (
+        <p className="-mt-3 mb-4 text-xs" style={{ color: MUTED }}>
+          {info.creator && <>Tạo bởi {info.creator}</>}
+          {info.creator && info.editor && " · "}
+          {info.editor && <>Sửa cuối: {info.editor}</>}
+        </p>
+      )}
+
+      {conflict && (
+        <div role="alert" className="mb-4 rounded-lg px-4 py-3 text-sm flex gap-3 items-center flex-wrap" style={{ background: "#fde8e6", color: "#7a1d15" }}>
+          <span className="flex-1">{conflict} Chỗ bạn vừa gõ chưa được lưu.</span>
+          <button
+            onClick={() => {
+              savedVersion.current = version.current;
+              window.location.reload();
+            }}
+            className="hq-b"
+          >
+            Tải lại
+          </button>
+        </div>
+      )}
+
+      {pending && (
+        <div className="mb-4 rounded-lg px-4 py-3 text-sm flex gap-3 items-center flex-wrap" style={{ background: "#e6effc", color: "#173b74" }}>
+          <span className="flex-1">
+            <b>Đang chờ duyệt</b>
+            {info.reviewBy && ` · ${info.reviewBy} gửi`}
+            {info.reviewAt && ` lúc ${fmtDate(info.reviewAt)}`}.{" "}
+            {info.canReview
+              ? info.status === "published"
+                ? "Xem bản sửa bên dưới rồi bấm Duyệt & cập nhật bản đăng, hoặc trả lại kèm ghi chú."
+                : "Xem bộ bên dưới rồi bấm Duyệt & đăng, hoặc trả lại kèm ghi chú."
+              : "Bạn vẫn sửa tiếp được; người duyệt sẽ xem bản mới nhất."}
+          </span>
+          {info.canReview && (
+            <button onClick={() => setReturning(true)} disabled={busy} className="hq-b">Trả lại…</button>
+          )}
+        </div>
+      )}
+
+      {info.review === "returned" && (
+        <div className="mb-4 rounded-lg px-4 py-3 text-sm" style={{ background: "#fde8e6", color: "#7a1d15" }}>
+          <b>Bị trả lại</b>
+          {info.reviewNote && <span className="block mt-1 whitespace-pre-line">“{info.reviewNote}”</span>}
+          <span className="block mt-1 text-xs">
+            {info.canReview ? "Chờ người gửi sửa và gửi lại." : "Sửa theo ghi chú rồi bấm Gửi duyệt lại."}
+          </span>
+        </div>
+      )}
+
+      {info.status === "published" && info.dirty && !pending && (
         <div className="mb-4 rounded-lg px-4 py-3 text-sm" style={{ background: "#fff4d1", color: "#5c4300" }}>
-          Có sửa đổi chưa cập nhật. Học viên vẫn thấy bản cũ cho tới khi bấm <b>Cập nhật bản đăng</b>; khi đó {info.clones} bản học viên đã thêm cũng được cập nhật theo.
+          {info.canReview ? (
+            <>Có sửa đổi chưa cập nhật. Học viên vẫn thấy bản cũ cho tới khi bấm <b>Cập nhật bản đăng</b>; khi đó {info.clones} bản học viên đã thêm cũng được cập nhật theo.</>
+          ) : (
+            <>Có sửa đổi chưa được duyệt. Học viên vẫn thấy bản cũ cho tới khi bạn <b>Gửi duyệt bản sửa</b> và người duyệt đồng ý.</>
+          )}
         </div>
       )}
 
@@ -546,6 +685,8 @@ export function DeckEditor({ id }: { id: string }) {
 
       {aiOpen && <AiPromptDialog part={meta.part} onClose={() => setAiOpen(false)} />}
 
+      {returning && <ReturnDialog busy={busy} onClose={() => setReturning(false)} onSend={sendBack} />}
+
       {dialog && (
         <PublishDialog
           words={report.wordCount}
@@ -651,6 +792,33 @@ function AiPromptDialog({ part, onClose }: { part: number | null; onClose: () =>
 
         <div className="flex justify-end gap-2 mt-3">
           <button onClick={copy} className="hq-bp">{copied ? "Đã sao chép ✓" : "Sao chép prompt"}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ReturnDialog({ busy, onClose, onSend }: { busy: boolean; onClose: () => void; onSend: (note: string) => void }) {
+  const [note, setNote] = useState("");
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(10,20,15,0.45)" }} onClick={onClose}>
+      <div role="dialog" aria-modal aria-label="Trả lại bộ" className="w-full max-w-md rounded-2xl p-6" style={{ background: "#fff" }} onClick={(e) => e.stopPropagation()}>
+        <h2 className="text-lg font-bold mb-1">Trả lại cho người gửi</h2>
+        <p className="text-sm mb-3" style={{ color: MUTED }}>Ghi rõ cần sửa gì. Người gửi nhận được thông báo và thấy ghi chú này trong trang soạn.</p>
+        <textarea
+          autoFocus
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          maxLength={1000}
+          rows={5}
+          placeholder="vd. Dòng 12–15 thiếu IPA; câu ví dụ dòng 20 chưa đúng ngữ cảnh công sở."
+          className="hq-in"
+        />
+        <div className="flex justify-end gap-2 mt-4">
+          <button onClick={onClose} className="hq-b">Huỷ</button>
+          <button disabled={busy || !note.trim()} onClick={() => onSend(note.trim())} className="hq-bp">
+            {busy ? "Đang gửi…" : "Trả lại"}
+          </button>
         </div>
       </div>
     </div>

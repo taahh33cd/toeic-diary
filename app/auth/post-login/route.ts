@@ -12,6 +12,6 @@ export async function GET(request: NextRequest) {
   }
 
   const role = (user.app_metadata?.role as string | undefined) ?? "student";
-  const target = role === "teacher" || role === "admin" ? "/admin" : "/";
+  const target = role === "staff" ? "/hq" : role === "teacher" || role === "admin" ? "/admin" : "/";
   return NextResponse.redirect(new URL(target, request.url));
 }

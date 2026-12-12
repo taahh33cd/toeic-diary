@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import type { Overview, RangeDays, Segment } from "@/lib/hq/metrics";
+import type { Overview, OverviewView, RangeDays, Segment } from "@/lib/hq/metrics";
 
 /* Màu: một sắc xanh thương hiệu cho mọi chuỗi (đều là chuỗi đơn, không cần legend).
    Chữ luôn dùng mực chữ, không dùng màu dữ liệu. */
@@ -29,7 +29,7 @@ const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "�
 
 export function Dashboard() {
   const [range, setRange] = useState<RangeDays>(30);
-  const [data, setData] = useState<Overview | null>(null);
+  const [data, setData] = useState<OverviewView | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -62,7 +62,7 @@ export function Dashboard() {
         <div>
           <h1 className="text-2xl font-bold">Tổng quan</h1>
           <p className="text-sm mt-1" style={{ color: C.text2 }}>
-            Chỉ tính học viên thật (bỏ tài khoản TEST, admin, giáo viên). Ngày theo giờ Việt Nam.
+            Chỉ tính học viên thật (bỏ tài khoản TEST, admin, giáo viên, sub-admin). Ngày theo giờ Việt Nam.
           </p>
         </div>
       </div>
@@ -73,126 +73,160 @@ export function Dashboard() {
       {data && (
         <>
           {/* ── Hiện trạng: không theo bộ lọc ── */}
-          <h2 className="text-sm font-semibold mb-2" style={{ color: C.text2 }}>Cần chú ý · tính đến hôm nay</h2>
-          <div className="grid gap-4 lg:grid-cols-[1fr_300px] mb-8">
-            <AtRisk rows={data.atRisk} />
-            <div className="grid gap-3 content-start">
-              <StateCard
-                label="Đơn Khoá 0 chờ duyệt"
-                value={data.pendingOrders}
-                note={data.pendingOrders ? "Duyệt ở web giáo viên › Mở khoá" : "Không có đơn chờ"}
-                href={data.pendingOrders ? "/admin/purchases" : undefined}
-              />
-              <StateCard
-                label="Thuê bao Gói Tự luyện còn hạn"
-                value={data.subs.active}
-                note={`${data.subs.expiring7} hết hạn trong 7 ngày · ${data.subs.lifetime} Khoá 0 trọn đời`}
-              />
-              <StateCard
-                label="Thư viện từ vựng"
-                value={data.library.published}
-                unit="bộ đang đăng"
-                note={data.library.drafts ? `${data.library.drafts} bộ nháp đang dở` : "Không có bộ nháp"}
-                href="/hq/vocab"
-              />
-            </div>
-          </div>
+          {(data.atRisk || data.subs || data.library) && (
+            <>
+              <h2 className="text-sm font-semibold mb-2" style={{ color: C.text2 }}>Cần chú ý · tính đến hôm nay</h2>
+              <div className={`grid gap-4 mb-8 ${data.atRisk ? "lg:grid-cols-[1fr_300px]" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
+                {data.atRisk && <AtRisk rows={data.atRisk} />}
+                <div className={data.atRisk ? "grid gap-3 content-start" : "contents"}>
+                  {data.pendingOrders !== null && (
+                    <StateCard
+                      label="Đơn Khoá 0 chờ duyệt"
+                      value={data.pendingOrders}
+                      note={
+                        data.pendingOrders
+                          ? data.isOwner ? "Duyệt ở web giáo viên › Mở khoá" : "Admin tổng duyệt ở web giáo viên"
+                          : "Không có đơn chờ"
+                      }
+                      href={data.pendingOrders && data.isOwner ? "/admin/purchases" : undefined}
+                    />
+                  )}
+                  {data.subs && (
+                    <StateCard
+                      label="Thuê bao Gói Tự luyện còn hạn"
+                      value={data.subs.active}
+                      note={`${data.subs.expiring7} hết hạn trong 7 ngày · ${data.subs.lifetime} Khoá 0 trọn đời`}
+                    />
+                  )}
+                  {data.library && (
+                    <StateCard
+                      label="Thư viện từ vựng"
+                      value={data.library.published}
+                      unit="bộ đang đăng"
+                      note={data.library.drafts ? `${data.library.drafts} bộ nháp đang dở` : "Không có bộ nháp"}
+                      href="/hq/vocab"
+                    />
+                  )}
+                </div>
+              </div>
+            </>
+          )}
 
           {/* ── Bộ lọc thời gian: áp cho mọi thứ bên dưới ── */}
-          <div className="flex items-center gap-3 flex-wrap mb-4">
-            <div role="radiogroup" aria-label="Khoảng thời gian" className="inline-flex rounded-lg p-0.5" style={{ background: "#e9eeeb" }}>
-              {([7, 30, 90] as RangeDays[]).map((r) => (
-                <button
-                  key={r}
-                  role="radio"
-                  aria-checked={range === r}
-                  onClick={() => {
-                    if (r === range) return;
-                    setLoading(true); // giữ khung cũ, làm mờ trong lúc tải lại
-                    setRange(r);
-                  }}
-                  className="px-3.5 py-1.5 rounded-md text-sm font-semibold"
-                  style={range === r ? { background: C.surface, boxShadow: "0 1px 2px rgba(0,0,0,.08)" } : { color: C.text2 }}
-                >
-                  {RANGE_LABEL[r]}
-                </button>
-              ))}
+          {(data.active || data.revenue) && (
+            <div className="flex items-center gap-3 flex-wrap mb-4">
+              <div role="radiogroup" aria-label="Khoảng thời gian" className="inline-flex rounded-lg p-0.5" style={{ background: "#e9eeeb" }}>
+                {([7, 30, 90] as RangeDays[]).map((r) => (
+                  <button
+                    key={r}
+                    role="radio"
+                    aria-checked={range === r}
+                    onClick={() => {
+                      if (r === range) return;
+                      setLoading(true); // giữ khung cũ, làm mờ trong lúc tải lại
+                      setRange(r);
+                    }}
+                    className="px-3.5 py-1.5 rounded-md text-sm font-semibold"
+                    style={range === r ? { background: C.surface, boxShadow: "0 1px 2px rgba(0,0,0,.08)" } : { color: C.text2 }}
+                  >
+                    {RANGE_LABEL[r]}
+                  </button>
+                ))}
+              </div>
+              <span className="text-xs" style={{ color: C.text2 }}>
+                {dm(data.from)} – {dm(data.to)} · so với {dm(data.prevFrom)} – {dm(data.prevTo)}
+              </span>
             </div>
-            <span className="text-xs" style={{ color: C.text2 }}>
-              {dm(data.from)} – {dm(data.to)} · so với {dm(data.prevFrom)} – {dm(data.prevTo)}
-            </span>
-          </div>
+          )}
 
           <div style={{ opacity: loading ? 0.55 : 1, transition: "opacity .15s" }}>
-            <div className="grid gap-3 grid-cols-2 lg:grid-cols-4 mb-4">
-              <StatTile label="HV hoạt động" value={data.active.now} prev={data.active.prev} prevLabel={prevLabel} note={`Hôm nay: ${data.active.today}`} />
-              <StatTile label="Đăng ký mới" value={data.signups.now} prev={data.signups.prev} prevLabel={prevLabel} />
-              <StatTile
-                label="Doanh thu"
-                value={data.revenue.now}
-                prev={data.revenue.prev}
-                prevLabel={prevLabel}
-                format={vnd}
-                note={`${data.revenue.orders} đơn đã trả`}
-              />
-              <StatTile label="Lượt thêm bộ thư viện" value={data.library.addsNow} prev={data.library.addsPrev} prevLabel={prevLabel} />
-            </div>
-
-            <Card
-              title="HV hoạt động theo ngày"
-              subtitle="Số học viên có ít nhất một lượt làm bài hoặc ôn từ trong ngày"
-              table={
-                <SimpleTable head={["Ngày", "HV hoạt động"]} rows={[...data.daily].reverse().map((d) => [dm(d.day), d.users])} />
-              }
-            >
-              <DailyColumns data={data.daily} />
-            </Card>
-
-            <div className="grid gap-4 lg:grid-cols-2 mt-4">
-              <Card
-                title="Tính năng được dùng"
-                subtitle="Số học viên dùng từng tính năng trong kỳ"
-                table={
-                  <SimpleTable head={["Tính năng", "Học viên", "Lượt"]} rows={data.features.map((f) => [f.label, f.users, f.events])} />
-                }
-              >
-                <BarList
-                  rows={data.features.map((f) => ({ label: f.label, value: f.users, tip: `${f.users} HV · ${f.events.toLocaleString("vi-VN")} lượt` }))}
-                />
-              </Card>
-
-              <Card
-                title="Phễu Khoá 0"
-                subtitle="Tài khoản tự đăng ký (không có mã HV lớp) trong kỳ"
-                table={
-                  <SimpleTable
-                    head={["Bước", "Tài khoản", "So với bước trước"]}
-                    rows={funnelRows(data).map((r, i, a) => [r.label, r.value, i ? pct(r.value, a[i - 1].value) : "—"])}
-                  />
-                }
-              >
-                {data.funnel.signups === 0 ? (
-                  <p className="text-sm py-6" style={{ color: C.text2 }}>Chưa có tài khoản tự đăng ký nào trong kỳ.</p>
-                ) : (
-                  <BarList
-                    rows={funnelRows(data).map((r, i, a) => ({
-                      label: r.label,
-                      value: r.value,
-                      tip: i ? `${r.value} · ${pct(r.value, a[i - 1].value)} của bước trước` : `${r.value} tài khoản`,
-                    }))}
-                    fixedMax={data.funnel.signups}
+            {(data.active || data.revenue) && (
+              <div className="grid gap-3 grid-cols-2 lg:grid-cols-4 mb-4">
+                {data.active && (
+                  <StatTile label="HV hoạt động" value={data.active.now} prev={data.active.prev} prevLabel={prevLabel} note={`Hôm nay: ${data.active.today}`} />
+                )}
+                {data.signups && <StatTile label="Đăng ký mới" value={data.signups.now} prev={data.signups.prev} prevLabel={prevLabel} />}
+                {data.revenue && (
+                  <StatTile
+                    label="Doanh thu"
+                    value={data.revenue.now}
+                    prev={data.revenue.prev}
+                    prevLabel={prevLabel}
+                    format={vnd}
+                    note={`${data.revenue.orders} đơn đã trả`}
                   />
                 )}
-              </Card>
-            </div>
+                {data.library && (
+                  <StatTile label="Lượt thêm bộ thư viện" value={data.library.addsNow} prev={data.library.addsPrev} prevLabel={prevLabel} />
+                )}
+              </div>
+            )}
 
-            <Card title="Bộ thư viện được thêm nhiều nhất" subtitle="Số học viên thêm bộ vào sổ trong kỳ" className="mt-4">
-              {data.library.top.length === 0 ? (
-                <p className="text-sm py-2" style={{ color: C.text2 }}>Chưa có lượt thêm bộ nào trong kỳ.</p>
-              ) : (
-                <BarList rows={data.library.top.map((t) => ({ label: t.title, value: t.adds, tip: `${t.adds} lượt thêm`, href: `/hq/vocab/${t.id}` }))} />
-              )}
-            </Card>
+            {data.daily && (
+              <Card
+                title="HV hoạt động theo ngày"
+                subtitle="Số học viên có ít nhất một lượt làm bài hoặc ôn từ trong ngày"
+                table={
+                  <SimpleTable head={["Ngày", "HV hoạt động"]} rows={[...data.daily].reverse().map((d) => [dm(d.day), d.users])} />
+                }
+              >
+                <DailyColumns data={data.daily} />
+              </Card>
+            )}
+
+            {(data.features || data.funnel) && (
+              <div className={`grid gap-4 mt-4 ${data.features && data.funnel ? "lg:grid-cols-2" : ""}`}>
+                {data.features && (
+                  <Card
+                    title="Tính năng được dùng"
+                    subtitle="Số học viên dùng từng tính năng trong kỳ"
+                    table={
+                      <SimpleTable head={["Tính năng", "Học viên", "Lượt"]} rows={data.features.map((f) => [f.label, f.users, f.events])} />
+                    }
+                  >
+                    <BarList
+                      rows={data.features.map((f) => ({ label: f.label, value: f.users, tip: `${f.users} HV · ${f.events.toLocaleString("vi-VN")} lượt` }))}
+                    />
+                  </Card>
+                )}
+
+                {data.funnel && (
+                  <Card
+                    title="Phễu Khoá 0"
+                    subtitle="Tài khoản tự đăng ký (không có mã HV lớp) trong kỳ"
+                    table={
+                      <SimpleTable
+                        head={["Bước", "Tài khoản", "So với bước trước"]}
+                        rows={funnelRows(data.funnel).map((r, i, a) => [r.label, r.value, i ? pct(r.value, a[i - 1].value) : "—"])}
+                      />
+                    }
+                  >
+                    {data.funnel.signups === 0 ? (
+                      <p className="text-sm py-6" style={{ color: C.text2 }}>Chưa có tài khoản tự đăng ký nào trong kỳ.</p>
+                    ) : (
+                      <BarList
+                        rows={funnelRows(data.funnel).map((r, i, a) => ({
+                          label: r.label,
+                          value: r.value,
+                          tip: i ? `${r.value} · ${pct(r.value, a[i - 1].value)} của bước trước` : `${r.value} tài khoản`,
+                        }))}
+                        fixedMax={data.funnel.signups}
+                      />
+                    )}
+                  </Card>
+                )}
+              </div>
+            )}
+
+            {data.library && (
+              <Card title="Bộ thư viện được thêm nhiều nhất" subtitle="Số học viên thêm bộ vào sổ trong kỳ" className="mt-4">
+                {data.library.top.length === 0 ? (
+                  <p className="text-sm py-2" style={{ color: C.text2 }}>Chưa có lượt thêm bộ nào trong kỳ.</p>
+                ) : (
+                  <BarList rows={data.library.top.map((t) => ({ label: t.title, value: t.adds, tip: `${t.adds} lượt thêm`, href: `/hq/vocab/${t.id}` }))} />
+                )}
+              </Card>
+            )}
           </div>
         </>
       )}
@@ -200,12 +234,12 @@ export function Dashboard() {
   );
 }
 
-function funnelRows(d: Overview) {
+function funnelRows(f: Overview["funnel"]) {
   return [
-    { label: "Đăng ký", value: d.funnel.signups },
-    { label: "Đã dùng thử", value: d.funnel.tried },
-    { label: "Tạo đơn Khoá 0", value: d.funnel.ordered },
-    { label: "Đã trả tiền", value: d.funnel.paid },
+    { label: "Đăng ký", value: f.signups },
+    { label: "Đã dùng thử", value: f.tried },
+    { label: "Tạo đơn Khoá 0", value: f.ordered },
+    { label: "Đã trả tiền", value: f.paid },
   ];
 }
 

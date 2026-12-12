@@ -1,15 +1,15 @@
-import { sendPushToAdminSubs } from "@/lib/push";
+import { pushOwners } from "./review";
 import { getOverview, todayVn } from "./metrics";
 
 const tr = (v: number) => (v >= 1e6 ? `${(v / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} tr` : `${v.toLocaleString("vi-VN")} đ`);
 const delta = (a: number, b: number) => (a === b ? "=" : a > b ? `+${a - b}` : `−${b - a}`);
 
-/** Thứ 2 theo giờ VN: push tóm tắt 7 ngày qua cho admin. Ngày khác không làm gì. */
+/** Thứ 2 theo giờ VN: push tóm tắt 7 ngày qua cho admin tổng. Ngày khác không làm gì. */
 export async function weeklySummary(now = new Date()): Promise<boolean> {
   const day = new Date(`${todayVn(now)}T00:00:00Z`).getUTCDay();
   if (day !== 1) return false;
   const o = await getOverview(7);
-  await sendPushToAdminSubs({
+  await pushOwners({
     title: "Tuần qua 📊",
     body:
       `${o.active.now} HV hoạt động (${delta(o.active.now, o.active.prev)}) · ` +

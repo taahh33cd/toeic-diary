@@ -94,6 +94,10 @@ export interface Overview {
   };
 }
 
+type Gated = "active" | "signups" | "daily" | "features" | "library" | "revenue" | "pendingOrders" | "subs" | "funnel" | "atRisk";
+/** Bản trả cho trình duyệt: phần người xem không có quyền là null. */
+export type OverviewView = Omit<Overview, Gated> & { [K in Gated]: Overview[K] | null } & { isOwner: boolean };
+
 export async function getOverview(range: RangeDays): Promise<Overview> {
   const to = todayVn();
   const from = addDays(to, -(range - 1));

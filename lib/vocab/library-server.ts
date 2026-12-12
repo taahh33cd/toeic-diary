@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/db/prisma";
-import { getCurrentUser } from "@/lib/supabase/server";
 import { isUsageExempt } from "@/lib/access";
 import { sendPushToUser } from "@/lib/push";
 import { analyzeSheet, sheetFrom, sheetToCards, type SheetReport } from "./library-sheet";
@@ -21,16 +20,6 @@ export function metaFrom(sheet: unknown, fallback: SheetMeta): SheetMeta {
   };
 }
 import { makeId } from "./deck";
-
-/** Chỉ admin vào web admin (/hq). Giáo viên dùng web giáo viên. */
-export async function requireHqAdmin() {
-  const user = await getCurrentUser();
-  if (!user) return { ok: false as const, error: "Chưa đăng nhập", status: 401 };
-  if (user.app_metadata?.role !== "admin") {
-    return { ok: false as const, error: "Chỉ admin dùng được web admin", status: 403 };
-  }
-  return { ok: true as const, userId: user.id };
-}
 
 /** Bộ thư viện học viên đang thấy: đã đăng và tới giờ. */
 export function visibleLibraryWhere(now = new Date()) {

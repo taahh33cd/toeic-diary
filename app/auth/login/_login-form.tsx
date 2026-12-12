@@ -17,7 +17,7 @@ const SERIF  = "'Lora', Georgia, serif";
 type Tab = "email" | "code";
 
 const roleHome = (role: string | undefined) =>
-  role === "teacher" || role === "admin" ? "/admin" : "/journal";
+  role === "staff" ? "/hq" : role === "teacher" || role === "admin" ? "/admin" : "/journal";
 
 function Field({ label, htmlFor, children }: { label: string; htmlFor?: string; children: React.ReactNode }) {
   return (
@@ -68,10 +68,12 @@ export function LoginForm() {
     const supabase = createClient();
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
-      setError(error.message);
+      setError(/banned/i.test(error.message) ? "Tài khoản đã bị khoá. Liên hệ admin tổng." : error.message);
       setLoading(false);
     } else {
       const role = data.user?.app_metadata?.role as string | undefined;
+      // Sub-admin chỉ dùng web admin; tải lại cả trang để proxy đưa sang đúng tên miền
+      if (role === "staff") return window.location.assign("/");
       router.push(nextParam ?? roleHome(role));
       router.refresh();
     }

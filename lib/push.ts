@@ -98,9 +98,13 @@ export async function sendPushToUser(
   return { sent, subs: subs.length, failed: outcomes.length - sent };
 }
 
-/** Send push to all admin device subscriptions stored in RTDB adminSubs/. */
+/**
+ * Send push to admin device subscriptions stored in RTDB adminSubs/.
+ * `onlyUids`: chỉ gửi tới thiết bị của những tài khoản này (vd admin tổng ở web admin).
+ */
 export async function sendPushToAdminSubs(
-  payload: { title: string; body?: string; url?: string }
+  payload: { title: string; body?: string; url?: string },
+  onlyUids?: string[]
 ): Promise<void> {
   setupVapid();
   const db = getAdminDb();
@@ -111,8 +115,9 @@ export async function sendPushToAdminSubs(
   const promises: Promise<unknown>[] = [];
 
   snap.forEach((child) => {
-    const data = child.val() as { subscription?: string } | null;
+    const data = child.val() as { subscription?: string; uid?: string } | null;
     if (!data?.subscription) return;
+    if (onlyUids && (!data.uid || !onlyUids.includes(data.uid))) return;
     try {
       const sub = JSON.parse(data.subscription) as webpush.PushSubscription;
       promises.push(
