@@ -6,6 +6,7 @@ import Link from "next/link";
 import { TOPICS } from "@/lib/grammar/topics";
 import { grammarQuestions } from "@/lib/grammar/questions";
 import { buildGrammarDashboard } from "@/lib/grammar/dashboard";
+import ExplanationBlock from "@/components/grammar/ExplanationBlock";
 import { ArrowLeft, CheckCircle2, ChevronRight, RotateCcw } from "lucide-react";
 
 export const metadata: Metadata = { title: "Ngân hàng câu sai — Ngữ pháp" };
@@ -40,10 +41,16 @@ export default async function GrammarReviewPage() {
   // Questions never answered correctly
   const everCorrect = new Set<string>();
   const seenTopicSlug: Record<string, string> = {};
+  // Đáp án sai gần nhất của mỗi câu — để giải thích đánh dấu "Bạn chọn"
+  const lastWrong: Record<string, { answer: string; at: number }> = {};
 
   for (const a of attempts) {
     if (a.userAnswer === "") continue; // bỏ trống không phải câu sai
     if (a.isCorrect) everCorrect.add(a.questionId);
+    else {
+      const at = a.createdAt.getTime();
+      if (!lastWrong[a.questionId] || at > lastWrong[a.questionId].at) lastWrong[a.questionId] = { answer: a.userAnswer, at };
+    }
     if (!seenTopicSlug[a.questionId]) seenTopicSlug[a.questionId] = a.topicSlug;
   }
 
@@ -285,6 +292,24 @@ export default async function GrammarReviewPage() {
                         </div>
                       ))}
                     </div>
+
+                    <details>
+                      <summary
+                        style={{
+                          cursor: "pointer",
+                          fontSize: "0.72rem",
+                          fontWeight: 600,
+                          color: "var(--accent-primary)",
+                          listStyle: "none",
+                          userSelect: "none",
+                        }}
+                      >
+                        Xem giải thích ▾
+                      </summary>
+                      <div style={{ marginTop: "0.5rem" }}>
+                        <ExplanationBlock q={q} userAnswer={lastWrong[q.id]?.answer} />
+                      </div>
+                    </details>
 
                     {/* Link to quiz */}
                     <div style={{ display: "flex", justifyContent: "flex-end" }}>

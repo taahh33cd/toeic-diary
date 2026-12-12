@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Clock, RotateCcw, TrendingUp, TrendingDown, BookMarked, Info } from "lucide-react";
 import type { GrammarQuestion, QuizHistory } from "@/lib/grammar/types";
+import ExplanationBlock from "./ExplanationBlock";
 
 /** Nhãn độ khó — ngưỡng tính trên toàn bank nên "Khó" ở test nào cũng cùng nghĩa. */
 export const DIFFICULTY = {
@@ -31,10 +32,6 @@ function fmtTime(s: number) {
 function fmtStamp(d: Date) {
   const p2 = (n: number) => n.toString().padStart(2, "0");
   return `${p2(d.getDate())}/${p2(d.getMonth() + 1)} · ${p2(d.getHours())}:${p2(d.getMinutes())}`;
-}
-
-function parseMd(text: string) {
-  return text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
 }
 
 function Chip({ color, bg, children }: { color: string; bg: string; children: ReactNode }) {
@@ -353,27 +350,7 @@ export function QuizResult({
                     </button>
                   </div>
                   <p style={{ fontSize: "0.88rem", color: "var(--text-primary)", lineHeight: 1.5 }}>{q.question}</p>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 3, fontSize: "0.8rem" }}>
-                    {mine ? (
-                      <span style={{ color: RED }}>
-                        ✗ Bạn chọn: <b>({mine})</b> <span style={{ textDecoration: "line-through" }}>{q.options[mine]}</span>
-                      </span>
-                    ) : (
-                      <span style={{ color: MUTED }}>— Bỏ trống</span>
-                    )}
-                    <span style={{ color: GREEN }}>
-                      ✓ Đáp án: <b>({q.correct_answer}) {q.options[q.correct_answer]}</b>
-                    </span>
-                  </div>
-                  {q.explanation_reason && (
-                    <p
-                      style={{ fontSize: "0.8rem", color: "var(--text-secondary)", lineHeight: 1.55 }}
-                      dangerouslySetInnerHTML={{ __html: parseMd(q.explanation_reason) }}
-                    />
-                  )}
-                  {q.translation && (
-                    <p style={{ fontSize: "0.76rem", color: MUTED, fontStyle: "italic" }}>{q.translation}</p>
-                  )}
+                  <ExplanationBlock q={q} userAnswer={mine} />
                 </div>
               );
             })}

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { GrammarQuestion, QuizHistory } from "@/lib/grammar/types";
 import { QuizResult, DIFFICULTY } from "./QuizResult";
+import ExplanationBlock from "./ExplanationBlock";
 import { buildGlossary } from "@/lib/grammar/glossary";
 import { GlossaryScreen } from "./GlossaryScreen";
 import { FS, CONTAINER, PAD_X, STRIP_H, FILL_SCREEN } from "./scale";
@@ -650,10 +651,6 @@ function ExplanationModal({
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  function parseMd(text: string) {
-    return text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-  }
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -701,85 +698,7 @@ function ExplanationModal({
             {q.question}
           </p>
 
-          {/* Options */}
-          <div className="flex flex-col gap-1.5">
-            {(["A", "B", "C", "D"] as const).map((key) => {
-              const isAnswer = key === q.correct_answer;
-              const isUser = key === userAnswer && !isAnswer;
-              return (
-                <div
-                  key={key}
-                  className="px-3 py-2 rounded-lg text-sm flex items-center gap-2"
-                  style={{
-                    background: isAnswer
-                      ? "rgba(16,185,129,0.1)"
-                      : isUser
-                      ? "rgba(239,68,68,0.08)"
-                      : "var(--bg-secondary)",
-                    border: `1px solid ${
-                      isAnswer
-                        ? "rgba(16,185,129,0.3)"
-                        : isUser
-                        ? "rgba(239,68,68,0.25)"
-                        : "transparent"
-                    }`,
-                    color: isAnswer
-                      ? "var(--accent-green)"
-                      : isUser
-                      ? "var(--accent-red)"
-                      : "var(--text-secondary)",
-                  }}
-                >
-                  <span className="font-bold w-6 shrink-0">({key})</span>
-                  <span>{q.options[key]}</span>
-                  {isAnswer && (
-                    <CheckCircle2 size={14} className="ml-auto shrink-0" />
-                  )}
-                  {isUser && (
-                    <XCircle size={14} className="ml-auto shrink-0" />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Explanation */}
-          <div
-            className="rounded-lg p-4 text-sm"
-            style={{
-              background: "var(--bg-secondary)",
-              borderLeft: "3px solid var(--accent-primary)",
-            }}
-          >
-            <div
-              className="section-label mb-2"
-              style={{ color: "var(--accent-primary)" }}
-            >
-              Giải thích
-            </div>
-            <p
-              className="mb-2 leading-relaxed"
-              style={{ color: "var(--text-primary)" }}
-              dangerouslySetInnerHTML={{ __html: parseMd(q.explanation_reason) }}
-            />
-            <p
-              className="text-xs"
-              style={{ color: "var(--text-muted)" }}
-              dangerouslySetInnerHTML={{
-                __html: parseMd(`${q.grammar_type}: ${q.explanation_grammar}`),
-              }}
-            />
-          </div>
-
-          {/* Translation */}
-          {q.translation && (
-            <p
-              className="text-sm italic"
-              style={{ color: "var(--text-muted)" }}
-            >
-              {q.translation}
-            </p>
-          )}
+          <ExplanationBlock q={q} userAnswer={userAnswer} showAllOptions />
 
           {/* Vocabulary */}
           {q.core_vocabulary && q.core_vocabulary.length > 0 && (
