@@ -6,8 +6,12 @@ import {
   get,
   push,
 } from "firebase/database";
-import { ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "firebase/storage";
-import { firebaseDb, firebaseStorage } from "./client";
+import { firebaseDb, getFirebaseStorage } from "./client";
+
+async function deleteStorageObject(path: string): Promise<void> {
+  const [{ ref: storageRef, deleteObject }, storage] = await Promise.all([import("firebase/storage"), getFirebaseStorage()]);
+  await deleteObject(storageRef(storage, path));
+}
 import { keepPersonal } from "@/lib/homework/content";
 import type {
   Student,
@@ -764,7 +768,7 @@ export async function deleteOldDayLink(
   if (storageUrl?.startsWith("https://firebasestorage.googleapis.com")) {
     try {
       const match = storageUrl.match(/\/o\/(.+?)\?/);
-      if (match) await deleteObject(storageRef(firebaseStorage, decodeURIComponent(match[1])));
+      if (match) await deleteStorageObject(decodeURIComponent(match[1]));
     } catch { /* file may already be gone */ }
   }
 }
@@ -794,7 +798,7 @@ export async function deleteHwFile(
   } else if (storageUrl?.startsWith("https://firebasestorage.googleapis.com")) {
     try {
       const match = storageUrl.match(/\/o\/(.+?)\?/);
-      if (match) await deleteObject(storageRef(firebaseStorage, decodeURIComponent(match[1])));
+      if (match) await deleteStorageObject(decodeURIComponent(match[1]));
     } catch { /* file may already be gone */ }
   }
 }
@@ -852,15 +856,14 @@ export function uploadHomeworkFile(
   onProgress?: (pct: number) => void
 ): Promise<string> {
   const path = `homework/${studentCode}/${hwId}/${Date.now()}_${file.name}`;
-  const sRef = storageRef(firebaseStorage, path);
-  return new Promise((resolve, reject) => {
-    const task = uploadBytesResumable(sRef, file);
+  return Promise.all([import("firebase/storage"), getFirebaseStorage()]).then(([{ ref: storageRef, uploadBytesResumable, getDownloadURL }, storage]) => new Promise<string>((resolve, reject) => {
+    const task = uploadBytesResumable(storageRef(storage, path), file);
     task.on(
       "state_changed",
       snap => onProgress?.(Math.round((snap.bytesTransferred / snap.totalBytes) * 100)),
       reject,
       async () => resolve(await getDownloadURL(task.snapshot.ref))
     );
-  });
+  }));
 }
 

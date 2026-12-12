@@ -16,7 +16,7 @@ import { awardXp } from "@/lib/xp-client";
 import type { Homework } from "@/lib/firebase/types";
 import { EXAM_LABEL, goalDeadline, goalExamType, goalTotal } from "@/lib/exam-goal";
 import { RoadmapTodayBlock } from "@/components/roadmap/TodayBlock";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/shared/IntentLink";
 import { PRACTICE_NAME, isPack, packPath } from "@/lib/vocab/hw-pack";
 
 /** Tiến độ gói Học + Luyện nhớ, khoá `${hwId}:${deckId}` (GET /api/vocab/hw/status). */

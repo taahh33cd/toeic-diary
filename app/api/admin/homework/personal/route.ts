@@ -3,7 +3,8 @@ import { z } from "zod";
 
 import { getAdminDb } from "@/lib/firebase/admin";
 import { requireGrader } from "@/lib/submissions/guard";
-import { ContentSchema, HW_SECTION_KEYS, contentOf } from "@/lib/homework/content";
+import { HW_SECTION_KEYS, contentOf } from "@/lib/homework/content";
+import { ContentSchema } from "@/lib/homework/content-schema";
 import type { Homework, HwItem } from "@/lib/firebase/types";
 
 export const runtime = "nodejs";

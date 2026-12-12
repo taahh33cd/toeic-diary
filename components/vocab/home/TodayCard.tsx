@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/shared/IntentLink";
 
 /**
  * Một khối, một việc chính: phiên ôn 10 từ (giống nút ở trang Ôn tập — đến

@@ -19,21 +19,43 @@ export interface UserProfile {
  * phiên giả không đọc được gì) và dùng chung kết quả trong 30s cho cùng user.
  */
 const MAX_AGE_MS = 30_000;
+const CACHE_KEY = "profile-cache-v1";
 type Shared = { uid: string; at: number; promise: Promise<UserProfile | null> };
 let shared: Shared | null = null;
 
-async function loadProfile(): Promise<UserProfile | null> {
-  const supabase = createClient();
+// Bản lưu trên máy (theo uid): trang vẽ ngay bằng hồ sơ lần trước, không phải
+// chờ query `profiles` (~0.5–1s) mới bắt đầu tải nhiệm vụ/điểm… Bản mới vẫn
+// được tải ngay sau đó và thay vào nếu khác.
+function readCache(uid: string): UserProfile | null {
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY) ?? "null") as { uid: string; profile: UserProfile } | null;
+    return c && c.uid === uid ? c.profile : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(uid: string, profile: UserProfile) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ uid, profile }));
+  } catch {
+    /* private mode / đầy bộ nhớ */
+  }
+}
+
+async function currentUid(): Promise<string | null> {
   const {
     data: { session },
-  } = await supabase.auth.getSession();
-  const uid = session?.user.id;
-  if (!uid) return null;
+  } = await createClient().auth.getSession();
+  return session?.user.id ?? null;
+}
+
+function loadProfile(uid: string): Promise<UserProfile | null> {
   if (shared && shared.uid === uid && Date.now() - shared.at < MAX_AGE_MS) return shared.promise;
 
   const entry: Shared = { uid, at: Date.now(), promise: Promise.resolve(null) };
   entry.promise = (async (): Promise<UserProfile | null> => {
-    const { data } = await supabase
+    const { data } = await createClient()
       .from("profiles")
       .select("id, role, student_code, display_name")
       .eq("id", uid)
@@ -47,16 +69,20 @@ async function loadProfile(): Promise<UserProfile | null> {
       if (shared === entry) shared = null; // lỗi/thiếu thì lần sau hỏi lại
       return null;
     }
-    return {
+    const profile: UserProfile = {
       id: data.id,
       role: data.role,
       studentCode: data.student_code,
       displayName: data.display_name,
     };
+    writeCache(uid, profile);
+    return profile;
   })();
   shared = entry;
   return entry.promise;
 }
+
+const same = (a: UserProfile | null, b: UserProfile | null) => JSON.stringify(a) === JSON.stringify(b);
 
 export function useProfile() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -64,10 +90,17 @@ export function useProfile() {
 
   useEffect(() => {
     let cancelled = false;
-    loadProfile()
-      .then((p) => {
-        if (!cancelled && p) setProfile(p);
-      })
+    (async () => {
+      const uid = await currentUid();
+      if (!uid) return;
+      const cached = readCache(uid);
+      if (cached && !cancelled) {
+        setProfile(cached);
+        setLoading(false);
+      }
+      const fresh = await loadProfile(uid);
+      if (!cancelled && fresh) setProfile((prev) => (same(prev, fresh) ? prev : fresh));
+    })()
       .catch(() => {})
       .finally(() => {
         if (!cancelled) setLoading(false);

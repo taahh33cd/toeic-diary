@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { requireGrader } from "@/lib/submissions/guard";
-import { ContentSchema, contentOf } from "@/lib/homework/content";
+import { contentOf } from "@/lib/homework/content";
+import { ContentSchema } from "@/lib/homework/content-schema";
 import { assignHomework } from "@/lib/homework/assign-server";
 import type { Homework } from "@/lib/firebase/types";
 

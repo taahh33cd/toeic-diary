@@ -3,7 +3,8 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/db/prisma";
 import { requireGrader } from "@/lib/submissions/guard";
-import { ContentSchema, contentOf, toJson } from "@/lib/homework/content";
+import { contentOf, toJson } from "@/lib/homework/content";
+import { ContentSchema } from "@/lib/homework/content-schema";
 
 export const dynamic = "force-dynamic";
 

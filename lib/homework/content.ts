@@ -4,31 +4,11 @@
  */
 
 import type { Prisma } from "@prisma/client";
-import { z } from "zod";
 import type { Homework, HwItem } from "@/lib/firebase/types";
 
 export const HW_SECTION_KEYS = ["vocab", "reading", "listening", "practice", "other"] as const;
 export type HwSectionKey = (typeof HW_SECTION_KEYS)[number];
 export type HwContent = Partial<Record<HwSectionKey, HwItem[]>>;
-
-const ItemSchema = z.object({
-  text: z.string().max(2000),
-  link: z.string().max(2000).optional(),
-  desc: z.string().max(10000).optional(),
-  catalogId: z.string().max(200).optional(),
-  deckId: z.string().max(200).optional(),
-  modes: z.array(z.string().max(40)).max(20).optional(),
-  minutes: z.number().int().min(0).max(600).optional(),
-  personal: z.boolean().optional(),
-});
-
-export const ContentSchema = z.object({
-  vocab: z.array(ItemSchema).max(50).optional(),
-  reading: z.array(ItemSchema).max(50).optional(),
-  listening: z.array(ItemSchema).max(50).optional(),
-  practice: z.array(ItemSchema).max(50).optional(),
-  other: z.array(ItemSchema).max(50).optional(),
-});
 
 /** Bỏ id/ngày/tiêu đề, chỉ giữ các mục có bài; bỏ luôn trường undefined. */
 export function contentOf(hw: Partial<Homework> | HwContent): HwContent {
