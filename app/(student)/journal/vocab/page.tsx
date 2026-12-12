@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useProfile } from "@/hooks/useProfile";
 import { useVocabWords } from "@/hooks/useVocabWords";
@@ -13,15 +13,18 @@ import TodayCard from "@/components/vocab/home/TodayCard";
 import WordsTab from "@/components/vocab/home/WordsTab";
 import DecksTab from "@/components/vocab/home/DecksTab";
 import LibraryTab from "@/components/vocab/home/LibraryTab";
+import { MissionsPanel } from "@/components/journal/missions/MissionsPanel";
+import { useRoadmapTodayVisible } from "@/components/roadmap/TodayBlock";
 import { getGameStats, tagWordLevels, wordIsDue, xepThuTuOn, type GameStats, type WordRow } from "@/lib/vocab/client";
 
 type Tab = "words" | "decks" | "library";
 
 /**
- * Sổ từ vựng — một trang, hai trụ cột:
- *   1. Tra từ & học từ đã lưu (ô tra duy nhất + danh sách có lọc, phân trang)
- *   2. Bộ thẻ (tab Bộ thẻ / Thư viện)
- * Việc chính mỗi ngày nằm ở một nút: "Ôn 10 từ" trong khối Hôm nay.
+ * Nhiệm vụ & Từ vựng — desktop hai cột, điện thoại xếp chồng:
+ *   - Trái: Nhiệm vụ (lộ trình AI hôm nay + BTVN thầy giao) — MissionsPanel.
+ *     Chưa có mã học viên thì chỉ còn lộ trình; không có cả lộ trình thì bỏ
+ *     hẳn cột này, trang về một cột như Sổ từ vựng cũ.
+ *   - Phải: Sổ từ — tra từ, "Ôn 10 từ", tab Từ đã lưu / Bộ thẻ / Thư viện.
  */
 export default function VocabPage() {
   const { profile, loading: profileLoading } = useProfile();
@@ -36,6 +39,9 @@ export default function VocabPage() {
   const { words: rows, loading: vocabLoading } = useVocabWords(canUse === true);
   const { decks } = useDecks();
   const { cho: choGui, day: thuGuiLai } = useVocabQueue();
+  const studentCode = profile?.studentCode ?? null;
+  const roadmapVisible = useRoadmapTodayVisible(!profileLoading && !studentCode);
+  const showMissions = !!studentCode || roadmapVisible === true;
   // Cho phép mở thẳng một tab: /journal/vocab?tab=decks. Đọc lúc khởi tạo là
   // an toàn: lần render đầu (cả trên server) luôn là khung chờ, chưa vẽ tab.
   const [tab, setTab] = useState<Tab>(() => {
@@ -94,6 +100,25 @@ export default function VocabPage() {
     if (list.length) setStudy({ words: list, title });
   }
 
+  /** Trang có cột Nhiệm vụ: tiêu đề chung + lưới hai cột từ 1024px. */
+  function withMissions(note: string, right: ReactNode) {
+    if (!showMissions) return null;
+    return (
+      <div className="flex flex-col gap-5">
+        <PageHeading title="Nhiệm vụ & Từ vựng" note={note} />
+        <div className="grid gap-8 lg:gap-6 lg:grid-cols-2 items-start">
+          <MissionsPanel studentCode={studentCode} />
+          <section aria-labelledby="sotu-heading" className="flex flex-col gap-5 min-w-0">
+            <h2 id="sotu-heading" className="text-[17px] font-bold -mb-2" style={{ color: "var(--text-primary)" }}>
+              Sổ từ
+            </h2>
+            {right}
+          </section>
+        </div>
+      </div>
+    );
+  }
+
   if (profileLoading || vocabLoading || canUse === null) {
     return (
       <div className="space-y-4 animate-pulse">
@@ -114,9 +139,8 @@ export default function VocabPage() {
   }
 
   if (!canUse) {
-    return (
-      <div className="flex flex-col gap-5 max-w-5xl">
-        <PageHeading title="Sổ từ vựng" note="Thư viện bộ từ vựng TOEIC soạn sẵn" />
+    const locked = (
+      <>
         <div className="rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:items-center" style={{ background: "var(--bg-elevated)", border: "1.5px solid var(--accent-primary)" }}>
           <div className="flex-1">
             <p className="font-bold" style={{ color: "var(--text-primary)" }}>🔒 Sổ từ vựng dành cho học viên Khoá 0 trở lên</p>
@@ -133,7 +157,15 @@ export default function VocabPage() {
           </Link>
         </div>
         <LibraryTab />
-      </div>
+      </>
+    );
+    return (
+      withMissions("Bài thầy giao và thư viện bộ từ vựng TOEIC soạn sẵn", locked) ?? (
+        <div className="flex flex-col gap-5 max-w-5xl">
+          <PageHeading title="Sổ từ vựng" note="Thư viện bộ từ vựng TOEIC soạn sẵn" />
+          {locked}
+        </div>
+      )
     );
   }
 
@@ -169,17 +201,13 @@ export default function VocabPage() {
     </button>
   );
 
-  return (
-    <div className="flex flex-col gap-5 max-w-5xl">
-      <PageHeading
-        title="Sổ từ vựng"
-        note={
-          words.length === 0
-            ? "Chưa có từ nào — tra từ đầu tiên ở ô bên dưới."
-            : `${words.length} từ · ${decks.length} bộ thẻ · ${mastered} đã thuộc`
-        }
-      />
+  const note =
+    words.length === 0
+      ? "Chưa có từ nào — tra từ đầu tiên ở ô bên dưới."
+      : `${words.length} từ · ${decks.length} bộ thẻ · ${mastered} đã thuộc`;
 
+  const notebook = (
+    <>
       {choGui > 0 && (
         <div className="rounded-xl px-4 py-3 flex items-center gap-3 flex-wrap" style={{ background: "rgba(196,98,45,.08)", border: "1px solid rgba(196,98,45,.25)" }}>
           <span className="text-sm flex-1" style={{ color: "var(--text-primary)" }}>
@@ -214,7 +242,15 @@ export default function VocabPage() {
       {tab === "decks" && <DecksTab words={words} decks={decks} onStudy={(list, title) => startStudy(list, title)} />}
 
       {tab === "library" && <LibraryTab />}
+    </>
+  );
 
-    </div>
+  return (
+    withMissions(note, notebook) ?? (
+      <div className="flex flex-col gap-5 max-w-5xl">
+        <PageHeading title="Sổ từ vựng" note={note} />
+        {notebook}
+      </div>
+    )
   );
 }

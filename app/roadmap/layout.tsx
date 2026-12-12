@@ -22,7 +22,7 @@ export const metadata: Metadata = {
  * nên học viên tự đăng ký sẽ bị đá sang trang bán khoá. Mà lộ trình thì đã chốt
  * là mở cho mọi tài khoản đăng nhập. Để ở đây thì ngang hàng /skills, /subskills
  * và ai đăng nhập cũng vào được; phần việc hằng ngày vẫn sẽ đổ vào
- * /journal/missions cho học viên có sổ (Phase 3).
+ * /journal/vocab cho học viên có sổ (Phase 3).
  */
 const ROADMAP_HEADER_BG = "#0f766e";
 

@@ -133,7 +133,7 @@ export function Header({
   return (
     <div className="mb-5">
       <div className="flex items-center gap-3">
-        <Link href="/journal/missions" className="hw-icon-btn" aria-label="Về Nhiệm vụ">
+        <Link href="/journal/vocab" className="hw-icon-btn" aria-label="Về Nhiệm vụ">
           <ArrowLeft size={18} />
         </Link>
         <div className="min-w-0 flex-1">
@@ -197,7 +197,7 @@ export function FocusBar({
   return (
     <div className="mb-4">
       <div className="flex items-center gap-2.5">
-        <Link href="/journal/missions" className="hw-icon-btn" aria-label="Thoát (tiến độ đã lưu)" title="Thoát — tiến độ đã lưu">
+        <Link href="/journal/vocab" className="hw-icon-btn" aria-label="Thoát (tiến độ đã lưu)" title="Thoát — tiến độ đã lưu">
           <X size={20} />
         </Link>
         <div className="relative flex-1 h-4 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>

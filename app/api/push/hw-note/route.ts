@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
       ? `💬 Thầy Hiếu đã nhận xét bài nộp ${body.hwLabel}`
       : "💬 Thầy Hiếu đã nhận xét bài nộp",
     body: body.note ? body.note.slice(0, 80) : "Mở mục Nhiệm vụ để xem nhận xét.",
-    url: "/journal/missions",
+    url: "/journal/vocab",
   });
 
   return NextResponse.json({ ok: true });

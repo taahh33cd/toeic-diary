@@ -6,24 +6,24 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { LanguageToggle } from "@/components/journal/LanguageToggle";
 import { useLocale } from "@/hooks/useLocale";
 import { useNavBadges } from "@/hooks/firebase/useNavBadges";
-import { CHAPTERS, activeChapter, pageMatches, type Chapter } from "@/lib/journal/chapters";
+import { CHAPTERS, activeChapter, pageMatches, vocabPageBadge, type Chapter } from "@/lib/journal/chapters";
 
 /** Badge số của một trang (null = không có). */
 function pageBadge(
   href: string,
   b: { taskCount: number; vocabDueCount: number }
 ): number | null {
-  if (href === "/journal/missions") return b.taskCount > 0 ? b.taskCount : null;
-  if (href === "/journal/vocab") return b.vocabDueCount > 0 ? b.vocabDueCount : null;
+  // Trang vocab chứa cả Nhiệm vụ: ưu tiên số bài chưa làm, hết bài mới tới số từ đến hạn.
+  if (href === "/journal/vocab") return vocabPageBadge(b);
   return null;
 }
 
 /** Dấu đỏ nhắc nhẹ của một trang. */
 function pageDot(
   href: string,
-  b: { vocabDueCount: number; vocabRemind: boolean; feeDue: boolean }
+  b: { taskCount: number; vocabDueCount: number; vocabRemind: boolean; feeDue: boolean }
 ): boolean {
-  if (href === "/journal/vocab") return b.vocabDueCount === 0 && b.vocabRemind;
+  if (href === "/journal/vocab") return vocabPageBadge(b) === null && b.vocabRemind;
   if (href === "/journal/fee") return b.feeDue;
   return false;
 }

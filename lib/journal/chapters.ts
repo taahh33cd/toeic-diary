@@ -15,11 +15,14 @@
  * /journal/attempts (Luyện đề) đã gộp vào trang Kết quả; route con
  * /journal/attempts/[id] (xem lại một lượt) được coi là thuộc trang Kết quả
  * qua PATH_ALIASES để chương + mục vẫn sáng đúng chỗ.
+ *
+ * /journal/vocab (Nhiệm vụ) đã gộp vào /journal/vocab (cột trái); route cũ
+ * chỉ còn chuyển hướng.
  */
 
 import {
   IconHome, IconScore, IconJournal, IconVocab,
-  IconTasks, IconSchedule, IconFee, IconSettings,
+  IconSchedule, IconFee, IconSettings,
   IconProgress, IconTrophy, IconErrorLog, IconBooking,
 } from "@/components/journal/Icons";
 
@@ -76,17 +79,16 @@ export const CHAPTERS: Chapter[] = [
     labelEn: "Notebook",
     Icon: IconVocab,
     pages: [
-      { href: "/journal/vocab", pathname: "/journal/vocab", labelVi: "Từ vựng", labelEn: "Vocabulary", Icon: IconVocab },
+      { href: "/journal/vocab", pathname: "/journal/vocab", labelVi: "Học hôm nay", labelEn: "Daily study", Icon: IconVocab },
       { href: "/journal/submissions", pathname: "/journal/submissions", labelVi: "Bài nộp", labelEn: "Submissions", Icon: IconJournal },
     ],
   },
   {
     id: "plan",
-    labelVi: "Lịch & Việc",
-    labelEn: "Plan",
-    Icon: IconTasks,
+    labelVi: "Lịch học",
+    labelEn: "Schedule",
+    Icon: IconSchedule,
     pages: [
-      { href: "/journal/missions", pathname: "/journal/missions", labelVi: "Nhiệm vụ", labelEn: "Tasks", Icon: IconTasks },
       { href: "/journal/schedule", pathname: "/journal/schedule", labelVi: "Lịch học", labelEn: "Schedule", Icon: IconSchedule },
       { href: "/journal/schedule?tab=booking", pathname: "/journal/schedule", tab: "booking", labelVi: "Đặt lịch", labelEn: "Booking", Icon: IconBooking },
     ],
@@ -135,6 +137,15 @@ export function activeChapter(rawPathname: string): Chapter | null {
     }
   }
   return null;
+}
+
+/**
+ * Badge của trang /journal/vocab (gồm cả Nhiệm vụ): số bài thầy giao chưa làm;
+ * làm hết bài thì là số từ đến hạn ôn. Desktop và mobile dùng chung.
+ */
+export function vocabPageBadge(b: { taskCount: number; vocabDueCount: number }): number | null {
+  if (b.taskCount > 0) return b.taskCount;
+  return b.vocabDueCount > 0 ? b.vocabDueCount : null;
 }
 
 export { pageMatches };
