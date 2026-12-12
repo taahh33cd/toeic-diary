@@ -156,7 +156,7 @@ export default async function ListeningPart2Page() {
 
               {/* Content */}
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.15rem" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", columnGap: "0.5rem", marginBottom: "0.15rem" }}>
                   <span style={{ fontSize: FS.md, fontWeight: 700, color: "var(--text-primary)" }}>{set.label}</span>
                   <span style={{ fontSize: FS.xs, color: "var(--text-muted)", fontStyle: "italic" }}>{set.labelVi}</span>
                 </div>

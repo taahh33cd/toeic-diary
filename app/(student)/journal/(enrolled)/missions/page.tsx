@@ -746,7 +746,7 @@ function HwCard({
                             {/* Main row */}
                             <div
                               style={{
-                                display: "flex", alignItems: "center", gap: ".75rem",
+                                display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".5rem .75rem",
                                 padding: ".5rem .75rem",
                                 cursor: pack ? "default" : "pointer",
                                 opacity: isChecked ? 0.78 : 1,
@@ -782,7 +782,7 @@ function HwCard({
 
                               {/* Text */}
                               <span style={{
-                                flex: 1, fontSize: ".86rem", fontWeight: 500,
+                                flex: "1 1 12rem", minWidth: 0, overflowWrap: "anywhere", fontSize: ".86rem", fontWeight: 500,
                                 textDecoration: isChecked ? "line-through" : "none",
                                 color: isChecked ? "#9A8672" : "var(--text-primary,#2C1E0F)",
                                 transition: "all .2s",

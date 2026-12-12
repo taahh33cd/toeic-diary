@@ -140,8 +140,8 @@ export default async function ListeningPart3Page() {
               style={{
                 display: "flex",
                 alignItems: "flex-start",
-                gap: "1.25rem",
-                padding: "1.3rem 1.6rem",
+                gap: "0.9rem",
+                padding: "1.2rem 1.1rem",
                 background: idx % 2 === 0 ? "var(--bg-primary)" : "var(--bg-secondary)",
                 textDecoration: "none",
                 borderBottom: idx < PART3_LEVELS.length - 1 ? "1px solid var(--border)" : "none",
@@ -203,30 +203,29 @@ export default async function ListeningPart3Page() {
                     </span>
                   )}
                 </div>
-              </div>
-
-              <div style={{ display: "flex", gap: 3, flexShrink: 0, alignSelf: "center" }}>
-                {marks.map((m, i) => (
-                  <span
-                    key={i}
-                    title={`Bài ${i + 1}: ${m ? `${m.score}%` : "chưa làm"}`}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: 20,
-                      height: 20,
-                      borderRadius: 4,
-                      fontSize: FS.xs,
-                      fontWeight: 700,
-                      background: m?.passed ? "rgba(34,197,94,0.18)" : m ? "rgba(239,68,68,0.13)" : "var(--bg-elevated)",
-                      color: m?.passed ? "rgb(34,197,94)" : m ? "rgb(239,68,68)" : "var(--text-muted)",
-                      border: `1px solid ${m?.passed ? "rgba(34,197,94,0.35)" : m ? "rgba(239,68,68,0.25)" : "var(--border)"}`,
-                    }}
-                  >
-                    {i + 1}
-                  </span>
-                ))}
+                <div style={{ display: "flex", gap: 3, marginTop: "0.55rem" }}>
+                  {marks.map((m, i) => (
+                    <span
+                      key={i}
+                      title={`Bài ${i + 1}: ${m ? `${m.score}%` : "chưa làm"}`}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: 20,
+                        height: 20,
+                        borderRadius: 4,
+                        fontSize: FS.xs,
+                        fontWeight: 700,
+                        background: m?.passed ? "rgba(34,197,94,0.18)" : m ? "rgba(239,68,68,0.13)" : "var(--bg-elevated)",
+                        color: m?.passed ? "rgb(34,197,94)" : m ? "rgb(239,68,68)" : "var(--text-muted)",
+                        border: `1px solid ${m?.passed ? "rgba(34,197,94,0.35)" : m ? "rgba(239,68,68,0.25)" : "var(--border)"}`,
+                      }}
+                    >
+                      {i + 1}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <span className="r-arrow" style={{ fontSize: FS.sm, color: "var(--accent-primary)", flexShrink: 0, marginTop: 6 }}>→</span>

@@ -127,8 +127,9 @@ function DifficultySection({
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: "1rem",
-                  padding: "0.85rem 1.25rem",
+                  flexWrap: "wrap",
+                  gap: "0.5rem",
+                  padding: "0.85rem 1rem",
                   background: idx % 2 === 0 ? "var(--bg-primary)" : "var(--bg-secondary)",
                   textDecoration: "none",
                   borderBottom: idx < PART2_SETS.length - 1 ? "1px solid var(--border)" : "none",
@@ -142,9 +143,9 @@ function DifficultySection({
                 }} />
 
                 {/* Label */}
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ fontSize: FS.sm, fontWeight: 600, color: "var(--text-primary)" }}>{set.label}</span>
-                  <span style={{ fontSize: FS.xs, color: "var(--text-muted)", fontStyle: "italic", marginLeft: "0.35rem" }}>{set.labelVi}</span>
+                <div style={{ flex: "1 1 6.5rem", minWidth: 0 }}>
+                  <span style={{ display: "block", fontSize: FS.sm, fontWeight: 600, color: "var(--text-primary)" }}>{set.label}</span>
+                  <span style={{ display: "block", fontSize: FS.xs, color: "var(--text-muted)", fontStyle: "italic" }}>{set.labelVi}</span>
                 </div>
 
                 {/* Exercise dots */}
@@ -168,7 +169,7 @@ function DifficultySection({
 
                 {/* Avg score */}
                 <div style={{
-                  width: 44, textAlign: "right", fontSize: FS.sm, fontWeight: 700, flexShrink: 0,
+                  width: 40, textAlign: "right", fontSize: FS.sm, fontWeight: 700, flexShrink: 0,
                   color: avg === null ? "var(--text-muted)" : passAll ? "rgb(34,197,94)" : "var(--text-primary)",
                 }}>
                   {avg === null ? "—" : `${avg}%`}

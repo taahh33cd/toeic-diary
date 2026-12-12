@@ -553,27 +553,27 @@ export function Part5LevelClient({
         top: 0,
         zIndex: 10,
         background: "var(--accent-primary)",
-        padding: "0 1.25rem",
+        padding: "0 1rem",
         height: 52,
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: "1rem",
+        gap: "0.6rem",
       }}>
         <Link
           href={`/subskills/reading/part5/${tenseSlug}`}
-          style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "rgba(255,255,255,0.75)", fontSize: FS.xs, textDecoration: "none", whiteSpace: "nowrap" }}
+          style={{ display: "flex", alignItems: "center", gap: "0.35rem", minWidth: 0, color: "rgba(255,255,255,0.75)", fontSize: FS.xs, textDecoration: "none", whiteSpace: "nowrap" }}
         >
-          <ArrowLeft size={13} /> {tenseName}
+          <ArrowLeft size={13} style={{ flexShrink: 0 }} /> <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{tenseName}</span>
         </Link>
 
-        <span style={{ fontSize: FS.xs, fontWeight: 600, color: "#FFD66B", whiteSpace: "nowrap" }}>
+        <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", fontSize: FS.xs, fontWeight: 600, color: "#FFD66B", whiteSpace: "nowrap" }}>
           {levelName}
         </span>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexShrink: 0 }}>
           <span style={{ fontSize: FS.xs, color: "rgba(255,255,255,0.75)", whiteSpace: "nowrap" }}>
-            {confirmedCount}/{total} đã trả lời
+            {confirmedCount}/{total}<span className="hidden sm:inline"> đã trả lời</span>
           </span>
           <button
             onClick={handleSubmit}

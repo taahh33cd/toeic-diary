@@ -321,9 +321,9 @@ export function UnfinishedList({ attempts }: { attempts: ClientAttempt[] }) {
           {list.length} {t("bài", list.length === 1 ? "test" : "tests")}
         </span>
       </h2>
-      <ul className="list-none p-0 m-0 grid gap-2 sm:grid-cols-2">
+      <ul className="list-none p-0 m-0 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {list.map((a) => (
-          <li key={a.id}>
+          <li key={a.id} className="min-w-0">
             {(() => {
               const body = (
                 <>
