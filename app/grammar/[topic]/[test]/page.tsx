@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db/prisma";
 import { redirect, notFound } from "next/navigation";
 import { TOPICS, getTestSlice } from "@/lib/grammar/topics";
 import { grammarQuestions } from "@/lib/grammar/questions";
+import { withRewrite } from "@/lib/grammar/explanation-rewrites";
 import { TEST_DIFFICULTY } from "@/lib/grammar/test-difficulty";
 import { buildGrammarDashboard } from "@/lib/grammar/dashboard";
 import type { QuizHistory } from "@/lib/grammar/types";
@@ -44,7 +45,7 @@ export default async function GrammarTestPage({
     topicConfig.id,
     testIndex,
     topicConfig.testSizes
-  );
+  ).map(withRewrite);
   if (testQuestions.length === 0) notFound();
 
   // Lịch sử của thẻ này cho màn hình kết quả (so lần trước, % chủ điểm)

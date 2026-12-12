@@ -5,7 +5,9 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { TOPICS } from "@/lib/grammar/topics";
 import { grammarQuestions } from "@/lib/grammar/questions";
+import { withRewrite } from "@/lib/grammar/explanation-rewrites";
 import { buildGrammarDashboard } from "@/lib/grammar/dashboard";
+import ExplanationBlock from "@/components/grammar/ExplanationBlock";
 import { ArrowLeft, CheckCircle2, ChevronRight, RotateCcw } from "lucide-react";
 
 export const metadata: Metadata = { title: "Ngân hàng câu sai — Ngữ pháp" };
@@ -37,10 +39,16 @@ export default async function GrammarReviewPage() {
   // Questions never answered correctly
   const everCorrect = new Set<string>();
   const seenTopicSlug: Record<string, string> = {};
+  // Đáp án sai gần nhất của mỗi câu — để giải thích đánh dấu "Bạn chọn"
+  const lastWrong: Record<string, { answer: string; at: number }> = {};
 
   for (const a of attempts) {
     if (a.userAnswer === "") continue; // bỏ trống không phải câu sai
     if (a.isCorrect) everCorrect.add(a.questionId);
+    else {
+      const at = a.createdAt.getTime();
+      if (!lastWrong[a.questionId] || at > lastWrong[a.questionId].at) lastWrong[a.questionId] = { answer: a.userAnswer, at };
+    }
     if (!seenTopicSlug[a.questionId]) seenTopicSlug[a.questionId] = a.topicSlug;
   }
 
@@ -74,11 +82,11 @@ export default async function GrammarReviewPage() {
     if (a.isCorrect) topicAcc[a.topicSlug].correct++;
   }
 
-  const qMap = Object.fromEntries(grammarQuestions.map((q) => [q.id, q]));
+  const qMap = Object.fromEntries(grammarQuestions.map((q) => [q.id, withRewrite(q)]));
 
   const byTopic = TOPICS.map((topic) => {
     const qs = wrongIds
-      .filter((id) => seenTopicSlug[id] === topic.slug && qMap[id])
+      .filter((id) => qMap[id]?.grammar_type === topic.id) // thẻ hiện tại; câu đã ẩn thì không còn trong qMap
       .map((id) => ({ q: qMap[id], testNumber: getTestNumber(topic, id) }));
     const acc = topicAcc[topic.slug];
     const pct = acc && acc.total > 0 ? Math.round((acc.correct / acc.total) * 100) : null;
@@ -282,6 +290,24 @@ export default async function GrammarReviewPage() {
                         </div>
                       ))}
                     </div>
+
+                    <details>
+                      <summary
+                        style={{
+                          cursor: "pointer",
+                          fontSize: "0.72rem",
+                          fontWeight: 600,
+                          color: "var(--accent-primary)",
+                          listStyle: "none",
+                          userSelect: "none",
+                        }}
+                      >
+                        Xem giải thích ▾
+                      </summary>
+                      <div style={{ marginTop: "0.5rem" }}>
+                        <ExplanationBlock q={q} userAnswer={lastWrong[q.id]?.answer} />
+                      </div>
+                    </details>
 
                     {/* Link to quiz */}
                     <div style={{ display: "flex", justifyContent: "flex-end" }}>

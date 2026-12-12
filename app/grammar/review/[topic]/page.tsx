@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db/prisma";
 import { redirect, notFound } from "next/navigation";
 import { getTopicBySlug } from "@/lib/grammar/topics";
 import { grammarQuestions } from "@/lib/grammar/questions";
+import { withRewrite } from "@/lib/grammar/explanation-rewrites";
 import { buildGrammarDashboard } from "@/lib/grammar/dashboard";
 import { QuizClient } from "@/components/grammar/QuizClient";
 
@@ -48,7 +49,8 @@ export default async function GrammarReviewQuizPage({
   const questions = ids
     .map((id) => qMap.get(id))
     .filter((q) => q !== undefined)
-    .slice(0, REVIEW_BATCH);
+    .slice(0, REVIEW_BATCH)
+    .map(withRewrite);
   if (questions.length === 0) redirect("/grammar/review");
 
   return (

@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/supabase/server";
 import { getPart2Set, getPart2MediumSet, getPart2HardSet } from "@/lib/subskills";
 import ExerciseClient from "@/components/subskills/ExerciseClient";
 import DifficultyTabs from "@/components/subskills/DifficultyTabs";
+import { isUsageExempt } from "@/lib/access";
 import { CONTAINER_MAX, FILL_SCREEN, FS, PAD_X, PAD_Y } from "@/lib/ui/scale";
 
 type Props = { params: Promise<{ questionWord: string }>; searchParams: Promise<{ d?: string }> };
@@ -29,11 +30,14 @@ export default async function ListeningPart2ExercisePage({ params, searchParams 
 
   const user = await getCurrentUser();
 
-  // Check if this is the TEST account (always unlock all difficulties)
+  // Khoá 0 trở lên (staff, HV lớp, khoá trả phí, gói Tự luyện còn hạn): mở mọi cấp độ
   const profile = user
-    ? await prisma.profile.findUnique({ where: { id: user.id }, select: { studentCode: true } }).catch(() => null)
+    ? await prisma.profile.findUnique({
+        where: { id: user.id },
+        select: { role: true, studentCode: true, enrolledCourses: true, premiumUntil: true },
+      }).catch(() => null)
     : null;
-  const isTestUser = profile?.studentCode?.toUpperCase() === "TEST";
+  const allUnlocked = isUsageExempt(profile);
 
   type AttemptRow = { exerciseIndex: number; score: number; passed: boolean; itemIdx: number | null; correctCount: number | null; completedAt: Date };
   type DraftMap = Record<number, { itemIdx: number; correctCount: number }>;
@@ -82,9 +86,9 @@ export default async function ListeningPart2ExercisePage({ params, searchParams 
 
   const { best: easyBest, drafts: easyDrafts } = computeBestAndDrafts(easyAttempts, questionWord);
 
-  // Unlock Medium if any Easy attempt score ≥ 80% (or TEST user)
+  // Unlock Medium if any Easy attempt score ≥ 80% (or Khoá 0+)
   const easyTopScore = Object.values(easyBest).reduce((max, b) => Math.max(max, b.score), 0);
-  const mediumUnlocked = isTestUser || easyTopScore >= 80;
+  const mediumUnlocked = allUnlocked || easyTopScore >= 80;
 
   // Fetch Medium attempts (stored with part: "part2-medium")
   const mediumAttempts = user && mediumUnlocked
@@ -98,9 +102,9 @@ export default async function ListeningPart2ExercisePage({ params, searchParams 
 
   const { best: mediumBest, drafts: mediumDrafts } = computeBestAndDrafts(mediumAttempts, questionWord);
 
-  // Unlock Hard if any Medium attempt score ≥ 80% (or TEST user)
+  // Unlock Hard if any Medium attempt score ≥ 80% (or Khoá 0+)
   const mediumTopScore = Object.values(mediumBest).reduce((max, b) => Math.max(max, b.score), 0);
-  const hardUnlocked = isTestUser || mediumTopScore >= 80;
+  const hardUnlocked = allUnlocked || mediumTopScore >= 80;
 
   // Fetch Hard attempts (stored with part: "part2-hard")
   const hardAttempts = user && hardUnlocked
