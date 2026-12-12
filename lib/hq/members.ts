@@ -11,18 +11,16 @@ export function tempPassword(len = 12): string {
   return s;
 }
 
-const BAN_FOREVER = "876000h"; // ~100 năm
-
-/** Khoá đăng nhập ở Supabase Auth và đá mọi phiên đang mở. */
+// Khoá/mở khoá ghi thẳng banned_until (đúng cột mà ban_duration của Supabase Auth đặt),
+// để không phụ thuộc Service Role Key trên mọi project Vercel.
+/** Khoá đăng nhập ở Supabase Auth (~100 năm) và đá mọi phiên đang mở. */
 export async function lockAuth(userId: string): Promise<void> {
-  const { error } = await createAdminClient().auth.admin.updateUserById(userId, { ban_duration: BAN_FOREVER });
-  if (error) throw new Error(error.message);
+  await prisma.$executeRaw`UPDATE auth.users SET banned_until = now() + interval '100 years' WHERE id = ${userId}::uuid`;
   await revokeSessions(userId);
 }
 
 export async function unlockAuth(userId: string): Promise<void> {
-  const { error } = await createAdminClient().auth.admin.updateUserById(userId, { ban_duration: "none" });
-  if (error) throw new Error(error.message);
+  await prisma.$executeRaw`UPDATE auth.users SET banned_until = NULL WHERE id = ${userId}::uuid`;
 }
 
 /** Xoá phiên đăng nhập để thiết bị đang mở phải đăng nhập lại. */
@@ -39,16 +37,11 @@ export async function setPassword(userId: string, password: string): Promise<voi
 
 /** Lần đăng nhập cuối + vai trò của các tài khoản (Supabase Auth). */
 export async function authInfo(ids: string[]): Promise<Map<string, { lastSignIn: string | null; role: string | null }>> {
-  const admin = createAdminClient();
   const out = new Map<string, { lastSignIn: string | null; role: string | null }>();
-  await Promise.all(
-    ids.map(async (id) => {
-      const { data } = await admin.auth.admin.getUserById(id);
-      out.set(id, {
-        lastSignIn: data.user?.last_sign_in_at ?? null,
-        role: (data.user?.app_metadata?.role as string | undefined) ?? null,
-      });
-    })
-  );
+  if (!ids.length) return out;
+  const rows = await prisma.$queryRaw<{ id: string; role: string | null; last: Date | null }[]>`
+    SELECT id::text AS id, raw_app_meta_data->>'role' AS role, last_sign_in_at AS last
+    FROM auth.users WHERE id = ANY(${ids}::uuid[])`;
+  for (const r of rows) out.set(r.id, { lastSignIn: r.last?.toISOString() ?? null, role: r.role });
   return out;
 }
