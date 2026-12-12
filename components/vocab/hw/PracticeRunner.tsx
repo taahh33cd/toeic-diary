@@ -8,21 +8,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
-import { ArrowRight, Check, Flame, Volume2, X } from "lucide-react";
+import { ArrowRight, Check, RotateCcw, Volume2, X } from "lucide-react";
 import { playWord } from "@/lib/vocab/audio";
 import { sfx } from "@/lib/vocab/sfx";
 import { O_TRONG } from "@/lib/vocab/cloze";
-import {
-  cauChoThe,
-  chamGo,
-  laDangGo,
-  laDienTu,
-  type CauHoi,
-  type QuizType,
-} from "@/lib/vocab/quiz";
+import { cauChoThe, chamGo, laDangGo, laDienTu, type CauHoi, type QuizType } from "@/lib/vocab/quiz";
 import type { CardRow, WordFormRow } from "@/lib/vocab/client";
 import type { ModeState } from "@/lib/vocab/hw-pack";
-import { GREEN, LABEL, RED, SHADOW } from "./ui";
+import { BigButton, GREEN, GREEN_DARK, KEY_COLORS, ModeIcon, RED, RED_DARK, SHADOW, modeColor } from "./ui";
 
 export function tron<T>(a: T[]): T[] {
   const b = [...a];
@@ -34,10 +27,10 @@ export function tron<T>(a: T[]): T[] {
 }
 
 function yeuCau(mode: QuizType): string {
-  if (mode.endsWith("-typing")) return "Gõ từ tiếng Anh";
-  if (mode.endsWith("-meaning")) return "Chọn nghĩa đúng";
-  if (mode.endsWith("-image")) return "Chọn hình đúng";
-  return "Chọn từ đúng";
+  if (mode.endsWith("-typing")) return "Gõ từ";
+  if (mode.endsWith("-meaning")) return "Chọn nghĩa";
+  if (mode.endsWith("-image")) return "Chọn hình";
+  return "Chọn từ";
 }
 
 const LA_CHU = /[\p{L}\p{N}]/u;
@@ -50,6 +43,7 @@ export default function PracticeRunner({
   forms,
   initial,
   streak,
+  top,
   onAnswer,
   onDone,
 }: {
@@ -60,6 +54,8 @@ export default function PracticeRunner({
   forms: WordFormRow[];
   initial: ModeState | undefined;
   streak: number;
+  /** Thanh trên cùng (tiến độ, chuỗi…) — nơi dùng dựng, ở đây chỉ báo số. */
+  top: (pct: number, count: string) => React.ReactNode;
   onAnswer: (wordKey: string, correct: boolean, ms: ModeState) => void;
   onDone: (ms: ModeState) => void;
 }) {
@@ -208,44 +204,12 @@ export default function PracticeRunner({
   const tong = Math.max(1, eligible.length);
   const overall = ((index + cleared / tong) / total) * 100;
   const laTu = !!cau.de.chu && !laDienTu(cau.type) && cau.de.chu === cau.word;
+  const col = modeColor(mode);
+  const anh = !!cau.phuongAn?.[0]?.imageUrl;
 
   return (
-    <div>
-      {/* Tiến độ toàn phần Luyện nhớ + chuỗi đúng */}
-      <div className="flex items-center gap-3 mb-1.5">
-        <div
-          className="relative flex-1 h-3 rounded-full overflow-hidden"
-          style={{ background: "var(--border)" }}
-        >
-          <motion.div
-            className="absolute inset-y-0 left-0 rounded-full"
-            initial={false}
-            animate={{ width: `${Math.max(3, overall)}%` }}
-            transition={{ type: "spring", stiffness: 120, damping: 22 }}
-            style={{
-              background: `linear-gradient(90deg, var(--accent-primary), ${GREEN})`,
-            }}
-          >
-            <span
-              className="absolute inset-x-1.5 top-[3px] h-[3px] rounded-full"
-              style={{ background: "rgba(255,255,255,.35)" }}
-            />
-          </motion.div>
-        </div>
-        <StreakBadge n={streak} />
-      </div>
-      <p
-        className="text-xs mb-4 flex justify-between"
-        style={{ color: "var(--text-muted)" }}
-      >
-        <span>
-          <b style={{ color: "var(--text-secondary)" }}>{LABEL[mode]}</b> · hoạt
-          động {index + 1}/{total}
-        </span>
-        <span className="tabular-nums">
-          đúng {cleared}/{eligible.length} từ
-        </span>
-      </p>
+    <div className="pb-64">
+      {top(overall, `${cleared}/${eligible.length}`)}
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -257,56 +221,40 @@ export default function PracticeRunner({
         >
           {/* Đề bài */}
           <motion.div
-            className="relative rounded-3xl px-5 pt-4 pb-6 mb-4 text-center overflow-hidden"
+            className="relative px-5 pt-4 pb-6 mb-4 text-center overflow-hidden"
             animate={{
               boxShadow: chon
-                ? chon.ok
-                  ? `0 0 0 3px ${GREEN}, ${SHADOW}`
-                  : `0 0 0 3px ${RED}, ${SHADOW}`
+                ? `0 0 0 3px ${chon.ok ? GREEN : RED}, ${SHADOW}`
                 : `0 0 0 0px transparent, ${SHADOW}`,
             }}
             transition={{ duration: 0.2 }}
             style={{
-              background: "var(--bg-elevated)",
+              borderRadius: 28,
+              background: `linear-gradient(180deg, color-mix(in srgb, ${col.c} 10%, var(--bg-elevated)), var(--bg-elevated) 70%)`,
               border: "1px solid var(--border)",
-              minHeight: 170,
+              minHeight: 180,
             }}
           >
-            <p
-              className="text-[11px] font-bold uppercase tracking-wider mb-3"
-              style={{ color: "var(--text-muted)" }}
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-3"
+              style={{ background: `linear-gradient(135deg, ${col.c}, ${col.d})`, color: "#fff" }}
             >
+              <ModeIcon mode={mode} size={13} />
               {yeuCau(cau.type)}
-            </p>
-            {cau.de.nghe && <ListenButton onPlay={nghe} />}
+            </span>
+            {cau.de.nghe && <ListenButton onPlay={nghe} color={col} />}
             {cau.de.anh && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={cau.de.anh}
-                alt=""
-                className="mx-auto rounded-2xl"
-                style={{ maxHeight: 190, objectFit: "contain" }}
-              />
+              <img src={cau.de.anh} alt="" className="mx-auto" style={{ maxHeight: 190, objectFit: "contain", borderRadius: 20 }} />
             )}
             {cau.de.chu && laDienTu(cau.type) ? (
-              <p
-                className="text-left"
-                style={{
-                  fontSize: "1.12rem",
-                  lineHeight: 1.75,
-                  color: "var(--text-primary)",
-                }}
-              >
+              <p className="text-left" style={{ fontSize: "1.12rem", lineHeight: 1.75, color: "var(--text-primary)" }}>
                 {cau.de.chu.split(O_TRONG).map((doan, i) => (
                   <span key={i}>
                     {i > 0 && (
                       <span
-                        className="font-bold px-1.5 mx-0.5 rounded-md"
-                        style={{
-                          color: "var(--accent-primary)",
-                          background: "var(--bg-secondary)",
-                          borderBottom: "2px solid var(--accent-primary)",
-                        }}
+                        className="font-bold px-2 mx-0.5 rounded-lg"
+                        style={{ color: col.d, background: `color-mix(in srgb, ${col.c} 14%, transparent)` }}
                       >
                         {O_TRONG}
                       </span>
@@ -317,111 +265,58 @@ export default function PracticeRunner({
               </p>
             ) : cau.de.chu && laTu ? (
               <div className="py-2">
-                <p
-                  className="hand"
-                  style={{
-                    fontSize: "2.7rem",
-                    color: "var(--accent-primary)",
-                    lineHeight: 1.1,
-                  }}
-                >
+                <p className="hand" style={{ fontSize: "2.8rem", color: "var(--accent-primary)", lineHeight: 1.1 }}>
                   {cau.de.chu}
                 </p>
                 {card?.ipa && (
-                  <p
-                    className="font-mono text-sm mt-1.5"
-                    style={{ color: "var(--text-muted)" }}
-                  >
+                  <p className="font-mono text-sm mt-1.5" style={{ color: "var(--text-muted)" }}>
                     {card.ipa}
                   </p>
                 )}
               </div>
             ) : cau.de.chu ? (
-              <p
-                className="py-3 text-[1.6rem] font-bold leading-snug"
-                style={{ color: "var(--text-primary)" }}
-              >
+              <p className="py-3 text-[1.6rem] font-bold leading-snug" style={{ color: "var(--text-primary)" }}>
                 {cau.de.chu}
               </p>
             ) : null}
           </motion.div>
 
           {dangGo ? (
-            <Typing
-              key={cau.id}
-              cau={cau}
-              chon={chon}
-              onSubmit={(v) => traLoi(chamGo(v, cau.dapAn), "typed", v)}
-            />
+            <Typing key={cau.id} cau={cau} chon={chon} color={col} onSubmit={(v) => traLoi(chamGo(v, cau.dapAn), "typed", v)} />
           ) : (
-            <div
-              className={`grid gap-2.5 ${cau.phuongAn?.[0]?.imageUrl ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}
-            >
+            <div className={`grid gap-3 ${anh ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
               {cau.phuongAn!.map((p, i) => (
-                <OptionTile
-                  key={p.id}
-                  n={i + 1}
-                  p={p}
-                  chon={chon}
-                  onPick={() => traLoi(p.dung, p.id)}
-                />
+                <OptionTile key={p.id} n={i} p={p} chon={chon} onPick={() => traLoi(p.dung, p.id)} />
               ))}
             </div>
           )}
-
-          <AnimatePresence>
-            {chon && (
-              <Feedback
-                key="fb"
-                ok={chon.ok}
-                word={cau.word}
-                ipa={card?.ipa ?? null}
-                nghia={cau.nghia}
-                onNext={() => tiep()}
-                onListen={nghe}
-              />
-            )}
-          </AnimatePresence>
         </motion.div>
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {chon && (
+          <Feedback
+            key={`fb-${luot}`}
+            ok={chon.ok}
+            word={dangGo ? cau.dapAn : cau.word}
+            given={dangGo && !chon.ok ? chon.given : undefined}
+            ipa={card?.ipa ?? null}
+            nghia={cau.nghia}
+            onNext={() => tiep()}
+            onListen={nghe}
+          />
+        )}
       </AnimatePresence>
     </div>
   );
 }
 
-// ─── Chuỗi đúng ───────────────────────────────────────────────────────────────
-
-function StreakBadge({ n }: { n: number }) {
-  const hot = n >= 3;
-  return (
-    <motion.span
-      key={n}
-      initial={{ scale: n > 0 ? 1.35 : 1 }}
-      animate={{ scale: 1 }}
-      transition={{ type: "spring", stiffness: 500, damping: 15 }}
-      className="flex items-center gap-1 px-2.5 h-8 rounded-full text-sm font-bold tabular-nums"
-      title="Chuỗi đúng liên tiếp"
-      style={{
-        background: hot ? "rgba(227,120,40,.14)" : "var(--bg-elevated)",
-        color: hot ? "#D9622B" : "var(--text-muted)",
-        border: `1px solid ${hot ? "rgba(227,120,40,.35)" : "var(--border)"}`,
-      }}
-    >
-      <Flame
-        size={15}
-        fill={hot ? "#F08A3C" : "none"}
-        strokeWidth={hot ? 1.5 : 2}
-      />
-      {n}
-    </motion.span>
-  );
-}
-
 // ─── Nút nghe ─────────────────────────────────────────────────────────────────
 
-function ListenButton({ onPlay }: { onPlay: () => void }) {
+function ListenButton({ onPlay, color }: { onPlay: () => void; color: { c: string; d: string } }) {
   const [ripple, setRipple] = useState(1);
   return (
-    <div className="flex flex-col items-center gap-2 py-3">
+    <div className="flex justify-center py-4">
       <motion.button
         type="button"
         whileHover={{ scale: 1.05 }}
@@ -431,29 +326,25 @@ function ListenButton({ onPlay }: { onPlay: () => void }) {
           onPlay();
         }}
         aria-label="Nghe lại"
-        className="relative w-24 h-24 rounded-full flex items-center justify-center"
+        className="relative w-28 h-28 rounded-full flex items-center justify-center"
         style={{
-          background: "var(--accent-primary)",
+          background: `linear-gradient(135deg, ${color.c}, ${color.d})`,
           color: "#fff",
-          boxShadow:
-            "0 6px 0 rgba(0,0,0,.14), 0 14px 30px -12px rgba(43,33,24,.5)",
+          boxShadow: `0 6px 0 ${color.d}, 0 18px 34px -14px ${color.c}`,
         }}
       >
         {[0, 1].map((i) => (
           <motion.span
             key={`${ripple}-${i}`}
             className="absolute inset-0 rounded-full pointer-events-none"
-            style={{ border: "3px solid var(--accent-primary)" }}
+            style={{ border: `3px solid ${color.c}` }}
             initial={{ scale: 1, opacity: 0.6 }}
             animate={{ scale: 1.7, opacity: 0 }}
             transition={{ duration: 1.1, delay: i * 0.3, ease: "easeOut" }}
           />
         ))}
-        <Volume2 size={40} />
+        <Volume2 size={46} />
       </motion.button>
-      <span className="text-xs" style={{ color: "var(--text-muted)" }}>
-        Chạm để nghe lại
-      </span>
     </div>
   );
 }
@@ -474,86 +365,72 @@ function OptionTile({
   const hienDung = !!chon && p.dung;
   const hienSai = !!chon && chon.id === p.id && !p.dung;
   const mo = !!chon && !hienDung && !hienSai;
+  const key = KEY_COLORS[n % KEY_COLORS.length];
   const ctl = useAnimationControls();
   useEffect(() => {
-    if (hienSai)
-      void ctl.start({
-        x: [0, -10, 9, -7, 5, -2, 0],
-        transition: { duration: 0.45 },
-      });
-    else if (hienDung && chon?.id === p.id)
-      void ctl.start({ scale: [1, 1.06, 1], transition: { duration: 0.35 } });
-    else if (hienDung)
-      void ctl.start({
-        scale: [1, 1.03, 1],
-        transition: { duration: 0.4, delay: 0.25 },
-      });
+    if (hienSai) void ctl.start({ x: [0, -10, 9, -7, 5, -2, 0], transition: { duration: 0.45 } });
+    else if (hienDung && chon?.id === p.id) void ctl.start({ scale: [1, 1.05, 1], transition: { duration: 0.35 } });
+    else if (hienDung) void ctl.start({ scale: [1, 1.03, 1], transition: { duration: 0.4, delay: 0.25 } });
   }, [hienSai, hienDung, chon?.id, p.id, ctl]);
 
-  const border = hienDung ? GREEN : hienSai ? RED : "var(--border)";
+  const vien = hienDung ? GREEN : hienSai ? RED : "var(--border)";
+  const canh = hienDung ? GREEN_DARK : hienSai ? RED_DARK : "var(--border)";
   return (
-    <motion.button
-      type="button"
-      animate={ctl}
-      whileHover={chon ? undefined : { y: -3 }}
-      whileTap={chon ? undefined : { y: 1, scale: 0.98 }}
-      onClick={onPick}
-      disabled={!!chon}
-      className="relative flex items-center gap-3 px-3.5 py-3.5 rounded-2xl text-[15px] font-semibold text-left"
-      style={{
-        background: hienDung
-          ? "rgba(74,124,89,.15)"
-          : hienSai
-            ? "rgba(185,64,64,.12)"
-            : "var(--bg-elevated)",
-        border: `2px solid ${border}`,
-        borderBottomWidth: 4,
-        color: "var(--text-primary)",
-        opacity: mo ? 0.45 : 1,
-        transition: "opacity .2s, background .2s, border-color .2s",
-        minHeight: 58,
-      }}
-    >
-      <span
-        className="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold"
-        style={{
-          background: hienDung ? GREEN : hienSai ? RED : "var(--bg-primary)",
-          color: hienDung || hienSai ? "#fff" : "var(--text-muted)",
-          border: hienDung || hienSai ? "none" : "1px solid var(--border)",
-        }}
+    <motion.div animate={ctl}>
+      <button
+        type="button"
+        onClick={onPick}
+        disabled={!!chon}
+        className="hw-3d hw-opt w-full flex items-center gap-3 px-3.5 py-3.5 text-[15px] font-semibold text-left"
+        style={
+          {
+            borderRadius: 20,
+            background: hienDung
+              ? "color-mix(in srgb, #22A06B 16%, var(--bg-elevated))"
+              : hienSai
+                ? "color-mix(in srgb, #E5484D 14%, var(--bg-elevated))"
+                : "var(--bg-elevated)",
+            border: `2px solid ${vien}`,
+            "--edge": canh,
+            "--key": key.c,
+            color: "var(--text-primary)",
+            opacity: mo ? 0.4 : 1,
+            minHeight: 62,
+          } as React.CSSProperties
+        }
       >
-        {hienDung ? (
-          <Check size={15} strokeWidth={3} />
-        ) : hienSai ? (
-          <X size={15} strokeWidth={3} />
+        <span
+          className="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold"
+          style={{
+            background: hienDung ? GREEN : hienSai ? RED : `linear-gradient(135deg, ${key.c}, ${key.d})`,
+            color: hienDung || hienSai ? "#fff" : key.t,
+          }}
+        >
+          {hienDung ? <Check size={17} strokeWidth={3} /> : hienSai ? <X size={17} strokeWidth={3} /> : n + 1}
+        </span>
+        {p.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={p.imageUrl} alt="" className="flex-1 min-w-0 w-full" style={{ height: 110, objectFit: "cover", borderRadius: 14 }} />
         ) : (
-          n
+          <span className="flex-1 min-w-0">{p.label}</span>
         )}
-      </span>
-      {p.imageUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={p.imageUrl}
-          alt=""
-          className="flex-1 min-w-0 w-full rounded-xl"
-          style={{ height: 110, objectFit: "cover" }}
-        />
-      ) : (
-        <span className="flex-1 min-w-0">{p.label}</span>
-      )}
-    </motion.button>
+      </button>
+    </motion.div>
   );
 }
 
 // ─── Gõ từ: mỗi chữ một ô ─────────────────────────────────────────────────────
 
+
 function Typing({
   cau,
   chon,
+  color,
   onSubmit,
 }: {
   cau: CauHoi;
   chon: { ok: boolean; given?: string } | null;
+  color: { c: string; d: string };
   onSubmit: (value: string) => void;
 }) {
   const mau = useMemo(() => [...cau.dapAn.trim()], [cau.dapAn]);
@@ -567,19 +444,13 @@ function Typing({
     input.current?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
-    if (chon && !chon.ok)
-      void ctl.start({
-        x: [0, -10, 9, -7, 5, -2, 0],
-        transition: { duration: 0.45 },
-      });
+    if (chon && !chon.ok) void ctl.start({ x: [0, -10, 9, -7, 5, -2, 0], transition: { duration: 0.45 } });
   }, [chon, ctl]);
 
   /** Ghép chữ HV gõ vào khuôn đáp án (dấu cách, gạch nối… tự điền). */
   function dien(letters: string): string {
     let i = 0;
-    return mau
-      .map((ch) => (LA_CHU.test(ch) ? (letters[i++] ?? "") : ch))
-      .join("");
+    return mau.map((ch) => (LA_CHU.test(ch) ? (letters[i++] ?? "") : ch)).join("");
   }
   function nop() {
     if (!chu || chon) return;
@@ -597,71 +468,50 @@ function Typing({
     nhom[nhom.length - 1].push({ ch, li: LA_CHU.test(ch) ? li++ : null });
   }
   const dai = Math.max(...nhom.map((g) => g.length));
-  const size = dai > 13 ? 24 : dai > 10 ? 28 : dai > 8 ? 32 : 38;
+  const size = dai > 13 ? 24 : dai > 10 ? 28 : dai > 8 ? 32 : 40;
   const sai = !!chon && !chon.ok;
   const dapChu = mau.filter((ch) => LA_CHU.test(ch));
 
   return (
-    <div className="space-y-3">
-      <motion.div
-        animate={ctl}
-        className="relative"
-        onClick={() => input.current?.focus()}
-      >
+    <div className="space-y-4">
+      <motion.div animate={ctl} className="relative" onClick={() => input.current?.focus()}>
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 py-1">
           {nhom.map((g, gi) => (
-            <div key={gi} className="flex gap-1">
+            <div key={gi} className="flex gap-1.5">
               {g.map(({ ch, li }, i) => {
                 if (li === null) {
                   return (
-                    <span
-                      key={i}
-                      className="flex items-end justify-center font-bold"
-                      style={{
-                        width: size * 0.45,
-                        height: size + 8,
-                        color: "var(--text-muted)",
-                      }}
-                    >
+                    <span key={i} className="flex items-end justify-center font-bold" style={{ width: size * 0.45, height: size + 10, color: "var(--text-muted)" }}>
                       {ch}
                     </span>
                   );
                 }
                 const val = chu[li] ?? "";
-                const cur =
-                  focus && !chon && li === Math.min(chu.length, soChu - 1);
-                const lech =
-                  sai && val.toLowerCase() !== dapChu[li].toLowerCase();
-                const vien = chon?.ok
-                  ? GREEN
-                  : lech
-                    ? RED
-                    : sai
-                      ? GREEN
-                      : cur
-                        ? "var(--accent-primary)"
-                        : val
-                          ? "var(--text-secondary)"
-                          : "var(--border)";
+                const cur = focus && !chon && li === Math.min(chu.length, soChu - 1);
+                const lech = sai && val.toLowerCase() !== dapChu[li].toLowerCase();
+                const vien = chon?.ok ? GREEN : lech ? RED : sai ? GREEN : cur ? color.c : val ? color.c : "var(--border)";
                 return (
                   <motion.span
                     key={i}
                     initial={false}
-                    animate={{ y: val && !chon ? [0, -3, 0] : 0 }}
+                    animate={{ y: val && !chon ? [0, -4, 0] : 0, scale: cur ? 1.06 : 1 }}
                     transition={{ duration: 0.18 }}
-                    className="flex items-center justify-center rounded-lg font-bold uppercase"
+                    className="flex items-center justify-center font-extrabold uppercase"
                     style={{
                       width: size,
-                      height: size + 8,
+                      height: size + 10,
                       fontSize: size * 0.5,
+                      borderRadius: Math.round(size * 0.32),
                       background: chon?.ok
-                        ? "rgba(74,124,89,.14)"
+                        ? "color-mix(in srgb, #22A06B 16%, var(--bg-elevated))"
                         : lech
-                          ? "rgba(185,64,64,.12)"
-                          : "var(--bg-elevated)",
+                          ? "color-mix(in srgb, #E5484D 14%, var(--bg-elevated))"
+                          : val
+                            ? `color-mix(in srgb, ${color.c} 10%, var(--bg-elevated))`
+                            : "var(--bg-elevated)",
                       border: `2px solid ${vien}`,
-                      borderBottomWidth: 3,
-                      color: lech ? RED : "var(--text-primary)",
+                      boxShadow: `0 3px 0 ${chon?.ok ? GREEN_DARK : lech ? RED_DARK : val || cur ? color.d : "var(--border)"}`,
+                      color: lech ? RED_DARK : "var(--text-primary)",
                     }}
                   >
                     {val}
@@ -675,13 +525,7 @@ function Typing({
           ref={input}
           value={chu}
           onChange={(e) => {
-            if (!chon)
-              setChu(
-                [...e.target.value]
-                  .filter((ch) => LA_CHU.test(ch))
-                  .slice(0, soChu)
-                  .join(""),
-              );
+            if (!chon) setChu([...e.target.value].filter((ch) => LA_CHU.test(ch)).slice(0, soChu).join(""));
           }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !chon) {
@@ -702,62 +546,23 @@ function Typing({
           style={{ fontSize: 16 }}
         />
       </motion.div>
-      <p className="text-center text-xs" style={{ color: "var(--text-muted)" }}>
-        {soChu} chữ cái
-        {mau.length > soChu ? " · dấu cách, gạch nối tự điền" : ""}
-      </p>
-      {sai && chon?.given && (
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-center text-sm"
-          style={{ color: "var(--text-secondary)" }}
-        >
-          Đáp án:{" "}
-          {mau.map((ch, i) => {
-            const k = mau.slice(0, i).filter((x) => LA_CHU.test(x)).length;
-            const lech =
-              LA_CHU.test(ch) &&
-              (chu[k] ?? "").toLowerCase() !== ch.toLowerCase();
-            return (
-              <b
-                key={i}
-                style={{
-                  color: lech ? RED : GREEN,
-                  textDecoration: lech ? "underline" : "none",
-                }}
-              >
-                {ch}
-              </b>
-            );
-          })}
-        </motion.p>
-      )}
       {!chon && (
-        <motion.button
-          whileTap={{ scale: 0.98 }}
-          onClick={nop}
-          disabled={!chu}
-          className="w-full py-3.5 rounded-2xl font-bold text-[15px]"
-          style={{
-            background: "var(--accent-primary)",
-            color: "#fff",
-            opacity: chu ? 1 : 0.45,
-            boxShadow: chu ? "0 3px 0 rgba(0,0,0,.14)" : "none",
-          }}
-        >
-          Kiểm tra
-        </motion.button>
+        <div className="flex justify-center">
+          <BigButton onClick={nop} disabled={!chu} color={color}>
+            <Check size={18} strokeWidth={3} /> Kiểm tra
+          </BigButton>
+        </div>
       )}
     </div>
   );
 }
 
-// ─── Thanh phản hồi ───────────────────────────────────────────────────────────
+// ─── Tấm phản hồi dính đáy ────────────────────────────────────────────────────
 
 function Feedback({
   ok,
   word,
+  given,
   ipa,
   nghia,
   onNext,
@@ -765,109 +570,101 @@ function Feedback({
 }: {
   ok: boolean;
   word: string;
+  /** Chữ HV gõ (dạng gõ, khi sai) — tô đỏ chỗ khác đáp án. */
+  given?: string;
   ipa: string | null;
   nghia?: string;
   onNext: () => void;
   onListen: () => void;
 }) {
-  const color = ok ? GREEN : RED;
+  const c = ok ? GREEN : RED;
+  const d = ok ? GREEN_DARK : RED_DARK;
+  const g = given ? [...given] : null;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 12 }}
-      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-      className="mt-4 rounded-2xl p-4 relative overflow-hidden"
-      style={{
-        background: ok ? "rgba(74,124,89,.12)" : "rgba(185,64,64,.10)",
-        border: `1.5px solid ${ok ? "rgba(74,124,89,.4)" : "rgba(185,64,64,.35)"}`,
-      }}
+      initial={{ y: "110%" }}
+      animate={{ y: 0 }}
+      exit={{ y: "110%" }}
+      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+      className="fixed inset-x-0 bottom-0 z-[75]"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <div className="flex items-start gap-3">
-        <motion.span
-          initial={{ scale: 0, rotate: -45 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{
-            type: "spring",
-            stiffness: 600,
-            damping: 16,
-            delay: 0.05,
-          }}
-          className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center"
-          style={{ background: color, color: "#fff" }}
-        >
-          {ok ? (
-            <Check size={20} strokeWidth={3} />
-          ) : (
-            <X size={20} strokeWidth={3} />
-          )}
-        </motion.span>
-        <div className="min-w-0 flex-1">
-          <p className="font-bold" style={{ color }}>
-            {ok ? "Chính xác!" : "Chưa đúng — từ này sẽ hỏi lại"}
-          </p>
-          <p
-            className="text-sm mt-0.5"
-            style={{ color: "var(--text-primary)" }}
-          >
-            <b>{word}</b>
-            {ipa && (
-              <span
-                className="font-mono text-xs ml-1.5"
-                style={{ color: "var(--text-muted)" }}
-              >
-                {ipa}
-              </span>
-            )}
-            {nghia && <span> — {nghia}</span>}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onListen}
-          aria-label={`Nghe ${word}`}
-          className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center"
-          style={{
-            background: "var(--bg-elevated)",
-            color: "var(--text-secondary)",
-            border: "1px solid var(--border)",
-          }}
-        >
-          <Volume2 size={16} />
-        </button>
-      </div>
-      <motion.button
-        whileTap={{ scale: 0.98 }}
-        onClick={onNext}
-        autoFocus={!ok}
-        className="mt-3 w-full py-3 rounded-xl font-bold text-[15px] flex items-center justify-center gap-2"
+      <div
+        className="mx-auto relative overflow-hidden"
         style={{
-          background: color,
-          color: "#fff",
-          boxShadow: "0 3px 0 rgba(0,0,0,.14)",
+          maxWidth: 720,
+          borderRadius: "28px 28px 0 0",
+          background: `linear-gradient(180deg, color-mix(in srgb, ${c} 18%, var(--bg-elevated)), color-mix(in srgb, ${c} 8%, var(--bg-elevated)))`,
+          borderTop: `3px solid ${c}`,
+          boxShadow: "0 -12px 40px -16px rgba(0,0,0,.35)",
         }}
       >
-        Tiếp tục <ArrowRight size={17} />
-        <kbd
-          className="hidden sm:inline-flex hw-kbd"
-          style={{
-            background: "rgba(255,255,255,.18)",
-            color: "#fff",
-            borderColor: "rgba(255,255,255,.3)",
-          }}
-        >
-          Enter
-        </kbd>
-      </motion.button>
-      {ok && (
-        <motion.span
-          className="absolute left-0 bottom-0 h-1"
-          style={{ background: GREEN }}
-          initial={{ width: "100%" }}
-          animate={{ width: "0%" }}
-          transition={{ duration: 0.95, ease: "linear" }}
-        />
-      )}
+        {ok && (
+          <motion.span
+            className="absolute left-0 top-0 h-1"
+            style={{ background: c }}
+            initial={{ width: "100%" }}
+            animate={{ width: "0%" }}
+            transition={{ duration: 0.95, ease: "linear" }}
+          />
+        )}
+        <div className="px-5 pt-4 pb-5 space-y-3">
+          <div className="flex items-center gap-3">
+            <motion.span
+              initial={{ scale: 0, rotate: -45 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: "spring", stiffness: 600, damping: 16, delay: 0.05 }}
+              className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center"
+              style={{ background: `linear-gradient(135deg, ${c}, ${d})`, color: "#fff" }}
+            >
+              {ok ? <Check size={24} strokeWidth={3} /> : <X size={24} strokeWidth={3} />}
+            </motion.span>
+            <div className="min-w-0 flex-1">
+              <p className="font-extrabold text-lg leading-tight flex items-center gap-1.5" style={{ color: d }}>
+                {ok ? "Chính xác!" : "Chưa đúng"}
+                {!ok && <RotateCcw size={15} aria-label="sẽ hỏi lại" />}
+              </p>
+              <p className="text-[15px] mt-0.5 leading-snug" style={{ color: "var(--text-primary)" }}>
+                <b>
+                  {g
+                    ? [...word].map((ch, i) => {
+                        const k = [...word].slice(0, i).filter((x) => LA_CHU.test(x)).length;
+                        const typed = g.filter((x) => LA_CHU.test(x));
+                        const lech = LA_CHU.test(ch) && (typed[k] ?? "").toLowerCase() !== ch.toLowerCase();
+                        return (
+                          <span key={i} style={lech ? { color: RED_DARK, textDecoration: "underline", textDecorationThickness: 2 } : undefined}>
+                            {ch}
+                          </span>
+                        );
+                      })
+                    : word}
+                </b>
+                {ipa && (
+                  <span className="font-mono text-xs ml-1.5" style={{ color: "var(--text-muted)" }}>
+                    {ipa}
+                  </span>
+                )}
+                {nghia && <span style={{ color: "var(--text-secondary)" }}> · {nghia}</span>}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onListen}
+              aria-label={`Nghe ${word}`}
+              className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center"
+              style={{ background: "var(--bg-elevated)", color: d, border: `1.5px solid color-mix(in srgb, ${c} 40%, transparent)` }}
+            >
+              <Volume2 size={18} />
+            </button>
+          </div>
+          <BigButton onClick={onNext} color={{ c, d }} autoFocus={!ok} full>
+            Tiếp tục <ArrowRight size={18} />
+            <kbd className="hidden sm:inline-flex hw-kbd" style={{ background: "rgba(255,255,255,.2)", color: "#fff", borderColor: "rgba(255,255,255,.35)" }}>
+              Enter
+            </kbd>
+          </BigButton>
+        </div>
+      </div>
     </motion.div>
   );
 }

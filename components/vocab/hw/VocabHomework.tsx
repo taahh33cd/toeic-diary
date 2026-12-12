@@ -24,7 +24,7 @@ import { WordLookupOff } from "@/components/shared/WordLookupProvider";
 import type { QuizType } from "@/lib/vocab/quiz";
 import type { CardRow, WordFormRow } from "@/lib/vocab/client";
 import { normState, type PackState } from "@/lib/vocab/hw-pack";
-import { ActivityRail, Header, Wrap } from "./ui";
+import { ActivityRail, FocusBar, Header, Wrap, modeColor } from "./ui";
 import LearnStage from "./LearnStage";
 import PracticeRunner, { tron } from "./PracticeRunner";
 import { Complete, LearnDone, ModeSummary } from "./Screens";
@@ -285,8 +285,6 @@ export default function VocabHomework({
         mode={justDone}
         state={state}
         cards={cards}
-        index={modes.indexOf(justDone)}
-        total={modes.length}
         next={current}
         onNext={() => setJustDone(null)}
       />
@@ -306,6 +304,7 @@ export default function VocabHomework({
           forms={data.forms}
           initial={state.modes[mode]}
           streak={streak}
+          top={(pct, count) => focusTop(pct, count, mode)}
           onAnswer={(k, ok, ms) => {
             onStreak(ok);
             commit((s) => ({
@@ -346,6 +345,70 @@ export default function VocabHomework({
   }
 
   const practicing = state.started && (current || justDone);
+  function focusTop(pct: number, count: string | undefined, mode: QuizType | null) {
+    return (
+      <>
+        <FocusBar
+          pct={pct}
+          color={modeColor(mode ?? modes[0])}
+          count={count}
+          streak={streak}
+          saveErr={saveErr}
+          onRetry={() => void send()}
+        />
+        <div className="mb-5">
+          <ActivityRail modes={modes} done={(m) => !!state!.modes[m]?.done} current={mode} />
+        </div>
+      </>
+    );
+  }
+  const toastEl = (
+    <AnimatePresence>
+      {toast !== null && (
+        <div key={toast} className="fixed inset-x-0 top-24 z-[80] flex justify-center pointer-events-none">
+          <motion.div
+            initial={{ opacity: 0, y: -16, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ type: "spring", stiffness: 420, damping: 20 }}
+            className="px-5 py-2.5 rounded-full font-extrabold text-white text-base flex items-center gap-2"
+            style={{ background: "linear-gradient(135deg,#FDBA74,#F97316)", boxShadow: "0 10px 24px -8px rgba(249,115,22,.7)" }}
+          >
+            🔥 {toast}
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+
+  if (practicing) {
+    // Màn tập trung: phủ kín màn hình (che menu), chỉ còn câu hỏi + tiến độ.
+    const doneCount = modes.filter((m) => state.modes[m]?.done).length;
+    return (
+      <MotionConfig reducedMotion="user">
+        <Wrap>
+          <div className="hw-focus journal-paper">
+            <div className="mx-auto w-full px-4 pt-4" style={{ maxWidth: 680 }}>
+              {justDone && focusTop((doneCount / modes.length) * 100, undefined, null)}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={screen}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {content}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            {toastEl}
+          </div>
+        </Wrap>
+      </MotionConfig>
+    );
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       <Wrap>
@@ -357,15 +420,6 @@ export default function VocabHomework({
           saveErr={saveErr}
           onRetry={() => void send()}
         />
-        {practicing && (
-          <div className="mb-4">
-            <ActivityRail
-              modes={modes}
-              done={(m) => !!state.modes[m]?.done}
-              current={justDone ? null : current}
-            />
-          </div>
-        )}
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={screen}
@@ -376,28 +430,6 @@ export default function VocabHomework({
           >
             {content}
           </motion.div>
-        </AnimatePresence>
-        <AnimatePresence>
-          {toast !== null && (
-            <div
-              key={toast}
-              className="fixed inset-x-0 bottom-24 z-50 flex justify-center pointer-events-none"
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ type: "spring", stiffness: 420, damping: 20 }}
-                className="px-5 py-2.5 rounded-full font-bold text-white text-sm flex items-center gap-2"
-                style={{
-                  background: "linear-gradient(90deg,#F08A3C,#D9622B)",
-                  boxShadow: "0 10px 24px -8px rgba(217,98,43,.7)",
-                }}
-              >
-                🔥 {toast} câu đúng liên tiếp!
-              </motion.div>
-            </div>
-          )}
         </AnimatePresence>
       </Wrap>
     </MotionConfig>

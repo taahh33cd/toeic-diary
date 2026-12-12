@@ -920,7 +920,6 @@ a[aria-disabled="true"] {
 .theme-journal :focus-visible {
   outline: 2px solid var(--orange, #C4622D);
   outline-offset: 2px;
-  border-radius: 2px;
   box-shadow: 0 0 0 4px rgba(196, 98, 45, 0.15);
 }
 
@@ -1464,21 +1463,7 @@ a[aria-disabled="true"] {
   box-shadow:  0 2px 8px rgba(44, 30, 15, 0.06);
 }
 
-/* ─────────────────────────────────────────────────────────
-   JOURNAL THEME — SHARP CORNER OVERRIDES
-   All Tailwind rounded-* classes become square inside
-   .theme-journal so the warm beige design stays cohesive.
-───────────────────────────────────────────────────────── */
-.theme-journal .rounded,
-.theme-journal .rounded-sm,
-.theme-journal .rounded-md,
-.theme-journal .rounded-lg,
-.theme-journal .rounded-xl,
-.theme-journal .rounded-2xl,
-.theme-journal .rounded-3xl { border-radius: 0 !important; }
-
-/* Tags / badges stay very slightly rounded (2px) */
-.theme-journal .rounded-full { border-radius: 2px !important; }
+/* Journal theme dùng góc bo tròn như code viết (trước đây ép vuông hết). */
 
 /* ── Journal utility classes ── */
 .journal-page-hd {
@@ -1505,7 +1490,7 @@ a[aria-disabled="true"] {
   padding: 8px 10px;
   background: var(--bg-primary);
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 12px;
   color: var(--text-primary);
   font-size: 0.875rem;
   outline: none;
@@ -1524,7 +1509,7 @@ a[aria-disabled="true"] {
   justify-content: center;
   gap: 6px;
   padding: 8px 16px;
-  border-radius: 0;
+  border-radius: 12px;
   background: var(--accent-primary);
   color: #FBF7F2;
   font-size: 0.8rem;
@@ -1544,7 +1529,7 @@ a[aria-disabled="true"] {
   justify-content: center;
   gap: 6px;
   padding: 7px 14px;
-  border-radius: 0;
+  border-radius: 12px;
   background: transparent;
   color: var(--accent-primary);
   font-size: 0.8rem;

@@ -4,11 +4,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Hand, RotateCw, Volume2 } from "lucide-react";
 import FlipCard from "@/components/vocab/FlipCard";
 import { playWord } from "@/lib/vocab/audio";
 import type { CardRow } from "@/lib/vocab/client";
-import { GREEN } from "./ui";
+import { BigButton, GREEN, GREEN_DARK } from "./ui";
 
 export default function LearnStage({
   cards,
@@ -229,12 +229,11 @@ export default function LearnStage({
                       {card.pos}
                     </span>
                   )}
-                  <span
-                    className="text-xs mt-4"
-                    style={{ color: daLat ? GREEN : "var(--text-muted)" }}
-                  >
-                    {daLat ? "✓ Đã lật" : "Chạm để lật thẻ"}
-                  </span>
+                  {!daLat && (
+                    <span className="mt-4" style={{ color: "var(--text-muted)" }} aria-hidden>
+                      <Hand size={18} />
+                    </span>
+                  )}
                 </>
               }
               back={
@@ -284,7 +283,7 @@ export default function LearnStage({
                   style={{
                     background: GREEN,
                     color: "#fff",
-                    boxShadow: "0 4px 10px -4px rgba(74,124,89,.7)",
+                    boxShadow: "0 4px 10px -4px rgba(34,160,107,.7)",
                   }}
                 >
                   <Check size={16} strokeWidth={3} />
@@ -295,92 +294,60 @@ export default function LearnStage({
         </AnimatePresence>
       </div>
 
-      <div className="grid grid-cols-[auto_1fr] gap-3 mt-5">
-        <motion.button
-          whileTap={{ scale: 0.95 }}
+      <div className="flex items-center gap-3 mt-6">
+        <button
+          type="button"
           onClick={() => toi(idx - 1)}
           disabled={idx === 0}
           aria-label="Thẻ trước"
-          className="w-14 py-3.5 rounded-2xl flex items-center justify-center"
+          className="hw-3d shrink-0 w-14 h-14 rounded-full flex items-center justify-center"
           style={{
             background: "var(--bg-elevated)",
             color: "var(--text-primary)",
-            border: "1.5px solid var(--border)",
+            border: "2px solid var(--border)",
             opacity: idx === 0 ? 0.4 : 1,
           }}
         >
-          <ArrowLeft size={18} />
-        </motion.button>
-        {idx + 1 < cards.length ? (
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            onClick={() => toi(idx + 1)}
-            className="py-3.5 rounded-2xl font-bold text-[15px] flex items-center justify-center gap-2"
-            style={{
-              background: "var(--accent-primary)",
-              color: "#fff",
-              boxShadow: "0 3px 0 rgba(0,0,0,.14)",
-            }}
-          >
-            Thẻ sau <ArrowRight size={17} />
-          </motion.button>
-        ) : all ? (
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            onClick={onFinish}
-            className="py-3.5 rounded-2xl font-bold text-[15px] flex items-center justify-center gap-2 hw-pulse"
-            style={{ background: GREEN, color: "#fff" }}
-          >
-            Xong phần Học <ArrowRight size={17} />
-          </motion.button>
-        ) : (
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            onClick={() => toi(cards.findIndex((c) => !flipped.has(c.wordKey)))}
-            className="py-3.5 rounded-2xl font-bold text-[15px]"
-            style={{
-              background: "var(--accent-primary)",
-              color: "#fff",
-              boxShadow: "0 3px 0 rgba(0,0,0,.14)",
-            }}
-          >
-            Còn {cards.length - n} thẻ chưa lật →
-          </motion.button>
-        )}
+          <ArrowLeft size={20} />
+        </button>
+        <div className="flex-1">
+          {idx + 1 < cards.length ? (
+            <BigButton onClick={() => toi(idx + 1)} full>
+              Thẻ sau <ArrowRight size={18} />
+            </BigButton>
+          ) : all ? (
+            <BigButton onClick={onFinish} color={{ c: GREEN, d: GREEN_DARK }} pulse full>
+              Xong phần Học <ArrowRight size={18} />
+            </BigButton>
+          ) : (
+            <BigButton onClick={() => toi(cards.findIndex((c) => !flipped.has(c.wordKey)))} full>
+              Còn {cards.length - n} thẻ <ArrowRight size={18} />
+            </BigButton>
+          )}
+        </div>
       </div>
       <AnimatePresence>
         {all && idx + 1 < cards.length && (
-          <motion.button
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            onClick={onFinish}
-            className="w-full mt-3 py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-1.5"
-            style={{ background: "rgba(74,124,89,.14)", color: GREEN }}
-          >
-            <Check size={15} strokeWidth={3} /> Đã lật hết — Xong phần Học
-          </motion.button>
+          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3">
+            <BigButton onClick={onFinish} color={{ c: GREEN, d: GREEN_DARK }} full>
+              <Check size={17} strokeWidth={3} /> Xong phần Học
+            </BigButton>
+          </motion.div>
         )}
       </AnimatePresence>
 
-      <p
-        className="hidden sm:flex items-center justify-center gap-4 mt-4 text-xs"
-        style={{ color: "var(--text-muted)" }}
-      >
-        <span className="flex items-center gap-1.5">
-          <kbd className="hw-kbd">Space</kbd> lật thẻ
-        </span>
-        <span className="flex items-center gap-1.5">
-          <kbd className="hw-kbd">←</kbd>
-          <kbd className="hw-kbd">→</kbd> chuyển thẻ
-        </span>
+      <p className="hidden sm:flex items-center justify-center gap-3 mt-5 text-xs" style={{ color: "var(--text-muted)" }}>
+        <kbd className="hw-kbd">Space</kbd>
+        <RotateCw size={13} />
+        <span className="w-2" />
+        <kbd className="hw-kbd">←</kbd>
+        <kbd className="hw-kbd">→</kbd>
       </p>
-      <p
-        className="sm:hidden text-center mt-3 text-xs"
-        style={{ color: "var(--text-muted)" }}
-      >
-        Vuốt sang trái/phải để chuyển thẻ
-      </p>
+      {idx === 0 && n === 0 && (
+        <p className="sm:hidden flex items-center justify-center gap-1.5 mt-4 text-xs" style={{ color: "var(--text-muted)" }}>
+          <Hand size={14} /> Chạm để lật · vuốt để chuyển
+        </p>
+      )}
     </div>
   );
 }
