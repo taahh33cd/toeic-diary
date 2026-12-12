@@ -19,6 +19,7 @@ import { getCatalogItem } from "@/lib/roadmap/catalog";
 import { checkEvidence } from "@/lib/roadmap/evidence";
 import type { Homework, HwItem, SubmissionsMap } from "@/lib/firebase/types";
 import { vnTodayKey } from "./library";
+import { isPack } from "@/lib/vocab/hw-pack";
 
 const SECTIONS = ["vocab", "listening", "reading", "practice", "other"] as const;
 /** BTVN hết hạn quá bấy nhiêu ngày thì thôi đối chiếu — đỡ tốn truy vấn. */
@@ -40,7 +41,15 @@ async function deckDone(userId: string, deckId: string, since: Date): Promise<bo
   return (reviewed / keys.length) * 100 >= DECK_MIN_PCT;
 }
 
-async function itemDone(userId: string, item: HwItem, since: Date): Promise<boolean> {
+async function itemDone(userId: string, hwId: string, item: HwItem, since: Date): Promise<boolean> {
+  // Gói Học + Luyện nhớ: xong khi trang bài tập đã ghi done_at (lib/vocab/hw-pack.ts).
+  if (isPack(item)) {
+    const row = await prisma.vocabHwProgress.findUnique({
+      where: { userId_hwId_deckId: { userId, hwId, deckId: item.deckId! } },
+      select: { doneAt: true },
+    });
+    return !!row?.doneAt;
+  }
   if (item.catalogId) {
     const c = getCatalogItem(item.catalogId);
     if (!c) return false;
@@ -92,7 +101,7 @@ export async function syncHomeworkAutoDone(code: string, userId?: string): Promi
         const key = `${hw.id}_${sec}_${i}`;
         if (subs[key]?.ticked) continue;
         try {
-          if (await itemDone(uid, item, since)) {
+          if (await itemDone(uid, hw.id, item, since)) {
             updates[key] = { ticked: true, auto: true, updatedAt: now };
           }
         } catch (e) {

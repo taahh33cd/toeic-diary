@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import type { DeckSummary } from "@/lib/vocab/client";
 import type { Homework, HwItem } from "@/lib/firebase/types";
 import type { LibItem } from "./library";
+import { isPack } from "@/lib/vocab/hw-pack";
 
 // ─── Kho bài & bộ thẻ: tải một lần mỗi phiên trang ──────────────────────────
 
@@ -63,7 +64,8 @@ const SECTIONS = ["vocab", "listening", "reading", "practice", "other"] as const
 export async function assignHomeworkDecks(hw: Homework, codes: string[]): Promise<void> {
   const deckIds = new Set<string>();
   for (const s of SECTIONS) {
-    for (const it of (hw[s] as HwItem[] | undefined) ?? []) if (it.deckId) deckIds.add(it.deckId);
+    // Gói Học + Luyện nhớ không cần: học viên mở bằng chính BTVN (lib/vocab/hw-pack-server.ts).
+    for (const it of (hw[s] as HwItem[] | undefined) ?? []) if (it.deckId && !isPack(it)) deckIds.add(it.deckId);
   }
   if (deckIds.size === 0 || codes.length === 0) return;
   await Promise.allSettled(

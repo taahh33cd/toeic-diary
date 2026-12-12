@@ -9,6 +9,8 @@ export type Draft = {
   desc: string;
   catalogId?: string;
   deckId?: string;
+  /** Gói Học + Luyện nhớ: các hoạt động (lib/vocab/hw-pack.ts). */
+  modes?: string[];
   minutes?: number;
   srcLink?: string;
   personal?: boolean;
@@ -42,6 +44,7 @@ export function hwToSections(hw: Homework): Sections {
       desc: i.desc ?? "",
       catalogId: i.catalogId,
       deckId: i.deckId,
+      modes: i.modes,
       minutes: i.minutes,
       srcLink: i.catalogId || i.deckId ? (i.link ?? "") : undefined,
       personal: i.personal,
@@ -78,6 +81,7 @@ export function sectionsToHw(
           ...(d.desc.trim() ? { desc: d.desc.trim() } : {}),
           ...(linked && d.catalogId ? { catalogId: d.catalogId } : {}),
           ...(linked && d.deckId ? { deckId: d.deckId } : {}),
+          ...(linked && d.deckId && d.modes?.length ? { modes: [...d.modes] } : {}),
           ...(linked && d.minutes ? { minutes: d.minutes } : {}),
           ...(d.personal ? { personal: true } : {}),
         };

@@ -1285,3 +1285,20 @@ model HqAudit {
   @@index([actorId, at(sort: Desc)])
   @@map("hq_audit")
 }
+
+/// BTVN từ vựng dạng gói (Học + Luyện nhớ) — tiến độ của một HV với một bộ
+/// trong một BTVN. Xem lib/vocab/hw-pack.ts.
+model VocabHwProgress {
+  userId      String    @map("user_id")
+  hwId        String    @map("hw_id")
+  deckId      String    @map("deck_id")
+  studentCode String    @map("student_code")
+  state       Json      @default("{}")
+  doneAt      DateTime? @map("done_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  @@id([userId, hwId, deckId])
+  @@index([hwId, deckId])
+  @@map("vocab_hw_progress")
+}

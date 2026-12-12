@@ -252,6 +252,21 @@ function taoCau(
   return { ...chung, phuongAn: pa };
 }
 
+/**
+ * Một câu cho đúng một thẻ, phương án nhiễu lấy trong CẢ bộ — dùng cho BTVN
+ * Luyện nhớ, nơi câu sai được hỏi lại: lúc chỉ còn một từ chưa đúng vẫn phải
+ * ra đủ 4 phương án. null = thẻ này không ra được câu dạng này.
+ */
+export function cauChoThe(
+  c: CardRow,
+  t: QuizType,
+  allCards: CardRow[],
+  dangTu: WordFormRow[] = []
+): CauHoi | null {
+  const map = new Map(dangTu.map((d) => [d.wordKey, d]));
+  return taoCau(c, t, allCards, Math.floor(Math.random() * 1e9), map);
+}
+
 export interface TuyChonQuiz {
   /** Các dạng học viên chọn. */
   modes: QuizType[];

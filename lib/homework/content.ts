@@ -17,6 +17,7 @@ const ItemSchema = z.object({
   desc: z.string().max(10000).optional(),
   catalogId: z.string().max(200).optional(),
   deckId: z.string().max(200).optional(),
+  modes: z.array(z.string().max(40)).max(20).optional(),
   minutes: z.number().int().min(0).max(600).optional(),
   personal: z.boolean().optional(),
 });

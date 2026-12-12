@@ -16,6 +16,7 @@ import { sendPushToUser } from "@/lib/push";
 import type { ClassSession, Homework, HwItem } from "@/lib/firebase/types";
 import { HW_SECTION_KEYS, keepPersonal } from "./content";
 import { shiftToSchedule } from "./schedule";
+import { isPack } from "@/lib/vocab/hw-pack";
 
 export type HwTarget = { type: "class" | "student"; id: string };
 
@@ -64,7 +65,10 @@ export async function readTarget(t: HwTarget): Promise<{
 
 async function assignDecks(hw: Homework, codes: string[], assignedBy: string) {
   const deckIds = new Set<string>();
-  for (const k of HW_SECTION_KEYS) for (const it of (hw[k] as HwItem[] | undefined) ?? []) if (it.deckId) deckIds.add(it.deckId);
+  // Gói Học + Luyện nhớ thì bỏ: không cần bảng giao, và KHÔNG được đổi visibility
+  // của bộ thư viện sang "link" (bộ sẽ rơi khỏi Thư viện).
+  for (const k of HW_SECTION_KEYS)
+    for (const it of (hw[k] as HwItem[] | undefined) ?? []) if (it.deckId && !isPack(it)) deckIds.add(it.deckId);
   if (deckIds.size === 0 || codes.length === 0) return;
   const due = new Date(`${hw.endDate ?? hw.date}T23:59:00+07:00`);
   for (const deckId of deckIds) {

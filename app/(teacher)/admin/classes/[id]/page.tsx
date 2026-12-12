@@ -25,6 +25,7 @@ import { useAllStudents } from "@/hooks/firebase/useAllStudents";
 import { useClassAttendance } from "@/hooks/firebase/useClassAttendance";
 import { HwExportModal } from "@/components/admin/HwExportModal";
 import HomeworkEditor from "@/components/admin/homework/HomeworkEditor";
+import VocabPackReport from "@/components/admin/homework/VocabPackReport";
 import { assignHomeworkDecks, useAutoDoneOnMount } from "@/lib/homework/client";
 import { useAllSubmissions } from "@/hooks/firebase/useAllSubmissions";
 import { useAllDayLinks } from "@/hooks/firebase/useAllDayLinks";
@@ -1270,6 +1271,7 @@ function ClassHomeworkSection({
                         allSubmissions={allSubmissions}
                         allDayLinks={allDayLinks}
                       />
+                      <VocabPackReport hw={hw} members={members} />
                       {HW_CATS.map(({ key, label, color }) => renderItems(hw[key], label, color))}
                     </div>
                   )}

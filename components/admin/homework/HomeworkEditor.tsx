@@ -30,6 +30,8 @@ import {
 } from "@/lib/homework/library";
 import RichTextInput from "./RichTextInput";
 import LibraryDrawer, { Tag } from "./LibraryDrawer";
+import VocabPackPicker, { MODE_LABEL, ModeChecklist, loadPackDecks } from "./VocabPackPicker";
+import { PRACTICE_NAME, isPack } from "@/lib/vocab/hw-pack";
 import TemplatePicker, { saveTemplate } from "./TemplatePicker";
 import TargetPicker, { targetKey, type PickedTarget } from "./TargetPicker";
 import { contentOf } from "@/lib/homework/content";
@@ -104,6 +106,7 @@ export default function HomeworkEditor({
   const [saving, setSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">("idle");
   const [drawer, setDrawer] = useState<{ section: HwCatKey; query?: string } | null>(null);
+  const [packPicker, setPackPicker] = useState<{ deckId?: string } | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const [showTemplates, setShowTemplates] = useState(false);
   const [showTargets, setShowTargets] = useState(false);
@@ -239,8 +242,17 @@ export default function HomeworkEditor({
           setPasteMsg({ tone: "ok", text: `Link này có ${matches.length} bài trong kho — chọn đúng bài cần giao.` });
         } else {
           const slug = deckSlugFromPath(path);
-          const deck = slug ? (await loadDecks().catch(() => [])).find((d) => d.slug === slug) : undefined;
-          if (deck) {
+          const packId = path.match(/^\/journal\/vocab\/bai-tap\/([^/?#]+)/)?.[1];
+          const pd = slug || packId ? await loadPackDecks().catch(() => null) : null;
+          const packDeck = pd
+            ? [...pd.library, ...pd.mine].find((d) => (slug ? d.slug === slug : d.id === packId))
+            : undefined;
+          const deck =
+            !packDeck && slug ? (await loadDecks().catch(() => [])).find((d) => d.slug === slug) : undefined;
+          if (packDeck) {
+            setPackPicker({ deckId: packDeck.id });
+            setPasteMsg({ tone: "ok", text: `Nhận ra bộ "${packDeck.title}" — chọn hoạt động rồi bấm Thêm.` });
+          } else if (deck) {
             addDrafts(target("vocab"), [
               {
                 text: `Flashcard: ${deck.title} (${deck.cardCount} thẻ)`,
@@ -557,6 +569,17 @@ export default function HomeworkEditor({
                   )}
                 </div>
                 <div className="flex gap-1.5">
+                  {key === "vocab" && (
+                    <button
+                      type="button"
+                      onClick={() => setPackPicker({})}
+                      className="text-xs px-2 py-1 rounded-lg font-medium"
+                      style={{ color: "#fff", background: "#4A7C59" }}
+                      title={`Học + ${PRACTICE_NAME} một bộ thẻ, 1 link, tự chấm`}
+                    >
+                      ＋ Bộ từ vựng
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => setDrawer({ section: key })}
@@ -675,6 +698,18 @@ export default function HomeworkEditor({
         />
       )}
 
+      {packPicker && (
+        <VocabPackPicker
+          used={used}
+          initialDeckId={packPicker.deckId}
+          onClose={() => setPackPicker(null)}
+          onAdd={(drafts) => {
+            addDrafts("vocab", drafts);
+            setPackPicker(null);
+          }}
+        />
+      )}
+
       {drawer && (
         <LibraryDrawer
           section={drawer.section}
@@ -756,7 +791,9 @@ function ItemCard({
   onMoveTo: (to: HwCatKey) => void;
 }) {
   const [showDesc, setShowDesc] = useState(!!draft.desc);
+  const [showModes, setShowModes] = useState(false);
   const linked = isLinked(draft);
+  const pack = linked && isPack(draft);
   const wasLinked = !!(draft.catalogId || draft.deckId);
 
   return (
@@ -769,7 +806,22 @@ function ItemCard({
     >
       <div className="flex flex-wrap items-center gap-1">
         {linked ? <Tag tone="ok">Tự chấm</Tag> : <Tag tone="warn">HV tự tick</Tag>}
-        {draft.deckId && linked && <Tag tone="info">Flashcard</Tag>}
+        {pack ? (
+          <>
+            <Tag tone="info">Bộ từ vựng · Học + {PRACTICE_NAME}</Tag>
+            <button
+              type="button"
+              onClick={() => setShowModes((v) => !v)}
+              className="text-[10.5px] font-semibold px-1.5 py-px rounded"
+              style={{ background: "rgba(59,110,168,.1)", color: "#3B6EA8" }}
+              title={(draft.modes ?? []).map((m) => MODE_LABEL[m] ?? m).join(" → ")}
+            >
+              {draft.modes?.length} hoạt động {showModes ? "▴" : "▾"}
+            </button>
+          </>
+        ) : (
+          draft.deckId && linked && <Tag tone="info">Flashcard</Tag>
+        )}
         {draft.personal && <Tag tone="info">🎯 Bài riêng</Tag>}
         {linked && draft.minutes ? <Tag>⏱ {draft.minutes}′</Tag> : null}
         {usedOn && <Tag tone="warn">Đã giao {ddmm(usedOn)}</Tag>}
@@ -792,13 +844,13 @@ function ItemCard({
           className="flex-1 min-w-[160px] px-2 py-1.5 text-xs rounded-lg border outline-none"
           style={{ background: "var(--bg-elevated)", borderColor: "var(--border)", color: "var(--text-primary)" }}
         />
-        <input
+        {!pack && <input
           value={draft.link}
           onChange={(e) => onChange({ link: e.target.value })}
           placeholder="Link"
           className="w-full sm:w-44 px-2 py-1.5 text-xs rounded-lg border outline-none shrink-0"
           style={{ background: "var(--bg-elevated)", borderColor: "var(--border)", color: "var(--text-primary)" }}
-        />
+        />}
         <div className="flex gap-1 items-center">
           <select
             value={section}
@@ -837,6 +889,17 @@ function ItemCard({
           </button>
         </div>
       </div>
+      {pack && showModes && (
+        <div className="rounded-lg px-2 py-1.5" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
+          <ModeChecklist
+            value={draft.modes ?? []}
+            onChange={(m) => m.length > 0 && onChange({ modes: m })}
+          />
+          <p className="text-[10px] mt-1" style={{ color: "var(--text-muted)" }}>
+            HV làm theo thứ tự trên. Dạng bộ chưa đủ dữ liệu (ảnh, câu ví dụ) sẽ tự bỏ qua từ thiếu.
+          </p>
+        </div>
+      )}
       {showDesc && (
         <RichTextInput
           value={draft.desc}

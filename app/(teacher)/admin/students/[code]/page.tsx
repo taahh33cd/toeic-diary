@@ -13,6 +13,7 @@ import { useHwFiles } from "@/hooks/firebase/useHwFiles";
 import { useAllStudents } from "@/hooks/firebase/useAllStudents";
 import { useClasses } from "@/hooks/firebase/useClasses";
 import HomeworkEditor from "@/components/admin/homework/HomeworkEditor";
+import VocabPackReport from "@/components/admin/homework/VocabPackReport";
 import { assignHomeworkDecks, useAutoDoneOnMount } from "@/lib/homework/client";
 import { HwExportModal } from "@/components/admin/HwExportModal";
 import { ZoomableImage } from "@/components/admin/ZoomableImage";
@@ -1416,6 +1417,7 @@ function PersonalHWSection({
 
                     {/* Per-section items */}
                     <div className="px-3 py-3 space-y-3">
+                      <VocabPackReport hw={hw} members={[{ id: code, name: code }]} />
                       {HW_SECTIONS.map(({ key, label: secLabel, color }) => {
                         const items = hw[key] ?? [];
                         if (items.length === 0) return null;

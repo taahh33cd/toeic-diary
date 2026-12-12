@@ -18,6 +18,34 @@ import { awardXp } from "@/lib/xp-client";
 import type { Homework } from "@/lib/firebase/types";
 import { EXAM_LABEL, goalDeadline, goalExamType, goalTotal } from "@/lib/exam-goal";
 import { RoadmapTodayBlock } from "@/components/roadmap/TodayBlock";
+import Link from "next/link";
+import { PRACTICE_NAME, isPack, packPath } from "@/lib/vocab/hw-pack";
+
+/** Tiến độ gói Học + Luyện nhớ, khoá `${hwId}:${deckId}` (GET /api/vocab/hw/status). */
+type PackStatus = Record<string, { learnDone: boolean; started: boolean; flipped: number; doneModes: string[]; done: boolean }>;
+
+function usePackStatus(enabled: boolean): PackStatus {
+  const [packs, setPacks] = useState<PackStatus>({});
+  useEffect(() => {
+    if (!enabled) return;
+    let huy = false;
+    fetch("/api/vocab/hw/status", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { packs: {} }))
+      .then((d: { packs?: PackStatus }) => !huy && setPacks(d.packs ?? {}))
+      .catch(() => {});
+    return () => {
+      huy = true;
+    };
+  }, [enabled]);
+  return packs;
+}
+
+function packChip(st: PackStatus[string] | undefined, modes: string[]): string {
+  if (!st || (!st.started && st.flipped === 0)) return "Chưa bắt đầu";
+  if (!st.started) return st.learnDone ? `Học ✓ · ${PRACTICE_NAME} 0/${modes.length}` : `Học ${st.flipped} thẻ`;
+  const n = modes.filter((m) => st.doneModes.includes(m)).length;
+  return `Học ✓ · ${PRACTICE_NAME} ${n}/${modes.length}`;
+}
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -175,8 +203,9 @@ function CongratsPopup({ onClose }: { onClose: () => void }) {
 // ─── Homework card ────────────────────────────────────────────────────────────
 
 function HwCard({
-  hw, isCurrent, studentCode, submitted, submittedUrl, dayLinkUrl, onDone, allSubmissions, hwFilesForHw, hwViewedForHw,
+  hw, isCurrent, studentCode, submitted, submittedUrl, dayLinkUrl, onDone, allSubmissions, hwFilesForHw, hwViewedForHw, packs,
 }: {
+  packs: PackStatus;
   hw: Homework; isCurrent: boolean; studentCode: string;
   submitted: boolean; submittedUrl?: string; dayLinkUrl?: string;
   onDone?: () => void;
@@ -321,6 +350,8 @@ function HwCard({
   }
 
   function toggleItem(sec: typeof SECTIONS[number], i: number) {
+    // Gói Học + Luyện nhớ chỉ được hệ thống tick khi làm xong — không tick tay.
+    if (isPack(hw[sec]?.[i])) return;
     const key = `${sec}-${i}`;
     const fbKey = `${hw.id}_${sec}_${i}`;
     const newVal = !checked[key];
@@ -700,6 +731,8 @@ function HwCard({
                         const isChecked = checked[key] ?? false;
                         const descKey = `${key}-desc`;
                         const showDesc = showDescMap[descKey] ?? !isChecked;
+                        const pack = isPack(item);
+                        const packSt = pack ? packs[`${hw.id}:${item.deckId}`] : undefined;
                         return (
                           <div
                             key={key}
@@ -714,7 +747,7 @@ function HwCard({
                               style={{
                                 display: "flex", alignItems: "center", gap: ".75rem",
                                 padding: ".5rem .75rem",
-                                cursor: "pointer",
+                                cursor: pack ? "default" : "pointer",
                                 opacity: isChecked ? 0.78 : 1,
                               }}
                               onClick={() => toggleItem(sec, i)}
@@ -770,7 +803,20 @@ function HwCard({
                               )}
 
                               {/* Bài trong web: hệ thống tự đánh dấu khi làm xong */}
-                              {(item.catalogId || item.deckId) && (
+                              {pack && !isChecked && (
+                                <span
+                                  title="Làm xong Học + Luyện nhớ là tự được đánh dấu"
+                                  style={{
+                                    flexShrink: 0, fontSize: ".66rem", fontWeight: 600,
+                                    padding: ".15rem .45rem", whiteSpace: "nowrap",
+                                    background: "rgba(59,110,168,.1)", color: "#3B6EA8",
+                                  }}
+                                >
+                                  {packChip(packSt, item.modes ?? [])}
+                                </span>
+                              )}
+
+                              {(item.catalogId || item.deckId) && (pack ? isChecked : true) && (
                                 <span
                                   title="Làm xong bài trên web là tự được đánh dấu"
                                   style={{
@@ -783,8 +829,26 @@ function HwCard({
                                 </span>
                               )}
 
+                              {/* Gói từ vựng: mở trong journal, cùng tab */}
+                              {pack && (
+                                <Link
+                                  href={packPath(item.deckId!, hw.id)}
+                                  onClick={e => e.stopPropagation()}
+                                  style={{
+                                    flexShrink: 0, fontSize: ".72rem", fontWeight: 600,
+                                    padding: ".2rem .65rem",
+                                    background: isChecked ? "transparent" : "var(--orange,#C4622D)",
+                                    color: isChecked ? "#4A7C59" : "#fff",
+                                    border: isChecked ? "1px solid rgba(74,124,89,.4)" : "none",
+                                    textDecoration: "none", whiteSpace: "nowrap",
+                                  }}
+                                >
+                                  {isChecked ? "Xem lại" : packSt?.started || packSt?.flipped ? "Làm tiếp →" : "Làm bài →"}
+                                </Link>
+                              )}
+
                               {/* Link button */}
-                              {item.link && (
+                              {item.link && !pack && (
                                 <a
                                   href={item.link} target="_blank" rel="noopener noreferrer"
                                   onClick={e => e.stopPropagation()}
@@ -906,6 +970,7 @@ export default function MissionsPage() {
   const { hwViewed } = useHwViewed(profile?.studentCode);
   // Đối chiếu bài làm trong web → tự đánh dấu các mục lấy từ kho bài.
   useAutoDoneOnMount(!!profile?.studentCode);
+  const packs = usePackStatus(!!profile?.studentCode && homework.some((h) => SECTIONS.some((s) => (h[s] ?? []).some((it) => isPack(it)))));
   const [showCongrats, setShowCongrats] = useState(false); // G11
 
   const loading = profileLoading || hwLoading || goalLoading || subLoading;
@@ -1080,6 +1145,7 @@ export default function MissionsPage() {
                 allSubmissions={submissions}
                 hwFilesForHw={hwFiles[hw.id] ?? {}}
                 hwViewedForHw={hwViewed[hw.id]}
+                packs={packs}
               />
             </motion.div>
           ))}

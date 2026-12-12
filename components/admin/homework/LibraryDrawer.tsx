@@ -10,6 +10,8 @@ import { HW_CATS, KIND_LABEL, sectionForLib, type HwCatKey, type LibItem } from 
 import type { Homework, HwItem } from "@/lib/firebase/types";
 import type { DeckSummary } from "@/lib/vocab/client";
 import { ddmm, fold, usedDate, type NewDraft } from "./draft";
+import { packDraft } from "./VocabPackPicker";
+import { DEFAULT_PACK_MODES } from "@/lib/vocab/hw-pack";
 
 type Source = "web" | "deck" | "ext";
 
@@ -114,15 +116,9 @@ export default function LibraryDrawer({
     return decks
       .filter((d) => (fq ? fold(d.title).includes(fq) : true))
       .map((d) => {
-        const link = `/flashcards/d/${d.slug}`;
-        const draft: NewDraft = {
-          text: `Flashcard: ${d.title} (${d.cardCount} thẻ)`,
-          link,
-          desc: "",
-          deckId: d.id,
-          minutes: Math.max(5, Math.round(d.cardCount * 0.75)),
-          srcLink: link,
-        };
+        // Bộ thẻ giờ giao thành gói Học + Luyện nhớ (6 hoạt động mặc định).
+        // Muốn chọn hoạt động / thêm VDTV thì dùng nút "＋ Bộ từ vựng".
+        const draft: NewDraft = packDraft(d, DEFAULT_PACK_MODES);
         return {
           key: `d:${d.id}`,
           title: d.title,

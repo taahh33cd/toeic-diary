@@ -8,6 +8,11 @@ export interface HwItem {
   catalogId?: string;
   /** Bộ flashcard của giáo viên — tự đánh dấu xong khi ôn đủ 70% số thẻ. */
   deckId?: string;
+  /**
+   * Có cùng `deckId` → gói "Học + Luyện nhớ" (lib/vocab/hw-pack.ts): các
+   * hoạt động Luyện nhớ (QuizType). Không có = bài flashcard kiểu cũ.
+   */
+  modes?: string[];
   /** Số phút ước tính, để giáo viên thấy tổng khối lượng. */
   minutes?: number;
   /** Bài riêng giao thêm cho HV này (không có trong bản BTVN của lớp). */
