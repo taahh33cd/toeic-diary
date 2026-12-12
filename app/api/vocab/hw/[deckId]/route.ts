@@ -7,6 +7,10 @@ import { requirePackStudent } from "@/lib/vocab/hw-pack-auth";
 import { addToNotebook, findPack, packCards, packWordForms, tickPack } from "@/lib/vocab/hw-pack-server";
 import { mergeState, normState, packDone, type PackState } from "@/lib/vocab/hw-pack";
 import type { HwItem } from "@/lib/firebase/types";
+import { recordXp } from "@/lib/xp";
+
+/** XP khi xong một gói — cộng một lần, ở server, nên không cộng lặp được. */
+const PACK_XP = 30;
 
 export const dynamic = "force-dynamic";
 
@@ -103,26 +107,29 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
     if (!state.learnDone) state.started = false;
 
     const done = packDone(state, p.modes);
-    const firstDone = done && !row?.doneAt;
     await prisma.vocabHwProgress.upsert({
       where: { userId_hwId_deckId: key },
-      create: {
-        ...key,
-        studentCode: gate.code,
-        state: state as unknown as Prisma.InputJsonValue,
-        doneAt: done ? new Date() : null,
-      },
-      update: {
-        state: state as unknown as Prisma.InputJsonValue,
-        ...(firstDone ? { doneAt: new Date() } : {}),
-      },
+      create: { ...key, studentCode: gate.code, state: state as unknown as Prisma.InputJsonValue },
+      update: { state: state as unknown as Prisma.InputJsonValue },
     });
+    // "Xong lần đầu" phải giành bằng một câu UPDATE có điều kiện: hai request
+    // sát nhau cùng thấy doneAt rỗng thì chỉ một bên được tick + cộng XP.
+    const firstDone =
+      done &&
+      !row?.doneAt &&
+      (await prisma.vocabHwProgress.updateMany({ where: { ...key, doneAt: null }, data: { doneAt: new Date() } }))
+        .count === 1;
 
+    let xp: { gained: number; totalXp: number; levelUp: boolean } | null = null;
     if (firstDone) {
       await tickPack(gate.code, p);
+      const r = await recordXp(gate.userId, "homework_submit", PACK_XP, { kind: "vocab_pack", hwId: p.hw.id, deckId }).catch(
+        (e) => (console.error("[vocab/hw xp]", e), null),
+      );
+      if (r) xp = { gained: PACK_XP, totalXp: r.totalXp, levelUp: r.levelUp };
       after(() => addToNotebook(gate.userId, deckId).catch((e) => console.error("[vocab/hw notebook]", e)));
     }
-    return NextResponse.json({ state, done });
+    return NextResponse.json({ state, done, xp });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("[vocab/hw PUT]", msg);

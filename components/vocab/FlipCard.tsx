@@ -20,6 +20,7 @@ export default function FlipCard({
   overlay,
   height = 300,
   label = "Thẻ từ vựng — bấm để lật",
+  enter = true,
 }: {
   flipped: boolean;
   onFlip: () => void;
@@ -29,9 +30,11 @@ export default function FlipCard({
   overlay?: React.ReactNode;
   height?: number;
   label?: string;
+  /** false = nơi dùng tự lo hiệu ứng thẻ vào (vd. trượt theo hướng vuốt). */
+  enter?: boolean;
 }) {
   return (
-    <div className="fc-wrap" style={{ height }} key={cardKey}>
+    <div className={`fc-wrap${enter ? " fc-enter" : ""}`} style={{ height }} key={cardKey}>
       <style>{CSS}</style>
       <button
         type="button"
@@ -49,7 +52,8 @@ export default function FlipCard({
 }
 
 const CSS = `
-.fc-wrap{position:relative;perspective:1400px;animation:fc-in .28s ease-out}
+.fc-wrap{position:relative;perspective:1400px}
+.fc-enter{animation:fc-in .28s ease-out}
 .fc-card{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;
   transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);font:inherit;color:inherit;text-align:center}
 .fc-card:focus-visible{outline:3px solid var(--accent-primary);outline-offset:4px;border-radius:20px}
@@ -61,7 +65,7 @@ const CSS = `
 .fc-overlay{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
 @keyframes fc-in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){
-  .fc-wrap{animation:none}
+  .fc-enter{animation:none}
   .fc-card{transition:none;transform:none}
   .fc-face{backface-visibility:visible;-webkit-backface-visibility:visible;transition:opacity .15s}
   .fc-back{transform:none;opacity:0}
