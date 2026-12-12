@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { audit, requireHq } from "@/lib/hq/access";
-import { setPassword } from "@/lib/hq/members";
+import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -21,12 +21,17 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Dữ liệu không hợp lệ" }, { status: 400 });
   }
-  try {
-    await setPassword(gate.userId, parsed.data.password);
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
+  // Đổi bằng chính phiên đăng nhập (không dùng quyền quản trị): giữ phiên hiện tại, chỉ phiên khác bị đăng xuất
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) {
+    const msg = error.message;
+    const same = /different|same/i.test(msg);
     const weak = /weak|pwned|short|characters/i.test(msg);
-    return NextResponse.json({ error: weak ? "Mật khẩu quá yếu, chọn mật khẩu khác" : msg }, { status: weak ? 400 : 500 });
+    return NextResponse.json(
+      { error: same ? "Mật khẩu mới phải khác mật khẩu tạm" : weak ? "Mật khẩu quá yếu, chọn mật khẩu khác" : msg },
+      { status: same || weak ? 400 : 500 }
+    );
   }
   await prisma.hqMember.update({ where: { userId: gate.userId }, data: { mustChangePassword: false } });
   await audit(gate.userId, "self.password");
