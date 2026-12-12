@@ -52,8 +52,8 @@ export function Members() {
   const load = useCallback(() => {
     fetch("/api/hq/members")
       .then(async (r) => {
-        const j = await r.json();
-        if (!r.ok) throw new Error(j.error ?? "Không tải được");
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error ?? `Không tải được danh sách (lỗi ${r.status})`);
         setMembers(j.members);
         setError("");
       })
