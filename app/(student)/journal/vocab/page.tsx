@@ -14,7 +14,7 @@ import WordsTab from "@/components/vocab/home/WordsTab";
 import DecksTab from "@/components/vocab/home/DecksTab";
 import LibraryTab from "@/components/vocab/home/LibraryTab";
 import { MissionsPanel } from "@/components/journal/missions/MissionsPanel";
-import { useRoadmapTodayVisible } from "@/components/roadmap/TodayBlock";
+import { prefetchRoadmapToday, useRoadmapTodayVisible } from "@/components/roadmap/TodayBlock";
 import { getGameStats, tagWordLevels, wordIsDue, xepThuTuOn, type GameStats, type WordRow } from "@/lib/vocab/client";
 import { sharedJson } from "@/lib/shared-fetch";
 
@@ -29,6 +29,8 @@ type Tab = "words" | "decks" | "library";
  */
 export default function VocabPage() {
   const { profile, loading: profileLoading } = useProfile();
+  // Lộ trình hôm nay không cần hồ sơ (server biết user): tải song song ngay.
+  useEffect(() => { prefetchRoadmapToday(); }, []);
   // Khoá 0 trở lên dùng đủ sổ; tài khoản miễn phí chỉ thấy Thư viện (bị khoá).
   const [canUse, setCanUse] = useState<boolean | null>(null);
   useEffect(() => {

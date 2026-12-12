@@ -42,6 +42,44 @@ let cache: { at: number; data: Response } | null = null;
 let inflight: Promise<Response | null> | null = null;
 const CACHE_MS = 30_000;
 
+/**
+ * Bản lưu trên máy của lần tải gần nhất trong NGÀY HÔM NAY, theo user. Khối vẽ
+ * ngay bằng bản này rồi thay bằng bản mới — không thì nó hiện muộn ~0.5–1s và
+ * đẩy cả cột BTVN bên dưới xuống. Chỉ dùng để hiển thị; việc ghi vẫn qua API.
+ */
+const LS_KEY = "roadmap-today-v1";
+const dayKey = () => new Date().toDateString();
+
+function lsUid(): string | null {
+  try {
+    return (JSON.parse(localStorage.getItem("profile-cache-v1") ?? "null") as { uid?: string } | null)?.uid ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function readLocal(): Response | null {
+  try {
+    const c = JSON.parse(localStorage.getItem(LS_KEY) ?? "null") as { uid: string | null; day: string; data: Response } | null;
+    return c && c.day === dayKey() && c.uid === lsUid() ? c.data : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocal(data: Response) {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({ uid: lsUid(), day: dayKey(), data }));
+  } catch {
+    /* private mode */
+  }
+}
+
+/** Gọi sớm (lúc trang vừa mở, chưa có hồ sơ) để khối không phải chờ tới lượt. */
+export function prefetchRoadmapToday() {
+  void fetchToday(false);
+}
+
 async function fetchToday(force: boolean): Promise<Response | null> {
   if (!force && cache && Date.now() - cache.at < CACHE_MS) return cache.data;
   if (!force && inflight) return inflight;
@@ -52,6 +90,7 @@ async function fetchToday(force: boolean): Promise<Response | null> {
       if (!res.ok) return null;
       const data = (await res.json()) as Response;
       cache = { at: Date.now(), data };
+      writeLocal(data);
       return data;
     } catch {
       // Mất mạng thì khối này không hiện — không chặn phần BTVN phía dưới.
@@ -93,6 +132,12 @@ export function RoadmapTodayBlock() {
   }, []);
 
   useEffect(() => {
+    // Khối chỉ vẽ ở client (sau khung chờ hồ sơ) nên đọc localStorage ở đây
+    // không lệch hydrate; đặt trong effect cho chắc.
+    if (!cache) {
+      const local = readLocal();
+      if (local) setData(local);
+    }
     void load();
   }, [load]);
 
