@@ -75,12 +75,16 @@ export async function proxy(request: NextRequest) {
     }
   );
 
-  // IMPORTANT: Do not add code between createServerClient and getUser().
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // IMPORTANT: Do not add code between createServerClient and getClaims().
+  // getClaims() kiểm chữ ký JWT ngay tại chỗ (project dùng khoá ES256, JWKS được
+  // cache) thay vì hỏi Supabase Auth mỗi request như getUser() — bớt ~0.3–1s ở
+  // mọi lần chuyển trang. Vẫn tự refresh phiên hết hạn. Trang/API cần chắc chắn
+  // phiên chưa bị thu hồi thì tự gọi getUser() như cũ.
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const claims = claimsData?.claims;
+  const user = claims?.sub ? { id: claims.sub } : null;
 
-  const role = (user?.app_metadata?.role as string | undefined);
+  const role = (claims?.app_metadata as { role?: string } | undefined)?.role;
 
   function redirectTo(dest: string) {
     const url = request.nextUrl.clone();

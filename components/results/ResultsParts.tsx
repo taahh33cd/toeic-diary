@@ -10,7 +10,7 @@
  */
 
 import { createContext, useContext, useMemo, useState } from "react";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/shared/IntentLink";
 import { Sheet } from "@/components/journal/paper/Sheet";
 import { useLocale } from "@/hooks/useLocale";
 import type { ToeicScore } from "@/lib/firebase/types";

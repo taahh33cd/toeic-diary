@@ -14,6 +14,7 @@ import WordsTab from "@/components/vocab/home/WordsTab";
 import DecksTab from "@/components/vocab/home/DecksTab";
 import LibraryTab from "@/components/vocab/home/LibraryTab";
 import { getGameStats, tagWordLevels, wordIsDue, xepThuTuOn, type GameStats, type WordRow } from "@/lib/vocab/client";
+import { sharedJson } from "@/lib/shared-fetch";
 
 type Tab = "words" | "decks" | "library";
 
@@ -28,8 +29,7 @@ export default function VocabPage() {
   // Khoá 0 trở lên dùng đủ sổ; tài khoản miễn phí chỉ thấy Thư viện (bị khoá).
   const [canUse, setCanUse] = useState<boolean | null>(null);
   useEffect(() => {
-    fetch("/api/vocab/access")
-      .then((r) => r.json())
+    sharedJson<{ canUse?: boolean }>("/api/vocab/access", { maxAgeMs: 60_000 })
       .then((j) => setCanUse(!!j.canUse))
       .catch(() => setCanUse(true));
   }, []);

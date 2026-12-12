@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { sharedJson } from "@/lib/shared-fetch";
 import type { MonthProgress, PartGoalDTO } from "@/lib/part-goals/core";
 
 export interface PartGoalMonth {
@@ -18,13 +19,16 @@ export function usePartGoals(code?: string | null, enabled = true) {
   const [loading, setLoading] = useState(enabled);
   const [error, setError] = useState(false);
 
-  const reload = useCallback(async () => {
+  // Dashboard và khối mục tiêu tháng cùng mở → gộp chung một request.
+  // reload() gọi tay (sau khi sửa mục tiêu) thì luôn hỏi lại server.
+  const load = useCallback(async (force: boolean) => {
     if (!enabled) return;
     setLoading(true);
     try {
-      const res = await fetch(`/api/part-goals${code ? `?code=${encodeURIComponent(code)}` : ""}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(String(res.status));
-      const data = (await res.json()) as { months: PartGoalMonth[]; celebrate: string | null };
+      const data = await sharedJson<{ months: PartGoalMonth[]; celebrate: string | null }>(
+        `/api/part-goals${code ? `?code=${encodeURIComponent(code)}` : ""}`,
+        { maxAgeMs: 3000, force },
+      );
       setMonths(data.months ?? []);
       if (data.celebrate) setCelebrate(data.celebrate);
       setError(false);
@@ -35,7 +39,9 @@ export function usePartGoals(code?: string | null, enabled = true) {
     }
   }, [code, enabled]);
 
-  useEffect(() => { reload(); }, [reload]);
+  const reload = useCallback(() => load(true), [load]);
+
+  useEffect(() => { void load(false); }, [load]);
 
   return { months, celebrate, dismissCelebrate: () => setCelebrate(null), loading, error, reload };
 }

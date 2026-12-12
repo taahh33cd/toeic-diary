@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { listDecks, lookupWord, quickAddWord, type DeckSummary, type LookupResponse } from "@/lib/vocab/client";
 import { playWord } from "@/lib/vocab/audio";
 import { getWordLookupSuppressed, subscribeWordLookupSuppressed } from "./word-lookup-suppress";
+import { sharedJson } from "@/lib/shared-fetch";
 
 /**
  * Bôi đen (máy tính) hoặc chạm đúp (điện thoại) vào một từ tiếng Anh ở BẤT KỲ
@@ -178,8 +179,7 @@ export function WordLookupProvider({ children }: { children: React.ReactNode }) 
 
   useEffect(() => {
     if (!enabled || access) return;
-    fetch("/api/vocab/access")
-      .then((r) => r.json() as Promise<AccessResult>)
+    sharedJson<AccessResult>("/api/vocab/access", { maxAgeMs: 60_000 })
       .then(setAccess)
       .catch(() => setAccess({ canUse: true, reason: "ok" })); // mạng lỗi thì cho qua
   }, [enabled, access]);

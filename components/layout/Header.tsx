@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/shared/IntentLink";
 import { useRouter, usePathname } from "next/navigation";
 import { BookOpen, Moon, Sun, LogOut, BarChart2, NotebookPen, GraduationCap, Menu, X, Home, Puzzle, ClipboardList } from "lucide-react";
 import { useUIStore } from "@/stores/uiStore";
