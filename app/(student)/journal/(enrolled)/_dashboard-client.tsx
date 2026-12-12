@@ -631,7 +631,7 @@ function FeedbackTile({
             "Upload your work in Tasks — your teacher's notes will show up here."
           )}
           actionLabel={t("Tới mục Nhiệm vụ", "Go to Tasks")}
-          actionHref="/journal/missions"
+          actionHref="/journal/vocab"
         />
       ) : (
         <>
@@ -651,7 +651,7 @@ function FeedbackTile({
             )}
           </p>
           {latest.hwLabel && (
-            <Link href="/journal/missions" className="mt-1 inline-block text-xs font-medium hover:opacity-70 transition-opacity" style={{ color: "var(--orange)" }}>
+            <Link href="/journal/vocab" className="mt-1 inline-block text-xs font-medium hover:opacity-70 transition-opacity" style={{ color: "var(--orange)" }}>
               {t("Xem ở Nhiệm vụ →", "Open Missions →")}
             </Link>
           )}
@@ -1300,7 +1300,7 @@ export default function DashboardClient({ xpStats, swWork, onlineLatest = null }
   if (overdueCount > 0) {
     todayItems.push({
       key: "overdue",
-      href: "/journal/missions",
+      href: "/journal/vocab",
       label: `${overdueCount} bài quá hạn chưa nộp`,
       meta: "Nộp bù càng sớm càng đỡ dồn",
       tone: "urgent",
@@ -1310,7 +1310,7 @@ export default function DashboardClient({ xpStats, swWork, onlineLatest = null }
   if (todayTasks.length > 0) {
     todayItems.push({
       key: "homework",
-      href: "/journal/missions",
+      href: "/journal/vocab",
       label: `Bài tập về nhà — ${todayDoneCount}/${todayTasks.length} việc`,
       meta: todaySubmitted
         ? "Đã xong cả buổi — bấm để xem lại"

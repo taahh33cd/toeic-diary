@@ -196,7 +196,7 @@ export default function VocabHomework({
             {err}
           </p>
           <Link
-            href="/journal/missions"
+            href="/journal/vocab"
             className="inline-block text-sm font-semibold"
             style={{ color: "var(--accent-primary)" }}
           >

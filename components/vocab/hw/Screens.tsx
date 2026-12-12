@@ -332,7 +332,7 @@ export function Complete({
             <Timer size={17} style={{ color: "#8B5CF6" }} /> Ghép cặp tính giờ
           </BigButton>
         )}
-        <Link href="/journal/missions" className="inline-block text-sm font-semibold py-2" style={{ color: "var(--accent-primary)" }}>
+        <Link href="/journal/vocab" className="inline-block text-sm font-semibold py-2" style={{ color: "var(--accent-primary)" }}>
           ← Về Nhiệm vụ
         </Link>
       </div>

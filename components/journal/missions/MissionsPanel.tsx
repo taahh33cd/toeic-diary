@@ -2,8 +2,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useProfile } from "@/hooks/useProfile";
-import { PageHeading } from "@/components/journal/paper/PageHeading";
 import { useHomework } from "@/hooks/firebase/useHomework";
 import { useAutoDoneOnMount } from "@/lib/homework/client";
 import { useGoal } from "@/hooks/firebase/useGoal";
@@ -959,38 +957,51 @@ function HwCard({
   );
 }
 
-// ─── Main page ────────────────────────────────────────────────────────────────
+// ─── Panel ───────────────────────────────────────────────────────────────────
 
-export default function MissionsPage() {
-  const { profile, loading: profileLoading } = useProfile();
-  const { homework, loading: hwLoading } = useHomework(profile?.studentCode);
-  const { goal, loading: goalLoading } = useGoal(profile?.studentCode);
-  const { submissions, loading: subLoading } = useSubmissions(profile?.studentCode);
-  const { dayLinks } = useDayLinks(profile?.studentCode);
-  const { hwFiles } = useHwFiles(profile?.studentCode);
-  const { hwViewed } = useHwViewed(profile?.studentCode);
+/**
+ * Nhiệm vụ: lộ trình AI hôm nay + BTVN thầy giao (kèm nộp bằng chứng).
+ *
+ * Trước nằm ở trang riêng /journal/vocab; nay là cột trái của trang Sổ từ
+ * vựng (/journal/vocab chỉ còn chuyển hướng). Không có mã học viên thì chỉ
+ * còn khối lộ trình — trang cha tự ẩn cả cột khi khối đó cũng không có gì.
+ *
+ * Trên điện thoại cột này nằm trên Sổ từ và thu gọn được (nhớ trên máy);
+ * desktop luôn mở vì đã có cột riêng.
+ */
+const COLLAPSE_KEY = "journal-missions-collapsed";
+
+export function MissionsPanel({ studentCode }: { studentCode: string | null }) {
+  const code = studentCode ?? undefined;
+  const { homework, loading: hwLoading } = useHomework(code);
+  const { goal, loading: goalLoading } = useGoal(code);
+  const { submissions, loading: subLoading } = useSubmissions(code);
+  const { dayLinks } = useDayLinks(code);
+  const { hwFiles } = useHwFiles(code);
+  const { hwViewed } = useHwViewed(code);
   // Đối chiếu bài làm trong web → tự đánh dấu các mục lấy từ kho bài.
-  useAutoDoneOnMount(!!profile?.studentCode);
-  const packs = usePackStatus(!!profile?.studentCode && homework.some((h) => SECTIONS.some((s) => (h[s] ?? []).some((it) => isPack(it)))));
+  useAutoDoneOnMount(!!studentCode);
+  const packs = usePackStatus(!!studentCode && homework.some((h) => SECTIONS.some((s) => (h[s] ?? []).some((it) => isPack(it)))));
   const [showCongrats, setShowCongrats] = useState(false); // G11
-
-  const loading = profileLoading || hwLoading || goalLoading || subLoading;
-
-  if (loading) {
-    return (
-      <div>
-        {/* Lộ trình đọc từ Postgres qua API riêng, không dính gì tới RTDB. Để nó
-            sau cổng chờ này thì hôm nào Firebase chậm hoặc mất kết nối là học
-            viên không thấy việc của hôm nay — trong khi dữ liệu vẫn sẵn sàng. */}
-        <RoadmapTodayBlock />
-        <div className="space-y-3 animate-pulse">
-          {[...Array(3)].map((_, i) => (
-            <div key={i} style={{ height: 72, background: "var(--border)" }} />
-          ))}
-        </div>
-      </div>
-    );
+  // Đọc lúc khởi tạo là an toàn: trang cha chỉ vẽ cột này sau khung chờ tải
+  // hồ sơ, nên lần render đầu (cả trên server) chưa có nó.
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return typeof window !== "undefined" && localStorage.getItem(COLLAPSE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  function toggle() {
+    setCollapsed((c) => {
+      try {
+        localStorage.setItem(COLLAPSE_KEY, c ? "0" : "1");
+      } catch {}
+      return !c;
+    });
   }
+
+  const loading = !!studentCode && (hwLoading || goalLoading || subLoading);
 
   const td = today();
   const currentHw = homework.find(
@@ -1006,152 +1017,184 @@ export default function MissionsPage() {
     return deadline < td && !calcHwIsDone(hw, submissions, dlMap);
   }).length;
   const hwRemaining = Math.max(0, hwTotal - hwDone - hwOverdue);
+  const hwOpen = hwTotal - hwDone;
 
   return (
-    <div>
-      <PageHeading
-        title="Nhiệm vụ & Bài tập"
-        note="Bài tập thầy giao theo từng buổi, kèm chỗ nộp bằng chứng"
-      />
-
-      {/* Việc của lộ trình AI, đặt TRÊN khối BTVN: bài thầy giao có hạn nộp nên
-          học viên vốn đã đi tìm, còn lộ trình là việc hằng ngày — để dưới là bị
-          cuộn qua. Khối tự ẩn với ai chưa có lộ trình. */}
-      <RoadmapTodayBlock />
-
-      {/* Dải trạng thái: mục tiêu + số bài, một dòng thay cho ba khối chồng nhau */}
-      {(goalTotal(goal) !== null || hwTotal > 0) && (
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: ".5rem",
-            flexWrap: "wrap",
-            padding: ".55rem .85rem",
-            background: "var(--bg-elevated,#FBF7F2)",
-            border: "1px solid var(--border,#DDD0BC)",
-            marginBottom: ".6rem",
-            fontSize: ".75rem",
-          }}
+    <section aria-labelledby="missions-heading" className="min-w-0">
+      {/* Tiêu đề cột + nút thu gọn (chỉ điện thoại) */}
+      <div className="flex items-center gap-2 mb-3">
+        <h2 id="missions-heading" className="text-[17px] font-bold" style={{ color: "var(--text-primary)" }}>
+          Nhiệm vụ
+        </h2>
+        {studentCode && !loading && hwOpen > 0 && (
+          <span
+            className="text-xs font-bold px-2 py-0.5 rounded-full"
+            style={{ background: "var(--accent-primary)", color: "#fff" }}
+          >
+            {hwOpen} chưa xong
+          </span>
+        )}
+        <div className="flex-1" />
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={!collapsed}
+          aria-controls="missions-body"
+          className="lg:hidden text-sm font-semibold px-3 rounded-lg"
+          style={{ minHeight: 40, color: "var(--accent-primary)", border: "1px solid var(--border)" }}
         >
-          {goalTotal(goal) !== null && (
-            <>
-              <span style={{ color: "#9A8672" }}>Mục tiêu {EXAM_LABEL[goalExamType(goal)]}</span>
-              <span style={{ fontWeight: 700, color: "#C4622D" }}>{goalTotal(goal)}</span>
-              {goalDeadline(goal) && (
-                <span style={{ color: "#9A8672" }}>
-                  trước {new Date(goalDeadline(goal)!).toLocaleDateString("vi-VN")}
-                </span>
-              )}
-              {hwTotal > 0 && <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>}
-            </>
-          )}
-          {hwTotal > 0 && (
-            <>
-              <span style={{ fontWeight: 700, color: "#2C1E0F" }}>{hwTotal}</span>
-              <span style={{ color: "#9A8672" }}>BTVN</span>
-              <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>
-              <span style={{ fontWeight: 700, color: "#4A7C59" }}>{hwDone}</span>
-              <span style={{ color: "#9A8672" }}>hoàn thành</span>
-              {hwOverdue > 0 && (
-                <>
-                  <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>
-                  <span style={{ fontWeight: 700, color: "#B03A2A" }}>{hwOverdue}</span>
-                  <span style={{ color: "#9A8672" }}>quá hạn</span>
-                </>
-              )}
-              {hwRemaining > 0 && (
-                <>
-                  <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>
-                  <span style={{ fontWeight: 700, color: "#9A8672" }}>{hwRemaining}</span>
-                  <span style={{ color: "#9A8672" }}>còn lại</span>
-                </>
-              )}
-            </>
-          )}
-        </div>
-      )}
+          {collapsed ? "Mở ▾" : "Thu gọn ▴"}
+        </button>
+      </div>
 
-      {/* Lưu ý về bằng chứng: gấp lại, học viên đọc một lần là đủ */}
-      <details style={{ marginBottom: "1.25rem" }}>
-        <summary
-          style={{
-            cursor: "pointer",
-            fontSize: ".75rem",
-            color: "#9A8672",
-            padding: ".35rem 0",
-            listStyle: "none",
-          }}
-        >
-          📸 Vì sao phải nộp bằng chứng? <span style={{ textDecoration: "underline" }}>Xem</span>
-        </summary>
-        <p
-          style={{
-            fontSize: ".8rem",
-            color: "var(--text-primary,#2C1E0F)",
-            lineHeight: 1.5,
-            padding: ".7rem .9rem",
-            background: "rgba(196,98,45,.08)",
-            border: "1px solid rgba(196,98,45,.3)",
-            marginTop: ".35rem",
-          }}
-        >
-          Với mỗi phần bài tập, hãy chụp ảnh / quay video hoặc ghi âm lại toàn bộ bài đã
-          làm (vở, giáo trình, ảnh chụp màn hình…) và tải lên mục <strong>Bằng chứng</strong>{" "}
-          để được ghi nhận.
-        </p>
-      </details>
+      <div id="missions-body" className={collapsed ? "hidden lg:block" : undefined}>
+        {/* Việc của lộ trình AI, đặt TRÊN khối BTVN: bài thầy giao có hạn nộp nên
+            học viên vốn đã đi tìm, còn lộ trình là việc hằng ngày — để dưới là bị
+            cuộn qua. Khối tự ẩn với ai chưa có lộ trình. Lộ trình đọc từ Postgres
+            nên không chờ Firebase. */}
+        <RoadmapTodayBlock />
 
-      {/* G11: Congrats popup */}
-      <AnimatePresence>
-        {showCongrats && <CongratsPopup onClose={() => setShowCongrats(false)} />}
-      </AnimatePresence>
+        {!studentCode ? null : loading ? (
+          <div className="space-y-3 animate-pulse">
+            {[...Array(3)].map((_, i) => (
+              <div key={i} style={{ height: 72, background: "var(--border)", borderRadius: 16 }} />
+            ))}
+          </div>
+        ) : (
+          <>
+            {/* Dải trạng thái: mục tiêu + số bài, một dòng thay cho ba khối chồng nhau */}
+            {(goalTotal(goal) !== null || hwTotal > 0) && (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: ".5rem",
+                  flexWrap: "wrap",
+                  padding: ".55rem .85rem",
+                  background: "var(--bg-elevated,#FBF7F2)",
+                  border: "1px solid var(--border,#DDD0BC)",
+                  marginBottom: ".6rem",
+                  fontSize: ".75rem",
+                }}
+              >
+                {goalTotal(goal) !== null && (
+                  <>
+                    <span style={{ color: "#9A8672" }}>Mục tiêu {EXAM_LABEL[goalExamType(goal)]}</span>
+                    <span style={{ fontWeight: 700, color: "#C4622D" }}>{goalTotal(goal)}</span>
+                    {goalDeadline(goal) && (
+                      <span style={{ color: "#9A8672" }}>
+                        trước {new Date(goalDeadline(goal)!).toLocaleDateString("vi-VN")}
+                      </span>
+                    )}
+                    {hwTotal > 0 && <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>}
+                  </>
+                )}
+                {hwTotal > 0 && (
+                  <>
+                    <span style={{ fontWeight: 700, color: "#2C1E0F" }}>{hwTotal}</span>
+                    <span style={{ color: "#9A8672" }}>BTVN</span>
+                    <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>
+                    <span style={{ fontWeight: 700, color: "#4A7C59" }}>{hwDone}</span>
+                    <span style={{ color: "#9A8672" }}>hoàn thành</span>
+                    {hwOverdue > 0 && (
+                      <>
+                        <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>
+                        <span style={{ fontWeight: 700, color: "#B03A2A" }}>{hwOverdue}</span>
+                        <span style={{ color: "#9A8672" }}>quá hạn</span>
+                      </>
+                    )}
+                    {hwRemaining > 0 && (
+                      <>
+                        <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>
+                        <span style={{ fontWeight: 700, color: "#9A8672" }}>{hwRemaining}</span>
+                        <span style={{ color: "#9A8672" }}>còn lại</span>
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
 
-      {/* Homework list */}
-      {!profile?.studentCode ? (
-        <p style={{ fontSize: ".85rem", color: "#9A8672" }}>Chưa có mã học viên.</p>
-      ) : homework.length === 0 ? (
-        <div style={{
-          padding: "3rem 1.5rem", textAlign: "center",
-          border: "1px solid var(--border,#DDD0BC)",
-          background: "var(--bg-elevated,#FBF7F2)",
-        }}>
-          <p style={{ fontWeight: 600, color: "var(--text-primary,#2C1E0F)" }}>Chưa có bài tập</p>
-          <p style={{ fontSize: ".82rem", color: "#9A8672", marginTop: ".4rem" }}>
-            Bài tập sẽ xuất hiện khi giáo viên giao.
-          </p>
-        </div>
-      ) : (
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
-        >
-          {homework.map((hw, i) => (
-            <motion.div
-              key={`${hw.date}-${i}`}
-              variants={{
-                hidden:  { opacity: 0, y: 12 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.4, 0, 0.2, 1] } },
-              }}
-            >
-              <HwCard
-                hw={hw}
-                isCurrent={hw === currentHw}
-                studentCode={profile.studentCode!}
-                submitted={!!submissions[hw.date]?.ticked}
-                submittedUrl={submissions[hw.date]?.url}
-                dayLinkUrl={(dayLinks as Record<string, { link?: string }>)[hw.id]?.link}
-                onDone={() => setShowCongrats(true)}
-                allSubmissions={submissions}
-                hwFilesForHw={hwFiles[hw.id] ?? {}}
-                hwViewedForHw={hwViewed[hw.id]}
-                packs={packs}
-              />
-            </motion.div>
-          ))}
-        </motion.div>
-      )}
-    </div>
+            {/* Lưu ý về bằng chứng: gấp lại, học viên đọc một lần là đủ */}
+            <details style={{ marginBottom: "1.25rem" }}>
+              <summary
+                style={{
+                  cursor: "pointer",
+                  fontSize: ".75rem",
+                  color: "#9A8672",
+                  padding: ".35rem 0",
+                  listStyle: "none",
+                }}
+              >
+                📸 Vì sao phải nộp bằng chứng? <span style={{ textDecoration: "underline" }}>Xem</span>
+              </summary>
+              <p
+                style={{
+                  fontSize: ".8rem",
+                  color: "var(--text-primary,#2C1E0F)",
+                  lineHeight: 1.5,
+                  padding: ".7rem .9rem",
+                  background: "rgba(196,98,45,.08)",
+                  border: "1px solid rgba(196,98,45,.3)",
+                  marginTop: ".35rem",
+                }}
+              >
+                Với mỗi phần bài tập, hãy chụp ảnh / quay video hoặc ghi âm lại toàn bộ bài đã
+                làm (vở, giáo trình, ảnh chụp màn hình…) và tải lên mục <strong>Bằng chứng</strong>{" "}
+                để được ghi nhận.
+              </p>
+            </details>
+
+            {/* G11: Congrats popup */}
+            <AnimatePresence>
+              {showCongrats && <CongratsPopup onClose={() => setShowCongrats(false)} />}
+            </AnimatePresence>
+
+            {homework.length === 0 ? (
+              <div style={{
+                padding: "3rem 1.5rem", textAlign: "center",
+                border: "1px solid var(--border,#DDD0BC)",
+                background: "var(--bg-elevated,#FBF7F2)",
+              }}>
+                <p style={{ fontWeight: 600, color: "var(--text-primary,#2C1E0F)" }}>Chưa có bài tập</p>
+                <p style={{ fontSize: ".82rem", color: "#9A8672", marginTop: ".4rem" }}>
+                  Bài tập sẽ xuất hiện khi giáo viên giao.
+                </p>
+              </div>
+            ) : (
+              <motion.div
+                initial="hidden"
+                animate="visible"
+                variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
+              >
+                {homework.map((hw, i) => (
+                  <motion.div
+                    key={`${hw.date}-${i}`}
+                    variants={{
+                      hidden:  { opacity: 0, y: 12 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.4, 0, 0.2, 1] } },
+                    }}
+                  >
+                    <HwCard
+                      hw={hw}
+                      isCurrent={hw === currentHw}
+                      studentCode={studentCode}
+                      submitted={!!submissions[hw.date]?.ticked}
+                      submittedUrl={submissions[hw.date]?.url}
+                      dayLinkUrl={dlMap[hw.id]?.link}
+                      onDone={() => setShowCongrats(true)}
+                      allSubmissions={submissions}
+                      hwFilesForHw={hwFiles[hw.id] ?? {}}
+                      hwViewedForHw={hwViewed[hw.id]}
+                      packs={packs}
+                    />
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+          </>
+        )}
+      </div>
+    </section>
   );
 }

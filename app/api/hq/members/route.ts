@@ -101,7 +101,13 @@ export async function POST(req: NextRequest) {
   const { email, name, perms } = parsed.data;
   const password = tempPassword();
 
-  const { data, error } = await createAdminClient().auth.admin.createUser({
+  let admin: ReturnType<typeof createAdminClient>;
+  try {
+    admin = createAdminClient();
+  } catch (e) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 });
+  }
+  const { data, error } = await admin.auth.admin.createUser({
     email,
     password,
     email_confirm: true,
@@ -123,7 +129,7 @@ export async function POST(req: NextRequest) {
     ]);
   } catch (e) {
     // Không để lại tài khoản Auth mồ côi
-    await createAdminClient().auth.admin.deleteUser(userId).catch(() => undefined);
+    await admin.auth.admin.deleteUser(userId).catch(() => undefined);
     const msg = e instanceof Error ? e.message : String(e);
     console.error("[hq/members POST]", msg);
     return NextResponse.json({ error: `Lỗi máy chủ: ${msg}` }, { status: 500 });

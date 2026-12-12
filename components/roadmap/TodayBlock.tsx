@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 /**
- * Khối "Lộ trình hôm nay" — dùng trong sổ học tập (/journal/missions).
+ * Khối "Lộ trình hôm nay" — dùng trong cột Nhiệm vụ của Sổ từ vựng (/journal/vocab).
  *
  * Tự im lặng biến mất khi học viên chưa có lộ trình hoặc chưa được mở quyền:
  * trang Nhiệm vụ là trang quen thuộc của học viên nội bộ, không được mọc thêm
@@ -61,6 +61,26 @@ async function fetchToday(force: boolean): Promise<Response | null> {
     }
   })();
   return inflight;
+}
+
+/**
+ * Khối có hiện gì không (dùng chung bộ nhớ tạm với khối, không gọi API thêm).
+ * null = đang tải. Trang Sổ từ vựng dùng để ẩn cả cột Nhiệm vụ với học viên
+ * chưa có mã và chưa có lộ trình.
+ */
+export function useRoadmapTodayVisible(enabled = true): boolean | null {
+  const [data, setData] = useState<Response | null | undefined>(cache?.data);
+  useEffect(() => {
+    if (!enabled) return;
+    let huy = false;
+    fetchToday(false).then((d) => !huy && setData(d));
+    return () => {
+      huy = true;
+    };
+  }, [enabled]);
+  if (!enabled) return false;
+  if (data === undefined) return null;
+  return !!data && data.state !== "closed" && data.state !== "no_plan";
 }
 
 export function RoadmapTodayBlock() {

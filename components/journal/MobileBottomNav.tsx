@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useNavBadges } from "@/hooks/firebase/useNavBadges";
-import { CHAPTERS, activeChapter } from "@/lib/journal/chapters";
+import { CHAPTERS, activeChapter, vocabPageBadge } from "@/lib/journal/chapters";
 
 /**
  * Bottom nav mobile = đúng 5 chương của sổ.
@@ -19,13 +19,12 @@ export function MobileBottomNav({ studentCode }: { studentCode?: string | null }
 
   /** Badge của chương = tổng số việc cần làm của các trang bên trong. */
   function badgeOf(chapterId: string): number | null {
-    if (chapterId === "plan") return taskCount > 0 ? taskCount : null;
-    if (chapterId === "notebook") return vocabDueCount > 0 ? vocabDueCount : null;
+    if (chapterId === "notebook") return vocabPageBadge({ taskCount, vocabDueCount });
     return null;
   }
 
   function dotOf(chapterId: string): boolean {
-    if (chapterId === "notebook") return vocabDueCount === 0 && vocabRemind;
+    if (chapterId === "notebook") return vocabPageBadge({ taskCount, vocabDueCount }) === null && vocabRemind;
     if (chapterId === "admin") return feeDue;
     return false;
   }
