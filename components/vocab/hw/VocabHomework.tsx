@@ -62,8 +62,12 @@ export default function VocabHomework({ deckId, hwId }: { deckId: string; hwId: 
   const [saveErr, setSaveErr] = useState(false);
   /** Vừa xong hoạt động này — đang hiện màn tóm tắt. */
   const [justDone, setJustDone] = useState<QuizType | null>(null);
-  /** Đã lật hết nhưng muốn lật lại thẻ trước khi bắt đầu. */
-  const [reviewing, setReviewing] = useState(false);
+  /**
+   * Đang hiện màn "Xong phần Học". Chỉ bật khi HV bấm "Xong phần Học →" (hoặc
+   * mở lại bài đã lật hết) — không tự nhảy lúc vừa lật thẻ cuối, kẻo HV chưa
+   * kịp đọc mặt sau.
+   */
+  const [learnDoneScreen, setLearnDoneScreen] = useState(false);
   /** Từ cho game ghép cặp (đã xáo); null = không chơi. */
   const [bonus, setBonus] = useState<SessionWord[] | null>(null);
 
@@ -88,6 +92,7 @@ export default function VocabHomework({ deckId, hwId }: { deckId: string; hwId: 
         setData(d);
         setState(s);
         setDone(d.done);
+        setLearnDoneScreen(d.cards.every((c) => s.flipped.includes(c.wordKey)));
       })
       .catch((e: Error) => !huy && setErr(e.message));
     return () => {
@@ -186,7 +191,7 @@ export default function VocabHomework({ deckId, hwId }: { deckId: string; hwId: 
 
   // ─── Bước 1: Học ──────────────────────────────────────────────────────────
   if (!state.started) {
-    if (allFlipped && !reviewing) {
+    if (allFlipped && learnDoneScreen) {
       return (
         <Wrap>
           {header}
@@ -211,7 +216,7 @@ export default function VocabHomework({ deckId, hwId }: { deckId: string; hwId: 
               {modes.length} hoạt động · bắt đầu rồi sẽ không xem lại thẻ được nữa
             </p>
             <button
-              onClick={() => setReviewing(true)}
+              onClick={() => setLearnDoneScreen(false)}
               className="text-sm px-4 py-2 rounded-xl"
               style={{ color: "var(--text-primary)", background: "var(--bg-elevated)", border: "1px solid var(--border)" }}
             >
@@ -229,7 +234,7 @@ export default function VocabHomework({ deckId, hwId }: { deckId: string; hwId: 
           flipped={flippedSet}
           startAt={Math.max(0, cards.findIndex((c) => !flippedSet.has(c.wordKey)))}
           onFlip={(k) => !flippedSet.has(k) && commit((s) => ({ ...s, flipped: [...s.flipped, k] }), cards.every((c) => c.wordKey === k || flippedSet.has(c.wordKey)))}
-          onFinish={() => setReviewing(false)}
+          onFinish={() => setLearnDoneScreen(true)}
         />
       </Wrap>
     );
