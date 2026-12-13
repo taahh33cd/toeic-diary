@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db/prisma";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { audit, requireHq } from "@/lib/hq/access";
 import { HQ_PERMS } from "@/lib/hq/perms";
-import { authInfo, tempPassword } from "@/lib/hq/members";
+import { authInfo, revokeSessions, tempPassword } from "@/lib/hq/members";
 
 export const dynamic = "force-dynamic";
 
@@ -116,10 +116,28 @@ export async function POST(req: NextRequest) {
   });
   if (error || !data.user) {
     const taken = /already|registered|exists/i.test(error?.message ?? "");
-    return NextResponse.json(
-      { error: taken ? "Email này đã có tài khoản trên hệ thống. Dùng email khác." : error?.message ?? "Không tạo được tài khoản" },
-      { status: taken ? 409 : 500 }
-    );
+    if (!taken) return NextResponse.json({ error: error?.message ?? "Không tạo được tài khoản" }, { status: 500 });
+    // Email đã có tài khoản: nếu đó là tài khoản bỏ dở (chưa là học viên, giáo viên
+    // hay admin) thì nhận lại làm sub-admin, không bắt chủ tìm email khác.
+    const cu = await nhanTaiKhanCu(admin, email, name, password);
+    if (!cu.ok) return NextResponse.json({ error: cu.error }, { status: 409 });
+    try {
+      await prisma.$transaction([
+        prisma.profile.upsert({
+          where: { id: cu.userId },
+          create: { id: cu.userId, role: "staff", displayName: name, acceptedAt: new Date() },
+          update: { role: "staff", displayName: name, acceptedAt: new Date() },
+        }),
+        prisma.hqMember.create({ data: { userId: cu.userId, email, name, perms: [...new Set(perms)], createdBy: gate.userId } }),
+      ]);
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      console.error("[hq/members POST reuse]", msg);
+      return NextResponse.json({ error: `Lỗi máy chủ: ${msg}` }, { status: 500 });
+    }
+    await revokeSessions(cu.userId);
+    await audit(gate.userId, "member.create", { targetUser: cu.userId, detail: { email, name, perms, reusedAccount: true } });
+    return NextResponse.json({ ok: true, userId: cu.userId, email, password }, { status: 201 });
   }
   const userId = data.user.id;
   try {
@@ -136,4 +154,41 @@ export async function POST(req: NextRequest) {
   }
   await audit(gate.userId, "member.create", { targetUser: userId, detail: { email, name, perms } });
   return NextResponse.json({ ok: true, userId, email, password }, { status: 201 });
+}
+
+/**
+ * Nhận lại một tài khoản đã có sẵn email này làm sub-admin.
+ *
+ * Chỉ khi tài khoản đó chưa dùng vào việc gì: chưa là thành viên HQ, chưa là
+ * admin/giáo viên, chưa gắn mã học viên. Đặt mật khẩu tạm mới (người dùng
+ * phải đổi khi vào lần đầu) và gắn vai trò staff.
+ */
+async function nhanTaiKhanCu(
+  admin: ReturnType<typeof createAdminClient>,
+  email: string,
+  name: string,
+  password: string
+): Promise<{ ok: true; userId: string } | { ok: false; error: string }> {
+  const rows = await prisma.$queryRaw<{ id: string; auth_role: string | null }[]>`
+    SELECT id::text AS id, raw_app_meta_data->>'role' AS auth_role
+    FROM auth.users WHERE lower(email) = ${email} LIMIT 1`;
+  const u = rows[0];
+  if (!u) return { ok: false, error: "Email này đã có tài khoản trên hệ thống. Dùng email khác." };
+  const [p, m] = await Promise.all([
+    prisma.profile.findUnique({ where: { id: u.id }, select: { role: true, studentCode: true } }),
+    prisma.hqMember.findUnique({ where: { userId: u.id } }),
+  ]);
+  if (m) return { ok: false, error: "Email này đã là thành viên Web admin." };
+  const vaiTro = p?.role ?? u.auth_role ?? null;
+  if (p?.studentCode) return { ok: false, error: "Email này đang là tài khoản học viên — dùng email khác." };
+  if (vaiTro && vaiTro !== "student") return { ok: false, error: `Email này đã là tài khoản ${vaiTro === "teacher" ? "giáo viên" : vaiTro} — dùng email khác.` };
+  const { error } = await admin.auth.admin.updateUserById(u.id, {
+    password,
+    email_confirm: true,
+    ban_duration: "none",
+    app_metadata: { role: "staff" },
+    user_metadata: { full_name: name, display_name: name },
+  });
+  if (error) return { ok: false, error: `Không nhận lại được tài khoản cũ: ${error.message}` };
+  return { ok: true, userId: u.id };
 }
