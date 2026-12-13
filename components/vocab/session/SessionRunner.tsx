@@ -731,14 +731,17 @@ function DeBai({ item, children, vien, han }: { item: Item; children: React.Reac
 
 /** Vạch đếm ngược mỗi câu (chỉ để nhìn; hết giờ do setTimeout trong dạng bài lo). */
 function HanGio({ giay, chay, mau }: { giay: number; chay: boolean; mau: Mau }) {
+  // CSS animation thay vì framer: dừng đúng chỗ khi đã trả lời (paused), không nhảy về
   return (
     <div className="absolute left-0 right-0 bottom-0 h-1.5" style={{ background: "color-mix(in srgb, var(--border) 70%, transparent)" }} aria-hidden="true">
-      <motion.div
-        className="h-full"
-        initial={{ width: "100%" }}
-        animate={chay ? { width: "0%" } : undefined}
-        transition={{ duration: giay, ease: "linear" }}
-        style={{ background: `linear-gradient(90deg, ${mau.c}, ${mau.d})` }}
+      <style>{"@keyframes hg-run{from{transform:scaleX(1)}to{transform:scaleX(0)}}"}</style>
+      <div
+        className="h-full w-full origin-left"
+        style={{
+          background: `linear-gradient(90deg, ${mau.c}, ${mau.d})`,
+          animation: `hg-run ${giay}s linear forwards`,
+          animationPlayState: chay ? "running" : "paused",
+        }}
       />
     </div>
   );

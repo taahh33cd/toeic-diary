@@ -99,7 +99,8 @@ export default function DeckPractice({ deckId, title, cards, onExit }: { deckId:
       setDiem(moi);
       setXong({ mode, ms, missed: missed.current });
       setMode(null);
-      const kq = Object.values(ms.first).slice(0, 60);
+      // XP ngang một phiên Ôn: tính tối đa 10 từ, kẻo bộ lớn chạm trần ngày ngay một hoạt động
+      const kq = Object.values(ms.first).slice(0, 10);
       if (kq.length) finishGame({ kind: "session", results: kq, preset: "normal" }).then(setXp).catch(() => undefined);
     },
     [mode, deckId],
