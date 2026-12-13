@@ -24,7 +24,7 @@ import { WordLookupOff } from "@/components/shared/WordLookupProvider";
 import type { QuizType } from "@/lib/vocab/quiz";
 import type { CardRow, WordFormRow } from "@/lib/vocab/client";
 import { normState, type PackState } from "@/lib/vocab/hw-pack";
-import { ActivityRail, FocusBar, Header, Wrap, modeColor } from "./ui";
+import { ActivityRail, FocusBar, Header, Wrap, modeColor } from "@/components/vocab/kit/ui";
 import LearnStage from "./LearnStage";
 import PracticeRunner, { tron } from "./PracticeRunner";
 import { Complete, LearnDone, ModeSummary } from "./Screens";

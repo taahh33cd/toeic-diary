@@ -52,14 +52,6 @@ export function modeColor(mode: string): { c: string; d: string } {
   return MAU.nhin;
 }
 
-/** Màu phím số 1–4 của ô đáp án. `t` = màu chữ trên nền đó. */
-export const KEY_COLORS = [
-  { c: "#3B82F6", d: "#1D4ED8", t: "#fff" },
-  { c: "#22C55E", d: "#15803D", t: "#fff" },
-  { c: "#FACC15", d: "#CA8A04", t: "#422006" },
-  { c: "#EC4899", d: "#BE185D", t: "#fff" },
-];
-
 export function ModeIcon({ mode, size = 16 }: { mode: string; size?: number }) {
   if (mode.endsWith("-typing")) return <Keyboard size={size} />;
   if (mode.startsWith("listen-")) return <Headphones size={size} />;
@@ -75,6 +67,11 @@ export function Wrap({ children }: { children: React.ReactNode }) {
       {children}
     </div>
   );
+}
+
+/** Chỉ nạp CSS của bộ giao diện (khi không dùng <Wrap>). */
+export function KitStyle() {
+  return <style>{CSS}</style>;
 }
 
 export function SoundToggle() {
@@ -178,33 +175,46 @@ export function Header({
   );
 }
 
-/** Thanh trên cùng ở màn tập trung: ✕, tiến độ gradient, đếm, chuỗi, âm thanh. */
+/**
+ * Thanh trên cùng ở màn tập trung: ✕, tiến độ gradient, đếm, chuỗi, âm thanh.
+ * `exit` = đường dẫn hoặc hàm thoát. `extra` = ô thêm trước chuỗi (vd đồng hồ).
+ */
 export function FocusBar({
   pct,
   color,
   count,
   streak,
-  saveErr,
+  extra,
+  exit = "/journal/vocab",
+  saveErr = false,
   onRetry,
 }: {
   pct: number;
   color: { c: string; d: string };
   count?: string;
-  streak: number;
-  saveErr: boolean;
-  onRetry: () => void;
+  streak?: number;
+  extra?: React.ReactNode;
+  exit?: string | (() => void);
+  saveErr?: boolean;
+  onRetry?: () => void;
 }) {
   return (
     <div className="mb-4">
       <div className="flex items-center gap-2.5">
-        <Link href="/journal/vocab" className="hw-icon-btn" aria-label="Thoát (tiến độ đã lưu)" title="Thoát — tiến độ đã lưu">
-          <X size={20} />
-        </Link>
+        {typeof exit === "string" ? (
+          <Link href={exit} className="hw-icon-btn" aria-label="Thoát (tiến độ đã lưu)" title="Thoát — tiến độ đã lưu">
+            <X size={20} />
+          </Link>
+        ) : (
+          <button type="button" onClick={exit} className="hw-icon-btn" aria-label="Thoát" title="Thoát">
+            <X size={20} />
+          </button>
+        )}
         <div className="relative flex-1 h-4 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
           <motion.div
             className="absolute inset-y-0 left-0 rounded-full"
             initial={false}
-            animate={{ width: `${Math.max(4, pct)}%` }}
+            animate={{ width: `${Math.max(4, Math.min(100, pct))}%` }}
             transition={{ type: "spring", stiffness: 120, damping: 22 }}
             style={{ background: `linear-gradient(90deg, ${color.c}, ${GREEN})` }}
           >
@@ -216,15 +226,36 @@ export function FocusBar({
             {count}
           </span>
         )}
-        <StreakBadge n={streak} />
+        {extra}
+        {streak !== undefined && <StreakBadge n={streak} />}
         <SoundToggle />
       </div>
-      <SaveErr show={saveErr} onRetry={onRetry} />
+      {onRetry && <SaveErr show={saveErr} onRetry={onRetry} />}
     </div>
   );
 }
 
-function StreakBadge({ n }: { n: number }) {
+/** Ô đồng hồ đếm ngược nhỏ, đỏ dần khi gần hết. */
+export function TimerChip({ s, warn = 10 }: { s: number; warn?: number }) {
+  const low = s <= warn;
+  return (
+    <motion.span
+      key={low ? s : "t"}
+      initial={low ? { scale: 1.2 } : false}
+      animate={{ scale: 1 }}
+      className="flex items-center px-3 h-10 rounded-full text-sm font-extrabold tabular-nums"
+      style={{
+        background: low ? `linear-gradient(135deg, ${RED}, ${RED_DARK})` : "var(--bg-elevated)",
+        color: low ? "#fff" : "var(--text-secondary)",
+        border: low ? "none" : "1px solid var(--border)",
+      }}
+    >
+      {s}s
+    </motion.span>
+  );
+}
+
+export function StreakBadge({ n }: { n: number }) {
   const hot = n >= 3;
   return (
     <motion.span

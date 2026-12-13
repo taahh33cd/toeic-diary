@@ -12,25 +12,36 @@ import RainGame from "@/components/vocab/games/RainGame";
 import DailyWordGame from "@/components/vocab/games/DailyWordGame";
 import ProgressSection from "@/components/vocab/home/ProgressSection";
 import { getGameStats, wordIsDue, xepThuTuOn, type GameStats } from "@/lib/vocab/client";
-import { setSoundOn, useSoundOn } from "@/lib/vocab/sfx";
+import { Timer, Trophy } from "lucide-react";
+import { KitStyle, SoundToggle } from "@/components/vocab/kit/ui";
 
 type View = "hub" | "session" | "quick" | "match" | "synonym" | "wordform" | "rain" | "daily";
 
-const SOON = [{ t: "Điền vào email", d: "AI viết · Part 6" }];
+const SOON = [{ t: "Điền vào email", d: "Part 6" }];
 
-function The({ onClick, mau, icon, ten, phu, nhan }: { onClick: () => void; mau: [string, string]; icon: React.ReactNode; ten: string; phu: string; nhan?: string }) {
+/** Thẻ game: nổi 3D, biểu tượng nhuộm màu riêng của game, kỷ lục ở chip nhỏ. */
+function GameCard({ onClick, mau, icon, ten, chip, nhan }: { onClick: () => void; mau: string; icon: React.ReactNode; ten: string; chip?: React.ReactNode; nhan?: string }) {
   return (
-    <button type="button" onClick={onClick} className="relative rounded-2xl p-4 flex flex-col gap-1.5 text-left" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", minHeight: 120 }}>
+    <button
+      type="button"
+      onClick={onClick}
+      className="hw-3d relative p-4 flex flex-col gap-2.5 text-left"
+      style={{ borderRadius: 24, background: "var(--bg-elevated)", border: "1.5px solid var(--border)", minHeight: 128, "--edge": "var(--border)" } as React.CSSProperties}
+    >
       {nhan && (
-        <span className="absolute top-3 right-3 text-[11px] font-extrabold px-2 py-0.5 rounded-full" style={{ background: "#F0A36B", color: "#2B2118" }}>
+        <span className="absolute top-3 right-3 text-[11px] font-extrabold px-2 py-0.5 rounded-full" style={{ background: "linear-gradient(135deg,#FDBA74,#F97316)", color: "#fff" }}>
           {nhan}
         </span>
       )}
-      <span className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: mau[0], color: mau[1] }}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
+      <span className="w-11 h-11 rounded-2xl flex items-center justify-center" style={{ background: `color-mix(in srgb, ${mau} 14%, var(--bg-elevated))`, color: mau }}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
       </span>
-      <span className="font-extrabold">{ten}</span>
-      <span className="text-xs" style={{ color: "var(--text-muted)" }}>{phu}</span>
+      <span className="font-extrabold leading-tight">{ten}</span>
+      {chip && (
+        <span className="mt-auto self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold" style={{ background: "var(--bg-secondary)", color: "var(--text-muted)" }}>
+          {chip}
+        </span>
+      )}
     </button>
   );
 }
@@ -46,7 +57,6 @@ export default function OnTapPage() {
   const { words, loading } = useVocabWords(!!profile?.studentCode);
   const [view, setView] = useState<View>("hub");
   const [stats, setStats] = useState<GameStats | null>(null);
-  const soundOn = useSoundOn();
 
   const taiStats = useCallback(() => {
     getGameStats().then(setStats).catch(() => undefined);
@@ -130,13 +140,7 @@ export default function OnTapPage() {
     );
   }
   const daily = stats?.daily;
-  const dailyPhu = daily?.mine
-    ? daily.mine.solved
-      ? `Bạn đoán đúng sau ${daily.mine.tries} lượt`
-      : "Hôm nay chưa đoán ra — mai thử lại"
-    : daily?.solvedCount
-      ? `${daily.solvedCount} bạn đã đoán đúng hôm nay`
-      : "Cả trung tâm cùng đoán một từ";
+  const dailyChip = daily?.mine ? (daily.mine.solved ? `✓ ${daily.mine.tries} lượt` : "✗ mai thử lại") : daily?.solvedCount ? `${daily.solvedCount} bạn đã đoán ra` : undefined;
 
   const xp = stats?.todayXp ?? 0;
   const goal = stats?.goal ?? 50;
@@ -146,6 +150,7 @@ export default function OnTapPage() {
 
   return (
     <div className="max-w-3xl flex flex-col gap-4" style={{ color: "var(--text-primary)" }}>
+      <KitStyle />
       <div className="flex items-center gap-2">
         <Link href="/journal/vocab" className="text-sm font-semibold mr-1" style={{ color: "var(--text-muted)" }}>
           ← Sổ từ vựng
@@ -154,26 +159,14 @@ export default function OnTapPage() {
       <div className="flex items-center gap-2">
         <h1 className="hand flex-1 leading-none" style={{ fontSize: "clamp(1.75rem, 1.2rem + 1.8vw, 2.35rem)" }}>Ôn tập</h1>
         {stats && stats.streak > 0 && (
-          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-extrabold text-sm" style={{ background: "rgba(217,119,63,.16)", color: "#8E3F14" }}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="#D9773F" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z" /></svg>
-            {stats.streak} ngày
+          <span className="inline-flex items-center gap-1 px-3 h-10 rounded-full font-extrabold text-sm" style={{ background: "linear-gradient(135deg,#FDBA74,#F97316)", color: "#fff" }} title="Chuỗi ngày ôn">
+            🔥 {stats.streak}
           </span>
         )}
-        <button
-          type="button"
-          onClick={() => setSoundOn(!soundOn)}
-          aria-label={soundOn ? "Tắt âm thanh" : "Bật âm thanh"}
-          className="w-11 h-11 rounded-xl flex items-center justify-center"
-          style={{ border: "1px solid var(--border)", background: "var(--bg-elevated)" }}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <path d="M4 10v4h4l5 4V6L8 10H4z" />
-            {soundOn ? <path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12" /> : <path d="M17 9l5 6M22 9l-5 6" />}
-          </svg>
-        </button>
+        <SoundToggle />
       </div>
 
-      <section className="rounded-2xl p-4 sm:p-5 flex flex-col gap-3" style={{ background: "#3A2A1F", color: "#FBF4EA" }} aria-label="Mục tiêu hôm nay">
+      <section className="p-4 sm:p-5 flex flex-col gap-4" style={{ borderRadius: 28, background: "linear-gradient(160deg, #46332A, #2E221A)", color: "#FBF4EA" }} aria-label="Mục tiêu hôm nay">
         <div className="flex items-center gap-4">
           <div className="relative shrink-0" style={{ width: 64, height: 64 }}>
             <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={`${xp} trên ${goal} XP mục tiêu hôm nay`}>
@@ -186,66 +179,73 @@ export default function OnTapPage() {
             </span>
           </div>
           <div className="flex-1">
-            <p className="text-lg font-bold">{conThieu > 0 ? `Còn ${conThieu} XP là xong mục tiêu` : "Đã đạt mục tiêu hôm nay!"}</p>
-            <p className="text-sm" style={{ color: "#E2D2BE" }}>
-              {dueCount > 0 ? `${dueCount} từ đến hạn` : "Không có từ đến hạn — ôn trước cho chắc"}
-              {stats && stats.streak > 0 ? ` · giữ chuỗi ${stats.streak} ngày` : ""}
-            </p>
+            <p className="text-lg font-bold">{conThieu > 0 ? `Còn ${conThieu} XP` : "Đạt mục tiêu! 🎉"}</p>
+            {dueCount > 0 && <p className="text-sm" style={{ color: "#E2D2BE" }}>{dueCount} từ đến hạn</p>}
           </div>
         </div>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <button type="button" onClick={() => setView("session")} disabled={words.length === 0} className="rounded-xl font-extrabold text-base disabled:opacity-50" style={{ minHeight: 52, background: "#F0A36B", color: "#2B2118" }}>
-            Ôn 10 từ · khoảng 6 phút
+        <div className="grid gap-3 grid-cols-[1fr_auto]">
+          <button
+            type="button"
+            onClick={() => setView("session")}
+            disabled={words.length === 0}
+            className="hw-3d hw-big-btn disabled:opacity-50"
+            style={{ background: "linear-gradient(135deg,#F6B886,#F0A36B)", color: "#2B2118", "--edge": "#B9693A" } as React.CSSProperties}
+          >
+            Ôn 10 từ
           </button>
-          <button type="button" onClick={() => setView("quick")} disabled={words.length === 0} className="rounded-xl font-semibold disabled:opacity-50" style={{ minHeight: 52, border: "1px solid #6B5442", color: "#FBF4EA" }}>
-            Ôn nhanh 1 phút
+          <button
+            type="button"
+            onClick={() => setView("quick")}
+            disabled={words.length === 0}
+            className="hw-3d hw-big-btn disabled:opacity-50"
+            style={{ width: "auto", background: "#3F2F25", color: "#FBF4EA", border: "2px solid #6B5442", "--edge": "#1E1610" } as React.CSSProperties}
+            aria-label="Ôn nhanh 1 phút"
+          >
+            <Timer size={18} /> 1 phút
           </button>
         </div>
       </section>
 
-      <div className="flex items-baseline">
-        <p className="flex-1 text-xs font-extrabold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>Thử thách</p>
-        <span className="text-xs" style={{ color: "var(--text-muted)" }}>Kết quả cũng tính vào lịch ôn</span>
-      </div>
-      <div className="grid gap-2.5 grid-cols-2 sm:grid-cols-3">
-        <button type="button" onClick={() => setView("match")} className="rounded-2xl p-4 flex flex-col gap-1.5 text-left" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", minHeight: 120 }}>
-          <span className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(47,93,128,.14)", color: "#2F5D80" }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /><path d="M10 7h4a3 3 0 013 3v4" /></svg>
-          </span>
-          <span className="font-extrabold">Ghép cặp tốc độ</span>
-          <span className="text-xs" style={{ color: "var(--text-muted)" }}>{best ? `Kỷ lục ${(best / 1000).toFixed(1).replace(".", ",")} giây` : "Chưa có kỷ lục"}</span>
-        </button>
-        <button type="button" onClick={() => setView("synonym")} className="rounded-2xl p-4 flex flex-col gap-1.5 text-left" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", minHeight: 120 }}>
-          <span className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(74,124,89,.15)", color: "var(--accent-green)" }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5M8 11h6" /></svg>
-          </span>
-          <span className="font-extrabold">Săn từ đồng nghĩa</span>
-          <span className="text-xs" style={{ color: "var(--text-muted)" }}>Paraphrase · Part 7</span>
-        </button>
-        <The
+      <p className="text-xs font-extrabold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>Thử thách</p>
+      <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 pb-1">
+        <GameCard
+          onClick={() => setView("match")}
+          mau="#3B82F6"
+          icon={<><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /><path d="M10 7h4a3 3 0 013 3v4" /></>}
+          ten="Ghép cặp tốc độ"
+          chip={best ? <><Trophy size={12} /> {(best / 1000).toFixed(1).replace(".", ",")}s</> : undefined}
+        />
+        <GameCard
+          onClick={() => setView("synonym")}
+          mau="#14B8A6"
+          icon={<><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5M8 11h6" /></>}
+          ten="Săn từ đồng nghĩa"
+          chip="Part 7"
+        />
+        <GameCard
           onClick={() => setView("daily")}
           nhan={daily && !daily.mine ? "Mới" : undefined}
-          mau={["rgba(217,162,63,.18)", "#8A5A12"]}
+          mau="#F59E0B"
           icon={<><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M3 9h18M8 2v4M16 2v4M9 15h6" /></>}
           ten="Từ của ngày"
-          phu={dailyPhu}
+          chip={dailyChip}
         />
-        <The
+        <GameCard
           onClick={() => setView("wordform")}
-          mau={["rgba(110,80,160,.14)", "#5B3F8C"]}
+          mau="#8B5CF6"
           icon={<><path d="M4 7h10M4 12h7M4 17h10" /><path d="M17 9l3 3-3 3" /></>}
           ten="Chọn dạng từ"
-          phu={stats?.bestWordform ? `60 giây · kỷ lục ${stats.bestWordform} câu` : "60 giây · Part 5"}
+          chip={stats?.bestWordform ? <><Trophy size={12} /> {stats.bestWordform}</> : "Part 5"}
         />
-        <The
+        <GameCard
           onClick={() => setView("rain")}
-          mau={["rgba(47,93,128,.14)", "#2F5D80"]}
+          mau="#F97316"
           icon={<><path d="M7 3v5M12 6v7M17 3v5M7 14v3M17 12v4" /><path d="M4 21h16" /></>}
           ten="Mưa từ"
-          phu={stats?.bestRain ? `Kỷ lục ${stats.bestRain} từ` : "Gõ trước khi chạm đáy"}
+          chip={stats?.bestRain ? <><Trophy size={12} /> {stats.bestRain}</> : undefined}
         />
         {SOON.map((g) => (
-          <div key={g.t} className="rounded-2xl p-4 flex flex-col gap-1.5" style={{ background: "var(--bg-secondary)", border: "1px dashed var(--border)", minHeight: 104 }}>
+          <div key={g.t} className="p-4 flex flex-col gap-1.5" style={{ borderRadius: 24, background: "var(--bg-secondary)", border: "1.5px dashed var(--border)", minHeight: 128 }}>
             <span className="self-start text-[11px] font-extrabold px-2 py-0.5 rounded-full" style={{ background: "var(--bg-elevated)", color: "var(--text-muted)" }}>Sắp có</span>
             <span className="font-bold text-sm">{g.t}</span>
             <span className="text-xs" style={{ color: "var(--text-muted)" }}>{g.d}</span>
@@ -253,7 +253,7 @@ export default function OnTapPage() {
         ))}
       </div>
 
-      <Link href="/journal/vocab/xep-hang" className="rounded-2xl p-4 flex flex-col gap-2.5" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", color: "var(--text-primary)" }}>
+      <Link href="/journal/vocab/xep-hang" className="p-4 flex flex-col gap-2.5" style={{ borderRadius: 24, background: "var(--bg-elevated)", border: "1px solid var(--border)", color: "var(--text-primary)" }}>
         <div className="flex items-center">
           <span className="flex-1 font-extrabold">Xếp hạng tuần · toàn trung tâm</span>
           <span className="text-sm font-bold" style={{ color: "var(--accent-primary)" }}>Xem ›</span>

@@ -7,15 +7,15 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
-import { ArrowRight, Check, RotateCcw, Volume2, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { playWord } from "@/lib/vocab/audio";
 import { sfx } from "@/lib/vocab/sfx";
 import { O_TRONG } from "@/lib/vocab/cloze";
 import { cauChoThe, chamGo, laDangGo, laDienTu, type CauHoi, type QuizType } from "@/lib/vocab/quiz";
 import type { CardRow, WordFormRow } from "@/lib/vocab/client";
 import type { ModeState } from "@/lib/vocab/hw-pack";
-import { BigButton, GREEN, GREEN_DARK, KEY_COLORS, ModeIcon, RED, RED_DARK, SHADOW, modeColor } from "./ui";
+import { GREEN, ModeIcon, RED, SHADOW, modeColor } from "@/components/vocab/kit/ui";
+import { FeedbackSheet, ListenButton, OptionTile, TypeSlots } from "@/components/vocab/kit/answer";
 
 export function tron<T>(a: T[]): T[] {
   const b = [...a];
@@ -32,8 +32,6 @@ function yeuCau(mode: QuizType): string {
   if (mode.endsWith("-image")) return "Chọn hình";
   return "Chọn từ";
 }
-
-const LA_CHU = /[\p{L}\p{N}]/u;
 
 export default function PracticeRunner({
   mode,
@@ -282,11 +280,20 @@ export default function PracticeRunner({
           </motion.div>
 
           {dangGo ? (
-            <Typing key={cau.id} cau={cau} chon={chon} color={col} onSubmit={(v) => traLoi(chamGo(v, cau.dapAn), "typed", v)} />
+            <TypeSlots key={cau.id} answer={cau.dapAn} chon={chon} color={col} onSubmit={(v) => traLoi(chamGo(v, cau.dapAn), "typed", v)} />
           ) : (
             <div className={`grid gap-3 ${anh ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
               {cau.phuongAn!.map((p, i) => (
-                <OptionTile key={p.id} n={i} p={p} chon={chon} onPick={() => traLoi(p.dung, p.id)} />
+                <OptionTile
+                  key={p.id}
+                  n={i}
+                  label={p.label}
+                  imageUrl={p.imageUrl}
+                  state={!chon ? "idle" : p.dung ? "right" : chon.id === p.id ? "wrong" : "dim"}
+                  picked={chon?.id === p.id}
+                  color={col}
+                  onPick={() => traLoi(p.dung, p.id)}
+                />
               ))}
             </div>
           )}
@@ -295,8 +302,9 @@ export default function PracticeRunner({
 
       <AnimatePresence>
         {chon && (
-          <Feedback
+          <FeedbackSheet
             key={`fb-${luot}`}
+            autoMs={950}
             ok={chon.ok}
             word={dangGo ? cau.dapAn : cau.word}
             given={dangGo && !chon.ok ? chon.given : undefined}
@@ -308,363 +316,5 @@ export default function PracticeRunner({
         )}
       </AnimatePresence>
     </div>
-  );
-}
-
-// ─── Nút nghe ─────────────────────────────────────────────────────────────────
-
-function ListenButton({ onPlay, color }: { onPlay: () => void; color: { c: string; d: string } }) {
-  const [ripple, setRipple] = useState(1);
-  return (
-    <div className="flex justify-center py-4">
-      <motion.button
-        type="button"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.92 }}
-        onClick={() => {
-          setRipple((r) => r + 1);
-          onPlay();
-        }}
-        aria-label="Nghe lại"
-        className="relative w-28 h-28 rounded-full flex items-center justify-center"
-        style={{
-          background: `linear-gradient(135deg, ${color.c}, ${color.d})`,
-          color: "#fff",
-          boxShadow: `0 6px 0 ${color.d}, 0 18px 34px -14px ${color.c}`,
-        }}
-      >
-        {[0, 1].map((i) => (
-          <motion.span
-            key={`${ripple}-${i}`}
-            className="absolute inset-0 rounded-full pointer-events-none"
-            style={{ border: `3px solid ${color.c}` }}
-            initial={{ scale: 1, opacity: 0.6 }}
-            animate={{ scale: 1.7, opacity: 0 }}
-            transition={{ duration: 1.1, delay: i * 0.3, ease: "easeOut" }}
-          />
-        ))}
-        <Volume2 size={46} />
-      </motion.button>
-    </div>
-  );
-}
-
-// ─── Ô đáp án ─────────────────────────────────────────────────────────────────
-
-function OptionTile({
-  n,
-  p,
-  chon,
-  onPick,
-}: {
-  n: number;
-  p: NonNullable<CauHoi["phuongAn"]>[number];
-  chon: { id: string; ok: boolean } | null;
-  onPick: () => void;
-}) {
-  const hienDung = !!chon && p.dung;
-  const hienSai = !!chon && chon.id === p.id && !p.dung;
-  const mo = !!chon && !hienDung && !hienSai;
-  const key = KEY_COLORS[n % KEY_COLORS.length];
-  const ctl = useAnimationControls();
-  useEffect(() => {
-    if (hienSai) void ctl.start({ x: [0, -10, 9, -7, 5, -2, 0], transition: { duration: 0.45 } });
-    else if (hienDung && chon?.id === p.id) void ctl.start({ scale: [1, 1.05, 1], transition: { duration: 0.35 } });
-    else if (hienDung) void ctl.start({ scale: [1, 1.03, 1], transition: { duration: 0.4, delay: 0.25 } });
-  }, [hienSai, hienDung, chon?.id, p.id, ctl]);
-
-  const vien = hienDung ? GREEN : hienSai ? RED : "var(--border)";
-  const canh = hienDung ? GREEN_DARK : hienSai ? RED_DARK : "var(--border)";
-  return (
-    <motion.div animate={ctl}>
-      <button
-        type="button"
-        onClick={onPick}
-        disabled={!!chon}
-        className="hw-3d hw-opt w-full flex items-center gap-3 px-3.5 py-3.5 text-[15px] font-semibold text-left"
-        style={
-          {
-            borderRadius: 20,
-            background: hienDung
-              ? "color-mix(in srgb, #22A06B 16%, var(--bg-elevated))"
-              : hienSai
-                ? "color-mix(in srgb, #E5484D 14%, var(--bg-elevated))"
-                : "var(--bg-elevated)",
-            border: `2px solid ${vien}`,
-            "--edge": canh,
-            "--key": key.c,
-            color: "var(--text-primary)",
-            opacity: mo ? 0.4 : 1,
-            minHeight: 62,
-          } as React.CSSProperties
-        }
-      >
-        <span
-          className="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold"
-          style={{
-            background: hienDung ? GREEN : hienSai ? RED : `linear-gradient(135deg, ${key.c}, ${key.d})`,
-            color: hienDung || hienSai ? "#fff" : key.t,
-          }}
-        >
-          {hienDung ? <Check size={17} strokeWidth={3} /> : hienSai ? <X size={17} strokeWidth={3} /> : n + 1}
-        </span>
-        {p.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.imageUrl} alt="" className="flex-1 min-w-0 w-full" style={{ height: 110, objectFit: "cover", borderRadius: 14 }} />
-        ) : (
-          <span className="flex-1 min-w-0">{p.label}</span>
-        )}
-      </button>
-    </motion.div>
-  );
-}
-
-// ─── Gõ từ: mỗi chữ một ô ─────────────────────────────────────────────────────
-
-
-function Typing({
-  cau,
-  chon,
-  color,
-  onSubmit,
-}: {
-  cau: CauHoi;
-  chon: { ok: boolean; given?: string } | null;
-  color: { c: string; d: string };
-  onSubmit: (value: string) => void;
-}) {
-  const mau = useMemo(() => [...cau.dapAn.trim()], [cau.dapAn]);
-  const soChu = mau.filter((ch) => LA_CHU.test(ch)).length;
-  const [chu, setChu] = useState("");
-  const [focus, setFocus] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
-  const ctl = useAnimationControls();
-
-  useEffect(() => {
-    input.current?.focus({ preventScroll: true });
-  }, []);
-  useEffect(() => {
-    if (chon && !chon.ok) void ctl.start({ x: [0, -10, 9, -7, 5, -2, 0], transition: { duration: 0.45 } });
-  }, [chon, ctl]);
-
-  /** Ghép chữ HV gõ vào khuôn đáp án (dấu cách, gạch nối… tự điền). */
-  function dien(letters: string): string {
-    let i = 0;
-    return mau.map((ch) => (LA_CHU.test(ch) ? (letters[i++] ?? "") : ch)).join("");
-  }
-  function nop() {
-    if (!chu || chon) return;
-    onSubmit(dien(chu));
-  }
-
-  // Nhóm theo từ để xuống dòng đúng chỗ dấu cách.
-  const nhom: { ch: string; li: number | null }[][] = [[]];
-  let li = 0;
-  for (const ch of mau) {
-    if (ch === " ") {
-      nhom.push([]);
-      continue;
-    }
-    nhom[nhom.length - 1].push({ ch, li: LA_CHU.test(ch) ? li++ : null });
-  }
-  const dai = Math.max(...nhom.map((g) => g.length));
-  const size = dai > 13 ? 24 : dai > 10 ? 28 : dai > 8 ? 32 : 40;
-  const sai = !!chon && !chon.ok;
-  const dapChu = mau.filter((ch) => LA_CHU.test(ch));
-
-  return (
-    <div className="space-y-4">
-      <motion.div animate={ctl} className="relative" onClick={() => input.current?.focus()}>
-        <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 py-1">
-          {nhom.map((g, gi) => (
-            <div key={gi} className="flex gap-1.5">
-              {g.map(({ ch, li }, i) => {
-                if (li === null) {
-                  return (
-                    <span key={i} className="flex items-end justify-center font-bold" style={{ width: size * 0.45, height: size + 10, color: "var(--text-muted)" }}>
-                      {ch}
-                    </span>
-                  );
-                }
-                const val = chu[li] ?? "";
-                const cur = focus && !chon && li === Math.min(chu.length, soChu - 1);
-                const lech = sai && val.toLowerCase() !== dapChu[li].toLowerCase();
-                const vien = chon?.ok ? GREEN : lech ? RED : sai ? GREEN : cur ? color.c : val ? color.c : "var(--border)";
-                return (
-                  <motion.span
-                    key={i}
-                    initial={false}
-                    animate={{ y: val && !chon ? [0, -4, 0] : 0, scale: cur ? 1.06 : 1 }}
-                    transition={{ duration: 0.18 }}
-                    className="flex items-center justify-center font-extrabold uppercase"
-                    style={{
-                      width: size,
-                      height: size + 10,
-                      fontSize: size * 0.5,
-                      borderRadius: Math.round(size * 0.32),
-                      background: chon?.ok
-                        ? "color-mix(in srgb, #22A06B 16%, var(--bg-elevated))"
-                        : lech
-                          ? "color-mix(in srgb, #E5484D 14%, var(--bg-elevated))"
-                          : val
-                            ? `color-mix(in srgb, ${color.c} 10%, var(--bg-elevated))`
-                            : "var(--bg-elevated)",
-                      border: `2px solid ${vien}`,
-                      boxShadow: `0 3px 0 ${chon?.ok ? GREEN_DARK : lech ? RED_DARK : val || cur ? color.d : "var(--border)"}`,
-                      color: lech ? RED_DARK : "var(--text-primary)",
-                    }}
-                  >
-                    {val}
-                  </motion.span>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-        <input
-          ref={input}
-          value={chu}
-          onChange={(e) => {
-            if (!chon) setChu([...e.target.value].filter((ch) => LA_CHU.test(ch)).slice(0, soChu).join(""));
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !chon) {
-              e.preventDefault();
-              e.stopPropagation();
-              nop();
-            }
-          }}
-          onFocus={() => setFocus(true)}
-          onBlur={() => setFocus(false)}
-          readOnly={!!chon}
-          aria-label="Gõ từ tiếng Anh"
-          autoComplete="off"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          className="absolute inset-0 w-full h-full opacity-0 cursor-text"
-          style={{ fontSize: 16 }}
-        />
-      </motion.div>
-      {!chon && (
-        <div className="flex justify-center">
-          <BigButton onClick={nop} disabled={!chu} color={color}>
-            <Check size={18} strokeWidth={3} /> Kiểm tra
-          </BigButton>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ─── Tấm phản hồi dính đáy ────────────────────────────────────────────────────
-
-function Feedback({
-  ok,
-  word,
-  given,
-  ipa,
-  nghia,
-  onNext,
-  onListen,
-}: {
-  ok: boolean;
-  word: string;
-  /** Chữ HV gõ (dạng gõ, khi sai) — tô đỏ chỗ khác đáp án. */
-  given?: string;
-  ipa: string | null;
-  nghia?: string;
-  onNext: () => void;
-  onListen: () => void;
-}) {
-  const c = ok ? GREEN : RED;
-  const d = ok ? GREEN_DARK : RED_DARK;
-  const g = given ? [...given] : null;
-  return (
-    <motion.div
-      initial={{ y: "110%" }}
-      animate={{ y: 0 }}
-      exit={{ y: "110%" }}
-      transition={{ type: "spring", stiffness: 420, damping: 36 }}
-      className="fixed inset-x-0 bottom-0 z-[75]"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-    >
-      <div
-        className="mx-auto relative overflow-hidden"
-        style={{
-          maxWidth: 720,
-          borderRadius: "28px 28px 0 0",
-          background: `linear-gradient(180deg, color-mix(in srgb, ${c} 18%, var(--bg-elevated)), color-mix(in srgb, ${c} 8%, var(--bg-elevated)))`,
-          borderTop: `3px solid ${c}`,
-          boxShadow: "0 -12px 40px -16px rgba(0,0,0,.35)",
-        }}
-      >
-        {ok && (
-          <motion.span
-            className="absolute left-0 top-0 h-1"
-            style={{ background: c }}
-            initial={{ width: "100%" }}
-            animate={{ width: "0%" }}
-            transition={{ duration: 0.95, ease: "linear" }}
-          />
-        )}
-        <div className="px-5 pt-4 pb-5 space-y-3">
-          <div className="flex items-center gap-3">
-            <motion.span
-              initial={{ scale: 0, rotate: -45 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 600, damping: 16, delay: 0.05 }}
-              className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center"
-              style={{ background: `linear-gradient(135deg, ${c}, ${d})`, color: "#fff" }}
-            >
-              {ok ? <Check size={24} strokeWidth={3} /> : <X size={24} strokeWidth={3} />}
-            </motion.span>
-            <div className="min-w-0 flex-1">
-              <p className="font-extrabold text-lg leading-tight flex items-center gap-1.5" style={{ color: d }}>
-                {ok ? "Chính xác!" : "Chưa đúng"}
-                {!ok && <RotateCcw size={15} aria-label="sẽ hỏi lại" />}
-              </p>
-              <p className="text-[15px] mt-0.5 leading-snug" style={{ color: "var(--text-primary)" }}>
-                <b>
-                  {g
-                    ? [...word].map((ch, i) => {
-                        const k = [...word].slice(0, i).filter((x) => LA_CHU.test(x)).length;
-                        const typed = g.filter((x) => LA_CHU.test(x));
-                        const lech = LA_CHU.test(ch) && (typed[k] ?? "").toLowerCase() !== ch.toLowerCase();
-                        return (
-                          <span key={i} style={lech ? { color: RED_DARK, textDecoration: "underline", textDecorationThickness: 2 } : undefined}>
-                            {ch}
-                          </span>
-                        );
-                      })
-                    : word}
-                </b>
-                {ipa && (
-                  <span className="font-mono text-xs ml-1.5" style={{ color: "var(--text-muted)" }}>
-                    {ipa}
-                  </span>
-                )}
-                {nghia && <span style={{ color: "var(--text-secondary)" }}> · {nghia}</span>}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={onListen}
-              aria-label={`Nghe ${word}`}
-              className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center"
-              style={{ background: "var(--bg-elevated)", color: d, border: `1.5px solid color-mix(in srgb, ${c} 40%, transparent)` }}
-            >
-              <Volume2 size={18} />
-            </button>
-          </div>
-          <BigButton onClick={onNext} color={{ c, d }} autoFocus={!ok} full>
-            Tiếp tục <ArrowRight size={18} />
-            <kbd className="hidden sm:inline-flex hw-kbd" style={{ background: "rgba(255,255,255,.2)", color: "#fff", borderColor: "rgba(255,255,255,.35)" }}>
-              Enter
-            </kbd>
-          </BigButton>
-        </div>
-      </div>
-    </motion.div>
   );
 }

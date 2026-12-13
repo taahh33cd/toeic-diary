@@ -11,7 +11,7 @@ import { sfx } from "@/lib/vocab/sfx";
 import type { CardRow } from "@/lib/vocab/client";
 import type { QuizType } from "@/lib/vocab/quiz";
 import { PRACTICE_NAME, firstPct, type PackState } from "@/lib/vocab/hw-pack";
-import { BigButton, Confetti, CountUp, GREEN, GREEN_DARK, LABEL, ModeIcon, ProgressRing, RED, SHADOW, modeColor } from "./ui";
+import { BigButton, Confetti, CountUp, GREEN, GREEN_DARK, LABEL, ModeIcon, ProgressRing, RED, SHADOW, modeColor } from "@/components/vocab/kit/ui";
 
 const pop = {
   initial: { scale: 0, rotate: -12 },

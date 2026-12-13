@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, Check, Hand, RotateCw, Volume2 } from "lucide-re
 import FlipCard from "@/components/vocab/FlipCard";
 import { playWord } from "@/lib/vocab/audio";
 import type { CardRow } from "@/lib/vocab/client";
-import { BigButton, GREEN, GREEN_DARK } from "./ui";
+import { BigButton, GREEN, GREEN_DARK } from "@/components/vocab/kit/ui";
 
 export default function LearnStage({
   cards,
