@@ -72,7 +72,9 @@ export default function SynonymGame({ onExit }: { onExit: () => void }) {
     getSynonymRound().then(nhan).catch(loiTai);
   }
 
-  const playing = !!qs && qs.length >= 3 && !done;
+  /** Đã bấm Chơi — đồng hồ chỉ chạy từ lúc này (lượt mới thì chạy ngay). */
+  const [vao, setVao] = useState(false);
+  const playing = vao && !!qs && qs.length >= 3 && !done;
   const conGiay = playing ? Math.max(0, Math.ceil(SECONDS - Math.max(0, now - t0) / 1000)) : left;
 
 
@@ -165,6 +167,25 @@ export default function SynonymGame({ onExit }: { onExit: () => void }) {
         icon={icon}
         title="Săn từ đồng nghĩa"
         note={msg ?? "Cần ít nhất 3 từ có đồng nghĩa trong sổ. Lưu thêm vài động từ, tính từ hay gặp trong Part 7 nhé."}
+        onExit={onExit}
+      />
+    );
+  }
+
+  if (!vao) {
+    return (
+      <GameIntro
+        color={MAU}
+        icon={icon}
+        title="Săn từ đồng nghĩa"
+        rule="60 giây · chọn từ thay được mà giữ nguyên nghĩa"
+        onStart={() => {
+          const t = bayGio();
+          setT0(t);
+          setNow(t);
+          setLeft(SECONDS);
+          setVao(true);
+        }}
         onExit={onExit}
       />
     );
