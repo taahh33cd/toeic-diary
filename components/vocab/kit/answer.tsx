@@ -61,7 +61,8 @@ export function ListenButton({ onPlay, color, size = 112 }: { onPlay: () => void
 
 /**
  * Ô đáp án nổi 3D, phím số theo màu dạng câu.
- * `state`: idle · right (đáp án đúng, sau khi chọn) · wrong (ô HV chọn sai) · dim (ô khác).
+ * `state`: idle · chosen (đã chọn, chưa chấm — chế độ thi) · right (đáp án đúng, sau khi chọn)
+ * · wrong (ô HV chọn sai) · dim (ô khác).
  */
 export function OptionTile({
   n,
@@ -76,7 +77,7 @@ export function OptionTile({
   n: number;
   label: React.ReactNode;
   imageUrl?: string | null;
-  state: "idle" | "right" | "wrong" | "dim";
+  state: "idle" | "chosen" | "right" | "wrong" | "dim";
   /** Ô này chính là ô HV vừa chọn */
   picked?: boolean;
   color: Mau;
@@ -92,12 +93,13 @@ export function OptionTile({
 
   const right = state === "right";
   const wrong = state === "wrong";
+  const chosen = state === "chosen";
   return (
     <motion.div animate={ctl}>
       <button
         type="button"
         onClick={onPick}
-        disabled={state !== "idle"}
+        disabled={state !== "idle" && state !== "chosen"}
         className="hw-3d hw-opt w-full flex items-center gap-3 px-3.5 py-3.5 text-[15px] font-semibold text-left"
         style={
           {
@@ -106,9 +108,11 @@ export function OptionTile({
               ? "color-mix(in srgb, #22A06B 16%, var(--bg-elevated))"
               : wrong
                 ? "color-mix(in srgb, #E5484D 14%, var(--bg-elevated))"
-                : "var(--bg-elevated)",
-            border: `2px solid ${right ? GREEN : wrong ? RED : "var(--border)"}`,
-            "--edge": right ? GREEN_DARK : wrong ? RED_DARK : "var(--border)",
+                : chosen
+                  ? `color-mix(in srgb, ${color.c} 12%, var(--bg-elevated))`
+                  : "var(--bg-elevated)",
+            border: `2px solid ${right ? GREEN : wrong ? RED : chosen ? color.c : "var(--border)"}`,
+            "--edge": right ? GREEN_DARK : wrong ? RED_DARK : chosen ? color.d : "var(--border)",
             "--key": color.c,
             color: "var(--text-primary)",
             opacity: state === "dim" ? 0.4 : 1,
@@ -120,8 +124,8 @@ export function OptionTile({
         <span
           className="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold"
           style={{
-            background: right ? GREEN : wrong ? RED : `color-mix(in srgb, ${color.c} 14%, var(--bg-elevated))`,
-            color: right || wrong ? "#fff" : color.d,
+            background: right ? GREEN : wrong ? RED : chosen ? `linear-gradient(135deg, ${color.c}, ${color.d})` : `color-mix(in srgb, ${color.c} 14%, var(--bg-elevated))`,
+            color: right || wrong || chosen ? "#fff" : color.d,
             fontFamily: "var(--font-sans, inherit)",
           }}
         >

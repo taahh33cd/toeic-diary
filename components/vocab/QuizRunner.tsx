@@ -2,6 +2,25 @@
 
 import { WordLookupOff } from "@/components/shared/WordLookupProvider";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, CalendarClock, Check, Flag, Lock, Play, RotateCcw, Send, Timer, Volume2, X } from "lucide-react";
+import {
+  BigButton,
+  Confetti,
+  FocusBar,
+  GREEN,
+  GREEN_DARK,
+  ModeIcon,
+  ProgressRing,
+  RED,
+  RED_DARK,
+  SHADOW,
+  SoundToggle,
+  Wrap,
+  modeColor,
+} from "@/components/vocab/kit/ui";
+import { FeedbackSheet, ListenButton, OptionTile, TypeSlots } from "@/components/vocab/kit/answer";
+import { Pill } from "@/components/vocab/kit/game";
 import { playWord } from "@/lib/vocab/audio";
 import {
   chamGo,
@@ -34,8 +53,6 @@ function dongHo(giay: number): string {
   return `${p}:${String(giay % 60).padStart(2, "0")}`;
 }
 
-const GREEN = "var(--accent-green, #4A7C59)";
-const RED = "var(--accent-red, #B94040)";
 
 interface KetQua {
   word: string;
@@ -75,7 +92,7 @@ export default function QuizRunner({
   const [conLai, setConLai] = useState<number | null>(null);
 
   const [cauHoi, setCauHoi] = useState<CauHoi[]>([]);
-  const [boQua, setBoQua] = useState({ thieuAnh: 0, thieuNghia: 0, thieuViDu: 0, thieuDangTu: 0 });
+  const [, setBoQua] = useState({ thieuAnh: 0, thieuNghia: 0, thieuViDu: 0, thieuDangTu: 0 });
   const [dangTu, setDangTu] = useState<WordFormRow[]>([]);
   // Khoá dạng này trong lúc tải, và nói rõ là ĐANG TẢI chứ không phải "chưa
   // soạn" — nhãn sai làm học viên tưởng bộ thẻ của mình không có câu nào.
@@ -305,143 +322,168 @@ export default function QuizRunner({
     if (laDangGo(cau.type)) setTimeout(() => oNhap.current?.focus(), 80);
   }, [batDau, cau]);
 
+  // Đúng ở chế độ luyện tập → tự sang câu sau; phím 1–4 chọn, Enter tiếp
+  const tiepRef = useRef(tiep);
+  const traLoiRef = useRef(traLoi);
+  useEffect(() => {
+    tiepRef.current = tiep;
+    traLoiRef.current = traLoi;
+  });
+  const dungLuyen = batDau && !xong && hienPhanHoi && !!traLoiCau?.correct;
+  useEffect(() => {
+    if (!dungLuyen) return;
+    const t = setTimeout(() => tiepRef.current(), 900);
+    return () => clearTimeout(t);
+  }, [dungLuyen, idx]);
+  useEffect(() => {
+    if (!batDau || xong || !cau) return;
+    const f = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      const tg = e.target as HTMLElement | null;
+      if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA")) return;
+      if (hienPhanHoi && e.key === "Enter") {
+        e.preventDefault();
+        tiepRef.current();
+        return;
+      }
+      const p = cau.phuongAn?.[Number(e.key) - 1];
+      if (p && (!daTraLoi || cheDoThi)) traLoiRef.current(p.dung, p.id);
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, [batDau, xong, cau, hienPhanHoi, daTraLoi, cheDoThi]);
+
   // ── Màn chọn dạng ──
   if (!batDau) {
     const thu = sinhCauHoi(cards, progress, { modes, chiDenHan }, dangTu);
+    const tongBo = thu.boQua.thieuAnh + thu.boQua.thieuNghia + thu.boQua.thieuViDu + thu.boQua.thieuDangTu;
     return (
-      <div style={{ maxWidth: 640, margin: "0 auto" }} className="space-y-4">
-        <div className="flex items-center gap-3">
-          <button onClick={onExit} className="text-sm px-2 py-1 rounded-lg"
-            style={{ color: "var(--text-muted)", background: "var(--bg-elevated)" }}>←</button>
-          <div>
-            <p className="font-bold" style={{ color: "var(--text-primary)" }}>Quiz · {title}</p>
-            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-              {cards.length} thẻ · {coAnh} thẻ có ảnh
-            </p>
+      <Wrap>
+        <div className="space-y-5" style={{ color: "var(--text-primary)" }}>
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={onExit} className="hw-icon-btn" aria-label="Về bộ thẻ">
+              <ArrowLeft size={18} />
+            </button>
+            <div className="min-w-0 flex-1">
+              <p className="font-bold truncate">{title}</p>
+              <p className="text-xs font-semibold" style={{ color: "var(--text-muted)" }}>
+                {cards.length} thẻ
+              </p>
+            </div>
+            <SoundToggle />
           </div>
-        </div>
 
-        <div className="rounded-xl p-3" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-          <p className="text-xs font-bold mb-2" style={{ color: "var(--text-muted)" }}>CHỌN DẠNG CÂU HỎI</p>
-          <div className="grid gap-1.5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
+          <div className="flex flex-wrap gap-2">
             {QUIZ_TYPES.map((t) => {
               const chon = modes.includes(t.id);
+              const col = modeColor(t.id);
               const khoa =
                 (t.canAnh && coAnh < 4) ||
                 (t.canViDu && coViDu === 0) ||
                 (t.canDangTu && (taiDangTu || dangTu.length === 0));
-              const viSao = t.canAnh && coAnh < 4
-                ? "Cần ít nhất 4 thẻ có ảnh"
-                : t.canViDu && coViDu === 0
-                  ? "Cần thẻ có câu ví dụ chứa chính từ đó"
-                  : t.canDangTu && taiDangTu
-                    ? "Đang tải bộ câu hỏi…"
-                    : t.canDangTu && loiDangTu
-                      ? "Không tải được bộ câu hỏi — kiểm tra lại mạng"
-                      : t.canDangTu && dangTu.length === 0
-                        ? "Bộ này chưa có câu chọn dạng từ nào được soạn"
-                        : undefined;
+              const viSao =
+                t.canAnh && coAnh < 4
+                  ? "Cần ít nhất 4 thẻ có ảnh"
+                  : t.canViDu && coViDu === 0
+                    ? "Cần thẻ có câu ví dụ chứa chính từ đó"
+                    : t.canDangTu && taiDangTu
+                      ? "Đang tải bộ câu hỏi…"
+                      : t.canDangTu && loiDangTu
+                        ? "Không tải được — kiểm tra mạng"
+                        : t.canDangTu && dangTu.length === 0
+                          ? "Bộ này chưa có câu chọn dạng từ"
+                          : undefined;
               return (
                 <button
                   key={t.id}
+                  type="button"
                   disabled={khoa}
-                  onClick={() =>
-                    setModes((m) => (m.includes(t.id) ? m.filter((x) => x !== t.id) : [...m, t.id]))
-                  }
-                  className="px-2.5 py-2 rounded-lg text-xs font-semibold text-left"
-                  style={{
-                    background: chon ? "var(--accent-primary)" : "var(--bg-secondary)",
-                    color: chon ? "#fff" : khoa ? "var(--text-muted)" : "var(--text-primary)",
-                    opacity: khoa ? 0.5 : 1,
-                  }}
+                  onClick={() => setModes((m) => (m.includes(t.id) ? m.filter((x) => x !== t.id) : [...m, t.id]))}
                   title={viSao}
+                  aria-pressed={chon}
+                  className="hw-3d inline-flex items-center gap-1.5 pl-2 pr-3.5 py-2 rounded-full text-sm font-bold"
+                  style={
+                    {
+                      background: chon ? `linear-gradient(135deg, ${col.c}, ${col.d})` : "var(--bg-elevated)",
+                      color: chon ? "#fff" : khoa ? "var(--text-muted)" : "var(--text-primary)",
+                      border: chon ? "none" : khoa ? "1.5px dashed var(--border)" : "1.5px solid var(--border)",
+                      "--edge": chon ? col.d : "var(--border)",
+                      opacity: khoa ? 0.55 : 1,
+                    } as React.CSSProperties
+                  }
                 >
-                  {t.canNghe && "🔊 "}
-                  {t.canAnh && "🖼️ "}
-                  {t.canViDu && "✍️ "}
-                  {t.canDangTu && "🔤 "}
+                  <span
+                    className="w-7 h-7 rounded-full flex items-center justify-center"
+                    style={{ background: chon ? "rgba(255,255,255,.22)" : `color-mix(in srgb, ${col.c} 14%, var(--bg-elevated))`, color: chon ? "#fff" : col.d }}
+                  >
+                    {khoa ? <Lock size={13} /> : chon ? <Check size={15} strokeWidth={3} /> : <ModeIcon mode={t.id} size={14} />}
+                  </span>
                   {t.nhan}
-                  {khoa &&
-                    (t.canDangTu
-                      ? taiDangTu
-                        ? " (đang tải…)"
-                        : loiDangTu
-                          ? " (mất mạng)"
-                          : " (chưa soạn)"
-                      : t.canViDu
-                        ? " (chưa có ví dụ)"
-                        : " (chưa đủ ảnh)")}
                 </button>
               );
             })}
           </div>
 
-          <label className="flex items-center gap-2 mt-3 text-xs cursor-pointer" style={{ color: "var(--text-primary)" }}>
-            <input type="checkbox" checked={chiDenHan} onChange={(e) => setChiDenHan(e.target.checked)} />
-            Chỉ ôn từ đang đến hạn
-          </label>
-
-          <label className="flex items-start gap-2 mt-2 text-xs cursor-pointer" style={{ color: "var(--text-primary)" }}>
-            <input
-              type="checkbox"
-              checked={cheDoThi}
-              onChange={(e) => setCheDoThi(e.target.checked)}
-              className="mt-0.5"
+          <div className="flex flex-col gap-2">
+            <Toggle on={chiDenHan} onChange={setChiDenHan} icon={<CalendarClock size={18} />} label="Chỉ từ đến hạn" />
+            <Toggle
+              on={cheDoThi}
+              onChange={setCheDoThi}
+              icon={<Timer size={18} />}
+              label="Chế độ thi"
+              note={thu.cauHoi.length > 0 ? dongHo(Math.round(thoiLuongMs(thu.cauHoi) / 1000)) : undefined}
+              hint="Bấm giờ · giấu đúng/sai tới cuối · được sửa"
             />
-            <span>
-              Chế độ thi — bấm giờ, giấu đúng/sai tới cuối, được quay lại sửa
-              {thu.cauHoi.length > 0 && (
-                <b style={{ color: "var(--accent-primary)" }}>
-                  {" "}
-                  ({dongHo(Math.round(thoiLuongMs(thu.cauHoi) / 1000))} cho {thu.cauHoi.length} câu)
-                </b>
+          </div>
+
+          {tongBo > 0 && (
+            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+              Bỏ qua {tongBo} lượt vì thẻ thiếu{" "}
+              {[thu.boQua.thieuAnh > 0 && "ảnh", thu.boQua.thieuNghia > 0 && "nghĩa", thu.boQua.thieuViDu > 0 && "ví dụ", thu.boQua.thieuDangTu > 0 && "câu dạng từ"]
+                .filter(Boolean)
+                .join(" / ")}
+              .
+            </p>
+          )}
+
+          <div className="flex justify-center pt-1">
+            <BigButton
+              pulse={thu.cauHoi.length > 0}
+              disabled={modes.length === 0 || thu.cauHoi.length === 0}
+              onClick={() => {
+                const r = sinhCauHoi(cards, progress, { modes, chiDenHan }, dangTu);
+                setCauHoi(r.cauHoi);
+                setBoQua(r.boQua);
+                setIdx(0);
+                setKetQua(new Array(r.cauHoi.length).fill(null));
+                setNhap("");
+                setXong(false);
+                setTomTat(null);
+                setLoi(null);
+                setChoGui(false);
+                batDauCau.current = Date.now();
+                batDauPhien.current = Date.now();
+                ketQuaRef.current = new Array(r.cauHoi.length).fill(null);
+                daNop.current = false;
+                const han = cheDoThi ? Date.now() + thoiLuongMs(r.cauHoi) : null;
+                hanChot.current = han;
+                setConLai(han === null ? null : Math.round((han - Date.now()) / 1000));
+                setBatDau(true);
+              }}
+            >
+              {modes.length === 0 ? (
+                "Chọn ít nhất một dạng"
+              ) : thu.cauHoi.length === 0 ? (
+                "Chưa có câu — bỏ lọc đến hạn"
+              ) : (
+                <>
+                  <Play size={18} fill="currentColor" /> {thu.cauHoi.length} câu
+                </>
               )}
-            </span>
-          </label>
+            </BigButton>
+          </div>
         </div>
-
-        <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-          Sẽ ra <b style={{ color: "var(--text-primary)" }}>{thu.cauHoi.length} câu</b>
-          {" "}— mỗi thẻ sinh một câu cho mỗi dạng bạn chọn.
-          {thu.boQua.thieuAnh > 0 && ` Bỏ qua ${thu.boQua.thieuAnh} lượt vì thẻ chưa có ảnh.`}
-          {thu.boQua.thieuNghia > 0 && ` Bỏ qua ${thu.boQua.thieuNghia} lượt vì thẻ chưa có nghĩa.`}
-          {thu.boQua.thieuViDu > 0 &&
-            ` Bỏ qua ${thu.boQua.thieuViDu} lượt vì ví dụ của thẻ không khoét lỗ được.`}
-          {thu.boQua.thieuDangTu > 0 &&
-            ` Bỏ qua ${thu.boQua.thieuDangTu} lượt vì thẻ chưa có câu chọn dạng từ.`}
-        </p>
-
-        <button
-          onClick={() => {
-            const r = sinhCauHoi(cards, progress, { modes, chiDenHan }, dangTu);
-            setCauHoi(r.cauHoi);
-            setBoQua(r.boQua);
-            setIdx(0);
-            setKetQua(new Array(r.cauHoi.length).fill(null));
-            setNhap("");
-            batDauCau.current = Date.now();
-            batDauPhien.current = Date.now();
-            ketQuaRef.current = new Array(r.cauHoi.length).fill(null);
-            daNop.current = false;
-            const han = cheDoThi ? Date.now() + thoiLuongMs(r.cauHoi) : null;
-            hanChot.current = han;
-            setConLai(han === null ? null : Math.round((han - Date.now()) / 1000));
-            setBatDau(true);
-          }}
-          disabled={modes.length === 0 || thu.cauHoi.length === 0}
-          className="w-full py-3 rounded-xl font-bold text-sm"
-          style={{
-            background: thu.cauHoi.length > 0 ? "var(--accent-primary)" : "var(--bg-elevated)",
-            color: thu.cauHoi.length > 0 ? "#fff" : "var(--text-muted)",
-          }}
-        >
-          {modes.length === 0
-            ? "Chọn ít nhất một dạng"
-            : thu.cauHoi.length === 0
-              ? "Không sinh được câu nào — thử bỏ lọc đến hạn"
-              : `Bắt đầu ${thu.cauHoi.length} câu`}
-        </button>
-      </div>
+      </Wrap>
     );
   }
 
@@ -451,393 +493,401 @@ export default function QuizRunner({
     const dung = daLamDs.filter((r) => r.correct).length;
     const sai = daLamDs.filter((r) => !r.correct);
     const boTrong = cauHoi.length - daLamDs.length;
+    const pct = tomTat?.percent ?? (daLamDs.length ? Math.round((dung / daLamDs.length) * 100) : 0);
+    const hoanHao = sai.length === 0 && boTrong === 0 && daLamDs.length > 0;
 
     return (
-      <div style={{ maxWidth: 640, margin: "0 auto" }} className="text-center space-y-4">
-        <div className="text-4xl">{sai.length === 0 && boTrong === 0 ? "🎉" : "📊"}</div>
-        <p className="text-xl font-bold" style={{ color: sai.length === 0 ? GREEN : "var(--text-primary)" }}>
-          Đúng {dung}/{daLamDs.length} câu
-          {tomTat && ` · ${tomTat.percent}%`}
-        </p>
-        {/* Nói thẳng số câu bỏ trống: tỷ lệ đúng tính trên câu ĐÃ LÀM, không
-            kèm dòng này thì hết giờ còn 3 câu cũng hiện ra "đúng 100%". */}
-        {boTrong > 0 && (
-          <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-            {boTrong} câu bỏ trống, không tính vào kết quả.
-          </p>
-        )}
-        {dangGui && <p className="text-xs" style={{ color: "var(--text-muted)" }}>Đang lưu kết quả…</p>}
-        {choGui && (
-          <p className="text-xs px-3 py-2 rounded-lg" style={{ background: "rgba(74,124,89,.12)", color: GREEN }}>
-            Mạng đang trục trặc nên kết quả được giữ lại trên máy. Khi có mạng, mở lại
-            khu từ vựng là nó tự gửi — bạn không phải làm lại.
-          </p>
-        )}
-        {loi && (
-          <p className="text-xs px-3 py-2 rounded-lg" style={{ background: "rgba(185,64,64,.1)", color: RED }}>
-            {loi} — kết quả lượt này CHƯA được lưu.
-          </p>
-        )}
-
-        {/* Chế độ thi giấu đáp án suốt lượt, nên đây là lần ĐẦU học viên được
-            thấy. Chỉ liệt kê từ sai như chế độ luyện tập là không đủ — không
-            nhớ nổi câu nào ra câu nào thì có soát cũng bằng thừa. */}
-        {cheDoThi ? (
-          <div className="text-left space-y-2">
-            {cauHoi.map((q, i) => {
-              const r = ketQua[i];
-              const mau = !r ? "var(--text-muted)" : r.correct ? GREEN : RED;
-              // Soát bài phải nói lại đúng thứ học viên NHÌN THẤY. Dạng
-              // "Từ → chọn nghĩa" hiện 4 nghĩa tiếng Việt, mà chonId lưu
-              // wordKey; báo "bạn chọn merging" trong khi họ bấm "sáp nhập,
-              // hợp nhất" thì đọc xong không hiểu mình đã làm gì.
-              const nhanCua = (id?: string) =>
-                q.phuongAn?.find((x) => x.id === id)?.label ?? undefined;
-              const daChonNhan = r ? (nhanCua(r.chonId) ?? r.given ?? r.chonId) : "";
-              const dapAnNhan = q.phuongAn?.find((x) => x.dung)?.label ?? q.dapAn;
-              return (
-                <div
-                  key={q.id}
-                  className="rounded-xl p-3"
-                  style={{ background: "var(--bg-elevated)", border: `1px solid ${mau}33` }}
-                >
-                  <div className="flex items-start gap-2">
-                    <span className="text-xs font-bold tabular-nums" style={{ color: mau }}>
-                      {i + 1}.
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm" style={{ color: "var(--text-primary)" }}>
-                        {q.de.chu ?? (q.de.nghe ? `🔊 ${q.word}` : "🖼️ (ảnh)")}
-                      </p>
-                      <p className="text-xs mt-1" style={{ color: mau }}>
-                        {!r
-                          ? "Bỏ trống"
-                          : r.correct
-                            ? `✓ ${dapAnNhan}`
-                            : `✗ bạn chọn “${daChonNhan}” — đúng là “${dapAnNhan}”`}
-                      </p>
-                      {q.nghia && (
-                        <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
-                          {q.word} — {q.nghia}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          sai.length > 0 && (
-            <div className="text-left rounded-xl p-3" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-              <p className="text-xs font-bold mb-2" style={{ color: "var(--text-muted)" }}>
-                {sai.length} CÂU SAI — SẼ QUAY LẠI SỚM
-              </p>
-              <ul className="text-sm space-y-1">
-                {sai.map((r, i) => (
-                  <li key={i} style={{ color: "var(--text-primary)" }}>
-                    <b>{r.word}</b>
-                    {r.given && <span style={{ color: RED }}> — bạn gõ “{r.given}”</span>}
-                  </li>
-                ))}
-              </ul>
+      <Wrap>
+        <div className="hw-focus journal-paper">
+          {hoanHao && <Confetti big />}
+          <div className="mx-auto px-4 pt-4 pb-16 flex flex-col items-center text-center gap-4" style={{ maxWidth: 600, color: "var(--text-primary)" }}>
+            <div className="self-stretch flex">
+              <button type="button" onClick={onExit} className="hw-icon-btn" aria-label="Về bộ thẻ">
+                <ArrowLeft size={18} />
+              </button>
             </div>
-          )
-        )}
+            <ProgressRing pct={pct} color={{ c: GREEN, d: GREEN_DARK }} />
+            <div>
+              <p className="text-2xl font-extrabold">{hoanHao ? "Hoàn hảo! 🎉" : pct >= 80 ? "Tốt lắm!" : "Cố thêm chút!"}</p>
+              <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--text-muted)" }}>
+                {dung}/{daLamDs.length}
+              </p>
+            </div>
+            <div className="flex gap-2 flex-wrap justify-center">
+              {boTrong > 0 && <Pill>○ {boTrong} bỏ trống</Pill>}
+              {dangGui && <Pill>Đang lưu…</Pill>}
+            </div>
+            {choGui && (
+              <p className="text-xs px-4 py-2 rounded-2xl" style={{ background: "rgba(34,160,107,.12)", color: GREEN_DARK }}>
+                Mất mạng — kết quả được giữ trên máy và tự gửi khi có mạng.
+              </p>
+            )}
+            {loi && (
+              <p className="text-xs px-4 py-2 rounded-2xl" style={{ background: "rgba(229,72,77,.1)", color: RED_DARK }}>
+                {loi} — chưa lưu được kết quả.
+              </p>
+            )}
 
-        <button onClick={onExit} className="px-4 py-2.5 rounded-xl text-sm font-bold"
-          style={{ background: "var(--accent-primary)", color: "#fff" }}>
-          ← Về bộ thẻ
-        </button>
-      </div>
+            {/* Chế độ thi giấu đáp án suốt lượt, nên đây là lần ĐẦU học viên
+                được thấy — phải soát từng câu, liệt kê từ sai là không đủ. */}
+            {cheDoThi ? (
+              <div className="w-full text-left space-y-2">
+                {cauHoi.map((q, i) => {
+                  const r = ketQua[i];
+                  const mau = !r ? "var(--text-muted)" : r.correct ? GREEN_DARK : RED_DARK;
+                  // Nói lại đúng thứ học viên NHÌN THẤY (nhãn phương án, không phải wordKey)
+                  const nhanCua = (id?: string) => q.phuongAn?.find((x) => x.id === id)?.label ?? undefined;
+                  const daChonNhan = r ? (nhanCua(r.chonId) ?? r.given ?? r.chonId) : "";
+                  const dapAnNhan = q.phuongAn?.find((x) => x.dung)?.label ?? q.dapAn;
+                  return (
+                    <div
+                      key={q.id}
+                      className="px-4 py-3 flex items-start gap-3"
+                      style={{ borderRadius: 20, background: "var(--bg-elevated)", border: `1.5px solid ${!r ? "var(--border)" : r.correct ? "rgba(34,160,107,.35)" : "rgba(229,72,77,.35)"}` }}
+                    >
+                      <span
+                        className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold"
+                        style={{ background: !r ? "var(--bg-secondary)" : r.correct ? GREEN : RED, color: r ? "#fff" : "var(--text-muted)" }}
+                      >
+                        {!r ? i + 1 : r.correct ? <Check size={14} strokeWidth={3} /> : <X size={14} strokeWidth={3} />}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm">{q.de.chu ?? (q.de.nghe ? `🔊 ${q.word}` : "🖼️")}</p>
+                        <p className="text-xs mt-1 font-semibold" style={{ color: mau }}>
+                          {!r ? "Bỏ trống" : r.correct ? dapAnNhan : `“${daChonNhan}” → “${dapAnNhan}”`}
+                        </p>
+                        {q.nghia && (
+                          <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
+                            {q.word} · {q.nghia}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              sai.length > 0 && (
+                <div className="w-full flex flex-wrap justify-center gap-2">
+                  {sai.map((r, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => void playWord(r.word)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold"
+                      style={{ background: "color-mix(in srgb, #E5484D 12%, var(--bg-elevated))", color: RED_DARK, border: "1.5px solid color-mix(in srgb, #E5484D 35%, transparent)" }}
+                    >
+                      <Volume2 size={13} /> {r.word}
+                    </button>
+                  ))}
+                </div>
+              )
+            )}
+
+            <div className="w-full flex flex-col items-center gap-3 mt-2">
+              <BigButton onClick={() => setBatDau(false)} pulse>
+                <RotateCcw size={18} /> Làm lượt mới
+              </BigButton>
+              <BigButton onClick={onExit} soft>
+                Về bộ thẻ
+              </BigButton>
+            </div>
+          </div>
+        </div>
+      </Wrap>
     );
   }
 
   if (!cau) return null;
 
   const dangGo = laDangGo(cau.type);
-  const nhanDang = QUIZ_TYPES.find((t) => t.id === cau.type)?.nhan ?? cau.type;
+  const col = modeColor(cau.type);
+  const laTu = !!cau.de.chu && !laDienTu(cau.type) && cau.de.chu === cau.word;
+  const anh = !!cau.phuongAn?.[0]?.imageUrl;
+  // Chuỗi đúng liên tiếp (chỉ luyện tập — chế độ thi mà khoe chuỗi là lộ đáp án)
+  let chuoi = 0;
+  if (!cheDoThi) {
+    for (let k = (daTraLoi ? idx : idx - 1); k >= 0 && ketQua[k]?.correct; k--) chuoi++;
+  }
 
   return (
-    <div style={{ maxWidth: 640, margin: "0 auto" }}>
-      {/* Đang làm quiz: tắt tra từ kẻo lộ đáp án */}
-      <WordLookupOff />
-      <div className="flex items-center gap-3 mb-3">
-        <button
-          onClick={nop}
-          className="text-sm px-2 py-1 rounded-lg"
-          style={{ color: "var(--text-muted)", background: "var(--bg-elevated)" }}
-          title="Dừng và lưu phần đã làm"
-        >
-          ←
-        </button>
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold truncate" style={{ color: "var(--text-muted)" }}>{nhanDang}</p>
-          <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-            {idx + 1}/{cauHoi.length}
-            {/* Chế độ thi không khoe số câu đúng: đếm đúng tăng hay không
-                chính là đáp án của câu vừa làm, giấu cửa trước hở cửa sau. */}
-            {cheDoThi
-              ? ` · đã làm ${daLam}`
-              : ` · đúng ${ketQua.filter((r) => r?.correct).length}`}
-          </p>
-        </div>
-        {conLai !== null && (
-          <div
-            className="px-2.5 py-1 rounded-lg text-sm font-bold tabular-nums"
-            style={{
-              background: conLai <= 30 ? "rgba(185,64,64,.12)" : "var(--bg-elevated)",
-              color: conLai <= 30 ? RED : "var(--text-primary)",
-            }}
-          >
-            {dongHo(conLai)}
-          </div>
-        )}
-      </div>
-
-      <div className="h-1.5 rounded-full overflow-hidden mb-4" style={{ background: "var(--border)" }}>
-        <div className="h-full transition-all"
-          style={{ width: `${(idx / cauHoi.length) * 100}%`, background: "var(--accent-primary)" }} />
-      </div>
-
-      {/* Đề bài */}
-      <div className="rounded-2xl p-5 mb-4 text-center"
-        style={{ background: "var(--bg-elevated)", border: "1.5px solid var(--border)", minHeight: 150 }}>
-        {cau.de.nghe && (
-          <button onClick={() => playWord(cau.word)} className="px-5 py-3 rounded-xl text-lg font-bold"
-            style={{ background: "var(--bg-secondary)", color: "var(--text-primary)" }}>
-            🔊 Nghe lại
-          </button>
-        )}
-        {cau.de.anh && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={cau.de.anh} alt="" className="mx-auto rounded-lg" style={{ maxHeight: 180, objectFit: "contain" }} />
-        )}
-        {cau.de.chu && laDienTu(cau.type) ? (
-          // Đề điền từ là cả một câu: cỡ 2rem của dạng một-từ sẽ tràn màn hình.
-          // Tách ở ô trống để tô đậm chỗ phải điền.
-          <p
-            className="text-left"
-            style={{ fontSize: "1.1rem", lineHeight: 1.7, color: "var(--text-primary)" }}
-          >
-            {cau.de.chu.split(O_TRONG).map((doan, i) => (
-              <span key={i}>
-                {i > 0 && (
-                  <span
-                    className="font-bold px-1 mx-0.5 rounded"
-                    style={{
-                      color: "var(--accent-primary)",
-                      background: "var(--bg-secondary)",
-                      borderBottom: "2px solid var(--accent-primary)",
-                    }}
-                  >
-                    {O_TRONG}
-                  </span>
-                )}
-                {doan}
-              </span>
-            ))}
-          </p>
-        ) : cau.de.chu ? (
-          <p className="hand" style={{ fontSize: "2rem", color: "var(--accent-primary)", lineHeight: 1.2 }}>
-            {cau.de.chu}
-          </p>
-        ) : null}
-      </div>
-
-      {/* Trả lời */}
-      {dangGo ? (
-        <div className="space-y-3">
-          <input
-            ref={oNhap}
-            value={nhap}
-            onChange={(e) => setNhap(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key !== "Enter") return;
-              if (daTraLoi && !cheDoThi) tiep();
-              else if (nhap.trim()) traLoi(chamGo(nhap, cau.dapAn), "typed", nhap.trim());
-            }}
-            disabled={daTraLoi && !cheDoThi}
-            placeholder="Gõ từ tiếng Anh…"
-            className="w-full px-3 py-3 rounded-xl text-base outline-none text-center"
-            style={{
-              background: "var(--bg-primary)",
-              // Chế độ thi: viền chỉ báo ĐÃ TRẢ LỜI, không báo đúng hay sai
-              border: `1.5px solid ${
-                hienPhanHoi
-                  ? traLoiCau?.correct
-                    ? GREEN
-                    : RED
-                  : daTraLoi
-                    ? "var(--accent-primary)"
-                    : "var(--border)"
-              }`,
-              color: "var(--text-primary)",
-            }}
+    <Wrap>
+      <div className="hw-focus journal-paper">
+        {/* Đang làm quiz: tắt tra từ kẻo lộ đáp án */}
+        <WordLookupOff />
+        <div className="mx-auto px-4 pt-4 pb-64" style={{ maxWidth: 680, color: "var(--text-primary)" }}>
+          <FocusBar
+            pct={((idx + (daTraLoi ? 1 : 0)) / cauHoi.length) * 100}
+            color={col}
+            count={`${idx + 1}/${cauHoi.length}`}
+            extra={
+              conLai !== null ? (
+                <span
+                  className="flex items-center px-3 h-10 rounded-full text-sm font-extrabold tabular-nums"
+                  style={{
+                    background: conLai <= 30 ? `linear-gradient(135deg, ${RED}, ${RED_DARK})` : "var(--bg-elevated)",
+                    color: conLai <= 30 ? "#fff" : "var(--text-secondary)",
+                    border: conLai <= 30 ? "none" : "1px solid var(--border)",
+                  }}
+                >
+                  {dongHo(conLai)}
+                </span>
+              ) : undefined
+            }
+            streak={cheDoThi ? undefined : chuoi}
+            exit={nop}
           />
-          {(!daTraLoi || cheDoThi) && (
-            <button onClick={() => nhap.trim() && traLoi(chamGo(nhap, cau.dapAn), "typed", nhap.trim())}
-              disabled={!nhap.trim()}
-              className="w-full py-2.5 rounded-xl font-bold text-sm"
-              style={{ background: "var(--accent-primary)", color: "#fff", opacity: nhap.trim() ? 1 : 0.5 }}>
-              {cheDoThi ? "Ghi câu trả lời" : "Kiểm tra"}
-            </button>
+
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={cau.id}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.div
+                className="relative px-5 pt-4 pb-6 mb-4 text-center overflow-hidden"
+                animate={{
+                  boxShadow: hienPhanHoi ? `0 0 0 3px ${traLoiCau?.correct ? GREEN : RED}, ${SHADOW}` : `0 0 0 0px transparent, ${SHADOW}`,
+                }}
+                style={{
+                  borderRadius: 28,
+                  background: `linear-gradient(180deg, color-mix(in srgb, ${col.c} 10%, var(--bg-elevated)), var(--bg-elevated) 70%)`,
+                  border: "1px solid var(--border)",
+                  minHeight: 180,
+                }}
+              >
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-3" style={{ background: `linear-gradient(135deg, ${col.c}, ${col.d})`, color: "#fff" }}>
+                  <ModeIcon mode={cau.type} size={13} />
+                  {yeuCau(cau.type)}
+                </span>
+                {cau.de.nghe && <ListenButton onPlay={() => void playWord(cau.word)} color={col} />}
+                {cau.de.anh && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={cau.de.anh} alt="" className="mx-auto" style={{ maxHeight: 190, objectFit: "contain", borderRadius: 20 }} />
+                )}
+                {cau.de.chu && laDienTu(cau.type) ? (
+                  <p className="text-left" style={{ fontSize: "1.12rem", lineHeight: 1.75 }}>
+                    {cau.de.chu.split(O_TRONG).map((doan, i) => (
+                      <span key={i}>
+                        {i > 0 && (
+                          <span className="font-bold px-2 mx-0.5 rounded-lg" style={{ color: col.d, background: `color-mix(in srgb, ${col.c} 14%, transparent)` }}>
+                            {O_TRONG}
+                          </span>
+                        )}
+                        {doan}
+                      </span>
+                    ))}
+                  </p>
+                ) : cau.de.chu && laTu ? (
+                  <p className="hand py-2" style={{ fontSize: "2.8rem", color: "var(--accent-primary)", lineHeight: 1.1 }}>
+                    {cau.de.chu}
+                  </p>
+                ) : cau.de.chu ? (
+                  <p className="py-3 text-[1.6rem] font-bold leading-snug">{cau.de.chu}</p>
+                ) : null}
+              </motion.div>
+
+              {dangGo ? (
+                cheDoThi ? (
+                  <div className="space-y-3">
+                    <input
+                      ref={oNhap}
+                      value={nhap}
+                      onChange={(e) => setNhap(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && nhap.trim()) traLoi(chamGo(nhap, cau.dapAn), "typed", nhap.trim());
+                      }}
+                      autoComplete="off"
+                      autoCapitalize="off"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      placeholder="Gõ từ tiếng Anh…"
+                      className="w-full px-5 text-lg font-semibold text-center outline-none rounded-full"
+                      style={{
+                        minHeight: 58,
+                        background: "var(--bg-elevated)",
+                        color: "var(--text-primary)",
+                        // Chế độ thi: viền chỉ báo ĐÃ GHI, không báo đúng hay sai
+                        border: `2px solid ${daTraLoi ? col.c : "var(--border)"}`,
+                        boxShadow: `0 4px 0 ${daTraLoi ? col.d : "var(--border)"}`,
+                      }}
+                    />
+                    <div className="flex justify-center">
+                      <BigButton onClick={() => nhap.trim() && traLoi(chamGo(nhap, cau.dapAn), "typed", nhap.trim())} disabled={!nhap.trim()} color={col}>
+                        <Check size={18} strokeWidth={3} /> {daTraLoi ? "Ghi lại" : "Ghi"}
+                      </BigButton>
+                    </div>
+                  </div>
+                ) : (
+                  <TypeSlots
+                    key={cau.id}
+                    answer={cau.dapAn}
+                    chon={hienPhanHoi ? { ok: !!traLoiCau?.correct, given: traLoiCau?.given } : null}
+                    color={col}
+                    onSubmit={(v) => traLoi(chamGo(v, cau.dapAn), "typed", v)}
+                  />
+                )
+              ) : (
+                <div className={`grid gap-3 ${anh ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
+                  {cau.phuongAn!.map((p, i) => (
+                    <OptionTile
+                      key={p.id}
+                      n={i}
+                      label={p.label}
+                      imageUrl={p.imageUrl}
+                      state={
+                        cheDoThi
+                          ? daChon === p.id
+                            ? "chosen"
+                            : "idle"
+                          : !hienPhanHoi
+                            ? "idle"
+                            : p.dung
+                              ? "right"
+                              : daChon === p.id
+                                ? "wrong"
+                                : "dim"
+                      }
+                      picked={daChon === p.id}
+                      color={col}
+                      onPick={() => traLoi(p.dung, p.id)}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {cau.formId && (
+                <div className="mt-3 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={bao}
+                    disabled={daBao.has(cau.formId)}
+                    className="inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-semibold"
+                    style={{ minHeight: 32, color: "var(--text-muted)" }}
+                    title="Câu do AI soạn — báo sai thì câu bị tắt cho cả lớp"
+                  >
+                    <Flag size={13} /> {daBao.has(cau.formId) ? "Đã báo" : "Câu sai?"}
+                  </button>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Chế độ thi: đi lại giữa các câu và tự quyết khi nào nộp */}
+          {cheDoThi && (
+            <div className="mt-6 space-y-4">
+              <div className="flex items-center justify-center gap-3">
+                <button type="button" onClick={() => toiCau(idx - 1)} disabled={idx === 0} className="hw-icon-btn disabled:opacity-40" aria-label="Câu trước">
+                  <ArrowLeft size={18} />
+                </button>
+                <div className="flex flex-wrap gap-1.5 justify-center flex-1">
+                  {cauHoi.map((q, i) => (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => toiCau(i)}
+                      className="w-8 h-8 rounded-full text-xs font-bold tabular-nums"
+                      style={{
+                        background: i === idx ? `linear-gradient(135deg, ${col.c}, ${col.d})` : ketQua[i] ? `color-mix(in srgb, ${col.c} 18%, var(--bg-elevated))` : "var(--bg-elevated)",
+                        color: i === idx ? "#fff" : "var(--text-primary)",
+                        border: i === idx ? "none" : "1.5px solid var(--border)",
+                      }}
+                      title={ketQua[i] ? "Đã trả lời" : "Chưa trả lời"}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+                </div>
+                <button type="button" onClick={() => toiCau(idx + 1)} disabled={idx + 1 >= cauHoi.length} className="hw-icon-btn disabled:opacity-40" aria-label="Câu sau">
+                  <ArrowRight size={18} />
+                </button>
+              </div>
+              <div className="flex justify-center">
+                <BigButton onClick={nop} color={{ c: GREEN, d: GREEN_DARK }} pulse={daLam === cauHoi.length}>
+                  <Send size={17} /> Nộp bài{daLam < cauHoi.length ? ` · còn ${cauHoi.length - daLam}` : ""}
+                </BigButton>
+              </div>
+            </div>
           )}
         </div>
-      ) : (
-        <div className="grid gap-2" style={{ gridTemplateColumns: cau.phuongAn?.[0]?.imageUrl ? "1fr 1fr" : "1fr" }}>
-          {cau.phuongAn!.map((p) => {
-            const hienDung = hienPhanHoi && p.dung;
-            const hienSai = hienPhanHoi && daChon === p.id && !p.dung;
-            // Chế độ thi chỉ tô chỗ đã chọn bằng màu trung tính — tô xanh hay
-            // đỏ là để lộ đáp án, mà đó đúng là thứ chế độ thi phải giấu.
-            const dangChon = cheDoThi && daChon === p.id;
-            return (
-              <button
-                key={p.id}
-                onClick={() => traLoi(p.dung, p.id)}
-                disabled={daTraLoi && !cheDoThi}
-                className="px-3 py-3 rounded-xl text-sm font-semibold text-left"
-                style={{
-                  background: hienDung
-                    ? "rgba(74,124,89,.18)"
-                    : hienSai
-                      ? "rgba(185,64,64,.14)"
-                      : dangChon
-                        ? "color-mix(in srgb, var(--accent-primary) 14%, transparent)"
-                        : "var(--bg-elevated)",
-                  border: `1.5px solid ${
-                    hienDung ? GREEN : hienSai ? RED : dangChon ? "var(--accent-primary)" : "var(--border)"
-                  }`,
-                  color: "var(--text-primary)",
-                }}
-              >
-                {p.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.imageUrl} alt="" className="w-full rounded" style={{ height: 110, objectFit: "cover" }} />
-                ) : (
-                  p.label
-                )}
-                {hienDung && " ✓"}
-              </button>
-            );
-          })}
-        </div>
-      )}
 
-      {cau.formId && (
-        <div className="mt-3 text-center">
-          <button
-            onClick={bao}
-            disabled={daBao.has(cau.formId)}
-            className="text-xs px-2.5 py-1.5 rounded-lg"
-            style={{ color: "var(--text-muted)", background: "var(--bg-elevated)" }}
-            title="Câu này do AI soạn — báo sai thì nó sẽ bị tắt cho cả lớp"
-          >
-            {daBao.has(cau.formId) ? "Đã báo, cảm ơn bạn" : "⚠ Câu này sai"}
-          </button>
-        </div>
-      )}
+        <AnimatePresence>
+          {hienPhanHoi && (
+            <FeedbackSheet
+              key={`fb-${idx}`}
+              ok={!!traLoiCau?.correct}
+              retry={false}
+              autoMs={traLoiCau?.correct ? 900 : undefined}
+              word={dangGo ? cau.dapAn : cau.word}
+              given={dangGo && !traLoiCau?.correct ? traLoiCau?.given : undefined}
+              nghia={cau.nghia}
+              onListen={() => void playWord(cau.word)}
+              onNext={tiep}
+            />
+          )}
+        </AnimatePresence>
+      </div>
+    </Wrap>
+  );
+}
 
-      {hienPhanHoi && (
-        <div className="mt-4">
-          <p className="text-sm mb-2" style={{ color: "var(--text-primary)" }}>
-            <b style={{ color: traLoiCau?.correct ? GREEN : RED }}>
-              {traLoiCau?.correct ? "Đúng!" : "Chưa đúng."}
-            </b>{" "}
-            {cau.word}
-            {cau.nghia && ` — ${cau.nghia}`}
-          </p>
-          <button onClick={tiep} className="w-full py-2.5 rounded-xl font-bold text-sm"
-            style={{ background: "var(--accent-primary)", color: "#fff" }}>
-            {idx + 1 >= cauHoi.length ? "Xem kết quả" : "Câu tiếp →"}
-          </button>
-        </div>
-      )}
+function yeuCau(mode: QuizType): string {
+  if (mode.endsWith("-typing")) return "Gõ từ";
+  if (mode.endsWith("-meaning")) return "Chọn nghĩa";
+  if (mode.endsWith("-image")) return "Chọn hình";
+  return "Chọn từ";
+}
 
-      {/* Chế độ thi: đi lại giữa các câu, và tự quyết khi nào nộp. Không có
-          nút "câu tiếp" tự hiện sau khi trả lời như chế độ luyện tập, vì ở
-          đây trả lời xong chưa phải là xong — còn sửa được. */}
-      {cheDoThi && (
-        <div className="mt-4 space-y-2">
-          <div className="flex gap-2">
-            <button
-              onClick={() => toiCau(idx - 1)}
-              disabled={idx === 0}
-              className="flex-1 py-2.5 rounded-xl font-bold text-sm"
-              style={{
-                background: "var(--bg-elevated)",
-                color: "var(--text-primary)",
-                opacity: idx === 0 ? 0.4 : 1,
-              }}
-            >
-              ← Câu trước
-            </button>
-            <button
-              onClick={() => toiCau(idx + 1)}
-              disabled={idx + 1 >= cauHoi.length}
-              className="flex-1 py-2.5 rounded-xl font-bold text-sm"
-              style={{
-                background: "var(--accent-primary)",
-                color: "#fff",
-                opacity: idx + 1 >= cauHoi.length ? 0.4 : 1,
-              }}
-            >
-              Câu sau →
-            </button>
-          </div>
-
-          {/* Lưới số câu: chấm đặc là đã trả lời. Soát bài mà phải bấm tới lui
-              từng câu để tìm chỗ bỏ trống thì hết giờ mất. */}
-          <div className="flex flex-wrap gap-1 justify-center pt-1">
-            {cauHoi.map((q, i) => (
-              <button
-                key={q.id}
-                onClick={() => toiCau(i)}
-                className="w-7 h-7 rounded-lg text-xs font-bold tabular-nums"
-                style={{
-                  background:
-                    i === idx
-                      ? "var(--accent-primary)"
-                      : ketQua[i]
-                        ? "color-mix(in srgb, var(--accent-primary) 18%, transparent)"
-                        : "var(--bg-elevated)",
-                  color: i === idx ? "#fff" : "var(--text-primary)",
-                  border: "1px solid var(--border)",
-                }}
-                title={ketQua[i] ? "Đã trả lời" : "Chưa trả lời"}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </div>
-
-          <button
-            onClick={nop}
-            className="w-full py-2.5 rounded-xl font-bold text-sm"
-            style={{ background: "rgba(74,124,89,.15)", color: GREEN }}
-          >
-            Nộp bài
-            {daLam < cauHoi.length && ` — còn ${cauHoi.length - daLam} câu chưa làm`}
-          </button>
-        </div>
-      )}
-
-      {boQua.thieuAnh + boQua.thieuNghia + boQua.thieuViDu + boQua.thieuDangTu > 0 &&
-        idx === 0 && (
-        <p className="text-xs mt-4 text-center" style={{ color: "var(--text-muted)" }}>
-          {`Đã bỏ ${
-            boQua.thieuAnh + boQua.thieuNghia + boQua.thieuViDu + boQua.thieuDangTu
-          } lượt vì thẻ chưa đủ ${[
-            boQua.thieuAnh > 0 && "ảnh",
-            boQua.thieuNghia > 0 && "nghĩa",
-            boQua.thieuViDu > 0 && "câu ví dụ khoét lỗ được",
-            boQua.thieuDangTu > 0 && "câu chọn dạng từ",
-          ]
-            .filter(Boolean)
-            .join(" / ")}.`}
-        </p>
-      )}
-    </div>
+function Toggle({
+  on,
+  onChange,
+  icon,
+  label,
+  note,
+  hint,
+}: {
+  on: boolean;
+  onChange: (v: boolean) => void;
+  icon: React.ReactNode;
+  label: string;
+  note?: string;
+  hint?: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      onClick={() => onChange(!on)}
+      className="flex items-center gap-3 px-4 py-3 text-left"
+      style={{ borderRadius: 20, background: "var(--bg-elevated)", border: `1.5px solid ${on ? "var(--accent-primary)" : "var(--border)"}` }}
+    >
+      <span style={{ color: on ? "var(--accent-primary)" : "var(--text-muted)" }}>{icon}</span>
+      <span className="flex-1 min-w-0">
+        <span className="block text-sm font-bold">
+          {label}
+          {note && (
+            <span className="ml-1.5 font-extrabold tabular-nums" style={{ color: "var(--accent-primary)" }}>
+              {note}
+            </span>
+          )}
+        </span>
+        {hint && on && (
+          <span className="block text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
+            {hint}
+          </span>
+        )}
+      </span>
+      <span className="relative w-11 h-6 rounded-full transition-colors" style={{ background: on ? "var(--accent-primary)" : "var(--border)" }}>
+        <motion.span
+          className="absolute top-0.5 w-5 h-5 rounded-full bg-white"
+          animate={{ left: on ? 22 : 2 }}
+          transition={{ type: "spring", stiffness: 500, damping: 30 }}
+          style={{ boxShadow: "0 1px 3px rgba(0,0,0,.25)" }}
+        />
+      </span>
+    </button>
   );
 }

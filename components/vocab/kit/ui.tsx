@@ -456,7 +456,11 @@ export function BigButton({
       style={
         {
           maxWidth: full ? "none" : 420,
-          background: soft ? "var(--bg-elevated)" : `linear-gradient(135deg, ${c}, color-mix(in srgb, ${c} 70%, #F59E0B))`,
+          background: soft
+            ? "var(--bg-elevated)"
+            : color
+              ? `linear-gradient(135deg, color-mix(in srgb, ${c} 78%, #fff), ${c})`
+              : `linear-gradient(135deg, ${c}, color-mix(in srgb, ${c} 70%, #F59E0B))`,
           color: soft ? "var(--text-primary)" : "#fff",
           border: soft ? "2px solid var(--border)" : "none",
           "--edge": soft ? "var(--border)" : d,
