@@ -32,7 +32,7 @@ export function cungGoc(a: string, b: string): boolean {
   const m = Math.min(x.length, y.length);
   // Gốc của chữ ngắn hơn sau khi bỏ đuôi số nhiều / "e" câm: take → tak(ing), rules → rul(ing)
   const goc = (x.length <= y.length ? x : y).replace(/(?:es|s)$/, "").replace(/e$/, "");
-  const can = Math.min(m < 4 ? m : Math.min(5, Math.max(4, Math.ceil(m * 0.55))), Math.max(3, goc.length));
+  const can = Math.min(m < 4 ? m : Math.min(5, Math.max(4, Math.ceil(m * 0.6))), Math.max(3, goc.length));
   const chung = tienTo(x, y);
   if (chung < can) return false;
   if (chung === m && x.length !== y.length) {
