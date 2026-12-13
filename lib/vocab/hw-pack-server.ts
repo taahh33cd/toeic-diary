@@ -15,6 +15,7 @@ import { HW_SECTION_KEYS, type HwSectionKey } from "@/lib/homework/content";
 import { vnTodayKey } from "@/lib/homework/library";
 import { makeId, makeSlug } from "./deck";
 import { bamViDu } from "./wordform";
+import { loiBoPhuongAn } from "./wordform-check";
 import { isPack, orderModes } from "./hw-pack";
 
 export interface FoundPack {
@@ -94,7 +95,7 @@ export async function packWordForms(cards: { wordKey: string; example: string | 
     select: { id: true, wordKey: true, exampleHash: true, cloze: true, answer: true, distractors: true },
   });
   return rows
-    .filter((r) => hopLe.get(r.wordKey) === r.exampleHash)
+    .filter((r) => hopLe.get(r.wordKey) === r.exampleHash && loiBoPhuongAn(r.answer, r.distractors) === null)
     .map((r) => ({ id: r.id, wordKey: r.wordKey, cloze: r.cloze, answer: r.answer, distractors: r.distractors }));
 }
 

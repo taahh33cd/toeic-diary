@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { loiBoPhuongAn } from "@/lib/vocab/wordform-check";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireVocabUser } from "@/lib/vocab/guard";
@@ -45,7 +46,7 @@ export async function GET(req: Request) {
 
     // exampleHash chỉ dùng để lọc ở đây, không gửi ra client
     const forms = rows
-      .filter((r) => hopLe.get(r.wordKey) === r.exampleHash)
+      .filter((r) => hopLe.get(r.wordKey) === r.exampleHash && loiBoPhuongAn(r.answer, r.distractors) === null)
       .map((r) => ({
         id: r.id,
         wordKey: r.wordKey,
