@@ -569,7 +569,7 @@ export default function QuizRunner({
             ) : (
               sai.length > 0 && (
                 <div className="w-full flex flex-wrap justify-center gap-2">
-                  {sai.map((r, i) => (
+                  {[...new Set(sai.map((r) => r.word))].slice(0, 12).map((word) => ({ word })).map((r, i) => (
                     <button
                       key={i}
                       type="button"
