@@ -1302,3 +1302,12 @@ model VocabHwProgress {
   @@index([hwId, deckId])
   @@map("vocab_hw_progress")
 }
+
+/// Tuỳ chỉnh Học / Ôn từ vựng của từng người (lib/vocab/settings.ts)
+model VocabUserSettings {
+  userId    String   @id @map("user_id")
+  settings  Json     @default("{}")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("vocab_user_settings")
+}

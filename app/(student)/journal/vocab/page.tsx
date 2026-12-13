@@ -15,7 +15,8 @@ import DecksTab from "@/components/vocab/home/DecksTab";
 import LibraryTab from "@/components/vocab/home/LibraryTab";
 import { MissionsPanel } from "@/components/journal/missions/MissionsPanel";
 import { prefetchRoadmapToday, useRoadmapTodayVisible } from "@/components/roadmap/TodayBlock";
-import { getGameStats, tagWordLevels, wordIsDue, xepThuTuOn, type GameStats, type WordRow } from "@/lib/vocab/client";
+import { getGameStats, tagWordLevels, thuTuOn, wordIsDue, type GameStats, type WordRow } from "@/lib/vocab/client";
+import { useVocabSettings } from "@/lib/vocab/useVocabSettings";
 import { sharedJson } from "@/lib/shared-fetch";
 
 type Tab = "words" | "decks" | "library";
@@ -89,7 +90,9 @@ export default function VocabPage() {
         .sort((a, b) => (a.dueAt ? new Date(a.dueAt).getTime() : 0) - (b.dueAt ? new Date(b.dueAt).getTime() : 0)),
     [words]
   );
-  const thuTu = useMemo(() => xepThuTuOn(words), [words]);
+  const caiDat = useVocabSettings();
+  const thuTu = useMemo(() => thuTuOn(words, caiDat.review.pick), [words, caiDat.review.pick]);
+  const soTuPhien = caiDat.review.size === 0 ? thuTu.length : Math.min(caiDat.review.size, thuTu.length);
   // XP từ vựng hôm nay + chuỗi ngày; tải lại khi vừa ôn xong
   const [gstats, setGstats] = useState<GameStats | null>(null);
   useEffect(() => {
@@ -229,7 +232,8 @@ export default function VocabPage() {
           todayXp={gstats?.todayXp ?? 0}
           goal={gstats?.goal ?? 50}
           streak={gstats?.streak ?? 0}
-          onStart={() => startStudy(thuTu, "Ôn 10 từ")}
+          size={soTuPhien}
+          onStart={() => startStudy(thuTu, `Ôn ${soTuPhien} từ`)}
         />
       )}
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CardRow, ProgressRow } from "@/lib/vocab/client";
 import { recordVocabReview } from "@/lib/vocab/review-client";
 import { playWord } from "@/lib/vocab/audio";
@@ -9,6 +9,16 @@ import { motion } from "framer-motion";
 import { Check, CheckCheck, GraduationCap, Hand, RotateCcw, Volume2 } from "lucide-react";
 import { BigButton, FocusBar, GREEN, GREEN_DARK, RED, RED_DARK, Wrap } from "@/components/vocab/kit/ui";
 import { Pill } from "@/components/vocab/kit/game";
+import { DEFAULT_SETTINGS, type VocabSettings } from "@/lib/vocab/settings";
+
+function tron<T>(a: T[]): T[] {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
 
 interface Props {
   title: string;
@@ -28,6 +38,10 @@ interface Props {
   ketThuc?: React.ReactNode;
   /** Chữ trên nút thoát ở màn kết thúc. */
   exitLabel?: string;
+  /** Tuỳ chỉnh Học (lib/vocab/settings.ts); trang công khai để mặc định. */
+  learn?: VocabSettings["learn"];
+  /** Nút ⚙ đặt trên thanh tiến độ. */
+  extra?: React.ReactNode;
 }
 
 /**
@@ -46,6 +60,8 @@ export default function StudyDeck({
   onReview,
   ketThuc,
   exitLabel = "← Về bộ thẻ",
+  learn = DEFAULT_SETTINGS.learn,
+  extra,
 }: Props) {
   const progressByKey = useMemo(
     () => new Map(progress.map((p) => [p.wordKey, p])),
@@ -64,7 +80,8 @@ export default function StudyDeck({
     return [...pool].sort((a, b) => Number(denHan(b)) - Number(denHan(a)));
   }, [cards, dueOnly, progressByKey]);
 
-  const [queue, setQueue] = useState<CardRow[]>(banDau);
+  // Xáo trộn chỉ lúc mở phiên — đổi cài đặt giữa chừng không xáo lại thẻ đang học
+  const [queue, setQueue] = useState<CardRow[]>(() => (learn.shuffle ? tron(banDau) : banDau));
   const [flipped, setFlipped] = useState(false);
   const [thuoc, setThuoc] = useState<string[]>([]);
   const [latLai, setLatLai] = useState(0);
@@ -82,6 +99,18 @@ export default function StudyDeck({
   const [loi, setLoi] = useState<{ text: string; mat: boolean } | null>(null);
 
   const card = queue[0];
+  const truocLaNghia = learn.front === "meaning";
+
+  // Tự đọc: mặt trước là từ → đọc khi sang thẻ; mặt trước là nghĩa → đọc lúc lật (kẻo lộ đáp án)
+  const lanDoc = !learn.autoplay || !card ? null : truocLaNghia ? (flipped ? `${card.id}-${luot}` : null) : `${card.id}-${luot}`;
+  const docRef = useRef(card);
+  useEffect(() => {
+    docRef.current = card;
+  });
+  useEffect(() => {
+    const c = docRef.current;
+    if (lanDoc && c) void playWord(c.word, c.audioUrl ?? undefined);
+  }, [lanDoc]);
 
   const danhDau = useCallback(
     async (known: boolean) => {
@@ -171,11 +200,46 @@ export default function StudyDeck({
   const p = progressByKey.get(card.wordKey);
   const daLam = thuoc.length;
   const pct = Math.round((daLam / banDau.length) * 100);
+  const matTu = (
+    <>
+      <span className="hand" style={{ fontSize: "2.4rem", color: "var(--accent-primary)", lineHeight: 1.1 }}>
+        {card.word}
+      </span>
+      {card.ipa && (
+        <span className="font-mono text-sm" style={{ color: "var(--text-muted)" }}>
+          {card.ipa}
+        </span>
+      )}
+    </>
+  );
+  const goiYLat = <Hand size={20} className="mt-3 opacity-40" aria-label="Chạm hoặc Space để lật" />;
+  const matNghia = (
+    <>
+      <span className="text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
+        {card.meaningVi || <span style={{ color: "var(--text-muted)" }}>—</span>}
+      </span>
+      {card.imageUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={card.imageUrl} alt="" style={{ maxHeight: 140, objectFit: "contain", borderRadius: 16 }} />
+      )}
+      {card.example && (
+        <span className="text-sm italic px-3 py-2 rounded-2xl" style={{ background: "var(--bg-secondary)", color: "var(--text-primary)" }}>
+          “{card.example}”
+        </span>
+      )}
+      {p && p.repCount > 0 && (
+        <span className="text-xs font-semibold" style={{ color: "var(--text-muted)" }}>
+          ×{p.repCount}
+          {p.intervalDays > 0 && ` · ${p.intervalDays} ngày`}
+        </span>
+      )}
+    </>
+  );
 
   return (
     <Wrap>
       <div style={{ color: "var(--text-primary)" }}>
-        <FocusBar pct={pct} color={{ c: GREEN, d: GREEN_DARK }} count={`${daLam}/${banDau.length}`} exit={onExit} />
+        <FocusBar pct={pct} color={{ c: GREEN, d: GREEN_DARK }} count={`${daLam}/${banDau.length}`} exit={onExit} extra={extra} />
 
         {loi && (
           <p
@@ -209,39 +273,11 @@ export default function StudyDeck({
             }
             front={
               <>
-                <span className="hand" style={{ fontSize: "2.4rem", color: "var(--accent-primary)", lineHeight: 1.1 }}>
-                  {card.word}
-                </span>
-                {card.ipa && (
-                  <span className="font-mono text-sm" style={{ color: "var(--text-muted)" }}>
-                    {card.ipa}
-                  </span>
-                )}
-                <Hand size={20} className="mt-3 opacity-40" aria-label="Chạm hoặc Space để lật" />
+                {truocLaNghia ? matNghia : matTu}
+                {goiYLat}
               </>
             }
-            back={
-              <>
-                <span className="text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
-                  {card.meaningVi || <span style={{ color: "var(--text-muted)" }}>—</span>}
-                </span>
-                {card.imageUrl && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={card.imageUrl} alt="" style={{ maxHeight: 140, objectFit: "contain", borderRadius: 16 }} />
-                )}
-                {card.example && (
-                  <span className="text-sm italic px-3 py-2 rounded-2xl" style={{ background: "var(--bg-secondary)", color: "var(--text-primary)" }}>
-                    “{card.example}”
-                  </span>
-                )}
-                {p && p.repCount > 0 && (
-                  <span className="text-xs font-semibold" style={{ color: "var(--text-muted)" }}>
-                    ×{p.repCount}
-                    {p.intervalDays > 0 && ` · ${p.intervalDays} ngày`}
-                  </span>
-                )}
-              </>
-            }
+            back={truocLaNghia ? matTu : matNghia}
           />
         </div>
 

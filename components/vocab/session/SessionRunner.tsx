@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { WordLookupOff } from "@/components/shared/WordLookupProvider";
 import FlipCard from "@/components/vocab/FlipCard";
 import { LevelBadge, fmtIpa } from "@/components/vocab/home/shared";
@@ -9,6 +9,8 @@ import { playWord } from "@/lib/vocab/audio";
 import { O_TRONG, taoChoTrong } from "@/lib/vocab/cloze";
 import { finishGame, type CardRow, type GameFinishResult, type ProgressRow, type WordRow } from "@/lib/vocab/client";
 import { sfx } from "@/lib/vocab/sfx";
+import { DEFAULT_SETTINGS, type VocabSettings } from "@/lib/vocab/settings";
+import { useVocabSettings } from "@/lib/vocab/useVocabSettings";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Flame, Hand, RotateCcw, Sparkles, Trophy, Volume2 } from "lucide-react";
 import {
@@ -73,12 +75,14 @@ export function fromCard(c: CardRow, p: ProgressRow | undefined, level?: string 
   };
 }
 
-type Kind = "learn" | "mcq" | "cloze" | "listen" | "type" | "listenType";
+/** mcqVi = hướng Việt→Anh của câu chọn nghĩa: cho nghĩa, chọn từ. */
+type Kind = "learn" | "mcq" | "mcqVi" | "cloze" | "listen" | "type" | "listenType";
 
 /** Lời nhắc ngắn trên thẻ câu hỏi */
 const TEN_DANG: Record<Kind, string> = {
   learn: "Từ mới",
   mcq: "Chọn nghĩa",
+  mcqVi: "Chọn từ",
   cloze: "Chọn từ",
   listen: "Chọn từ",
   type: "Gõ từ",
@@ -89,6 +93,7 @@ const TEN_DANG: Record<Kind, string> = {
 const KIND_MODE: Record<Kind, string> = {
   learn: "learn",
   mcq: "word-to-meaning",
+  mcqVi: "meaning-to-word",
   cloze: "cloze-to-word",
   listen: "listen-to-word",
   type: "meaning-to-typing",
@@ -96,6 +101,11 @@ const KIND_MODE: Record<Kind, string> = {
 };
 
 const mauDang = (k: Kind): Mau => (k === "learn" ? { c: GREEN, d: GREEN_DARK } : modeColor(KIND_MODE[k]));
+
+type Cfg = VocabSettings["review"];
+/** Cài đặt Ôn chụp lúc mở phiên — đổi giữa chừng không làm lệch phiên đang chạy. */
+const CfgCtx = createContext<Cfg>(DEFAULT_SETTINGS.review);
+const useCfg = () => useContext(CfgCtx);
 
 const QUICK_SECONDS = 60;
 const NORMAL_SIZE = 10;
@@ -173,7 +183,10 @@ function lechMotChu(a: string, b: string): boolean {
 
 // ── Bộ máy chọn câu ─────────────────────────────────────────────────────────
 
-function khoiTao(ds: SessionWord[]): Record<string, Track> {
+/** Mức thấp nhất của từ: "đúng 1 lần là thuộc" thì mọi từ bắt đầu ngay bước cuối. */
+const mucDay = (cfg: Cfg): Stage => (cfg.masterAfter === 1 ? 1 : 0);
+
+function khoiTao(ds: SessionWord[], cfg: Cfg): Record<string, Track> {
   const tracks: Record<string, Track> = {};
   ds.forEach((w, i) => {
     if (tracks[w.wordKey]) return;
@@ -181,7 +194,7 @@ function khoiTao(ds: SessionWord[]): Record<string, Track> {
     tracks[w.wordKey] = {
       w,
       order: i,
-      stage: !moi && w.repCount >= THUOC_LAU ? 1 : 0,
+      stage: cfg.masterAfter === 1 || (!moi && w.repCount >= THUOC_LAU) ? 1 : 0,
       wrong: 0,
       firstDone: false,
       learn: moi,
@@ -209,7 +222,12 @@ export default function SessionRunner(props: {
   exitLabel?: string;
   preset?: "normal" | "quick";
 }) {
-  const size = props.preset === "quick" ? QUICK_SIZE : NORMAL_SIZE;
+  const live = useVocabSettings();
+  const [cfg] = useState<Cfg>(() =>
+    // Ôn nhanh 1 phút: không bấm giờ từng câu (đã có đồng hồ chung)
+    props.preset === "quick" ? { ...live.review, timer: 0 } : live.review,
+  );
+  const size = props.preset === "quick" ? QUICK_SIZE : cfg.size === 0 ? Math.max(1, props.words.length) : cfg.size || NORMAL_SIZE;
   // Mỗi "vòng" là một phiên mới: ôn tiếp các từ còn lại, hoặc ôn lại từ khó
   const [vong, setVong] = useState(() => {
     const list = props.words.slice(0, size);
@@ -223,7 +241,11 @@ export default function SessionRunner(props: {
       }
     : null;
   const onRetry = (list: SessionWord[]) => setVong((v) => ({ id: v.id + 1, list, used: v.used }));
-  return <PhienOn key={vong.id} {...props} words={vong.list} onMore={onMore} onRetry={onRetry} />;
+  return (
+    <CfgCtx.Provider value={cfg}>
+      <PhienOn key={vong.id} {...props} words={vong.list} size={size} onMore={onMore} onRetry={onRetry} />
+    </CfgCtx.Provider>
+  );
 }
 
 function PhienOn({
@@ -232,9 +254,11 @@ function PhienOn({
   onExit,
   exitLabel = "← Về sổ từ vựng",
   preset = "normal",
+  size,
   onMore,
   onRetry,
 }: {
+  size: number;
   words: SessionWord[];
   pool?: SessionWord[];
   title: string;
@@ -244,6 +268,7 @@ function PhienOn({
   onMore: (() => void) | null;
   onRetry: (list: SessionWord[]) => void;
 }) {
+  const cfg = useCfg();
   const [kho] = useState(() => (pool && pool.length > words.length ? pool : words));
   const coNghia = useMemo(() => kho.filter((w) => w.meaningVi), [kho]);
 
@@ -256,24 +281,41 @@ function PhienOn({
       const nghiaKhac = tron(coNghia.filter((x) => x.wordKey !== w.wordKey && x.meaningVi !== w.meaningVi)).map((x) => x.meaningVi!);
       const tuKhac = tron(kho.filter((x) => x.wordKey !== w.wordKey && chuan(x.word) !== chuan(w.word))).map((x) => x.word);
       const cloze = w.example ? taoChoTrong(w.example, w.word) : null;
+      const k = cfg.kinds;
+      const coMcq = !!w.meaningVi && nghiaKhac.length >= 3;
+      const coTu = tuKhac.length >= 3;
+      const mcqKind = (): Kind => (cfg.direction === "vi-en" ? "mcqVi" : cfg.direction === "both" && Math.random() < 0.5 ? "mcqVi" : "mcq");
       const nhanDien: Kind[] = [];
-      if (w.meaningVi && nghiaKhac.length >= 3) nhanDien.push("mcq");
-      if (cloze && tuKhac.length >= 3) nhanDien.push("cloze");
-      if (tuKhac.length >= 3) nhanDien.push("listen");
-      const go: Kind[] = w.meaningVi ? ["type", "type", "listenType"] : ["listenType"];
-      const ung = t.stage === 0 && nhanDien.length ? nhanDien : go;
-      const khacTruoc = ung.filter((k) => k !== truoc);
+      if (k.mcq && coMcq) nhanDien.push(mcqKind());
+      if (k.cloze && cloze && coTu) nhanDien.push("cloze");
+      if (k.listen && coTu) nhanDien.push("listen");
+      const go: Kind[] = [];
+      if (k.type && w.meaningVi) go.push("type", "type");
+      if (k.listenType) go.push("listenType");
+      // Không dạng nào bật ra được câu cho từ này (vd. chỉ bật Điền câu mà từ
+      // không có ví dụ) → dùng dạng gõ/trắc nghiệm mặc định, kẻo kẹt phiên.
+      const duPhong: Kind[] = w.meaningVi ? ["type"] : coTu ? ["listen"] : ["listenType"];
+      const buocCuoi = t.stage >= 1;
+      let ung: Kind[];
+      if (!buocCuoi) ung = nhanDien.length ? nhanDien : go.length ? go : duPhong;
+      else if (cfg.finalTyping) ung = go.length ? go : nhanDien.length ? nhanDien : duPhong;
+      else ung = [...nhanDien, ...go].length ? [...nhanDien, ...go] : duPhong;
+      const khacTruoc = ung.filter((x) => x !== truoc);
       const ds = khacTruoc.length ? khacTruoc : ung;
       const kind = ds[Math.floor(Math.random() * ds.length)];
       const opts =
-        kind === "mcq" ? tron([w.meaningVi!, ...nghiaKhac.slice(0, 3)]) : kind === "cloze" || kind === "listen" ? tron([w.word, ...tuKhac.slice(0, 3)]) : undefined;
+        kind === "mcq"
+          ? tron([w.meaningVi!, ...nghiaKhac.slice(0, 3)])
+          : kind === "mcqVi" || kind === "cloze" || kind === "listen"
+            ? tron([w.word, ...tuKhac.slice(0, 3)])
+            : undefined;
       return { ...base, kind, opts, cloze };
     },
-    [kho, coNghia]
+    [kho, coNghia, cfg]
   );
 
   const [eng, setEng] = useState<Engine>(() => {
-    const tracks = khoiTao(words);
+    const tracks = khoiTao(words, cfg);
     const t = chonTu(tracks, 0, null);
     return { tracks, step: 0, cur: t ? taoCau(t, 0, null) : null };
   });
@@ -338,7 +380,7 @@ function PhienOn({
       setSoCau((n) => n + 1);
       if (!t.firstDone) {
         const quizType =
-          item.kind === "mcq" ? "word-to-meaning" : item.kind === "cloze" ? "cloze-to-word" : item.kind === "listen" ? "listen-to-word" : item.kind === "type" ? "meaning-to-typing" : "listen-to-typing";
+          item.kind === "mcq" ? "word-to-meaning" : item.kind === "mcqVi" ? "meaning-to-word" : item.kind === "cloze" ? "cloze-to-word" : item.kind === "listen" ? "listen-to-word" : item.kind === "type" ? "meaning-to-typing" : "listen-to-typing";
         void recordVocabReview({ outcome: { kind: "quiz", word: t.w.word, correct: dung, answerMs, quizType } });
         setResults((r) => [...r, dung]);
         if (dung) {
@@ -369,7 +411,7 @@ function PhienOn({
           moi.stage = (cu.stage + 1) as Stage;
           moi.due = e.step + 5;
         } else {
-          moi.stage = 0;
+          moi.stage = mucDay(cfg);
           moi.wrong = cu.wrong + 1;
           moi.due = e.step + 3;
           if (moi.wrong >= XEM_LAI_SAU && !cu.relearned) {
@@ -380,7 +422,7 @@ function PhienOn({
         return { ...e, tracks: { ...e.tracks, [item.key]: moi } };
       });
     },
-    [item, eng.tracks, combo]
+    [item, eng.tracks, combo, cfg]
   );
 
   const tiep = useCallback(() => {
@@ -517,7 +559,7 @@ function PhienOn({
               )}
               {onMore && (
                 <BigButton onClick={onMore} pulse>
-                  {preset === "quick" ? "Chơi tiếp 1 phút" : "Ôn tiếp 10 từ"} <ArrowRight size={18} />
+                  {preset === "quick" ? "Chơi tiếp 1 phút" : `Ôn tiếp ${size} từ`} <ArrowRight size={18} />
                 </BigButton>
               )}
               <BigButton onClick={onExit} soft>
@@ -574,7 +616,7 @@ function PhienOn({
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               >
                 {item.kind === "learn" && t && <LearnEx w={t.w} onNext={tiep} />}
-                {(item.kind === "mcq" || item.kind === "cloze" || item.kind === "listen") && t && (
+                {(item.kind === "mcq" || item.kind === "mcqVi" || item.kind === "cloze" || item.kind === "listen") && t && (
                   <ChoiceEx item={item} w={t.w} onAnswer={traLoi} onNext={tiep} />
                 )}
                 {(item.kind === "type" || item.kind === "listenType") && t && <TypeEx item={item} w={t.w} onAnswer={traLoi} onNext={tiep} />}
@@ -645,8 +687,11 @@ function useKeys(handler: (e: KeyboardEvent) => void, inInputs = false) {
 }
 
 /** Khung đề bài: bo 28px, phủ nhẹ màu dạng câu, nhãn ngắn ở trên. */
-function DeBai({ item, children, vien }: { item: Item; children: React.ReactNode; vien?: boolean | null }) {
+function DeBai({ item, children, vien, han }: { item: Item; children: React.ReactNode; vien?: boolean | null; han?: { giay: number; chay: boolean } }) {
   const mau = mauDang(item.kind);
+  const cfg = useCfg();
+  const soBuoc = cfg.masterAfter;
+  const buoc = item.stage - mucDay(cfg);
   return (
     <motion.div
       className="relative px-5 pt-4 pb-6 mb-4 text-center overflow-hidden"
@@ -668,30 +713,83 @@ function DeBai({ item, children, vien }: { item: Item; children: React.ReactNode
         {item.kind === "learn" ? <Sparkles size={13} /> : <ModeIcon mode={KIND_MODE[item.kind]} size={13} />}
         {TEN_DANG[item.kind]}
         {item.kind !== "learn" && (
-          <span className="flex gap-0.5 ml-0.5" aria-label={`Bước ${item.stage + 1}/2`}>
-            {[0, 1].map((i) => (
-              <i key={i} className="block w-2 h-2 rounded-full" style={i <= item.stage ? { background: "#fff" } : { border: "1.5px solid rgba(255,255,255,.75)" }} />
-            ))}
-          </span>
+          soBuoc > 1 && (
+            <span className="flex gap-0.5 ml-0.5" aria-label={`Bước ${buoc + 1}/${soBuoc}`}>
+              {Array.from({ length: soBuoc }, (_, i) => (
+                <i key={i} className="block w-2 h-2 rounded-full" style={i <= buoc ? { background: "#fff" } : { border: "1.5px solid rgba(255,255,255,.75)" }} />
+              ))}
+            </span>
+          )
         )}
         {item.wrong > 0 && item.kind !== "learn" && <RotateCcw size={12} aria-label={`Hỏi lại, đã sai ${item.wrong} lần`} />}
       </span>
       {children}
+      {han && <HanGio giay={han.giay} chay={han.chay} mau={mau} />}
     </motion.div>
   );
 }
 
+/** Vạch đếm ngược mỗi câu (chỉ để nhìn; hết giờ do setTimeout trong dạng bài lo). */
+function HanGio({ giay, chay, mau }: { giay: number; chay: boolean; mau: Mau }) {
+  // CSS animation thay vì framer: dừng đúng chỗ khi đã trả lời (paused), không nhảy về
+  return (
+    <div className="absolute left-0 right-0 bottom-0 h-1.5" style={{ background: "color-mix(in srgb, var(--border) 70%, transparent)" }} aria-hidden="true">
+      <style>{"@keyframes hg-run{from{transform:scaleX(1)}to{transform:scaleX(0)}}"}</style>
+      <div
+        className="h-full w-full origin-left"
+        style={{
+          background: `linear-gradient(90deg, ${mau.c}, ${mau.d})`,
+          animation: `hg-run ${giay}s linear forwards`,
+          animationPlayState: chay ? "running" : "paused",
+        }}
+      />
+    </div>
+  );
+}
+
+/** Hết giờ thì gọi onHet — chỉ chạy khi bật bấm giờ và câu chưa trả lời. */
+function useHanGio(chay: boolean, onHet: () => void) {
+  const { timer } = useCfg();
+  const ref = useRef(onHet);
+  useEffect(() => {
+    ref.current = onHet;
+  });
+  useEffect(() => {
+    if (!timer || !chay) return;
+    const id = setTimeout(() => ref.current(), timer * 1000);
+    return () => clearTimeout(id);
+  }, [timer, chay]);
+  return timer ? { giay: timer, chay } : undefined;
+}
+
+const ipaNeu = (cfg: Cfg, w: SessionWord) => (cfg.showIpa ? fmtIpa(w.ipa) : null);
+
 function TuLon({ w }: { w: SessionWord }) {
+  const cfg = useCfg();
   return (
     <div className="py-2">
       <p className="hand" style={{ fontSize: "2.8rem", color: "var(--accent-primary)", lineHeight: 1.1 }}>
         {w.word}
       </p>
-      {fmtIpa(w.ipa) && (
+      {ipaNeu(cfg, w) && (
         <p className="font-mono text-sm mt-1.5" style={{ color: "var(--text-muted)" }}>
           {fmtIpa(w.ipa)}
         </p>
       )}
+    </div>
+  );
+}
+
+/** Đề của câu Việt→Anh: nghĩa (kèm ảnh nếu bật). */
+function NghiaLon({ w }: { w: SessionWord }) {
+  const cfg = useCfg();
+  return (
+    <div className="py-2 flex flex-col items-center gap-2">
+      {cfg.showImage && w.imageUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={w.imageUrl} alt="" style={{ maxHeight: 120, objectFit: "contain", borderRadius: 16 }} />
+      )}
+      <p className="text-[1.6rem] font-bold leading-snug">{w.meaningVi}</p>
     </div>
   );
 }
@@ -714,7 +812,11 @@ function CauDien({ text, mau }: { text: string; mau: Mau }) {
 }
 
 function LearnEx({ w, onNext }: { w: SessionWord; onNext: () => void }) {
+  const cfg = useCfg();
   const [flipped, setFlipped] = useState(false);
+  useEffect(() => {
+    if (cfg.autoplay) void playWord(w.word, w.audioUrl ?? undefined).catch(() => undefined);
+  }, [cfg.autoplay, w]);
   useKeys((e) => {
     if (e.key === " ") {
       e.preventDefault();
@@ -731,7 +833,7 @@ function LearnEx({ w, onNext }: { w: SessionWord; onNext: () => void }) {
           cardKey={w.wordKey}
           flipped={flipped}
           onFlip={() => setFlipped((f) => !f)}
-          height={w.imageUrl ? 330 : 280}
+          height={cfg.showImage && w.imageUrl ? 360 : 280}
           enter={false}
           overlay={
             <button
@@ -752,9 +854,9 @@ function LearnEx({ w, onNext }: { w: SessionWord; onNext: () => void }) {
               <span className="hand" style={{ fontSize: "2.4rem", color: "var(--accent-primary)", lineHeight: 1.1 }}>
                 {w.word}
               </span>
-              {fmtIpa(w.ipa) && (
+              {ipaNeu(cfg, w) && (
                 <span className="font-mono text-sm" style={{ color: "var(--text-muted)" }}>
-                  {fmtIpa(w.ipa)}
+                  {ipaNeu(cfg, w)}
                 </span>
               )}
               <LevelBadge level={w.level} prefix />
@@ -766,6 +868,10 @@ function LearnEx({ w, onNext }: { w: SessionWord; onNext: () => void }) {
               <span className="text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
                 {w.meaningVi || "—"}
               </span>
+              {cfg.showImage && w.imageUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={w.imageUrl} alt="" style={{ maxHeight: 120, objectFit: "contain", borderRadius: 16 }} />
+              )}
               {w.example && (
                 <span className="text-sm italic px-3 py-2 rounded-2xl" style={{ background: "var(--bg-secondary)", color: "var(--text-primary)" }}>
                   “{w.example}”
@@ -787,6 +893,7 @@ function ChoiceEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; o
   const opts = item.opts ?? [];
   const dungIdx = opts.indexOf(kind === "mcq" ? w.meaningVi! : w.word);
   const mau = mauDang(kind);
+  const cfg = useCfg();
   const [t0] = useState(bayGio);
   const [chon, setChon] = useState<number | null>(null);
   const luc = useRef(0);
@@ -794,9 +901,9 @@ function ChoiceEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; o
   const nghe = useCallback(() => void playWord(w.word, w.audioUrl ?? undefined).catch(() => undefined), [w]);
 
   useEffect(() => {
-    if (kind === "listen") nghe();
+    if (kind === "listen" || (kind === "mcq" && cfg.autoplay)) nghe();
     return () => clearTimeout(timer.current);
-  }, [kind, nghe]);
+  }, [kind, nghe, cfg.autoplay]);
 
   const pick = (i: number) => {
     if (chon !== null) return;
@@ -810,6 +917,8 @@ function ChoiceEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; o
       timer.current = setTimeout(onNext, 900);
     }
   };
+  // Hết giờ = sai (chon = -1: hiện đáp án đúng, không ô nào bị tô đỏ)
+  const han = useHanGio(chon === null, () => pick(-1));
   const next = () => {
     clearTimeout(timer.current);
     onNext();
@@ -826,8 +935,9 @@ function ChoiceEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; o
 
   return (
     <div>
-      <DeBai item={item} vien={chon === null ? null : chon === dungIdx}>
+      <DeBai item={item} vien={chon === null ? null : chon === dungIdx} han={han}>
         {kind === "mcq" && <TuLon w={w} />}
+        {kind === "mcqVi" && <NghiaLon w={w} />}
         {kind === "cloze" && item.cloze && <CauDien text={item.cloze} mau={mau} />}
         {kind === "listen" && <ListenButton onPlay={nghe} color={mau} />}
       </DeBai>
@@ -840,9 +950,10 @@ function ChoiceEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; o
         {chon !== null && (
           <FeedbackSheet
             ok={chon === dungIdx}
+            title={chon === -1 ? "Hết giờ" : undefined}
             autoMs={900}
             word={w.word}
-            ipa={fmtIpa(w.ipa)}
+            ipa={ipaNeu(cfg, w)}
             nghia={w.meaningVi}
             onListen={nghe}
             onNext={next}
@@ -856,6 +967,7 @@ function ChoiceEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; o
 function TypeEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; onAnswer: Answer; onNext: () => void }) {
   const listen = item.kind === "listenType";
   const mau = mauDang(item.kind);
+  const cfg = useCfg();
   const [t0] = useState(bayGio);
   const [val, setVal] = useState("");
   // null: chưa trả lời · "dung" · "sai" (gõ sai) · "bo" (bấm Không biết)
@@ -903,16 +1015,21 @@ function TypeEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; onA
     }
   }, true);
 
+  const han = useHanGio(kq === null, khongBiet);
   const gan = kq === "sai" && lechMotChu(chuan(val), chuan(w.word));
   const sai = kq === "sai" || kq === "bo";
 
   return (
     <div>
-      <DeBai item={item} vien={kq === null ? null : kq === "dung"}>
+      <DeBai item={item} vien={kq === null ? null : kq === "dung"} han={han}>
         {listen ? (
           <ListenButton onPlay={nghe} color={mau} />
         ) : (
           <div className="py-2 flex flex-col gap-2">
+            {cfg.showImage && w.imageUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={w.imageUrl} alt="" className="mx-auto" style={{ maxHeight: 120, objectFit: "contain", borderRadius: 16 }} />
+            )}
             <p className="text-[1.6rem] font-bold leading-snug">{w.meaningVi}</p>
             {item.cloze && (
               <p className="text-[15px] leading-relaxed" style={{ fontFamily: "Lora, serif", color: "var(--text-muted)" }}>
@@ -939,14 +1056,14 @@ function TypeEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; onA
         }
       />
       <AnimatePresence>
-        {kq === "dung" && <FeedbackSheet ok autoMs={950} word={w.word} ipa={fmtIpa(w.ipa)} nghia={w.meaningVi} onListen={nghe} onNext={next} />}
+        {kq === "dung" && <FeedbackSheet ok autoMs={950} word={w.word} ipa={ipaNeu(cfg, w)} nghia={w.meaningVi} onListen={nghe} onNext={next} />}
         {sai && (
           <FeedbackSheet
             ok={false}
             title={kq === "bo" ? "Đáp án" : gan ? "Gần đúng" : undefined}
             word={w.word}
             given={kq === "sai" ? val : undefined}
-            ipa={fmtIpa(w.ipa)}
+            ipa={ipaNeu(cfg, w)}
             nghia={w.meaningVi}
             onListen={nghe}
             nextDisabled={!goLaiDung}

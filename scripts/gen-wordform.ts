@@ -18,6 +18,22 @@ const GHI = process.argv.includes("--ghi");
 const TRAN = Number(process.argv.find((a) => /^\d+$/.test(a)) ?? 0);
 const CO_LO = 12;
 
+/**
+ * Từ điển tiếng Anh (devDependency) để loại nhiễu bịa như "corporateed",
+ * "partnershipd" — luật cứng trong wordform-check không bắt được loại này.
+ * Thiếu gói thì vẫn chạy, chỉ báo một dòng.
+ */
+async function taiTuDien(): Promise<Set<string> | null> {
+  const ten = "an-array-of-english-words";
+  try {
+    const m = await import(ten);
+    return new Set(((m.default ?? m) as string[]).map((w) => w.toLowerCase()));
+  } catch {
+    console.warn("(không có an-array-of-english-words — bỏ qua bước kiểm từ có thật)");
+    return null;
+  }
+}
+
 async function main() {
   const the = await prisma.vocabCard.findMany({
     where: { example: { not: null } },
@@ -51,10 +67,12 @@ async function main() {
   const dem: Record<LyDoLoai, number> = {
     "khong-khoet-duoc": khongKhoetDuoc,
     "ai-khong-sinh-duoc": 0,
+    "sai-dang-tu": 0,
     "nhieu-dap-an": 0,
     "lech-dap-an": 0,
   };
   let daGhi = 0;
+  const tuDien = await taiTuDien();
   const viDuLoai: string[] = [];
 
   for (let i = 0; i < canLam.length; i += CO_LO) {
@@ -68,6 +86,14 @@ async function main() {
     } catch (e) {
       console.log(` LỖI: ${e instanceof Error ? e.message : e}`);
       continue;
+    }
+    // Nhiễu không có trong từ điển (chữ ghép có cách/gạch nối thì bỏ qua)
+    if (tuDien) {
+      kq.dat = kq.dat.filter((d) => {
+        const bia = d.distractors.find((x) => !/[\s-]/.test(x) && !tuDien.has(x.toLowerCase()));
+        if (bia) kq.loai.push({ de: d, vi: "sai-dang-tu", chiTiet: `không có trong từ điển "${bia}"` });
+        return !bia;
+      });
     }
     for (const l of kq.loai) {
       dem[l.vi]++;
@@ -95,6 +121,7 @@ async function main() {
   const pc = (n: number) => `${n} (${Math.round((n / canLam.length) * 100)}%)`;
   console.log(`\n${"─".repeat(56)}`);
   console.log(`AI không sinh nổi 3 nhiễu : ${pc(dem["ai-khong-sinh-duoc"])}`);
+  console.log(`Nhiễu khác gốc / bịa      : ${pc(dem["sai-dang-tu"])}`);
   console.log(`Kiểm chéo thấy >1 đáp án  : ${pc(dem["nhieu-dap-an"])}`);
   console.log(`Kiểm chéo chọn khác đáp án: ${pc(dem["lech-dap-an"])}`);
   console.log(`${GHI ? "ĐÃ GHI" : "SẼ GHI"}                    : ${pc(daGhi)}`);

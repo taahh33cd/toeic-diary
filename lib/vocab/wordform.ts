@@ -22,6 +22,7 @@
 import { createHash } from "node:crypto";
 import { GoogleGenAI } from "@google/genai";
 import { O_TRONG, taoChoTrong } from "./cloze";
+import { loiBoPhuongAn } from "./wordform-check";
 
 /** Một câu đã sẵn sàng đem đi soạn phương án. */
 export interface DeKhoet {
@@ -38,7 +39,7 @@ export interface BoPhuongAn extends DeKhoet {
   distractors: string[];
 }
 
-export type LyDoLoai = "khong-khoet-duoc" | "ai-khong-sinh-duoc" | "nhieu-dap-an" | "lech-dap-an";
+export type LyDoLoai = "khong-khoet-duoc" | "ai-khong-sinh-duoc" | "sai-dang-tu" | "nhieu-dap-an" | "lech-dap-an";
 
 export function bamViDu(example: string): string {
   return createHash("sha1").update(example.trim()).digest("hex").slice(0, 16);
@@ -217,6 +218,12 @@ export async function soanLo(
     );
     if (duy.length !== 3) {
       loai.push({ de: d, vi: "ai-khong-sinh-duoc", chiTiet: `${duy.length} nhiễu` });
+      return;
+    }
+    // Luật cứng trước lượt kiểm chéo: nhiễu khác gốc / dạng sở hữu / cụm chữ
+    const sai = loiBoPhuongAn(d.answer, duy);
+    if (sai) {
+      loai.push({ de: d, vi: "sai-dang-tu", chiTiet: sai });
       return;
     }
     deKiem.push({ cloze: d.cloze, pa: [d.answer, ...duy] });

@@ -9,12 +9,18 @@ import SessionRunner, { fromCard } from "@/components/vocab/session/SessionRunne
 import DeckEditor from "@/components/vocab/DeckEditor";
 import ShareDeck from "@/components/vocab/ShareDeck";
 import QuizRunner from "@/components/vocab/QuizRunner";
+import StudyDeck from "@/components/vocab/StudyDeck";
+import DeckPractice from "@/components/vocab/deck/DeckPractice";
+import VocabSettingsSheet from "@/components/vocab/session/VocabSettingsSheet";
+import { useVocabSettings } from "@/lib/vocab/useVocabSettings";
+import { chonTuOn, reviewCustomised, reviewSummary } from "@/lib/vocab/settings";
+import { Brain, Layers, RefreshCw, Settings2 } from "lucide-react";
 import { ProgressBar } from "@/components/vocab/home/DecksTab";
 import { LevelBadge, SpeakButton, chipStyle, fmtIpa, levelLabel } from "@/components/vocab/home/shared";
 import { deleteDeck, getDeck, type DeckDetail, type ProgressRow } from "@/lib/vocab/client";
 import { docBoThe, luuBoThe, xoaBoThe } from "@/lib/vocab/offline-deck";
 
-type Man = "danhsach" | "hoc" | "hoc-den-han" | "sua" | "quiz";
+type Man = "danhsach" | "hoc" | "luyen" | "on" | "sua" | "quiz";
 type Loc = "all" | "due" | "learning" | "mastered";
 
 function trangThai(p: ProgressRow | undefined): Exclude<Loc, "all"> {
@@ -41,6 +47,9 @@ export default function DeckDetailPage() {
   const [chiaSe, setChiaSe] = useState(false);
   /** Thời điểm của bản lưu đang hiện; null = dữ liệu tươi từ server. */
   const [banLuu, setBanLuu] = useState<number | null>(null);
+  const caiDat = useVocabSettings();
+  /** Đang mở bảng ⚙ nào */
+  const [moCaiDat, setMoCaiDat] = useState<"review" | "learn" | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -130,14 +139,44 @@ export default function DeckDetailPage() {
     );
   }
 
-  if (man !== "danhsach") {
+  const sheet = <VocabSettingsSheet open={moCaiDat !== null} onClose={() => setMoCaiDat(null)} section={moCaiDat ?? "review"} />;
+
+  if (man === "hoc") {
+    return (
+      <>
+        <StudyDeck
+          title={deck.title}
+          cards={deck.cards}
+          progress={progress}
+          learn={caiDat.learn}
+          onExit={() => setMan("danhsach")}
+          extra={
+            <button type="button" onClick={() => setMoCaiDat("learn")} className="hw-icon-btn" aria-label="Tuỳ chỉnh Học" title="Tuỳ chỉnh Học">
+              <Settings2 size={18} />
+            </button>
+          }
+        />
+        {sheet}
+      </>
+    );
+  }
+
+  if (man === "luyen") {
+    return <DeckPractice deckId={deck.id} title={deck.title} cards={deck.cards} onExit={() => setMan("danhsach")} />;
+  }
+
+  // Từ cho phiên Ôn theo tuỳ chỉnh "Từ nào"; SessionRunner tự cắt theo số từ mỗi phiên
+  const tuOn = chonTuOn(deck.cards, caiDat.review.pick, (c) => {
+    const p = tdTheoKey.get(c.wordKey);
+    return { due: trangThai(p) === "due", mastered: !!p?.mastered, wrong: p?.wrongCount ?? 0, t: p?.dueAt ? new Date(p.dueAt).getTime() : 0 };
+  });
+
+  if (man === "on") {
     return (
       <div className="py-2">
         <SessionRunner
           title={deck.title}
-          words={deck.cards
-            .filter((c) => man === "hoc" || trangThai(tdTheoKey.get(c.wordKey)) === "due")
-            .map((c) => fromCard(c, tdTheoKey.get(c.wordKey), levels[c.wordKey]))}
+          words={tuOn.map((c) => fromCard(c, tdTheoKey.get(c.wordKey), levels[c.wordKey]))}
           pool={deck.cards.map((c) => fromCard(c, tdTheoKey.get(c.wordKey), levels[c.wordKey]))}
           exitLabel="← Về bộ thẻ"
           onExit={() => setMan("danhsach")}
@@ -239,20 +278,46 @@ export default function DeckDetailPage() {
           <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm" style={{ background: "#2F5D80" }} />{dem.learning} đang học</span>
           <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm" style={{ background: "#D9773F" }} />{dem.due} cần ôn</span>
         </div>
+        <div className="grid grid-cols-3 gap-2.5">
+          <CheDo
+            icon={<Layers size={22} />}
+            ten="Học"
+            phu="Lật thẻ"
+            mau={["#22A06B", "#15784F"]}
+            disabled={deck.cardCount === 0}
+            onClick={() => setMan("hoc")}
+          />
+          <CheDo
+            icon={<Brain size={22} />}
+            ten="Luyện nhớ"
+            phu="Chọn hoạt động"
+            mau={["#3B82F6", "#1D4ED8"]}
+            disabled={deck.cardCount < 2}
+            onClick={() => setMan("luyen")}
+          />
+          <CheDo
+            icon={<RefreshCw size={22} />}
+            ten="Ôn"
+            phu={tuOn.length === 0 ? (caiDat.review.pick === "hard" ? "Chưa có từ hay sai" : "Không có từ") : dem.due > 0 ? `${dem.due} đến hạn` : "Kiểu Quizlet"}
+            mau={["#F97316", "#C2410C"]}
+            nhan={dem.due > 0 ? dem.due : undefined}
+            disabled={tuOn.length === 0}
+            onClick={() => setMan("on")}
+          />
+        </div>
         <button
           type="button"
-          onClick={() => setMan(dem.due > 0 ? "hoc-den-han" : "hoc")}
-          disabled={deck.cardCount === 0}
-          className="rounded-xl font-bold text-base disabled:opacity-50"
-          style={{ minHeight: 52, background: "var(--accent-primary)", color: "#fff" }}
+          onClick={() => setMoCaiDat("review")}
+          className="flex items-center gap-2 text-left text-xs rounded-xl px-3"
+          style={{ minHeight: 40, background: "var(--bg-secondary)", color: "var(--text-muted)" }}
         >
-          {dem.due > 0 ? `Ôn ${dem.due} từ đến hạn` : "Học cả bộ"}
+          <Settings2 size={15} style={{ color: reviewCustomised(caiDat) ? "var(--accent-primary)" : undefined }} />
+          <span className="flex-1 min-w-0 truncate">
+            <b style={{ color: "var(--text-primary)" }}>Tuỳ chỉnh Ôn</b> · {reviewSummary(caiDat)}
+          </span>
+          <span aria-hidden="true">›</span>
         </button>
-        {dem.due > 0 && (
-          <button type="button" onClick={() => setMan("hoc")} className="rounded-xl text-sm font-semibold" style={{ minHeight: 46, border: "1px solid var(--border)", color: "var(--text-primary)" }}>
-            Học cả bộ ({deck.cardCount})
-          </button>
-        )}
+        {sheet}
       </section>
 
       <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Lọc thẻ">
@@ -298,5 +363,49 @@ export default function DeckDetailPage() {
         </ul>
       </div>
     </div>
+  );
+}
+
+/** Một nút chế độ học trên trang bộ thẻ: khối màu, biểu tượng, tên, dòng phụ. */
+function CheDo({
+  icon,
+  ten,
+  phu,
+  mau,
+  nhan,
+  disabled = false,
+  onClick,
+}: {
+  icon: React.ReactNode;
+  ten: string;
+  phu: string;
+  mau: [string, string];
+  nhan?: number;
+  disabled?: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className="relative flex flex-col items-center justify-center gap-1 px-2 py-3 text-center disabled:opacity-45"
+      style={{
+        minHeight: 104,
+        borderRadius: 20,
+        background: `linear-gradient(150deg, ${mau[0]}, ${mau[1]})`,
+        color: "#fff",
+        boxShadow: `0 4px 0 color-mix(in srgb, ${mau[1]} 75%, #000)`,
+      }}
+    >
+      {nhan !== undefined && (
+        <span className="absolute -top-2 -right-1.5 min-w-6 h-6 px-1.5 rounded-full text-xs font-extrabold flex items-center justify-center" style={{ background: "#fff", color: mau[1], border: `2px solid ${mau[1]}` }}>
+          {nhan}
+        </span>
+      )}
+      {icon}
+      <span className="font-extrabold text-[15px] leading-tight">{ten}</span>
+      <span className="text-[11px] font-semibold leading-tight opacity-90">{phu}</span>
+    </button>
   );
 }

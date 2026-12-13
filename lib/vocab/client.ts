@@ -3,6 +3,8 @@
  * dữ liệu và cách báo lỗi, thay vì mỗi component tự fetch rồi tự đoán shape.
  */
 
+import { chonTuOn, type ReviewPick } from "./settings";
+
 export interface DeckSummary {
   id: string;
   title: string;
@@ -196,6 +198,16 @@ export function wordIsDue(w: Pick<WordRow, "mastered" | "dueAt">): boolean {
 }
 
 /** Thứ tự ôn: đến hạn (lâu nhất trước) → đang học (sắp đến hạn trước) → đã thuộc. */
+/** Thứ tự từ cho phiên Ôn theo tuỳ chỉnh "Từ nào" (lib/vocab/settings.ts). */
+export function thuTuOn(words: WordRow[], pick: ReviewPick): WordRow[] {
+  return chonTuOn(words, pick, (w) => ({
+    due: wordIsDue(w),
+    mastered: w.mastered,
+    wrong: w.wrongCount,
+    t: w.dueAt ? new Date(w.dueAt).getTime() : 0,
+  }));
+}
+
 export function xepThuTuOn(words: WordRow[]): WordRow[] {
   const t = (w: WordRow) => (w.dueAt ? new Date(w.dueAt).getTime() : 0);
   const due = words.filter(wordIsDue).sort((a, b) => t(a) - t(b));
