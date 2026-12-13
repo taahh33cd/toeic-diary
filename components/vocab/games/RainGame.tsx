@@ -1,12 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { WordLookupOff } from "@/components/shared/WordLookupProvider";
+import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
+import { CloudRain, Heart, Zap } from "lucide-react";
 import type { SessionWord } from "@/components/vocab/session/SessionRunner";
 import { recordVocabReview } from "@/lib/vocab/review-client";
 import { finishGame, type GameFinishResult } from "@/lib/vocab/client";
 import { sfx } from "@/lib/vocab/sfx";
-import { Khung } from "./MatchGame";
+import { FocusBar, RED, RED_DARK } from "@/components/vocab/kit/ui";
+import { GAME_COLORS, GameIntro, GameResult, GameShell, Pill } from "@/components/vocab/kit/game";
+
+const MAU = GAME_COLORS.rain;
 
 /** Đọc đồng hồ ngoài component — chỉ dùng trong handler/interval, không trong render. */
 const bayGio = () => Date.now();
@@ -44,6 +48,10 @@ export default function RainGame({ words, best, onExit }: { words: SessionWord[]
   const [kq, setKq] = useState<GameFinishResult | null>(null);
   const [loi, setLoi] = useState(false);
   const [missed, setMissed] = useState<SessionWord[]>([]);
+  /** Số từ phá liên tiếp không mất mạng */
+  const [chuoi, setChuoi] = useState(0);
+  const [lenCap, setLenCap] = useState<number | null>(null);
+  const field = useAnimationControls();
   const g = useRef({ drops: [] as Drop[], last: 0, lastSpawn: 0, id: 0, cleared: 0, lives: LIVES, ended: false });
   const inputRef = useRef<HTMLInputElement>(null);
   const level = 1 + Math.floor(cleared / 5);
@@ -83,6 +91,8 @@ export default function RainGame({ words, best, onExit }: { words: SessionWord[]
         roi.forEach((d) => void recordVocabReview({ outcome: { kind: "quiz", word: d.w.word, correct: false, quizType: "rain" } }));
         setMissed((m) => [...m, ...roi.map((d) => d.w).filter((w) => !m.some((x) => x.wordKey === w.wordKey))]);
         setLives(Math.max(0, s.lives));
+        setChuoi(0);
+        void field.start({ x: [0, -10, 9, -6, 3, 0], transition: { duration: 0.4 } });
         if (s.lives <= 0) {
           setDrops([]);
           ketThuc();
@@ -102,7 +112,7 @@ export default function RainGame({ words, best, onExit }: { words: SessionWord[]
       setDrops(s.drops.map((d) => ({ ...d })));
     }, 50);
     return () => clearInterval(t);
-  }, [phase, nguon, ketThuc]);
+  }, [phase, nguon, ketThuc, field]);
 
   function batDau() {
     const n = bayGio();
@@ -112,6 +122,8 @@ export default function RainGame({ words, best, onExit }: { words: SessionWord[]
     setCleared(0);
     setLives(LIVES);
     setMissed([]);
+    setChuoi(0);
+    setLenCap(null);
     setKq(null);
     setLoi(false);
     setPhase("play");
@@ -131,108 +143,213 @@ export default function RainGame({ words, best, onExit }: { words: SessionWord[]
     setDrops(s.drops.map((d) => ({ ...d })));
     setBoom({ id: trung.id, x: trung.x, y: trung.y });
     setVal("");
-    if (s.cleared % 5 === 0) sfx.combo(4);
-    else sfx.correct();
+    setChuoi((c) => c + 1);
+    if (s.cleared % 5 === 0) {
+      sfx.combo(4);
+      setLenCap(1 + s.cleared / 5);
+      setTimeout(() => setLenCap(null), 1300);
+    } else sfx.correct();
     void recordVocabReview({ outcome: { kind: "quiz", word: trung.w.word, correct: true, quizType: "rain" } });
   }
 
   if (nguon.length < 5) {
+    return <GameIntro color={MAU} icon={<CloudRain size={54} />} title="Mưa từ" note="Cần ít nhất 5 từ có nghĩa trong sổ." onExit={onExit} />;
+  }
+
+  if (phase === "intro") {
     return (
-      <Khung onExit={onExit} title="Mưa từ">
-        <p className="rounded-2xl p-5 text-sm" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-          Cần ít nhất 5 từ có nghĩa trong sổ để chơi. Tra và lưu thêm vài từ nhé.
-        </p>
-      </Khung>
+      <GameIntro
+        color={MAU}
+        icon={<CloudRain size={54} />}
+        title="Mưa từ"
+        rule="Gõ từ tiếng Anh trước khi nghĩa chạm đáy · 3 mạng"
+        record={best ? `${best} từ` : undefined}
+        onStart={batDau}
+        onExit={onExit}
+      />
+    );
+  }
+
+  if (phase === "done") {
+    return (
+      <GameResult
+        color={MAU}
+        value={cleared}
+        unit="từ"
+        title="Tạnh mưa!"
+        record={!!kq?.record}
+        prev={kq?.record && kq.previousBest ? `${kq.previousBest}` : null}
+        xp={kq?.xp ?? null}
+        capped={kq?.capped}
+        error={loi}
+        chips={
+          <Pill>
+            <Zap size={14} /> Cấp {level}
+          </Pill>
+        }
+        words={missed.map((w) => (
+          <Pill key={w.wordKey} tone="red">
+            {w.word}
+          </Pill>
+        ))}
+        onReplay={batDau}
+        onExit={onExit}
+      />
     );
   }
 
   return (
-    <Khung onExit={onExit} title="Mưa từ">
-      <style>{`@keyframes rain-boom{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}`}</style>
-      {phase === "intro" && (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl p-5 flex flex-col gap-2" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-            <p className="hand text-2xl">Gõ trước khi chạm đáy</p>
-            <p className="text-sm leading-relaxed">Nghĩa tiếng Việt rơi xuống — gõ đúng từ tiếng Anh là phá được, không cần Enter. Bạn có 3 mạng; cứ 5 từ thì mưa nhanh hơn.</p>
-            <p className="text-sm" style={{ color: "var(--text-muted)" }}>{best ? `Kỷ lục: ${best} từ.` : "Từ lấy trong sổ của bạn, ưu tiên từ đến hạn."}</p>
-          </div>
-          <button type="button" onClick={batDau} className="rounded-2xl font-extrabold text-lg" style={{ minHeight: 56, background: "var(--accent-primary)", color: "#fff" }}>Bắt đầu</button>
-        </div>
-      )}
-
-      {phase === "play" && (
-        <div className="flex flex-col gap-3">
-          <WordLookupOff />
-          <div className="flex items-center gap-3 text-sm font-extrabold">
-            <span aria-label={`Còn ${lives} mạng`} className="flex gap-1">
-              {Array.from({ length: LIVES }, (_, k) => (
-                <svg key={k} width="20" height="20" viewBox="0 0 24 24" fill={k < lives ? "#D9773F" : "none"} stroke="#D9773F" strokeWidth="2" aria-hidden="true">
-                  <path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z" />
-                </svg>
-              ))}
-            </span>
-            <span className="flex-1 text-center" style={{ color: "var(--text-muted)" }}>Cấp {level}</span>
-            <span style={{ color: "var(--accent-primary)" }}>{cleared} từ</span>
-          </div>
-          <div className="relative overflow-hidden rounded-2xl" style={{ height: "min(52vh, 440px)", background: "linear-gradient(var(--bg-elevated), var(--bg-secondary))", border: "1px solid var(--border)" }}>
-            {drops.map((d) => (
-              <div
-                key={d.id}
-                className="absolute rounded-xl px-3 py-2 text-sm font-bold shadow-sm"
-                style={{ left: `${d.x}%`, top: `calc(${d.y * 100}% - ${d.y * 44}px)`, maxWidth: "48%", background: d.y > 0.75 ? "#FBE3D3" : "#3A2A1F", color: d.y > 0.75 ? "#8E3F14" : "#FBF4EA" }}
-              >
-                {d.w.meaningVi}
-                <span className="block text-[11px] font-semibold opacity-75">{d.w.word[0]}{"_".repeat(Math.max(0, d.w.word.length - 1)).replace(/_/g, " _").trim()}</span>
-              </div>
+    <GameShell>
+      <style>{`@keyframes rain-dot{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+@media (prefers-reduced-motion: reduce){.rain-dot{display:none}}`}</style>
+      <FocusBar
+        pct={((cleared % 5) / 5) * 100}
+        color={MAU}
+        count={`${cleared}`}
+        exit={onExit}
+        streak={chuoi}
+        extra={
+          <span aria-label={`Còn ${lives} mạng`} className="flex gap-0.5">
+            {Array.from({ length: LIVES }, (_, k) => (
+              <motion.span key={k} animate={{ scale: k < lives ? 1 : [1.4, 0.8] }} transition={{ duration: 0.3 }}>
+                <Heart size={20} fill={k < lives ? RED : "none"} color={k < lives ? RED : "var(--border)"} strokeWidth={2.2} />
+              </motion.span>
             ))}
-            {boom && (
-              <span key={boom.id} className="absolute w-14 h-14 rounded-full pointer-events-none" style={{ left: `${boom.x}%`, top: `calc(${boom.y * 100}% - 20px)`, border: "3px solid var(--accent-green)", animation: "rain-boom .45s ease-out forwards" }} />
-            )}
-            <div className="absolute left-0 right-0 bottom-0 h-1" style={{ background: "#9A3B12", opacity: 0.5 }} />
-          </div>
-          <label htmlFor="rain-input" className="sr-only">Gõ từ tiếng Anh</label>
-          <input
-            id="rain-input"
-            ref={inputRef}
-            value={val}
-            onChange={(e) => go(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && val.trim()) {
-                setSai(true);
-                sfx.wrong();
-                setVal("");
-              }
-            }}
-            autoComplete="off"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            placeholder="Gõ từ tiếng Anh…"
-            className={`rounded-xl px-4 text-lg outline-none ${sai ? "vs-shake" : ""}`}
-            style={{ minHeight: 56, background: "var(--bg-elevated)", color: "var(--text-primary)", border: sai ? "2px solid var(--accent-red, #B94040)" : "1.5px solid var(--border)" }}
-          />
-        </div>
-      )}
-
-      {phase === "done" && (
-        <div className="flex flex-col gap-3 text-center">
-          <p className="hand text-3xl mt-4">Tạnh mưa!</p>
-          <p className="text-5xl font-extrabold vs-pop" style={{ color: "var(--accent-primary)" }}>{cleared} từ</p>
-          <p className="text-sm" style={{ color: "var(--text-muted)" }}>đến cấp {level} · +{kq?.xp ?? Math.min(120, cleared * 5)} XP</p>
-          {kq?.record && <span className="self-center px-4 py-2 rounded-full font-extrabold" style={{ background: "#3A2A1F", color: "#F0A36B" }}>Kỷ lục mới!{kq.previousBest ? ` Cũ: ${kq.previousBest} từ` : ""}</span>}
-          {loi && <p className="text-xs" style={{ color: "var(--text-muted)" }}>Chưa gửi được kết quả (mất mạng?).</p>}
-          {missed.length > 0 && (
-            <div className="rounded-2xl p-4 text-left text-sm flex flex-col gap-1" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-              <p className="font-bold mb-1">Để rơi mất</p>
-              {missed.map((w) => (
-                <p key={w.wordKey}><b style={{ fontFamily: "Lora, serif" }}>{w.word}</b> — {w.meaningVi}</p>
-              ))}
-            </div>
+          </span>
+        }
+      />
+      <motion.div
+        animate={field}
+        className="relative overflow-hidden"
+        style={{
+          height: "min(56vh, 460px)",
+          borderRadius: 28,
+          background: `linear-gradient(180deg, color-mix(in srgb, ${MAU.c} 9%, var(--bg-elevated)), var(--bg-secondary))`,
+          border: "1px solid var(--border)",
+        }}
+      >
+        <span
+          className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold"
+          style={{ background: "var(--bg-elevated)", color: MAU.d, border: "1px solid var(--border)" }}
+        >
+          <Zap size={12} /> {level}
+        </span>
+        {drops.map((d) => {
+          const nguy = d.y > 0.75;
+          return (
+            <motion.div
+              key={d.id}
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="absolute rounded-full px-4 py-2 text-sm font-bold text-center"
+              style={{
+                left: `${d.x}%`,
+                top: `calc(${d.y * 100}% - ${d.y * 48}px)`,
+                maxWidth: "52%",
+                background: nguy ? `linear-gradient(135deg, ${RED}, ${RED_DARK})` : `linear-gradient(135deg, ${MAU.c}, ${MAU.d})`,
+                color: "#fff",
+                boxShadow: `0 3px 0 ${nguy ? RED_DARK : MAU.d}`,
+              }}
+            >
+              {d.w.meaningVi}
+              <span className="block text-[11px] font-semibold opacity-80 tracking-wider">
+                {d.w.word[0]}
+                {"_".repeat(Math.max(0, d.w.word.length - 1)).replace(/_/g, " _").trim()}
+              </span>
+            </motion.div>
+          );
+        })}
+        {boom && <Burst key={boom.id} x={boom.x} y={boom.y} />}
+        <AnimatePresence>
+          {lenCap && (
+            <motion.div
+              key={lenCap}
+              initial={{ scale: 0.4, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 1.3, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 420, damping: 16 }}
+              className="absolute inset-0 flex items-center justify-center pointer-events-none z-20"
+            >
+              <span
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-2xl font-extrabold"
+                style={{ background: "linear-gradient(135deg, #FACC15, #F97316)", color: "#fff", boxShadow: "0 5px 0 #C2410C" }}
+              >
+                <Zap size={22} fill="#fff" /> Cấp {lenCap}
+              </span>
+            </motion.div>
           )}
-          <button type="button" onClick={batDau} className="rounded-xl font-bold" style={{ minHeight: 52, background: "var(--accent-primary)", color: "#fff" }}>Chơi lại</button>
-          <button type="button" onClick={onExit} className="rounded-xl font-semibold" style={{ minHeight: 48, border: "1px solid var(--border)" }}>Về trang Ôn tập</button>
-        </div>
-      )}
-    </Khung>
+        </AnimatePresence>
+        <div className="absolute left-0 right-0 bottom-0 h-1.5" style={{ background: `linear-gradient(90deg, ${RED}, ${MAU.c})`, opacity: 0.6 }} />
+      </motion.div>
+      <label htmlFor="rain-input" className="sr-only">
+        Gõ từ tiếng Anh
+      </label>
+      <motion.input
+        id="rain-input"
+        ref={inputRef}
+        value={val}
+        animate={sai ? { x: [0, -10, 9, -6, 3, 0] } : { x: 0 }}
+        transition={{ duration: 0.35 }}
+        onChange={(e) => go(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && val.trim()) {
+            setSai(true);
+            sfx.wrong();
+            setVal("");
+          }
+        }}
+        autoComplete="off"
+        autoCapitalize="off"
+        autoCorrect="off"
+        spellCheck={false}
+        placeholder="Gõ từ tiếng Anh…"
+        className="mt-4 w-full px-5 text-lg font-semibold outline-none rounded-full"
+        style={{
+          minHeight: 58,
+          background: "var(--bg-elevated)",
+          color: "var(--text-primary)",
+          border: `2px solid ${sai ? RED : val ? MAU.c : "var(--border)"}`,
+          boxShadow: `0 4px 0 ${sai ? RED_DARK : val ? MAU.d : "var(--border)"}`,
+        }}
+      />
+    </GameShell>
+  );
+}
+
+/** Hạt nổ khi phá được một từ. */
+function Burst({ x, y }: { x: number; y: number }) {
+  const [hat] = useState(() =>
+    Array.from({ length: 10 }, (_, i) => {
+      const a = (i / 10) * Math.PI * 2;
+      const r = 34 + Math.random() * 26;
+      return { i, dx: Math.cos(a) * r, dy: Math.sin(a) * r, c: i % 2 ? MAU.c : "#FACC15" };
+    }),
+  );
+  return (
+    <div className="absolute pointer-events-none" style={{ left: `calc(${x}% + 40px)`, top: `calc(${y * 100}% - ${y * 48}px + 18px)` }}>
+      <motion.span
+        className="absolute -left-4 -top-4 w-8 h-8 rounded-full"
+        style={{ border: `3px solid ${MAU.c}` }}
+        initial={{ scale: 0.5, opacity: 1 }}
+        animate={{ scale: 2.2, opacity: 0 }}
+        transition={{ duration: 0.45 }}
+      />
+      <motion.span
+        className="absolute -left-3 -top-8 text-sm font-extrabold"
+        style={{ color: MAU.d }}
+        initial={{ y: 0, opacity: 1 }}
+        animate={{ y: -26, opacity: 0 }}
+        transition={{ duration: 0.7 }}
+      >
+        +1
+      </motion.span>
+      {hat.map((h) => (
+        <span
+          key={h.i}
+          className="rain-dot absolute w-2 h-2 rounded-full"
+          style={{ background: h.c, animation: "rain-dot .55s ease-out forwards", "--dx": `${h.dx}px`, "--dy": `${h.dy}px` } as React.CSSProperties}
+        />
+      ))}
+    </div>
   );
 }

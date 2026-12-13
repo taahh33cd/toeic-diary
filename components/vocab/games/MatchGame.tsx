@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { WordLookupOff } from "@/components/shared/WordLookupProvider";
+import { AnimatePresence, motion } from "framer-motion";
+import { Shuffle } from "lucide-react";
 import type { SessionWord } from "@/components/vocab/session/SessionRunner";
 import { recordVocabReview } from "@/lib/vocab/review-client";
 import { finishGame, type GameFinishResult } from "@/lib/vocab/client";
 import { sfx } from "@/lib/vocab/sfx";
+import { FocusBar, GREEN, GREEN_DARK, RED, RED_DARK } from "@/components/vocab/kit/ui";
+import { GAME_COLORS, GameIntro, GameResult, GameShell, Pill } from "@/components/vocab/kit/game";
+
+const MAU = GAME_COLORS.match;
 
 const PAIRS = 6;
 const PENALTY_MS = 1000;
@@ -54,6 +59,8 @@ export default function MatchGame({
   const [matched, setMatched] = useState<number[]>([]);
   const [wrong, setWrong] = useState<number[] | null>(null);
   const [misses, setMisses] = useState(0);
+  /** Số lần ghép đúng liên tiếp */
+  const [chuoi, setChuoi] = useState(0);
   const [missed, setMissed] = useState<Set<number>>(new Set());
   const [t0, setT0] = useState(0);
   const [endMs, setEndMs] = useState(0);
@@ -85,6 +92,7 @@ export default function MatchGame({
     setMatched([]);
     setWrong(null);
     setMisses(0);
+    setChuoi(0);
     setMissed(new Set());
     setKq(null);
     setLoi(false);
@@ -119,11 +127,15 @@ export default function MatchGame({
       const m = [...matched, t.pair];
       setMatched(m);
       setSel(null);
-      sfx.correct();
+      const c = chuoi + 1;
+      setChuoi(c);
+      if (c >= 3) sfx.combo(Math.min(4, c - 1));
+      else sfx.correct();
       if (m.length === PAIRS) xong(misses, bayGio() - t0 + misses * PENALTY_MS);
       return;
     }
     sfx.wrong();
+    setChuoi(0);
     setMisses((n) => n + 1);
     setMissed((s) => new Set(s).add(a.pair).add(t.pair));
     setWrong([sel, t.k]);
@@ -134,131 +146,154 @@ export default function MatchGame({
 
   const elapsed = phase === "play" ? Math.max(0, now - t0) + misses * PENALTY_MS : endMs;
   const truocDo = kq?.previousBest ?? bestMs;
+  const rule = "Chạm từ rồi chạm nghĩa · sai +1 giây";
 
   if (nguon.length < PAIRS) {
     return (
-      <Khung onExit={onExit} bestMs={bestMs}>
-        <p className="rounded-2xl p-5 text-sm" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-          Cần ít nhất {PAIRS} từ có nghĩa trong sổ để chơi. Bạn đang có {nguon.length} — tra và lưu thêm vài từ nhé.
-        </p>
-      </Khung>
+      <GameIntro
+        color={MAU}
+        icon={<Shuffle size={52} />}
+        title="Ghép cặp tốc độ"
+        note={`Cần ít nhất ${PAIRS} từ có nghĩa trong sổ (đang có ${nguon.length}).`}
+        onExit={onExit}
+      />
+    );
+  }
+
+  if (phase === "intro") {
+    return (
+      <GameIntro
+        color={MAU}
+        icon={<Shuffle size={52} />}
+        title="Ghép cặp tốc độ"
+        rule={rule}
+        record={bestMs ? giay(bestMs) : undefined}
+        onStart={batDau}
+        onExit={onExit}
+      />
+    );
+  }
+
+  if (phase === "done") {
+    return (
+      <GameResult
+        color={MAU}
+        value={giay(endMs)}
+        title={kq?.record ? "Nhanh quá!" : "Hoàn thành!"}
+        record={!!kq?.record}
+        prev={kq?.record && truocDo ? giay(truocDo) : null}
+        xp={kq?.xp ?? null}
+        capped={kq?.capped}
+        error={loi}
+        chips={
+          <>
+            <Pill>✗ {misses}</Pill>
+            {!kq?.record && truocDo ? <Pill>🏆 {giay(truocDo)}</Pill> : null}
+          </>
+        }
+        words={chon
+          .filter((_, i) => missed.has(i))
+          .map((w) => (
+            <Pill key={w.wordKey} tone="red">
+              {w.word}
+            </Pill>
+          ))}
+        onReplay={batDau}
+        onExit={onExit}
+      />
     );
   }
 
   return (
-    <Khung onExit={onExit} bestMs={bestMs}>
-      {phase === "intro" && (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl p-5 flex flex-col gap-2" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-            <p className="hand text-2xl">Ghép càng nhanh càng tốt</p>
-            <p className="text-sm leading-relaxed">Chạm một từ tiếng Anh rồi chạm nghĩa của nó. Ghép sai bị cộng 1 giây. Phá kỷ lục để nhận thêm XP.</p>
-            <p className="text-sm" style={{ color: "var(--text-muted)" }}>6 cặp lấy từ sổ của bạn, ưu tiên từ đến hạn.</p>
-          </div>
-          <button type="button" onClick={batDau} className="rounded-2xl font-extrabold text-lg" style={{ minHeight: 56, background: "var(--accent-primary)", color: "#fff" }}>
-            Bắt đầu
-          </button>
-        </div>
-      )}
-
-      {phase === "play" && (
-        <div className="flex flex-col gap-3">
-          <WordLookupOff />
-          <div className="flex items-center gap-3">
-            <span className="text-3xl font-extrabold tabular-nums" style={{ minWidth: 96 }}>{giay(elapsed)}</span>
-            <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
-              <div className="h-full transition-all" style={{ width: `${(matched.length / PAIRS) * 100}%`, background: "var(--accent-primary)" }} />
-            </div>
-            <span className="text-sm font-bold" style={{ color: "var(--text-muted)" }}>{PAIRS - matched.length} cặp</span>
-          </div>
-          <p className="text-sm font-bold h-5" style={{ color: "#8E3F14" }}>{wrong ? "Sai rồi · +1 giây" : ""}</p>
-          <div className="grid grid-cols-3 gap-2.5">
-            {tiles.map((t) => {
-              const gone = matched.includes(t.pair);
-              const st: React.CSSProperties = gone
-                ? { opacity: 0, transform: "scale(.85)", pointerEvents: "none" }
-                : wrong?.includes(t.k)
-                  ? { border: "2px solid var(--accent-red, #B94040)", background: "rgba(185,64,64,.1)", color: "#8E3F14" }
-                  : sel === t.k
-                    ? { border: "2px solid #2F5D80", background: "rgba(47,93,128,.14)", color: "var(--text-primary)", transform: "scale(1.03)" }
-                    : { border: "1px solid var(--border)", background: t.side === 0 ? "var(--bg-elevated)" : "var(--bg-secondary)", color: "var(--text-primary)" };
-              return (
-                <button
-                  key={t.k}
-                  type="button"
-                  onClick={() => tap(t)}
-                  disabled={gone}
-                  className={`rounded-2xl p-2 flex items-center justify-center text-center leading-snug transition-all duration-200 ${wrong?.includes(t.k) ? "vs-shake" : ""}`}
-                  style={{
-                    minHeight: 92,
-                    fontFamily: t.side === 0 ? "Lora, serif" : undefined,
-                    fontWeight: t.side === 0 ? 700 : 600,
-                    fontSize: t.side === 0 ? 17 : 14,
-                    ...st,
-                  }}
-                >
-                  {t.text}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {phase === "done" && (
-        <div className="flex flex-col gap-3 text-center">
-          <p className="text-sm font-bold mt-4" style={{ color: "var(--text-muted)" }}>Thời gian của bạn</p>
-          <p className="text-6xl font-extrabold tabular-nums vs-pop">{giay(endMs)}</p>
-          {kq?.record ? (
-            <span className="self-center px-4 py-2 rounded-full font-extrabold" style={{ background: "#3A2A1F", color: "#F0A36B" }}>
-              Kỷ lục mới!{truocDo ? ` Cũ: ${giay(truocDo)}` : ""}
-            </span>
-          ) : (
-            truocDo && (
-              <span className="self-center px-4 py-2 rounded-full font-bold" style={{ background: "var(--bg-secondary)" }}>
-                Kỷ lục vẫn là {giay(truocDo)} — thử lại nhé
-              </span>
-            )
+    <GameShell>
+      <FocusBar
+        pct={(matched.length / PAIRS) * 100}
+        color={MAU}
+        exit={onExit}
+        streak={chuoi}
+        extra={
+          <span
+            className="flex items-center px-3 h-10 rounded-full text-sm font-extrabold tabular-nums"
+            style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", color: "var(--text-secondary)", minWidth: 64, justifyContent: "center" }}
+          >
+            {giay(elapsed)}
+          </span>
+        }
+      />
+      <div className="relative">
+        <AnimatePresence>
+          {wrong && (
+            <motion.span
+              key={wrong.join("-")}
+              initial={{ y: 6, opacity: 0, scale: 0.8 }}
+              animate={{ y: -4, opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full text-sm font-extrabold"
+              style={{ background: `linear-gradient(135deg, ${RED}, ${RED_DARK})`, color: "#fff" }}
+            >
+              +1s
+            </motion.span>
           )}
-          <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-2xl py-3" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-              <p className="text-2xl font-extrabold">+{kq?.xp ?? "…"} XP</p>
-              <p className="text-xs" style={{ color: "var(--text-muted)" }}>Nhận được</p>
-            </div>
-            <div className="rounded-2xl py-3" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-              <p className="text-2xl font-extrabold">{misses}</p>
-              <p className="text-xs" style={{ color: "var(--text-muted)" }}>Lần ghép sai</p>
-            </div>
-          </div>
-          {loi && <p className="text-xs" style={{ color: "var(--text-muted)" }}>Chưa gửi được kết quả (mất mạng?).</p>}
-          {missed.size > 0 && <p className="text-sm" style={{ color: "var(--text-muted)" }}>Từ ghép sai sẽ được ưu tiên ở phiên ôn tới.</p>}
-          <button type="button" onClick={batDau} className="rounded-xl font-bold" style={{ minHeight: 52, background: "var(--accent-primary)", color: "#fff" }}>
-            Chơi lại
-          </button>
-          <button type="button" onClick={onExit} className="rounded-xl font-semibold" style={{ minHeight: 48, border: "1px solid var(--border)" }}>
-            Về trang Ôn tập
-          </button>
+        </AnimatePresence>
+        <div className="grid grid-cols-3 gap-3 pt-3">
+          {tiles.map((t) => (
+            <MatchTile
+              key={t.k}
+              t={t}
+              gone={matched.includes(t.pair)}
+              sai={!!wrong?.includes(t.k)}
+              chon={sel === t.k}
+              onTap={() => tap(t)}
+            />
+          ))}
         </div>
-      )}
-    </Khung>
+      </div>
+    </GameShell>
   );
 }
 
-export function Khung({ children, onExit, bestMs, title = "Ghép cặp tốc độ", badge }: { children: React.ReactNode; onExit: () => void; bestMs?: number | null; title?: string; badge?: string }) {
+function MatchTile({ t, gone, sai, chon, onTap }: { t: Tile; gone: boolean; sai: boolean; chon: boolean; onTap: () => void }) {
+  const tu = t.side === 0;
   return (
-    <div className="max-w-xl mx-auto flex flex-col gap-3" style={{ color: "var(--text-primary)" }}>
-      <style>{`.vs-pop{animation:vs-pop .45s ease-out}.vs-shake{animation:vs-shake .3s}
-@keyframes vs-pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
-@keyframes vs-shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media (prefers-reduced-motion: reduce){.vs-pop,.vs-shake{animation:none}}`}</style>
-      <div className="flex items-center gap-2">
-        <button type="button" onClick={onExit} aria-label="Thoát" className="w-11 h-11 rounded-xl flex items-center justify-center">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-        </button>
-        <span className="flex-1 font-extrabold text-lg">{title}</span>
-        {badge && <span className="text-xs font-extrabold px-2.5 py-1 rounded-full" style={{ background: "rgba(74,124,89,.15)", color: "var(--accent-green)" }}>{badge}</span>}
-        {bestMs ? <span className="text-sm" style={{ color: "var(--text-muted)" }}>Kỷ lục {giay(bestMs)}</span> : null}
-      </div>
-      {children}
-    </div>
+    <motion.div
+      initial={false}
+      animate={
+        gone
+          ? { scale: [1, 1.12, 0.4], opacity: [1, 1, 0], transition: { duration: 0.45, times: [0, 0.35, 1] } }
+          : sai
+            ? { x: [0, -8, 7, -5, 3, 0], scale: 1, opacity: 1, transition: { duration: 0.4 } }
+            : { scale: chon ? 1.04 : 1, opacity: 1, x: 0 }
+      }
+      style={{ pointerEvents: gone ? "none" : undefined }}
+    >
+      <button
+        type="button"
+        onClick={onTap}
+        disabled={gone}
+        className="hw-3d w-full p-2 flex items-center justify-center text-center leading-snug"
+        style={
+          {
+            minHeight: 92,
+            borderRadius: 20,
+            fontWeight: tu ? 800 : 600,
+            fontSize: tu ? 16 : 13.5,
+            color: sai ? RED_DARK : "var(--text-primary)",
+            background: gone
+              ? `color-mix(in srgb, ${GREEN} 18%, var(--bg-elevated))`
+              : sai
+                ? "color-mix(in srgb, #E5484D 12%, var(--bg-elevated))"
+                : chon
+                  ? `color-mix(in srgb, ${MAU.c} 14%, var(--bg-elevated))`
+                  : tu
+                    ? "var(--bg-elevated)"
+                    : "var(--bg-secondary)",
+            border: `2px solid ${gone ? GREEN : sai ? RED : chon ? MAU.c : "var(--border)"}`,
+            "--edge": gone ? GREEN_DARK : sai ? RED_DARK : chon ? MAU.d : "var(--border)",
+          } as React.CSSProperties
+        }
+      >
+        {t.text}
+      </button>
+    </motion.div>
   );
 }

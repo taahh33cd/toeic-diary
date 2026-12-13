@@ -475,12 +475,12 @@ function PhienOn({
 
             {(kho_.length > 0 || doDang.length > 0) && (
               <div className="w-full flex flex-wrap justify-center gap-2">
-                {kho_.map((t) => (
+                {kho_.slice(0, 8).map((t) => (
                   <WordChip key={t.w.wordKey} w={t.w} sai={t.wrong} />
                 ))}
-                {doDang.map((t) => (
-                  <WordChip key={t.w.wordKey} w={t.w} />
-                ))}
+                {kho_.length > 8 && <Chip>+{kho_.length - 8}</Chip>}
+                {preset !== "quick" &&
+                  doDang.slice(0, Math.max(0, 8 - kho_.length)).map((t) => <WordChip key={t.w.wordKey} w={t.w} />)}
               </div>
             )}
 
@@ -670,7 +670,7 @@ function DeBai({ item, children, vien }: { item: Item; children: React.ReactNode
         {item.kind !== "learn" && (
           <span className="flex gap-0.5 ml-0.5" aria-label={`Bước ${item.stage + 1}/2`}>
             {[0, 1].map((i) => (
-              <i key={i} className="block w-1.5 h-1.5 rounded-full" style={{ background: "#fff", opacity: i <= item.stage ? 1 : 0.35 }} />
+              <i key={i} className="block w-2 h-2 rounded-full" style={i <= item.stage ? { background: "#fff" } : { border: "1.5px solid rgba(255,255,255,.75)" }} />
             ))}
           </span>
         )}

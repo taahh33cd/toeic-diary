@@ -1,11 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { WordLookupOff } from "@/components/shared/WordLookupProvider";
+import { motion } from "framer-motion";
+import { Flag, PenLine } from "lucide-react";
 import { recordVocabReview } from "@/lib/vocab/review-client";
 import { finishGame, getWordformRound, reportWordForm, type GameFinishResult, type WordformQuestion } from "@/lib/vocab/client";
 import { sfx } from "@/lib/vocab/sfx";
-import { Khung } from "./MatchGame";
+import { FocusBar, GREEN, RED, SHADOW, TimerChip } from "@/components/vocab/kit/ui";
+import { OptionTile, optState } from "@/components/vocab/kit/answer";
+import { GAME_COLORS, GameIntro, GameResult, GameShell, Pill } from "@/components/vocab/kit/game";
+
+const MAU = GAME_COLORS.wordform;
 
 const SECONDS = 60;
 /** Đọc đồng hồ ngoài component — chỉ dùng trong handler/interval, không trong render. */
@@ -23,6 +28,7 @@ export default function WordformGame({ best, onExit }: { best: number | null; on
   const [pick, setPick] = useState<string | null>(null);
   const [correct, setCorrect] = useState(0);
   const [answered, setAnswered] = useState(0);
+  const [chuoi, setChuoi] = useState(0);
   const [t0, setT0] = useState(0);
   const [now, setNow] = useState(0);
   const [kq, setKq] = useState<GameFinishResult | null>(null);
@@ -72,6 +78,7 @@ export default function WordformGame({ best, onExit }: { best: number | null; on
     setPick(null);
     setCorrect(0);
     setAnswered(0);
+    setChuoi(0);
     setKq(null);
     setLoi(false);
     const t = bayGio();
@@ -101,8 +108,14 @@ export default function WordformGame({ best, onExit }: { best: number | null; on
     if (dung) {
       ref.current.correct++;
       setCorrect(ref.current.correct);
-      sfx.correct();
-    } else sfx.wrong();
+      const c = chuoi + 1;
+      setChuoi(c);
+      if (c >= 3) sfx.combo(Math.min(4, c - 1));
+      else sfx.correct();
+    } else {
+      setChuoi(0);
+      sfx.wrong();
+    }
     if (q.mine) void recordVocabReview({ outcome: { kind: "quiz", word: q.wordKey, correct: dung, quizType: "wordform-to-word" } });
     nextTimer.current = setTimeout(sangCau, dung ? 450 : 1100);
   }
@@ -118,95 +131,127 @@ export default function WordformGame({ best, onExit }: { best: number | null; on
 
   const conGiay = phase === "play" ? Math.max(0, Math.ceil(SECONDS - (now - t0) / 1000)) : SECONDS;
 
+  // Phím 1–4 chọn đáp án
+  const chonRef = useRef(chon);
+  useEffect(() => {
+    chonRef.current = chon;
+  });
+  useEffect(() => {
+    if (phase !== "play" || !qs) return;
+    const q = qs[Math.min(i, qs.length - 1)];
+    const f = (e: KeyboardEvent) => {
+      const o = q.options[Number(e.key) - 1];
+      if (o && !e.repeat) chonRef.current(o);
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, [phase, qs, i]);
+
+  const icon = <PenLine size={50} />;
   if (!qs) {
-    return (
-      <Khung onExit={onExit} title="Chọn dạng từ 60 giây" badge="Part 5">
-        <div className="rounded-2xl p-6 animate-pulse text-sm" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>Đang lấy câu hỏi…</div>
-      </Khung>
-    );
+    return <GameIntro color={MAU} icon={icon} title="Chọn dạng từ" rule="60 giây · Part 5" note={<span className="animate-pulse">Đang lấy câu hỏi…</span>} onExit={onExit} />;
   }
   if (qs.length < 5) {
+    return <GameIntro color={MAU} icon={icon} title="Chọn dạng từ" note={loiTai ?? "Chưa đủ câu hỏi để chơi, quay lại sau nhé."} onExit={onExit} />;
+  }
+  if (phase === "intro") {
     return (
-      <Khung onExit={onExit} title="Chọn dạng từ 60 giây" badge="Part 5">
-        <p className="rounded-2xl p-5 text-sm" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>{loiTai ?? "Chưa đủ câu hỏi để chơi, quay lại sau nhé."}</p>
-      </Khung>
+      <GameIntro
+        color={MAU}
+        icon={icon}
+        title="Chọn dạng từ"
+        rule="60 giây · chọn đúng dạng n / v / adj / adv"
+        record={best ? `${best} câu` : undefined}
+        onStart={batDau}
+        onExit={onExit}
+      />
+    );
+  }
+  if (phase === "done") {
+    return (
+      <GameResult
+        color={MAU}
+        value={correct}
+        unit="câu đúng"
+        title="Hết giờ!"
+        record={!!kq?.record}
+        prev={kq?.record && kq.previousBest ? `${kq.previousBest}` : null}
+        xp={kq?.xp ?? (answered === 0 ? 0 : null)}
+        capped={kq?.capped}
+        error={loi}
+        chips={<Pill>✓ {correct}/{answered}</Pill>}
+        onReplay={batDau}
+        onExit={onExit}
+      />
     );
   }
 
   const q = qs[Math.min(i, qs.length - 1)];
   const [truoc, sau] = q.cloze.split(/_{2,}|＿+|\[\s*\]/);
+  const dungIdx = q.options.indexOf(q.answer);
+  const pickIdx = pick === null ? null : q.options.indexOf(pick);
 
   return (
-    <Khung onExit={onExit} title="Chọn dạng từ 60 giây" badge="Part 5">
-      {phase === "intro" && (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl p-5 flex flex-col gap-2" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-            <p className="hand text-2xl">60 giây, bao nhiêu câu?</p>
-            <p className="text-sm leading-relaxed">Mỗi câu có một chỗ trống và 4 dạng của cùng một từ. Chọn đúng dạng (danh từ, động từ, tính từ, trạng từ) — đúng kiểu câu hỏi Part 5.</p>
-            <p className="text-sm" style={{ color: "var(--text-muted)" }}>{best ? `Kỷ lục của bạn: ${best} câu đúng.` : "Từ trong sổ của bạn được ưu tiên."}</p>
+    <GameShell>
+      <FocusBar pct={(conGiay / SECONDS) * 100} color={MAU} count={`✓ ${correct}`} extra={<TimerChip s={conGiay} />} streak={chuoi} exit={onExit} />
+      <motion.div
+        key={q.id}
+        initial={{ opacity: 0, x: 40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.2 }}
+      >
+        <motion.div
+          className="px-5 pt-4 pb-6 mb-4 overflow-hidden"
+          animate={{ boxShadow: pick === null ? `0 0 0 0px transparent, ${SHADOW}` : `0 0 0 3px ${pick === q.answer ? GREEN : RED}, ${SHADOW}` }}
+          style={{
+            borderRadius: 28,
+            background: `linear-gradient(180deg, color-mix(in srgb, ${MAU.c} 10%, var(--bg-elevated)), var(--bg-elevated) 70%)`,
+            border: "1px solid var(--border)",
+            minHeight: 150,
+          }}
+        >
+          <div className="text-center mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style={{ background: `linear-gradient(135deg, ${MAU.c}, ${MAU.d})`, color: "#fff" }}>
+              <PenLine size={13} /> Dạng từ
+            </span>
           </div>
-          <button type="button" onClick={batDau} className="rounded-2xl font-extrabold text-lg" style={{ minHeight: 56, background: "var(--accent-primary)", color: "#fff" }}>Bắt đầu</button>
+          <p className="text-lg leading-relaxed" style={{ color: "var(--text-primary)" }}>
+            {truoc}
+            <span
+              className="inline-block min-w-[88px] text-center px-2 mx-1 rounded-lg font-bold"
+              style={{
+                color: pick ? (pick === q.answer ? "#15784F" : "#B4232A") : MAU.d,
+                background: pick
+                  ? pick === q.answer
+                    ? "color-mix(in srgb, #22A06B 16%, transparent)"
+                    : "color-mix(in srgb, #E5484D 14%, transparent)"
+                  : `color-mix(in srgb, ${MAU.c} 14%, transparent)`,
+              }}
+            >
+              {pick ? q.answer : "______"}
+            </span>
+            {sau}
+          </p>
+        </motion.div>
+        <div className="grid grid-cols-2 gap-3">
+          {q.options.map((o, j) => (
+            <OptionTile key={o} n={j} label={o} state={optState(j, dungIdx, pickIdx)} picked={pickIdx === j} color={MAU} onPick={() => chon(o)} />
+          ))}
         </div>
-      )}
-
-      {phase === "play" && (
-        <div className="flex flex-col gap-3">
-          <WordLookupOff />
-          <div className="flex items-center gap-3">
-            <div className="flex-1 h-2.5 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
-              <div className="h-full transition-all" style={{ width: `${(conGiay / SECONDS) * 100}%`, background: conGiay <= 10 ? "#9A3B12" : "var(--accent-green)" }} />
-            </div>
-            <span className="font-extrabold tabular-nums w-10 text-right">{conGiay}s</span>
-          </div>
-          <div className="flex justify-between text-sm font-bold" style={{ color: "var(--text-muted)" }}>
-            <span>Đúng {correct}/{answered}</span>
-            <span style={{ color: "var(--accent-primary)" }}>{correct * 8} XP</span>
-          </div>
-          <div className="rounded-2xl px-4 py-6" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
-            <p className="text-lg leading-relaxed" style={{ fontFamily: "Lora, serif" }}>
-              {truoc}
-              <span className="inline-block min-w-[88px] text-center px-2 mx-1 rounded-md font-bold" style={{ borderBottom: "2px solid var(--accent-primary)", background: pick ? (pick === q.answer ? "rgba(74,124,89,.15)" : "rgba(196,98,45,.14)") : "transparent" }}>
-                {pick ? q.answer : " "}
-              </span>
-              {sau}
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            {q.options.map((o) => {
-              const st =
-                pick === null
-                  ? { border: "1px solid var(--border)", background: "var(--bg-elevated)" }
-                  : o === q.answer
-                    ? { border: "2px solid var(--accent-green)", background: "rgba(74,124,89,.15)", fontWeight: 700 }
-                    : o === pick
-                      ? { border: "2px solid var(--accent-red, #B94040)", background: "rgba(185,64,64,.1)" }
-                      : { border: "1px solid var(--border)", background: "var(--bg-elevated)", color: "var(--text-muted)" };
-              return (
-                <button key={o} type="button" onClick={() => chon(o)} className={`rounded-xl px-3 font-semibold ${pick === o && o !== q.answer ? "vs-shake" : ""}`} style={{ minHeight: 56, fontFamily: "Lora, serif", fontSize: 17, ...st }}>
-                  {o}
-                </button>
-              );
-            })}
-          </div>
-          {pick !== null && (
-            <button type="button" onClick={() => bao(q)} disabled={baoSai.has(q.id)} className="self-center text-xs underline disabled:no-underline" style={{ color: "var(--text-muted)", minHeight: 32 }}>
-              {baoSai.has(q.id) ? "Đã báo — câu này sẽ tạm ẩn" : "Câu này sai? Báo cho thầy"}
+        {pick !== null && (
+          <div className="flex justify-center mt-3">
+            <button
+              type="button"
+              onClick={() => bao(q)}
+              disabled={baoSai.has(q.id)}
+              className="inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-semibold"
+              style={{ minHeight: 32, color: "var(--text-muted)" }}
+            >
+              <Flag size={13} /> {baoSai.has(q.id) ? "Đã báo" : "Câu sai?"}
             </button>
-          )}
-        </div>
-      )}
-
-      {phase === "done" && (
-        <div className="flex flex-col gap-3 text-center">
-          <p className="hand text-3xl mt-4">Hết giờ!</p>
-          <p className="text-5xl font-extrabold vs-pop" style={{ color: "var(--accent-primary)" }}>{correct} câu đúng</p>
-          <p className="text-sm" style={{ color: "var(--text-muted)" }}>trên {answered} câu · +{kq?.xp ?? correct * 8} XP</p>
-          {kq?.record && <span className="self-center px-4 py-2 rounded-full font-extrabold" style={{ background: "#3A2A1F", color: "#F0A36B" }}>Kỷ lục mới!{kq.previousBest ? ` Cũ: ${kq.previousBest} câu` : ""}</span>}
-          {loi && <p className="text-xs" style={{ color: "var(--text-muted)" }}>Chưa gửi được kết quả (mất mạng?).</p>}
-          <button type="button" onClick={batDau} className="rounded-xl font-bold" style={{ minHeight: 52, background: "var(--accent-primary)", color: "#fff" }}>Chơi lại</button>
-          <button type="button" onClick={onExit} className="rounded-xl font-semibold" style={{ minHeight: 48, border: "1px solid var(--border)" }}>Về trang Ôn tập</button>
-        </div>
-      )}
-    </Khung>
+          </div>
+        )}
+      </motion.div>
+    </GameShell>
   );
 }

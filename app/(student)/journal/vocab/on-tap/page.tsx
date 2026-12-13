@@ -14,6 +14,7 @@ import ProgressSection from "@/components/vocab/home/ProgressSection";
 import { getGameStats, wordIsDue, xepThuTuOn, type GameStats } from "@/lib/vocab/client";
 import { Timer, Trophy } from "lucide-react";
 import { KitStyle, SoundToggle } from "@/components/vocab/kit/ui";
+import { GAME_COLORS } from "@/components/vocab/kit/game";
 
 type View = "hub" | "session" | "quick" | "match" | "synonym" | "wordform" | "rain" | "daily";
 
@@ -210,14 +211,14 @@ export default function OnTapPage() {
       <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 pb-1">
         <GameCard
           onClick={() => setView("match")}
-          mau="#3B82F6"
+          mau={GAME_COLORS.match.c}
           icon={<><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /><path d="M10 7h4a3 3 0 013 3v4" /></>}
           ten="Ghép cặp tốc độ"
           chip={best ? <><Trophy size={12} /> {(best / 1000).toFixed(1).replace(".", ",")}s</> : undefined}
         />
         <GameCard
           onClick={() => setView("synonym")}
-          mau="#14B8A6"
+          mau={GAME_COLORS.synonym.c}
           icon={<><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5M8 11h6" /></>}
           ten="Săn từ đồng nghĩa"
           chip="Part 7"
@@ -225,21 +226,21 @@ export default function OnTapPage() {
         <GameCard
           onClick={() => setView("daily")}
           nhan={daily && !daily.mine ? "Mới" : undefined}
-          mau="#F59E0B"
+          mau={GAME_COLORS.daily.c}
           icon={<><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M3 9h18M8 2v4M16 2v4M9 15h6" /></>}
           ten="Từ của ngày"
           chip={dailyChip}
         />
         <GameCard
           onClick={() => setView("wordform")}
-          mau="#8B5CF6"
+          mau={GAME_COLORS.wordform.c}
           icon={<><path d="M4 7h10M4 12h7M4 17h10" /><path d="M17 9l3 3-3 3" /></>}
           ten="Chọn dạng từ"
           chip={stats?.bestWordform ? <><Trophy size={12} /> {stats.bestWordform}</> : "Part 5"}
         />
         <GameCard
           onClick={() => setView("rain")}
-          mau="#F97316"
+          mau={GAME_COLORS.rain.c}
           icon={<><path d="M7 3v5M12 6v7M17 3v5M7 14v3M17 12v4" /><path d="M4 21h16" /></>}
           ten="Mưa từ"
           chip={stats?.bestRain ? <><Trophy size={12} /> {stats.bestRain}</> : undefined}
