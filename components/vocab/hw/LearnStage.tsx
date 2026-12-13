@@ -64,8 +64,10 @@ export default function LearnStage({
   }, [lat, toi, idx]);
 
   function onDragEnd(_: unknown, info: PanInfo) {
-    dragged.current = Date.now();
     const x = info.offset.x;
+    // Chạm thật trên điện thoại hay lệch ngón vài px — framer đã coi là kéo.
+    // Chỉ chặn cú bấm khi thật sự vuốt, kẻo chạm nhẹ không lật được thẻ.
+    if (Math.abs(x) > 12) dragged.current = Date.now();
     const v = info.velocity.x;
     if (x < -80 || v < -500) toi(idx + 1);
     else if (x > 80 || v > 500) toi(idx - 1);

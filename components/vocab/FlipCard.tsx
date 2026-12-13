@@ -41,10 +41,14 @@ export default function FlipCard({
         onClick={onFlip}
         aria-label={label}
         aria-pressed={flipped}
-        className={`fc-card${flipped ? " fc-flipped" : ""}`}
+        className="fc-btn"
       >
-        <span className="fc-face fc-front">{front}</span>
-        <span className="fc-face fc-back" aria-hidden={!flipped}>{back}</span>
+        {/* Lớp 3D tách khỏi <button>: Safari/Firefox bọc nội dung nút trong
+            một hộp ẩn danh làm phẳng 3D → lật xong thấy mặt trước bị lộn ngược. */}
+        <span className={`fc-card${flipped ? " fc-flipped" : ""}`}>
+          <span className="fc-face fc-front">{front}</span>
+          <span className="fc-face fc-back" aria-hidden={!flipped}>{back}</span>
+        </span>
       </button>
       {overlay && <div className="fc-overlay">{overlay}</div>}
     </div>
@@ -52,15 +56,19 @@ export default function FlipCard({
 }
 
 const CSS = `
-.fc-wrap{position:relative;perspective:1400px}
+.fc-wrap{position:relative}
 .fc-enter{animation:fc-in .28s ease-out}
-.fc-card{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;
-  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);font:inherit;color:inherit;text-align:center}
-.fc-card:focus-visible{outline:3px solid var(--accent-primary);outline-offset:4px;border-radius:28px}
-.fc-flipped{transform:rotateX(180deg)}
+.fc-btn{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;
+  font:inherit;color:inherit;text-align:center;-webkit-tap-highlight-color:transparent}
+.fc-btn:focus-visible{outline:3px solid var(--accent-primary);outline-offset:4px;border-radius:28px}
+.fc-card{position:relative;display:block;width:100%;height:100%;
+  -webkit-transform-style:preserve-3d;transform-style:preserve-3d;
+  transform:perspective(1400px) rotateX(0deg);transition:transform .5s cubic-bezier(.4,.2,.2,1)}
+.fc-flipped{transform:perspective(1400px) rotateX(180deg)}
 .fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  padding:28px 24px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto;
+  padding:28px 24px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
   background:var(--bg-elevated);border:1.5px solid var(--border);box-shadow:0 10px 28px -12px rgba(43,33,24,.35)}
+.fc-front{transform:rotateX(0deg)}
 .fc-back{transform:rotateX(180deg)}
 .fc-overlay{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
 @keyframes fc-in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
