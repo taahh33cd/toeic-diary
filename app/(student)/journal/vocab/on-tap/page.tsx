@@ -11,8 +11,11 @@ import WordformGame from "@/components/vocab/games/WordformGame";
 import RainGame from "@/components/vocab/games/RainGame";
 import DailyWordGame from "@/components/vocab/games/DailyWordGame";
 import ProgressSection from "@/components/vocab/home/ProgressSection";
-import { getGameStats, wordIsDue, xepThuTuOn, type GameStats } from "@/lib/vocab/client";
-import { Timer, Trophy } from "lucide-react";
+import { getGameStats, thuTuOn, wordIsDue, xepThuTuOn, type GameStats } from "@/lib/vocab/client";
+import { useVocabSettings } from "@/lib/vocab/useVocabSettings";
+import { reviewCustomised, reviewSummary } from "@/lib/vocab/settings";
+import VocabSettingsSheet from "@/components/vocab/session/VocabSettingsSheet";
+import { Settings2, Timer, Trophy } from "lucide-react";
 import { KitStyle, SoundToggle } from "@/components/vocab/kit/ui";
 import { GAME_COLORS } from "@/components/vocab/kit/game";
 
@@ -68,6 +71,10 @@ export default function OnTapPage() {
   }, [profile?.studentCode]);
 
   const thuTu = useMemo(() => xepThuTuOn(words), [words]);
+  const caiDat = useVocabSettings();
+  const [moCaiDat, setMoCaiDat] = useState(false);
+  const thuTuPhien = useMemo(() => thuTuOn(words, caiDat.review.pick), [words, caiDat.review.pick]);
+  const soTuPhien = caiDat.review.size === 0 ? thuTuPhien.length : Math.min(caiDat.review.size, thuTuPhien.length);
   const pool = useMemo(() => words.map(fromWordRow), [words]);
   const dueCount = useMemo(() => words.filter(wordIsDue).length, [words]);
 
@@ -95,8 +102,8 @@ export default function OnTapPage() {
       <div className="py-2">
         <SessionRunner
           key={view}
-          title={view === "quick" ? "Ôn nhanh 1 phút" : "Phiên ôn 10 từ"}
-          words={thuTu.map(fromWordRow)}
+          title={view === "quick" ? "Ôn nhanh 1 phút" : `Phiên ôn ${soTuPhien} từ`}
+          words={(view === "quick" ? thuTu : thuTuPhien).map(fromWordRow)}
           pool={pool}
           preset={view === "quick" ? "quick" : "normal"}
           exitLabel="← Về trang Ôn tập"
@@ -184,15 +191,15 @@ export default function OnTapPage() {
             {dueCount > 0 && <p className="text-sm" style={{ color: "#E2D2BE" }}>{dueCount} từ đến hạn</p>}
           </div>
         </div>
-        <div className="grid gap-3 grid-cols-[1fr_auto]">
+        <div className="grid gap-3 grid-cols-[1fr_auto_auto]">
           <button
             type="button"
             onClick={() => setView("session")}
-            disabled={words.length === 0}
+            disabled={thuTuPhien.length === 0}
             className="hw-3d hw-big-btn disabled:opacity-50"
             style={{ background: "linear-gradient(135deg,#F6B886,#F0A36B)", color: "#2B2118", "--edge": "#B9693A" } as React.CSSProperties}
           >
-            Ôn 10 từ
+            {thuTuPhien.length === 0 && caiDat.review.pick === "hard" ? "Chưa có từ hay sai" : `Ôn ${soTuPhien || 10} từ`}
           </button>
           <button
             type="button"
@@ -204,7 +211,20 @@ export default function OnTapPage() {
           >
             <Timer size={18} /> 1 phút
           </button>
+          <button
+            type="button"
+            onClick={() => setMoCaiDat(true)}
+            className="hw-3d relative flex items-center justify-center rounded-full"
+            style={{ width: 52, background: "#3F2F25", color: "#FBF4EA", border: "2px solid #6B5442", "--edge": "#1E1610" } as React.CSSProperties}
+            aria-label="Tuỳ chỉnh Ôn"
+            title="Tuỳ chỉnh Ôn"
+          >
+            <Settings2 size={20} />
+            {reviewCustomised(caiDat) && <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full" style={{ background: "#F0A36B" }} />}
+          </button>
         </div>
+        <p className="text-xs -mt-1" style={{ color: "#E2D2BE" }}>{reviewSummary(caiDat)}</p>
+        <VocabSettingsSheet open={moCaiDat} onClose={() => setMoCaiDat(false)} section="review" />
       </section>
 
       <p className="text-xs font-extrabold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>Thử thách</p>

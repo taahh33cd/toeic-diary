@@ -12,8 +12,11 @@ export default function TodayCard({
   todayXp,
   goal,
   streak,
+  size,
   onStart,
 }: {
+  /** Số từ mỗi phiên theo tuỳ chỉnh Ôn; 0 = không có từ hợp với tuỳ chỉnh */
+  size: number;
   dueCount: number;
   todayXp: number;
   goal: number;
@@ -45,8 +48,8 @@ export default function TodayCard({
       </div>
 
       <div className="flex gap-2 flex-wrap w-full sm:w-auto">
-        <button type="button" onClick={onStart} className="rounded-xl px-6 font-bold flex-1 sm:flex-none" style={{ minHeight: 48, background: "#F0A36B", color: "#2B2118" }}>
-          Ôn 10 từ · khoảng 6 phút
+        <button type="button" onClick={onStart} disabled={size === 0} className="rounded-xl px-6 font-bold flex-1 sm:flex-none disabled:opacity-50" style={{ minHeight: 48, background: "#F0A36B", color: "#2B2118" }}>
+          {size === 0 ? "Chưa có từ hợp tuỳ chỉnh" : `Ôn ${size} từ · khoảng ${Math.max(1, Math.round(size * 0.6))} phút`}
         </button>
         <Link href="/journal/vocab/on-tap" className="rounded-xl px-4 font-semibold flex items-center justify-center flex-1 sm:flex-none" style={{ minHeight: 48, border: "1px solid #6B5442", color: "#FBF4EA" }}>
           Game, xếp hạng & tiến độ ›
