@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, Fill } from "@/components/legal/LegalPage";
-import { CONTACT, SITE_NAME, TODO } from "@/lib/legal/info";
+import { CONTACT, OWNER, SITE_NAME } from "@/lib/legal/info";
 
 export const metadata: Metadata = {
   title: "Giới thiệu & liên hệ",
@@ -29,15 +29,13 @@ export default function AboutPage() {
       </ul>
 
       <h2>Ai đứng sau {SITE_NAME}?</h2>
-      {/* Owner viết: người xây dựng và giảng dạy, kinh nghiệm, điểm TOEIC. */}
       <p>
-        <Fill value={TODO} />
+        Mình là Hiếu ({OWNER.name}), dạy TOEIC 1-1 và lớp nhỏ từ năm 2023. Trước đó mình có 1 năm làm giáo viên TOEIC
+        Listening &amp; Reading tại Zenlish, rồi quyết định mở lớp riêng tại nhà.
       </p>
-
-      <h2>Kết quả học viên</h2>
-      {/* Owner cung cấp số liệu/câu chuyện thật — không tự bịa. */}
       <p>
-        <Fill value={TODO} />
+        Sau đó mình xây {SITE_NAME} để mọi người có thể tự học TOEIC, đồng thời theo dõi được tiến độ và năng lực của
+        bản thân qua từng ngày.
       </p>
 
       <h2>Liên hệ</h2>

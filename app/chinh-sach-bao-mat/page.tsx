@@ -25,7 +25,6 @@ export default function PrivacyPolicyPage() {
       <h2>1. Bên kiểm soát và xử lý dữ liệu</h2>
       <ul>
         <li>Đứng tên: <Fill value={OWNER.type} /> — <Fill value={OWNER.name} /></li>
-        <li>Mã số thuế: <Fill value={OWNER.taxCode} /></li>
         <li>Địa chỉ: <Fill value={OWNER.address} /></li>
         <li>Email liên hệ về dữ liệu cá nhân: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
       </ul>

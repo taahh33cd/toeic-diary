@@ -17,12 +17,11 @@ export const EFFECTIVE_DATE = "14/12/2026";
 
 export const OWNER = {
   /** "Cá nhân" hoặc "Công ty …" */
-  type: TODO,
+  type: "Cá nhân",
   /** Họ tên chủ web hoặc tên công ty. */
-  name: TODO,
-  /** Mã số thuế, nếu có. */
-  taxCode: TODO,
-  address: TODO,
+  name: "Lâm Quang Hiếu",
+  // Mã số thuế cá nhân = số CCCD nên owner chọn KHÔNG đăng công khai (12/2026).
+  address: "28 Cầu Đất, Hồng Hà, Hà Nội",
 };
 
 export const CONTACT = {
@@ -31,7 +30,7 @@ export const CONTACT = {
   zaloUrl: "https://zalo.me/0789066326",
   facebookUrl: "https://www.facebook.com/hieu.hieu.211400/",
   /** Thời gian phản hồi cam kết, ví dụ "trong 2 ngày làm việc". */
-  responseTime: TODO,
+  responseTime: "trong 24 giờ",
 };
 
 /** Sau khi xoá tài khoản, dữ liệu học tập bị xoá hẳn trong số ngày này. */
