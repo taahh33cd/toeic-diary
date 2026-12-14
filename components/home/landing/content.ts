@@ -46,3 +46,10 @@ export const DEMO = {
   blanks: ["have been", "arranged", "fountain"],
   word: "fountain",
 };
+
+/** Tin nhắn học viên báo điểm (ảnh chụp do chủ web gửi, 12/2026). */
+export const MESSAGES = [
+  { img: "/testimonials/tuong-vi-900.png", w: 471, h: 743, name: "Tường Vi", score: 900, note: "kèm cấp tốc 1 tháng, vượt mục tiêu" },
+  { img: "/testimonials/nhi-tue-960.png", w: 473, h: 681, name: "Nhi Tuệ", score: 960, note: "tân sinh viên UEL, sau 4 tháng" },
+  { img: "/testimonials/hoang-quynh-845.png", w: 473, h: 687, name: "Hoàng Quỳnh", score: 845, note: "báo điểm ngay sáng thi xong" },
+];

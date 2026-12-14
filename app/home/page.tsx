@@ -13,7 +13,7 @@ import { GoalPlanner } from "@/components/home/landing/GoalPlanner";
 import { ChapterShowcase } from "@/components/home/landing/ChapterShowcase";
 import { Reveal } from "@/components/home/landing/Reveal";
 import { StickyCta } from "@/components/home/landing/StickyCta";
-import { CERTS, FAQ } from "@/components/home/landing/content";
+import { CERTS, FAQ, MESSAGES } from "@/components/home/landing/content";
 
 // ── SEO (docs/seo-home.md) ───────────────────────────────────────────────────
 const TITLE = "TOEIC Diary – Nhật ký luyện thi TOEIC online mỗi ngày";
@@ -326,6 +326,20 @@ export default async function HomePage() {
                   <figcaption className="py-3.5 px-[18px] flex justify-between items-center">
                     <span><strong>{c.name}</strong><br /><span className="text-[13px]" style={{ color: SEPIA }}>Nghe {c.listening} · Đọc {c.reading}</span></span>
                     <span className="font-bold text-[30px]" style={{ fontFamily: SERIF, color: BTN }}>{c.score}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+
+            <h3 className="text-center text-xl font-bold mt-14 mb-6" style={{ fontFamily: SERIF }}>Học viên nhắn báo điểm</h3>
+            <div className="grid gap-6 items-start" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))" }}>
+              {MESSAGES.map((m) => (
+                <figure key={m.name} className="lp-lift m-0 rounded-[18px] overflow-hidden bg-white mx-auto w-full max-w-[360px]" style={{ border: `1px solid ${BORDER}` }}>
+                  <Image src={m.img} width={m.w} height={m.h} sizes="(max-width: 768px) 90vw, 360px" className="w-full h-auto block"
+                    alt={`Tin nhắn học viên ${m.name} báo đạt ${m.score} điểm TOEIC`} />
+                  <figcaption className="py-3.5 px-[18px] flex justify-between items-center gap-3" style={{ borderTop: `1px solid ${BORDER}` }}>
+                    <span><strong>{m.name}</strong><br /><span className="text-[13px]" style={{ color: SEPIA }}>{m.note}</span></span>
+                    <span className="font-bold text-[30px]" style={{ fontFamily: SERIF, color: BTN }}>{m.score}</span>
                   </figcaption>
                 </figure>
               ))}
