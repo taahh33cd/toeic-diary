@@ -10,6 +10,8 @@ import type {
 import { PALETTE, type Palette, type Skin } from "./theme";
 import type { RunConfig } from "./SetupPanel";
 import ImageZoom from "./ImageZoom";
+import { InBookBadge, SaveWordButton, SuggestBadge, VocabSaveProvider, useVocabSave } from "@/components/vocab/save/VocabSave";
+import { joinLabel } from "@/lib/vocab/save-source";
 
 type Filter = "wrong" | "marked" | "blank" | "all";
 
@@ -147,7 +149,8 @@ export function ReviewPanel({
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: P.bg, color: P.ink, fontFamily: P.sans, padding: "clamp(1.2rem, 3vw, 2.2rem) clamp(0.9rem, 3vw, 2rem)" }}>
+    <VocabSaveProvider source="fulltest" label={joinLabel("Full test", test.title)}>
+    <div data-vsave-theme={skin} style={{ minHeight: "100vh", background: P.bg, color: P.ink, fontFamily: P.sans, padding: "clamp(1.2rem, 3vw, 2.2rem) clamp(0.9rem, 3vw, 2rem)" }}>
       <div style={{ maxWidth: 1210, margin: "0 auto", display: "flex", gap: "1rem", alignItems: "flex-start" }}>
         <div style={{ flex: 1, minWidth: 0, display: "grid", gap: "1rem" }}>
 
@@ -346,6 +349,7 @@ export function ReviewPanel({
         )}
       </div>
     </div>
+    </VocabSaveProvider>
   );
 }
 
@@ -628,7 +632,15 @@ function ReviewQuestion({
             <p style={{ margin: 0, color: P.inkSoft, whiteSpace: "pre-wrap" }}>{exp.raw}</p>
           )}
           {exp.glossary && exp.glossary.length > 0 && (
-            <Glossary P={P} terms={exp.glossary} part={part} canSave={canSaveVocab} />
+            <Glossary
+              P={P}
+              terms={exp.glossary}
+              part={part}
+              canSave={canSaveVocab}
+              qNumber={q.number}
+              wrong={!!picked && !right}
+              context={q.prompt || undefined}
+            />
           )}
         </div>
       )}
@@ -637,65 +649,48 @@ function ReviewQuestion({
 }
 
 function Glossary({
-  P, terms, part, canSave,
-}: { P: Palette; terms: GlossaryTerm[]; part: PartNumber; canSave: boolean }) {
-  const [saved, setSaved] = useState<Record<string, "saving" | "ok" | "err">>({});
-
-  async function save(t: GlossaryTerm) {
-    setSaved((s) => ({ ...s, [t.term]: "saving" }));
-    try {
-      const r = await fetch("/api/flashcards/words", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          word: t.term,
-          vi: t.meaning || undefined,
-          ipa: t.ipa || undefined,
-          pos: t.pos || undefined,
-          sourceUrl: (location.pathname + location.search).slice(0, 300),
-          sourceLabel: `Giải thích đề · Part ${part}`,
-        }),
-      });
-      // 409 = từ đã có trong sổ — với học viên thế là "đã lưu"
-      const ok = r.ok || r.status === 409;
-      if (ok) window.dispatchEvent(new Event("vocab:changed"));
-      setSaved((s) => ({ ...s, [t.term]: ok ? "ok" : "err" }));
-    } catch {
-      setSaved((s) => ({ ...s, [t.term]: "err" }));
-    }
-  }
-
+  P, terms, part, canSave, qNumber, wrong, context,
+}: {
+  P: Palette;
+  terms: GlossaryTerm[];
+  part: PartNumber;
+  canSave: boolean;
+  qNumber: number;
+  /** Câu làm sai → gắn "Gợi ý lưu" */
+  wrong: boolean;
+  context?: string;
+}) {
+  const ctx = useVocabSave();
+  const label = joinLabel(ctx?.label ?? "Full test", `Part ${part}`, `Câu ${qNumber}`);
   return (
-    <ul style={{ margin: 0, padding: "0.7rem 0.85rem", listStyle: "none", display: "grid", gap: 5, background: P.bg, border: `1px solid ${P.borderSoft}`, borderRadius: 9 }}>
-      {terms.map((t, i) => {
-        const st = saved[t.term];
-        return (
-          <li key={i} style={{ display: "flex", alignItems: "baseline", gap: 8, color: P.inkSoft }}>
-            <span style={{ flex: 1 }}>
-              <strong>{t.term}</strong>
-              {t.pos && <span style={{ color: P.muted }}> ({t.pos})</span>}
-              {t.ipa && <span style={{ color: P.muted }}> /{t.ipa}/</span>}
-              {": "}{t.meaning}
-            </span>
-            {canSave && (
-              <button
-                type="button"
-                onClick={() => save(t)}
-                disabled={st === "saving" || st === "ok"}
-                title={st === "err" ? "Lưu không được, thử lại" : "Lưu vào sổ từ vựng"}
-                style={{
-                  flexShrink: 0, background: "transparent", border: "none", padding: 0,
-                  cursor: st === "ok" ? "default" : "pointer", fontFamily: P.sans,
-                  fontSize: "0.78rem", fontWeight: 700,
-                  color: st === "ok" ? P.ok : st === "err" ? P.bad : P.primary,
+    <ul style={{ margin: 0, padding: "0.7rem 0.85rem", listStyle: "none", display: "grid", gap: 7, background: P.bg, border: `1px solid ${P.borderSoft}`, borderRadius: 9 }}>
+      {terms.map((t, i) => (
+        <li key={i} style={{ display: "flex", alignItems: "center", gap: 8, color: P.inkSoft, flexWrap: "wrap" }}>
+          <span style={{ flex: "1 1 220px", minWidth: 0 }}>
+            <strong>{t.term}</strong>
+            {t.pos && <span style={{ color: P.muted }}> ({t.pos})</span>}
+            {t.ipa && <span style={{ color: P.muted }}> /{t.ipa}/</span>}
+            {": "}{t.meaning}
+          </span>
+          {canSave && (
+            <>
+              {wrong && <SuggestBadge word={t.term} reason="câu làm sai" />}
+              <InBookBadge word={t.term} />
+              <SaveWordButton
+                size="sm"
+                item={{
+                  word: t.term,
+                  vi: t.meaning || undefined,
+                  ipa: t.ipa || undefined,
+                  pos: t.pos || undefined,
+                  context,
+                  label,
                 }}
-              >
-                {st === "ok" ? "✓ đã lưu" : st === "saving" ? "…" : st === "err" ? "thử lại" : "+ lưu"}
-              </button>
-            )}
-          </li>
-        );
-      })}
+              />
+            </>
+          )}
+        </li>
+      ))}
     </ul>
   );
 }

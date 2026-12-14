@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { type VocabWord, UNSPLASH } from "@/lib/subskills/speaking-p2-vocab";
 import { FS } from "@/lib/ui/scale";
+import { normalizeWord } from "@/lib/vocab/normalize";
+import { ReviewNowBar, SaveAllButton, SaveWordButton, useVocabSave } from "@/components/vocab/save/VocabSave";
+import { speakingToSave } from "./save";
 
 const GREEN = "rgb(34,197,94)";
 const AMBER = "rgb(234,179,8)";
@@ -20,6 +23,8 @@ export default function FlashcardDeck({ words, label, onExit, onDone }: Props) {
   const [flipped, setFlipped] = useState(false);
   const [learned, setLearned] = useState<string[]>([]);
   const [again, setAgain] = useState(0);
+  const [weak, setWeak] = useState<VocabWord[]>([]);
+  const save = useVocabSave();
 
   const card = queue[0];
   const done = learned.length;
@@ -31,10 +36,14 @@ export default function FlashcardDeck({ words, label, onExit, onDone }: Props) {
       setLearned((l) => [...l, card.id]);
       setQueue((q) => q.slice(1));
     } else {
+      setWeak((w) => (w.some((x) => x.id === card.id) ? w : [...w, card]));
       setAgain((n) => n + 1);
       setQueue((q) => [...q.slice(1), q[0]]);
     }
   }
+
+  const luuKhiYeu =
+    !!card && save?.access === "ok" && !["saving", "saved"].includes(save.states[normalizeWord(card.en)]?.st ?? "");
 
   if (!card) {
     return (
@@ -46,6 +55,17 @@ export default function FlashcardDeck({ words, label, onExit, onDone }: Props) {
         <p style={{ fontSize: FS.sm, color: "var(--text-muted)", margin: "0.4rem 0 1.2rem" }}>
           {again > 0 ? `Bạn đã lật lại ${again} lần — giờ thử phản xạ xem nhớ được bao nhiêu.` : "Không phải lật lại lần nào. Sang phần luyện phản xạ thôi!"}
         </p>
+        {weak.length > 0 && (
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, margin: "0 0 1.2rem" }}>
+            <p style={{ fontSize: FS.sm, color: "var(--text-secondary)", margin: 0 }}>
+              Bạn bấm “Còn yếu” <b>{weak.length} từ</b>: {weak.map((w) => w.en).join(", ")}.
+            </p>
+            <SaveAllButton items={weak.map(speakingToSave)} noun="từ còn yếu" />
+            <div style={{ width: "100%", textAlign: "left" }}>
+              <ReviewNowBar deckName="Từ Speaking" />
+            </div>
+          </div>
+        )}
         <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
           <button onClick={onExit} style={btnGhost}>← Về danh sách</button>
           <button onClick={onDone} style={btnPrimary}>Luyện phản xạ →</button>
@@ -68,6 +88,10 @@ export default function FlashcardDeck({ words, label, onExit, onDone }: Props) {
         <div style={{ height: "100%", width: `${(done / words.length) * 100}%`, background: GREEN, transition: "width 0.3s" }} />
       </div>
 
+      <div style={{ position: "relative" }}>
+      <div style={{ position: "absolute", top: 10, right: 10, zIndex: 1 }}>
+        <SaveWordButton item={speakingToSave(card)} />
+      </div>
       <button
         onClick={() => setFlipped((f) => !f)}
         style={{
@@ -105,11 +129,19 @@ export default function FlashcardDeck({ words, label, onExit, onDone }: Props) {
           )}
         </div>
       </button>
+      </div>
 
       {flipped && (
         <div style={{ display: "flex", gap: 8, marginTop: "0.9rem" }}>
-          <button onClick={() => mark(false)} style={{ ...btnGhost, flex: 1, borderColor: AMBER, color: AMBER }}>
-            Còn yếu — cho gặp lại
+          <button
+            onClick={() => {
+              // Còn yếu thì lưu luôn để sổ nhắc ôn (chỉ khi được dùng sổ và chưa lưu)
+              if (luuKhiYeu) save?.save([speakingToSave(card)]);
+              mark(false);
+            }}
+            style={{ ...btnGhost, flex: 1, borderColor: AMBER, color: AMBER }}
+          >
+            {luuKhiYeu ? "Còn yếu · Lưu để ôn" : "Còn yếu — cho gặp lại"}
           </button>
           <button onClick={() => mark(true)} style={{ ...btnPrimary, flex: 1, background: GREEN }}>
             Đã thuộc ✓

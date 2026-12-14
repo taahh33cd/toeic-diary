@@ -8,6 +8,7 @@ import { addToNotebook, findPack, packCards, packWordForms, tickPack } from "@/l
 import { mergeState, normState, packDone, type PackState } from "@/lib/vocab/hw-pack";
 import type { HwItem } from "@/lib/firebase/types";
 import { recordXp } from "@/lib/xp";
+import { joinLabel } from "@/lib/vocab/save-source";
 
 /** XP khi xong một gói — cộng một lần, ở server, nên không cộng lặp được. */
 const PACK_XP = 30;
@@ -127,7 +128,12 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
         (e) => (console.error("[vocab/hw xp]", e), null),
       );
       if (r) xp = { gained: PACK_XP, totalXp: r.totalXp, levelUp: r.levelUp };
-      after(() => addToNotebook(gate.userId, deckId).catch((e) => console.error("[vocab/hw notebook]", e)));
+      const han = (p.hw.endDate ?? p.hw.date).split("-").reverse().slice(0, 2).join("/");
+      const nguon = {
+        label: joinLabel("BTVN", p.item.text || p.hw.title || deck.title, `hạn ${han}`),
+        url: `/journal/vocab/bai-tap/${deckId}`,
+      };
+      after(() => addToNotebook(gate.userId, deckId, nguon).catch((e) => console.error("[vocab/hw notebook]", e)));
     }
     return NextResponse.json({ state, done, xp });
   } catch (e) {

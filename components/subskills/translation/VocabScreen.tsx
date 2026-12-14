@@ -21,6 +21,9 @@ import type {
 import { VOCAB_KIND_LABELS, vocabKey } from "@/lib/subskills/translation/types";
 import { FS, CONTAINER, PAD_X, FILL_SCREEN } from "@/components/grammar/scale";
 import { CONTAINER_MAX } from "@/lib/ui/scale";
+import { ReviewNowBar, SaveAllButton, SaveWordButton, VocabSaveProvider } from "@/components/vocab/save/VocabSave";
+import { joinLabel } from "@/lib/vocab/save-source";
+import type { SaveItemInput } from "@/lib/vocab/save-client";
 
 const GREEN = "#16a34a";
 const RED = "#ef4444";
@@ -50,6 +53,16 @@ interface Props {
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
+
+function entryToSave(e: VocabEntry): SaveItemInput {
+  return {
+    word: e.en,
+    vi: e.vi,
+    pos: e.pos || VOCAB_KIND_LABELS[e.kind],
+    example: e.example,
+    context: e.example,
+  };
+}
 
 function shuffle<T>(items: T[], seed: string): T[] {
   let h = 2166136261;
@@ -157,6 +170,7 @@ function ListMode({
                 )}
               </div>
 
+              <SaveWordButton item={entryToSave(e)} size="sm" />
               <button
                 onClick={() => onToggleKnown(e.en, !known)}
                 title={known ? "Bỏ đánh dấu đã thuộc" : "Đánh dấu đã thuộc"}
@@ -698,7 +712,11 @@ export function VocabScreen({
     onStart?.();
   };
 
+  const vocabLabel =
+    topicSlug === "on-tap" ? "Luyện dịch · Ôn từ chưa thuộc" : joinLabel("Luyện dịch", topicName, levelName);
+
   return (
+    <VocabSaveProvider source="translation" label={vocabLabel}>
     <div style={{ ...CONTAINER, ...FILL_SCREEN, background: "var(--bg-primary)", fontFamily: "var(--font-sans)" }}>
       <div style={{ flex: 1, padding: `clamp(1.25rem, 3vw, 2.25rem) ${PAD_X}` }}>
       <div style={{ maxWidth: CONTAINER_MAX, margin: "0 auto" }}>
@@ -729,6 +747,14 @@ export function VocabScreen({
           <span style={{ fontSize: FS.xs, color: "var(--text-muted)", whiteSpace: "nowrap" }}>
             Đã thuộc {knownCount}/{entries.length}
           </span>
+        </div>
+
+        {/* Lưu vào Sổ từ */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem", marginBottom: "1rem" }}>
+          <div>
+            <SaveAllButton items={entries.map(entryToSave)} />
+          </div>
+          <ReviewNowBar deckName="Từ Luyện dịch" />
         </div>
 
         {/* Chọn chế độ */}
@@ -799,5 +825,6 @@ export function VocabScreen({
       </div>
       </div>
     </div>
+    </VocabSaveProvider>
   );
 }

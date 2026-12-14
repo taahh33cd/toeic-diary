@@ -16,6 +16,8 @@ import { QuizResult, DIFFICULTY } from "./QuizResult";
 import ExplanationBlock from "./ExplanationBlock";
 import { buildGlossary } from "@/lib/grammar/glossary";
 import { GlossaryScreen } from "./GlossaryScreen";
+import { SaveWordButton, VocabSaveProvider } from "@/components/vocab/save/VocabSave";
+import { joinLabel } from "@/lib/vocab/save-source";
 import { FS, CONTAINER, PAD_X, STRIP_H, FILL_SCREEN } from "./scale";
 
 interface Props {
@@ -39,7 +41,20 @@ function formatTime(s: number) {
   return `${m}:${sec.toString().padStart(2, "0")}`;
 }
 
-export function QuizClient({ questions, topicSlug, topicName, testIndex, testNumber, mode = "test", history }: Props) {
+export function QuizClient(props: Props) {
+  return (
+    <VocabSaveProvider source="grammar" label={grammarVocabLabel(props)}>
+      <QuizClientInner {...props} />
+    </VocabSaveProvider>
+  );
+}
+
+function grammarVocabLabel(p: Pick<Props, "topicName" | "testNumber" | "mode">) {
+  return joinLabel("Ngữ pháp", p.topicName, p.mode === "review" ? "Ôn câu sai" : `Test ${p.testNumber}`);
+}
+
+function QuizClientInner({ questions, topicSlug, topicName, testIndex, testNumber, mode = "test", history }: Props) {
+  const vocabLabel = grammarVocabLabel({ topicName, testNumber, mode });
   const isReview = mode === "review";
   const [activeQs, setActiveQs] = useState<GrammarQuestion[]>(questions);
   // null = chưa biết vào glossary hay vào thẳng bài (đọc localStorage ở effect dưới)
@@ -161,6 +176,7 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
         testNumber={testNumber}
         questionCount={activeQs.length}
         onStart={startQuiz}
+        vocabLabel={vocabLabel}
       />
     );
   }
@@ -181,12 +197,15 @@ export function QuizClient({ questions, topicSlug, topicName, testIndex, testNum
           history={history}
           onRetryWrong={startWrongOnly}
           onOpenQuestion={setModalQ}
+          vocabLabel={vocabLabel}
         />
 
         {/* Explanation modal */}
         {modalQ && (
           <ExplanationModal
             q={modalQ}
+            qNumber={activeQs.indexOf(modalQ) + 1}
+            vocabLabel={vocabLabel}
             userAnswer={answers[modalQ.id]}
             onClose={() => setModalQ(null)}
           />
@@ -630,10 +649,14 @@ function SubmitConfirm({
 
 function ExplanationModal({
   q,
+  qNumber,
+  vocabLabel,
   userAnswer,
   onClose,
 }: {
   q: GrammarQuestion;
+  qNumber: number;
+  vocabLabel: string;
   userAnswer: string | undefined;
   onClose: () => void;
 }) {
@@ -712,7 +735,7 @@ function ExplanationModal({
                     key={i}
                     style={{
                       display: "flex",
-                      alignItems: "baseline",
+                      alignItems: "center",
                       gap: "0.5rem",
                       fontSize: "0.82rem",
                       fontFamily: "var(--font-sans)",
@@ -725,7 +748,17 @@ function ExplanationModal({
                       {v.type}
                     </span>
                     <span style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>—</span>
-                    <span style={{ color: "var(--text-secondary)" }}>{v.meaning}</span>
+                    <span style={{ color: "var(--text-secondary)", flex: 1, minWidth: 0 }}>{v.meaning}</span>
+                    <SaveWordButton
+                      size="sm"
+                      item={{
+                        word: v.word,
+                        vi: v.meaning,
+                        pos: v.type,
+                        context: q.question,
+                        label: joinLabel(vocabLabel, qNumber > 0 ? `Câu ${qNumber}` : null),
+                      }}
+                    />
                   </div>
                 ))}
               </div>

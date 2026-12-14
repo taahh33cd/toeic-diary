@@ -16,6 +16,7 @@ import { awardXp } from "@/lib/xp-client";
 import type { Homework } from "@/lib/firebase/types";
 import { EXAM_LABEL, goalDeadline, goalExamType, goalTotal } from "@/lib/exam-goal";
 import { RoadmapTodayBlock } from "@/components/roadmap/TodayBlock";
+import { SavedReviewMission } from "@/components/vocab/home/SavedReviewMission";
 import { IntentLink as Link } from "@/components/shared/IntentLink";
 import { PRACTICE_NAME, isPack, packPath } from "@/lib/vocab/hw-pack";
 
@@ -1052,6 +1053,7 @@ export function MissionsPanel({ studentCode }: { studentCode: string | null }) {
             học viên vốn đã đi tìm, còn lộ trình là việc hằng ngày — để dưới là bị
             cuộn qua. Khối tự ẩn với ai chưa có lộ trình. Lộ trình đọc từ Postgres
             nên không chờ Firebase. */}
+        <SavedReviewMission />
         <RoadmapTodayBlock />
 
         {!studentCode ? null : loading ? (

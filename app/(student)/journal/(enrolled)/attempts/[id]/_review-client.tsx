@@ -18,13 +18,12 @@ const SKIN_KEY = "fulltest:skin";
  * khu Luyện đề.
  */
 export function AttemptReviewClient({
-  test, config, answers, marked, canSaveVocab, testHref,
+  test, config, answers, marked, testHref,
 }: {
   test: FullTest;
   config: RunConfig;
   answers: Record<number, string>;
   marked: number[];
-  canSaveVocab: boolean;
   /** Đề này ở khu Luyện đề — nơi "Làm lại đề này" dẫn tới */
   testHref: string;
 }) {
@@ -57,7 +56,7 @@ export function AttemptReviewClient({
       skin={skin}
       onToggleSkin={toggleSkin}
       onRetry={() => router.push(testHref)}
-      canSaveVocab={canSaveVocab}
+      canSaveVocab
       backHref="/journal/scores"
       backLabel="Kết quả"
     />

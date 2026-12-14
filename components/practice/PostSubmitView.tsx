@@ -5,7 +5,8 @@ import {
   BookOpen, FileText, CheckCircle2, XCircle,
   ArrowRight, RotateCcw, Play, Pause, Mic,
 } from "lucide-react";
-import type { VocabItem } from "./TranscriptVocabModal";
+import { vocabToSave, type VocabItem } from "./TranscriptVocabModal";
+import { InBookBadge, ReviewNowBar, SaveAllButton, SaveWordButton, SuggestBadge } from "@/components/vocab/save/VocabSave";
 import { ShadowSection, SHADOW_SECTION_ID, shadowPlan, type ShadowInput } from "./shadow/ShadowSection";
 
 const SPEEDS = [0.75, 1.0, 1.25, 1.5];
@@ -32,6 +33,20 @@ export function PostSubmitView({
   vocabItems, nextLessonUrl, onRetry, shadow,
 }: Props) {
   const passed = score >= 70;
+
+  // Từ vựng kèm câu transcript chứa nó (làm ngữ cảnh khi lưu) và cờ "Gợi ý lưu"
+  // cho từ nằm trong câu gõ sai — những từ đó xếp lên đầu.
+  const vocabRows = useMemo(() => {
+    const sents = shadow?.sentences ?? [];
+    const loi = shadow?.errorsBySentence ?? {};
+    const rows = (vocabItems ?? []).map((item) => {
+      const w = item.word.toLowerCase();
+      const chua = sents.filter((s) => s.content.toLowerCase().includes(w));
+      const hint = chua.some((s) => (loi[s.id] ?? 0) > 0);
+      return { item, hint, save: vocabToSave(item, chua[0]?.content) };
+    });
+    return [...rows.filter((r) => r.hint), ...rows.filter((r) => !r.hint)];
+  }, [vocabItems, shadow]);
   const shadowInput = useMemo(() => (shadow ? { ...shadow, audioUrl } : null), [shadow, audioUrl]);
   const plan = useMemo(() => (shadowInput ? shadowPlan(shadowInput) : null), [shadowInput]);
 
@@ -184,15 +199,20 @@ export function PostSubmitView({
       {shadowInput && <ShadowSection {...shadowInput} />}
 
       {/* ── Vocabulary ── */}
-      {vocabItems && vocabItems.length > 0 && (
-        <section className="pb-10">
-          <div className="flex items-center gap-2 mb-3">
-            <BookOpen size={14} className="text-[var(--practice-accent)]" />
-            <span className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Từ vựng trọng điểm</span>
+      {vocabRows.length > 0 && (
+        <section className="pb-10 flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-2">
+              <BookOpen size={14} className="text-[var(--practice-accent)]" />
+              <span className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Từ vựng trọng điểm</span>
+            </div>
+            <SaveAllButton items={vocabRows.map((r) => r.save)} />
           </div>
+          <ReviewNowBar deckName="Từ Dictation" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {vocabItems.map((item, i) => (
-              <div key={i} className="rounded-xl border border-[var(--border)] p-4 bg-[var(--bg-elevated)]">
+            {vocabRows.map(({ item, save, hint }, i) => (
+              <div key={i} className="rounded-xl border border-[var(--border)] p-4 bg-[var(--bg-elevated)] flex gap-3 items-start">
+                <div className="flex-1 min-w-0">
                 <div className="flex items-baseline gap-2.5 flex-wrap mb-1.5">
                   <span className="font-bold text-[var(--text-primary)] text-base">{item.word}</span>
                   {item.ipa && (
@@ -205,9 +225,15 @@ export function PostSubmitView({
                   )}
                 </div>
                 <p className="text-sm font-semibold text-[var(--practice-accent)] mb-1">{item.meaning}</p>
+                <div className="flex gap-1.5 flex-wrap mb-1.5 empty:hidden">
+                  {hint && <SuggestBadge word={item.word} reason="câu bạn gõ sai" />}
+                  <InBookBadge word={item.word} />
+                </div>
                 {item.example && (
                   <p className="text-xs text-[var(--text-secondary)] italic">&ldquo;{item.example}&rdquo;</p>
                 )}
+                </div>
+                <SaveWordButton item={save} />
               </div>
             ))}
           </div>

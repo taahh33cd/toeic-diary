@@ -21,6 +21,14 @@ import {
   levelLabel,
   statusOf,
 } from "./shared";
+import { KIND_LABEL, kindOfLabel, type SourceKind } from "@/lib/vocab/save-source";
+
+/** Các loại nguồn của một từ (Dictation, Reading…) — từ mọi nơi đã gặp. */
+function kindsOf(w: WordRow): Set<SourceKind> {
+  const labels = w.sources.length ? w.sources.map((x) => x.label) : [w.sourceLabel];
+  return new Set(labels.filter(Boolean).map((l) => kindOfLabel(l)));
+}
+const KIND_ORDER: SourceKind[] = ["dictation", "grammar", "reading", "translation", "speaking", "fulltest", "btvn", "other"];
 
 const PER_PAGE = 20;
 
@@ -60,6 +68,7 @@ export default function WordsTab({
   const [lv, setLv] = useState<string>("all");
   const [part, setPart] = useState<string>("all");
   const [deck, setDeck] = useState<string>("all");
+  const [src, setSrc] = useState<SourceKind | "all">("all");
   const [sort, setSort] = useState<Sort>("due");
   const [page, setPage] = useState(0);
   const [sel, setSel] = useState<Set<string>>(new Set());
@@ -77,6 +86,12 @@ export default function WordsTab({
     }),
     [words]
   );
+  const kinds = useMemo(() => new Map(words.map((w) => [w.wordKey, kindsOf(w)])), [words]);
+  const kindCounts = useMemo(() => {
+    const m = new Map<SourceKind, number>();
+    for (const set of kinds.values()) for (const k of set) m.set(k, (m.get(k) ?? 0) + 1);
+    return KIND_ORDER.filter((k) => m.has(k)).map((k) => [k, m.get(k)!] as const);
+  }, [kinds]);
   const parts = useMemo(() => [...new Set(words.map((w) => w.part).filter((p): p is number => !!p))].sort(), [words]);
 
   const filtered = useMemo(() => {
@@ -89,7 +104,8 @@ export default function WordsTab({
           (st === "leech" && isLeech(w))) &&
         (lv === "all" || w.level === lv) &&
         (part === "all" || String(w.part) === part) &&
-        (deck === "all" || w.deckIds.includes(deck))
+        (deck === "all" || w.deckIds.includes(deck)) &&
+        (src === "all" || !!kinds.get(w.wordKey)?.has(src))
     );
     const dueTime = (w: WordRow) => (w.mastered ? Infinity : w.dueAt ? new Date(w.dueAt).getTime() : 0);
     return f.sort((a, b) =>
@@ -101,7 +117,7 @@ export default function WordsTab({
             ? b.wrongCount - a.wrongCount
             : dueTime(a) - dueTime(b)
     );
-  }, [words, st, lv, part, deck, sort]);
+  }, [words, st, lv, part, deck, src, kinds, sort]);
 
   const nPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const cur = Math.min(page, nPages - 1);
@@ -244,6 +260,25 @@ export default function WordsTab({
           </button>
         ))}
       </div>
+      {kindCounts.length > 0 && (
+        <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 items-center" role="group" aria-label="Lọc theo nguồn">
+          <span className="shrink-0 text-xs font-semibold mr-1" style={{ color: "var(--text-muted)" }}>Nguồn:</span>
+          {([["all", "Tất cả"], ...kindCounts.map(([k, n]) => [k, `${KIND_LABEL[k]} · ${n}`])] as [SourceKind | "all", string][]).map(
+            ([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={src === k}
+                onClick={() => setFilter(() => setSrc(k))}
+                className="shrink-0 whitespace-nowrap rounded-full px-3 text-xs font-semibold"
+                style={{ minHeight: 34, ...chipStyle(src === k) }}
+              >
+                {label}
+              </button>
+            ),
+          )}
+        </div>
+      )}
       <div className="flex gap-2 flex-wrap items-center">
         <div className="flex gap-1.5 flex-wrap" role="group" aria-label="Lọc theo cấp độ">
           {["all", ...LEVELS].map((l) => (
@@ -336,6 +371,13 @@ export default function WordsTab({
         {rows.map((w) => {
           const isOpen = open === w.wordKey;
           const ipa = fmtIpa(w.ipa);
+          // Nơi gặp: mới nhất hiện ở dòng, mở ra thì liệt kê đủ
+          const nguon = w.sources.length
+            ? w.sources
+            : w.context || w.sourceLabel
+              ? [{ label: w.sourceLabel, url: w.sourceUrl, context: w.context, date: w.addedDate }]
+              : [];
+          const nguonDau = nguon.length ? nguon[nguon.length - 1].label : null;
           return (
             <div key={w.wordKey} style={{ borderBottom: "1px solid var(--border)" }}>
               <div
@@ -372,6 +414,12 @@ export default function WordsTab({
                   <p className="text-xs truncate hidden md:block" style={{ color: "var(--text-muted)" }}>
                     {[ipa, w.pos, w.part ? `P${w.part}` : null].filter(Boolean).join(" · ")}
                   </p>
+                  {nguonDau && (
+                    <p className="text-[11px] truncate" style={{ color: "var(--text-muted)" }} title={nguonDau}>
+                      {nguonDau}
+                      {nguon.length > 1 && <b style={{ color: "var(--text-secondary)" }}> +{nguon.length - 1} nơi</b>}
+                    </p>
+                  )}
                 </div>
                 <p className="hidden md:block text-sm" style={{ color: "var(--text-primary)" }}>{w.meaningVi ?? "—"}</p>
                 <span className="hidden md:block"><LevelBadge level={w.level} /></span>
@@ -392,16 +440,26 @@ export default function WordsTab({
                   {ipa && <p className="md:hidden" style={{ color: "var(--text-muted)" }}>{ipa}{w.pos ? ` · ${w.pos}` : ""}</p>}
                   {w.definition && <p style={{ color: "var(--text-muted)" }}>{w.definition}</p>}
                   {w.example && <p className="italic">“{w.example}”</p>}
-                  {(w.context || w.sourceLabel) && (
-                    <p className="rounded-lg px-3 py-2" style={{ background: "var(--bg-secondary)" }}>
-                      <b>Gặp trong{w.sourceLabel ? `: ${w.sourceLabel}` : ""}</b>
-                      {w.context && <span className="block italic mt-0.5">“{w.context}”</span>}
-                      {w.sourceUrl && (
-                        <Link href={w.sourceUrl} className="inline-block mt-1 text-xs font-semibold underline" style={{ color: "var(--accent-primary)" }}>
-                          Mở lại bài ›
-                        </Link>
-                      )}
-                    </p>
+                  {nguon.length > 0 && (
+                    <div className="rounded-lg px-3 py-2 flex flex-col gap-2" style={{ background: "var(--bg-secondary)" }}>
+                      <b>{nguon.length > 1 ? `Gặp ở ${nguon.length} nơi` : `Gặp trong${nguon[0].label ? `: ${nguon[0].label}` : ""}`}</b>
+                      {nguon.map((n, i) => (
+                        <div key={i} className={nguon.length > 1 ? "pl-3" : ""} style={nguon.length > 1 ? { borderLeft: "2px solid var(--border)" } : undefined}>
+                          {nguon.length > 1 && (
+                            <span className="block font-semibold">
+                              {n.label ?? "Bài đã học"}
+                              <span className="font-normal" style={{ color: "var(--text-muted)" }}> · {n.date.split("-").reverse().slice(0, 2).join("/")}</span>
+                            </span>
+                          )}
+                          {n.context && <span className="block italic mt-0.5">“{n.context}”</span>}
+                          {n.url && (
+                            <Link href={n.url} className="inline-block mt-1 text-xs font-semibold underline" style={{ color: "var(--accent-primary)" }}>
+                              Mở lại bài ›
+                            </Link>
+                          )}
+                        </div>
+                      ))}
+                    </div>
                   )}
                   <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                     Lưu ngày {w.addedDate}

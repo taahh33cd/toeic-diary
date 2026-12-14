@@ -316,17 +316,12 @@ export default async function SkillTestPage({ params, searchParams }: Props) {
   const fullTest = await loadPracticeFullTest(f.testNumber, f.part);
   if (!fullTest || fullTest.groups.length === 0) notFound();
 
-  // Sổ từ vựng ghi theo studentCode trên Firebase, nên chỉ HV nội bộ mới lưu được.
-  const canSaveVocab = Boolean(profile?.studentCode)
-    || profile?.role === "teacher" || profile?.role === "admin";
-
   return (
     <PartPracticeRunner
       test={fullTest}
       skill={skill}
       part={f.part}
       backHref={`/skills/${skill}/${unit}`}
-      canSaveVocab={canSaveVocab}
     />
   );
 }

@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Volume2, Loader2, ArrowRight, RotateCcw, CheckCircle2, XCircle } from "lucide-react";
-import type { VocabItem } from "./TranscriptVocabModal";
+import { vocabToSave, type VocabItem } from "./TranscriptVocabModal";
+import { SaveWordButton } from "@/components/vocab/save/VocabSave";
 import { fetchTtsBase64 } from "@/lib/tts";
 
 // ─── TTS ─────────────────────────────────────────────────────────────────────
@@ -111,9 +112,12 @@ function FlashcardPhase({ vocab, onDone }: { vocab: VocabItem[]; onDone: () => v
       {/* Card */}
       <div
         key={idx}
-        className="bg-[var(--bg-elevated)] border border-[var(--border)] rounded-2xl p-8 flex flex-col items-center gap-4 text-center"
+        className="relative bg-[var(--bg-elevated)] border border-[var(--border)] rounded-2xl px-8 pb-8 pt-14 flex flex-col items-center gap-4 text-center"
         style={{ minHeight: 260 }}
       >
+        <div className="absolute top-3 right-3">
+          <SaveWordButton item={vocabToSave(card)} size="sm" />
+        </div>
         {/* Word */}
         <span className="text-4xl font-bold text-[var(--text-primary)] leading-tight">{card.word}</span>
 
