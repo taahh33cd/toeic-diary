@@ -129,10 +129,10 @@ export default async function HomePage() {
         <section style={{ background: `radial-gradient(900px 480px at 80% 0%, #FAE8DB 0%, rgba(250,232,219,0) 65%), ${CREAM}` }}>
           <div className="max-w-[1160px] mx-auto px-6 pt-14 pb-16 md:pt-16 md:pb-20 flex flex-wrap gap-12 items-center">
             <div className="flex-[1_1_440px] min-w-0">
-              <h1 className="lp-in font-bold m-0 mb-5" style={{ fontFamily: SERIF, fontSize: "clamp(34px, 4.8vw, 56px)", lineHeight: 1.12 }}>
+              <h1 className="font-bold m-0 mb-5" style={{ fontFamily: SERIF, fontSize: "clamp(34px, 4.8vw, 56px)", lineHeight: 1.12 }}>
                 Cuốn nhật ký luyện thi TOEIC <span style={{ color: BTN }}>biết rõ bạn yếu ở đâu</span>
               </h1>
-              <p className="lp-in lp-d1 text-lg leading-relaxed m-0 mb-7 max-w-[480px]" style={{ color: SEPIA }}>
+              <p className="text-lg leading-relaxed m-0 mb-7 max-w-[480px]" style={{ color: SEPIA }}>
                 Luyện nghe TOEIC bằng chép chính tả, ngữ pháp, đọc hiểu và đề ETS. Mọi bài đều được ghi vào nhật ký năng lực của bạn.
               </p>
               <div className="lp-in lp-d2 flex flex-wrap gap-3">
