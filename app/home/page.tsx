@@ -51,7 +51,7 @@ const getLandingCounts = unstable_cache(
 
 const INK = "#3D2B1F", SEPIA = "#6B4C2A", TERRA = "#C4622D", BTN = "#B4531F", CREAM = "#FFFDF6", BEIGE = "#F5EFE6", BORDER = "#D9C9B8";
 const SERIF = "var(--font-lora, 'Lora', Georgia, serif)";
-const HAND = "var(--font-hand)";
+const HAND = "var(--font-hand-face), 'Playpen Sans', cursive";
 const fmt = (n: number) => n.toLocaleString("vi-VN");
 /** Làm tròn xuống cho "100+" — số khoe không cần chính xác tới đơn vị. */
 const roundDown = (n: number) => (n >= 1000 ? Math.floor(n / 100) * 100 : n >= 100 ? Math.floor(n / 10) * 10 : n);

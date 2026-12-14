@@ -61,7 +61,7 @@ export function DiaryDemo({ isLoggedIn, dayLabel }: { isLoggedIn: boolean; dayLa
         }}
       >
         <div className="flex justify-between items-baseline gap-3 mb-3">
-          <span style={{ fontFamily: "var(--font-hand)", fontSize: 22, fontWeight: 600, color: INK }}>{dayLabel}</span>
+          <span style={{ fontFamily: "var(--font-hand-face), 'Playpen Sans', cursive", fontSize: 22, fontWeight: 600, color: INK }}>{dayLabel}</span>
           <span className="text-xs" style={{ color: SEPIA }}>Nhật ký mẫu</span>
         </div>
 
@@ -111,7 +111,7 @@ export function DiaryDemo({ isLoggedIn, dayLabel }: { isLoggedIn: boolean; dayLa
           </div>
         </div>
 
-        <div className="mt-3 min-h-[96px]" style={{ fontFamily: "var(--font-hand)", fontSize: 18, lineHeight: "32px", color: INK }} aria-live="polite">
+        <div className="mt-3 min-h-[96px]" style={{ fontFamily: "var(--font-hand-face), 'Playpen Sans', cursive", fontSize: 18, lineHeight: "32px", color: INK }} aria-live="polite">
           {!checked ? (
             <div style={{ color: "#9A8672" }}>✎ Chép thử 1 câu, nhật ký sẽ tự ghi…</div>
           ) : (
