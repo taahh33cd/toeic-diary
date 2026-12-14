@@ -183,16 +183,27 @@ export function SelfToday({ profile, data, todayKey, now }: { profile: SelfProfi
         </Sheet>
         <section className="rounded-[20px] p-5 flex flex-col gap-2" style={{ background: "#3D2B1F", color: "#FFFDF6" }}>
           <span className="hand text-lg">Tổng kết tuần {recap.weekNo}{recap.ongoing ? " (đang diễn ra)" : ""}</span>
-          <span className="font-display text-3xl font-bold">
-            {fmtMinutes(recap.minutes)}{!locked && recap.estimate?.delta ? ` · ${recap.estimate.delta > 0 ? "+" : ""}${recap.estimate.delta} điểm` : ""}
-          </span>
-          <span className="text-sm" style={{ color: "#E9DCCB" }}>
-            {recap.daysStudied}/7 ngày có học · {recap.questions.toLocaleString("vi-VN")} câu
-            {!locked && recap.bestPart ? ` · tiến bộ nhất: ${recap.bestPart.label} +${recap.bestPart.delta}%` : ""}
-          </span>
-          <Link href={`/journal/recap?week=${recap.monday}`} className="mt-auto self-start font-bold rounded-xl px-4 py-3 no-underline" style={{ background: "#E8885C", color: "#3D2B1F" }}>
-            Xem &amp; chia sẻ
-          </Link>
+          {recap.minutes === 0 ? (
+            <>
+              <span className="text-sm" style={{ color: "#E9DCCB" }}>Tuần này chưa có buổi học nào. Học vài bài, tối Chủ nhật nhật ký sẽ gửi bạn trang tổng kết để chia sẻ.</span>
+              <Link href={tasks.find((t) => !t.done)?.href ?? "/dictation"} className="mt-auto self-start font-bold rounded-xl px-4 py-3 no-underline" style={{ background: "#E8885C", color: "#3D2B1F" }}>
+                Học bài đầu tiên
+              </Link>
+            </>
+          ) : (
+            <>
+              <span className="font-display text-3xl font-bold">
+                {fmtMinutes(recap.minutes)}{!locked && recap.estimate?.delta ? ` · ${recap.estimate.delta > 0 ? "+" : ""}${recap.estimate.delta} điểm` : ""}
+              </span>
+              <span className="text-sm" style={{ color: "#E9DCCB" }}>
+                {recap.daysStudied}/7 ngày có học · {recap.questions.toLocaleString("vi-VN")} câu
+                {!locked && recap.bestPart ? ` · tiến bộ nhất: ${recap.bestPart.label} +${recap.bestPart.delta}%` : ""}
+              </span>
+              <Link href={`/journal/recap?week=${recap.monday}`} className="mt-auto self-start font-bold rounded-xl px-4 py-3 no-underline" style={{ background: "#E8885C", color: "#3D2B1F" }}>
+                Xem &amp; chia sẻ
+              </Link>
+            </>
+          )}
         </section>
       </div>
     </div>
