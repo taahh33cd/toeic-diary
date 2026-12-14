@@ -42,7 +42,7 @@ export function RecapImage({ r, name, tiles, highlight }: { r: WeeklyRecap; name
         <div style={{ display: "flex", flexDirection: "column", marginTop: 56 }}>
           <div style={{ display: "flex", fontFamily: "Lora", fontSize: 200, fontWeight: 700, lineHeight: 1 }}>{fmtMinutes(r.minutes)}</div>
           <div style={{ display: "flex", fontSize: 32, color: "#E9DCCB", marginTop: 16 }}>
-            {`luyện TOEIC trong tuần${diff !== 0 && r.prevMinutes > 0 ? ` · ${diff > 0 ? "+" : "−"}${fmtMinutes(Math.abs(diff))} so với tuần trước` : ""}`}
+            {`luyện TOEIC trong tuần${diff > 0 && r.prevMinutes > 0 ? ` · +${fmtMinutes(diff)} so với tuần trước` : ""}`}
           </div>
         </div>
 

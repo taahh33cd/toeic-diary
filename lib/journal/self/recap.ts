@@ -5,7 +5,7 @@
 
 import { prisma } from "@/lib/db/prisma";
 import { addDays, mondayOf, vnDateKey, weekDays } from "@/lib/roadmap/vn-date";
-import { loadAbility, loadActivity, loadErrorLog, secondsByDay } from "./data";
+import { loadAbility, loadActivity, loadErrorLog, rateChange, secondsByDay } from "./data";
 import { loadMilestones, type Milestone } from "./milestones";
 
 export type WeeklyRecap = {
@@ -77,8 +77,9 @@ export async function loadWeeklyRecap(userId: string, monday: string, opts: { wi
     .filter((r) => r.delta !== null && r.delta > 0 && r.questions >= 10)
     .sort((a, b) => (b.delta as number) - (a.delta as number))[0];
   const drop = [...errors.listening, ...errors.grammar, ...errors.reading]
-    .filter((r) => r.prev >= 5 && r.count < r.prev)
-    .map((r) => ({ label: r.label, pct: Math.round((1 - r.count / r.prev) * 100) }))
+    .map((r) => ({ label: r.label, c: rateChange(r) }))
+    .filter((x): x is { label: string; c: number } => x.c !== null && x.c <= -20)
+    .map((x) => ({ label: x.label, pct: -x.c }))
     .sort((a, b) => b.pct - a.pct)[0];
 
   const last = profile?.lastActiveDate ? vnDateKey(profile.lastActiveDate) : null;

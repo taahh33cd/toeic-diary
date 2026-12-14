@@ -61,7 +61,9 @@ export default async function RecapPage({ searchParams }: { searchParams: Promis
           </div>
           <div className="font-display font-bold leading-none mt-6" style={{ fontSize: "clamp(64px, 10vw, 110px)" }}>{fmtMinutes(r.minutes)}</div>
           <div className="text-sm mt-2" style={{ color: "#E9DCCB" }}>
-            luyện TOEIC trong tuần{r.prevMinutes > 0 && r.minutes !== r.prevMinutes && <> · <Delta v={r.minutes - r.prevMinutes} unit=" phút" /> so với tuần trước</>}
+            luyện TOEIC trong tuần{r.prevMinutes > 0 && r.minutes !== r.prevMinutes && (
+              <> · <span className="font-semibold" style={{ color: r.minutes > r.prevMinutes ? "#8FD3B0" : "#F2C46D" }}>{r.minutes > r.prevMinutes ? "+" : "−"}{fmtMinutes(Math.abs(r.minutes - r.prevMinutes))}</span> so với tuần trước</>
+            )}
           </div>
           <div className="grid grid-cols-7 gap-2 items-end h-28 mt-6 text-xs text-center" style={{ color: "#E9DCCB" }} role="img"
             aria-label={r.days.map((d) => `${d.label} ${d.minutes} phút`).join(", ")}>

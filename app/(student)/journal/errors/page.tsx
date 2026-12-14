@@ -7,7 +7,7 @@ import { PageHeading } from "@/components/journal/paper/PageHeading";
 import { Sheet } from "@/components/journal/paper/Sheet";
 import { EmptyNote } from "@/components/journal/paper/EmptyNote";
 import { BAD, Delta, GOOD, Locked } from "@/components/journal/self/parts";
-import { loadErrorLog, type ErrorLog, type ErrorRow } from "@/lib/journal/self/data";
+import { loadErrorLog, rateChange, type ErrorLog, type ErrorRow } from "@/lib/journal/self/data";
 
 export const metadata = { title: "Nhật ký lỗi" };
 
@@ -24,7 +24,7 @@ type TabId = (typeof TABS)[number]["id"];
 const SAMPLE: ErrorRow[] = [
   ["Sót đuôi -s, -ed", 32, 53, [90, 80, 60, 45]], ["Từ nhỏ bị nuốt", 27, 31, [80, 75, 70, 62]],
   ["Số, ngày, giờ", 18, 16, [40, 45, 50, 58]], ["Nghe nhầm âm", 14, 15, [50, 48, 46, 42]],
-].map(([label, count, prev, weeks]) => ({ key: String(label), label: String(label), count: count as number, prev: prev as number, weeks: weeks as number[], fixLabel: "Luyện IPA", fixHref: "#" }));
+].map(([label, count, prev, weeks]) => ({ key: String(label), label: String(label), count: count as number, prev: prev as number, weeks: weeks as number[], fixLabel: "Luyện IPA", fixHref: "#", items: 200, prevItems: 200 }));
 
 function rowsOf(log: ErrorLog, tab: TabId): ErrorRow[] {
   return tab === "nghe" ? log.listening : tab === "ngu-phap" ? log.grammar : tab === "doc" ? log.reading : [];
@@ -40,14 +40,14 @@ function Table({ rows }: { rows: ErrorRow[] }) {
           <tr className="text-xs text-left" style={{ color: "var(--text-muted)", borderBottom: "1px solid var(--border)" }}>
             <th scope="col" className="font-normal py-2 pr-3">Loại lỗi</th>
             <th scope="col" className="font-normal py-2 pr-3">Số lần</th>
-            <th scope="col" className="font-normal py-2 pr-3">So kỳ trước</th>
+            <th scope="col" className="font-normal py-2 pr-3">Tỉ lệ lỗi so kỳ trước</th>
             <th scope="col" className="font-normal py-2 pr-3">4 tuần</th>
             <th scope="col" className="font-normal py-2">Bài sửa</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => {
-            const change = r.prev >= 3 ? Math.round(((r.count - r.prev) / r.prev) * 100) : null;
+            const change = rateChange(r);
             return (
               <tr key={r.key} style={{ borderBottom: "1px dashed var(--border)" }}>
                 <th scope="row" className="text-left font-semibold py-3 pr-3">{r.label}</th>
@@ -97,10 +97,13 @@ export default async function ErrorsPage({ searchParams }: { searchParams: Promi
   const log = locked ? null : await loadErrorLog(user.id, days);
 
   const all = log ? [...log.listening, ...log.grammar, ...log.reading] : [];
-  const best = all.filter((r) => r.prev >= 3 && r.count < r.prev).sort((a, b) => (a.count - a.prev) / a.prev - (b.count - b.prev) / b.prev)[0];
-  const worst = all.filter((r) => r.count > r.prev && r.count >= 3).sort((a, b) => (b.count - b.prev) - (a.count - a.prev))[0];
-  // Kỳ trước quá ít lỗi (mới bắt đầu học) thì % thay đổi vô nghĩa — không hiện.
-  const totalChange = log && log.totals.prev >= 10 ? Math.round(((log.totals.now - log.totals.prev) / log.totals.prev) * 100) : null;
+  const withChange = all.map((r) => ({ r, c: rateChange(r) })).filter((x): x is { r: ErrorRow; c: number } => x.c !== null);
+  const bestX = withChange.filter((x) => x.c < 0).sort((a, b) => a.c - b.c)[0];
+  const worstX = withChange.filter((x) => x.c > 0 && x.r.count >= 3).sort((a, b) => b.c - a.c)[0];
+  const best = bestX?.r, worst = worstX?.r;
+  // Tỉ lệ lỗi chung (lỗi ÷ câu đã làm); kỳ trước làm quá ít thì không so.
+  const totalChange = log && log.totals.items >= 20 && log.totals.prevItems >= 20 && log.totals.prev >= 10
+    ? Math.round(((log.totals.now / log.totals.items) / (log.totals.prev / log.totals.prevItems) - 1) * 100) : null;
   const href = (p: { days?: number; tab?: TabId }) => `/journal/errors?days=${p.days ?? days}&tab=${p.tab ?? tab}`;
 
   return (
@@ -131,12 +134,12 @@ export default async function ErrorsPage({ searchParams }: { searchParams: Promi
           <Sheet className="p-4">
             <div className="text-xs" style={{ color: "var(--text-muted)" }}>Giảm nhiều nhất</div>
             <div className="hand text-xl mt-1">{log ? best?.label ?? "Chưa có loại nào giảm" : "Sót đuôi -s, -ed"}</div>
-            {(best || !log) && <div className="text-sm font-semibold" style={{ color: GOOD }}>▼{log && best ? Math.round(((best.prev - best.count) / best.prev) * 100) : 40}% so với kỳ trước</div>}
+            {(best || !log) && <div className="text-sm font-semibold" style={{ color: GOOD }}>tỉ lệ lỗi ▼{log && bestX ? -bestX.c : 40}% so với kỳ trước</div>}
           </Sheet>
           <Sheet className="p-4">
             <div className="text-xs" style={{ color: "var(--text-muted)" }}>Cần để ý</div>
             <div className="hand text-xl mt-1">{log ? worst?.label ?? "Chưa có loại nào tăng" : "Số, ngày, giờ"}</div>
-            {(worst || !log) && <div className="text-sm font-semibold" style={{ color: BAD }}>+{log && worst ? worst.count - worst.prev : 2} lỗi so với kỳ trước · <Link href={log && worst ? worst.fixHref : "#"} style={{ color: "var(--accent-primary)" }}>{log && worst ? worst.fixLabel : "Luyện"} →</Link></div>}
+            {(worst || !log) && <div className="text-sm font-semibold" style={{ color: BAD }}>tỉ lệ lỗi ▲{log && worstX ? worstX.c : 8}% · <Link href={log && worst ? worst.fixHref : "#"} style={{ color: "var(--accent-primary)" }}>{log && worst ? worst.fixLabel : "Luyện"} →</Link></div>}
           </Sheet>
         </div>
       </Locked>

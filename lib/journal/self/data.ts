@@ -249,7 +249,21 @@ export type ErrorRow = {
   weeks: number[];
   fixLabel: string;
   fixHref: string;
+  /** Số câu/chỗ đã làm có thể mắc lỗi này, kỳ này / kỳ trước */
+  items: number;
+  prevItems: number;
 };
+
+/**
+ * % thay đổi TỈ LỆ lỗi (lỗi ÷ câu đã làm) so với kỳ trước; âm = ít lỗi hơn.
+ * So số lỗi thô thì tuần nào học ít cũng thành "giảm 100%" — nên chỉ tính khi
+ * cả hai kỳ đều làm đủ câu.
+ */
+export function rateChange(r: ErrorRow): number | null {
+  if (r.items < 10 || r.prevItems < 10 || r.prev < 3) return null;
+  const now = r.count / r.items, before = r.prev / r.prevItems;
+  return Math.round((now / before - 1) * 100);
+}
 
 export type RecentMistake = { at: Date; source: string; expected: string; given: string; tag: string; href: string };
 
@@ -258,7 +272,7 @@ export type ErrorLog = {
   grammar: ErrorRow[];
   reading: ErrorRow[];
   vocab: { word: string; lapses: number; wrong: number }[];
-  totals: { now: number; prev: number; items: number };
+  totals: { now: number; prev: number; items: number; prevItems: number };
   recent: RecentMistake[];
 };
 
@@ -291,26 +305,38 @@ export async function loadErrorLog(userId: string, days: number, now = new Date(
   ]);
 
   const curFrom = t - days * DAY, prevFrom = t - 2 * days * DAY;
-  type Acc = { label: string; count: number; prev: number; weeks: number[]; fixLabel: string; fixHref: string };
-  const bump = (map: Map<string, Acc>, key: string, init: () => Omit<Acc, "count" | "prev" | "weeks">, at: Date, n = 1) => {
-    const a = map.get(key) ?? { ...init(), count: 0, prev: 0, weeks: [0, 0, 0, 0] };
+  type Acc = { label: string; count: number; prev: number; weeks: number[]; fixLabel: string; fixHref: string; items: number; prevItems: number };
+  type Init = () => Omit<Acc, "count" | "prev" | "weeks" | "items" | "prevItems">;
+  const get = (map: Map<string, Acc>, key: string, init: Init) => {
+    const a = map.get(key) ?? { ...init(), count: 0, prev: 0, weeks: [0, 0, 0, 0], items: 0, prevItems: 0 };
+    map.set(key, a);
+    return a;
+  };
+  const bump = (map: Map<string, Acc>, key: string, init: Init, at: Date, n = 1) => {
+    const a = get(map, key, init);
     const ts = at.getTime();
     if (ts >= curFrom) a.count += n; else if (ts >= prevFrom) a.prev += n;
     const w = weekIndex(at, t);
     if (w >= 0 && w <= 3) a.weeks[w] += n;
-    map.set(key, a);
+  };
+  /** Ghi nhận số câu đã làm (mẫu số của tỉ lệ lỗi). */
+  const seen = (map: Map<string, Acc>, key: string, init: Init, at: Date, n: number) => {
+    const a = get(map, key, init);
+    const ts = at.getTime();
+    if (ts >= curFrom) a.items += n; else if (ts >= prevFrom) a.prevItems += n;
   };
   const toRows = (m: Map<string, Acc>): ErrorRow[] =>
-    [...m.entries()].map(([key, a]) => ({ key, ...a, count: Math.round(a.count), prev: Math.round(a.prev), weeks: a.weeks.map(Math.round) }))
+    [...m.entries()].map(([key, a]) => ({ key, ...a, count: Math.round(a.count), prev: Math.round(a.prev), weeks: a.weeks.map(Math.round), items: Math.round(a.items), prevItems: Math.round(a.prevItems) }))
       .filter((r) => r.count > 0 || r.prev > 0)
       .sort((a, b) => b.count - a.count);
 
   // Nghe — lỗi lần thử đầu của chép chính tả
   const lis = new Map<string, Acc>();
   const recent: RecentMistake[] = [];
-  let items = 0;
+  let items = 0, prevItemsAll = 0, lisCur = 0, lisPrev = 0;
   for (const d of dict) {
-    if (d.createdAt.getTime() >= curFrom) items += d.total;
+    const ts = d.createdAt.getTime();
+    if (ts >= curFrom) { items += d.total; lisCur += d.total; } else if (ts >= prevFrom) { lisPrev += d.total; prevItemsAll += d.total; }
     if (!Array.isArray(d.mistakes)) continue;
     for (const m of d.mistakes as { e?: unknown; g?: unknown }[]) {
       if (typeof m?.e !== "string" || !m.e.trim()) continue;
@@ -324,29 +350,37 @@ export async function loadErrorLog(userId: string, days: number, now = new Date(
     }
   }
 
+  // Mỗi chỗ nghe đều có thể mắc bất kỳ loại lỗi nào → mẫu số chung.
+  for (const a of lis.values()) { a.items = lisCur; a.prevItems = lisPrev; }
+
   // Ngữ pháp — câu sai theo chủ đề
   const gram = new Map<string, Acc>();
   for (const g of grammar) {
-    if (g.createdAt.getTime() >= curFrom) items += 1;
-    if (g.isCorrect) continue;
+    if (g.createdAt.getTime() >= curFrom) items += 1; else if (g.createdAt.getTime() >= prevFrom) prevItemsAll += 1;
     const topic = TOPICS.find((x) => x.slug === g.topicSlug);
-    bump(gram, g.topicSlug, () => ({ label: topic?.name ?? g.topicSlug, fixLabel: "Luyện lại chủ đề", fixHref: `/grammar/${g.topicSlug}` }), g.createdAt);
+    const init: Init = () => ({ label: topic?.name ?? g.topicSlug, fixLabel: "Luyện lại chủ đề", fixHref: `/grammar/${g.topicSlug}` });
+    seen(gram, g.topicSlug, init, g.createdAt, 1);
+    if (!g.isCorrect) bump(gram, g.topicSlug, init, g.createdAt);
   }
 
   // Đọc — Part 5–7 luyện đề + đọc hiểu theo dạng đoạn
   const rd = new Map<string, Acc>();
   for (const p of parts) {
     if (!p.completedAt || p.correct == null || !p.gradable) continue;
-    if (p.completedAt.getTime() >= curFrom) items += p.gradable;
-    bump(rd, `p${p.part}`, () => ({ label: `Part ${p.part} · luyện đề`, fixLabel: "Luyện tiếp", fixHref: `/skills/reading/part${p.part}` }), p.completedAt, p.gradable - p.correct);
+    if (p.completedAt.getTime() >= curFrom) items += p.gradable; else if (p.completedAt.getTime() >= prevFrom) prevItemsAll += p.gradable;
+    const init: Init = () => ({ label: `Part ${p.part} · luyện đề`, fixLabel: "Luyện tiếp", fixHref: `/skills/reading/part${p.part}` });
+    seen(rd, `p${p.part}`, init, p.completedAt, p.gradable);
+    bump(rd, `p${p.part}`, init, p.completedAt, p.gradable - p.correct);
   }
   const TYPE_LABEL: Record<string, string> = { single: "Đoạn đơn", double: "Đoạn đôi", triple: "Đoạn ba" };
   for (const r of reading) {
     const n = r.answers && typeof r.answers === "object" ? Object.keys(r.answers).length : 0;
     if (!n) continue;
-    if (r.completedAt.getTime() >= curFrom) items += n;
+    if (r.completedAt.getTime() >= curFrom) items += n; else if (r.completedAt.getTime() >= prevFrom) prevItemsAll += n;
     const type = r.passage.type;
-    bump(rd, `rp-${type}`, () => ({ label: `Part 7 · ${TYPE_LABEL[type] ?? type}`, fixLabel: "Luyện đọc", fixHref: `/reading-practice/${type}` }), r.completedAt, Math.round(n * (1 - r.score / 100)));
+    const init: Init = () => ({ label: `Part 7 · ${TYPE_LABEL[type] ?? type}`, fixLabel: "Luyện đọc", fixHref: `/reading-practice/${type}` });
+    seen(rd, `rp-${type}`, init, r.completedAt, n);
+    bump(rd, `rp-${type}`, init, r.completedAt, Math.round(n * (1 - r.score / 100)));
   }
 
   const listening = toRows(lis), grammarRows = toRows(gram), readingRows = toRows(rd);
@@ -354,7 +388,7 @@ export async function loadErrorLog(userId: string, days: number, now = new Date(
   return {
     listening, grammar: grammarRows, reading: readingRows,
     vocab: vocab.map((v) => ({ word: v.word, lapses: v.lapses, wrong: v.wrongCount })),
-    totals: { now: all.reduce((a, r) => a + r.count, 0), prev: all.reduce((a, r) => a + r.prev, 0), items: Math.round(items) },
+    totals: { now: all.reduce((a, r) => a + r.count, 0), prev: all.reduce((a, r) => a + r.prev, 0), items: Math.round(items), prevItems: Math.round(prevItemsAll) },
     recent,
   };
 }

@@ -53,7 +53,7 @@ export async function loadMilestones(userId: string, now = new Date()): Promise<
     prisma.xpEvent.findMany({ where: { userId, source: "vocab_master" }, select: { createdAt: true }, orderBy: { createdAt: "asc" } }),
     prisma.dictationAttempt.findMany({
       where: { userId, attemptNo: 1, createdAt: { gte: new Date(t - 16 * WEEK) } },
-      select: { createdAt: true, mistakes: true },
+      select: { createdAt: true, mistakes: true, total: true },
     }),
     loadRuns(userId, new Date(t - 400 * DAY)),
   ]);
@@ -107,9 +107,12 @@ export async function loadMilestones(userId: string, now = new Date()): Promise<
 
   // ── Lỗi nghe giảm mạnh: 2 tuần gần so với 2 tuần trước đó ──
   const weekly = new Map<MistakeCategoryId, number[]>(); // index 0 = cũ nhất
+  const weekItems = Array(16).fill(0); // số chỗ đã chép mỗi tuần — mẫu số
   for (const d of dict) {
     const w = 15 - Math.floor((t - d.createdAt.getTime()) / WEEK);
-    if (w < 0 || w > 15 || !Array.isArray(d.mistakes)) continue;
+    if (w < 0 || w > 15) continue;
+    weekItems[w] += d.total;
+    if (!Array.isArray(d.mistakes)) continue;
     for (const m of d.mistakes as { e?: unknown; g?: unknown }[]) {
       if (typeof m?.e !== "string" || !m.e.trim()) continue;
       const id = classifyMistake(m.e, typeof m.g === "string" ? m.g : "");
@@ -121,12 +124,16 @@ export async function loadMilestones(userId: string, now = new Date()): Promise<
   for (const [id, arr] of weekly) {
     let found: { w: number; drop: number } | null = null;
     for (let w = 3; w < 16; w++) {
+      // So TỈ LỆ lỗi, không so số lỗi: tuần học ít thì đương nhiên ít lỗi.
       const before = arr[w - 3] + arr[w - 2], after = arr[w - 1] + arr[w];
-      if (before >= 8 && after <= before * 0.6) found = { w, drop: Math.round((1 - after / before) * 100) };
+      const nBefore = weekItems[w - 3] + weekItems[w - 2], nAfter = weekItems[w - 1] + weekItems[w];
+      if (before < 8 || nBefore < 30 || nAfter < 30) continue;
+      const ratio = (after / nAfter) / (before / nBefore);
+      if (ratio <= 0.6) found = { w, drop: Math.round((1 - ratio) * 100) };
     }
     if (found) {
       const label = MISTAKE_CATEGORIES.find((c) => c.id === id)!.label;
-      out.push({ key: `mistake-${id}`, at: new Date(t - (15 - found.w) * WEEK), kind: "mistake", title: `Lỗi “${label.toLowerCase()}” giảm ${found.drop}%`, detail: "so với 2 tuần trước đó", deep: true });
+      out.push({ key: `mistake-${id}`, at: new Date(t - (15 - found.w) * WEEK), kind: "mistake", title: `Lỗi “${label.toLowerCase()}” giảm ${found.drop}%`, detail: "tỉ lệ lỗi so với 2 tuần trước đó", deep: true });
     }
   }
 

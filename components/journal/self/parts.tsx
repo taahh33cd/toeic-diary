@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { AbilityRow, ErrorRow, Estimate } from "@/lib/journal/self/data";
+import { rateChange, type AbilityRow, type ErrorRow, type Estimate } from "@/lib/journal/self/data";
 
 export const GOOD = "#2F7A55";
 export const BAD = "#B5483A";
@@ -82,7 +82,7 @@ export function ErrorList({ rows }: { rows: (ErrorRow & { group?: string })[] })
   return (
     <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-sm">
       {rows.map((r) => {
-        const change = r.prev >= 3 ? Math.round(((r.count - r.prev) / r.prev) * 100) : null;
+        const change = rateChange(r);
         return (
           <li key={`${r.group ?? ""}-${r.key}`} className="flex justify-between gap-3">
             <span>{r.group ? <span style={{ color: "var(--text-muted)" }}>{r.group} · </span> : null}{r.label}</span>
@@ -102,4 +102,4 @@ export const SAMPLE_ROWS: AbilityRow[] = [
 export const SAMPLE_ESTIMATE: Estimate = { total: 640, listening: 330, reading: 310, delta: 15, questions: 214 };
 export const SAMPLE_ERRORS: (ErrorRow & { group: string })[] = [
   ["Sót đuôi -s, -ed", 9, 15, "Nghe"], ["Từ nhỏ bị nuốt", 7, 8, "Nghe"], ["Số, ngày, giờ", 5, 4, "Nghe"], ["12 Thì", 4, 4, "Ngữ pháp"],
-].map(([label, count, prev, group]) => ({ key: String(label), label: String(label), count: count as number, prev: prev as number, weeks: [0, 0, 0, 0], fixLabel: "", fixHref: "#", group: String(group) }));
+].map(([label, count, prev, group]) => ({ key: String(label), label: String(label), count: count as number, prev: prev as number, weeks: [0, 0, 0, 0], fixLabel: "", fixHref: "#", group: String(group), items: 100, prevItems: 100 }));
