@@ -51,7 +51,7 @@ export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
               <div style={{ fontFamily: "var(--font-display,'Lora',Georgia,serif)", fontWeight: 700, fontSize: "0.9rem", color: "#FFFDF6", lineHeight: 1.2 }}>
                 TOEIC Diary
               </div>
-              <div style={{ fontSize: "0.55rem", color: "rgba(255,253,246,0.42)", letterSpacing: "0.13em", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.55rem", color: "rgba(255,253,246,0.72)", letterSpacing: "0.13em", textTransform: "uppercase" }}>
                 Dictation · Grammar · Reading
               </div>
             </div>

@@ -27,7 +27,10 @@ export default async function QuickTestPage({ searchParams }: { searchParams: Pr
         <p className="text-center text-sm mb-8" style={{ color: "#6B4C2A" }}>10 câu đề ETS thật, chấm ngay, không cần đăng ký.</p>
         <QuickTest isLoggedIn={!!user} next={safeNext} />
       </main>
-      <Footer />
+      {/* Màu chữ mờ mặc định của theme quá nhạt trên nền kem (Lighthouse: tương phản 2.6) */}
+      <div style={{ ["--text-muted" as string]: "#6B4C2A", ["--border" as string]: "#D9C9B8" }}>
+        <Footer />
+      </div>
     </div>
   );
 }

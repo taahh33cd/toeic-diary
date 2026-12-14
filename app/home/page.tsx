@@ -416,7 +416,10 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <Footer />
+      {/* Màu chữ mờ mặc định của theme quá nhạt trên nền kem (Lighthouse: tương phản 2.6) */}
+      <div style={{ ["--text-muted" as string]: "#6B4C2A", ["--border" as string]: "#D9C9B8" }}>
+        <Footer />
+      </div>
       <StickyCta href={startHref} />
     </div>
   );
