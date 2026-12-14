@@ -156,7 +156,7 @@ export default async function HomePage() {
         </section>
 
         {/* ── Một nhật ký cho mọi bài ─────────────────────────────────────── */}
-        <section id="nhat-ky" style={{ background: INK, color: CREAM }}>
+        <section id="nhat-ky" style={{ background: INK, color: CREAM, scrollMarginTop: 60 }}>
           <Reveal className="max-w-[1160px] mx-auto px-6 py-20">
             <H2 light>Mọi bài bạn làm đều về một nhật ký</H2>
             {counts.grammarDone > 0 && (
@@ -209,7 +209,7 @@ export default async function HomePage() {
         </section>
 
         {/* ── Bắt đầu từ đâu ──────────────────────────────────────────────── */}
-        <section id="bat-dau" style={{ background: CREAM }}>
+        <section id="bat-dau" style={{ background: CREAM, scrollMarginTop: 60 }}>
           <Reveal className="max-w-[1160px] mx-auto px-6 py-20">
             <H2 className="mb-9">Bắt đầu từ đâu?</H2>
             <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))" }}>
@@ -289,7 +289,7 @@ export default async function HomePage() {
         </section>
 
         {/* ── Part 1–7 (khối từ khoá SEO) ─────────────────────────────────── */}
-        <section id="part-1-7" style={{ background: BEIGE }}>
+        <section id="part-1-7" style={{ background: BEIGE, scrollMarginTop: 60 }}>
           <Reveal className="max-w-[1160px] mx-auto px-6 py-[72px]">
             <H2 className="mb-8">Luyện thi TOEIC online đủ Part 1–7</H2>
             <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
@@ -392,7 +392,7 @@ export default async function HomePage() {
         </section>
 
         {/* ── FAQ ─────────────────────────────────────────────────────────── */}
-        <section id="faq" style={{ background: CREAM }}>
+        <section id="faq" style={{ background: CREAM, scrollMarginTop: 60 }}>
           <Reveal className="max-w-[780px] mx-auto px-6 py-[72px]">
             <H2 className="mb-7">Câu hỏi thường gặp</H2>
             <div className="flex flex-col gap-2.5">
