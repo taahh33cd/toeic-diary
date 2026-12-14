@@ -520,6 +520,9 @@ export function Level1Practice({ lessonId, audioUrl, sentences, partNumber, corr
         vocabItems={keyVocab}
         nextLessonUrl={nextLessonUrl}
         onRetry={() => window.location.reload()}
+        mistakesBySentence={Object.fromEntries(
+          processedSentences.map((s) => [s.id, s.blanks.filter((b) => !!blankStates[b.id]?.firstWrong || blankStates[b.id]?.status !== "correct").length])
+        )}
         shadow={{
           lessonId,
           partNumber,

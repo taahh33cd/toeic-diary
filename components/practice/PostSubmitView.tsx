@@ -26,11 +26,16 @@ interface Props {
   onRetry: () => void;
   /** Có thì hiện phần Luyện đọc theo (Shadow) dưới transcript. */
   shadow?: Omit<ShadowInput, "audioUrl">;
+  /**
+   * Số lần gõ sai theo id câu, kể cả ô sau đó đã sửa đúng — để gắn "Gợi ý lưu"
+   * cho từ trong câu đó. Bỏ trống thì dùng số lỗi còn lại của Shadow.
+   */
+  mistakesBySentence?: Record<string, number>;
 }
 
 export function PostSubmitView({
   score, levelLabel, detail, audioUrl, transcriptFull,
-  vocabItems, nextLessonUrl, onRetry, shadow,
+  vocabItems, nextLessonUrl, onRetry, shadow, mistakesBySentence,
 }: Props) {
   const passed = score >= 70;
 
@@ -38,7 +43,7 @@ export function PostSubmitView({
   // cho từ nằm trong câu gõ sai — những từ đó xếp lên đầu.
   const vocabRows = useMemo(() => {
     const sents = shadow?.sentences ?? [];
-    const loi = shadow?.errorsBySentence ?? {};
+    const loi = mistakesBySentence ?? shadow?.errorsBySentence ?? {};
     const rows = (vocabItems ?? []).map((item) => {
       const w = item.word.toLowerCase();
       const chua = sents.filter((s) => s.content.toLowerCase().includes(w));
@@ -46,7 +51,7 @@ export function PostSubmitView({
       return { item, hint, save: vocabToSave(item, chua[0]?.content) };
     });
     return [...rows.filter((r) => r.hint), ...rows.filter((r) => !r.hint)];
-  }, [vocabItems, shadow]);
+  }, [vocabItems, shadow, mistakesBySentence]);
   const shadowInput = useMemo(() => (shadow ? { ...shadow, audioUrl } : null), [shadow, audioUrl]);
   const plan = useMemo(() => (shadowInput ? shadowPlan(shadowInput) : null), [shadowInput]);
 
