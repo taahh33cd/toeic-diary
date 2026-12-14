@@ -102,7 +102,7 @@ export function PostSubmitView({
           </div>
           <div className="text-xs text-[var(--text-muted)]">{detail}</div>
         </div>
-        <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap min-w-0 max-w-full">
           {plan && (
             <button
               onClick={() => document.getElementById(SHADOW_SECTION_ID)?.scrollIntoView({ behavior: "smooth", block: "start" })}
