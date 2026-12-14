@@ -3,6 +3,8 @@ import { Sheet } from "@/components/journal/paper/Sheet";
 import { EmptyNote } from "@/components/journal/paper/EmptyNote";
 import { daysLeft, monthLabel } from "@/lib/journal/self/goal";
 import type { SelfProfile, SelfToday as TodayData } from "@/lib/journal/self/today";
+import { fmtMinutes } from "@/lib/journal/self/recap";
+import { MilestoneList } from "./Milestones";
 import {
   AbilityBars, Delta, ErrorList, EstimateBlock, GOOD, Locked, SheetTitle,
   SAMPLE_ERRORS, SAMPLE_ESTIMATE, SAMPLE_ROWS,
@@ -20,8 +22,8 @@ function Circle({ big, small, color }: { big: string; small: string; color: stri
 }
 
 /** Trang Hôm nay của nhật ký tự học (tài khoản chưa có mã học viên). */
-export function SelfToday({ profile, data, todayKey }: { profile: SelfProfile; data: TodayData; todayKey: string }) {
-  const { tasks, week, ability, topErrors } = data;
+export function SelfToday({ profile, data, todayKey, now }: { profile: SelfProfile; data: TodayData; todayKey: string; now: Date }) {
+  const { tasks, week, ability, topErrors, milestones, recap } = data;
   const locked = !profile.paid;
   const open = tasks.filter((t) => !t.done);
   const est = ability.estimate;
@@ -172,6 +174,27 @@ export function SelfToday({ profile, data, todayKey }: { profile: SelfProfile; d
           )}
         </Locked>
       </Sheet>
+
+      {/* Cột mốc + tổng kết tuần */}
+      <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
+        <Sheet className="p-5">
+          <SheetTitle aside={<Link href="/journal/recap" className="text-xs font-semibold" style={{ color: "var(--accent-primary)" }}>Xem tất cả →</Link>}>Cột mốc</SheetTitle>
+          <MilestoneList items={milestones} locked={locked} limit={4} now={now} />
+        </Sheet>
+        <section className="rounded-[20px] p-5 flex flex-col gap-2" style={{ background: "#3D2B1F", color: "#FFFDF6" }}>
+          <span className="hand text-lg">Tổng kết tuần {recap.weekNo}{recap.ongoing ? " (đang diễn ra)" : ""}</span>
+          <span className="font-display text-3xl font-bold">
+            {fmtMinutes(recap.minutes)}{!locked && recap.estimate?.delta ? ` · ${recap.estimate.delta > 0 ? "+" : ""}${recap.estimate.delta} điểm` : ""}
+          </span>
+          <span className="text-sm" style={{ color: "#E9DCCB" }}>
+            {recap.daysStudied}/7 ngày có học · {recap.questions.toLocaleString("vi-VN")} câu
+            {!locked && recap.bestPart ? ` · tiến bộ nhất: ${recap.bestPart.label} +${recap.bestPart.delta}%` : ""}
+          </span>
+          <Link href={`/journal/recap?week=${recap.monday}`} className="mt-auto self-start font-bold rounded-xl px-4 py-3 no-underline" style={{ background: "#E8885C", color: "#3D2B1F" }}>
+            Xem &amp; chia sẻ
+          </Link>
+        </section>
+      </div>
     </div>
   );
 }

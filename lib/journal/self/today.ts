@@ -10,6 +10,8 @@ import { loadWeaknesses } from "@/lib/subskills/weakness-server";
 import { loadAttemptHistory } from "@/lib/journal/attempts";
 import { addDays, mondayOf, vnDateKey, weekDays } from "@/lib/roadmap/vn-date";
 import { loadAbility, loadActivity, loadErrorLog, secondsByDay, type Ability, type ErrorRow } from "./data";
+import { loadMilestones, type Milestone } from "./milestones";
+import { defaultRecapMonday, loadWeeklyRecap, type WeeklyRecap } from "./recap";
 
 const DAY = 86_400_000;
 
@@ -84,6 +86,8 @@ export type SelfToday = {
   week: WeekStrip;
   ability: Ability;
   topErrors: (ErrorRow & { group: string })[];
+  milestones: Milestone[];
+  recap: WeeklyRecap;
 };
 
 export async function loadSelfToday(userId: string, now = new Date()): Promise<SelfToday> {
@@ -92,7 +96,7 @@ export async function loadSelfToday(userId: string, now = new Date()): Promise<S
   const prevMonday = addDays(monday, -7);
   const todayStart = new Date(`${today}T00:00:00+07:00`);
 
-  const [ability, activity, errors, due, reviewedToday, weak, history] = await Promise.all([
+  const [ability, activity, errors, due, reviewedToday, weak, history, milestones, recap] = await Promise.all([
     loadAbility(userId, now),
     loadActivity(userId, new Date(`${prevMonday}T00:00:00+07:00`)),
     loadErrorLog(userId, 7, now),
@@ -100,6 +104,8 @@ export async function loadSelfToday(userId: string, now = new Date()): Promise<S
     prisma.xpEvent.count({ where: { userId, createdAt: { gte: todayStart }, source: { in: ["vocab_review", "vocab_game"] } } }),
     loadWeaknesses(userId, now).catch(() => ({ state: "empty" as const })),
     loadAttemptHistory(userId).catch(() => []),
+    loadMilestones(userId, now).catch(() => [] as Milestone[]),
+    loadWeeklyRecap(userId, defaultRecapMonday(today), { withMilestones: false }),
   ]);
 
   // ── Tuần này ──
@@ -155,5 +161,5 @@ export async function loadSelfToday(userId: string, now = new Date()): Promise<S
     ...errors.reading.map((r) => ({ ...r, group: "Đọc" })),
   ].filter((r) => r.count > 0).sort((a, b) => b.count - a.count).slice(0, 4);
 
-  return { tasks: tasks.slice(0, 5), week, ability, topErrors };
+  return { tasks: tasks.slice(0, 5), week, ability, topErrors, milestones, recap };
 }

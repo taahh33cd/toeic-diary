@@ -30,7 +30,7 @@ const PART_RANGE: Record<number, [number, number]> = {
 const MIN_ANSWERED = 0.5;
 const GRAMMAR_WEIGHT = 0.5;
 
-type PartRun = { part: number; correct: number; gradable: number; at: Date };
+export type PartRun = { part: number; correct: number; gradable: number; at: Date };
 type SwRun = { skill: "speaking" | "writing"; ratio: number; at: Date };
 
 function answeredNumbers(answers: unknown): number[] {
@@ -41,7 +41,7 @@ function answeredNumbers(answers: unknown): number[] {
     .filter(Number.isFinite);
 }
 
-async function loadRuns(userId: string, since: Date) {
+export async function loadRuns(userId: string, since: Date) {
   const [fulls, parts, grammar, subs] = await Promise.all([
     prisma.fullTestAttempt.findMany({
       where: { userId, status: "done", completedAt: { gte: since } },
@@ -107,7 +107,7 @@ export type AbilityRow = {
 
 export type Estimate = { total: number; listening: number; reading: number; delta: number | null; questions: number };
 
-function accuracy(runs: PartRun[], part: number, from: number, to: number) {
+export function accuracy(runs: PartRun[], part: number, from: number, to: number) {
   let c = 0, g = 0;
   for (const r of runs) {
     const t = r.at.getTime();
@@ -122,7 +122,7 @@ function swAccuracy(sw: SwRun[], skill: "speaking" | "writing", from: number, to
 }
 
 /** Điểm ước tính từ % đúng từng Part; cần mỗi phần (Nghe/Đọc) ≥ 20 câu. */
-function estimateFrom(acc: Record<number, { pct: number | null; gradable: number }>): { total: number; listening: number; reading: number; questions: number } | null {
+export function estimateFrom(acc: Record<number, { pct: number | null; gradable: number }>): { total: number; listening: number; reading: number; questions: number } | null {
   const section = (ps: number[]) => {
     const known = ps.filter((p) => acc[p].pct !== null);
     const g = ps.reduce((a, p) => a + acc[p].gradable, 0);

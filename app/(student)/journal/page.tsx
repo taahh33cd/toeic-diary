@@ -37,8 +37,9 @@ async function SelfStudyPage({ userId, fallbackName, welcome }: { userId: string
   if (!profile.goalSet || step !== null) {
     return <Onboarding step={profile.goalSet ? (step ?? 1) : 1} profile={profile} todayKey={todayKey} />;
   }
-  const data = await loadSelfToday(userId);
-  return <SelfToday profile={profile} data={data} todayKey={todayKey} />;
+  const now = new Date();
+  const data = await loadSelfToday(userId, now);
+  return <SelfToday profile={profile} data={data} todayKey={todayKey} now={now} />;
 }
 
 export default async function JournalDashboardPage({
