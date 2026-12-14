@@ -33,12 +33,18 @@ export default async function JournalLayout({
   const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/journal");
 
-  const profile = await prisma.profile.findUnique({
+  // Tài khoản email/Google mới chưa có hồ sơ cho tới bài làm đầu tiên — tạo
+  // luôn ở đây để lần đầu đăng nhập vào thẳng nhật ký tự học.
+  const meta = (user.user_metadata ?? {}) as { display_name?: string; full_name?: string; name?: string };
+  const profile = await prisma.profile.upsert({
     where: { id: user.id },
+    create: {
+      id: user.id,
+      displayName: meta.display_name ?? meta.full_name ?? meta.name ?? user.email?.split("@")[0] ?? null,
+    },
+    update: {},
     select: { studentCode: true, displayName: true, journalTheme: true },
   });
-
-  if (!profile) redirect("/auth/onboarding-incomplete");
   // Chưa có mã học viên (Gói Tự luyện, tài khoản dùng thử): nhật ký tự học —
   // cùng cuốn sổ nhưng bộ chương riêng, không có phần cần giáo viên.
   const studentCode = profile.studentCode ?? "";

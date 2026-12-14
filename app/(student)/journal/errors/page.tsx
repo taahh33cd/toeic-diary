@@ -47,7 +47,7 @@ function Table({ rows }: { rows: ErrorRow[] }) {
         </thead>
         <tbody>
           {rows.map((r) => {
-            const change = r.prev > 0 ? Math.round(((r.count - r.prev) / r.prev) * 100) : null;
+            const change = r.prev >= 3 ? Math.round(((r.count - r.prev) / r.prev) * 100) : null;
             return (
               <tr key={r.key} style={{ borderBottom: "1px dashed var(--border)" }}>
                 <th scope="row" className="text-left font-semibold py-3 pr-3">{r.label}</th>
@@ -99,7 +99,8 @@ export default async function ErrorsPage({ searchParams }: { searchParams: Promi
   const all = log ? [...log.listening, ...log.grammar, ...log.reading] : [];
   const best = all.filter((r) => r.prev >= 3 && r.count < r.prev).sort((a, b) => (a.count - a.prev) / a.prev - (b.count - b.prev) / b.prev)[0];
   const worst = all.filter((r) => r.count > r.prev && r.count >= 3).sort((a, b) => (b.count - b.prev) - (a.count - a.prev))[0];
-  const totalChange = log && log.totals.prev > 0 ? Math.round(((log.totals.now - log.totals.prev) / log.totals.prev) * 100) : null;
+  // Kỳ trước quá ít lỗi (mới bắt đầu học) thì % thay đổi vô nghĩa — không hiện.
+  const totalChange = log && log.totals.prev >= 10 ? Math.round(((log.totals.now - log.totals.prev) / log.totals.prev) * 100) : null;
   const href = (p: { days?: number; tab?: TabId }) => `/journal/errors?days=${p.days ?? days}&tab=${p.tab ?? tab}`;
 
   return (
@@ -129,13 +130,13 @@ export default async function ErrorsPage({ searchParams }: { searchParams: Promi
           </Sheet>
           <Sheet className="p-4">
             <div className="text-xs" style={{ color: "var(--text-muted)" }}>Giảm nhiều nhất</div>
-            <div className="hand text-xl mt-1">{log ? best?.label ?? "—" : "Sót đuôi -s, -ed"}</div>
+            <div className="hand text-xl mt-1">{log ? best?.label ?? "Chưa có loại nào giảm" : "Sót đuôi -s, -ed"}</div>
             {(best || !log) && <div className="text-sm font-semibold" style={{ color: GOOD }}>▼{log && best ? Math.round(((best.prev - best.count) / best.prev) * 100) : 40}% so với kỳ trước</div>}
           </Sheet>
           <Sheet className="p-4">
             <div className="text-xs" style={{ color: "var(--text-muted)" }}>Cần để ý</div>
             <div className="hand text-xl mt-1">{log ? worst?.label ?? "Chưa có loại nào tăng" : "Số, ngày, giờ"}</div>
-            {(worst || !log) && <div className="text-sm font-semibold" style={{ color: BAD }}>tăng {log && worst ? worst.count - worst.prev : 2} lần · <Link href={log && worst ? worst.fixHref : "#"} style={{ color: "var(--accent-primary)" }}>{log && worst ? worst.fixLabel : "Luyện"} →</Link></div>}
+            {(worst || !log) && <div className="text-sm font-semibold" style={{ color: BAD }}>+{log && worst ? worst.count - worst.prev : 2} lỗi so với kỳ trước · <Link href={log && worst ? worst.fixHref : "#"} style={{ color: "var(--accent-primary)" }}>{log && worst ? worst.fixLabel : "Luyện"} →</Link></div>}
           </Sheet>
         </div>
       </Locked>

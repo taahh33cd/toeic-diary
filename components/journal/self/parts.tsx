@@ -82,7 +82,7 @@ export function ErrorList({ rows }: { rows: (ErrorRow & { group?: string })[] })
   return (
     <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-sm">
       {rows.map((r) => {
-        const change = r.prev > 0 ? Math.round(((r.count - r.prev) / r.prev) * 100) : null;
+        const change = r.prev >= 3 ? Math.round(((r.count - r.prev) / r.prev) * 100) : null;
         return (
           <li key={`${r.group ?? ""}-${r.key}`} className="flex justify-between gap-3">
             <span>{r.group ? <span style={{ color: "var(--text-muted)" }}>{r.group} · </span> : null}{r.label}</span>
