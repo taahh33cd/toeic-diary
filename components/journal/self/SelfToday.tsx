@@ -109,7 +109,10 @@ export function SelfToday({ profile, data, todayKey }: { profile: SelfProfile; d
               <span className="flex-1 min-w-0 text-sm">
                 <span className={t.done ? "line-through" : "font-semibold"} style={{ color: t.done ? "var(--text-muted)" : "var(--text-primary)" }}>{t.title}</span>
                 {t.meta && <span style={{ color: "var(--text-muted)" }}> · {t.meta}</span>}
-                {t.reason && !t.done && <span className="block text-xs mt-0.5" style={{ color: "#A33A2A" }}>{t.reason}</span>}
+                {t.reason && !t.done && (
+                  // Lý do từ điểm yếu ("vì …") tô đỏ; lời dẫn bài mở đầu thì để màu thường
+                  <span className="block text-xs mt-0.5" style={{ color: t.reason.startsWith("vì") ? "#A33A2A" : "var(--text-secondary)" }}>{t.reason}</span>
+                )}
                 {t.done && <span className="sr-only"> (đã xong)</span>}
               </span>
               {!t.done && (

@@ -30,7 +30,7 @@ export function Delta({ v, unit = "", invert = false }: { v: number | null; unit
  * Không bao giờ nhận dữ liệu thật của người dùng (làm mờ bằng CSS vẫn đọc
  * được trong mã trang).
  */
-export function Locked({ locked, children, label = "Nhật ký đã ghi đủ dữ liệu" }: { locked: boolean; children: React.ReactNode; label?: string }) {
+export function Locked({ locked, children, label = "Phân tích chi tiết của Gói Tự luyện" }: { locked: boolean; children: React.ReactNode; label?: string }) {
   if (!locked) return <>{children}</>;
   return (
     <div className="relative">
