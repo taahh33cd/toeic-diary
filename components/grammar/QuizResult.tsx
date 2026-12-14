@@ -310,7 +310,8 @@ export function QuizResult({
       </div>
 
       {/* ── Từ vựng ở câu làm sai — đáng lưu vào sổ nhất ───────────── */}
-      <WrongVocab questions={questions} wrong={toReview} vocabLabel={vocabLabel} />
+      {/* Chỉ câu đã chọn mà sai — câu bỏ trống không phải "làm sai" */}
+      <WrongVocab questions={questions} wrong={toReview.filter((q) => !isBlank(q))} vocabLabel={vocabLabel} />
 
       {/* ── Xem lại từng câu ─────────────────────────────────────── */}
       <div className="card" style={section}>

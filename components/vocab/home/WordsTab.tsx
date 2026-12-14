@@ -415,9 +415,9 @@ export default function WordsTab({
                     {[ipa, w.pos, w.part ? `P${w.part}` : null].filter(Boolean).join(" · ")}
                   </p>
                   {nguonDau && (
-                    <p className="text-[11px] truncate" style={{ color: "var(--text-muted)" }} title={nguonDau}>
-                      {nguonDau}
-                      {nguon.length > 1 && <b style={{ color: "var(--text-secondary)" }}> +{nguon.length - 1} nơi</b>}
+                    <p className="text-[11px] flex gap-1 min-w-0" style={{ color: "var(--text-muted)" }} title={nguonDau}>
+                      <span className="truncate">{nguonDau}</span>
+                      {nguon.length > 1 && <b className="shrink-0" style={{ color: "var(--text-secondary)" }}>+{nguon.length - 1} nơi</b>}
                     </p>
                   )}
                 </div>
