@@ -164,6 +164,14 @@ model Profile {
   /// Tài khoản tạo sau ngày đó tự có quyền, không cần cờ này.
   roadmapEnabled Boolean @default(false) @map("roadmap_enabled")
 
+  // ── Nhật ký tự học: mục tiêu theo tài khoản (030_self_study_goal.sql) ──
+  /// Tháng dự thi, dạng "YYYY-MM"
+  goalExamMonth     String?   @map("goal_exam_month")
+  goalMinutesPerDay Int?      @map("goal_minutes_per_day")
+  goalStartScore    Int?      @map("goal_start_score")
+  /// null = chưa qua màn "Lần đầu mở nhật ký"
+  goalSetAt         DateTime? @map("goal_set_at")
+
   // ── Relations ──
   progress             UserProgress[]
   levelProgress        PartLevelProgress[]

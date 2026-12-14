@@ -3,6 +3,11 @@ import { prisma } from "@/lib/db/prisma";
 import { xpToNextLevel } from "@/lib/xp";
 import DashboardClient from "./_dashboard-client";
 import type { OnlineLatest } from "@/components/journal/GoalHero";
+import { redirect } from "next/navigation";
+import { vnDateKey } from "@/lib/roadmap/vn-date";
+import { loadSelfProfile, loadSelfToday } from "@/lib/journal/self/today";
+import { SelfToday } from "@/components/journal/self/SelfToday";
+import { Onboarding } from "@/components/journal/self/Onboarding";
 
 export interface XpStats {
   totalXp: number;
@@ -20,7 +25,41 @@ export interface SwWorkStats {
   latest: { id: string; title: string; status: string } | null;
 }
 
-export default async function JournalDashboardPage() {
+/**
+ * Nhật ký tự học — tài khoản chưa có mã học viên. Lần đầu (chưa có mục tiêu)
+ * hiện màn chào 3 bước; `?welcome=2|3` giữ màn chào sau khi đã lưu mục tiêu.
+ */
+async function SelfStudyPage({ userId, fallbackName, welcome }: { userId: string; fallbackName: string; welcome?: string }) {
+  const profile = await loadSelfProfile(userId, fallbackName);
+  if (!profile) redirect("/auth/onboarding-incomplete");
+  const todayKey = vnDateKey();
+  const step = welcome === "2" || welcome === "3" ? (Number(welcome) as 2 | 3) : welcome === "1" ? 1 : null;
+  if (!profile.goalSet || step !== null) {
+    return <Onboarding step={profile.goalSet ? (step ?? 1) : 1} profile={profile} todayKey={todayKey} />;
+  }
+  const data = await loadSelfToday(userId);
+  return <SelfToday profile={profile} data={data} todayKey={todayKey} />;
+}
+
+export default async function JournalDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const me = await getCurrentUser();
+  if (!me) redirect("/auth/login?next=/journal");
+  const codeRow = await prisma.profile.findUnique({ where: { id: me.id }, select: { studentCode: true } });
+  if (!codeRow?.studentCode) {
+    const { welcome } = await searchParams;
+    return (
+      <SelfStudyPage
+        userId={me.id}
+        fallbackName={me.email?.split("@")[0] ?? "bạn"}
+        welcome={typeof welcome === "string" ? welcome : undefined}
+      />
+    );
+  }
+
   let xpStats: XpStats | null = null;
   let swWork: SwWorkStats | null = null;
   let onlineLatest: OnlineLatest | null = null;

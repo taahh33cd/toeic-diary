@@ -3,6 +3,10 @@ import { PageHeading } from "@/components/journal/paper/PageHeading";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { ACHIEVEMENTS } from "@/lib/achievements";
 import { computeUnlocked } from "@/lib/achievement-check";
+import { prisma } from "@/lib/db/prisma";
+
+/** Huy hiệu cần giáo viên/lớp — ẩn với nhật ký tự học. */
+const CLASS_ONLY = new Set(["homework_hero", "class_star"]);
 
 export const metadata = { title: "Thành tựu" };
 
@@ -10,18 +14,22 @@ export default async function AchievementsPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/journal/achievements");
 
-  const { ids: unlocked, progress } = await computeUnlocked(user.id);
-  const unlockedCount = ACHIEVEMENTS.filter((a) => unlocked.has(a.id)).length;
+  const [{ ids: unlocked, progress }, me] = await Promise.all([
+    computeUnlocked(user.id),
+    prisma.profile.findUnique({ where: { id: user.id }, select: { studentCode: true } }),
+  ]);
+  const list = me?.studentCode ? ACHIEVEMENTS : ACHIEVEMENTS.filter((a) => !CLASS_ONLY.has(a.id));
+  const unlockedCount = list.filter((a) => unlocked.has(a.id)).length;
 
   return (
     <div className="space-y-6">
       <PageHeading
         title="Thành tựu"
-        note={`Đã mở khoá ${unlockedCount} / ${ACHIEVEMENTS.length} huy hiệu`}
+        note={`Đã mở khoá ${unlockedCount} / ${list.length} huy hiệu`}
       />
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {ACHIEVEMENTS.map((a) => {
+        {list.map((a) => {
           const isUnlocked = unlocked.has(a.id);
           return (
             <div

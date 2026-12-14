@@ -39,8 +39,8 @@ export default async function JournalLayout({
   });
 
   if (!profile) redirect("/auth/onboarding-incomplete");
-  // Chưa có mã học viên (Khoá 0, tài khoản miễn phí): chỉ vào được Sổ từ vựng —
-  // các trang khác nằm trong (enrolled) và vẫn đòi mã. Bỏ phần điều hướng nhật ký.
+  // Chưa có mã học viên (Gói Tự luyện, tài khoản dùng thử): nhật ký tự học —
+  // cùng cuốn sổ nhưng bộ chương riêng, không có phần cần giáo viên.
   const studentCode = profile.studentCode ?? "";
   const enrolled = studentCode !== "";
 
@@ -96,11 +96,9 @@ export default async function JournalLayout({
             {profile.studentCode && (
               <JournalNotificationBell studentCode={profile.studentCode} />
             )}
-            {enrolled && (
-              <div className="lg:hidden">
-                <JournalMobileNav />
-              </div>
-            )}
+            <div className="lg:hidden">
+              <JournalMobileNav />
+            </div>
           </div>
         </div>
       </header>
@@ -117,7 +115,10 @@ export default async function JournalLayout({
           />
         </>
       ) : (
-        <PushPromptBanner description="Bật thông báo để biết khi có bộ từ vựng mới" />
+        <>
+          <ChapterTabs set="self" />
+          <PushPromptBanner description="Bật thông báo để biết khi có bộ từ vựng mới" />
+        </>
       )}
 
       {/* ── Page content ── */}
@@ -134,13 +135,9 @@ export default async function JournalLayout({
       <InstallBanner />
 
       {/* ── Mobile bottom nav ── */}
-      {enrolled && (
-        <>
-          <MobileBottomNav studentCode={profile.studentCode} />
-          {/* Spacer for mobile nav */}
-          <div className="md:hidden h-16" aria-hidden="true" />
-        </>
-      )}
+      <MobileBottomNav studentCode={profile.studentCode} set={enrolled ? "enrolled" : "self"} />
+      {/* Spacer for mobile nav */}
+      <div className="md:hidden h-16" aria-hidden="true" />
     </JournalThemeWrapper>
     </LocaleProvider>
   );

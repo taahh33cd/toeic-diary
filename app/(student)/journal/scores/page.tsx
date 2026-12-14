@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { describeAttemptGroups, loadAttemptHistory, toClientAttempt } from "@/lib/journal/attempts";
 import { ScoresClient } from "./_scores-client";
+import { SelfResults } from "./_self-results";
+import { prisma } from "@/lib/db/prisma";
 import type { ClientAttempt, GroupMeta } from "@/components/results/ResultsParts";
 
 export const metadata = { title: "Kết quả" };
@@ -17,6 +19,12 @@ export default async function ScoresPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { tab } = await searchParams;
+  const user0 = await getCurrentUser();
+  if (!user0) redirect("/auth/login?next=/journal/scores");
+  const { studentCode } = (await prisma.profile.findUnique({ where: { id: user0.id }, select: { studentCode: true } })) ?? {};
+  // Nhật ký tự học: nhật ký lỗi là trang tự ghi riêng, không có Paraphrase (Firebase).
+  const self = !studentCode;
+  if (self && (tab === "errorlog" || tab === "paraphrase")) redirect("/journal/errors");
   const needAttempts = tab !== "errorlog" && tab !== "paraphrase";
 
   let attempts: ClientAttempt[] | null = null;
@@ -41,5 +49,6 @@ export default async function ScoresPage({
     }
   }
 
+  if (self) return <SelfResults attempts={attempts ?? []} groupMeta={groupMeta} attemptsError={attemptsError} />;
   return <ScoresClient attempts={attempts} groupMeta={groupMeta} attemptsError={attemptsError} />;
 }
