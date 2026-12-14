@@ -2000,3 +2000,27 @@ a[aria-disabled="true"] {
 .vsave-lock-icon { width: 52px; height: 52px; border-radius: 16px; background: #FFF3CC; color: #8A6A0C; display: flex; align-items: center; justify-content: center; }
 .vsave-lock-cta { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 0 16px; border-radius: 12px; background: #1F6197; color: #fff !important; font-weight: 700; text-decoration: none; }
 .vsave-lock-later { min-height: 44px; border-radius: 12px; border: none; background: transparent; color: #3D6070; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+/* ── Trang home (/home) — hiệu ứng nhẹ, tắt khi máy bật giảm chuyển động ── */
+@keyframes lp-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes lp-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes lp-flow { to { background-position: 24px 0; } }
+@keyframes lp-wave { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+@keyframes lp-pop { 0% { opacity: 0; transform: scale(.7); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
+.lp-in { animation: lp-up .7s cubic-bezier(.2,.7,.2,1) both; }
+.lp-d1 { animation-delay: .1s; } .lp-d2 { animation-delay: .2s; } .lp-d3 { animation-delay: .3s; }
+/* Hiện dần khi cuộn tới: Reveal gắn .is-in một lần */
+.lp-reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.lp-reveal.is-in { opacity: 1; transform: none; }
+.lp-write { animation: lp-write .9s steps(28) both; }
+.lp-write-2 { animation-delay: .5s; } .lp-write-3 { animation-delay: 1s; }
+.lp-flow { background: repeating-linear-gradient(90deg, #C4622D 0 8px, transparent 8px 12px); background-size: 24px 2px; animation: lp-flow .8s linear infinite; }
+.lp-wave { animation: lp-wave .9s ease-in-out infinite; transform-origin: bottom; }
+.lp-pop { animation: lp-pop .45s ease-out both; }
+.lp-lift { transition: transform .25s ease, box-shadow .25s ease; }
+.lp-lift:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(61,43,31,.13); }
+@media (prefers-reduced-motion: reduce) {
+  .lp-in, .lp-write, .lp-flow, .lp-wave, .lp-pop { animation: none; }
+  .lp-reveal { opacity: 1; transform: none; transition: none; }
+  .lp-lift:hover { transform: none; }
+}

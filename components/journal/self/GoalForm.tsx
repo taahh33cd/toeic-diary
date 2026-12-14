@@ -81,6 +81,10 @@ export function GoalForm({
           {START_OPTIONS.map((o) => (
             <Chip key={o.label} on={start === o.value} onClick={() => setStart(o.value)}>{o.label}</Chip>
           ))}
+          {/* Điểm lấy từ bài kiểm tra nhanh / đề đã làm, không nằm trong các mức gợi ý */}
+          {initial.startScore != null && !START_OPTIONS.some((o) => o.value === initial.startScore) && (
+            <Chip on={start === initial.startScore} onClick={() => setStart(initial.startScore ?? null)}>~{initial.startScore} (đã đo)</Chip>
+          )}
         </Group>
         <Group title="Mục tiêu">
           {TARGET_OPTIONS.map((t) => (

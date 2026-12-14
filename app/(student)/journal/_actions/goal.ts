@@ -27,3 +27,20 @@ export async function saveSelfGoal(goal: SelfGoal): Promise<{ ok: true } | { ok:
   revalidatePath("/journal", "layout");
   return { ok: true };
 }
+
+/**
+ * Lưu kết quả Kiểm tra nhanh làm điểm bắt đầu của nhật ký — chỉ khi chưa có
+ * điểm bắt đầu (không ghi đè điểm học viên đã chọn).
+ */
+export async function saveQuickTestStart(estimate: number): Promise<{ ok: boolean }> {
+  const user = await getCurrentUser();
+  if (!user || !Number.isFinite(estimate) || estimate < 10 || estimate > 990) return { ok: false };
+  await prisma.profile.upsert({
+    where: { id: user.id },
+    create: { id: user.id, goalStartScore: Math.round(estimate) },
+    update: {},
+  });
+  await prisma.profile.updateMany({ where: { id: user.id, goalStartScore: null }, data: { goalStartScore: Math.round(estimate) } });
+  revalidatePath("/journal", "layout");
+  return { ok: true };
+}

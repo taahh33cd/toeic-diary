@@ -100,6 +100,8 @@ const notoSerif = localFont({
 
 // ── Metadata ──────────────────────────────────────
 export const metadata: Metadata = {
+  // Gốc cho canonical / Open Graph. Đặt NEXT_PUBLIC_SITE_URL khi đổi tên miền.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://toeicdiary.com"),
   title: {
     default: "TOEIC Diary",
     template: "%s | TOEIC Diary",

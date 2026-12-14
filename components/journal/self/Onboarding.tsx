@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Sheet } from "@/components/journal/paper/Sheet";
-import { GoalForm } from "./GoalForm";
+import { GuestGoalForm } from "./GuestGoalForm";
 import { BASELINE_EXAM_SLUG, BASELINE_TEST_SLUG } from "@/lib/roadmap/config";
 import type { SelfProfile } from "@/lib/journal/self/today";
 
@@ -58,7 +58,7 @@ export function Onboarding({ step, profile, todayKey }: { step: 1 | 2 | 3; profi
 
       <Sheet className="p-5 md:p-7">
         {step === 1 && (
-          <GoalForm
+          <GuestGoalForm
             todayKey={todayKey}
             initial={{ target: profile.target ?? undefined, examMonth: profile.examMonth ?? undefined, minutesPerDay: profile.minutesPerDay ?? undefined, startScore: profile.startScore }}
             next="/journal?welcome=2"
@@ -67,10 +67,10 @@ export function Onboarding({ step, profile, todayKey }: { step: 1 | 2 | 3; profi
 
         {step === 2 && (
           <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
-            <Link href="/skills/listening/part2" className="no-underline rounded-2xl p-5 flex flex-col gap-1.5" style={{ background: "#3D2B1F", color: "#FFFDF6" }}>
+            <Link href={`/kiem-tra-trinh-do?next=${encodeURIComponent("/journal?welcome=3")}`} className="no-underline rounded-2xl p-5 flex flex-col gap-1.5" style={{ background: "#3D2B1F", color: "#FFFDF6" }}>
               <span className="self-start text-xs font-bold rounded-full px-2.5 py-0.5" style={{ background: "#E8885C", color: "#3D2B1F" }}>Nhanh nhất</span>
-              <span className="hand text-xl">Một Part ngắn</span>
-              <span className="text-sm" style={{ color: "#E9DCCB" }}>Part 2 · 25 câu · 10 phút</span>
+              <span className="hand text-xl">Kiểm tra nhanh</span>
+              <span className="text-sm" style={{ color: "#E9DCCB" }}>10 câu đề ETS · 5 phút</span>
             </Link>
             <Link href={`/skills/full-tests/${BASELINE_EXAM_SLUG}/${BASELINE_TEST_SLUG}`} className="no-underline rounded-2xl p-5 flex flex-col gap-1.5" style={{ background: "var(--bg-elevated)", border: "1.5px solid var(--border)", color: "var(--text-primary)" }}>
               <span className="hand text-xl">Đề đầu vào đầy đủ</span>
@@ -78,7 +78,7 @@ export function Onboarding({ step, profile, todayKey }: { step: 1 | 2 | 3; profi
             </Link>
             <Link href="/journal?welcome=3" className="no-underline rounded-2xl p-5 flex flex-col gap-1.5" style={{ border: "1.5px dashed var(--border)", color: "var(--text-primary)" }}>
               <span className="hand text-xl">Để sau</span>
-              <span className="text-sm" style={{ color: "var(--text-secondary)" }}>Dùng điểm bạn chọn ở bước 1</span>
+              <span className="text-sm" style={{ color: "var(--text-secondary)" }}>{profile.startScore ? `Dùng điểm ~${profile.startScore} đã có` : "Dùng điểm bạn chọn ở bước 1"}</span>
             </Link>
           </div>
         )}

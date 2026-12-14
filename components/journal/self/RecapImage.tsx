@@ -7,23 +7,16 @@ export const RECAP_SIZE = { width: 1080, height: 1350 };
 const FONT_DIR = join(process.cwd(), "assets/og-fonts");
 
 /**
- * Font cho next/og: mỗi họ 2 tệp (latin + vietnamese), Satori tự lấy chữ có dấu.
+ * Font cho next/og: mỗi họ một tệp TTF đã gộp latin + vietnamese (assets/og-fonts/README.md).
  * Không dùng Playpen Sans: Satori chưa đọc được bảng GSUB (lookup type 7) của nó.
  */
 export async function loadOgFonts() {
   const f = (file: string) => readFile(join(FONT_DIR, file));
-  const d = await Promise.all([
-    f("be-vietnam-pro-latin-400-normal.woff"), f("be-vietnam-pro-vietnamese-400-normal.woff"),
-    f("be-vietnam-pro-latin-700-normal.woff"), f("be-vietnam-pro-vietnamese-700-normal.woff"),
-    f("lora-latin-700-normal.woff"), f("lora-vietnamese-700-normal.woff"),
-  ]);
+  const [vn400, vn700, lora700] = await Promise.all([f("be-vietnam-pro-400.ttf"), f("be-vietnam-pro-700.ttf"), f("lora-700.ttf")]);
   return [
-    { name: "Be Vietnam Pro", data: d[0], weight: 400 as const, style: "normal" as const },
-    { name: "Be Vietnam Pro", data: d[1], weight: 400 as const, style: "normal" as const },
-    { name: "Be Vietnam Pro", data: d[2], weight: 700 as const, style: "normal" as const },
-    { name: "Be Vietnam Pro", data: d[3], weight: 700 as const, style: "normal" as const },
-    { name: "Lora", data: d[4], weight: 700 as const, style: "normal" as const },
-    { name: "Lora", data: d[5], weight: 700 as const, style: "normal" as const },
+    { name: "Be Vietnam Pro", data: vn400, weight: 400 as const, style: "normal" as const },
+    { name: "Be Vietnam Pro", data: vn700, weight: 700 as const, style: "normal" as const },
+    { name: "Lora", data: lora700, weight: 700 as const, style: "normal" as const },
   ];
 }
 
