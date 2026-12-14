@@ -8,7 +8,8 @@
 
 export const TODO = "[CẦN ĐIỀN]";
 
-export const SITE_URL = "https://toeic-dictation-diary.vercel.app";
+/** Cùng nguồn với metadataBase ở app/layout.tsx. */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toeicdiary.com";
 export const SITE_NAME = "TOEIC Diary";
 
 /** Ngày hiệu lực của cả 4 trang. */

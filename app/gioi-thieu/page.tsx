@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, Fill } from "@/components/legal/LegalPage";
-import { CONTACT, SITE_NAME, SITE_URL, TODO } from "@/lib/legal/info";
+import { CONTACT, SITE_NAME, TODO } from "@/lib/legal/info";
 
 export const metadata: Metadata = {
   title: "Giới thiệu & liên hệ",
   description:
     "TOEIC Diary là web luyện nghe TOEIC bằng phương pháp chép chính tả, kèm ngữ pháp, đọc hiểu và luyện đề 4 kỹ năng. Thông tin liên hệ và hỗ trợ.",
-  alternates: { canonical: `${SITE_URL}/gioi-thieu` },
+  alternates: { canonical: "/gioi-thieu" },
 };
 
 export default function AboutPage() {

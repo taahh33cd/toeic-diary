@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { CONTACT, SITE_URL } from "@/lib/legal/info";
+import { CONTACT } from "@/lib/legal/info";
 import { PLANS, PRODUCT_NAME, fmtVnd, fmtK, perMonth } from "@/lib/payment/khoa0-plans";
 
 export const metadata: Metadata = {
   title: "Thanh toán & hoàn tiền",
   description:
     "Giá các gói Tự luyện của TOEIC Diary, cách thanh toán qua mã QR payOS, gia hạn, chính sách hoàn tiền và cách xử lý khi thanh toán gặp sự cố.",
-  alternates: { canonical: `${SITE_URL}/thanh-toan-hoan-tien` },
+  alternates: { canonical: "/thanh-toan-hoan-tien" },
 };
 
 export default function PaymentRefundPage() {

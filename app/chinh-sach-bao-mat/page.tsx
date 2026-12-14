@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Chính sách bảo mật",
   description:
     "TOEIC Diary thu thập dữ liệu gì, dùng vào việc gì, chia sẻ với ai và quyền của bạn với dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP.",
-  alternates: { canonical: `${SITE_URL}/chinh-sach-bao-mat` },
+  alternates: { canonical: "/chinh-sach-bao-mat" },
 };
 
 export default function PrivacyPolicyPage() {

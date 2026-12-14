@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Điều khoản sử dụng",
   description:
     "Điều khoản khi đăng ký và sử dụng TOEIC Diary: tài khoản, quyền truy cập, bản quyền nội dung, chấm bài bằng AI và giới hạn trách nhiệm.",
-  alternates: { canonical: `${SITE_URL}/dieu-khoan-su-dung` },
+  alternates: { canonical: "/dieu-khoan-su-dung" },
 };
 
 const FREE_MINUTES = Math.round(FREE_LIMIT_SECONDS / 60);
