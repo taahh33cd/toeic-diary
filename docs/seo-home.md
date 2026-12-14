@@ -67,7 +67,7 @@ luyện nghe TOEIC · chép chính tả TOEIC · luyện thi TOEIC online · t�
 ## Xong khi
 
 - [x] Lighthouse SEO ≥ 95 cho `/home` (mobile).
-- [x] [Rich Results Test](https://search.google.com/test/rich-results) nhận `FAQPage` và `Course`, không có lỗi.
+- [ ] [Rich Results Test](https://search.google.com/test/rich-results) nhận `FAQPage` và `Course`, không có lỗi.
 - [x] Xem mã nguồn trang (View source) thấy đúng title, description, canonical, og:image và JSON-LD.
 - [x] Deploy theo `AGENTS.md` (push `main`), kiểm tra bản live.
 
