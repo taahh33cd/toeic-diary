@@ -29,4 +29,4 @@ Spec đã thống nhất với chủ web. Giá + định hướng marketing: `do
 - Dữ liệu: `profiles.premium_until` (hạn gói), `course_purchases.plan_months` / `order_code` (payOS). Migration: `prisma/manual-migrations/022_khoa0_subscription.sql`.
 - Quyền: `lib/access.ts` (`hasActiveSubscription`, `hasTeacherSupport`). Hạn mức AI: `lib/submissions/quota.ts`.
 - Giá/gói: `lib/payment/khoa0-plans.ts`. Kích hoạt đơn: `lib/payment/grant.ts`. Nhắc gia hạn: `lib/payment/reminders.ts` (cron daily-student).
-- payOS bật khi Vercel có đủ `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY`. Webhook: `https://toeic-dictation-diary.vercel.app/api/payment/payos/webhook`. Chưa có khoá thì tự rơi về chuyển khoản Techcombank + admin duyệt ở `/admin/purchases`.
+- payOS bật khi Vercel có đủ `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY`. Webhook: `https://toeicdiary.com/api/payment/payos/webhook`. Chưa có khoá thì tự rơi về chuyển khoản Techcombank + admin duyệt ở `/admin/purchases`.

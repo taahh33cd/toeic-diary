@@ -13,7 +13,7 @@ function roleHome(role?: string) {
 }
 
 const STUDENT_URL =
-  process.env.NEXT_PUBLIC_STUDENT_URL ?? 'https://toeic-dictation-diary.vercel.app'
+  process.env.NEXT_PUBLIC_STUDENT_URL ?? 'https://toeicdiary.com'
 
 // Web admin (/hq) chạy chung bản deploy với web giáo viên. Nếu gắn thêm một tên
 // miền riêng cho nó (vd toeic-hq.vercel.app) thì trên tên miền đó "/" dẫn vào

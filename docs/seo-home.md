@@ -24,7 +24,7 @@ File cần sửa: `app/home/page.tsx` (server component, công khai qua `proxy.t
 
 - [ ] **Title** (50–60 ký tự): `TOEIC Diary – Luyện nghe chép chính tả TOEIC online mỗi ngày`. Dùng `title.absolute` để template của layout không thêm hậu tố.
 - [ ] **Meta description** (khoảng 150 ký tự): `Luyện nghe TOEIC bằng chép chính tả với audio đề ETS, ngữ pháp và đọc hiểu Part 5–7. Dùng thử 120 phút miễn phí, Khoá 0 chỉ từ 25k/tháng.`
-- [ ] **Canonical** trỏ về `/home`. Cần `metadataBase` trong `app/layout.tsx`, đọc từ env, tạm dùng `https://toeic-dictation-diary.vercel.app`.
+- [ ] **Canonical** trỏ về `/home`. Cần `metadataBase` trong `app/layout.tsx`, đọc từ env, dùng `https://toeicdiary.com`.
 - [ ] **Open Graph và Twitter card:** title, description, ảnh 1200×630.
 - [ ] **JSON-LD** (thẻ `<script type="application/ld+json">`):
   - `Organization`: tên, logo `/icon-512.png`, link Facebook.

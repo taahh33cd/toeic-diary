@@ -6,4 +6,4 @@ Disallow: /auth/
 Disallow: /invite/
 Allow: /
 
-Sitemap: https://mytoeicdiary.com/sitemap.xml
+Sitemap: https://toeicdiary.com/sitemap.xml

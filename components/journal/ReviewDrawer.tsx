@@ -10,7 +10,7 @@ import React from "react";
 
 // ─── Step definitions ─────────────────────────────────────────────────────────
 
-const DICTATION_URL = "https://toeic-dictation-diary.vercel.app/dictation";
+const DICTATION_URL = "/dictation";
 
 type StepDef = { id: string; text: string; dictation?: true; trap?: true };
 

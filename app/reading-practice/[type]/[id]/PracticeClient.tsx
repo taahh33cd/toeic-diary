@@ -82,6 +82,26 @@ function PracticeClientInner({
   const [timerMode, setTimerMode]               = useState<TimerMode>("up");
   const [paused, setPaused]                     = useState(false);
   const [elapsed, setElapsed]                   = useState(0); // giây
+  // Điện thoại dọc: bài đọc và câu hỏi là hai tab (CSS chỉ áp khi dọc ≤768px;
+  // màn ngang/desktop vẫn chia đôi như màn thi). Nhớ vị trí cuộn từng tab.
+  const [mobileTab, setMobileTab]               = useState<"passage" | "questions">("passage");
+  const passagePaneRef = useRef<HTMLDivElement>(null);
+  const questionsPaneRef = useRef<HTMLDivElement>(null);
+  const paneScroll = useRef({ passage: 0, questions: 0 });
+  const switchTab = useCallback((tab: "passage" | "questions", then?: () => void) => {
+    setMobileTab((cur) => {
+      if (cur !== tab) {
+        const from = cur === "passage" ? passagePaneRef.current : questionsPaneRef.current;
+        if (from) paneScroll.current[cur] = from.scrollTop;
+      }
+      return tab;
+    });
+    requestAnimationFrame(() => {
+      const to = tab === "passage" ? passagePaneRef.current : questionsPaneRef.current;
+      if (to && !then) to.scrollTop = paneScroll.current[tab];
+      then?.();
+    });
+  }, []);
   const elapsedMsRef = useRef(0); // ms đã tích luỹ trước đoạn đang chạy
 
   const total = passage.questions.length;
@@ -191,6 +211,7 @@ function PracticeClientInner({
     if (submitted) return;
     setSubmitted(true);
     setPaused(false);
+    setMobileTab("questions");
 
     const correctCount = passage.questions.filter(
       (q, i) => answers[i] === q.correct
@@ -263,31 +284,17 @@ function PracticeClientInner({
         />
       )}
 
-      {/* Mobile portrait hint */}
+      {/* Điện thoại dọc: hai tab thay cho chia đôi (mỗi bên chỉ ~155px) */}
       <style>{`
         @media (max-width: 768px) and (orientation: portrait) {
-          .rotate-hint { display: flex !important; }
+          .rp-tabs { display: flex !important; }
+          .rp-split[data-tab="passage"] .rp-questions { display: none; }
+          .rp-split[data-tab="questions"] .rp-passage { display: none; }
+          .rp-split .rp-passage { border-right: none !important; padding: 16px !important; }
+          .rp-split .rp-questions { padding: 16px !important; }
+          .rp-split .rp-passage table { display: block; max-width: 100%; overflow-x: auto; }
         }
       `}</style>
-      <div
-        className="rotate-hint"
-        style={{
-          display: "none",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 8,
-          background: "#dbeafe",
-          color: "#1e40af",
-          fontSize: "0.78rem",
-          padding: "5px 12px",
-          borderBottom: "1px solid #bfdbfe",
-          flexShrink: 0,
-          letterSpacing: "0.02em",
-        }}
-      >
-        Xoay ngang màn hình để làm bài đọc tốt hơn
-      </div>
-
       {/* Header */}
       <header
         style={{
@@ -404,8 +411,41 @@ function PracticeClientInner({
         )}
       </header>
 
+      <div
+        className="rp-tabs"
+        role="tablist"
+        style={{ display: "none", flexShrink: 0, background: "#ffffff", borderBottom: "1px solid #d1d5db" }}
+      >
+        {([
+          ["passage", "📄 Bài đọc"],
+          ["questions", submitted ? "Kết quả & giải thích" : `❓ Câu hỏi · ${Object.keys(answers).length}/${total}`],
+        ] as const).map(([tab, label]) => (
+          <button
+            key={tab}
+            role="tab"
+            aria-selected={mobileTab === tab}
+            onClick={() => switchTab(tab)}
+            style={{
+              flex: 1,
+              padding: "11px 8px",
+              border: "none",
+              borderBottom: `3px solid ${mobileTab === tab ? "#0D3361" : "transparent"}`,
+              background: "none",
+              color: mobileTab === tab ? "#0D3361" : "#6b7280",
+              fontWeight: mobileTab === tab ? 700 : 500,
+              fontSize: "0.9rem",
+              cursor: "pointer",
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {/* Main split pane */}
       <div
+        className="rp-split"
+        data-tab={mobileTab}
         style={{
           display: "flex",
           flex: 1,
@@ -442,6 +482,8 @@ function PracticeClientInner({
         )}
         {/* Left: passages */}
         <div
+          ref={passagePaneRef}
+          className="rp-passage"
           style={{
             flex: 1,
             background: "#ffffff",
@@ -493,6 +535,8 @@ function PracticeClientInner({
 
         {/* Right: questions */}
         <div
+          ref={questionsPaneRef}
+          className="rp-questions"
           style={{
             flex: 1,
             padding: "20px",
@@ -733,7 +777,9 @@ function PracticeClientInner({
                 key={qi}
                 onClick={() => {
                   setActiveQ(qi);
-                  document.getElementById(`q-${qi}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  switchTab("questions", () =>
+                    document.getElementById(`q-${qi}`)?.scrollIntoView({ behavior: "smooth", block: "center" }),
+                  );
                 }}
                 style={{
                   width: 30,

@@ -77,7 +77,7 @@ export function StudentHeader({ code, student, overview, onDelete, deleting }: {
     ? student.totalFee - (student.paidAmount ?? 0) : 0;
 
   async function copyLink() {
-    const url = `${process.env.NEXT_PUBLIC_STUDENT_URL ?? "https://toeic-dictation-diary.vercel.app"}/auth/login?auto=${code}`;
+    const url = `${process.env.NEXT_PUBLIC_STUDENT_URL ?? "https://toeicdiary.com"}/auth/login?auto=${code}`;
     await navigator.clipboard.writeText(url);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);

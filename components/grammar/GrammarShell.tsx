@@ -88,7 +88,10 @@ export function GrammarShell({ children, displayName, userEmail, userDisplayName
               textDecoration: "none",
               letterSpacing: "-0.01em",
               whiteSpace: "nowrap",
-              flexShrink: 0,
+              // Tên học viên dài thì cắt "…" thay vì đẩy nút menu ra ngoài màn hình
+              minWidth: 0,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
             }}
           >
             {displayName ? `${displayName}'s TOEIC Grammar Diary` : "TOEIC Grammar Diary"}

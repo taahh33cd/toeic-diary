@@ -365,7 +365,10 @@ function WordRow({ e, vocabLabel }: { e: GlossaryEntry; vocabLabel: string }) {
         borderBottom: "1px solid #f1f5f3",
       }}
     >
-      <div style={{ flex: "0 0 38%", minWidth: 0 }}>
+      {/* Từ + nghĩa: hẹp (điện thoại) thì nghĩa xuống dưới từ, dùng hết bề ngang
+          thay vì bị ép thành cột ~85px mỗi dòng một hai chữ. */}
+      <div style={{ flex: 1, minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.2rem 0.6rem" }}>
+      <div style={{ flex: "1 1 8rem", minWidth: 0 }}>
         <span style={{ fontWeight: 700, color: INK, fontSize: FS.md }}>{e.word}</span>
         {e.type && (
           <span style={{ marginLeft: 6, fontSize: FS.xs, color: "#9ca3af", fontStyle: "italic" }}>
@@ -373,7 +376,7 @@ function WordRow({ e, vocabLabel }: { e: GlossaryEntry; vocabLabel: string }) {
           </span>
         )}
       </div>
-      <div style={{ flex: 1, minWidth: 0, fontSize: FS.sm, color: "#374151" }}>
+      <div style={{ flex: "1 1 9rem", minWidth: 0, fontSize: FS.sm, color: "#374151" }}>
         {e.meaning}
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
           {e.qs && e.qs.length > 0 && (
@@ -383,6 +386,7 @@ function WordRow({ e, vocabLabel }: { e: GlossaryEntry; vocabLabel: string }) {
           )}
           <InBookBadge word={e.word} />
         </div>
+      </div>
       </div>
       <button onClick={() => playWord(e.word)} style={speakerBtn} aria-label={`Nghe ${e.word}`}>
         <Volume2 size={15} />
