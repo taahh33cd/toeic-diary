@@ -333,6 +333,15 @@ export function Khoa0Checkout({
           ⚠️ Giữ đúng nội dung chuyển khoản <strong>{order.code}</strong> để hệ thống nhận đúng đơn của bạn.
         </p>
       )}
+
+      <p style={{ fontSize: "0.72rem", color: MUTED, textAlign: "center", lineHeight: 1.6, marginTop: "1rem" }}>
+        Bằng việc thanh toán, bạn đồng ý với{" "}
+        <a href="/dieu-khoan-su-dung" target="_blank" style={{ color: SEPIA, textDecoration: "underline" }}>Điều khoản sử dụng</a>,{" "}
+        <a href="/chinh-sach-bao-mat" target="_blank" style={{ color: SEPIA, textDecoration: "underline" }}>Chính sách bảo mật</a>{" "}
+        và{" "}
+        <a href="/thanh-toan-hoan-tien" target="_blank" style={{ color: SEPIA, textDecoration: "underline" }}>Thanh toán &amp; hoàn tiền</a>{" "}
+        (không hoàn tiền sau khi kích hoạt, trừ lỗi hệ thống).
+      </p>
     </div>
   );
 }

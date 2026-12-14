@@ -1,6 +1,19 @@
+import Link from "next/link";
+import { LEGAL_LINKS } from "@/lib/legal/info";
+
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-[var(--border)] py-5 px-4">
+      <nav
+        aria-label="Chính sách"
+        className="max-w-[1400px] mx-auto mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs"
+      >
+        {LEGAL_LINKS.map((l) => (
+          <Link key={l.href} href={l.href} className="text-[var(--text-muted)] hover:underline">
+            {l.label}
+          </Link>
+        ))}
+      </nav>
       <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
         <div>© 2026 TOEIC Diary</div>
         <div className="text-center">

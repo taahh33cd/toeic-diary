@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { LEGAL_PATHS } from "@/lib/legal/info";
 
 const PROTECTED_PREFIXES = ["/test", "/vocabulary", "/progress"];
 
@@ -51,6 +52,10 @@ export async function proxy(request: NextRequest) {
   // Mọi nhánh bên dưới đều không đụng tới /home, nên gọi getUser() ở đây chỉ tổ
   // tốn một lượt hỏi Supabase Auth cho mỗi lượt khách lạ và mỗi lượt bot crawl.
   if (pathname === "/home") return NextResponse.next({ request });
+
+  // 4 trang chính sách: công khai như /home (Google OAuth, payOS, bot quảng cáo
+  // phải đọc được khi chưa đăng nhập), và cũng không cần biết là ai.
+  if (LEGAL_PATHS.includes(pathname)) return NextResponse.next({ request });
 
   let supabaseResponse = NextResponse.next({ request });
 
