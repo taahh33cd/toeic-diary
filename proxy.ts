@@ -26,7 +26,19 @@ const HQ_HOST = process.env.HQ_HOST ?? 'toeic-hq.vercel.app'
 // webhook payOS và OAuth callback trên tên miền cũ vẫn chạy như trước.
 const LEGACY_HOST = 'toeic-dictation-diary.vercel.app'
 
+// Web admin (SITE_MODE=admin, admin.toeicdiary.com, tên miền HQ) không được lên Google.
+function isAdminSite(request: NextRequest) {
+  const host = request.headers.get('host') ?? ''
+  return process.env.SITE_MODE === 'admin' || host.startsWith('admin.') || host === HQ_HOST
+}
+
 export async function proxy(request: NextRequest) {
+  const res = await handle(request)
+  if (isAdminSite(request)) res.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  return res
+}
+
+async function handle(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   if (request.headers.get('host') === LEGACY_HOST) {

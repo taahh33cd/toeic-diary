@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
@@ -16,8 +17,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/course" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/course", siteName: "TOEIC Diary", locale: "vi_VN", type: "website" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/course", siteName: "TOEIC Diary", locale: "vi_VN", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: DEFAULT_OG_IMAGES },
 };
 
 const CREAM  = "#FFFDF6";
