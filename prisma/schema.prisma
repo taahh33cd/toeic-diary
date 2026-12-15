@@ -183,6 +183,7 @@ model Profile {
   grammarAttempts      GrammarAttempt[]
   readingAttempts      ReadingAttempt[]
   postReadingAttempts  PostReadingAttempt[]
+  readingSetAttempts   ReadingSetAttempt[]
   subskillAttempts     SubskillAttempt[]
   translationVocab     TranslationVocabProgress[]
   recordingAttempts    SpeakingRecordingAttempt[]
@@ -572,6 +573,24 @@ model ReadingAttempt {
   @@index([userId, passageId])
   @@index([userId])
   @@map("reading_attempts")
+}
+
+/// Thi thử Part 7 theo set (/reading-practice/set/[level]). Điểm từng bài vẫn ghi ở reading_attempts.
+model ReadingSetAttempt {
+  id               String   @id @default(uuid())
+  userId           String   @map("user_id")
+  profile          Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  level            String // "warmup" | "half" | "full"
+  passageIds       Json     @map("passage_ids") // string[] theo thứ tự trong set
+  correct          Int
+  total            Int
+  durationSeconds  Int      @map("duration_seconds")
+  timeLimitSeconds Int      @map("time_limit_seconds")
+  timedOut         Boolean  @default(false) @map("timed_out")
+  completedAt      DateTime @default(now()) @map("completed_at")
+
+  @@index([userId, level])
+  @@map("reading_set_attempts")
 }
 
 model PostReadingAttempt {
