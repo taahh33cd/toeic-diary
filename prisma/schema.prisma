@@ -1324,6 +1324,8 @@ model VocabReviewRun {
   words        String[]  @default([])
   classIds     String[]  @default([]) @map("class_ids")
   codes        String[]  @default([])
+  /// Bài gộp nhiều bộ: id các bộ gốc (deckId là bộ gộp tạm)
+  mixOf        String[]  @default([]) @map("mix_of")
   status       String    @default("lobby")
   timeLimitSec Int?      @map("time_limit_sec")
   startedAt    DateTime? @map("started_at")

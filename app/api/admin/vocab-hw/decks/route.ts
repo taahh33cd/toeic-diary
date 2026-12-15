@@ -32,7 +32,8 @@ export async function GET() {
         orderBy: [{ part: "asc" }, { title: "asc" }],
       }),
       prisma.vocabDeck.findMany({
-        where: { ownerId: gate.user!.id, cardCount: { gt: 0 } },
+        // Bộ gộp tạm khi giao ôn nhiều bộ một lúc (review-runs) không hiện ở đây
+        where: { ownerId: gate.user!.id, cardCount: { gt: 0 }, source: { not: "review-mix" } },
         select,
         orderBy: { updatedAt: "desc" },
       }),

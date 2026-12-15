@@ -94,6 +94,19 @@ export async function docLop(): Promise<{ id: string; name: string; members: str
   }));
 }
 
+/** Tên thật của HV (RTDB students/{code}/name), đọc song song theo từng mã. */
+export async function tenTheoMa(codes: string[]): Promise<Map<string, string>> {
+  const db = getAdminDb();
+  const out = new Map<string, string>();
+  await Promise.all(
+    codes.map(async (code) => {
+      const v = (await db.ref(`students/${code}/name`).get()).val();
+      if (typeof v === "string" && v.trim()) out.set(code, v.trim());
+    }),
+  );
+  return out;
+}
+
 /** Đua có giới hạn thời gian mà đã quá giờ → tự kết thúc. */
 export async function tuKetThuc(run: Run): Promise<Run> {
   if (run.status !== "racing" || !run.timeLimitSec || !run.startedAt) return run;
