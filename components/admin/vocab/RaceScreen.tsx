@@ -411,7 +411,7 @@ export default function RaceScreen({ id }: { id: string }) {
       {onLai && view && (
         <div style={{ color: "#1f1f1f" }}>
           <GiaoOnDialog
-            deck={onLai}
+            decks={[onLai]}
             onClose={() => setOnLai(null)}
             words={view.hard.slice(0, 5).map((h) => ({ wordKey: h.wordKey, word: h.word }))}
             preset={{ classIds: view.classIds, codes: view.classIds.length ? [] : view.codes, modes: view.modes }}
