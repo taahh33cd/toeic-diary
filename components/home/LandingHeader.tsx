@@ -4,6 +4,7 @@ import Link from "next/link";
 import { X, Menu, Moon, Sun } from "lucide-react";
 import { useState } from "react";
 import { useUIStore } from "@/stores/uiStore";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 /**
  * Menu trang công khai: các mục của trang home (cuộn tới đúng mục) + kiểm tra
@@ -51,15 +52,8 @@ export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
           }}
         >
           {/* Logo */}
-          <Link href="/home" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", flexShrink: 0 }}>
-            <div>
-              <div style={{ fontFamily: "var(--font-display,'Lora',Georgia,serif)", fontWeight: 700, fontSize: "0.9rem", color: "#FFFDF6", lineHeight: 1.2 }}>
-                TOEIC Diary
-              </div>
-              <div style={{ fontSize: "0.55rem", color: "rgba(255,253,246,0.72)", letterSpacing: "0.13em", textTransform: "uppercase" }}>
-                Nhật ký luyện thi TOEIC
-              </div>
-            </div>
+          <Link href="/home" aria-label="TOEIC Diary — trang chủ" style={{ display: "flex", alignItems: "center", textDecoration: "none", flexShrink: 0 }}>
+            <BrandLogo height={48} outline="#FFFDF6" />
           </Link>
 
           {/* Desktop nav — className controls show/hide, no display in inline style */}

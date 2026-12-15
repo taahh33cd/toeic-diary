@@ -76,8 +76,19 @@ function checkRasters() {
   }
 }
 
+const OLD_BRAND = /H²|Anh Hiếu/;
+
+function checkCopy() {
+  const brand = read("components/shared/Brand.tsx");
+  if (OLD_BRAND.test(brand)) errors.push("components/shared/Brand.tsx: còn H² / Anh Hiếu");
+  if (!/import \{[^}]*BrandMark[^}]*\} from "\.\/BrandLogo"/.test(brand)) errors.push("components/shared/Brand.tsx: chưa dùng BrandMark");
+  if (!/import \{[^}]*BrandLogo[^}]*\} from "@\/components\/shared\/BrandLogo"/.test(read("components/home/LandingHeader.tsx")))
+    errors.push("components/home/LandingHeader.tsx: chưa dùng BrandLogo");
+}
+
 checkSvgs();
 checkRasters();
+checkCopy();
 
 if (errors.length) {
   console.error(`✗ ${errors.length} lỗi:\n` + errors.map((e) => "  - " + e).join("\n"));
