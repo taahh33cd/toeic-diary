@@ -77,8 +77,8 @@ export interface ReadingDashboard {
 
 export const TARGET_SEC_PER_Q = 60;
 const MIN_KIND = 5;
-/** Dưới mức này là bấm nộp chứ không đọc (gặp thật: 1–3s/câu) — không tính vào tốc độ */
-const MIN_SEC_PER_Q = 5;
+/** Dưới mức này là bấm nộp chứ không đọc (gặp thật: 1–9s/câu) — không tính vào tốc độ */
+const MIN_SEC_PER_Q = 10;
 const WEAK_PCT = 80;
 const TYPE_RANK: Record<string, number> = { single: 0, double: 1, triple: 2 };
 

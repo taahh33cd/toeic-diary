@@ -251,6 +251,24 @@
   transform: translateX(3px);
 }
 
+/* Dashboard /reading-practice: hiện dần lần lượt (delay đặt qua style),
+   thanh chạy từ trái, ô bài nhấc nhẹ khi rê chuột */
+@keyframes rd-up   { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes rd-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rd-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.theme-reading .rd-in   { animation: rd-up 0.5s cubic-bezier(.2,.8,.2,1) both; }
+.theme-reading .rd-bar  { transform-origin: left; animation: rd-grow 0.9s cubic-bezier(.2,.8,.2,1) 0.35s both; }
+.theme-reading .rd-col  { transform-origin: bottom; animation: rd-rise 0.7s ease-out 0.4s both; }
+.theme-reading .rd-tile { transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.15s ease; }
+.theme-reading .rd-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.theme-reading .rd-btn  { transition: background 0.15s ease, transform 0.15s ease; }
+.theme-reading .rd-btn:hover { transform: translateX(2px); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-reading .rd-in, .theme-reading .rd-bar, .theme-reading .rd-col { animation: none; }
+  .theme-reading .rd-tile, .theme-reading .rd-btn { transition: none; }
+  .theme-reading .rd-tile:hover, .theme-reading .rd-btn:hover { transform: none; }
+}
+
 /* ─────────────────────────────────────────────────────────
    THEME: GRAMMAR — Tropical Retro (white / green / gold)
    Apply class "theme-grammar" on the section wrapper div.

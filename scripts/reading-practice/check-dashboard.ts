@@ -102,8 +102,8 @@ check("speed-null", () => {
   assert.equal(d.best.s1.secPerQ, null);
   const d0 = buildReadingDashboard({ passages: P, attempts: [att("s1", { "0": "A" }, 50, "2026-12-14T03:00:00Z", 0)], now: NOW });
   assert.equal(d0.speed, null);
-  // 2s/câu = bấm nộp không đọc → không tính
-  const d2 = buildReadingDashboard({ passages: P, attempts: [att("s1", { "0": "A" }, 50, "2026-12-14T03:00:00Z", 4)], now: NOW });
+  // 9s/câu = bấm nộp không đọc → không tính
+  const d2 = buildReadingDashboard({ passages: P, attempts: [att("s1", { "0": "A" }, 50, "2026-12-14T03:00:00Z", 18)], now: NOW });
   assert.equal(d2.speed, null);
   assert.equal(d2.best.s1.secPerQ, null);
 });
