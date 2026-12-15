@@ -20,6 +20,7 @@ const SVGS = [
   "public/brand/toeic-diary-badge.svg",
   "public/icon.svg",
   "public/icon-maskable.svg",
+  "public/brand/toeic-diary-favicon.svg", // biểu tượng to hơn trong ô, cho 16–48px
 ];
 
 function checkSvgs() {
@@ -39,7 +40,44 @@ function checkSvgs() {
     if (!new RegExp(`export const ${name}: LogoArt`).test(read(art))) errors.push(`${art}: thiếu export ${name}`);
 }
 
+// [đường dẫn, rộng, cao] — PNG sinh bởi scripts/brand/rasterize.mjs
+const PNGS: [string, number, number][] = [
+  ["public/icon-192.png", 192, 192],
+  ["public/icon-512.png", 512, 512],
+  ["public/icon-maskable-512.png", 512, 512],
+  ["public/apple-icon.png", 180, 180],
+  ["public/brand/toeic-diary-mark.png", 1024, 1024],
+  ["public/brand/toeic-diary-logo.png", 1200, 446],
+  ["public/brand/toeic-diary-badge.png", 1024, 1024],
+];
+
+function pngSize(buf: Buffer): [number, number] | null {
+  if (buf.length < 24 || buf.toString("ascii", 1, 4) !== "PNG") return null;
+  return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+}
+
+function checkRasters() {
+  for (const [p, w, h] of PNGS) {
+    if (!existsSync(join(ROOT, p))) { errors.push(`${p}: thiếu file`); continue; }
+    const size = pngSize(readFileSync(join(ROOT, p)));
+    if (!size) errors.push(`${p}: không phải PNG`);
+    else if (size[0] !== w || size[1] !== h) errors.push(`${p}: ${size.join("×")}, cần ${w}×${h}`);
+  }
+  const ico = "app/favicon.ico";
+  const buf = readFileSync(join(ROOT, ico));
+  const n = buf.readUInt16LE(4);
+  const dims = Array.from({ length: n }, (_, i) => buf[6 + i * 16] || 256).sort((a, b) => a - b);
+  if (buf.readUInt16LE(2) !== 1 || dims.join(",") !== "16,32,48") errors.push(`${ico}: cần 3 cỡ 16/32/48, đang có ${dims.join("/")}`);
+  // Mỗi mục phải là PNG đúng cỡ (favicon cũ là BMP "H²")
+  for (let i = 0; i < n; i++) {
+    const off = buf.readUInt32LE(6 + i * 16 + 12);
+    const size = pngSize(buf.subarray(off));
+    if (!size || size[0] !== (buf[6 + i * 16] || 256)) errors.push(`${ico}: mục ${i} không phải PNG đúng cỡ`);
+  }
+}
+
 checkSvgs();
+checkRasters();
 
 if (errors.length) {
   console.error(`✗ ${errors.length} lỗi:\n` + errors.map((e) => "  - " + e).join("\n"));
