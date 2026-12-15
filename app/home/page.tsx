@@ -95,6 +95,7 @@ export default async function HomePage() {
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://toeicdiary.com/#organization",
       name: "TOEIC Diary",
       url: "https://toeicdiary.com",
       logo: "https://toeicdiary.com/icon-512.png",
@@ -106,7 +107,7 @@ export default async function HomePage() {
       name: "Khoá 0 – Gói Tự luyện TOEIC",
       description: "Tự luyện TOEIC online: chép chính tả Part 1–4, ngữ pháp Part 5–6, đọc hiểu Part 7, đề ETS 2024/2026, nhật ký theo dõi năng lực và AI chấm Writing/Speaking.",
       inLanguage: "vi",
-      provider: { "@type": "Organization", name: "TOEIC Diary", sameAs: "https://toeicdiary.com" },
+      provider: { "@type": "Organization", "@id": "https://toeicdiary.com/#organization", name: "TOEIC Diary", url: "https://toeicdiary.com", logo: "https://toeicdiary.com/icon-512.png" },
       offers: PLANS.map((p) => ({
         "@type": "Offer", name: `Gói Tự luyện ${p.label}`, price: p.price, priceCurrency: "VND", category: "Subscription",
         url: `https://toeicdiary.com/course/khoa-0?plan=${p.months}`, availability: "https://schema.org/InStock",
@@ -131,7 +132,7 @@ export default async function HomePage() {
           <div className="max-w-[1160px] mx-auto px-6 pt-14 pb-16 md:pt-16 md:pb-20 flex flex-wrap gap-12 items-center">
             <div className="flex-[1_1_440px] min-w-0">
               <h1 className="font-bold m-0 mb-5" style={{ fontFamily: SERIF, fontSize: "clamp(34px, 4.8vw, 56px)", lineHeight: 1.12 }}>
-                Cuốn nhật ký luyện thi TOEIC <span style={{ color: BTN }}>biết rõ bạn yếu ở đâu</span>
+                Nhật ký luyện đề TOEIC <span style={{ color: BTN }}>biết rõ bạn yếu ở đâu</span>
               </h1>
               <p className="text-lg leading-relaxed m-0 mb-7 max-w-[480px]" style={{ color: SEPIA }}>
                 Luyện nghe TOEIC bằng chép chính tả, ngữ pháp, đọc hiểu và đề ETS. Mọi bài đều được ghi vào nhật ký năng lực của bạn.

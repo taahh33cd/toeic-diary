@@ -8,6 +8,7 @@ import { LEGAL_PATHS, SITE_URL } from "@/lib/legal/info";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/course`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/kiem-tra-trinh-do`, changeFrequency: "monthly", priority: 0.8 },
     ...LEGAL_PATHS.map((path) => ({
       url: `${SITE_URL}${path}`,
