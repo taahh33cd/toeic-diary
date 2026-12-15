@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Sheet } from "@/components/journal/paper/Sheet";
 import { Icon, type IconKey } from "./icons";
 import { ACTION, TEACHER, ink, wash } from "./tone";
@@ -52,12 +52,12 @@ export function TodayCard({
   const mins = items.filter((i) => !i.done && i.tone !== "teacher").reduce((a, i) => a + (i.minutes ?? 0), 0);
 
   // Pháo giấy chỉ khi vừa tick xong việc cuối trong lần mở này — không bắn mỗi lần tải trang.
-  const prev = useRef(allDone);
+  const [prevAllDone, setPrevAllDone] = useState(allDone);
   const [burst, setBurst] = useState(0);
-  useEffect(() => {
-    if (allDone && !prev.current) setBurst((b) => b + 1);
-    prev.current = allDone;
-  }, [allDone]);
+  if (allDone !== prevAllDone) {
+    setPrevAllDone(allDone);
+    if (allDone) setBurst((b) => b + 1);
+  }
 
   const C = 163.4;
   const offset = total ? C * (1 - doneCount / total) : C;

@@ -2,29 +2,28 @@
 
 import { useEffect, useState } from "react";
 
-/** Đếm từ 0 lên `target` (ease-out). Giảm chuyển động hoặc chưa mount: trả luôn `target`. */
+/**
+ * Đếm từ 0 lên `target` (ease-out). Server và lần vẽ đầu hiện luôn `target`;
+ * người dùng chọn giảm chuyển động thì không đếm.
+ */
 export function useCountUp(target: number, ms = 1100): number {
-  const [v, setV] = useState(target);
+  const [frame, setFrame] = useState<{ target: number; v: number } | null>(null);
   useEffect(() => {
-    if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches || target === 0) {
-      setV(target);
-      return;
-    }
+    if (target === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const start = performance.now();
     const step = (now: number) => {
       const k = Math.min(1, (now - start) / ms);
-      setV(Math.round(target * (1 - Math.pow(1 - k, 3))));
+      setFrame(k < 1 ? { target, v: Math.round(target * (1 - Math.pow(1 - k, 3))) } : null);
       if (k < 1) raf = requestAnimationFrame(step);
     };
-    setV(0);
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [target, ms]);
-  return v;
+  return frame && frame.target === target ? frame.v : target;
 }
 
-/** Số đếm dần — dùng được trong server component. */
+/** Số đếm dần — đặt được trong server component. */
 export function CountUp({ value }: { value: number }) {
   return <>{useCountUp(value).toLocaleString("vi-VN")}</>;
 }
