@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { loadOgFonts } from "@/components/journal/self/RecapImage";
+import { BrandMark } from "@/components/shared/BrandLogo";
 
 export const alt = "TOEIC Diary – Nhật ký luyện thi TOEIC online mỗi ngày";
 export const size = { width: 1200, height: 630 };
@@ -15,7 +16,7 @@ export default async function Image() {
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#3D2B1F", color: "#FFFDF6", padding: 72, fontFamily: "Be Vietnam Pro" }}>
         <div style={{ display: "flex", flexDirection: "column", flex: 1, paddingRight: 40 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ display: "flex", width: 56, height: 56, borderRadius: 14, background: "#C4622D", alignItems: "center", justifyContent: "center", fontFamily: "Lora", fontSize: 28, fontWeight: 700 }}>H²</div>
+            <div style={{ display: "flex" }}><BrandMark size={56} outline="#FFFDF6" /></div>
             <div style={{ display: "flex", fontFamily: "Lora", fontSize: 34, fontWeight: 700 }}>TOEIC Diary</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontFamily: "Lora", fontSize: 58, fontWeight: 700, lineHeight: 1.15, marginTop: 48 }}>

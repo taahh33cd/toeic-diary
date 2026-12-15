@@ -103,6 +103,12 @@ function checkCopy() {
   if (!manifest.icons?.some((i: { src: string; purpose?: string }) => i.src === "/icon-maskable-512.png" && i.purpose === "maskable"))
     errors.push("public/manifest.json: thiếu icon maskable /icon-maskable-512.png");
   if (!/apple:\s*"\/apple-icon\.png"/.test(read("app/layout.tsx"))) errors.push("app/layout.tsx: icons.apple phải là /apple-icon.png (iOS không đọc SVG)");
+  // Ảnh chia sẻ (next/og)
+  for (const p of ["app/home/opengraph-image.tsx", "components/journal/self/RecapImage.tsx"]) {
+    const src = read(p);
+    if (OLD_BRAND.test(src)) errors.push(`${p}: còn ô H²`);
+    if (!src.includes("<BrandMark")) errors.push(`${p}: chưa dùng BrandMark`);
+  }
   // Avatar giáo viên, không phải logo — giữ nguyên (spec)
   if (!read("components/admin/AdminTopBar.tsx").includes("H²")) errors.push("components/admin/AdminTopBar.tsx: avatar H² phải giữ nguyên");
 }
