@@ -2,20 +2,14 @@
 
 import { IntentLink as Link } from "@/components/shared/IntentLink";
 import { useRouter, usePathname } from "next/navigation";
-import { BookOpen, Moon, Sun, LogOut, BarChart2, NotebookPen, GraduationCap, Menu, X, Home, Puzzle, ClipboardList } from "lucide-react";
+import { BookOpen, Moon, Sun, LogOut, BarChart2, NotebookPen, GraduationCap, Menu, X, Home, Puzzle, ClipboardList, Headphones } from "lucide-react";
 import { useUIStore } from "@/stores/uiStore";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
 import { Fragment, useState, useRef, useEffect } from "react";
 import { BrandMark } from "@/components/shared/BrandLogo";
+import { headerZone, headerNavHrefs } from "./header-zones";
 
-/** Các khu dùng chung Header này, mỗi khu có trang tổng quan riêng. */
-const ZONE_HOMES = [
-  { href: "/skills",   label: "Luyện đề" },
-  { href: "/practice", label: "Luyện tập theo Part" },
-  { href: "/progress", label: "Tiến độ" },
-];
-const DEFAULT_ZONE = { href: "/dictation", label: "Dictation" };
 
 interface HeaderProps {
   userEmail?: string | null;
@@ -77,21 +71,18 @@ export function Header({ userEmail, userDisplayName, bg = "#4DA8DA" }: HeaderPro
   const NAV_LINKS = [
     { href: "/journal",           icon: <NotebookPen size={16} />,   label: "Nhật ký" },
     { href: "/progress",          icon: <BarChart2 size={16} />,     label: "Tiến độ", divider: true },
+    { href: "/dictation",         icon: <Headphones size={16} />,    label: "Dictation" },
     { href: "/grammar",           icon: <GraduationCap size={16} />, label: "Ngữ pháp" },
     { href: "/reading-practice",  icon: <BookOpen size={16} />,      label: "Reading" },
     { href: "/subskills",         icon: <Puzzle size={16} />,        label: "Subskills" },
     { href: "/skills",            icon: <ClipboardList size={16} />, label: "Luyện đề" },
   ];
 
-  // Ẩn item "Luyện đề" khi user đang ở trong khu Luyện đề (/skills)
-  const onSkills = pathname === "/skills" || pathname.startsWith("/skills/");
-  const navLinks = NAV_LINKS.filter((l) => !(onSkills && l.href === "/skills"));
-
-  // Nút Home + logo trỏ về trang tổng quan của khu đang đứng.
-  // /test/* thuộc khu Dictation nên rơi vào mặc định.
-  const zone =
-    ZONE_HOMES.find((z) => pathname === z.href || pathname.startsWith(z.href + "/")) ??
-    DEFAULT_ZONE;
+  // Nút Home + logo trỏ về trang tổng quan của khu đang đứng; nav bỏ mục trùng khu
+  // (xem header-zones.ts — /test/* thuộc khu Dictation).
+  const zone = headerZone(pathname);
+  const visible = headerNavHrefs(pathname);
+  const navLinks = NAV_LINKS.filter((l) => visible.includes(l.href));
 
   return (
     <>
@@ -103,7 +94,7 @@ export function Header({ userEmail, userDisplayName, bg = "#4DA8DA" }: HeaderPro
             <BrandMark size={32} outline="#FFFDF6" />
           </div>
           <div className="min-w-0">
-            <div className={styles.logoTitle}>{displayName}&apos;s TOEIC Dictation Diary</div>
+            <div className={styles.logoTitle}>{displayName}&apos;s {zone.title}</div>
             <div className={styles.logoSub}>TOEIC ETS 2026</div>
           </div>
         </Link>
@@ -218,7 +209,7 @@ export function Header({ userEmail, userDisplayName, bg = "#4DA8DA" }: HeaderPro
                     <Puzzle size={15} aria-hidden="true" />
                     Subskills Part 2
                   </Link>
-                  {!onSkills && (
+                  {zone.href !== "/skills" && (
                     <Link
                       href="/skills"
                       className={styles.dropdownItem}
