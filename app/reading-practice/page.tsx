@@ -6,6 +6,8 @@ import { buildReadingDashboard, categoryKey, PASSAGE_TYPES, type PassageType } f
 import { categoryLabel } from "@/lib/reading/labels";
 import { ActivityCard, KindsCard, Kpis, NextCard, reveal, SpeedCard } from "@/components/reading/ReadingDashboard";
 import { PassageBrowser, type BrowserGroup } from "@/components/reading/PassageBrowser";
+import { SetsBand, type SetTile } from "@/components/reading/SetsBand";
+import { LEVELS, SET_LEVELS } from "@/lib/reading/sets";
 
 export const metadata: Metadata = { title: "Reading Practice" };
 
@@ -13,7 +15,7 @@ export default async function ReadingPracticePage({ searchParams }: { searchPara
   const [{ tab }, user] = await Promise.all([searchParams, getCurrentUser()]);
   if (!user) return null; // layout lo chuyển hướng
 
-  const [profile, passages, attempts] = await Promise.all([
+  const [profile, passages, attempts, setAttempts] = await Promise.all([
     prisma.profile.findUnique({ where: { id: user.id }, select: { displayName: true } }).catch(() => null),
     prisma.readingPassage.findMany({
       orderBy: { orderIndex: "asc" },
@@ -30,6 +32,9 @@ export default async function ReadingPracticePage({ searchParams }: { searchPara
         where: { userId: user.id },
         select: { passageId: true, score: true, answers: true, durationSeconds: true, completedAt: true },
       })
+      .catch(() => []),
+    prisma.readingSetAttempt
+      .findMany({ where: { userId: user.id }, select: { level: true, correct: true, total: true, durationSeconds: true } })
       .catch(() => []),
   ]);
 
@@ -52,6 +57,32 @@ export default async function ReadingPracticePage({ searchParams }: { searchPara
     g.items.push({ id: p.id, orderIndex: p.orderIndex, questionCount: p.questions.length, best: b?.score ?? null, secPerQ: b?.secPerQ ?? null });
   }
   groups.single.sort((a, b) => (a.category ?? "").localeCompare(b.category ?? ""));
+
+  // Khối "Luyện theo set": số câu ước theo số câu trung bình mỗi loại bài; tốt nhất = tỉ lệ đúng cao nhất, hoà thì nhanh hơn
+  const avgQ = Object.fromEntries(
+    PASSAGE_TYPES.map((t) => {
+      const list = passages.filter((p) => p.type === t);
+      return [t, list.length ? list.reduce((s, p) => s + p.questions.length, 0) / list.length : 0];
+    }),
+  ) as Record<PassageType, number>;
+  const setTiles: SetTile[] = SET_LEVELS.map((level) => {
+    const questions = Math.round(PASSAGE_TYPES.reduce((s, t) => s + LEVELS[level].counts[t] * avgQ[t], 0));
+    const mine = setAttempts.filter((a) => a.level === level && a.total > 0);
+    const best = mine.reduce<(typeof mine)[number] | null>((b, a) => {
+      if (!b) return a;
+      const ra = a.correct / a.total, rb = b.correct / b.total;
+      return ra > rb || (ra === rb && a.durationSeconds < b.durationSeconds) ? a : b;
+    }, null);
+    return {
+      level,
+      label: LEVELS[level].label,
+      desc: LEVELS[level].desc,
+      questions,
+      minutes: questions,
+      count: mine.length,
+      best: best ? { correct: best.correct, total: best.total, seconds: best.durationSeconds } : null,
+    };
+  });
 
   const hero = reveal(0);
   return (
@@ -85,6 +116,7 @@ export default async function ReadingPracticePage({ searchParams }: { searchPara
           {d.doneCount > 0 && <ActivityCard d={d} i={4} />}
         </aside>
         <section className="min-w-0">
+          <SetsBand tiles={setTiles} />
           <PassageBrowser initialTab={initialTab} groups={groups} />
         </section>
       </div>

@@ -16,7 +16,10 @@ export const LEVELS: Record<SetLevel, { label: string; desc: string; counts: Rec
   full: { label: "Trọn Part 7", desc: "10 đơn + 2 đôi + 3 ba", counts: { single: 10, double: 2, triple: 3 } },
 };
 export const SET_LEVELS = Object.keys(LEVELS) as SetLevel[];
-export const isSetLevel = (x: string): x is SetLevel => x in LEVELS;
+export const isSetLevel = (x: string): x is SetLevel => Object.prototype.hasOwnProperty.call(LEVELS, x);
+
+/** localStorage: con trỏ tới set đang làm dở của mỗi mức — dashboard đọc để hiện "Làm tiếp" */
+export const currentSetKey = (level: string) => `reading-set:current:${level}`;
 
 /** Nhịp thi thật Part 7: 54 câu / ~55 phút */
 export const SET_SECONDS_PER_QUESTION = 60;

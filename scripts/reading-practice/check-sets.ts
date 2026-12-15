@@ -3,7 +3,7 @@
  * Chạy: npx tsx scripts/reading-practice/check-sets.ts
  */
 import assert from "node:assert/strict";
-import { gradeSet, LEVELS, pickSet, validateSet } from "../../lib/reading/sets";
+import { gradeSet, isSetLevel, LEVELS, pickSet, validateSet } from "../../lib/reading/sets";
 
 let failed = 0;
 function check(name: string, fn: () => void) {
@@ -25,6 +25,11 @@ check("levels", () => {
   assert.deepEqual(LEVELS.warmup.counts, { single: 3, double: 0, triple: 0 });
   assert.deepEqual(LEVELS.half.counts, { single: 5, double: 1, triple: 1 });
   assert.deepEqual(LEVELS.full.counts, { single: 10, double: 2, triple: 3 });
+});
+
+check("is-level", () => {
+  assert.ok(isSetLevel("warmup") && isSetLevel("half") && isSetLevel("full"));
+  for (const bad of ["constructor", "toString", "__proto__", "", "WARMUP"]) assert.ok(!isSetLevel(bad), bad);
 });
 
 check("pick-prefers-new", () => {
