@@ -14,6 +14,7 @@ import { ChapterShowcase } from "@/components/home/landing/ChapterShowcase";
 import { Reveal } from "@/components/home/landing/Reveal";
 import { StickyCta } from "@/components/home/landing/StickyCta";
 import { CERTS, FAQ, MESSAGES } from "@/components/home/landing/content";
+import { KHOA0_COURSE, ORGANIZATION, jsonLdHtml } from "@/lib/seo/schema";
 
 // ── SEO (docs/seo-home.md) ───────────────────────────────────────────────────
 const TITLE = "TOEIC Diary – Nhật ký luyện thi TOEIC online mỗi ngày";
@@ -92,28 +93,8 @@ export default async function HomePage() {
   const cheapest = Math.min(...PLANS.map(perMonth));
 
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": "https://toeicdiary.com/#organization",
-      name: "TOEIC Diary",
-      url: "https://toeicdiary.com",
-      logo: "https://toeicdiary.com/icon-512.png",
-      sameAs: ["https://www.facebook.com/hieu.hieu.211400/"],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Course",
-      name: "Khoá 0 – Gói Tự luyện TOEIC",
-      description: "Tự luyện TOEIC online: chép chính tả Part 1–4, ngữ pháp Part 5–6, đọc hiểu Part 7, đề ETS 2024/2026, nhật ký theo dõi năng lực và AI chấm Writing/Speaking.",
-      inLanguage: "vi",
-      provider: { "@type": "Organization", "@id": "https://toeicdiary.com/#organization", name: "TOEIC Diary", url: "https://toeicdiary.com", logo: "https://toeicdiary.com/icon-512.png" },
-      offers: PLANS.map((p) => ({
-        "@type": "Offer", name: `Gói Tự luyện ${p.label}`, price: p.price, priceCurrency: "VND", category: "Subscription",
-        url: `https://toeicdiary.com/course/khoa-0?plan=${p.months}`, availability: "https://schema.org/InStock",
-      })),
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "PT30M" },
-    },
+    ORGANIZATION,
+    { "@context": "https://schema.org", ...KHOA0_COURSE },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -123,7 +104,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <LandingHeader isLoggedIn={isLoggedIn} />
 
       <main className="flex-1">

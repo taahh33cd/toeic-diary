@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
+import { COURSE_LIST, ORGANIZATION, jsonLdHtml } from "@/lib/seo/schema";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
@@ -39,6 +40,7 @@ export default async function CoursePage() {
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: CREAM, color: INK }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml([ORGANIZATION, COURSE_LIST])} />
       <LandingHeader isLoggedIn={isLoggedIn} />
 
       <main style={{ flex: 1 }}>
