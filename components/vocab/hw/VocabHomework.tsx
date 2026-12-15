@@ -16,6 +16,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import MatchGame from "@/components/vocab/games/MatchGame";
+import RainGame from "@/components/vocab/games/RainGame";
+import { isGameMode, type GameMode } from "@/lib/vocab/review-run";
+import { Countdown, RankBar, WaitingRoom, useRace } from "./Race";
 import {
   fromCard,
   type SessionWord,
@@ -38,6 +41,9 @@ interface Xp {
 /** Chuỗi đúng liên tiếp: mốc mỗi 5 câu thì hiện lời khen. */
 const MOC = 5;
 
+/** Đọc đồng hồ ngoài component — chỉ gọi trong handler. */
+const bayGio = () => Date.now();
+
 interface Data {
   hwId: string;
   deckId: string;
@@ -49,14 +55,21 @@ interface Data {
   state: PackState;
   done: boolean;
   vdtv: string | null;
+  /** Gói "Giao ôn tập": bỏ lật thẻ */
+  skipLearn?: boolean;
+  /** Gói "Giao ôn tập": id cuộc đua — điểm từng câu gửi về đó */
+  review?: string | null;
 }
 
 export default function VocabHomework({
   deckId,
   hwId,
+  live = false,
 }: {
   deckId: string;
   hwId: string | null;
+  /** Vào bằng mã phòng trên lớp → có phòng chờ, cả lớp xuất phát cùng lúc */
+  live?: boolean;
 }) {
   const [data, setData] = useState<Data | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -82,6 +95,19 @@ export default function VocabHomework({
   );
 
   const stateRef = useRef<PackState | null>(null);
+  // ── Cuộc đua (gói "Giao ôn tập") ──
+  const { rank, gui, xuatPhat } = useRace(data?.review ?? null, live);
+  /** Lúc câu hiện tại hiện ra — đo thời gian trả lời */
+  const lucHien = useRef(0);
+  /** Kết quả lượt game vừa chơi, chờ HV bấm thoát để tính xong hoạt động */
+  const ketQuaGame = useRef<{ seconds?: number; cleared?: number } | null>(null);
+  const daBaoXong = useRef(false);
+  const tatCaXong = !!data && !!state && state.started && data.modes.every((m) => state.modes[m]?.done);
+  useEffect(() => {
+    if (!tatCaXong || !data?.review || daBaoXong.current) return;
+    daBaoXong.current = true;
+    void gui({ kind: "done" });
+  }, [tatCaXong, data?.review, gui]);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const dirty = useRef(false);
 
@@ -103,6 +129,11 @@ export default function VocabHomework({
       .then((d) => {
         if (huy) return;
         const s = normState(d.state);
+        // Gói ôn tập bỏ lật thẻ: vào thẳng Luyện nhớ
+        if (d.skipLearn && !s.started) {
+          s.learnDone = true;
+          s.started = true;
+        }
         stateRef.current = s;
         setData(d);
         setState(s);
@@ -227,6 +258,15 @@ export default function VocabHomework({
     );
   }
 
+  // Vào bằng mã trên lớp: chờ thầy bấm Bắt đầu rồi cả lớp cùng xuất phát
+  if (data.review && live && (!rank || rank.status === "lobby")) {
+    return (
+      <Wrap>
+        <WaitingRoom rank={rank} title={data.title} />
+      </Wrap>
+    );
+  }
+
   const { cards, modes } = data;
   const flippedSet = new Set(state.flipped);
   const allFlipped = cards.every((c) => flippedSet.has(c.wordKey));
@@ -289,6 +329,25 @@ export default function VocabHomework({
         onNext={() => setJustDone(null)}
       />
     );
+  } else if (current && isGameMode(current)) {
+    // ─── Game trong gói ôn tập: chơi hết một lượt là xong ──────────────────
+    const g: GameMode = current;
+    screen = `game-${g}`;
+    const tu = cards.map((c) => fromCard(c, undefined));
+    const thoat = () => {
+      const r = ketQuaGame.current;
+      if (!r) return; // chưa chơi xong lượt nào
+      ketQuaGame.current = null;
+      const xong = modes.filter((m) => m !== g && state.modes[m]?.done).length + 1;
+      if (data.review) void gui({ kind: "game", game: g, ...r, progress: Math.min(99, Math.round((xong / modes.length) * 100)) });
+      commit((s) => ({ ...s, modes: { ...s.modes, [g]: { first: {}, cleared: [], done: true } } }), true);
+    };
+    content =
+      g === "game-match" ? (
+        <MatchGame words={tu} bestMs={null} onExit={thoat} onDone={(r) => (ketQuaGame.current = { seconds: r.seconds })} />
+      ) : (
+        <RainGame words={tu} best={null} onExit={thoat} onDone={(r) => (ketQuaGame.current = { cleared: r.cleared })} />
+      );
   } else if (current) {
     // ─── Bước 2: Luyện nhớ ──────────────────────────────────────────────────
     const mode: QuizType = current;
@@ -305,8 +364,19 @@ export default function VocabHomework({
           initial={state.modes[mode]}
           streak={streak}
           top={(pct, count) => focusTop(pct, count, mode)}
+          onShow={() => {
+            lucHien.current = bayGio();
+          }}
           onAnswer={(k, ok, ms) => {
             onStreak(ok);
+            if (data.review) {
+              // Lần trả lời đầu của từ trong hoạt động này mới có điểm
+              const first = !(k in (stateRef.current?.modes[mode]?.first ?? {}));
+              const t = bayGio();
+              const xong = modes.filter((m) => m !== mode && state.modes[m]?.done).length;
+              const pct = Math.min(99, Math.round(((xong + ms.cleared.length / Math.max(1, cards.length)) / modes.length) * 100));
+              void gui({ kind: "q", wordKey: k, ok, first, ms: lucHien.current ? t - lucHien.current : null, progress: pct });
+            }
             commit((s) => ({
               ...s,
               modes: { ...s.modes, [mode]: ms },
@@ -389,6 +459,7 @@ export default function VocabHomework({
         <Wrap>
           <div className="hw-focus journal-paper">
             <div className="mx-auto w-full px-4 pt-4" style={{ maxWidth: 680 }}>
+              {data.review && rank && <RankBar rank={rank} />}
               {justDone && focusTop((doneCount / modes.length) * 100, undefined, null)}
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -403,6 +474,7 @@ export default function VocabHomework({
               </AnimatePresence>
             </div>
             {toastEl}
+            <Countdown key={xuatPhat} n={xuatPhat} />
           </div>
         </Wrap>
       </MotionConfig>
@@ -420,6 +492,7 @@ export default function VocabHomework({
           saveErr={saveErr}
           onRetry={() => void send()}
         />
+        {data.review && rank && <RankBar rank={rank} />}
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={screen}

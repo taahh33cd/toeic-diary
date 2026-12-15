@@ -48,9 +48,12 @@ export function useRace(runId: string | null, live: boolean) {
   // Vào phòng, rồi hỏi lại vài giây một lần để thấy hạng đổi khi bạn khác vượt
   useEffect(() => {
     if (!runId) return;
-    void gui({ kind: "hello", live });
+    const dau = setTimeout(() => void gui({ kind: "hello", live }), 0);
     const id = setInterval(() => void gui({ kind: "hello", live }), live ? 2500 : 5000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(dau);
+      clearInterval(id);
+    };
   }, [runId, live, gui]);
 
   return { rank, gui, xuatPhat };

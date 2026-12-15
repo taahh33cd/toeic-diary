@@ -8,9 +8,10 @@ export default async function VocabHomeworkPage({
   searchParams,
 }: {
   params: Promise<{ deckId: string }>;
-  searchParams: Promise<{ hw?: string | string[] }>;
+  searchParams: Promise<{ hw?: string | string[]; live?: string | string[] }>;
 }) {
   const { deckId } = await params;
-  const { hw } = await searchParams;
-  return <VocabHomework deckId={deckId} hwId={typeof hw === "string" ? hw : null} />;
+  const { hw, live } = await searchParams;
+  // live=1: vào bằng mã phòng trên lớp (/on) → có phòng chờ của cuộc đua
+  return <VocabHomework deckId={deckId} hwId={typeof hw === "string" ? hw : null} live={live === "1"} />;
 }
