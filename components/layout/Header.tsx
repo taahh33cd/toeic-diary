@@ -7,6 +7,7 @@ import { useUIStore } from "@/stores/uiStore";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
 import { Fragment, useState, useRef, useEffect } from "react";
+import { BrandMark } from "@/components/shared/BrandLogo";
 
 /** Các khu dùng chung Header này, mỗi khu có trang tổng quan riêng. */
 const ZONE_HOMES = [
@@ -99,7 +100,7 @@ export function Header({ userEmail, userDisplayName, bg = "#4DA8DA" }: HeaderPro
         {/* Logo */}
         <Link href={zone.href} className={styles.logo}>
           <div className={styles.logoIcon}>
-            <span>🎧</span>
+            <BrandMark size={32} outline="#FFFDF6" />
           </div>
           <div className="min-w-0">
             <div className={styles.logoTitle}>{displayName}&apos;s TOEIC Dictation Diary</div>
@@ -334,7 +335,7 @@ const styles = {
     min-w-0
   `,
   logoIcon: `
-    hidden
+    flex shrink-0
   `,
   logoTitle: `
     font-display font-bold text-base leading-tight text-white truncate

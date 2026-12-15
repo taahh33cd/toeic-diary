@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { UserAvatarMenu } from "@/components/layout/UserAvatarMenu";
 import { useUIStore } from "@/stores/uiStore";
+import { BrandMark } from "@/components/shared/BrandLogo";
 
 const TOPBAR_H    = 64;
 const BG          = "#6B4C2A";
@@ -98,6 +99,9 @@ export function ReadingBannerAndNav({
         <Link
           href="/reading-practice"
           style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
             fontSize: "1rem",
             fontWeight: 700,
             color: TEXT_ACTIVE,
@@ -111,7 +115,8 @@ export function ReadingBannerAndNav({
             fontFamily: "var(--font-reading-display)",
           }}
         >
-          {displayName ? `${displayName}'s TOEIC Reading Diary` : "TOEIC Reading Diary"}
+          <BrandMark size={28} outline="#FFFDF6" />
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{displayName ? `${displayName}'s TOEIC Reading Diary` : "TOEIC Reading Diary"}</span>
         </Link>
 
         {/* Desktop nav */}

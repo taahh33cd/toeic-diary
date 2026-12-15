@@ -110,6 +110,9 @@ function checkCopy() {
   if (!/<BrandMark[^>]*outline="currentColor"/.test(read("app/offline/page.tsx"))) errors.push("app/offline/page.tsx: BrandMark cần outline=\"currentColor\" (mất viền ở dark mode)");
   // Script tạo PNG phải nói rõ khi thiếu Playwright, không chết với lỗi require khó hiểu
   if (!/npx playwright install chromium/.test(read("scripts/brand/rasterize.mjs"))) errors.push("scripts/brand/rasterize.mjs: thiếu hướng dẫn cài Playwright khi không tìm thấy");
+  // Header các khu luyện tập (Dictation/Practice/Test/Skills/Lộ trình, Grammar, Reading, Subskills)
+  for (const p of ["components/layout/Header.tsx", "components/grammar/GrammarShell.tsx", "components/reading/ReadingBannerAndNav.tsx", "components/subskills/SubskillsHeader.tsx"])
+    if (!/<BrandMark size=\{\d+\} outline="#FFFDF6"/.test(read(p))) errors.push(`${p}: header chưa có BrandMark (viền kem trên nền đậm)`);
   // Ảnh chia sẻ (next/og)
   for (const p of ["app/home/opengraph-image.tsx", "components/journal/self/RecapImage.tsx"]) {
     const src = read(p);

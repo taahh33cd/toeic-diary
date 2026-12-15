@@ -20,6 +20,7 @@ import {
 import { UserAvatarMenu } from "@/components/layout/UserAvatarMenu";
 import { useUIStore } from "@/stores/uiStore";
 import { CONTAINER_MAX, FS } from "@/lib/ui/scale";
+import { BrandMark } from "@/components/shared/BrandLogo";
 
 const TOPBAR_H    = 64;
 const BG          = "#1E5F8E";
@@ -92,6 +93,9 @@ export function SubskillsHeader({
         <Link
           href="/subskills"
           style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
             fontSize: FS.md,
             fontWeight: 700,
             color: TEXT_ACTIVE,
@@ -104,7 +108,8 @@ export function SubskillsHeader({
             textOverflow: "ellipsis",
           }}
         >
-          {displayName ? `${displayName}'s TOEIC Subskills` : "TOEIC Subskills"}
+          <BrandMark size={28} outline="#FFFDF6" />
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{displayName ? `${displayName}'s TOEIC Subskills` : "TOEIC Subskills"}</span>
         </Link>
 
         {/* Desktop nav */}
