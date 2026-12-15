@@ -5,18 +5,13 @@
 
 export type Tone = "good" | "warn" | "bad" | "none";
 
-/** Màu = ý nghĩa. `fill` cho thanh/nền đậm, `text` cho chữ (đạt 4.5:1 trên nền giấy), `faint` cho nền nhạt. */
-export const TONE_COLOR: Record<Tone, { fill: string; text: string; faint: string }> = {
-  good: { fill: "#2F7A55", text: "#23603F", faint: "#E4F1E9" },
-  warn: { fill: "#E0A33A", text: "#7A520C", faint: "#FBEFD6" },
-  bad: { fill: "#B5483A", text: "#8C2F23", faint: "#F8E3DF" },
-  none: { fill: "#DCD2C4", text: "#6E5D4E", faint: "#F1EBE2" },
+/** Màu = ý nghĩa: tốt / cần chú ý / yếu / chưa có dữ liệu. */
+export const TONE_FILL: Record<Tone, string> = {
+  good: "#2F7A55",
+  warn: "#E0A33A",
+  bad: "#B5483A",
+  none: "#DCD2C4",
 };
-
-/** Việc cần làm / nút hành động. */
-export const ACTION = { fill: "#C4622D", text: "#B4541F", faint: "#F8EEE6", deep: "#8E3F15" };
-/** Những gì đến từ giáo viên. */
-export const TEACHER = { fill: "#2F6A9E", text: "#22507A", faint: "#E3EDF7", soft: "#4F6B86" };
 
 /** % đúng → mức: ≥75 tốt, 60–74 cần chú ý, <60 yếu. */
 export function abilityTone(v: number | null): Tone {
@@ -53,4 +48,11 @@ export function weakestRow<T extends { value: number | null }>(rows: T[]): T | n
   let best: T | null = null;
   for (const r of rows) if (r.value !== null && (best === null || r.value < (best.value as number))) best = r;
   return best;
+}
+
+/** "p2" / "Part 2" → trang luyện lẻ part đó; không ra số part thì về /skills. */
+export function partPracticeHref(key: string): string {
+  const n = Number(key.replace(/\D/g, ""));
+  if (!n || n > 7) return "/skills";
+  return `/skills/${n <= 4 ? "listening" : "reading"}/part${n}`;
 }

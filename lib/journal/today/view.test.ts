@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abilityTone, latestScore, pointsPerDay, trackPct, weakestRow } from "./view.ts";
+import { abilityTone, latestScore, partPracticeHref, pointsPerDay, trackPct, weakestRow } from "./view.ts";
 
 test("abilityTone theo ngưỡng 75 / 60", () => {
   assert.equal(abilityTone(75), "good");
@@ -40,4 +40,10 @@ test("weakestRow bỏ qua dòng chưa có dữ liệu", () => {
   const rows = [{ k: "a", value: null }, { k: "b", value: 70 }, { k: "c", value: 56 }];
   assert.equal(weakestRow(rows)?.k, "c");
   assert.equal(weakestRow([{ value: null }]), null);
+});
+
+test("partPracticeHref", () => {
+  assert.equal(partPracticeHref("p2"), "/skills/listening/part2");
+  assert.equal(partPracticeHref("p5"), "/skills/reading/part5");
+  assert.equal(partPracticeHref("speaking"), "/skills");
 });
