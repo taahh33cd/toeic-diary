@@ -6,10 +6,11 @@ export function Footer() {
     <footer className="mt-auto border-t border-[var(--border)] py-5 px-4">
       <nav
         aria-label="Chính sách"
-        className="max-w-[1400px] mx-auto mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs"
+        className="max-w-[1400px] mx-auto mb-2 flex flex-wrap items-center justify-center gap-x-3 text-xs"
       >
         {LEGAL_LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className="text-[var(--text-muted)] hover:underline">
+          // Vùng bấm cao 32px (Lighthouse/WCAG: tối thiểu 24×24) cho dễ bấm trên điện thoại.
+          <Link key={l.href} href={l.href} className="inline-flex items-center min-h-8 px-1 text-[var(--text-muted)] hover:underline">
             {l.label}
           </Link>
         ))}
