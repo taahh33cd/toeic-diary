@@ -12,8 +12,9 @@ const CREAM  = "#FFFDF6";
 const BEIGE  = "#F5EFE6";
 const INK    = "#3D2B1F";
 const SEPIA  = "#6B4C2A";
-const TERRA  = "#C4622D";
-const MUTED  = "#9A8672";
+// Đậm hơn #C4622D cũ để chữ/nút đạt tương phản WCAG AA (≥4.5) trên nền kem.
+const TERRA  = "#A84E1E";
+const MUTED  = "#76604B";
 const BORDER = "#D9C9B8";
 const SERIF  = "var(--font-display,'Lora',Georgia,serif)";
 const GRAIN_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E")`;
@@ -350,7 +351,7 @@ export function CourseCards({ planStatus }: { planStatus?: TuLuyenStatus }) {
               </a>
             </div>
 
-            <div style={{ textAlign: "center", marginTop: "1.25rem", fontSize: "0.6rem", letterSpacing: "0.15em", color: `${TERRA}60`, textTransform: "uppercase" }}>
+            <div style={{ textAlign: "center", marginTop: "1.25rem", fontSize: "0.6rem", letterSpacing: "0.15em", color: MUTED, textTransform: "uppercase" }}>
               ── ✦ TOEIC DICTATION DIARY ✦ ──
             </div>
           </div>
