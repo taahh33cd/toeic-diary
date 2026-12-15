@@ -23,8 +23,9 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/home" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/home", siteName: "TOEIC Diary", locale: "vi_VN", type: "website" },
+  // Trang chủ chính thức là "/" (proxy.ts hiển thị /home ngay tại "/" cho khách).
+  alternates: { canonical: "/" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/", siteName: "TOEIC Diary", locale: "vi_VN", type: "website" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

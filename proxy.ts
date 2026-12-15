@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { LEGAL_PATHS } from "@/lib/legal/info";
+import { LEGAL_PATHS, SITE_URL } from "@/lib/legal/info";
 
 const PROTECTED_PREFIXES = ["/test", "/vocabulary", "/progress"];
 
@@ -21,8 +21,18 @@ const STUDENT_URL =
 // /hq; /admin vẫn mở để admin sang web giáo viên.
 const HQ_HOST = process.env.HQ_HOST ?? 'toeic-hq.vercel.app'
 
+// Tên miền cũ của web học viên. Chuyển hẳn (301) sang tên miền chính để Google
+// không thấy 2 bản trùng nội dung. /api/* không qua proxy (xem matcher) nên
+// webhook payOS và OAuth callback trên tên miền cũ vẫn chạy như trước.
+const LEGACY_HOST = 'toeic-dictation-diary.vercel.app'
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  if (request.headers.get('host') === LEGACY_HOST) {
+    const url = new URL(pathname + request.nextUrl.search, SITE_URL)
+    if (url.hostname !== LEGACY_HOST) return NextResponse.redirect(url, 301)
+  }
 
   // ── Domain separation ─────────────────────────────────────────────────────────
   if (process.env.SITE_MODE === 'admin') {
@@ -105,8 +115,14 @@ export async function proxy(request: NextRequest) {
   }
 
   // ── Root "/" ─────────────────────────────────────────────────────────────────
+  // Khách (và Googlebot) thấy trang giới thiệu ngay tại "/" — không redirect, để
+  // "/" là trang chủ chính thức (canonical của /home cũng trỏ về "/").
   if (pathname === "/") {
-    if (!user) return redirectTo("/home");
+    if (!user) {
+      const res = NextResponse.rewrite(new URL("/home", request.url));
+      supabaseResponse.cookies.getAll().forEach((c) => res.cookies.set(c));
+      return res;
+    }
     return goHome(role);
   }
 
