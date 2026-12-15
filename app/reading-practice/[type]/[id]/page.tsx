@@ -34,7 +34,7 @@ export default async function PracticePage({
     ? `/reading-practice/${type}/${nextPassage.id}${cat ? `?cat=${encodeURIComponent(cat)}` : ""}`
     : null;
 
-  const backHref = `/reading-practice/${type}`;
+  const backHref = `/reading-practice?tab=${type}`;
 
   return (
     <>
