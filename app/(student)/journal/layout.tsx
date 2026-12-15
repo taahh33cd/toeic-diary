@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: {
     default: "Nhật ký học tập",
-    template: "%s | Anh Hiếu²",
+    template: "%s | TOEIC Diary",
   },
   description: "Theo dõi tiến trình TOEIC — điểm số, từ vựng, nhiệm vụ hàng ngày",
 };
@@ -33,14 +33,20 @@ export default async function JournalLayout({
   const user = await getCurrentUser();
   if (!user) redirect("/auth/login?next=/journal");
 
-  const profile = await prisma.profile.findUnique({
+  // Tài khoản email/Google mới chưa có hồ sơ cho tới bài làm đầu tiên — tạo
+  // luôn ở đây để lần đầu đăng nhập vào thẳng nhật ký tự học.
+  const meta = (user.user_metadata ?? {}) as { display_name?: string; full_name?: string; name?: string };
+  const profile = await prisma.profile.upsert({
     where: { id: user.id },
+    create: {
+      id: user.id,
+      displayName: meta.display_name ?? meta.full_name ?? meta.name ?? user.email?.split("@")[0] ?? null,
+    },
+    update: {},
     select: { studentCode: true, displayName: true, journalTheme: true },
   });
-
-  if (!profile) redirect("/auth/onboarding-incomplete");
-  // Chưa có mã học viên (Khoá 0, tài khoản miễn phí): chỉ vào được Sổ từ vựng —
-  // các trang khác nằm trong (enrolled) và vẫn đòi mã. Bỏ phần điều hướng nhật ký.
+  // Chưa có mã học viên (Gói Tự luyện, tài khoản dùng thử): nhật ký tự học —
+  // cùng cuốn sổ nhưng bộ chương riêng, không có phần cần giáo viên.
   const studentCode = profile.studentCode ?? "";
   const enrolled = studentCode !== "";
 
@@ -96,11 +102,9 @@ export default async function JournalLayout({
             {profile.studentCode && (
               <JournalNotificationBell studentCode={profile.studentCode} />
             )}
-            {enrolled && (
-              <div className="lg:hidden">
-                <JournalMobileNav />
-              </div>
-            )}
+            <div className="lg:hidden">
+              <JournalMobileNav />
+            </div>
           </div>
         </div>
       </header>
@@ -117,7 +121,10 @@ export default async function JournalLayout({
           />
         </>
       ) : (
-        <PushPromptBanner description="Bật thông báo để biết khi có bộ từ vựng mới" />
+        <>
+          <ChapterTabs set="self" />
+          <PushPromptBanner description="Bật thông báo để biết khi có bộ từ vựng mới" />
+        </>
       )}
 
       {/* ── Page content ── */}
@@ -134,13 +141,9 @@ export default async function JournalLayout({
       <InstallBanner />
 
       {/* ── Mobile bottom nav ── */}
-      {enrolled && (
-        <>
-          <MobileBottomNav studentCode={profile.studentCode} />
-          {/* Spacer for mobile nav */}
-          <div className="md:hidden h-16" aria-hidden="true" />
-        </>
-      )}
+      <MobileBottomNav studentCode={profile.studentCode} set={enrolled ? "enrolled" : "self"} />
+      {/* Spacer for mobile nav */}
+      <div className="md:hidden h-16" aria-hidden="true" />
     </JournalThemeWrapper>
     </LocaleProvider>
   );

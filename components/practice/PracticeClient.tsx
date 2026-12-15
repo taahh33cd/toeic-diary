@@ -11,6 +11,8 @@ import { usePracticeStore } from "@/stores/practiceStore";
 import type { VocabItem } from "./TranscriptVocabModal";
 import type { WordTiming } from "@/lib/shadow/timing";
 import { VocabWarmup } from "./VocabWarmup";
+import { VocabSaveProvider } from "@/components/vocab/save/VocabSave";
+import { joinLabel } from "@/lib/vocab/save-source";
 
 interface Blank {
   id: string;
@@ -62,6 +64,8 @@ interface Props {
   keyVocab: VocabItem[] | null;
   /** Mở thẳng level này (từ nút "Tiếp tục" ở /dictation, ?level=N). */
   initialLevel?: number;
+  /** Nhãn nguồn khi lưu từ vào sổ, vd "Dictation · EST 2026 Test 1 · Part 3 · Questions 44–46" */
+  vocabLabel?: string;
 }
 
 // Part 1 & 2: Level 1 (2 blanks, DB) + Level 2 (full dictation)
@@ -89,7 +93,19 @@ function LevelIcon({ level, active }: { level: number; active: boolean }) {
 
 type ActiveLevel = 1 | 2 | 3 | 4;
 
-export function PracticeClient({ lesson, userId, progressByLevel, nextLessonUrl, keyVocab, initialLevel }: Props) {
+export function PracticeClient(props: Props) {
+  const { lesson, vocabLabel } = props;
+  return (
+    <VocabSaveProvider
+      source="dictation"
+      label={vocabLabel ?? joinLabel("Dictation", `Part ${lesson.partNumber}`, lesson.title)}
+    >
+      <PracticeClientInner {...props} />
+    </VocabSaveProvider>
+  );
+}
+
+function PracticeClientInner({ lesson, userId, progressByLevel, nextLessonUrl, keyVocab, initialLevel }: Props) {
   const isPart12 = lesson.partNumber === 1 || lesson.partNumber === 2;
   const LEVEL_INFO = isPart12 ? LEVEL_INFO_12 : LEVEL_INFO_34;
 

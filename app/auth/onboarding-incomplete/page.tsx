@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/supabase/server";
 
 export const metadata = {
-  title: "Đăng ký khoá học | Anh Hiếu²",
+  title: "Đăng ký khoá học | TOEIC Diary",
 };
 
 const COURSES = [

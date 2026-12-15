@@ -273,6 +273,13 @@ export default function RegisterPage() {
           </button>
         </form>
 
+        <p style={{ textAlign: "center", marginTop: "1rem", fontSize: "0.75rem", color: MUTED, lineHeight: 1.6 }}>
+          Bằng việc đăng ký, bạn đồng ý với{" "}
+          <Link href="/dieu-khoan-su-dung" target="_blank" style={{ color: SEPIA, textDecoration: "underline" }}>Điều khoản sử dụng</Link>
+          {" "}và{" "}
+          <Link href="/chinh-sach-bao-mat" target="_blank" style={{ color: SEPIA, textDecoration: "underline" }}>Chính sách bảo mật</Link>.
+        </p>
+
         {/* Footer ornament */}
         <div style={{ display: "flex", alignItems: "center", gap: "12px", margin: "1.5rem 0 0" }}>
           <div style={{ flex: 1, height: 1, background: BORDER }} />

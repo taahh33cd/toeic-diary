@@ -1,0 +1,203 @@
+{
+ "source": "PRACTICE TEST EST 2024 — Test 2",
+ "questions": [
+  {
+   "id": "est-2024-test-2-3",
+   "part": 1,
+   "audio": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/tests/ets-2024-test-2/q3-3.mp3",
+   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-2/3.png",
+   "imageWidth": null,
+   "groupSize": 1,
+   "prompt": null,
+   "options": {
+    "A": "Some utensils have been discarded in a bin.",
+    "B": "Some bottles are being emptied into a sink.",
+    "C": "A rolling chair has been placed next to a counter.",
+    "D": "Some drawers have been left open."
+   },
+   "showText": false,
+   "answer": "C",
+   "passage": null,
+   "reasoning": "Đáp án C\nLoại trừ phương án sai:\n- Loại (A) vì chứa thông tin không được thể hiện trong tranh - \"Some utensils have been discarded in a bin.\" (Một số đồ dùng bị bỏ vào thùng rác.)\n- Loại (B) vì chứa thông tin không được thể hiện trong tranh - \"Some bottles are being emptied into a sink.\" (Một số chai đang được đổ vào bồn rửa.). Phương án bẫy- Có sự xuất hiện của một vài cái chai trong tranh nhưng không có ai đang đổ chúng vào bồn rửa.\n- Loại (D) vì chứa thông tin không được thể hiện trong tranh - \" Some drawers have been left open.\" (Một số ngăn kéo đã bị mở.). Phương án bẫy - Có sự xuất hiện của những ngăn kéo trong tranh nhưng chúng đang trong trạng thái đóng kín."
+  },
+  {
+   "id": "est-2024-test-2-9",
+   "part": 2,
+   "audio": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/tests/ets-2024-test-2/q9-9.mp3",
+   "image": null,
+   "imageWidth": null,
+   "groupSize": 1,
+   "prompt": null,
+   "options": {
+    "A": "I walked the whole way.",
+    "B": "Yes, right after lunch.",
+    "C": "In the break room."
+   },
+   "showText": false,
+   "answer": "C",
+   "passage": null,
+   "reasoning": "W-Br: Căn hộ nào đã gửi lệnh công tác?\nM-Am:\n(A) Đó là công việc bạn làm để kiếm sống.\n(B) Gửi bài tập của bạn ở đây.\n(C) Nó đến từ các cư dân ở B 23.\nLoại trừ phương án sai:\n- (A) Phương án có nội dung không phù hợp ý hỏi. Người hỏi muốn biết thông tin về \"Căn hộ nào đã gửi lệnh công tác?\", trong khi phương án đưa ra thông tin \"Đó là công việc bạn làm để kiếm sống.\".\n- (B) Phương án bẫy. Phương án sử dụng từ \"submit\" có phát âm gần giống với từ phát sinh \"submitted\" trong câu hỏi, nhưng nội dung phương án không phù hợp với ý hỏi."
+  },
+  {
+   "id": "est-2024-test-2-20",
+   "part": 2,
+   "audio": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/tests/ets-2024-test-2/q20-20.mp3",
+   "image": null,
+   "imageWidth": null,
+   "groupSize": 1,
+   "prompt": null,
+   "options": {
+    "A": "Blue and Orange.",
+    "B": "It was fine, thanks.",
+    "C": "I wasn't involved."
+   },
+   "showText": false,
+   "answer": "C",
+   "passage": null,
+   "reasoning": "M-Au: Bạn đã đặt khách sạn ở Luân Đôn, phải không?\nW-Am:\n(A) Rất thú vị, cảm ơn.\n(B) Anh ấy thường đi tàu.\n(C) Vâng, tôi đã đặt chỗ vào tuần trước.\nLoại trừ phương án sai:\n- (A) Phương án có nội dung không phù hợp ý hỏi. Phương án đưa ra ý kiến, nhận xét, không phù hợp để trả lời cho câu hỏi xác nhận thông tin.\n- (B) Phương án sử dụng sai chủ từ. Câu hỏi nói về đối tượng \"you\" (ngôi thứ hai), trong khi phương án nói về \"he\" (ngôi thứ ba)."
+  },
+  {
+   "id": "est-2024-test-2-41",
+   "part": 3,
+   "audio": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/tests/ets-2024-test-2/q41-43.mp3",
+   "image": null,
+   "imageWidth": null,
+   "groupSize": 3,
+   "prompt": "What is the woman preparing?",
+   "options": {
+    "A": "A slide presentation",
+    "B": "A travel itinerary",
+    "C": "A guest list",
+    "D": "A sales contract"
+   },
+   "showText": true,
+   "answer": "A",
+   "passage": null,
+   "reasoning": "- Cách diễn đạt tương đương: slide presentation (bài thuyết trình kèm slide) ≈ slides (một số slide)\n- Lời thoại của người phụ nữ: \"Do you have time to review some slides I'm presenting at a meeting on Thursday?\" là thông tin chứa đáp án.\n-> Phương án (A) là phù hợp nhất."
+  },
+  {
+   "id": "est-2024-test-2-80",
+   "part": 4,
+   "audio": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/tests/ets-2024-test-2/q80-82.mp3",
+   "image": null,
+   "imageWidth": null,
+   "groupSize": 3,
+   "prompt": "What is the purpose of the advertisement?",
+   "options": {
+    "A": "To announce a contest",
+    "B": "To promote an upcoming sale",
+    "C": "To introduce new services",
+    "D": "To recruit employees"
+   },
+   "showText": true,
+   "answer": "D",
+   "passage": null,
+   "reasoning": "- Cách diễn đạt tương đương: Recruit employees ≈ looking for experienced truck drivers to join our team.\n- Từ khóa trong câu hỏi: purpose, advertisement.\n- Lời thoại \"Hoffman Oversized Haulers is currently looking for experienced truck drivers to join our team\" là thông tin chứa đáp án.\n-> Phương án (D) là phù hợp nhất."
+  },
+  {
+   "id": "est-2024-test-2-105",
+   "part": 5,
+   "audio": null,
+   "image": null,
+   "imageWidth": null,
+   "groupSize": 1,
+   "prompt": "Our premium day tour takes visitors to historic sites ------- the Aprico River.",
+   "options": {
+    "A": "onto",
+    "B": "since",
+    "C": "inside",
+    "D": "along"
+   },
+   "showText": true,
+   "answer": "D",
+   "passage": null,
+   "reasoning": "- Dạng câu hỏi: Giới từ.\n- Đặc điểm đáp án: Từ cần điền đứng sau một địa điểm \"historic sites\" (di tích lịch sử) và đứng trước một địa điểm khác \"the Aprico River\" (Sông Aprico). Cần điền giới từ thể hiện mối liên hệ về vị trí giữa hai địa điểm này.\n- Tạm dịch: Chuyến tham quan trong ngày cao cấp của chúng tôi sẽ đưa du khách đến các di tích lịch sử dọc theo Sông Aprico.\n-> Lựa chọn đáp án: (D) along."
+  },
+  {
+   "id": "est-2024-test-2-113",
+   "part": 5,
+   "audio": null,
+   "image": null,
+   "imageWidth": null,
+   "groupSize": 1,
+   "prompt": "All students in the business management class hold ------- college degrees.",
+   "options": {
+    "A": "late",
+    "B": "developed",
+    "C": "advanced",
+    "D": "elated"
+   },
+   "showText": true,
+   "answer": "C",
+   "passage": null,
+   "reasoning": "- Dạng câu hỏi: Từ vựng.\n- Đặc điểm đáp án: Từ cần điền đứng sau động từ \"hold\" và trước cụm danh từ \"college degrees\". Vì vậy, từ cần điền có chức năng bổ nghĩa cho \"college degrees\" và hình thành một cụm danh từ đóng vai trò là tân ngữ trong câu.\n- Tạm dịch: Tất cả sinh viên trong lớp quản lý kinh doanh đều có bằng đại học cao cấp.\n-> Lựa chọn đáp án: (C) advanced."
+  },
+  {
+   "id": "est-2024-test-2-124",
+   "part": 5,
+   "audio": null,
+   "image": null,
+   "imageWidth": null,
+   "groupSize": 1,
+   "prompt": "Mr. Moscowitz is ------- that Dr. Tanaka will agree to present the keynote speech at this year's conference.",
+   "options": {
+    "A": "hopes",
+    "B": "hoped",
+    "C": "hopeful",
+    "D": "hopefully"
+   },
+   "showText": true,
+   "answer": "C",
+   "passage": null,
+   "reasoning": "- Dạng câu hỏi: Từ loại.\n- Đặc điểm đáp án: Chỗ trống đứng sau chủ ngữ Mr. Moscowitz và động từ to be \"is\". Sau chỗ trống là một mệnh đề. Đáp án là một tính từ.\n- Tạm dịch: Ông Moscowitz hy vọng rằng Tiến sĩ Tanaka sẽ đồng ý trình bày bài phát biểu quan trọng tại hội nghị năm nay.\n-> Lựa chọn đáp án: (C) hopeful."
+  },
+  {
+   "id": "est-2024-test-2-153",
+   "part": 7,
+   "audio": null,
+   "image": null,
+   "imageWidth": null,
+   "groupSize": 2,
+   "prompt": "What is suggested about the paper Mr. Liu is shopping for?",
+   "options": {
+    "A": "It is light blue.",
+    "B": "It is expensive.",
+    "C": "It is sold exclusively at Biz Plus.",
+    "D": "It has been discontinued."
+   },
+   "showText": true,
+   "answer": "A",
+   "passage": [
+    {
+     "label": "Text-message chain",
+     "text": "Michael Liu (9:43 A.M.)\nHi, Jana. I'm at Biz Plus. The paper you need is out of stock until next week. Will another color work?\n\nJana Bhat (9:45 A.M.)\nWhat are the options?\n\nMichael Liu (9:46 A.M.)\nThey have yellow, green, and pink in the brand that you prefer.\n\nJana Bhat (9:47 A.M.)\nI really need blue. Are there other brands of blue printer paper?\n\nMichael Liu (9:48 A.M.)\nYes, but they're all a darker blue. They also cost more.\n\nJana Bhat (9:49 A.M.)\nOK, forget it. I'll place an order online."
+    }
+   ],
+   "reasoning": "Dạng câu hỏi: Câu hỏi suy luận\nCách định vị vùng thông tin chứa đáp án:\n- Từ khóa: what, suggested, paper, Mr. Liu, shopping for\n- Khi Michael Liu nói rằng có nhãn hiệu giấy in màu xanh khác nhưng chúng đều có màu xanh đậm và giá đắt hơn - “Yes, but they're all a darker blue. They also cost more.” thì Jana Bhat đã trả lời quên nó đi - “OK, forget it.” Có thể suy ra rằng dù tiệm khác có màu xanh nhưng lại không phải tông xanh mà Jana muốn.\n→ Phương án (A) là phù hợp nhất.\nLoại các phương án sai:\n- (C), (D) đều chứa thông tin không thể suy ra hợp lý từ nội dung đoạn tin nhắn.\n- (B) là đáp án bẫy, loại giấy ở các nhãn hiệu in khác với màu đậm hơn mới có giá đắt, và đoạn tin nhắn cũng không đề cập tới giá cả của loại giấy mà Mr. Liu tìm kiếm."
+  },
+  {
+   "id": "est-2024-test-2-154",
+   "part": 7,
+   "audio": null,
+   "image": null,
+   "imageWidth": null,
+   "groupSize": 2,
+   "prompt": "At 9:49 A.M., what does Ms. Bhat most likely mean when she writes, \"OK, forget it\"?",
+   "options": {
+    "A": "She wants to check her budget.",
+    "B": "She thinks Mr. Liu should not purchase paper at Biz Plus.",
+    "C": "She believes Mr. Liu should not place an order this week.",
+    "D": "She plans to cancel her order."
+   },
+   "showText": true,
+   "answer": "B",
+   "passage": [
+    {
+     "label": "Text-message chain",
+     "text": "Michael Liu (9:43 A.M.)\nHi, Jana. I'm at Biz Plus. The paper you need is out of stock until next week. Will another color work?\n\nJana Bhat (9:45 A.M.)\nWhat are the options?\n\nMichael Liu (9:46 A.M.)\nThey have yellow, green, and pink in the brand that you prefer.\n\nJana Bhat (9:47 A.M.)\nI really need blue. Are there other brands of blue printer paper?\n\nMichael Liu (9:48 A.M.)\nYes, but they're all a darker blue. They also cost more.\n\nJana Bhat (9:49 A.M.)\nOK, forget it. I'll place an order online."
+    }
+   ],
+   "reasoning": "Dạng câu hỏi: Câu hỏi suy luận\nCách diễn đạt tương đương: reduced-price meals (bữa ăn giảm giá) ≈ a reduced price of $30 (giá sau khi giảm còn $30)\nCách định vị vùng thông tin chứa đáp án:\n- Từ khóa: 9:49 A.M, Ms. Bhat, most likely, mean, \"OK, forget it\"\n- Jana Bhat nhắn \"OK, quên đi\" sau khi biết được rằng các lựa chọn ở Biz Plus (tạm hết màu xanh) và ở các nguồn khác không chính xác với mong muốn của mình (do sai tông màu và/hoặc do giá cao hơn). Điều này ngụ ý rằng cô không còn quan tâm đến việc mua giấy từ Biz Plus (và các nguồn khác) qua Mr. Liu, mà thay vào đó sẽ đặt hàng trực tuyến.\n→ Phương án (B) là phù hợp nhất.\nLoại các phương án sai:\n- (A), (C) và (D) đều không phù hợp."
+  }
+ ]
+}

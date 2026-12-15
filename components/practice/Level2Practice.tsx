@@ -451,6 +451,9 @@ export function Level2Practice({ lessonId, audioUrl, sentences, startTime: sessi
         transcriptFull={transcriptFull}
         vocabItems={keyVocab}
         onRetry={() => window.location.reload()}
+        mistakesBySentence={Object.fromEntries(
+          sentencesWithBlanks.map((s) => [s.id, s.blanks.filter((b) => !!blankStates[b.id]?.firstWrong || blankStates[b.id]?.status !== "correct").length])
+        )}
         shadow={{
           lessonId,
           partNumber,

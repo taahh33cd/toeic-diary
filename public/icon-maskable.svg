@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Full bleed background for maskable icon safe zone -->
-  <rect width="512" height="512" fill="#c4622d"/>
-  <text x="256" y="300" font-family="Georgia, serif" font-size="200" font-weight="700"
-        fill="#fff8f0" text-anchor="middle" dominant-baseline="middle">H²</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#2C1E0F"/>
+  <rect x="8" y="13" width="40" height="46" rx="5" fill="#FFFDF6" transform="translate(112.64 112.64) scale(4.48)"/>
+  <path d="M13 13H19V59H13A5 5 0 0 1 8 54V18A5 5 0 0 1 13 13Z" fill="#C4622D" transform="translate(112.64 112.64) scale(4.48)"/>
+  <rect x="8" y="13" width="40" height="46" rx="5" fill="none" stroke="#FFFDF6" stroke-width="3" transform="translate(112.64 112.64) scale(4.48)"/>
+  <path d="M25 50L31 43L36 46L54 13" stroke="#C4622D" stroke-width="4.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(112.64 112.64) scale(4.48)"/>
+  <path d="M46.6 16.6L54 13L54.8 21.2" stroke="#C4622D" stroke-width="4.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(112.64 112.64) scale(4.48)"/>
 </svg>

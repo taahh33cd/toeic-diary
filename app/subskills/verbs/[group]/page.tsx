@@ -149,7 +149,7 @@ export default async function VerbGroupPage({ params }: Props) {
             style={{
               display: "grid",
               gridTemplateColumns: "1.1fr 1.1fr 1.1fr 1.4fr",
-              gap: "0.5rem",
+              gap: "0.2rem 0.5rem",
               padding: "0.5rem 0.9rem",
               fontSize: FS.sm,
               borderTop: i === 0 ? "none" : "1px solid var(--border)",
@@ -159,14 +159,14 @@ export default async function VerbGroupPage({ params }: Props) {
             <span style={{ fontWeight: 700, color: "var(--accent-primary)" }}>{v.v1}</span>
             <span style={{ color: "var(--text-primary)" }}>{v.v2}</span>
             <span style={{ color: "var(--text-primary)" }}>{v.v3}</span>
-            <span style={{ color: "var(--text-muted)", fontSize: FS.xs }}>
-              {v.vi}
-              {v.note && (
-                <span style={{ display: "block", fontSize: FS.xs, fontStyle: "italic", marginTop: 2, color: "#b45309" }}>
-                  ⚠ {v.note}
-                </span>
-              )}
-            </span>
+            <span style={{ color: "var(--text-muted)", fontSize: FS.xs }}>{v.vi}</span>
+            {/* Ghi chú chạy hết bề ngang hàng: để trong cột Nghĩa thì trên điện
+                thoại bị ép ~80px, mỗi dòng một hai chữ. */}
+            {v.note && (
+              <span style={{ gridColumn: "1 / -1", fontSize: FS.xs, fontStyle: "italic", color: "#b45309" }}>
+                ⚠ {v.note}
+              </span>
+            )}
           </div>
         ))}
       </div>

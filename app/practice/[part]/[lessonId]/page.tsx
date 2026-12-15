@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PracticeClient } from "@/components/practice/PracticeClient";
+import { joinLabel } from "@/lib/vocab/save-source";
 import type { VocabItem } from "@/components/practice/TranscriptVocabModal";
 import { ensureMinBlanks } from "@/lib/generateBlanks";
 import { isUsageExempt } from "@/lib/access";
@@ -154,6 +155,7 @@ export default async function PartLessonPage({
           progressByLevel={progressByLevel}
           nextLessonUrl={nextLessonUrl}
           initialLevel={Number(levelParam) || 1}
+          vocabLabel={joinLabel("Dictation", lesson.part.testSet.name, `Part ${lesson.part.partNumber}`, lesson.title)}
           keyVocab={Array.isArray(lesson.keyVocabulary) ? (lesson.keyVocabulary as unknown as VocabItem[]) : null}
         />
       </main>

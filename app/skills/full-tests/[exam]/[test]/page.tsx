@@ -43,9 +43,5 @@ export default async function FullTestPage({ params }: Props) {
   const data = await loadTest(entry.slug);
   if (!data) notFound();
 
-  // Sổ từ vựng ghi theo studentCode trên Firebase, nên chỉ HV nội bộ mới lưu được.
-  const canSaveVocab = Boolean(profile?.studentCode)
-    || profile?.role === "teacher" || profile?.role === "admin";
-
-  return <FullTestRunner test={data} examSlug={exam} canSaveVocab={canSaveVocab} />;
+  return <FullTestRunner test={data} examSlug={exam} />;
 }

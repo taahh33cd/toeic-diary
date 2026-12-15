@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo, BrandMark } from "./BrandLogo";
 
 interface BrandProps {
   /** Size variant */
@@ -12,14 +13,15 @@ interface BrandProps {
 }
 
 const sizes = {
-  sm: { text: "text-base", sup: "text-[10px]", gap: "gap-1.5", icon: "w-6 h-6 text-xs" },
-  md: { text: "text-xl",   sup: "text-xs",     gap: "gap-2",   icon: "w-8 h-8 text-sm" },
-  lg: { text: "text-2xl",  sup: "text-sm",     gap: "gap-2.5", icon: "w-10 h-10 text-base" },
+  sm: { text: "text-base", gap: "gap-1.5", mark: 24, logo: 28 },
+  md: { text: "text-xl",   gap: "gap-2",   mark: 32, logo: 36 },
+  lg: { text: "text-2xl",  gap: "gap-2.5", mark: 40, logo: 44 },
 };
 
 /**
- * Brand logo — "Anh Hiếu²"
- * Uses warm beige / terracotta palette that works on all 3 themes.
+ * Logo TOEIC Diary. Không có `label`: logo ngang V2. Có `label` (vd "Lan's TOEIC
+ * Diary"): biểu tượng cuốn sổ kèm chữ. Viền sổ theo --text-primary nên hợp cả
+ * nền sáng lẫn tối.
  */
 export function Brand({ size = "md", href = "/", className = "", label }: BrandProps) {
   const s = sizes[size];
@@ -28,42 +30,16 @@ export function Brand({ size = "md", href = "/", className = "", label }: BrandP
     <Link
       href={href}
       className={`inline-flex items-center ${s.gap} no-underline group ${className}`}
-      aria-label={label ?? "mytoeicdiary — Anh Hiếu²"}
+      style={{ color: "var(--text-primary, #2C1E0F)" }}
+      aria-label={label ?? "TOEIC Diary"}
     >
-      {/* Icon badge */}
-      <span
-        className={`${s.icon} flex items-center justify-center rounded-lg font-bold shrink-0`}
-        style={{
-          background: "linear-gradient(135deg, #C4622D 0%, #E8885C 100%)",
-          color: "#FBF7F2",
-          boxShadow: "0 2px 8px rgba(196,98,45,0.35)",
-        }}
-        aria-hidden="true"
-      >
-        H²
-      </span>
-
-      {/* Word mark */}
       {label ? (
-        <span
-          className={`${s.text} font-bold leading-none tracking-tight`}
-          style={{ color: "var(--text-primary, #2C1E0F)" }}
-        >
-          {label}
-        </span>
+        <>
+          <BrandMark size={s.mark} outline="currentColor" />
+          <span className={`${s.text} font-bold leading-none tracking-tight`}>{label}</span>
+        </>
       ) : (
-        <span
-          className={`${s.text} font-bold leading-none tracking-tight`}
-          style={{ color: "var(--text-primary, #2C1E0F)" }}
-        >
-          Anh Hiếu
-          <sup
-            className={`${s.sup} font-bold ml-0.5 align-super`}
-            style={{ color: "#C4622D" }}
-          >
-            ²
-          </sup>
-        </span>
+        <BrandLogo height={s.logo} outline="currentColor" />
       )}
     </Link>
   );

@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { LEGAL_PATHS, SITE_URL } from "@/lib/legal/info";
 
 const PROTECTED_PREFIXES = ["/test", "/vocabulary", "/progress"];
 
@@ -13,15 +14,37 @@ function roleHome(role?: string) {
 }
 
 const STUDENT_URL =
-  process.env.NEXT_PUBLIC_STUDENT_URL ?? 'https://toeic-dictation-diary.vercel.app'
+  process.env.NEXT_PUBLIC_STUDENT_URL ?? 'https://toeicdiary.com'
 
 // Web admin (/hq) chạy chung bản deploy với web giáo viên. Nếu gắn thêm một tên
 // miền riêng cho nó (vd toeic-hq.vercel.app) thì trên tên miền đó "/" dẫn vào
 // /hq; /admin vẫn mở để admin sang web giáo viên.
 const HQ_HOST = process.env.HQ_HOST ?? 'toeic-hq.vercel.app'
 
+// Tên miền cũ của web học viên. Chuyển hẳn (301) sang tên miền chính để Google
+// không thấy 2 bản trùng nội dung. /api/* không qua proxy (xem matcher) nên
+// webhook payOS và OAuth callback trên tên miền cũ vẫn chạy như trước.
+const LEGACY_HOST = 'toeic-dictation-diary.vercel.app'
+
+// Web admin (SITE_MODE=admin, admin.toeicdiary.com, tên miền HQ) không được lên Google.
+function isAdminSite(request: NextRequest) {
+  const host = request.headers.get('host') ?? ''
+  return process.env.SITE_MODE === 'admin' || host.startsWith('admin.') || host === HQ_HOST
+}
+
 export async function proxy(request: NextRequest) {
+  const res = await handle(request)
+  if (isAdminSite(request)) res.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  return res
+}
+
+async function handle(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  if (request.headers.get('host') === LEGACY_HOST) {
+    const url = new URL(pathname + request.nextUrl.search, SITE_URL)
+    if (url.hostname !== LEGACY_HOST) return NextResponse.redirect(url, 301)
+  }
 
   // ── Domain separation ─────────────────────────────────────────────────────────
   if (process.env.SITE_MODE === 'admin') {
@@ -51,6 +74,10 @@ export async function proxy(request: NextRequest) {
   // Mọi nhánh bên dưới đều không đụng tới /home, nên gọi getUser() ở đây chỉ tổ
   // tốn một lượt hỏi Supabase Auth cho mỗi lượt khách lạ và mỗi lượt bot crawl.
   if (pathname === "/home") return NextResponse.next({ request });
+
+  // 4 trang chính sách: công khai như /home (Google OAuth, payOS, bot quảng cáo
+  // phải đọc được khi chưa đăng nhập), và cũng không cần biết là ai.
+  if (LEGAL_PATHS.includes(pathname)) return NextResponse.next({ request });
 
   let supabaseResponse = NextResponse.next({ request });
 
@@ -100,8 +127,14 @@ export async function proxy(request: NextRequest) {
   }
 
   // ── Root "/" ─────────────────────────────────────────────────────────────────
+  // Khách (và Googlebot) thấy trang giới thiệu ngay tại "/" — không redirect, để
+  // "/" là trang chủ chính thức (canonical của /home cũng trỏ về "/").
   if (pathname === "/") {
-    if (!user) return redirectTo("/home");
+    if (!user) {
+      const res = NextResponse.rewrite(new URL("/home", request.url));
+      supabaseResponse.cookies.getAll().forEach((c) => res.cookies.set(c));
+      return res;
+    }
     return goHome(role);
   }
 

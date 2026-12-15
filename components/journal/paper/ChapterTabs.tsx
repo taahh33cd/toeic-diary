@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { LanguageToggle } from "@/components/journal/LanguageToggle";
 import { useLocale } from "@/hooks/useLocale";
 import { useNavBadges } from "@/hooks/firebase/useNavBadges";
-import { CHAPTERS, activeChapter, pageMatches, vocabPageBadge, type Chapter } from "@/lib/journal/chapters";
+import { activeChapter, chaptersFor, pageMatches, vocabPageBadge, type Chapter, type ChapterSet } from "@/lib/journal/chapters";
 
 /** Badge số của một trang (null = không có). */
 function pageBadge(
@@ -102,14 +102,15 @@ function useSubStrip(activeHref: string | undefined) {
   return { stripRef, conBenPhai };
 }
 
-export function ChapterTabs({ studentCode }: { studentCode?: string | null }) {
+export function ChapterTabs({ studentCode, set = "enrolled" }: { studentCode?: string | null; set?: ChapterSet }) {
+  const CHAPTERS = chaptersFor(set);
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
   const { locale } = useLocale();
   const badges = useNavBadges(studentCode);
 
-  const current: Chapter | null = activeChapter(pathname);
+  const current: Chapter | null = activeChapter(pathname, CHAPTERS);
   const label = (vi: string, en: string) => (locale === "en" ? en : vi);
 
   /** Badge của chương = tổng badge các trang trong chương. */

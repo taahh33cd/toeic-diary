@@ -1,0 +1,134 @@
+/**
+ * scripts/brand/check-brand.ts — chốt chặn cho bộ logo TOEIC Diary.
+ *
+ *   npx tsx scripts/brand/check-brand.ts
+ *
+ * Thoát mã 1 nếu: file logo thiếu hoặc còn <text> (chữ phải là path, để không
+ * phụ thuộc font máy người xem).
+ * Spec: docs/superpowers/specs/2026-12-15-logo-toeic-diary-design.md
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = join(__dirname, "..", "..");
+const errors: string[] = [];
+const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
+
+const SVGS = [
+  "public/brand/toeic-diary-mark.svg",
+  "public/brand/toeic-diary-logo.svg",
+  "public/brand/toeic-diary-badge.svg",
+  "public/icon.svg",
+  "public/icon-maskable.svg",
+  "public/brand/toeic-diary-favicon.svg", // biểu tượng to hơn trong ô, cho 16–48px
+];
+
+function checkSvgs() {
+  for (const p of SVGS) {
+    if (!existsSync(join(ROOT, p))) { errors.push(`${p}: thiếu file`); continue; }
+    const s = read(p);
+    if (!/viewBox="/.test(s)) errors.push(`${p}: không có viewBox`);
+    if (/<text/i.test(s)) errors.push(`${p}: còn <text> — chữ phải là path`);
+    if (!s.includes("#C4622D")) errors.push(`${p}: thiếu màu cam đất #C4622D`);
+  }
+  const mask = existsSync(join(ROOT, "public/icon-maskable.svg")) ? read("public/icon-maskable.svg") : "";
+  if (mask && !/<rect(?![^>]*\brx=)[^>]*width="512"[^>]*height="512"/.test(mask))
+    errors.push("public/icon-maskable.svg: nền phải phủ kín 512×512, không bo góc");
+  const art = "lib/brand/logo-art.ts";
+  if (!existsSync(join(ROOT, art))) errors.push(`${art}: thiếu file`);
+  else for (const name of ["B1", "B1_SMALL", "V2", "V3"])
+    if (!new RegExp(`export const ${name}: LogoArt`).test(read(art))) errors.push(`${art}: thiếu export ${name}`);
+}
+
+// [đường dẫn, rộng, cao] — PNG sinh bởi scripts/brand/rasterize.mjs
+const PNGS: [string, number, number][] = [
+  ["public/icon-192.png", 192, 192],
+  ["public/icon-512.png", 512, 512],
+  ["public/icon-maskable-512.png", 512, 512],
+  ["public/apple-icon.png", 180, 180],
+  ["public/brand/toeic-diary-mark.png", 1024, 1024],
+  ["public/brand/toeic-diary-logo.png", 1200, 446],
+  ["public/brand/toeic-diary-badge.png", 1024, 1024],
+];
+
+function pngSize(buf: Buffer): [number, number] | null {
+  if (buf.length < 24 || buf.toString("ascii", 1, 4) !== "PNG") return null;
+  return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+}
+
+function checkRasters() {
+  for (const [p, w, h] of PNGS) {
+    if (!existsSync(join(ROOT, p))) { errors.push(`${p}: thiếu file`); continue; }
+    const size = pngSize(readFileSync(join(ROOT, p)));
+    if (!size) errors.push(`${p}: không phải PNG`);
+    else if (size[0] !== w || size[1] !== h) errors.push(`${p}: ${size.join("×")}, cần ${w}×${h}`);
+  }
+  const ico = "app/favicon.ico";
+  const buf = readFileSync(join(ROOT, ico));
+  const n = buf.readUInt16LE(4);
+  const dims = Array.from({ length: n }, (_, i) => buf[6 + i * 16] || 256).sort((a, b) => a - b);
+  if (buf.readUInt16LE(2) !== 1 || dims.join(",") !== "16,32,48") errors.push(`${ico}: cần 3 cỡ 16/32/48, đang có ${dims.join("/")}`);
+  // Mỗi mục phải là PNG đúng cỡ (favicon cũ là BMP "H²")
+  for (let i = 0; i < n; i++) {
+    const off = buf.readUInt32LE(6 + i * 16 + 12);
+    const size = pngSize(buf.subarray(off));
+    if (!size || size[0] !== (buf[6 + i * 16] || 256)) errors.push(`${ico}: mục ${i} không phải PNG đúng cỡ`);
+  }
+}
+
+const OLD_BRAND = /H²|Anh Hiếu/;
+
+function checkCopy() {
+  const brand = read("components/shared/Brand.tsx");
+  if (OLD_BRAND.test(brand)) errors.push("components/shared/Brand.tsx: còn H² / Anh Hiếu");
+  if (!/import \{[^}]*BrandMark[^}]*\} from "\.\/BrandLogo"/.test(brand)) errors.push("components/shared/Brand.tsx: chưa dùng BrandMark");
+  if (!/import \{[^}]*BrandLogo[^}]*\} from "@\/components\/shared\/BrandLogo"/.test(read("components/home/LandingHeader.tsx")))
+    errors.push("components/home/LandingHeader.tsx: chưa dùng BrandLogo");
+
+  // Những chỗ học viên / giáo viên nhìn thấy tên thương hiệu
+  for (const p of [
+    "app/layout.tsx",
+    "app/(student)/journal/layout.tsx",
+    "app/roadmap/layout.tsx",
+    "app/(teacher)/admin/layout.tsx",
+    "app/auth/onboarding-incomplete/page.tsx",
+    "app/offline/page.tsx",
+    "components/shared/InstallBanner.tsx",
+    "components/admin/Sidebar.tsx",
+    "components/admin/HwExportModal.tsx",
+    "public/sw.js", // trang /offline đã cache + tiêu đề push mặc định
+  ]) if (OLD_BRAND.test(read(p))) errors.push(`${p}: còn H² / Anh Hiếu`);
+
+  const manifest = JSON.parse(read("public/manifest.json"));
+  if (manifest.name !== "TOEIC Diary" || manifest.short_name !== "TOEIC Diary") errors.push("public/manifest.json: name/short_name phải là TOEIC Diary");
+  if (!manifest.icons?.some((i: { src: string; purpose?: string }) => i.src === "/icon-maskable-512.png" && i.purpose === "maskable"))
+    errors.push("public/manifest.json: thiếu icon maskable /icon-maskable-512.png");
+  if (!/apple:\s*"\/apple-icon\.png"/.test(read("app/layout.tsx"))) errors.push("app/layout.tsx: icons.apple phải là /apple-icon.png (iOS không đọc SVG)");
+  // Đổi nội dung trang /offline thì phải đổi version cache, nếu không máy đã cài giữ bản cũ
+  if (/mytoeicdiary-shell-v6\b/.test(read("public/sw.js"))) errors.push("public/sw.js: cache shell vẫn v6, máy đã cài sẽ giữ trang offline cũ");
+  // Trang /offline có nền tối ở dark mode: viền sổ phải theo màu chữ, không cố định espresso
+  if (!/<BrandMark[^>]*outline="currentColor"/.test(read("app/offline/page.tsx"))) errors.push("app/offline/page.tsx: BrandMark cần outline=\"currentColor\" (mất viền ở dark mode)");
+  // Script tạo PNG phải nói rõ khi thiếu Playwright, không chết với lỗi require khó hiểu
+  if (!/npx playwright install chromium/.test(read("scripts/brand/rasterize.mjs"))) errors.push("scripts/brand/rasterize.mjs: thiếu hướng dẫn cài Playwright khi không tìm thấy");
+  // Header các khu luyện tập (Dictation/Practice/Test/Skills/Lộ trình, Grammar, Reading, Subskills)
+  for (const p of ["components/layout/Header.tsx", "components/grammar/GrammarShell.tsx", "components/reading/ReadingBannerAndNav.tsx", "components/subskills/SubskillsHeader.tsx"])
+    if (!/<BrandMark size=\{\d+\} outline="#FFFDF6"/.test(read(p))) errors.push(`${p}: header chưa có BrandMark (viền kem trên nền đậm)`);
+  // Ảnh chia sẻ (next/og)
+  for (const p of ["app/home/opengraph-image.tsx", "components/journal/self/RecapImage.tsx"]) {
+    const src = read(p);
+    if (OLD_BRAND.test(src)) errors.push(`${p}: còn ô H²`);
+    if (!src.includes("<BrandMark")) errors.push(`${p}: chưa dùng BrandMark`);
+  }
+  // Avatar giáo viên, không phải logo — giữ nguyên (spec)
+  if (!read("components/admin/AdminTopBar.tsx").includes("H²")) errors.push("components/admin/AdminTopBar.tsx: avatar H² phải giữ nguyên");
+}
+
+checkSvgs();
+checkRasters();
+checkCopy();
+
+if (errors.length) {
+  console.error(`✗ ${errors.length} lỗi:\n` + errors.map((e) => "  - " + e).join("\n"));
+  process.exit(1);
+}
+console.log("✓ check-brand: OK");

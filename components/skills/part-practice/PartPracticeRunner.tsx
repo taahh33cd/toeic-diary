@@ -34,7 +34,7 @@ function toAnswerMap(raw: Record<string, string> | Record<number, string>): Reco
  * và lượt làm ghi vào bảng riêng part_practice_attempts.
  */
 export function PartPracticeRunner({
-  test, skill, part, backHref, canSaveVocab = false,
+  test, skill, part, backHref, canSaveVocab = true,
 }: {
   test: FullTest;
   skill: string;

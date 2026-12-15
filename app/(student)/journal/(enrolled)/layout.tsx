@@ -3,8 +3,8 @@ import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 
 /**
- * Các trang nhật ký cần mã học viên (bài tập, lịch học, điểm…). Sổ từ vựng nằm
- * ngoài nhóm này để HV Khoá 0 chưa có mã vẫn dùng được.
+ * Các trang nhật ký chỉ dành cho học viên có mã (lịch học, đặt lịch, học phí,
+ * BTVN). Tài khoản tự học không có các trang này → về trang Hôm nay của họ.
  */
 export default async function EnrolledLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
@@ -13,6 +13,6 @@ export default async function EnrolledLayout({ children }: { children: React.Rea
     where: { id: user.id },
     select: { studentCode: true },
   });
-  if (!profile?.studentCode) redirect("/auth/onboarding-incomplete");
+  if (!profile?.studentCode) redirect("/journal");
   return children;
 }

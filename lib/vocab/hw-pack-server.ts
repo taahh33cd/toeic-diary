@@ -110,7 +110,12 @@ export async function tickPack(code: string, p: FoundPack): Promise<void> {
  * Xong Luyện nhớ → bộ vào sổ từ vựng của học viên (bản sao riêng, như "Thêm
  * vào sổ"). Bộ của chính mình hoặc đã thêm rồi thì thôi.
  */
-export async function addToNotebook(userId: string, deckId: string): Promise<void> {
+export async function addToNotebook(
+  userId: string,
+  deckId: string,
+  /** Nhãn nguồn "BTVN · <tên bài> · hạn dd/mm" để sổ hiện "Gặp trong" và lọc theo nguồn */
+  nguon?: { label: string; url: string },
+): Promise<void> {
   const goc = await prisma.vocabDeck.findUnique({
     where: { id: deckId },
     select: {
@@ -142,7 +147,15 @@ export async function addToNotebook(userId: string, deckId: string): Promise<voi
       part: goc.part ?? undefined,
       clonedFrom: goc.id,
       cardCount: goc.cards.length,
-      cards: { create: goc.cards.map((c, i) => ({ id: makeId("vc"), ...c, order: i })) },
+      cards: {
+        create: goc.cards.map((c, i) => ({
+          id: makeId("vc"),
+          ...c,
+          order: i,
+          sourceLabel: nguon?.label ?? null,
+          sourceUrl: nguon?.url ?? null,
+        })),
+      },
     },
   });
 }

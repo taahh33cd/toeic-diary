@@ -382,7 +382,7 @@ function ExternalRows({
         for (const it of (hw[key] as HwItem[] | undefined) ?? []) {
           const link = it?.link?.trim();
           if (!link || !/^https?:\/\//i.test(link) || it.catalogId || it.deckId) continue;
-          if (/toeic-dictation-diary\.vercel\.app/i.test(link)) continue;
+          if (/^https?:\/\/(toeic-dictation-diary\.vercel\.app|(www\.)?toeicdiary\.com)(\/|$)/i.test(link)) continue;
           const cur = byLink.get(link);
           if (!cur) byLink.set(link, { text: it.text, date: hw.date, count: 1, section: key });
           else {

@@ -5,6 +5,16 @@ import { useRouter } from "next/navigation";
 import { getStaticExercises, RichExplanation } from "./exercises";
 import { PostReadingModal } from "./PostReadingModal";
 import { PreReadingVocabQuiz } from "./PreReadingVocabQuiz";
+import {
+  InBookBadge,
+  ReviewNowBar,
+  SaveAllButton,
+  SaveWordButton,
+  SuggestBadge,
+  VocabSaveProvider,
+} from "@/components/vocab/save/VocabSave";
+import { joinLabel } from "@/lib/vocab/save-source";
+import type { SaveItemInput } from "@/lib/vocab/save-client";
 
 type Question = {
   id: string;
@@ -23,15 +33,41 @@ type Passage = {
   questions: Question[];
 };
 
-export function PracticeClient({
+const TYPE_LABEL: Record<string, string> = { single: "Đoạn đơn", double: "Đoạn đôi", triple: "Đoạn ba" };
+
+/** Tên bài đọc: chữ in đậm đầu tiên, không có thì dòng đầu — để nhãn nguồn dễ nhận ra. */
+function passageTitle(texts: string[]): string {
+  const html = texts[0] ?? "";
+  const bold = html.match(/<b>(.*?)<\/b>/i)?.[1];
+  const raw = (bold ?? html.split(/<br\s*\/?>/i)[0] ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
+  const t = raw.replace(/\s+/g, " ").trim();
+  return t.length > 48 ? `${t.slice(0, 46).trim()}…` : t;
+}
+
+type Props = { passage: Passage; nextHref: string | null; backHref: string };
+
+export function PracticeClient(props: Props) {
+  const { passage } = props;
+  const title = passageTitle(passage.texts);
+  const label = joinLabel(
+    "Reading",
+    TYPE_LABEL[passage.type] ?? null,
+    `Bài ${passage.orderIndex}`,
+    title ? `“${title}”` : null,
+  );
+  return (
+    <VocabSaveProvider source="reading" label={label}>
+      <PracticeClientInner {...props} vocabLabel={label} />
+    </VocabSaveProvider>
+  );
+}
+
+function PracticeClientInner({
   passage,
   nextHref,
   backHref,
-}: {
-  passage: Passage;
-  nextHref: string | null;
-  backHref: string;
-}) {
+  vocabLabel,
+}: Props & { vocabLabel: string }) {
   const router = useRouter();
   const [answers, setAnswers]             = useState<Record<number, string>>({});
   const [submitted, setSubmitted]         = useState(false);
@@ -46,6 +82,26 @@ export function PracticeClient({
   const [timerMode, setTimerMode]               = useState<TimerMode>("up");
   const [paused, setPaused]                     = useState(false);
   const [elapsed, setElapsed]                   = useState(0); // giây
+  // Điện thoại dọc: bài đọc và câu hỏi là hai tab (CSS chỉ áp khi dọc ≤768px;
+  // màn ngang/desktop vẫn chia đôi như màn thi). Nhớ vị trí cuộn từng tab.
+  const [mobileTab, setMobileTab]               = useState<"passage" | "questions">("passage");
+  const passagePaneRef = useRef<HTMLDivElement>(null);
+  const questionsPaneRef = useRef<HTMLDivElement>(null);
+  const paneScroll = useRef({ passage: 0, questions: 0 });
+  const switchTab = useCallback((tab: "passage" | "questions", then?: () => void) => {
+    setMobileTab((cur) => {
+      if (cur !== tab) {
+        const from = cur === "passage" ? passagePaneRef.current : questionsPaneRef.current;
+        if (from) paneScroll.current[cur] = from.scrollTop;
+      }
+      return tab;
+    });
+    requestAnimationFrame(() => {
+      const to = tab === "passage" ? passagePaneRef.current : questionsPaneRef.current;
+      if (to && !then) to.scrollTop = paneScroll.current[tab];
+      then?.();
+    });
+  }, []);
   const elapsedMsRef = useRef(0); // ms đã tích luỹ trước đoạn đang chạy
 
   const total = passage.questions.length;
@@ -73,6 +129,35 @@ export function PracticeClient({
       return [];
     });
   }, [passage.questions]);
+
+  // Từ vựng của TỪNG câu (theo đúng thứ tự câu) — để lưu vào sổ ghi rõ "Câu N"
+  const vocabByQ = useMemo<SaveItemInput[][]>(() => {
+    return passage.questions.map((q, qi) => {
+      try {
+        const p = JSON.parse(q.explanation);
+        if (!p || typeof p !== "object" || !Array.isArray(p.tu_vung)) return [];
+        return (p.tu_vung as { tu?: string; nghia?: string }[])
+          .filter((v) => v?.tu && v.tu.trim())
+          .map((v) => ({
+            word: v.tu!.trim(),
+            vi: v.nghia?.trim() || undefined,
+            context: typeof p.dan_chung === "string" ? p.dan_chung : undefined,
+            label: joinLabel(vocabLabel, `Câu ${qi + 1}`),
+          }));
+      } catch {
+        return [];
+      }
+    });
+  }, [passage.questions, vocabLabel]);
+  const allVocab = useMemo(() => {
+    const seen = new Set<string>();
+    return vocabByQ.flat().filter((v) => {
+      const k = v.word.toLowerCase();
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  }, [vocabByQ]);
 
   // Post-reading exercises: prefer curated static JSON, fallback to auto-generated
   const exercises = useMemo(() => {
@@ -126,6 +211,7 @@ export function PracticeClient({
     if (submitted) return;
     setSubmitted(true);
     setPaused(false);
+    setMobileTab("questions");
 
     const correctCount = passage.questions.filter(
       (q, i) => answers[i] === q.correct
@@ -198,31 +284,17 @@ export function PracticeClient({
         />
       )}
 
-      {/* Mobile portrait hint */}
+      {/* Điện thoại dọc: hai tab thay cho chia đôi (mỗi bên chỉ ~155px) */}
       <style>{`
         @media (max-width: 768px) and (orientation: portrait) {
-          .rotate-hint { display: flex !important; }
+          .rp-tabs { display: flex !important; }
+          .rp-split[data-tab="passage"] .rp-questions { display: none; }
+          .rp-split[data-tab="questions"] .rp-passage { display: none; }
+          .rp-split .rp-passage { border-right: none !important; padding: 16px !important; }
+          .rp-split .rp-questions { padding: 16px !important; }
+          .rp-split .rp-passage table { display: block; max-width: 100%; overflow-x: auto; }
         }
       `}</style>
-      <div
-        className="rotate-hint"
-        style={{
-          display: "none",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 8,
-          background: "#dbeafe",
-          color: "#1e40af",
-          fontSize: "0.78rem",
-          padding: "5px 12px",
-          borderBottom: "1px solid #bfdbfe",
-          flexShrink: 0,
-          letterSpacing: "0.02em",
-        }}
-      >
-        Xoay ngang màn hình để làm bài đọc tốt hơn
-      </div>
-
       {/* Header */}
       <header
         style={{
@@ -339,8 +411,41 @@ export function PracticeClient({
         )}
       </header>
 
+      <div
+        className="rp-tabs"
+        role="tablist"
+        style={{ display: "none", flexShrink: 0, background: "#ffffff", borderBottom: "1px solid #d1d5db" }}
+      >
+        {([
+          ["passage", "📄 Bài đọc"],
+          ["questions", submitted ? "Kết quả & giải thích" : `❓ Câu hỏi · ${Object.keys(answers).length}/${total}`],
+        ] as const).map(([tab, label]) => (
+          <button
+            key={tab}
+            role="tab"
+            aria-selected={mobileTab === tab}
+            onClick={() => switchTab(tab)}
+            style={{
+              flex: 1,
+              padding: "11px 8px",
+              border: "none",
+              borderBottom: `3px solid ${mobileTab === tab ? "#0D3361" : "transparent"}`,
+              background: "none",
+              color: mobileTab === tab ? "#0D3361" : "#6b7280",
+              fontWeight: mobileTab === tab ? 700 : 500,
+              fontSize: "0.9rem",
+              cursor: "pointer",
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {/* Main split pane */}
       <div
+        className="rp-split"
+        data-tab={mobileTab}
         style={{
           display: "flex",
           flex: 1,
@@ -377,6 +482,8 @@ export function PracticeClient({
         )}
         {/* Left: passages */}
         <div
+          ref={passagePaneRef}
+          className="rp-passage"
           style={{
             flex: 1,
             background: "#ffffff",
@@ -428,6 +535,8 @@ export function PracticeClient({
 
         {/* Right: questions */}
         <div
+          ref={questionsPaneRef}
+          className="rp-questions"
           style={{
             flex: 1,
             padding: "20px",
@@ -436,6 +545,29 @@ export function PracticeClient({
             fontSize: fontSize,
           }}
         >
+          {submitted && allVocab.length > 0 && (
+            <div
+              data-vsave-theme="light"
+              style={{
+                background: "#ffffff",
+                border: "1px solid #e5e7eb",
+                borderRadius: 6,
+                padding: "12px 16px",
+                marginBottom: 12,
+                display: "flex",
+                flexDirection: "column",
+                gap: 10,
+                fontSize: "0.875rem",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+                <span style={{ fontWeight: 700, color: "#0D3361" }}>Từ vựng bài đọc · {allVocab.length} từ</span>
+                <SaveAllButton items={allVocab} noun="từ" />
+              </div>
+              <ReviewNowBar deckName="Từ Reading" />
+            </div>
+          )}
+
           {passage.questions.map((q, qi) => (
             <div
               key={q.id}
@@ -560,6 +692,35 @@ export function PracticeClient({
                   dangerouslySetInnerHTML={{ __html: renderExplanation(q.explanation) }}
                 />
               )}
+              {submitted && vocabByQ[qi].length > 0 && (
+                <div
+                  data-vsave-theme="light"
+                  style={{
+                    marginTop: 8,
+                    padding: "8px 12px",
+                    background: "#f8fbff",
+                    border: "1px solid #dbeafe",
+                    borderRadius: 4,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 6,
+                    fontSize: "0.85rem",
+                    color: "#374151",
+                  }}
+                >
+                  {vocabByQ[qi].map((v) => (
+                    <div key={v.word} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                      <span style={{ flex: "1 1 180px", minWidth: 0 }}>
+                        <b style={{ color: "#111827" }}>{v.word}</b>
+                        {v.vi ? `: ${v.vi}` : ""}
+                      </span>
+                      {answers[qi] !== q.correct && <SuggestBadge word={v.word} reason="câu làm sai" />}
+                      <InBookBadge word={v.word} />
+                      <SaveWordButton item={v} size="sm" />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -616,7 +777,9 @@ export function PracticeClient({
                 key={qi}
                 onClick={() => {
                   setActiveQ(qi);
-                  document.getElementById(`q-${qi}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  switchTab("questions", () =>
+                    document.getElementById(`q-${qi}`)?.scrollIntoView({ behavior: "smooth", block: "center" }),
+                  );
                 }}
                 style={{
                   width: 30,
@@ -815,10 +978,6 @@ function renderExplanation(raw: string): string {
     const e = JSON.parse(raw);
     if (!e || typeof e !== "object" || !("dan_chung" in e)) throw new Error();
 
-    const vocabRows = (e.tu_vung as { tu: string; nghia: string }[] ?? [])
-      .map(v => `<span style="display:inline-block;margin-right:14px"><b>${v.tu}</b>: ${v.nghia}</span>`)
-      .join("");
-
     return `
       <div style="font-size:0.85rem;line-height:1.7">
         <div style="margin-bottom:8px">
@@ -830,7 +989,6 @@ function renderExplanation(raw: string): string {
           <span> ${e.ham_y}</span>
         </div>
         ${e.lien_he ? `<div style="margin-bottom:8px"><span style="font-weight:700;color:#1e40af">Liên hệ:</span> ${e.lien_he}</div>` : ""}
-        ${vocabRows ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid #bfdbfe;font-size:0.8rem;color:#374151">${vocabRows}</div>` : ""}
       </div>
     `.trim();
   } catch {

@@ -52,6 +52,17 @@ export async function GET() {
       }),
     ]);
 
+    // Mọi nơi đã gặp từ (một thẻ có nhãn nguồn = một nơi), cũ trước mới sau
+    const noiGap = new Map<string, { label: string | null; url: string | null; context: string | null; date: string }[]>();
+    for (const c of [...cards].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())) {
+      if (!c.sourceLabel && !c.sourceUrl && !c.context) continue;
+      const arr = noiGap.get(c.wordKey) ?? [];
+      if (!arr.some((x) => x.label === c.sourceLabel && x.url === c.sourceUrl)) {
+        arr.push({ label: c.sourceLabel, url: c.sourceUrl, context: c.context, date: c.createdAt.toISOString().slice(0, 10) });
+      }
+      noiGap.set(c.wordKey, arr);
+    }
+
     const noiDung = new Map<string, (typeof cards)[number]>();
     const nguCanh = new Map<string, (typeof cards)[number]>();
     const deckIds = new Map<string, string[]>();
@@ -97,6 +108,7 @@ export async function GET() {
         context: nguCanh.get(wordKey)?.context ?? null,
         sourceUrl: nguCanh.get(wordKey)?.sourceUrl ?? null,
         sourceLabel: nguCanh.get(wordKey)?.sourceLabel ?? null,
+        sources: noiGap.get(wordKey) ?? [],
         part: c?.deck.part ?? null,
         level: capTheoKey.get(wordKey) ?? null,
         addedDate: (c?.createdAt ?? p!.createdAt).toISOString().slice(0, 10),

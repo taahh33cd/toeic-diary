@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
+import { COURSE_LIST, ORGANIZATION, jsonLdHtml } from "@/lib/seo/schema";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
@@ -7,13 +10,25 @@ import { prisma } from "@/lib/db/prisma";
 
 export const dynamic = "force-dynamic";
 
+const TITLE = "Khoá học TOEIC online & học nhóm Hà Nội – TOEIC Diary";
+const DESCRIPTION =
+  "Chọn khoá TOEIC phù hợp: Gói Tự luyện online từ 25k/tháng, học 1-1 với giáo viên, tự luyện có hướng dẫn hoặc học nhóm nhỏ tại Hà Nội.";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "/course" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/course", siteName: "TOEIC Diary", locale: "vi_VN", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: DEFAULT_OG_IMAGES },
+};
+
 const CREAM  = "#FFFDF6";
 const INK    = "#3D2B1F";
 const SEPIA  = "#6B4C2A";
-const TERRA  = "#C4622D";
+// Đậm hơn #C4622D cũ để chữ/nút đạt tương phản WCAG AA (≥4.5) trên nền kem.
+const TERRA  = "#A84E1E";
 const BORDER = "#D9C9B8";
 const SERIF  = "var(--font-display,'Lora',Georgia,serif)";
-const GRAIN_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E")`;
 
 export default async function CoursePage() {
   const user = await getCurrentUser();
@@ -26,6 +41,7 @@ export default async function CoursePage() {
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: CREAM, color: INK }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml([ORGANIZATION, COURSE_LIST])} />
       <LandingHeader isLoggedIn={isLoggedIn} />
 
       <main style={{ flex: 1 }}>
@@ -33,8 +49,9 @@ export default async function CoursePage() {
         {/* Hero */}
         <section
           style={{
-            background: `${GRAIN_BG}, ${CREAM}`,
-            backgroundBlendMode: "multiply",
+            // Không dùng nền nhiễu hạt SVG (feTurbulence) ở đây: khối hero là phần tử
+            // LCP, vẽ filter đó làm LCP chậm ~2.5s trên mobile mà gần như không thấy.
+            background: CREAM,
             borderBottom: `1px solid ${BORDER}`,
             padding: "clamp(2.5rem,6vw,4rem) clamp(1rem,4vw,2rem)",
             textAlign: "center",
@@ -86,7 +103,10 @@ export default async function CoursePage() {
 
       </main>
 
-      <Footer />
+      {/* Màu chữ mờ mặc định của theme quá nhạt trên nền kem (Lighthouse: tương phản 2.6) */}
+      <div style={{ ["--text-muted" as string]: "#6B4C2A", ["--border" as string]: "#D9C9B8" }}>
+        <Footer />
+      </div>
     </div>
   );
 }

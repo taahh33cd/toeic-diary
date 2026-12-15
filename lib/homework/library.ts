@@ -69,7 +69,12 @@ export function sectionForLib(item: Pick<LibItem, "kind" | "skill">): HwCatKey {
 }
 
 /** Tên miền của web, để nhận ra link dán vào là bài nội bộ. */
-const OWN_HOSTS = ["toeic-dictation-diary.vercel.app", "localhost"];
+const OWN_HOSTS = [
+  "toeicdiary.com",
+  "www.toeicdiary.com",
+  "toeic-dictation-diary.vercel.app", // tên miền cũ: link BTVN đã giao trước khi đổi
+  "localhost",
+];
 
 /**
  * Link của web mình thì trả đường dẫn tương đối (`/path?query`, bỏ `#…`);

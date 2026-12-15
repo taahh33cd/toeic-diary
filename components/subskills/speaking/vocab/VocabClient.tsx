@@ -9,6 +9,8 @@ import FlashcardDeck from "./FlashcardDeck";
 import MemoryGame from "./MemoryGame";
 import ScanGame from "./ScanGame";
 import { FS } from "@/lib/ui/scale";
+import { SaveAllButton, VocabSaveProvider } from "@/components/vocab/save/VocabSave";
+import { speakingToSave } from "./save";
 
 type View =
   | { mode: "hub" }
@@ -24,7 +26,15 @@ const POOL_OF: Record<VocabGroupId, ScanPoolId> = {
   "action-object": "action",
 };
 
-export default function VocabClient({ userId }: { userId: string | null }) {
+export default function VocabClient(props: { userId: string | null }) {
+  return (
+    <VocabSaveProvider source="speaking" label="Speaking · Part 2 · Phản xạ từ vựng">
+      <VocabClientInner {...props} />
+    </VocabSaveProvider>
+  );
+}
+
+function VocabClientInner({ userId }: { userId: string | null }) {
   const [view, setView] = useState<View>({ mode: "hub" });
   const hub = () => setView({ mode: "hub" });
 
@@ -67,6 +77,9 @@ export default function VocabClient({ userId }: { userId: string | null }) {
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               <button onClick={() => setView({ mode: "flash", group: g.id })} style={btnPrimarySm}>Học thẻ</button>
               <button onClick={() => setView({ mode: "memory", group: g.id })} style={btnGhostSm}>🃏 Lật thẻ ghi nhớ</button>
+            </div>
+            <div style={{ marginTop: 8 }}>
+              <SaveAllButton items={getVocabGroup(g.id).map(speakingToSave)} />
             </div>
           </div>
         ))}

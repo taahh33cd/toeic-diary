@@ -14,8 +14,9 @@ const CREAM = "#FFFDF6";
 const BEIGE = "#FAE8DB";
 const INK = "#3D2B1F";
 const SEPIA = "#6B4C2A";
-const TERRA = "#C4622D";
-const MUTED = "#9A8672";
+// Đậm hơn #C4622D cũ để chữ/nút đạt tương phản WCAG AA (≥4.5) trên nền kem.
+const TERRA = "#A84E1E";
+const MUTED = "#76604B";
 const BORDER = "#D9C9B8";
 const SERIF = "var(--font-display,'Lora',Georgia,serif)";
 

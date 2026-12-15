@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { X, MessageCircle } from "lucide-react";
 import { TuLuyenPlans, type TuLuyenStatus } from "@/components/course/TuLuyenPlans";
+import { COURSES, type Course } from "@/components/course/courses";
 
 const ZALO_LINK = "https://zalo.me/0789066326";
 const FB_LINK   = "https://www.facebook.com/hieu.hieu.211400/";
@@ -11,8 +12,9 @@ const CREAM  = "#FFFDF6";
 const BEIGE  = "#F5EFE6";
 const INK    = "#3D2B1F";
 const SEPIA  = "#6B4C2A";
-const TERRA  = "#C4622D";
-const MUTED  = "#9A8672";
+// Đậm hơn #C4622D cũ để chữ/nút đạt tương phản WCAG AA (≥4.5) trên nền kem.
+const TERRA  = "#A84E1E";
+const MUTED  = "#76604B";
 const BORDER = "#D9C9B8";
 const SERIF  = "var(--font-display,'Lora',Georgia,serif)";
 const GRAIN_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E")`;
@@ -33,81 +35,6 @@ const ANIM_CSS = `
   to   { opacity: 1; transform: scale(1)    translateY(0);    }
 }
 `;
-
-type Course = {
-  id: number;
-  badge: string;
-  featured?: boolean;
-  title: string;
-  subtitle: string;
-  price: string;
-  priceUnit: string;
-  priceNote: string;
-  duration: string;
-  schedule: string;
-  features: string[];
-  ideal: string;
-  waitNote?: string;
-};
-
-const COURSES: Course[] = [
-  {
-    id: 1,
-    badge: "1-1 · Cá nhân",
-    title: "Khoá 1 — Học 1-1",
-    subtitle: "Theo từng buổi hàng tuần",
-    price: "150.000đ",
-    priceUnit: "/ buổi · 90 phút",
-    priceNote: "≈ 1.2tr / tháng · Đóng theo tháng hoặc tuần",
-    duration: "3 tháng + 1 tháng luyện đề",
-    schedule: "2 buổi / tuần",
-    features: [
-      "Lộ trình cá nhân theo năng lực từng người",
-      "Sát sao 1-1 mỗi buổi học",
-      "Linh hoạt điều chỉnh theo tốc độ tiếp thu",
-      "Online · Lịch thoả thuận linh hoạt",
-    ],
-    ideal: "Bạn muốn được chỉ dẫn trực tiếp 1-1",
-  },
-  {
-    id: 2,
-    badge: "Phổ biến nhất",
-    featured: true,
-    title: "Khoá 2 — Tự luyện có HD",
-    subtitle: "Không lên lớp · Đồng hành đến khi thi",
-    price: "999.000đ",
-    priceUnit: "trọn gói",
-    priceNote: "Đóng 1 lần · Hỗ trợ không giới hạn đến ngày thi",
-    duration: "Đến khi đạt 5 đề ≥ mục tiêu",
-    schedule: "Book tối đa 4 buổi / tuần",
-    features: [
-      "Bài tập soạn riêng theo năng lực mỗi 2 ngày",
-      "Book lịch chữa bài / hỏi lý thuyết không giới hạn",
-      "Đồng hành đến khi luyện đề vượt mục tiêu 80–120đ",
-      "Online · Hoàn toàn linh hoạt về thời gian",
-    ],
-    ideal: "Bạn bận, muốn tự học nhưng cần định hướng rõ",
-  },
-  {
-    id: 3,
-    badge: "Offline · Hà Nội",
-    title: "Khoá 3 — Học nhóm",
-    subtitle: "33 Cầu Đất, Hồng Hà, Hà Nội",
-    price: "120.000đ",
-    priceUnit: "/ buổi",
-    priceNote: "Đóng theo tháng hoặc tuần · Nhóm 2–4 học viên",
-    duration: "3 tháng + 1 tháng luyện đề",
-    schedule: "3 buổi / tuần",
-    features: [
-      "Lớp nhỏ 2–4 học viên, vẫn sát sao",
-      "Học trực tiếp tại cơ sở Hà Nội",
-      "Có sách, tài liệu in đầy đủ",
-      "Học phí thấp hơn khoá 1-1",
-    ],
-    ideal: "Bạn ở Hà Nội, thích học cùng nhóm nhỏ",
-    waitNote: "Cần thêm ít nhất 1 học viên nữa để khai giảng",
-  },
-];
 
 export function CourseCards({ planStatus }: { planStatus?: TuLuyenStatus }) {
   const [modalCourse, setModalCourse]   = useState<Course | null>(null);
@@ -149,7 +76,7 @@ export function CourseCards({ planStatus }: { planStatus?: TuLuyenStatus }) {
       <style dangerouslySetInnerHTML={{ __html: ANIM_CSS }} />
 
       {/* ── Gói Tự luyện (Khoá 0) — subscription ── */}
-      <section style={{ background: BEIGE, padding: "3rem clamp(1rem,4vw,2rem) 0" }}>
+      <section id="khoa-0" style={{ background: BEIGE, padding: "3rem clamp(1rem,4vw,2rem) 0" }}>
         <TuLuyenPlans status={planStatus} />
       </section>
 
@@ -183,6 +110,7 @@ export function CourseCards({ planStatus }: { planStatus?: TuLuyenStatus }) {
             return (
               <div
                 key={course.id}
+                id={`khoa-${course.id}`}
                 ref={(el) => { cardRefs.current[refIndex] = el; }}
                 onMouseEnter={() => setHoveredId(course.id)}
                 onMouseLeave={() => setHoveredId(null)}
@@ -423,7 +351,7 @@ export function CourseCards({ planStatus }: { planStatus?: TuLuyenStatus }) {
               </a>
             </div>
 
-            <div style={{ textAlign: "center", marginTop: "1.25rem", fontSize: "0.6rem", letterSpacing: "0.15em", color: `${TERRA}60`, textTransform: "uppercase" }}>
+            <div style={{ textAlign: "center", marginTop: "1.25rem", fontSize: "0.6rem", letterSpacing: "0.15em", color: MUTED, textTransform: "uppercase" }}>
               ── ✦ TOEIC DICTATION DIARY ✦ ──
             </div>
           </div>

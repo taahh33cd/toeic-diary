@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { Homework } from "@/lib/firebase/types";
+import { BrandMark } from "@/components/shared/BrandLogo";
 
 // Dùng chung cho trang lớp và trang học viên: cùng một BTVN phải ra cùng một
 // ảnh dù giáo viên xuất từ đâu.
@@ -58,23 +59,8 @@ function HwExportCanvas({
     >
       {/* Đầu đề thương hiệu */}
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
-        <span
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: 9,
-            background: "#4441c4",
-            color: "#fff",
-            fontWeight: 800,
-            fontSize: 15,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          H²
-        </span>
-        <span style={{ fontWeight: 800, fontSize: 16, letterSpacing: "-.01em" }}>Anh Hiếu²</span>
+        <BrandMark size={34} />
+        <span style={{ fontWeight: 800, fontSize: 16, letterSpacing: "-.01em" }}>TOEIC Diary</span>
       </div>
 
       {hw.title && (

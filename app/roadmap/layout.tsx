@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: {
     default: "Lộ trình học",
-    template: "%s | Anh Hiếu²",
+    template: "%s | TOEIC Diary",
   },
   description: "Lộ trình TOEIC cá nhân hoá từ kết quả bài test đầu vào",
 };

@@ -4,14 +4,20 @@ import Link from "next/link";
 import { X, Menu, Moon, Sun } from "lucide-react";
 import { useState } from "react";
 import { useUIStore } from "@/stores/uiStore";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
+/**
+ * Menu trang công khai: các mục của trang home (cuộn tới đúng mục) + kiểm tra
+ * nhanh + khoá học. Ở trang khác thì /home#… mở home rồi cuộn tới mục đó.
+ * Các khu luyện tập (Dictation, Grammar…) nằm trong nhật ký sau khi đăng nhập.
+ */
 const NAV = [
-  { label: "Home",       href: "/home",               auth: false },
-  { label: "Dictation",  href: "/dictation",          auth: true  },
-  { label: "Grammar",    href: "/grammar",             auth: true  },
-  { label: "Reading",    href: "/reading-practice",    auth: true  },
-  { label: "Luyện đề",  href: "/skills",              auth: true  },
-  { label: "Khoá học",  href: "/course",              auth: false },
+  { label: "Nhật ký",           href: "/home#nhat-ky",       auth: false },
+  { label: "Kiểm tra trình độ", href: "/kiem-tra-trinh-do",  auth: false },
+  { label: "Part 1–7",          href: "/home#part-1-7",      auth: false },
+  { label: "Bảng giá",          href: "/home#bang-gia",      auth: false },
+  { label: "Hỏi đáp",           href: "/home#faq",           auth: false },
+  { label: "Khoá học",          href: "/course",             auth: false },
 ];
 
 const INK   = "#3D2B1F";
@@ -46,20 +52,13 @@ export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
           }}
         >
           {/* Logo */}
-          <Link href="/home" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", flexShrink: 0 }}>
-            <div>
-              <div style={{ fontFamily: "var(--font-display,'Lora',Georgia,serif)", fontWeight: 700, fontSize: "0.9rem", color: "#FFFDF6", lineHeight: 1.2 }}>
-                TOEIC Diary
-              </div>
-              <div style={{ fontSize: "0.55rem", color: "rgba(255,253,246,0.42)", letterSpacing: "0.13em", textTransform: "uppercase" }}>
-                Dictation · Grammar · Reading
-              </div>
-            </div>
+          <Link href="/home" aria-label="TOEIC Diary — trang chủ" style={{ display: "flex", alignItems: "center", textDecoration: "none", flexShrink: 0 }}>
+            <BrandLogo height={48} outline="#FFFDF6" />
           </Link>
 
           {/* Desktop nav — className controls show/hide, no display in inline style */}
           <nav
-            className="hidden md:flex"
+            className="hidden lg:flex"
             style={{ alignItems: "center", gap: 24, flex: 1, justifyContent: "center" }}
           >
             {NAV.map(({ label, href, auth }) => (
@@ -101,11 +100,11 @@ export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
             {/* Desktop auth — className controls show/hide */}
             {isLoggedIn ? (
               <Link
-                href="/dictation"
+                href="/journal"
                 className="hidden md:inline-flex"
                 style={{ padding: "6px 16px", borderRadius: 8, background: TERRA, color: "#fff", fontSize: "0.82rem", fontWeight: 700, textDecoration: "none" }}
               >
-                Vào học →
+                Vào nhật ký →
               </Link>
             ) : (
               <div className="hidden md:flex" style={{ alignItems: "center", gap: 8 }}>
@@ -116,14 +115,14 @@ export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
                   href="/auth/register"
                   style={{ padding: "6px 14px", borderRadius: 8, background: TERRA, color: "#fff", fontSize: "0.82rem", fontWeight: 700, textDecoration: "none" }}
                 >
-                  Đăng ký miễn phí
+                  Học thử miễn phí
                 </Link>
               </div>
             )}
 
             {/* Mobile hamburger — className controls show/hide */}
             <button
-              className="flex md:hidden"
+              className="flex lg:hidden"
               onClick={() => setMobileOpen((o) => !o)}
               style={{ background: "none", border: "none", cursor: "pointer", color: "#FFFDF6", padding: 4 }}
               aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
@@ -136,7 +135,7 @@ export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
         {/* Mobile dropdown menu */}
         {mobileOpen && (
           <div
-            className="md:hidden"
+            className="lg:hidden"
             style={{
               background: INK,
               borderTop: `1px solid ${TERRA}33`,
@@ -164,10 +163,10 @@ export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
             {/* Mobile auth */}
             {isLoggedIn ? (
               <Link
-                href="/dictation"
+                href="/journal"
                 style={{ display: "block", textAlign: "center", padding: "11px 16px", borderRadius: 8, background: TERRA, color: "#fff", fontWeight: 700, fontSize: "0.88rem", textDecoration: "none" }}
               >
-                Vào học →
+                Vào nhật ký →
               </Link>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -175,7 +174,7 @@ export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
                   href="/auth/register"
                   style={{ display: "block", textAlign: "center", padding: "11px 16px", borderRadius: 8, background: TERRA, color: "#fff", fontWeight: 700, fontSize: "0.88rem", textDecoration: "none" }}
                 >
-                  Đăng ký miễn phí
+                  Học thử miễn phí
                 </Link>
                 <Link
                   href="/auth/login"

@@ -18,6 +18,7 @@ import { prefetchRoadmapToday, useRoadmapTodayVisible } from "@/components/roadm
 import { getGameStats, tagWordLevels, thuTuOn, wordIsDue, type GameStats, type WordRow } from "@/lib/vocab/client";
 import { useVocabSettings } from "@/lib/vocab/useVocabSettings";
 import { sharedJson } from "@/lib/shared-fetch";
+import { MUC_TIEU_ON, START_REVIEW_EVENT } from "@/components/vocab/home/SavedReviewMission";
 
 type Tab = "words" | "decks" | "library";
 
@@ -104,6 +105,18 @@ export default function VocabPage() {
   function startStudy(list: WordRow[], title = "Ôn từ vựng") {
     if (list.length) setStudy({ words: list, title });
   }
+
+  // "Bắt đầu" ở nhiệm vụ "Ôn 10 từ đã lưu hôm nay" (cột Nhiệm vụ) → mở phiên ôn
+  const phienOn = useRef<() => void>(() => undefined);
+  useEffect(() => {
+    phienOn.current = () =>
+      startStudy(thuTu.slice(0, Math.max(MUC_TIEU_ON, soTuPhien)), `Ôn ${MUC_TIEU_ON} từ đã lưu`);
+  });
+  useEffect(() => {
+    const on = () => phienOn.current();
+    window.addEventListener(START_REVIEW_EVENT, on);
+    return () => window.removeEventListener(START_REVIEW_EVENT, on);
+  }, []);
 
   /** Trang có cột Nhiệm vụ: tiêu đề chung + lưới hai cột từ 1024px. */
   function withMissions(note: string, right: ReactNode) {

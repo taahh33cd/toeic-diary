@@ -69,6 +69,9 @@ export const CHAPTERS: Chapter[] = [
       { href: "/journal/scores", pathname: "/journal/scores", labelVi: "Kết quả", labelEn: "Results", Icon: IconScore },
       { href: "/journal/scores?tab=errorlog", pathname: "/journal/scores", tab: "errorlog", labelVi: "Nhật ký lỗi", labelEn: "Error log", Icon: IconErrorLog },
       { href: "/journal/scores?tab=paraphrase", pathname: "/journal/scores", tab: "paraphrase", labelVi: "Paraphrase", labelEn: "Paraphrase", Icon: IconJournal },
+      { href: "/journal/errors", pathname: "/journal/errors", labelVi: "Lỗi tự ghi", labelEn: "Auto error log", Icon: IconErrorLog },
+      { href: "/journal/habits", pathname: "/journal/habits", labelVi: "Thói quen", labelEn: "Habits", Icon: IconProgress },
+      { href: "/journal/recap", pathname: "/journal/recap", labelVi: "Tổng kết", labelEn: "Weekly recap", Icon: IconJournal },
       { href: "/journal/progress", pathname: "/journal/progress", labelVi: "Biểu đồ", labelEn: "Charts", Icon: IconProgress },
       { href: "/journal/achievements", pathname: "/journal/achievements", labelVi: "Thành tựu", labelEn: "Achievements", Icon: IconTrophy },
     ],
@@ -105,6 +108,43 @@ export const CHAPTERS: Chapter[] = [
   },
 ];
 
+/**
+ * Nhật ký tự học — tài khoản chưa có mã học viên (Gói Tự luyện, dùng thử).
+ * Không có phần cần giáo viên: lịch học, đặt lịch, học phí, BTVN.
+ */
+export const SELF_CHAPTERS: Chapter[] = [
+  CHAPTERS[0],
+  {
+    id: "progress",
+    labelVi: "Tiến độ",
+    labelEn: "Progress",
+    Icon: IconScore,
+    pages: [
+      { href: "/journal/scores", pathname: "/journal/scores", labelVi: "Kết quả", labelEn: "Results", Icon: IconScore },
+      { href: "/journal/errors", pathname: "/journal/errors", labelVi: "Nhật ký lỗi", labelEn: "Error log", Icon: IconErrorLog },
+      { href: "/journal/habits", pathname: "/journal/habits", labelVi: "Thói quen", labelEn: "Habits", Icon: IconProgress },
+      { href: "/journal/recap", pathname: "/journal/recap", labelVi: "Tổng kết", labelEn: "Weekly recap", Icon: IconJournal },
+      { href: "/journal/achievements", pathname: "/journal/achievements", labelVi: "Thành tựu", labelEn: "Achievements", Icon: IconTrophy },
+    ],
+  },
+  CHAPTERS[2],
+  {
+    id: "account",
+    labelVi: "Tài khoản",
+    labelEn: "Account",
+    Icon: IconSettings,
+    pages: [
+      { href: "/journal/account", pathname: "/journal/account", labelVi: "Gói & mục tiêu", labelEn: "Plan & goal", Icon: IconFee },
+      { href: "/journal/settings", pathname: "/journal/settings", labelVi: "Cài đặt", labelEn: "Settings", Icon: IconSettings },
+    ],
+  },
+];
+
+export type ChapterSet = "enrolled" | "self";
+export function chaptersFor(set: ChapterSet): Chapter[] {
+  return set === "self" ? SELF_CHAPTERS : CHAPTERS;
+}
+
 /** Route không có mục riêng trên thanh điều hướng → mục mà nó thuộc về. */
 const PATH_ALIASES: Array<[prefix: string, target: string]> = [
   ["/journal/attempts", "/journal/scores"],
@@ -128,10 +168,10 @@ function pageMatches(page: ChapterPage, rawPathname: string, tab?: string | null
 }
 
 /** Chương đang mở theo pathname. Trả null khi ở route journal lạ. */
-export function activeChapter(rawPathname: string): Chapter | null {
+export function activeChapter(rawPathname: string, chapters: Chapter[] = CHAPTERS): Chapter | null {
   const pathname = normalizePath(rawPathname);
   // Chỉ xét pathname: chương không đổi khi học viên nhảy giữa các ?tab=.
-  for (const ch of CHAPTERS) {
+  for (const ch of chapters) {
     if (ch.pages.some((p) => pageMatches(p, pathname, undefined) || p.pathname === pathname)) {
       return ch;
     }

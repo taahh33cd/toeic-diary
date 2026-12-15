@@ -121,6 +121,14 @@ export type ReviewBody =
 
 // ── Kho từ phẳng ────────────────────────────────────────────────────────────
 
+export interface WordSource {
+  label: string | null;
+  url: string | null;
+  context: string | null;
+  /** YYYY-MM-DD */
+  date: string;
+}
+
 /** Một TỪ trong kho: nội dung lấy từ thẻ đầu tiên tìm được, tiến độ chỉ có một. */
 export interface WordRow {
   wordKey: string;
@@ -140,6 +148,8 @@ export interface WordRow {
   /** Đường dẫn nội bộ của bài gặp từ */
   sourceUrl: string | null;
   sourceLabel: string | null;
+  /** Mọi nơi đã gặp từ (mỗi bài đã lưu từ này một mục), cũ trước */
+  sources: WordSource[];
   /** YYYY-MM-DD — ngày thẻ được tạo */
   addedDate: string;
   deckIds: string[];

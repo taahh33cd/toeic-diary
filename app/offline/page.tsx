@@ -1,6 +1,7 @@
 export const metadata = { title: "Offline" };
 
 import { OfflineReloadButton } from "./_reload-button";
+import { BrandMark } from "@/components/shared/BrandLogo";
 
 export default function OfflinePage() {
   return (
@@ -18,8 +19,9 @@ export default function OfflinePage() {
         </p>
       </div>
       <OfflineReloadButton />
-      <p className="text-xs" style={{ color: "var(--text-muted, #a08070)" }}>
-        mytoeicdiary — Anh Hiếu²
+      <p className="text-xs flex items-center gap-2" style={{ color: "var(--text-muted, #a08070)" }}>
+        <BrandMark size={20} outline="currentColor" />
+        TOEIC Diary
       </p>
     </div>
   );

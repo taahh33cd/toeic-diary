@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { listDecks, lookupWord, quickAddWord, type DeckSummary, type LookupResponse } from "@/lib/vocab/client";
 import { playWord } from "@/lib/vocab/audio";
+import { getPageVocabSource } from "@/lib/vocab/save-client";
 import { getWordLookupSuppressed, subscribeWordLookupSuppressed } from "./word-lookup-suppress";
 import { sharedJson } from "@/lib/shared-fetch";
 
@@ -93,6 +94,11 @@ const KHU: [string, string][] = [
  * ("TOEIC Diary"), không phải tên bài.
  */
 function nguon(): { url: string; label: string } {
+  // Trang bài tập tự khai báo nguồn (bài nào, câu nào) — chính xác hơn đoán từ tiêu đề
+  const trang = getPageVocabSource();
+  if (trang && trang.url.split("?")[0] === location.pathname) {
+    return { url: (location.pathname + location.search).slice(0, 300), label: trang.label.slice(0, 120) };
+  }
   const khu = KHU.find(([p]) => location.pathname === p || location.pathname.startsWith(p + "/"))?.[1];
   const tieuDe = [...document.querySelectorAll("main h1, main h2, h1, h2")]
     .find((el) => !el.closest("header, nav, [role='dialog']") && (el.textContent ?? "").trim().length > 2)

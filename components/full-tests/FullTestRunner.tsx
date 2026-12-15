@@ -24,7 +24,7 @@ function toAnswerMap(raw: Record<string, string> | Record<number, string>): Reco
 }
 
 export function FullTestRunner({
-  test, examSlug, canSaveVocab = false,
+  test, examSlug, canSaveVocab = true,
 }: { test: FullTest; examSlug: string; canSaveVocab?: boolean }) {
   const [skin, setSkin] = useState<Skin>("light");
   const [phase, setPhase] = useState<Phase>("setup");

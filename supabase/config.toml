@@ -3,7 +3,7 @@ project_id = "mytoeicdiary"
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
-additional_redirect_urls = ["https://mytoeicdiary.vercel.app"]
+additional_redirect_urls = ["https://toeicdiary.com", "https://admin.toeicdiary.com"]
 jwt_expiry = 3600
 enable_signup = true
 enable_anonymous_sign_ins = false

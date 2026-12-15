@@ -24,7 +24,8 @@ export function useNavBadges(code: string | null | undefined): NavBadges {
   const { submissions } = useSubmissions(code);
   const { dayLinks } = useDayLinks(code);
   const { student } = useStudent(code);
-  const { stats: vocab } = useVocabDue(!!code);
+  // Sổ từ mở cho mọi tài khoản (cả nhật ký tự học) nên luôn hỏi số từ đến hạn.
+  const { stats: vocab } = useVocabDue(true);
 
   const taskCount = useMemo(() => {
     const t = todayStr();

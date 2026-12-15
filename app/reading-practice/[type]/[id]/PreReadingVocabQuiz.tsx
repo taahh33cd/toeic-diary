@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { ExerciseItem } from "./exercises";
 import { fetchTtsBase64 } from "@/lib/tts";
+import { SaveWordButton } from "@/components/vocab/save/VocabSave";
 
 type Props = {
   items:        ExerciseItem[];
@@ -157,11 +158,15 @@ export function PreReadingVocabQuiz({ items, passageTitle, onComplete, onSkip }:
               {passageTitle} · {idx + 1} / {items.length}
             </div>
 
-            <div style={{
+            <div data-vsave-theme="light" style={{
+              position: "relative",
               background: "#f9fafb", border: "1px solid #e5e7eb",
-              borderRadius: 8, padding: "22px 18px",
+              borderRadius: 8, padding: "40px 18px 22px",
               textAlign: "center", margin: "12px 0 20px",
             }}>
+              <div style={{ position: "absolute", top: 8, right: 8 }}>
+                <SaveWordButton size="sm" item={{ word, vi: meaning, ipa: ipa || undefined, audioUrl }} />
+              </div>
               <div style={{ fontSize: "1.4rem", fontWeight: 800, color: "#0D3361" }}>
                 {word}
               </div>

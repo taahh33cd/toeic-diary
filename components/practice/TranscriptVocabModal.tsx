@@ -10,6 +10,18 @@ export interface VocabItem {
   example: string;
 }
 
+/** Đổi từ vựng của bài Dictation sang dữ liệu lưu vào Sổ từ. */
+export function vocabToSave(v: VocabItem, context?: string) {
+  return {
+    word: v.word,
+    vi: v.meaning || undefined,
+    ipa: v.ipa || undefined,
+    pos: v.partOfSpeech || undefined,
+    example: v.example || undefined,
+    context: context || v.example || undefined,
+  };
+}
+
 interface Props {
   transcript: string;
   vocabItems: VocabItem[] | null; // null = loading

@@ -5,6 +5,9 @@ import type { CSSProperties, ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Clock, RotateCcw, TrendingUp, TrendingDown, BookMarked, Info } from "lucide-react";
 import type { GrammarQuestion, QuizHistory } from "@/lib/grammar/types";
 import ExplanationBlock from "./ExplanationBlock";
+import { ReviewNowBar, SaveAllButton, SaveWordButton, SuggestBadge } from "@/components/vocab/save/VocabSave";
+import { joinLabel } from "@/lib/vocab/save-source";
+import type { SaveItemInput } from "@/lib/vocab/save-client";
 
 /** Nhãn độ khó — ngưỡng tính trên toàn bank nên "Khó" ở test nào cũng cùng nghĩa. */
 export const DIFFICULTY = {
@@ -71,6 +74,8 @@ interface Props {
   history?: QuizHistory;
   onRetryWrong: () => void;
   onOpenQuestion: (q: GrammarQuestion) => void;
+  /** Nhãn nguồn khi lưu từ vào sổ, vd "Ngữ pháp · Câu bị động · Test 2" */
+  vocabLabel: string;
 }
 
 export function QuizResult({
@@ -85,6 +90,7 @@ export function QuizResult({
   history,
   onRetryWrong,
   onOpenQuestion,
+  vocabLabel,
 }: Props) {
   const total = questions.length;
   const isBlank = (q: GrammarQuestion) => !answers[q.id];
@@ -303,6 +309,10 @@ export function QuizResult({
         </div>
       </div>
 
+      {/* ── Từ vựng ở câu làm sai — đáng lưu vào sổ nhất ───────────── */}
+      {/* Chỉ câu đã chọn mà sai — câu bỏ trống không phải "làm sai" */}
+      <WrongVocab questions={questions} wrong={toReview.filter((q) => !isBlank(q))} vocabLabel={vocabLabel} />
+
       {/* ── Xem lại từng câu ─────────────────────────────────────── */}
       <div className="card" style={section}>
         <div style={label}>Xem lại từng câu</div>
@@ -356,6 +366,73 @@ export function QuizResult({
             })}
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** Gom từ vựng của các câu làm sai (bỏ trùng), mỗi từ ghi câu đầu tiên gặp. */
+function WrongVocab({
+  questions,
+  wrong,
+  vocabLabel,
+}: {
+  questions: GrammarQuestion[];
+  wrong: GrammarQuestion[];
+  vocabLabel: string;
+}) {
+  const rows: { item: SaveItemInput; type: string; qs: number[] }[] = [];
+  const byKey = new Map<string, (typeof rows)[number]>();
+  for (const q of wrong) {
+    const n = questions.indexOf(q) + 1;
+    for (const v of q.core_vocabulary ?? []) {
+      const word = (v?.word ?? "").trim();
+      if (!word || !v.meaning) continue;
+      const k = word.toLowerCase();
+      const hit = byKey.get(k);
+      if (hit) {
+        if (!hit.qs.includes(n)) hit.qs.push(n);
+        continue;
+      }
+      const row = {
+        item: { word, vi: v.meaning, pos: v.type || undefined, context: q.question, label: joinLabel(vocabLabel, `Câu ${n}`) },
+        type: (v.type ?? "").trim(),
+        qs: [n],
+      };
+      byKey.set(k, row);
+      rows.push(row);
+    }
+  }
+  if (rows.length === 0) return null;
+
+  return (
+    <div className="card" style={section}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: "0.7rem" }}>
+        <div style={{ ...label, marginBottom: 0 }}>Từ vựng ở câu làm sai ({rows.length})</div>
+        <SaveAllButton items={rows.map((r) => r.item)} />
+      </div>
+      <div style={{ marginBottom: "0.7rem" }}>
+        <ReviewNowBar deckName="Từ Ngữ pháp" />
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2" style={{ columnGap: "1.5rem" }}>
+        {rows.map((r) => (
+          <div
+            key={r.item.word}
+            style={{ display: "flex", alignItems: "center", gap: 10, padding: "0.6rem 0", borderBottom: "1px solid var(--border)" }}
+          >
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: "0.9rem" }}>
+                <b style={{ color: "var(--text-primary)" }}>{r.item.word}</b>
+                {r.type && <i style={{ marginLeft: 6, fontSize: "0.75rem", color: MUTED }}>{r.type}</i>}
+                <span style={{ color: "var(--text-secondary)" }}> — {r.item.vi}</span>
+              </div>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
+                <SuggestBadge word={r.item.word} reason={`câu ${r.qs.slice(0, 3).join(", ")} làm sai`} />
+              </div>
+            </div>
+            <SaveWordButton item={r.item} size="sm" />
+          </div>
+        ))}
       </div>
     </div>
   );

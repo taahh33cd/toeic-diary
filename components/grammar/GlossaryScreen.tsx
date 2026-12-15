@@ -16,6 +16,20 @@ import {
 } from "lucide-react";
 import type { GlossaryEntry } from "@/lib/grammar/glossary";
 import { FS, CONTAINER, PAD_X, STRIP_H, FILL_SCREEN } from "./scale";
+import { InBookBadge, ReviewNowBar, SaveAllButton, SaveWordButton } from "@/components/vocab/save/VocabSave";
+import { joinLabel } from "@/lib/vocab/save-source";
+import type { SaveItemInput } from "@/lib/vocab/save-client";
+
+/** Từ của màn Từ vựng → dữ liệu lưu sổ; nhãn ghi câu đầu tiên có từ. */
+export function glossaryToSave(e: GlossaryEntry, baseLabel: string): SaveItemInput {
+  return {
+    word: e.word,
+    vi: e.meaning || undefined,
+    pos: e.type || undefined,
+    context: e.context,
+    label: joinLabel(baseLabel, e.qs?.length ? `Câu ${e.qs[0]}` : null),
+  };
+}
 
 interface Props {
   focus: GlossaryEntry[];
@@ -24,6 +38,8 @@ interface Props {
   testNumber: number;
   questionCount: number;
   onStart: () => void;
+  /** Nhãn nguồn khi lưu từ vào sổ, vd "Ngữ pháp · Câu bị động · Test 2" */
+  vocabLabel: string;
 }
 
 type Mode = "list" | "flashcard" | "quiz" | "fill";
@@ -177,11 +193,12 @@ export function GlossaryScreen({
   testNumber,
   questionCount,
   onStart,
+  vocabLabel,
 }: Props) {
   const [mode, setMode] = useState<Mode>("list");
 
   return (
-    <div style={{ ...CONTAINER, ...FILL_SCREEN, fontFamily: "var(--font-sans)" }}>
+    <div data-vsave-theme="light" style={{ ...CONTAINER, ...FILL_SCREEN, fontFamily: "var(--font-sans)" }}>
       {/* ── Header strip (đồng bộ với màn hình làm bài) ── */}
       <div
         style={{
@@ -305,7 +322,7 @@ export function GlossaryScreen({
           padding: `clamp(1.5rem, 3vw, 2.5rem) ${PAD_X}`,
         }}
       >
-        {mode === "list" && <ListMode focus={focus} extra={extra} />}
+        {mode === "list" && <ListMode focus={focus} extra={extra} vocabLabel={vocabLabel} />}
         {mode === "flashcard" && <FlashcardMode entries={focus} />}
         {mode === "quiz" && <QuizMode entries={focus} />}
         {mode === "fill" && <FillMode entries={focus} />}
@@ -337,18 +354,21 @@ export function GlossaryScreen({
 }
 
 // ── 1. Tra cứu ─────────────────────────────────────────────────────────
-function WordRow({ e }: { e: GlossaryEntry }) {
+function WordRow({ e, vocabLabel }: { e: GlossaryEntry; vocabLabel: string }) {
   return (
     <div
       style={{
         display: "flex",
-        alignItems: "baseline",
+        alignItems: "center",
         gap: "0.6rem",
         padding: "0.8rem 0.25rem",
         borderBottom: "1px solid #f1f5f3",
       }}
     >
-      <div style={{ flex: "0 0 38%", minWidth: 0 }}>
+      {/* Từ + nghĩa: hẹp (điện thoại) thì nghĩa xuống dưới từ, dùng hết bề ngang
+          thay vì bị ép thành cột ~85px mỗi dòng một hai chữ. */}
+      <div style={{ flex: 1, minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.2rem 0.6rem" }}>
+      <div style={{ flex: "1 1 8rem", minWidth: 0 }}>
         <span style={{ fontWeight: 700, color: INK, fontSize: FS.md }}>{e.word}</span>
         {e.type && (
           <span style={{ marginLeft: 6, fontSize: FS.xs, color: "#9ca3af", fontStyle: "italic" }}>
@@ -356,15 +376,27 @@ function WordRow({ e }: { e: GlossaryEntry }) {
           </span>
         )}
       </div>
-      <div style={{ flex: 1, fontSize: FS.sm, color: "#374151" }}>{e.meaning}</div>
+      <div style={{ flex: "1 1 9rem", minWidth: 0, fontSize: FS.sm, color: "#374151" }}>
+        {e.meaning}
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
+          {e.qs && e.qs.length > 0 && (
+            <span style={{ fontSize: 11, color: "#4B5563", padding: "1px 7px", borderRadius: 6, background: "#F3F6F4" }}>
+              Câu {e.qs.slice(0, 4).join(", ")}
+            </span>
+          )}
+          <InBookBadge word={e.word} />
+        </div>
+      </div>
+      </div>
       <button onClick={() => playWord(e.word)} style={speakerBtn} aria-label={`Nghe ${e.word}`}>
         <Volume2 size={15} />
       </button>
+      <SaveWordButton item={glossaryToSave(e, vocabLabel)} size="sm" />
     </div>
   );
 }
 
-function ListMode({ focus, extra }: { focus: GlossaryEntry[]; extra: GlossaryEntry[] }) {
+function ListMode({ focus, extra, vocabLabel }: { focus: GlossaryEntry[]; extra: GlossaryEntry[]; vocabLabel: string }) {
   const [showExtra, setShowExtra] = useState(false);
 
   // Trên màn hình rộng tự tách thành nhiều cột thay vì để trống hai bên.
@@ -376,10 +408,16 @@ function ListMode({ focus, extra }: { focus: GlossaryEntry[]; extra: GlossaryEnt
 
   return (
     <div>
-      <div style={eyebrow}>{focus.length} từ trọng điểm</div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: "0.85rem" }}>
+        <div style={{ ...eyebrow, marginBottom: 0 }}>{focus.length} từ trọng điểm</div>
+        <SaveAllButton items={focus.map((e) => glossaryToSave(e, vocabLabel))} />
+      </div>
+      <div style={{ marginBottom: "0.85rem" }}>
+        <ReviewNowBar deckName="Từ Ngữ pháp" />
+      </div>
       <div style={grid}>
         {focus.map((e) => (
-          <WordRow key={e.word} e={e} />
+          <WordRow key={e.word} e={e} vocabLabel={vocabLabel} />
         ))}
       </div>
 
@@ -402,7 +440,7 @@ function ListMode({ focus, extra }: { focus: GlossaryEntry[]; extra: GlossaryEnt
           {showExtra && (
             <div style={{ ...grid, marginTop: "1rem" }}>
               {extra.map((e) => (
-                <WordRow key={e.word} e={e} />
+                <WordRow key={e.word} e={e} vocabLabel={vocabLabel} />
               ))}
             </div>
           )}

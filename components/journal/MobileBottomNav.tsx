@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useNavBadges } from "@/hooks/firebase/useNavBadges";
-import { CHAPTERS, activeChapter, vocabPageBadge } from "@/lib/journal/chapters";
+import { activeChapter, chaptersFor, vocabPageBadge, type ChapterSet } from "@/lib/journal/chapters";
 
 /**
  * Bottom nav mobile = đúng 5 chương của sổ.
@@ -12,10 +12,11 @@ import { CHAPTERS, activeChapter, vocabPageBadge } from "@/lib/journal/chapters"
  * (progress / achievements / error-log / booking) không có đường vào.
  * Nay mỗi chương một tab, trang con đổi bằng dải tab trong ChapterTabs.
  */
-export function MobileBottomNav({ studentCode }: { studentCode?: string | null }) {
+export function MobileBottomNav({ studentCode, set = "enrolled" }: { studentCode?: string | null; set?: ChapterSet }) {
+  const CHAPTERS = chaptersFor(set);
   const pathname = usePathname();
   const { taskCount, vocabDueCount, vocabRemind, feeDue } = useNavBadges(studentCode);
-  const current = activeChapter(pathname);
+  const current = activeChapter(pathname, CHAPTERS);
 
   /** Badge của chương = tổng số việc cần làm của các trang bên trong. */
   function badgeOf(chapterId: string): number | null {

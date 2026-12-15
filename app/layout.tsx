@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { FirebaseBridgeProvider } from "@/components/shared/FirebaseBridgeProvider";
 import { ToastProvider } from "@/components/shared/Toast";
-import { ConnectionStatus } from "@/components/shared/ConnectionStatus";
+import { AppRuntime } from "@/components/shared/AppRuntime";
 import { ServiceWorkerRegistrar } from "@/components/shared/ServiceWorkerRegistrar";
 import { WordLookupProvider } from "@/components/shared/WordLookupProvider";
 import { CourseUnlockCelebration } from "@/components/course/CourseUnlockCelebration";
@@ -100,6 +99,8 @@ const notoSerif = localFont({
 
 // ── Metadata ──────────────────────────────────────
 export const metadata: Metadata = {
+  // Gốc cho canonical / Open Graph. Đặt NEXT_PUBLIC_SITE_URL khi đổi tên miền.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://toeicdiary.com"),
   title: {
     default: "TOEIC Diary",
     template: "%s | TOEIC Diary",
@@ -111,12 +112,12 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: "/icon.svg",
-    apple: "/icon.svg",
+    apple: "/apple-icon.png",
   },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Anh Hiếu²",
+    title: "TOEIC Diary",
   },
 };
 
@@ -133,7 +134,7 @@ export default function RootLayout({
       // sẽ add class "dark" trước khi React hydrate
     >
       <head>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+        {/* Font icon Material Symbols: nạp trong components/shared/AppRuntime.tsx (chỉ trang trong app). */}
         {/* Theme init script — chạy TRƯỚC khi React render để tránh flash */}
         <script
           dangerouslySetInnerHTML={{
@@ -156,14 +157,13 @@ export default function RootLayout({
         className={`${jetbrainsMono.variable} ${lora.variable} ${beVietnamPro.variable} ${notoSerif.variable} ${playpenSans.variable}`}
         suppressHydrationWarning
       >
-        <FirebaseBridgeProvider />
         <ServiceWorkerRegistrar />
         <ToastProvider>
           <WordLookupProvider>
             {children}
           </WordLookupProvider>
           <CourseUnlockCelebration />
-          <ConnectionStatus />
+          <AppRuntime />
         </ToastProvider>
       </body>
     </html>
