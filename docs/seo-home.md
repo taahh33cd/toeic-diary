@@ -73,7 +73,7 @@ luyện nghe TOEIC · chép chính tả TOEIC · luyện thi TOEIC online · t�
 
 ## Kết quả (14/12/2026, bản live)
 
-- Lighthouse mobile `/home`: SEO 100 · Accessibility 100 · Best practices 96 · Performance 76.
+- Lighthouse mobile `/home`: SEO 100 · Accessibility 100 · Best practices 96 · Performance 93–99 (15/12/2026, sau khi bỏ Firebase + font icon khỏi trang công khai — `components/shared/AppRuntime.tsx`).
 - Performance: LCP là H1, chậm vì font Lora không preload (`app/layout.tsx` cố ý chỉ preload Be Vietnam Pro). Muốn nhanh hơn thì bật preload Lora — đổi lại mọi trang tải thêm font.
 - Rich Results Test: chưa chạy được từ môi trường này (bị chặn mạng) — cần kiểm tra tay.
 
