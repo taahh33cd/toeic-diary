@@ -1,7 +1,7 @@
 import { Sheet } from "@/components/journal/paper/Sheet";
 import { fmtMinutes } from "@/lib/journal/today/view";
 import { CountUp } from "./CountUp";
-import { NUM, ink, toneInk } from "./tone";
+import { NUM, ink } from "./tone";
 import s from "./today.module.css";
 
 const GOOD = "#2F7A55";
@@ -37,22 +37,14 @@ export function StreakCard({ streak, level, xpPct, xpToNext }: { streak: number;
 export type WeekDay = { key: string; label: string; minutes: number; today: boolean; future: boolean };
 
 /** Phút học từng ngày tuần này, so với kế hoạch mỗi ngày. */
-export function WeekCard({ days, minutes, prevMinutes, plan }: { days: WeekDay[]; minutes: number; prevMinutes: number; plan: number }) {
+export function WeekCard({ days, minutes, plan }: { days: WeekDay[]; minutes: number; plan: number }) {
   const max = Math.max(plan * 1.6, ...days.map((d) => d.minutes));
-  const diff = minutes - prevMinutes;
   const met = days.filter((d) => !d.future && d.minutes >= plan).length;
   return (
     <Sheet className="p-5 flex-1">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="hand text-lg m-0" style={{ color: "var(--text-primary)" }}>Tuần này</h2>
-        <span style={{ ...NUM, fontSize: 20, color: "var(--text-primary)" }}>
-          {fmtMinutes(minutes)}{" "}
-          {diff !== 0 && prevMinutes > 0 && (
-            <span className="text-[13px] font-bold" style={{ fontFamily: "inherit", color: toneInk(diff > 0 ? "good" : "bad") }}>
-              {diff > 0 ? "▲" : "▼"}{fmtMinutes(Math.abs(diff))}
-            </span>
-          )}
-        </span>
+        <span style={{ ...NUM, fontSize: 20, color: "var(--text-primary)" }}>{fmtMinutes(minutes)}</span>
       </div>
       <div
         className="grid grid-cols-7 gap-2 items-end h-24 mt-3.5"

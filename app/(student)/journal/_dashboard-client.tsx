@@ -248,7 +248,7 @@ export default function DashboardClient({ swWork, onlineFulls, self }: {
         {self && (
           <aside className="flex-[1_1_300px] min-w-0 flex flex-col gap-4">
             <StreakCard streak={self.profile.streak} level={self.profile.level} xpPct={self.profile.xpPct} xpToNext={self.profile.xpToNext} />
-            {today && <WeekCard days={today.week.days} minutes={today.week.minutes} prevMinutes={today.week.prevMinutes} plan={self.profile.minutesPerDay ?? 30} />}
+            {today && <WeekCard days={today.week.days} minutes={today.week.minutes} plan={self.profile.minutesPerDay ?? 30} />}
           </aside>
         )}
       </div>

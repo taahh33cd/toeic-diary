@@ -48,7 +48,7 @@ export function SelfToday({ profile, data, todayKey }: { profile: SelfProfile; d
         </div>
         <aside className="flex-[1_1_300px] min-w-0 flex flex-col gap-4">
           <StreakCard streak={profile.streak} level={profile.level} xpPct={profile.xpPct} xpToNext={profile.xpToNext} />
-          <WeekCard days={week.days} minutes={week.minutes} prevMinutes={week.prevMinutes} plan={profile.minutesPerDay ?? 30} />
+          <WeekCard days={week.days} minutes={week.minutes} plan={profile.minutesPerDay ?? 30} />
         </aside>
       </div>
 

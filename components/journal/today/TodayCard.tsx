@@ -172,7 +172,7 @@ function Row({ it, onToggleTask }: { it: TodayItem; onToggleTask?: (t: SubTask) 
     </>
   );
 
-  const rowStyle = { background: wash(stripe, it.done ? 12 : 11), borderLeft: `5px solid ${stripe}` };
+  const rowStyle = { background: wash(stripe, it.done ? 12 : 11), borderStyle: "solid", borderColor: stripe, borderWidth: "0 0 0 5px" };
 
   return (
     <li>
@@ -182,7 +182,7 @@ function Row({ it, onToggleTask }: { it: TodayItem; onToggleTask?: (t: SubTask) 
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           className={`${s.task} w-full text-left flex items-center gap-2.5 pr-3 py-1 rounded-2xl`}
-          style={{ ...rowStyle, border: "none", borderLeft: rowStyle.borderLeft, font: "inherit", cursor: "pointer" }}
+          style={{ ...rowStyle, font: "inherit", cursor: "pointer" }}
         >
           {body}
           <span className="text-xs shrink-0 transition-transform" style={{ color: "var(--text-secondary)", transform: open ? "rotate(180deg)" : undefined }} aria-hidden="true">▾</span>
