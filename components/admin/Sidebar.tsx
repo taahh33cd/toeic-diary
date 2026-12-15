@@ -22,6 +22,7 @@ const NAV = [
   { href: "/admin/slots",      icon: "schedule",     label: "Khung giờ" },
   { href: "/admin/attendance", icon: "fact_check",   label: "Điểm danh" },
   { href: "/admin/purchases",  icon: "payments",     label: "Mở khoá" },
+  { href: "/admin/vocab",      icon: "style",        label: "Bộ từ vựng" },
   { href: "/admin/wordforms",  icon: "flag",         label: "Câu báo sai" },
   { href: "/admin/shadow",     icon: "record_voice_over", label: "Shadow" },
   { href: "/admin/settings",   icon: "settings",     label: "Cài đặt" },
