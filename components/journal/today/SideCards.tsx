@@ -1,5 +1,5 @@
 import { Sheet } from "@/components/journal/paper/Sheet";
-import { fmtMinutes } from "@/lib/journal/self/recap";
+import { fmtMinutes } from "@/lib/journal/today/view";
 import { CountUp } from "./CountUp";
 import { NUM, ink, toneInk } from "./tone";
 import s from "./today.module.css";

@@ -254,16 +254,8 @@ export type ErrorRow = {
   prevItems: number;
 };
 
-/**
- * % thay đổi TỈ LỆ lỗi (lỗi ÷ câu đã làm) so với kỳ trước; âm = ít lỗi hơn.
- * So số lỗi thô thì tuần nào học ít cũng thành "giảm 100%" — nên chỉ tính khi
- * cả hai kỳ đều làm đủ câu.
- */
-export function rateChange(r: ErrorRow): number | null {
-  if (r.items < 10 || r.prevItems < 10 || r.prev < 3) return null;
-  const now = r.count / r.items, before = r.prev / r.prevItems;
-  return Math.round((now / before - 1) * 100);
-}
+// Hàm thuần — dùng được cả ở client.
+export { rateChange } from "@/lib/journal/today/view";
 
 export type RecentMistake = { at: Date; source: string; expected: string; given: string; tag: string; href: string };
 

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Sheet } from "@/components/journal/paper/Sheet";
-import { rateChange, type AbilityRow, type ErrorRow } from "@/lib/journal/self/data";
-import { fmtMinutes, type WeeklyRecap } from "@/lib/journal/self/recap";
-import { abilityTone, partPracticeHref, weakestRow } from "@/lib/journal/today/view";
+import type { AbilityRow, ErrorRow } from "@/lib/journal/self/data";
+import type { WeeklyRecap } from "@/lib/journal/self/recap";
+import { abilityTone, fmtMinutes, partPracticeHref, rateChange, weakestRow } from "@/lib/journal/today/view";
 import { Icon } from "./icons";
 import { ACTION, NUM, ink, toneFill, toneInk, wash } from "./tone";
 import s from "./today.module.css";

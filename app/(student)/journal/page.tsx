@@ -1,29 +1,23 @@
 import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
-import { xpToNextLevel } from "@/lib/xp";
 import DashboardClient from "./_dashboard-client";
-import type { OnlineLatest } from "@/components/journal/GoalHero";
 import { redirect } from "next/navigation";
 import { vnDateKey } from "@/lib/roadmap/vn-date";
-import { loadSelfProfile, loadSelfToday } from "@/lib/journal/self/today";
+import { loadSelfProfile, loadSelfToday, type SelfProfile, type SelfToday as SelfTodayData } from "@/lib/journal/self/today";
 import { SelfToday } from "@/components/journal/self/SelfToday";
 import { Onboarding } from "@/components/journal/self/Onboarding";
 
-export interface XpStats {
-  totalXp: number;
-  level: number;
-  currentStreak: number;
-  xpCurrent: number;
-  xpNext: number;
-  xpPct: number;
-}
-
-/** Tóm tắt bài Speaking/Writing đã lưu — hiện trên tile sổ tay. */
+/** Tóm tắt bài Speaking/Writing đã lưu. */
 export interface SwWorkStats {
   pending: number;
   graded: number;
-  latest: { id: string; title: string; status: string } | null;
 }
+
+/** Một lần thi thử trọn đề online (ngày theo giờ VN). */
+export type OnlineFull = { score: number; l?: number; r?: number; date: string };
+
+/** Dữ liệu học online của học viên có mã — cùng bộ nạp với nhật ký tự học. */
+export type EnrolledSelf = { profile: SelfProfile; today: SelfTodayData; todayKey: string };
 
 /**
  * Nhật ký tự học — tài khoản chưa có mã học viên. Lần đầu (chưa có mục tiêu)
@@ -61,57 +55,36 @@ export default async function JournalDashboardPage({
     );
   }
 
-  let xpStats: XpStats | null = null;
   let swWork: SwWorkStats | null = null;
-  let onlineLatest: OnlineLatest | null = null;
+  let onlineFulls: OnlineFull[] = [];
+  let self: EnrolledSelf | null = null;
   try {
-    const user = await getCurrentUser();
-    if (user) {
-      const [submissions, latest, lastFull] = await Promise.all([
-        prisma.skillSubmission.groupBy({
-          by: ["status"],
-          where: { userId: user.id },
-          _count: { _all: true },
-        }),
-        prisma.skillSubmission.findFirst({
-          where: { userId: user.id },
-          orderBy: { updatedAt: "desc" },
-          select: { id: true, title: true, status: true },
-        }),
-        // Điểm thi thử trọn đề gần nhất — dải mục tiêu so cùng điểm tự nhập.
-        prisma.fullTestAttempt.findFirst({
-          where: { userId: user.id, status: "done", total: { not: null } },
-          orderBy: { completedAt: "desc" },
-          select: { total: true, completedAt: true, updatedAt: true },
-        }),
-      ]);
-      if (lastFull?.total != null) {
-        const at = lastFull.completedAt ?? lastFull.updatedAt;
-        // Ngày theo giờ VN để so với ngày HV nhập tay.
-        onlineLatest = { total: lastFull.total, date: new Date(at.getTime() + 7 * 3_600_000).toISOString().slice(0, 10) };
-      }
-      const countOf = (s: string) => submissions.find((g) => g.status === s)?._count._all ?? 0;
-      swWork = { pending: countOf("submitted"), graded: countOf("graded"), latest };
-
-      const profile = await prisma.profile.findUnique({
-        where: { id: user.id },
-        select: { totalXp: true, level: true, currentStreak: true },
-      });
-      if (profile) {
-        const { current, next, pct } = xpToNextLevel(profile.totalXp);
-        xpStats = {
-          totalXp: profile.totalXp,
-          level: profile.level,
-          currentStreak: profile.currentStreak,
-          xpCurrent: current,
-          xpNext: next,
-          xpPct: pct,
-        };
-      }
-    }
+    const now = new Date();
+    const [submissions, fulls, profile, today] = await Promise.all([
+      prisma.skillSubmission.groupBy({ by: ["status"], where: { userId: me.id }, _count: { _all: true } }),
+      // Điểm thi thử trọn đề online — gộp với điểm tự nhập để ra "điểm gần nhất".
+      prisma.fullTestAttempt.findMany({
+        where: { userId: me.id, status: "done", total: { not: null } },
+        orderBy: { completedAt: "desc" },
+        take: 10,
+        select: { total: true, listening: true, reading: true, completedAt: true, updatedAt: true },
+      }),
+      loadSelfProfile(me.id, me.email?.split("@")[0] ?? "bạn"),
+      loadSelfToday(me.id, now),
+    ]);
+    const countOf = (st: string) => submissions.find((g) => g.status === st)?._count._all ?? 0;
+    swWork = { pending: countOf("submitted"), graded: countOf("graded") };
+    // Ngày theo giờ VN để so với ngày HV nhập tay.
+    onlineFulls = fulls.map((f) => ({
+      score: f.total as number,
+      l: f.listening ?? undefined,
+      r: f.reading ?? undefined,
+      date: vnDateKey(f.completedAt ?? f.updatedAt),
+    }));
+    if (profile) self = { profile, today, todayKey: vnDateKey(now) };
   } catch {
-    // XP stats không ảnh hưởng đến page render
+    // Phần dữ liệu học online lỗi thì trang vẫn hiện phần của giáo viên.
   }
 
-  return <DashboardClient xpStats={xpStats} swWork={swWork} onlineLatest={onlineLatest} />;
+  return <DashboardClient swWork={swWork} onlineFulls={onlineFulls} self={self} />;
 }

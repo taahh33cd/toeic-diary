@@ -56,3 +56,19 @@ export function partPracticeHref(key: string): string {
   if (!n || n > 7) return "/skills";
   return `/skills/${n <= 4 ? "listening" : "reading"}/part${n}`;
 }
+
+/** 75 → "1h15", 40 → "40 phút". */
+export function fmtMinutes(m: number): string {
+  return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}` : `${m} phút`;
+}
+
+/**
+ * % thay đổi TỈ LỆ lỗi (lỗi ÷ câu đã làm) so với kỳ trước; âm = ít lỗi hơn.
+ * So số lỗi thô thì tuần nào học ít cũng thành "giảm 100%" — nên chỉ tính khi
+ * cả hai kỳ đều làm đủ câu.
+ */
+export function rateChange(r: { count: number; prev: number; items: number; prevItems: number }): number | null {
+  if (r.items < 10 || r.prevItems < 10 || r.prev < 3) return null;
+  const now = r.count / r.items, before = r.prev / r.prevItems;
+  return Math.round((now / before - 1) * 100);
+}

@@ -107,9 +107,7 @@ export async function loadWeeklyRecap(userId: string, monday: string, opts: { wi
   };
 }
 
-export function fmtMinutes(m: number): string {
-  return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}` : `${m} phút`;
-}
+export { fmtMinutes } from "@/lib/journal/today/view";
 
 /** Tối đa 3 ô số liệu, ưu tiên phần phân tích (chỉ khi có gói). */
 export function recapTiles(r: WeeklyRecap, deep: boolean): { big: string; small: string }[] {

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { abilityTone, latestScore, partPracticeHref, pointsPerDay, trackPct, weakestRow } from "./view.ts";
+import { abilityTone, fmtMinutes, latestScore, rateChange, partPracticeHref, pointsPerDay, trackPct, weakestRow } from "./view.ts";
 
 test("abilityTone theo ngưỡng 75 / 60", () => {
   assert.equal(abilityTone(75), "good");
@@ -46,4 +46,15 @@ test("partPracticeHref", () => {
   assert.equal(partPracticeHref("p2"), "/skills/listening/part2");
   assert.equal(partPracticeHref("p5"), "/skills/reading/part5");
   assert.equal(partPracticeHref("speaking"), "/skills");
+});
+
+test("fmtMinutes", () => {
+  assert.equal(fmtMinutes(200), "3h20");
+  assert.equal(fmtMinutes(40), "40 phút");
+});
+
+test("rateChange chỉ tính khi cả hai kỳ đủ câu", () => {
+  assert.equal(rateChange({ count: 9, prev: 10, items: 100, prevItems: 94 }), -15);
+  assert.equal(rateChange({ count: 9, prev: 2, items: 100, prevItems: 100 }), null);
+  assert.equal(rateChange({ count: 9, prev: 10, items: 5, prevItems: 100 }), null);
 });
