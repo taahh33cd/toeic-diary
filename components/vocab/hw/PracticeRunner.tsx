@@ -8,14 +8,19 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { RotateCcw } from "lucide-react";
 import { playWord } from "@/lib/vocab/audio";
 import { sfx } from "@/lib/vocab/sfx";
+import { hangKeTiep, sauTraLoi } from "@/lib/vocab/lap-lai";
 import { O_TRONG } from "@/lib/vocab/cloze";
 import { cauChoThe, chamGo, laDangGo, laDienTu, type CauHoi, type QuizType } from "@/lib/vocab/quiz";
 import type { CardRow, WordFormRow } from "@/lib/vocab/client";
 import type { ModeState } from "@/lib/vocab/hw-pack";
 import { GREEN, ModeIcon, RED, SHADOW, modeColor } from "@/components/vocab/kit/ui";
 import { FeedbackSheet, ListenButton, OptionTile, TypeSlots } from "@/components/vocab/kit/answer";
+
+/** Đọc đồng hồ ngoài component — chỉ gọi trong handler, không trong render. */
+const bayGio = () => Date.now();
 
 export function tron<T>(a: T[]): T[] {
   const b = [...a];
@@ -94,7 +99,12 @@ export default function PracticeRunner({
     id: string;
     ok: boolean;
     given?: string;
+    /** Chen từ này lại sau bao nhiêu từ; null = xong, bỏ khỏi hàng */
+    sau: number | null;
   } | null>(null);
+  /** Số lần mỗi từ còn phải gặp lại (lib/vocab/lap-lai.ts) */
+  const [lap, setLap] = useState<Record<string, number>>({});
+  const lapRef = useRef(lap);
   const chonRef = useRef(chon);
   /** Lúc vừa trả lời — Enter dùng để nộp thì không tính luôn là "Tiếp tục". */
   const luc = useRef(0);
@@ -130,13 +140,18 @@ export default function PracticeRunner({
   function traLoi(ok: boolean, id: string, given?: string) {
     if (!cau || chonRef.current) return;
     const k = cau.wordKey;
-    const c = { id, ok, given };
+    const r = sauTraLoi(lapRef.current[k] ?? 0, ok);
+    lapRef.current = { ...lapRef.current, [k]: r.con };
+    setLap(lapRef.current);
+    const c = { id, ok, given, sau: r.sau };
     chonRef.current = c;
-    luc.current = Date.now();
+    luc.current = bayGio();
     setChon(c);
+    // Từ chỉ xong khi đúng VÀ hết lượt gặp lại — thanh tiến độ tăng lúc đó
+    const xongTu = r.sau === null;
     const next: ModeState = {
       first: k in ms.first ? ms.first : { ...ms.first, [k]: ok },
-      cleared: ok ? [...ms.cleared.filter((x) => x !== k), k] : ms.cleared,
+      cleared: xongTu ? [...ms.cleared.filter((x) => x !== k), k] : ms.cleared,
       done: false,
     };
     setMs(next);
@@ -146,17 +161,17 @@ export default function PracticeRunner({
       else sfx.correct();
       // đọc từ cho nhớ mặt âm
       if (!cau.de.nghe) setTimeout(nghe, 250);
-      auto.current = setTimeout(() => tiep(next, true), 950);
+      auto.current = setTimeout(() => tiep(next), 950);
     } else sfx.wrong();
   }
 
-  function tiep(s: ModeState = ms, ok = chonRef.current?.ok ?? false) {
+  function tiep(s: ModeState = ms) {
     clearTimeout(auto.current);
     if (!cau || !chonRef.current) return;
+    const { sau } = chonRef.current;
     chonRef.current = null;
-    const [head, ...rest] = queue;
-    // Sai: đưa về cuối hàng; đúng: bỏ khỏi hàng.
-    const q = ok ? rest : [...rest, head];
+    // Sai / còn lượt gặp lại: chen lại sau vài từ; xong: bỏ khỏi hàng.
+    const q = hangKeTiep(queue, sau);
     setQueue(q);
     setChon(null);
     if (q.length === 0) {
@@ -181,7 +196,7 @@ export default function PracticeRunner({
       if (chonRef.current) {
         if (e.key === "Enter") {
           e.preventDefault();
-          if (Date.now() - luc.current > 250) tiepRef.current();
+          if (bayGio() - luc.current > 250) tiepRef.current();
         }
         return;
       }
@@ -239,6 +254,11 @@ export default function PracticeRunner({
             >
               <ModeIcon mode={mode} size={13} />
               {yeuCau(cau.type)}
+              {(lap[cau.wordKey] ?? 0) > 0 && (
+                <span className="inline-flex items-center gap-0.5 ml-1 pl-1.5" style={{ borderLeft: "1px solid rgba(255,255,255,.5)" }} title="Từ đã sai — sẽ gặp lại thêm vài lần">
+                  <RotateCcw size={11} /> còn {lap[cau.wordKey]}
+                </span>
+              )}
             </span>
             {cau.de.nghe && <ListenButton onPlay={nghe} color={col} />}
             {cau.de.anh && (
