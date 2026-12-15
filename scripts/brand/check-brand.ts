@@ -84,6 +84,27 @@ function checkCopy() {
   if (!/import \{[^}]*BrandMark[^}]*\} from "\.\/BrandLogo"/.test(brand)) errors.push("components/shared/Brand.tsx: chưa dùng BrandMark");
   if (!/import \{[^}]*BrandLogo[^}]*\} from "@\/components\/shared\/BrandLogo"/.test(read("components/home/LandingHeader.tsx")))
     errors.push("components/home/LandingHeader.tsx: chưa dùng BrandLogo");
+
+  // Những chỗ học viên / giáo viên nhìn thấy tên thương hiệu
+  for (const p of [
+    "app/layout.tsx",
+    "app/(student)/journal/layout.tsx",
+    "app/roadmap/layout.tsx",
+    "app/(teacher)/admin/layout.tsx",
+    "app/auth/onboarding-incomplete/page.tsx",
+    "app/offline/page.tsx",
+    "components/shared/InstallBanner.tsx",
+    "components/admin/Sidebar.tsx",
+    "components/admin/HwExportModal.tsx",
+  ]) if (OLD_BRAND.test(read(p))) errors.push(`${p}: còn H² / Anh Hiếu`);
+
+  const manifest = JSON.parse(read("public/manifest.json"));
+  if (manifest.name !== "TOEIC Diary" || manifest.short_name !== "TOEIC Diary") errors.push("public/manifest.json: name/short_name phải là TOEIC Diary");
+  if (!manifest.icons?.some((i: { src: string; purpose?: string }) => i.src === "/icon-maskable-512.png" && i.purpose === "maskable"))
+    errors.push("public/manifest.json: thiếu icon maskable /icon-maskable-512.png");
+  if (!/apple:\s*"\/apple-icon\.png"/.test(read("app/layout.tsx"))) errors.push("app/layout.tsx: icons.apple phải là /apple-icon.png (iOS không đọc SVG)");
+  // Avatar giáo viên, không phải logo — giữ nguyên (spec)
+  if (!read("components/admin/AdminTopBar.tsx").includes("H²")) errors.push("components/admin/AdminTopBar.tsx: avatar H² phải giữ nguyên");
 }
 
 checkSvgs();

@@ -6,6 +6,7 @@ import { signOutAll } from "@/hooks/firebase/useFirebaseAuthBridge";
 import { useRouter } from "next/navigation";
 import { usePendingPurchases } from "@/hooks/usePendingPurchases";
 import { useGoalReminders } from "@/hooks/useGoalReminders";
+import { BrandMark } from "@/components/shared/BrandLogo";
 
 const NAV = [
   { href: "/admin",            icon: "dashboard",    label: "Dashboard",  exact: true },
@@ -56,15 +57,10 @@ export function Sidebar({ role = "teacher" }: SidebarProps) {
     >
       {/* Brand */}
       <div className="px-8 pt-7 pb-8 flex items-center gap-3">
-        <div
-          className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0"
-          style={{ background: "linear-gradient(135deg, #5d5cde, #4441c4)" }}
-        >
-          H²
-        </div>
+        <BrandMark size={40} outline="#f1eeff" />
         <div>
           <h1 className="text-base font-semibold leading-tight" style={{ color: "#f1eeff", fontFamily: "var(--font-admin-serif)" }}>
-            Anh Hiếu
+            TOEIC Diary
           </h1>
           <p className="text-xs mt-0.5" style={{ color: "#777585", letterSpacing: "0.04em" }}>
             {role === "admin" ? "Admin" : "Teacher"} Panel

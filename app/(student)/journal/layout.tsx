@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: {
     default: "Nhật ký học tập",
-    template: "%s | Anh Hiếu²",
+    template: "%s | TOEIC Diary",
   },
   description: "Theo dõi tiến trình TOEIC — điểm số, từ vựng, nhiệm vụ hàng ngày",
 };

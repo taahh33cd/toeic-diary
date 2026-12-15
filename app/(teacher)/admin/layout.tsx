@@ -11,7 +11,7 @@ import { GoalReminderPopup } from "@/components/admin/GoalReminderPopup";
 export const metadata: Metadata = {
   title: {
     default: "Admin Panel",
-    template: "%s | Anh Hiếu² Admin",
+    template: "%s | TOEIC Diary Admin",
   },
   description: "Quản lý học viên, bài tập và tiến độ học TOEIC",
 };
