@@ -41,10 +41,28 @@ export function stripHtml(html: string): string {
     .trim();
 }
 
-function shuffle<T>(arr: T[]): T[] {
+type Rand = () => number;
+
+/**
+ * Số ngẫu nhiên có hạt giống (mulberry32 trên hash FNV-1a của chuỗi). Cùng hạt giống
+ * ⇒ cùng dãy số, nên bài tập tự sinh ra giống hệt nhau ở server và trình duyệt —
+ * dùng Math.random lúc render thì React báo hydration mismatch.
+ */
+export function seededRandom(seed: string): Rand {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle<T>(arr: T[], rand: Rand): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
@@ -53,31 +71,32 @@ function shuffle<T>(arr: T[]): T[] {
 /** Build a 4-option question. Pads with repeated distractors if pool is small. */
 function makeOptions(
   correct: string,
-  pool: string[]
+  pool: string[],
+  rand: Rand
 ): { options: string[]; correctIndex: number } | null {
   const unique = [...new Set(pool.filter(s => s !== correct && s.trim().length > 0))];
   if (unique.length < 1) return null;
-  const shuffled = shuffle(unique);
+  const shuffled = shuffle(unique, rand);
   const distractors: string[] = [];
   for (let i = 0; distractors.length < 3; i++) {
     distractors.push(shuffled[i % shuffled.length]);
   }
-  const options = shuffle([correct, ...distractors]);
+  const options = shuffle([correct, ...distractors], rand);
   return { options, correctIndex: options.indexOf(correct) };
 }
 
 // ─── vocab ───────────────────────────────────────────────────────────────────
 
-export function generateVocab(rich: RichExplanation[]): ExerciseItem[] {
+export function generateVocab(rich: RichExplanation[], rand: Rand = Math.random): ExerciseItem[] {
   const all    = rich.flatMap(e => e.tu_vung ?? []);
   const unique = [...new Map(all.map(v => [v.tu, v])).values()];
   if (unique.length < 2) return [];
 
   const nghiaPool = unique.map(v => v.nghia);
-  const selected  = shuffle(unique).slice(0, 5);
+  const selected  = shuffle(unique, rand).slice(0, 5);
 
   return selected.flatMap((v, i): ExerciseItem[] => {
-    const result = makeOptions(v.nghia, nghiaPool.filter(n => n !== v.nghia));
+    const result = makeOptions(v.nghia, nghiaPool.filter(n => n !== v.nghia), rand);
     if (!result) return [];
     return [{
       id:           `vocab-${i}`,
@@ -103,7 +122,7 @@ function extractPairs(hamY: string): PhrasePair[] {
   return pairs;
 }
 
-export function generateParaphrase(rich: RichExplanation[]): ExerciseItem[] {
+export function generateParaphrase(rich: RichExplanation[], rand: Rand = Math.random): ExerciseItem[] {
   const allPairs = rich.flatMap(e => extractPairs(e.ham_y));
   if (allPairs.length < 1) return [];
 
@@ -113,7 +132,7 @@ export function generateParaphrase(rich: RichExplanation[]): ExerciseItem[] {
   const fullPool       = [...paraphrasePool, ...originalPool];
 
   return allPairs.slice(0, 4).flatMap((pair, i): ExerciseItem[] => {
-    const result = makeOptions(pair.paraphrase, fullPool.filter(s => s !== pair.paraphrase));
+    const result = makeOptions(pair.paraphrase, fullPool.filter(s => s !== pair.paraphrase), rand);
     if (!result) return [];
     return [{
       id:           `para-${i}`,
@@ -145,7 +164,8 @@ function splitSentences(text: string, minLen = 20): string[] {
 
 export function generateTranslation(
   questions: ReadingQuestion[],
-  rich: RichExplanation[]
+  rich: RichExplanation[],
+  rand: Rand = Math.random
 ): ExerciseItem[] {
   if (rich.length < 1 || questions.length < 1) return [];
 
@@ -170,7 +190,7 @@ export function generateTranslation(
       .map(k => q.options[k])
       .filter(s => s.trim().length > 0);
 
-    const result = makeOptions(correct, wrongOpts);
+    const result = makeOptions(correct, wrongOpts, rand);
     if (!result) continue;
 
     items.push({
@@ -189,12 +209,13 @@ export function generateTranslation(
 
 export function buildExercises(
   questions: ReadingQuestion[],
-  rich: RichExplanation[]
+  rich: RichExplanation[],
+  rand: Rand = Math.random
 ): ExerciseSet {
   return {
-    vocab:       generateVocab(rich),
-    paraphrase:  generateParaphrase(rich),
-    translation: generateTranslation(questions, rich),
+    vocab:       generateVocab(rich, rand),
+    paraphrase:  generateParaphrase(rich, rand),
+    translation: generateTranslation(questions, rich, rand),
     context:     [],
   };
 }
@@ -229,7 +250,9 @@ export function getStaticExercises(
   type: string,
   orderIndex: number,
   questions: ReadingQuestion[],
-  rich: RichExplanation[]
+  rich: RichExplanation[],
+  /** Hạt giống (vd. id bài) để bài tập tự sinh giống nhau ở server và trình duyệt */
+  seed?: string
 ): ExerciseSet {
   const entry = (staticData as StaticEntry[]).find(
     e => e.type === type && e.orderIndex === orderIndex
@@ -245,5 +268,5 @@ export function getStaticExercises(
   }
 
   // Fallback: auto-generate from rich explanations (no context tab)
-  return buildExercises(questions, rich);
+  return buildExercises(questions, rich, seed ? seededRandom(seed) : Math.random);
 }

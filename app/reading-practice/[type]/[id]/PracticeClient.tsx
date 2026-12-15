@@ -132,9 +132,10 @@ function PracticeClientInner({
         options: q.options,
         correct: q.correct,
       })),
-      richExplanations
+      richExplanations,
+      passage.id
     );
-  }, [passage.type, passage.orderIndex, richExplanations, passage.questions]);
+  }, [passage.type, passage.orderIndex, richExplanations, passage.questions, passage.id]);
 
   const hasExercises = Object.values(exercises).some(arr => arr.length > 0);
   // Pre-reading vocab is optional: user can skip it or reopen it from the header
