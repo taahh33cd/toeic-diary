@@ -105,7 +105,7 @@ export default function DashboardClient({ swWork, onlineFulls, self }: {
   const { student, loading: studentLoading } = useStudent(code);
   const { homework } = useHomework(code);
   useAutoDoneOnMount(!!code);
-  const { goal } = useGoal(code);
+  const { goal, loading: goalLoading } = useGoal(code);
   const { submissions } = useSubmissions(code);
   const { classes } = useClasses();
   const { hwViewed } = useHwViewed(code);
@@ -236,6 +236,8 @@ export default function DashboardClient({ swWork, onlineFulls, self }: {
         >
           {thisMonthGoal && <MonthPartGoals data={thisMonthGoal} />}
         </DestinationHero>
+      ) : goalLoading ? (
+        <div className="paper-sheet h-40 animate-pulse" aria-busy="true" />
       ) : (
         <NoGoal />
       )}

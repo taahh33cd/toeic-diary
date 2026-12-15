@@ -67,7 +67,7 @@ export function AbilityMap({ rows, locked, hasData, weakHref, weakReason }: {
                   </span>
                   <span className="text-right text-sm font-bold tabular-nums" style={{ color: toneInk(tone) }}>{r.value === null ? "—" : `${r.value}%`}</span>
                   <span className="text-xs font-bold tabular-nums" style={{ color: r.delta ? toneInk(r.delta > 0 ? "good" : "bad") : "var(--text-secondary)" }}>
-                    {r.delta ? `${r.delta > 0 ? "▲" : "▼"}${Math.abs(r.delta)}` : "–"}
+                    {r.delta ? `${r.delta > 0 ? "▲" : "▼"}${Math.abs(r.delta)}` : r.value === null ? "" : "–"}
                   </span>
                 </div>
               );

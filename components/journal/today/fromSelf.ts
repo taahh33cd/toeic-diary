@@ -21,7 +21,9 @@ function iconFor(key: string): IconKey {
 export function itemFromTask(t: TodayTask): TodayItem {
   const mins = t.meta && /^~(\d+) phút$/.exec(t.meta);
   // "vì sót đuôi -s 9 lần" → "Vì sót đuôi -s 9 lần"
-  const reason = t.reason ? t.reason.charAt(0).toUpperCase() + t.reason.slice(1) : undefined;
+  // Gọn: bỏ phần giải thích trong ngoặc và vế sau dấu chấm phẩy.
+  const short = t.reason?.replace(/\s*\([^)]*\)/g, "").split(";")[0].trim();
+  const reason = short ? short.charAt(0).toUpperCase() + short.slice(1) : undefined;
   return {
     key: t.key,
     href: t.href,
