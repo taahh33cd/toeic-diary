@@ -106,6 +106,10 @@ function checkCopy() {
   if (!/apple:\s*"\/apple-icon\.png"/.test(read("app/layout.tsx"))) errors.push("app/layout.tsx: icons.apple phải là /apple-icon.png (iOS không đọc SVG)");
   // Đổi nội dung trang /offline thì phải đổi version cache, nếu không máy đã cài giữ bản cũ
   if (/mytoeicdiary-shell-v6\b/.test(read("public/sw.js"))) errors.push("public/sw.js: cache shell vẫn v6, máy đã cài sẽ giữ trang offline cũ");
+  // Trang /offline có nền tối ở dark mode: viền sổ phải theo màu chữ, không cố định espresso
+  if (!/<BrandMark[^>]*outline="currentColor"/.test(read("app/offline/page.tsx"))) errors.push("app/offline/page.tsx: BrandMark cần outline=\"currentColor\" (mất viền ở dark mode)");
+  // Script tạo PNG phải nói rõ khi thiếu Playwright, không chết với lỗi require khó hiểu
+  if (!/npx playwright install chromium/.test(read("scripts/brand/rasterize.mjs"))) errors.push("scripts/brand/rasterize.mjs: thiếu hướng dẫn cài Playwright khi không tìm thấy");
   // Ảnh chia sẻ (next/og)
   for (const p of ["app/home/opengraph-image.tsx", "components/journal/self/RecapImage.tsx"]) {
     const src = read(p);

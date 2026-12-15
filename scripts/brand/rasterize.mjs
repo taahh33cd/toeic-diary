@@ -4,13 +4,21 @@
 //
 // Dùng Playwright (Chromium) để vẽ SVG ở đúng kích thước; favicon.ico tự ghép
 // từ 3 PNG 16/32/48 (ICO nhúng PNG, mọi trình duyệt hiện nay đều đọc được).
+// Cần Playwright (không có trong package.json, chỉ dùng lúc sinh logo):
+//   npm i --no-save playwright && npx playwright install chromium
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+let chromium;
+try {
+  ({ chromium } = require("playwright"));
+} catch {
+  console.error("Không tìm thấy Playwright. Cài tạm rồi chạy lại:\n  npm i --no-save playwright && npx playwright install chromium");
+  process.exit(1);
+}
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 // [nguồn SVG, đích PNG, rộng, cao]

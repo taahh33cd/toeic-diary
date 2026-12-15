@@ -20,7 +20,7 @@ export default function OfflinePage() {
       </div>
       <OfflineReloadButton />
       <p className="text-xs flex items-center gap-2" style={{ color: "var(--text-muted, #a08070)" }}>
-        <BrandMark size={20} />
+        <BrandMark size={20} outline="currentColor" />
         TOEIC Diary
       </p>
     </div>
