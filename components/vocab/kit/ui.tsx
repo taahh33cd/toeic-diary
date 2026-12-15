@@ -12,19 +12,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { animate, motion, useMotionValue, useTransform, AnimatePresence } from "framer-motion";
-import {
-  ArrowLeft,
-  Check,
-  Eye,
-  Flame,
-  Headphones,
-  Image as ImageIcon,
-  Keyboard,
-  PenLine,
-  Volume2,
-  VolumeX,
-  X,
-} from "lucide-react";
+import { ArrowLeft, Check, Eye, Flame, Headphones, Image as ImageIcon, Keyboard, PenLine, Volume2, VolumeX, X, Gamepad2 } from "lucide-react";
 import { setSoundOn, useSoundOn } from "@/lib/vocab/sfx";
 import { QUIZ_TYPES, type QuizType } from "@/lib/vocab/quiz";
 import { PRACTICE_NAME } from "@/lib/vocab/hw-pack";
@@ -33,7 +21,12 @@ export const GREEN = "#22A06B";
 export const GREEN_DARK = "#15784F";
 export const RED = "#E5484D";
 export const RED_DARK = "#B4232A";
-export const LABEL: Record<string, string> = Object.fromEntries(QUIZ_TYPES.map((t) => [t.id, t.nhan]));
+export const LABEL: Record<string, string> = {
+  ...Object.fromEntries(QUIZ_TYPES.map((t) => [t.id, t.nhan])),
+  // Game trong gói "Giao ôn tập" (lib/vocab/review-run.ts)
+  "game-match": "Ghép cặp tốc độ",
+  "game-rain": "Mưa từ",
+};
 export const SHADOW = "0 1px 0 rgba(43,33,24,.04), 0 12px 32px -18px rgba(43,33,24,.4)";
 
 /** Màu theo nhóm dạng: nhìn / nghe / gõ / hình / điền. */
@@ -43,8 +36,10 @@ const MAU = {
   go: { c: "#F97316", d: "#C2410C" },
   hinh: { c: "#14B8A6", d: "#0F766E" },
   dien: { c: "#EC4899", d: "#BE185D" },
+  game: { c: "#EAB308", d: "#A16207" },
 };
 export function modeColor(mode: string): { c: string; d: string } {
+  if (mode.startsWith("game-")) return MAU.game;
   if (mode.endsWith("-typing")) return MAU.go;
   if (mode.startsWith("listen-")) return MAU.nghe;
   if (mode.includes("image")) return MAU.hinh;
@@ -53,6 +48,7 @@ export function modeColor(mode: string): { c: string; d: string } {
 }
 
 export function ModeIcon({ mode, size = 16 }: { mode: string; size?: number }) {
+  if (mode.startsWith("game-")) return <Gamepad2 size={size} />;
   if (mode.endsWith("-typing")) return <Keyboard size={size} />;
   if (mode.startsWith("listen-")) return <Headphones size={size} />;
   if (mode.includes("image")) return <ImageIcon size={size} />;

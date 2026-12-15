@@ -45,7 +45,10 @@ export default function MatchGame({
   words,
   bestMs,
   onExit,
+  onDone,
 }: {
+  /** Gói "Giao ôn tập": báo kết quả lượt chơi để tính điểm cuộc đua */
+  onDone?: (r: { seconds: number; misses: number }) => void;
   /** Đã sắp xếp: đến hạn trước. Cần ít nhất 6 từ có nghĩa. */
   words: SessionWord[];
   bestMs: number | null;
@@ -106,6 +109,7 @@ export default function MatchGame({
     setEndMs(ms);
     setPhase("done");
     sfx.finish();
+    onDone?.({ seconds: ms / 1000, misses: m });
     chon.forEach((w, i) =>
       void recordVocabReview({ outcome: { kind: "quiz", word: w.word, correct: !missed.has(i), quizType: "match" } })
     );

@@ -16,7 +16,7 @@ import { vnTodayKey } from "@/lib/homework/library";
 import { makeId, makeSlug } from "./deck";
 import { bamViDu } from "./wordform";
 import { loiBoPhuongAn } from "./wordform-check";
-import { isPack, orderModes } from "./hw-pack";
+import { isPack, packModes } from "./hw-pack";
 
 export interface FoundPack {
   hw: Homework;
@@ -36,7 +36,7 @@ export function packsIn(hw: Homework): Omit<FoundPack, "hw">[] {
   for (const sec of HW_SECTION_KEYS) {
     const items = (hw[sec] as HwItem[] | undefined) ?? [];
     items.forEach((item, index) => {
-      if (isPack(item)) out.push({ sec, index, item, modes: orderModes(item.modes!) });
+      if (isPack(item)) out.push({ sec, index, item, modes: packModes(item.modes!) });
     });
   }
   return out;
@@ -64,7 +64,8 @@ export async function findPack(code: string, deckId: string, hwId?: string | nul
   return null;
 }
 
-export async function packCards(deckId: string) {
+/** Thẻ của gói; `words` (gói ôn một số từ) thì chỉ lấy các từ đó. */
+export async function packCards(deckId: string, words?: string[]) {
   const deck = await prisma.vocabDeck.findUnique({
     where: { id: deckId },
     select: {
@@ -82,7 +83,10 @@ export async function packCards(deckId: string) {
   if (!deck) return null;
   // Bộ có từ trùng (hai thẻ cùng word_key) thì giữ thẻ đầu: tiến độ khoá theo từ.
   const seen = new Set<string>();
-  const cards = deck.cards.filter((c) => (seen.has(c.wordKey) ? false : (seen.add(c.wordKey), true)));
+  const chi = words?.length ? new Set(words) : null;
+  const cards = deck.cards
+    .filter((c) => (seen.has(c.wordKey) ? false : (seen.add(c.wordKey), true)))
+    .filter((c) => !chi || chi.has(c.wordKey));
   return { id: deck.id, title: deck.title, cards };
 }
 

@@ -49,6 +49,7 @@ export default function PracticeRunner({
   top,
   onAnswer,
   onDone,
+  onShow,
 }: {
   mode: QuizType;
   index: number;
@@ -61,6 +62,8 @@ export default function PracticeRunner({
   top: (pct: number, count: string) => React.ReactNode;
   onAnswer: (wordKey: string, correct: boolean, ms: ModeState) => void;
   onDone: (ms: ModeState) => void;
+  /** Câu mới vừa hiện (để đo thời gian trả lời cho cuộc đua) */
+  onShow?: (wordKey: string) => void;
 }) {
   /** Từ ra được câu dạng này — thẻ thiếu ảnh/ví dụ thì bỏ qua ở dạng đó. */
   const eligible = useMemo(
@@ -129,6 +132,14 @@ export default function PracticeRunner({
   const nghe = useCallback(() => {
     if (cau) void playWord(cau.word, card?.audioUrl ?? undefined);
   }, [cau, card]);
+
+  const onShowRef = useRef(onShow);
+  useEffect(() => {
+    onShowRef.current = onShow;
+  });
+  useEffect(() => {
+    if (cau) onShowRef.current?.(cau.wordKey);
+  }, [cau, luot]);
 
   // Dạng nghe: tự đọc khi câu hiện ra.
   useEffect(() => {

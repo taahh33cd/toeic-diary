@@ -36,7 +36,18 @@ const spawnMs = (lv: number) => Math.max(1200, 2800 - (lv - 1) * 220);
  * 3 mạng; cứ 5 từ cấp tăng một, rơi nhanh hơn. Từ để rơi xuống đáy ghi là
  * trả lời sai vào lịch ôn — nên phiên ôn sau sẽ gặp lại.
  */
-export default function RainGame({ words, best, onExit }: { words: SessionWord[]; best: number | null; onExit: () => void }) {
+export default function RainGame({
+  words,
+  best,
+  onExit,
+  onDone,
+}: {
+  words: SessionWord[];
+  best: number | null;
+  onExit: () => void;
+  /** Gói "Giao ôn tập": báo kết quả lượt chơi để tính điểm cuộc đua */
+  onDone?: (r: { cleared: number }) => void;
+}) {
   const nguon = useMemo(() => words.filter((w) => w.meaningVi && /^[a-z][a-z' -]*$/i.test(w.word)).slice(0, 40), [words]);
   const [phase, setPhase] = useState<"intro" | "play" | "done">("intro");
   const [drops, setDrops] = useState<Drop[]>([]);
@@ -54,6 +65,10 @@ export default function RainGame({ words, best, onExit }: { words: SessionWord[]
   const field = useAnimationControls();
   const g = useRef({ drops: [] as Drop[], last: 0, lastSpawn: 0, id: 0, cleared: 0, lives: LIVES, ended: false });
   const inputRef = useRef<HTMLInputElement>(null);
+  const onDoneRef = useRef(onDone);
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  });
   const level = 1 + Math.floor(cleared / 5);
 
   const ketThuc = useCallback(() => {
@@ -62,6 +77,7 @@ export default function RainGame({ words, best, onExit }: { words: SessionWord[]
     s.ended = true;
     setPhase("done");
     sfx.finish();
+    onDoneRef.current?.({ cleared: s.cleared });
     finishGame({ kind: "rain", cleared: s.cleared, level: 1 + Math.floor(s.cleared / 5) })
       .then(setKq)
       .catch(() => setLoi(true));

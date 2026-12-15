@@ -17,6 +17,12 @@ export interface HwItem {
   minutes?: number;
   /** Bài riêng giao thêm cho HV này (không có trong bản BTVN của lớp). */
   personal?: boolean;
+  /** Gói "Giao ôn tập": id cuộc đua (vocab_review_runs) — điểm từng câu gửi về đó. */
+  review?: string;
+  /** Gói bỏ phần lật thẻ (Học), vào thẳng Luyện nhớ. */
+  skipLearn?: boolean;
+  /** Chỉ ôn các từ này (wordKey) thay vì cả bộ. */
+  words?: string[];
 }
 
 export interface Homework {

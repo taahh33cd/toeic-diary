@@ -1311,6 +1311,51 @@ model VocabHwProgress {
   @@map("vocab_hw_progress")
 }
 
+/// Một lần giao ôn tập bộ từ + cuộc đua trên lớp (lib/vocab/review-run.ts)
+model VocabReviewRun {
+  id           String    @id
+  code         String
+  deckId       String    @map("deck_id")
+  teacherId    String    @map("teacher_id")
+  title        String
+  hwId         String    @map("hw_id")
+  modes        String[]  @default([])
+  learn        Boolean   @default(false)
+  words        String[]  @default([])
+  classIds     String[]  @default([]) @map("class_ids")
+  codes        String[]  @default([])
+  status       String    @default("lobby")
+  timeLimitSec Int?      @map("time_limit_sec")
+  startedAt    DateTime? @map("started_at")
+  endedAt      DateTime? @map("ended_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@index([code, status])
+  @@index([teacherId, createdAt(sort: Desc)])
+  @@map("vocab_review_runs")
+}
+
+model VocabReviewPlayer {
+  runId       String    @map("run_id")
+  userId      String    @map("user_id")
+  studentCode String    @map("student_code")
+  name        String
+  score       Int       @default(0)
+  answered    Int       @default(0)
+  correct     Int       @default(0)
+  streak      Int       @default(0)
+  bestStreak  Int       @default(0) @map("best_streak")
+  progress    Int       @default(0)
+  wrong       Json      @default("{}")
+  live        Boolean   @default(false)
+  joinedAt    DateTime  @default(now()) @map("joined_at")
+  finishedAt  DateTime? @map("finished_at")
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  @@id([runId, userId])
+  @@map("vocab_review_players")
+}
+
 /// Tuỳ chỉnh Học / Ôn từ vựng của từng người (lib/vocab/settings.ts)
 model VocabUserSettings {
   userId    String   @id @map("user_id")

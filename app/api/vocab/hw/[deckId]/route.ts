@@ -34,7 +34,7 @@ export async function GET(req: NextRequest, { params }: Ctx) {
   try {
     const p = await findPack(gate.code, deckId, hwId);
     if (!p) return NextResponse.json({ error: "Không tìm thấy bài tập này trong BTVN của bạn" }, { status: 404 });
-    const deck = await packCards(deckId);
+    const deck = await packCards(deckId, p.item.words);
     if (!deck || deck.cards.length === 0) {
       return NextResponse.json({ error: "Bộ thẻ không còn hoặc chưa có thẻ — báo giáo viên nhé" }, { status: 404 });
     }
@@ -53,6 +53,8 @@ export async function GET(req: NextRequest, { params }: Ctx) {
       forms,
       state: normState(row?.state),
       done: !!row?.doneAt,
+      skipLearn: !!p.item.skipLearn,
+      review: p.item.review ?? null,
       vdtv: vdtvAfter(p.hw[p.sec] as HwItem[] | undefined, p.index),
     });
   } catch (e) {
@@ -89,7 +91,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   try {
     const p = await findPack(gate.code, deckId, parsed.data.hw);
     if (!p) return NextResponse.json({ error: "Không tìm thấy bài tập" }, { status: 404 });
-    const deck = await packCards(deckId);
+    const deck = await packCards(deckId, p.item.words);
     if (!deck) return NextResponse.json({ error: "Bộ thẻ không còn" }, { status: 404 });
 
     const key = { userId: gate.userId, hwId: p.hw.id, deckId };
@@ -104,8 +106,10 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
     for (const m of Object.keys(next.modes)) if (!p.modes.includes(m)) delete next.modes[m];
     const state: PackState = mergeState(normState(row?.state), next);
     // "Xong phần Học" do server tự tính: lật đủ mọi thẻ.
-    state.learnDone = state.learnDone || [...keys].every((k) => state.flipped.includes(k));
+    state.learnDone = state.learnDone || !!p.item.skipLearn || [...keys].every((k) => state.flipped.includes(k));
     if (!state.learnDone) state.started = false;
+    // Gói ôn tập bỏ lật thẻ: vào thẳng Luyện nhớ
+    if (p.item.skipLearn) state.started = true;
 
     const done = packDone(state, p.modes);
     await prisma.vocabHwProgress.upsert({

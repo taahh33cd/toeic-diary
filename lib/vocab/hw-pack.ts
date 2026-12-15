@@ -14,6 +14,7 @@
 
 import type { HwItem } from "@/lib/firebase/types";
 import type { QuizType } from "./quiz";
+import { GAME_MODES } from "./review-run";
 
 /** Thứ tự làm cố định, dễ → khó: chọn trước gõ sau, nhìn chữ trước nghe sau. */
 export const MODE_ORDER: QuizType[] = [
@@ -47,6 +48,15 @@ export const PRACTICE_NAME = "Luyện nhớ";
 export function orderModes(modes: readonly string[]): QuizType[] {
   const set = new Set(modes);
   return MODE_ORDER.filter((m) => set.has(m));
+}
+
+/**
+ * Mọi hoạt động của một gói, đúng thứ tự làm: Luyện nhớ trước, game (chỉ có
+ * ở gói "Giao ôn tập", lib/vocab/review-run.ts) sau cùng.
+ */
+export function packModes(modes: readonly string[]): string[] {
+  const set = new Set(modes);
+  return [...orderModes(modes), ...GAME_MODES.filter((g) => set.has(g))];
 }
 
 export function isPack(item: Pick<HwItem, "deckId" | "modes"> | null | undefined): boolean {
