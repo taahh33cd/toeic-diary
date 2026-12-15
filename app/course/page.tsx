@@ -26,7 +26,6 @@ const SEPIA  = "#6B4C2A";
 const TERRA  = "#C4622D";
 const BORDER = "#D9C9B8";
 const SERIF  = "var(--font-display,'Lora',Georgia,serif)";
-const GRAIN_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E")`;
 
 export default async function CoursePage() {
   const user = await getCurrentUser();
@@ -46,8 +45,9 @@ export default async function CoursePage() {
         {/* Hero */}
         <section
           style={{
-            background: `${GRAIN_BG}, ${CREAM}`,
-            backgroundBlendMode: "multiply",
+            // Không dùng nền nhiễu hạt SVG (feTurbulence) ở đây: khối hero là phần tử
+            // LCP, vẽ filter đó làm LCP chậm ~2.5s trên mobile mà gần như không thấy.
+            background: CREAM,
             borderBottom: `1px solid ${BORDER}`,
             padding: "clamp(2.5rem,6vw,4rem) clamp(1rem,4vw,2rem)",
             textAlign: "center",
