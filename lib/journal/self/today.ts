@@ -39,6 +39,8 @@ export type SelfProfile = {
   level: number;
   totalXp: number;
   xpPct: number;
+  /** XP còn thiếu để lên cấp kế tiếp */
+  xpToNext: number;
 };
 
 export async function loadSelfProfile(userId: string, fallbackName: string): Promise<SelfProfile | null> {
@@ -70,6 +72,7 @@ export async function loadSelfProfile(userId: string, fallbackName: string): Pro
     level: p.level,
     totalXp: p.totalXp,
     xpPct: xpToNextLevel(p.totalXp).pct,
+    xpToNext: Math.max(0, xpToNextLevel(p.totalXp).next - p.totalXp),
   };
 }
 
