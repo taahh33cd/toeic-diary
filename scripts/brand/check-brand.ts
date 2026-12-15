@@ -96,6 +96,7 @@ function checkCopy() {
     "components/shared/InstallBanner.tsx",
     "components/admin/Sidebar.tsx",
     "components/admin/HwExportModal.tsx",
+    "public/sw.js", // trang /offline đã cache + tiêu đề push mặc định
   ]) if (OLD_BRAND.test(read(p))) errors.push(`${p}: còn H² / Anh Hiếu`);
 
   const manifest = JSON.parse(read("public/manifest.json"));
@@ -103,6 +104,8 @@ function checkCopy() {
   if (!manifest.icons?.some((i: { src: string; purpose?: string }) => i.src === "/icon-maskable-512.png" && i.purpose === "maskable"))
     errors.push("public/manifest.json: thiếu icon maskable /icon-maskable-512.png");
   if (!/apple:\s*"\/apple-icon\.png"/.test(read("app/layout.tsx"))) errors.push("app/layout.tsx: icons.apple phải là /apple-icon.png (iOS không đọc SVG)");
+  // Đổi nội dung trang /offline thì phải đổi version cache, nếu không máy đã cài giữ bản cũ
+  if (/mytoeicdiary-shell-v6\b/.test(read("public/sw.js"))) errors.push("public/sw.js: cache shell vẫn v6, máy đã cài sẽ giữ trang offline cũ");
   // Ảnh chia sẻ (next/og)
   for (const p of ["app/home/opengraph-image.tsx", "components/journal/self/RecapImage.tsx"]) {
     const src = read(p);

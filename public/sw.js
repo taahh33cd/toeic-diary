@@ -2,7 +2,7 @@
 // Handles Web Push notifications and offline caching.
 
 // Đổi số này khi sửa chiến lược cache. Đổi tên thì activate dưới dọn bản cũ.
-const SHELL = "mytoeicdiary-shell-v6";
+const SHELL = "mytoeicdiary-shell-v7"; // v7: trang /offline đổi sang logo TOEIC Diary
 const TRANG = "mytoeicdiary-pages-v6";
 const TINH = "mytoeicdiary-static-v6";
 const DUNG = [SHELL, TRANG, TINH];
@@ -122,7 +122,7 @@ self.addEventListener("fetch", (event) => {
 
 // ── Push notification handler ─────────────────────────────────────────────────
 self.addEventListener("push", (event) => {
-  let title = "Anh Hiếu²";
+  let title = "TOEIC Diary";
   let body = "Bạn có thông báo mới";
   let url = "/journal";
   try {
