@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { LandingHeader } from "@/components/home/LandingHeader";
 import { Footer } from "@/components/layout/Footer";
@@ -6,6 +7,18 @@ import { tuLuyenStatus } from "@/components/course/TuLuyenPlans";
 import { prisma } from "@/lib/db/prisma";
 
 export const dynamic = "force-dynamic";
+
+const TITLE = "Khoá học TOEIC online & học nhóm Hà Nội – TOEIC Diary";
+const DESCRIPTION =
+  "Chọn khoá TOEIC phù hợp: Gói Tự luyện online từ 25k/tháng, học 1-1 với giáo viên, tự luyện có hướng dẫn hoặc học nhóm nhỏ tại Hà Nội.";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "/course" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/course", siteName: "TOEIC Diary", locale: "vi_VN", type: "website" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+};
 
 const CREAM  = "#FFFDF6";
 const INK    = "#3D2B1F";
