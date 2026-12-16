@@ -7,6 +7,6 @@ import { useJournalTheme } from "./ThemeProvider";
 export function JournalAreaBrand({ name }: { name?: string | null }) {
   const bookName = useJournalTheme().preview.bookName?.trim();
   return bookName
-    ? <AreaBrand href="/journal" area={bookName} compactOnMobile />
-    : <AreaBrand href="/journal" area="Nhật ký" name={name} compactOnMobile />;
+    ? <AreaBrand href="/journal" area={bookName} />
+    : <AreaBrand href="/journal" area="Nhật ký" name={name} />;
 }
