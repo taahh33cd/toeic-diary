@@ -113,8 +113,13 @@ function checkCopy() {
   if (!/npx playwright install chromium/.test(read("scripts/brand/rasterize.mjs"))) errors.push("scripts/brand/rasterize.mjs: thiếu hướng dẫn cài Playwright khi không tìm thấy");
   // Header các khu luyện tập (Dictation/Practice/Test/Skills/Lộ trình, Grammar, Reading, Subskills)
   // dùng logo có chữ V2 + tên khu (AreaBrand)
-  for (const p of ["components/layout/Header.tsx", "components/grammar/GrammarShell.tsx", "components/reading/ReadingBannerAndNav.tsx", "components/subskills/SubskillsHeader.tsx", "app/(student)/journal/layout.tsx"])
+  for (const p of ["components/layout/Header.tsx", "components/grammar/GrammarShell.tsx", "components/reading/ReadingBannerAndNav.tsx", "components/subskills/SubskillsHeader.tsx", "components/journal/JournalAreaBrand.tsx"])
     if (!read(p).includes("<AreaBrand")) errors.push(`${p}: header chưa dùng AreaBrand (logo V2 + tên khu)`);
+  // Nhật ký trên điện thoại: logo V2 quá rộng làm khuất tên học viên → dùng V1 (sổ đứng, hẹp) dưới 640px
+  { const jb = read("components/journal/JournalAreaBrand.tsx");
+    if ((jb.match(/<AreaBrand[^>]*compactOnMobile/g) ?? []).length !== (jb.match(/<AreaBrand/g) ?? []).length)
+      errors.push("components/journal/JournalAreaBrand.tsx: mọi AreaBrand cần compactOnMobile"); }
+  if (!/compactOnMobile[\s\S]*<BrandBook/.test(read("components/shared/AreaBrand.tsx"))) errors.push("components/shared/AreaBrand.tsx: compactOnMobile phải hiện V1 (BrandBook) trên màn hẹp");
   // Icon app dùng V1 (sổ đứng, tên trên bìa — bìa V1 là rect 96×112); favicon vẫn là cuốn sổ không chữ
   for (const p of ["public/icon-app.svg", "public/icon-maskable.svg"])
     if (!/<rect x="8" y="22" width="96" height="112"/.test(read(p))) errors.push(`${p}: icon app phải là V1 (sổ đứng có chữ)`);
