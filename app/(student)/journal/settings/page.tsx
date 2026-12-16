@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { isUsageExempt } from "@/lib/access";
 import { AppearanceSettings } from "@/components/journal/settings/AppearanceSettings";
+import { LanguageSettings } from "@/components/journal/settings/LanguageSettings";
 import { PushTestButton } from "./_push-test";
 
 export const metadata: Metadata = { title: "Cài đặt" };
@@ -23,6 +24,8 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-8 max-w-xl">
       <PageHeading title="Cài đặt" note="Tuỳ chỉnh trải nghiệm học tập của bạn." />
+
+      <LanguageSettings />
 
       <AppearanceSettings studentName={studentName} expired={expired} />
 

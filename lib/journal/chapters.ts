@@ -99,7 +99,7 @@ export const CHAPTERS: Chapter[] = [
   {
     id: "admin",
     labelVi: "Hành chính",
-    labelEn: "Admin",
+    labelEn: "Account",
     Icon: IconFee,
     pages: [
       { href: "/journal/fee", pathname: "/journal/fee", labelVi: "Học phí", labelEn: "Fees", Icon: IconFee },

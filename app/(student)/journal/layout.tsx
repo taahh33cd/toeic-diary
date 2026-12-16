@@ -18,6 +18,7 @@ import { LocaleProvider } from "@/hooks/useLocale";
 import { JournalThemeWrapper } from "@/components/journal/ThemeProvider";
 import { isUsageExempt } from "@/lib/access";
 import { effectivePrefs } from "@/lib/journal/prefs";
+import { getLocaleState } from "@/lib/i18n/server";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +50,7 @@ export default async function JournalLayout({
     update: {},
     select: {
       studentCode: true, displayName: true, journalTheme: true, journalPrefs: true,
-      role: true, enrolledCourses: true, premiumUntil: true,
+      role: true, enrolledCourses: true, premiumUntil: true, uiLocale: true,
     },
   });
   // Chưa có mã học viên (Gói Tự luyện, tài khoản dùng thử): nhật ký tự học —
@@ -60,9 +61,10 @@ export default async function JournalLayout({
   // (dữ liệu đã lưu vẫn giữ, gia hạn là hiện lại).
   const canCustomize = isUsageExempt(profile);
   const prefs = effectivePrefs(profile.journalPrefs, profile.journalTheme, canCustomize);
+  const lang = await getLocaleState("journal", profile.uiLocale);
 
   return (
-    <LocaleProvider>
+    <LocaleProvider locale={lang.locale} pref={lang.pref} switchable={lang.switchable}>
     <JournalThemeWrapper
       className="theme-journal journal-paper min-h-screen flex flex-col"
       initialPrefs={prefs}

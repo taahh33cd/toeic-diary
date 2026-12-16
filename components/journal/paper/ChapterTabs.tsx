@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { LanguageToggle } from "@/components/journal/LanguageToggle";
 import { useLocale } from "@/hooks/useLocale";
 import { useNavBadges } from "@/hooks/firebase/useNavBadges";
 import { activeChapter, chaptersFor, pageMatches, vocabPageBadge, type Chapter, type ChapterSet } from "@/lib/journal/chapters";
@@ -158,10 +157,6 @@ export function ChapterTabs({ studentCode, set = "enrolled" }: { studentCode?: s
             );
           })}
 
-          <div className="flex-1" />
-          <div className="pb-1.5 pl-2">
-            <LanguageToggle />
-          </div>
         </div>
       </nav>
 

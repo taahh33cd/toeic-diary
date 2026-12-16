@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut, BookOpen, Settings } from "lucide-react";
+import { LogOut, BookOpen, Settings, Languages } from "lucide-react";
+import { useLocale } from "@/hooks/useLocale";
 import { createClient } from "@/lib/supabase/client";
 
 interface UserAvatarMenuProps {
@@ -59,9 +60,10 @@ export function UserAvatarMenu({
   }
 
   // Chỉ việc của tài khoản — chuyển khu đã có thanh AreaNav / AreaGrid
+  const { t, pref, switchable, setLocale, pending } = useLocale();
   const NAV_ITEMS = [
-    { href: "/journal/vocab",    icon: <BookOpen size={15} aria-hidden />, label: "Từ vựng đã lưu" },
-    { href: "/journal/settings", icon: <Settings size={15} aria-hidden />, label: "Cài đặt" },
+    { href: "/journal/vocab",    icon: <BookOpen size={15} aria-hidden />, label: t("Từ vựng đã lưu", "Saved words") },
+    { href: "/journal/settings", icon: <Settings size={15} aria-hidden />, label: t("Cài đặt", "Settings") },
   ];
 
   return (
@@ -70,7 +72,7 @@ export function UserAvatarMenu({
       <button
         ref={btnRef}
         onClick={() => setOpen((v) => !v)}
-        aria-label="Menu tài khoản"
+        aria-label={t("Menu tài khoản", "Account menu")}
         aria-expanded={open}
         aria-haspopup="menu"
         style={{
@@ -99,7 +101,7 @@ export function UserAvatarMenu({
       {open && (
         <div
           role="menu"
-          aria-label="Tài khoản"
+          aria-label={t("Tài khoản", "Account")}
           style={{
             position: "absolute",
             right: 0,
@@ -157,6 +159,25 @@ export function UserAvatarMenu({
             </Link>
           ))}
 
+          {/* Ngôn ngữ giao diện — chỉ hiện khi đã có khu bật EN */}
+          {switchable && (
+            <button
+              role="menuitem"
+              disabled={pending}
+              onClick={() => setLocale(pref === "en" ? "vi" : "en")}
+              style={{
+                display: "flex", alignItems: "center", gap: 10, padding: "10px 16px", width: "100%",
+                fontSize: "0.875rem", color: "var(--text-secondary)", background: "transparent",
+                border: "none", cursor: "pointer", textAlign: "left", opacity: pending ? 0.6 : 1,
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "var(--bg-secondary)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
+            >
+              <Languages size={15} aria-hidden />
+              {pref === "en" ? "Giao diện tiếng Việt" : "English interface"}
+            </button>
+          )}
+
           <div style={{ height: 1, background: "var(--border)", margin: "0 8px" }} />
 
           {/* Sign out */}
@@ -185,7 +206,7 @@ export function UserAvatarMenu({
             }}
           >
             <LogOut size={15} aria-hidden />
-            Đăng xuất
+            {t("Đăng xuất", "Sign out")}
           </button>
         </div>
       )}
