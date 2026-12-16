@@ -13,6 +13,7 @@ import { fetchShadowState, saveShadowSentence, trackShadow } from "@/lib/shadow/
 import { buildSegmentWindows, LEAD_IN, type SegmentWindow } from "@/lib/practice/segment";
 import { IntonationText } from "./IntonationText";
 import { useRecorder } from "./useRecorder";
+import { usePracticeGuest } from "../guest";
 
 export interface ShadowSentence {
   id: string;
@@ -155,7 +156,9 @@ export function ShadowSection(input: ShadowInput) {
   const [done, setDone] = useState<Set<number>>(() => new Set());
   // Tiến độ đã lưu: câu đạt ở các lần trước, bài đã xong, số câu hôm nay cho streak.
   const [saved, setSaved] = useState<{ ids: Set<string>; lessonDone: boolean; today: number; goal: number } | null>(null);
-  const lessonId = input.lessonId;
+  // Bài mẫu cho khách (../guest.ts): không gọi API tiến độ / đo lường Shadow — mọi lần gọi đều chờ lessonId.
+  const guest = usePracticeGuest();
+  const lessonId = guest ? undefined : input.lessonId;
   const [fullscreen, setFullscreen] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
