@@ -56,8 +56,8 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         h2: "Cách luyện nghe TOEIC trên TOEIC Diary",
         items: [
-          { title: "Chép chính tả 4 cấp độ", text: "Bắt đầu bằng điền vài từ còn trống, rồi nâng dần lên chép cả câu. Audio lấy từ đề ETS thật, nên bạn quen đúng tốc độ và giọng đọc của bài thi." },
-          { title: "Part 2 theo loại câu hỏi", text: "Luyện riêng từng loại: câu hỏi Wh-, Yes/No, câu hỏi lựa chọn, câu hỏi đuôi, lời đề nghị, câu trần thuật. Mỗi câu có giải thích vì sao phương án bẫy sai." },
+          { title: "Chép chính tả theo cấp độ", text: "Bắt đầu bằng điền vài từ còn trống, rồi nâng dần lên chép cả câu (Part 3–4 thêm cấp tóm tắt ý có AI chấm). Audio lấy từ đề ETS thật, nên bạn quen đúng tốc độ và giọng đọc của bài thi." },
+          { title: "Part 2 theo loại câu hỏi", text: "10 nhóm luyện riêng: 7 loại câu hỏi Wh- (what, when, where, who, why, how, which), câu hỏi Yes/No, câu hỏi lựa chọn và câu hỏi đuôi, mỗi nhóm 3 cấp độ. Mỗi câu có giải thích vì sao phương án bẫy sai." },
           { title: "Part 3 và Part 4 theo hội thoại, bài nói", text: "Nghe sâu từng đoạn hội thoại và bài nói ngắn, tập bắt từ khoá trước khi nghe và định vị thông tin trả lời." },
           { title: "IPA và nghe theo cụm", text: "Khi nhật ký thấy bạn hay sót âm cuối hay từ nhỏ, nó gợi ý bài luyện phát âm IPA hoặc bài nghe theo cụm từ để sửa đúng chỗ đó." },
           { title: "Nhật ký lỗi tự động", text: "Mỗi bài nghe đều được ghi lại: loại lỗi, Part yếu nhất, điểm ước tính theo tuần. Bạn không phải tự ghi chép." },
@@ -93,7 +93,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "chep-chinh-ta-toeic",
     title: "Chép chính tả TOEIC online với audio đề ETS – TOEIC Diary",
     description:
-      "Luyện chép chính tả (dictation) TOEIC online với audio đề ETS thật, 4 cấp độ từ điền từ đến chép cả câu, chấm ngay và ghi lại từng lỗi nghe vào nhật ký.",
+      "Luyện chép chính tả (dictation) TOEIC online với audio đề ETS thật, từ điền từ đến chép cả câu, chấm ngay và ghi lại từng lỗi nghe vào nhật ký.",
     h1: "Chép chính tả TOEIC: luyện nghe từng từ với audio đề ETS",
     intro: [
       "Chép chính tả (dictation) là nghe một câu rồi gõ lại đúng từng từ. Cách luyện này chậm hơn nghe thụ động, nhưng là cách nhanh nhất để biết chính xác tai bạn đang bỏ lỡ điều gì.",
@@ -113,9 +113,9 @@ export const LANDING_PAGES: LandingPage[] = [
         ],
       },
       {
-        h2: "4 cấp độ chép chính tả trên TOEIC Diary",
+        h2: "Các cấp độ chép chính tả trên TOEIC Diary",
         paragraphs: [
-          "Bạn không phải chép cả câu ngay từ đầu. Mỗi bài có 4 cấp độ, nhích dần từ điền vài từ còn trống lên chép lại toàn bộ câu. Nhật ký đếm số bài bạn đạt từ 70 điểm ở từng cấp, để bạn biết khi nào nên lên cấp.",
+          "Bạn không phải chép cả câu ngay từ đầu. Part 1–2 (câu ngắn) có 2 cấp: điền từ và chép cả câu. Part 3–4 (đoạn dài) có 4 cấp: điền từ, nhiều chỗ trống, chép cả câu và tóm tắt ý bằng lời của bạn, có AI chấm. Nhật ký đếm số bài bạn đạt từ 70 điểm ở từng cấp, để bạn biết khi nào nên lên cấp.",
           "Lên được cấp chép cả câu là lúc tai tiến bộ rõ nhất: bạn bắt đầu nghe ra những từ trước đây chỉ là một khoảng mờ.",
         ],
       },

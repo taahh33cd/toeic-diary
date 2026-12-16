@@ -111,7 +111,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   manifest: "/manifest.json",
   icons: {
-    icon: "/icon.svg",
+    // favicon.ico (48×48) tự gắn từ app/favicon.ico. Thêm PNG 192×192 (bội số 48px
+    // như Google khuyến nghị) để logo cạnh kết quả tìm kiếm sắc nét.
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
     apple: "/apple-icon.png",
   },
   appleWebApp: {
