@@ -86,7 +86,7 @@ export function Header({ userEmail, userDisplayName, bg = "#4DA8DA" }: HeaderPro
 
         <div className="flex-1" />
 
-        <AreaNav colors={AREA_COLORS} />
+        <AreaNav colors={AREA_COLORS} labelsFrom={zone.tabs.length > 0 ? "2xl" : "xl"} />
 
         {/* Right side actions */}
         <div className={styles.actions}>

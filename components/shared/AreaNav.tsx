@@ -21,11 +21,15 @@ export type AreaNavColors = { fg: string; dim: string; accent: string };
 const cssVars = (c: AreaNavColors) =>
   ({ ["--an-fg" as string]: c.fg, ["--an-dim" as string]: c.dim, ["--an-accent" as string]: c.accent }) as React.CSSProperties;
 
+// Class viết nguyên chuỗi để Tailwind quét được
+const LABEL_FROM = { xl: "hidden xl:inline", "2xl": "hidden 2xl:inline" } as const;
+
 /**
- * Thanh chuyển khu trên header (≥1024px). Từ 1024–1279px chỉ còn icon.
- * Đặt trong hàng flex của header; tự kéo cao bằng header để gạch chân nằm ở đáy.
+ * Thanh chuyển khu trên header (≥1024px). Hẹp hơn mốc `labelsFrom` thì chỉ còn icon
+ * (rê chuột hiện tên). Header có tab riêng của khu dùng "2xl" (1536px) để tên khu
+ * cạnh logo không bị cắt. Tự kéo cao bằng header để gạch chân nằm ở đáy.
  */
-export function AreaNav({ colors, role }: { colors: AreaNavColors; role?: string | null }) {
+export function AreaNav({ colors, role, labelsFrom = "xl" }: { colors: AreaNavColors; role?: string | null; labelsFrom?: keyof typeof LABEL_FROM }) {
   const current = activeArea(usePathname());
   return (
     <nav aria-label="Areas" className="hidden lg:flex self-stretch shrink-0" style={cssVars(colors)}>
@@ -39,7 +43,7 @@ export function AreaNav({ colors, role }: { colors: AreaNavColors; role?: string
             title={a.label.en}
             aria-label={a.label.en}
             aria-current={on ? "page" : undefined}
-            className={`flex items-center gap-1.5 px-2.5 xl:px-3 border-b-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+            className={`flex items-center gap-1.5 px-2.5 border-b-2 text-sm font-semibold whitespace-nowrap transition-colors ${
               on
                 ? "text-[var(--an-fg)] border-[var(--an-accent)]"
                 : "text-[var(--an-dim)] border-transparent hover:text-[var(--an-fg)]"
@@ -47,7 +51,7 @@ export function AreaNav({ colors, role }: { colors: AreaNavColors; role?: string
             style={{ textDecoration: "none", paddingTop: 2 }}
           >
             <Icon size={16} aria-hidden="true" className="shrink-0" />
-            <span className="hidden xl:inline">{a.label.en}</span>
+            <span className={LABEL_FROM[labelsFrom]}>{a.label.en}</span>
           </Link>
         );
       })}

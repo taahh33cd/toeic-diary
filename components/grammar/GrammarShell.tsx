@@ -132,7 +132,7 @@ export function GrammarShell({ children, displayName, userEmail, userDisplayName
 
           </nav>
 
-          <AreaNav colors={AREA_COLORS} />
+          <AreaNav colors={AREA_COLORS} labelsFrom="2xl" />
 
           {/* Right side: avatar menu (all screens) + hamburger (mobile only) */}
           <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}>

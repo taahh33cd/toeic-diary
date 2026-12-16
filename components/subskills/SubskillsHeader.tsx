@@ -154,7 +154,7 @@ export function SubskillsHeader({
 
         </nav>
 
-        <AreaNav colors={AREA_COLORS} />
+        <AreaNav colors={AREA_COLORS} labelsFrom="2xl" />
 
         {/* Right side: theme toggle + avatar menu + menu button (<1024px) */}
         {/* zIndex above the drawer overlay (40) so the close button stays clickable */}
