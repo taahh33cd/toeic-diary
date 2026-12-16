@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test lib/journal/today/view.test.ts lib/journal/prefs.test.ts",
+    "test": "node --test lib/journal/today/view.test.ts lib/journal/prefs.test.ts lib/nav/areas.test.ts components/layout/header-zones.test.ts",
     "parse": "tsx scripts/parse-transcripts.ts",
     "upload-audio": "tsx scripts/upload-audio.ts",
     "import": "tsx scripts/import-content.ts",

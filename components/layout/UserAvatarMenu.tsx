@@ -3,15 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  LogOut,
-  BarChart2,
-  NotebookPen,
-  ClipboardList,
-  GraduationCap,
-  BookOpen,
-  Puzzle,
-} from "lucide-react";
+import { LogOut, BookOpen, Settings } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 interface UserAvatarMenuProps {
@@ -66,13 +58,10 @@ export function UserAvatarMenu({
     router.refresh();
   }
 
+  // Chỉ việc của tài khoản — chuyển khu đã có thanh AreaNav / AreaGrid
   const NAV_ITEMS = [
-    { href: "/journal",        icon: <NotebookPen  size={15} aria-hidden />, label: "Nhật ký học tập"   },
-    { href: "/progress",       icon: <BarChart2    size={15} aria-hidden />, label: "Tiến độ học tập"    },
-    { href: "/journal/vocab",  icon: <BookOpen     size={15} aria-hidden />, label: "Từ vựng đã lưu"     },
-    { href: "/grammar",        icon: <GraduationCap size={15} aria-hidden />, label: "Luyện ngữ pháp"   },
-    { href: "/subskills",      icon: <Puzzle       size={15} aria-hidden />, label: "Subskills Part 2"   },
-    { href: "/skills",         icon: <ClipboardList size={15} aria-hidden />, label: "Luyện đề"          },
+    { href: "/journal/vocab",    icon: <BookOpen size={15} aria-hidden />, label: "Từ vựng đã lưu" },
+    { href: "/journal/settings", icon: <Settings size={15} aria-hidden />, label: "Cài đặt" },
   ];
 
   return (

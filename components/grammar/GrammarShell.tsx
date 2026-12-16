@@ -3,42 +3,23 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Menu,
-  X,
-  LayoutGrid,
-  BookX,
-  BookOpen,
-  NotebookPen,
-  ClipboardList,
-  Headphones,
-  Puzzle,
-  Home,
-  Moon,
-  Sun,
-} from "lucide-react";
+import { Menu, X, LayoutGrid, BookX, Home, Moon, Sun } from "lucide-react";
 import { UserAvatarMenu } from "@/components/layout/UserAvatarMenu";
 import { useUIStore } from "@/stores/uiStore";
 import { TOPBAR_H } from "./scale";
 import { AreaBrand } from "@/components/shared/AreaBrand";
+import { AreaGrid, AreaNav } from "@/components/shared/AreaNav";
 
 const BG = "#1A4D35";           /* dark tropical green */
 const TEXT_ACTIVE   = "#FFD66B"; /* gold — retro contrast */
 const TEXT_INACTIVE = "rgba(255,214,107,0.65)";
-const TEXT_EXTERNAL = "rgba(255,214,107,0.45)";
+const AREA_COLORS = { fg: TEXT_ACTIVE, dim: TEXT_INACTIVE, accent: TEXT_ACTIVE };
 
 const NAV_INTERNAL = [
   { href: "/grammar",          label: "Tổng quan", icon: LayoutGrid, exact: true },
   { href: "/grammar/review",   label: "Câu sai",   icon: BookX },
 ];
 
-const NAV_EXTERNAL = [
-  { href: "/journal",          label: "Nhật ký",   icon: NotebookPen },
-  { href: "/dictation",        label: "Dictation", icon: Headphones },
-  { href: "/reading-practice", label: "Reading",   icon: BookOpen },
-  { href: "/subskills",        label: "Subskills", icon: Puzzle },
-  { href: "/skills",           label: "Luyện đề",  icon: ClipboardList },
-];
 
 function isActive(pathname: string, href: string, exact?: boolean) {
   return exact ? pathname === href : pathname.startsWith(href);
@@ -149,41 +130,9 @@ export function GrammarShell({ children, displayName, userEmail, userDisplayName
               );
             })}
 
-            {/* Divider */}
-            <div style={{ width: 1, height: 20, background: "rgba(255,239,179,0.2)", margin: "auto 0.65rem" }} />
-
-            {NAV_EXTERNAL.map(({ href, label, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.35rem",
-                  padding: "0 0.85rem",
-                  paddingBottom: "1px",
-                  fontSize: "0.875rem",
-                  fontWeight: 500,
-                  color: TEXT_EXTERNAL,
-                  textDecoration: "none",
-                  whiteSpace: "nowrap",
-                  borderBottom: "2px solid transparent",
-                  transition: "color 0.15s, border-color 0.15s",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = TEXT_ACTIVE;
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = TEXT_ACTIVE;
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = TEXT_EXTERNAL;
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "transparent";
-                }}
-              >
-                <Icon size={15} style={{ flexShrink: 0 }} />
-                {label}
-              </Link>
-            ))}
           </nav>
+
+          <AreaNav colors={AREA_COLORS} />
 
           {/* Right side: avatar menu (all screens) + hamburger (mobile only) */}
           <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}>
@@ -201,7 +150,7 @@ export function GrammarShell({ children, displayName, userEmail, userDisplayName
               <UserAvatarMenu userEmail={userEmail} userDisplayName={userDisplayName} />
             )}
             <button
-              className="md:hidden"
+              className="lg:hidden"
               onClick={() => setMenuOpen((v) => !v)}
               style={{
                 background: "none",
@@ -288,26 +237,7 @@ export function GrammarShell({ children, displayName, userEmail, userDisplayName
               );
             })}
             <div style={{ height: 1, background: "rgba(255,239,179,0.15)", margin: "0.3rem 0" }} />
-            {NAV_EXTERNAL.map(({ href, label, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.55rem",
-                  padding: "0.65rem 0.85rem",
-                  borderRadius: "var(--radius-md)",
-                  fontSize: "0.875rem",
-                  color: TEXT_EXTERNAL,
-                  textDecoration: "none",
-                }}
-              >
-                <Icon size={15} />
-                {label}
-              </Link>
-            ))}
+            <AreaGrid colors={AREA_COLORS} onNavigate={() => setMenuOpen(false)} />
           </nav>
         </>
       )}

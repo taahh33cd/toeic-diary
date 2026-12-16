@@ -78,6 +78,11 @@ export function JournalThemeWrapper({
           backgroundColor: vars["--bg-primary"],
           color: vars["--text-primary"],
           ...(vars as React.CSSProperties),
+          // Bản sao màu trang giấy: bìa sổ ghi đè --text-* thành trắng, menu nổi
+          // (avatar, chuông) trong bìa dùng các biến này để lấy lại màu giấy.
+          ["--sheet-text-primary" as string]: vars["--text-primary"],
+          ["--sheet-text-secondary" as string]: vars["--text-secondary"],
+          ["--sheet-bg-secondary" as string]: vars["--bg-secondary"],
           ...(font ? { ["--font-hand" as string]: font } : {}),
         }}
       >

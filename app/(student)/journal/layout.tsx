@@ -4,7 +4,9 @@ import { ViewTransition } from "react";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
 import { JournalAreaBrand } from "@/components/journal/JournalAreaBrand";
-import { NavSwitcher } from "@/components/shared/NavSwitcher";
+import { AreaNav } from "@/components/shared/AreaNav";
+import { JOURNAL_AREA_COLORS } from "@/components/journal/area-colors";
+import { UserAvatarMenu } from "@/components/layout/UserAvatarMenu";
 import { ChapterTabs } from "@/components/journal/paper/ChapterTabs";
 import { JournalMobileNav } from "@/components/journal/MobileNav";
 import { JournalNotificationBell } from "@/components/journal/JournalNotificationBell";
@@ -100,18 +102,25 @@ export default async function JournalLayout({
             </div>
           </div>
 
-          {/* Liên kết sang các khu khác — chỉ đủ chỗ từ 1024px trở lên */}
-          <div className="hidden lg:flex shrink-0 whitespace-nowrap">
-            <NavSwitcher orientation="horizontal" />
-          </div>
+          {/* Chuyển khu (≥1024px; dưới đó là nút ☰) */}
+          <AreaNav colors={JOURNAL_AREA_COLORS} role={profile.role} />
 
-          {/* Chuông thông báo (mọi cỡ) + menu cho màn hẹp */}
-          <div className="flex-1 flex items-center justify-end gap-1">
+          {/* Chuông thông báo + tài khoản (mọi cỡ) + menu cho màn hẹp */}
+          <div className="flex items-center justify-end gap-1.5 shrink-0">
             {profile.studentCode && (
               <JournalNotificationBell studentCode={profile.studentCode} />
             )}
+            {/* Menu nổi nền giấy: trả lại màu chữ giấy mà bìa đã ghi đè */}
+            <span style={{
+              display: "contents",
+              ["--text-primary" as string]: "var(--sheet-text-primary)",
+              ["--text-secondary" as string]: "var(--sheet-text-secondary)",
+              ["--bg-secondary" as string]: "var(--sheet-bg-secondary)",
+            }}>
+              <UserAvatarMenu userEmail={user.email ?? ""} userDisplayName={profile.displayName} />
+            </span>
             <div className="lg:hidden">
-              <JournalMobileNav />
+              <JournalMobileNav role={profile.role} />
             </div>
           </div>
         </div>

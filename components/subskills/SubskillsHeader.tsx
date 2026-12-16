@@ -3,30 +3,18 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Menu,
-  X,
-  LayoutGrid,
-  BarChart2,
-  NotebookPen,
-  ClipboardList,
-  Headphones,
-  GraduationCap,
-  BookOpen,
-  Home,
-  Moon,
-  Sun,
-} from "lucide-react";
+import { Menu, X, LayoutGrid, BarChart2, Home, Moon, Sun } from "lucide-react";
 import { UserAvatarMenu } from "@/components/layout/UserAvatarMenu";
 import { useUIStore } from "@/stores/uiStore";
 import { CONTAINER_MAX, FS } from "@/lib/ui/scale";
 import { AreaBrand } from "@/components/shared/AreaBrand";
+import { AreaGrid, AreaNav } from "@/components/shared/AreaNav";
 
 const TOPBAR_H    = 64;
 const BG          = "#1E5F8E";
 const TEXT_ACTIVE   = "#fff";
 const TEXT_INACTIVE = "rgba(255,255,255,0.65)";
-const TEXT_EXTERNAL = "rgba(255,255,255,0.42)";
+const AREA_COLORS = { fg: TEXT_ACTIVE, dim: TEXT_INACTIVE, accent: TEXT_ACTIVE };
 const LINK_PAD      = "0 clamp(0.45rem, 0.6vw, 0.85rem)";
 
 const NAV_INTERNAL = [
@@ -34,13 +22,6 @@ const NAV_INTERNAL = [
   { href: "/subskills/progress", label: "Tiến độ",   icon: BarChart2,   exact: false },
 ];
 
-const NAV_EXTERNAL = [
-  { href: "/journal",           label: "Nhật ký",   icon: NotebookPen   },
-  { href: "/dictation",         label: "Dictation", icon: Headphones    },
-  { href: "/grammar",           label: "Ngữ pháp",  icon: GraduationCap },
-  { href: "/reading-practice",  label: "Reading",   icon: BookOpen      },
-  { href: "/skills",            label: "Luyện đề",  icon: ClipboardList },
-];
 
 function isActive(pathname: string, href: string, exact?: boolean) {
   if (exact) return pathname === href;
@@ -171,47 +152,11 @@ export function SubskillsHeader({
             );
           })}
 
-          {/* Divider */}
-          <div style={{ width: 1, height: 20, background: "rgba(255,255,255,0.22)", margin: "auto 0.65rem" }} />
-
-          {NAV_EXTERNAL.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.35rem",
-                padding: LINK_PAD,
-                paddingBottom: "1px",
-                height: TOPBAR_H,
-                fontSize: FS.sm,
-                fontWeight: 500,
-                color: TEXT_EXTERNAL,
-                textDecoration: "none",
-                whiteSpace: "nowrap",
-                borderBottom: "2px solid transparent",
-                transition: "color 0.15s, border-color 0.15s",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLAnchorElement;
-                el.style.color = TEXT_ACTIVE;
-                el.style.borderBottomColor = TEXT_ACTIVE;
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLAnchorElement;
-                el.style.color = TEXT_EXTERNAL;
-                el.style.borderBottomColor = "transparent";
-              }}
-            >
-              <Icon size={15} className="hidden 2xl:block" style={{ flexShrink: 0 }} />
-              {label}
-            </Link>
-          ))}
         </nav>
 
-        {/* Right side: theme toggle + avatar menu + menu button (all screens — the drawer
-            lists every link, so nothing is lost if the desktop nav is clipped) */}
+        <AreaNav colors={AREA_COLORS} />
+
+        {/* Right side: theme toggle + avatar menu + menu button (<1024px) */}
         {/* zIndex above the drawer overlay (40) so the close button stays clickable */}
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0, position: "relative", zIndex: 46 }}>
           <button
@@ -239,6 +184,7 @@ export function SubskillsHeader({
             <UserAvatarMenu userEmail={userEmail} userDisplayName={userDisplayName} />
           )}
           <button
+            className="lg:hidden"
             onClick={() => setMenuOpen((v) => !v)}
             style={{
               background: "none",
@@ -328,26 +274,7 @@ export function SubskillsHeader({
               );
             })}
             <div style={{ height: 1, background: "rgba(255,255,255,0.18)", margin: "0.3rem 0" }} />
-            {NAV_EXTERNAL.map(({ href, label, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.55rem",
-                  padding: "0.65rem 0.85rem",
-                  borderRadius: 6,
-                  fontSize: FS.sm,
-                  color: TEXT_EXTERNAL,
-                  textDecoration: "none",
-                }}
-              >
-                <Icon size={15} />
-                {label}
-              </Link>
-            ))}
+            <AreaGrid colors={AREA_COLORS} onNavigate={() => setMenuOpen(false)} />
           </nav>
         </>
       )}

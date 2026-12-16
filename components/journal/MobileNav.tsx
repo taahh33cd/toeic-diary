@@ -1,19 +1,13 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { AreaGrid } from "@/components/shared/AreaNav";
+import { JOURNAL_AREA_COLORS } from "./area-colors";
 
-const NAV = [
-  { href: "/dictation",        label: "Dictation", emoji: "🎧" },
-  { href: "/grammar",          label: "Grammar",   emoji: "🎓" },
-  { href: "/reading-practice", label: "Reading",   emoji: "📖" },
-  { href: "/subskills",        label: "Subskills", emoji: "🧩" },
-  { href: "/skills",           label: "Luyện đề",  emoji: "📝" },
-];
-
-export function JournalMobileNav() {
+/** Nút ☰ trên bìa sổ (<1024px): bảng chọn khu dạng lưới. */
+export function JournalMobileNav({ role }: { role?: string | null }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
@@ -58,55 +52,20 @@ export function JournalMobileNav() {
       {/* Dropdown */}
       {open && (
         <div
-          role="menu"
-          aria-label="Điều hướng chính"
           style={{
             position: "absolute",
             right: 0,
             top: "calc(100% + 6px)",
+            width: "min(360px, calc(100vw - 24px))",
+            padding: 10,
             background: "var(--journal-header-bg, #3D2B1F)",
             border: "1px solid rgba(255,255,255,0.12)",
-            borderRadius: 10,
+            borderRadius: 14,
             boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
-            minWidth: 180,
-            overflow: "hidden",
             zIndex: 60,
           }}
         >
-          {NAV.map(({ href, label, emoji }, idx) => {
-            const active =
-              href === "/" ? pathname === "/" : pathname.startsWith(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                role="menuitem"
-                onClick={() => setOpen(false)}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  padding: "12px 16px",
-                  textDecoration: "none",
-                  fontSize: "0.88rem",
-                  fontWeight: 500,
-                  color: active
-                    ? "var(--accent-primary, #FF7A3D)"
-                    : "rgba(255,255,255,0.82)",
-                  background: active
-                    ? "rgba(255,122,61,0.12)"
-                    : "transparent",
-                  borderBottom:
-                    idx < NAV.length - 1
-                      ? "1px solid rgba(255,255,255,0.06)"
-                      : "none",
-                }}
-              >
-                <span style={{ fontSize: "1rem" }}>{emoji}</span>
-                {label}
-              </Link>
-            );
-          })}
+          <AreaGrid colors={JOURNAL_AREA_COLORS} role={role} onNavigate={() => setOpen(false)} />
         </div>
       )}
     </div>

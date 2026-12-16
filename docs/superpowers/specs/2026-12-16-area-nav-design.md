@@ -48,3 +48,9 @@ Mọi khu hiện cùng một thanh chuyển khu, với cùng tên và cùng icon
 ## Để người làm tự quyết
 - Cỡ icon và khoảng cách cụ thể (theo mockup).
 - Cách mỗi header nối `AreaGrid` vào menu sẵn có của mình.
+
+## Bổ sung đã duyệt (16/12)
+1. Dictation có tab riêng: Overview (`/dictation`, `/test`, `/series`) · Part Practice (`/practice`) · Progress (`/progress`). Mục Dictation trên thanh sáng ở cả các trang này. Thanh của Roadmap đổi tên khu thành "Roadmap".
+2. Menu tài khoản (`UserAvatarMenu`) chỉ còn: Từ vựng đã lưu, Cài đặt, Đăng xuất. Header dùng chung bỏ bản menu tự viết, dùng chung `UserAvatarMenu`.
+3. Nhật ký có thêm menu tài khoản (có Đăng xuất) trên bìa sổ. Bìa ghi đè màu chữ thành trắng, nên menu lấy lại màu giấy qua các biến `--sheet-*`.
+4. Gỡ trang `/dev/firebase-test`.
