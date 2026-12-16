@@ -24,6 +24,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 // [nguồn SVG, đích PNG, rộng, cao]
 const JOBS = [
   ["public/icon-app.svg", "public/icon-192.png", 192, 192],
+  ["public/icon.svg", "public/favicon-192.png", 192, 192], // favicon PNG (Google, tab): cuốn sổ không chữ
   ["public/icon-app.svg", "public/icon-512.png", 512, 512],
   ["public/icon-maskable.svg", "public/icon-maskable-512.png", 512, 512],
   ["public/icon-maskable.svg", "public/apple-icon.png", 180, 180], // iOS tự bo góc

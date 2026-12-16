@@ -44,6 +44,7 @@ function checkSvgs() {
 // [đường dẫn, rộng, cao] — PNG sinh bởi scripts/brand/rasterize.mjs
 const PNGS: [string, number, number][] = [
   ["public/icon-192.png", 192, 192],
+  ["public/favicon-192.png", 192, 192], // favicon cho Google/tab: cuốn sổ không chữ
   ["public/icon-512.png", 512, 512],
   ["public/icon-maskable-512.png", 512, 512],
   ["public/apple-icon.png", 180, 180],
@@ -121,6 +122,11 @@ function checkCopy() {
     if (!/className="flex sm:hidden[^"]*"><BrandBook/.test(ab) || !/className="hidden sm:flex[^"]*"><BrandLogo/.test(ab))
       errors.push("components/shared/AreaBrand.tsx: cần V1 (BrandBook) dưới 640px và V2 (BrandLogo) từ 640px"); }
   if (/compactOnMobile/.test(read("components/journal/JournalAreaBrand.tsx"))) errors.push("components/journal/JournalAreaBrand.tsx: còn compactOnMobile");
+  // Favicon: URL có số phiên bản (trình duyệt đã cache /icon.svg cũ "H²" tới 8 ngày) và PNG 192 là bản không chữ
+  { const lay = read("app/layout.tsx");
+    if (/url: "\/icon\.svg"/.test(lay)) errors.push("app/layout.tsx: favicon SVG cần ?v=… để trình duyệt bỏ bản cũ");
+    if (/url: "\/icon-192\.png"/.test(lay)) errors.push("app/layout.tsx: favicon PNG 192 phải là /favicon-192.png (không chữ), không phải icon app V1");
+    if (!/url: "\/favicon-192\.png\?v=/.test(lay)) errors.push("app/layout.tsx: thiếu favicon PNG /favicon-192.png?v=…"); }
   // Icon app dùng V1 (sổ đứng, tên trên bìa — bìa V1 là rect 96×112); favicon vẫn là cuốn sổ không chữ
   for (const p of ["public/icon-app.svg", "public/icon-maskable.svg"])
     if (!/<rect x="8" y="22" width="96" height="112"/.test(read(p))) errors.push(`${p}: icon app phải là V1 (sổ đứng có chữ)`);

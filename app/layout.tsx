@@ -113,9 +113,11 @@ export const metadata: Metadata = {
   icons: {
     // favicon.ico (48×48) tự gắn từ app/favicon.ico. Thêm PNG 192×192 (bội số 48px
     // như Google khuyến nghị) để logo cạnh kết quả tìm kiếm sắc nét.
+    // Favicon là cuốn sổ không chữ (icon app V1 có chữ chỉ dùng trong manifest).
+    // ?v= đổi URL để trình duyệt bỏ favicon cũ đã cache (/icon.svg cache tới 8 ngày).
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon-192.png?v=2", sizes: "192x192", type: "image/png" },
     ],
     apple: "/apple-icon.png",
   },
