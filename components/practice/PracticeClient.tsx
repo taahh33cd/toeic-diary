@@ -13,6 +13,7 @@ import type { WordTiming } from "@/lib/shadow/timing";
 import { VocabWarmup } from "./VocabWarmup";
 import { VocabSaveProvider } from "@/components/vocab/save/VocabSave";
 import { joinLabel } from "@/lib/vocab/save-source";
+import { PracticeGuestContext } from "./guest";
 
 interface Blank {
   id: string;
@@ -66,6 +67,8 @@ interface Props {
   initialLevel?: number;
   /** Nhãn nguồn khi lưu từ vào sổ, vd "Dictation · EST 2026 Test 1 · Part 3 · Questions 44–46" */
   vocabLabel?: string;
+  /** Bài mẫu công khai cho khách: không lưu tiến độ, không có Level 4 (xem ./guest.ts). */
+  guest?: boolean;
 }
 
 // Part 1 & 2: Level 1 (2 blanks, DB) + Level 2 (full dictation)
@@ -96,21 +99,22 @@ type ActiveLevel = 1 | 2 | 3 | 4;
 export function PracticeClient(props: Props) {
   const { lesson, vocabLabel } = props;
   return (
-    <VocabSaveProvider
-      source="dictation"
-      label={vocabLabel ?? joinLabel("Dictation", `Part ${lesson.partNumber}`, lesson.title)}
-    >
-      <PracticeClientInner {...props} />
-    </VocabSaveProvider>
+    <PracticeGuestContext.Provider value={!!props.guest}>
+      <VocabSaveProvider
+        source="dictation"
+        label={vocabLabel ?? joinLabel("Dictation", `Part ${lesson.partNumber}`, lesson.title)}
+      >
+        <PracticeClientInner {...props} />
+      </VocabSaveProvider>
+    </PracticeGuestContext.Provider>
   );
 }
 
-function PracticeClientInner({ lesson, userId, progressByLevel, nextLessonUrl, keyVocab, initialLevel }: Props) {
+function PracticeClientInner({ lesson, userId, progressByLevel, nextLessonUrl, keyVocab, initialLevel, guest }: Props) {
   const isPart12 = lesson.partNumber === 1 || lesson.partNumber === 2;
-  const LEVEL_INFO = isPart12 ? LEVEL_INFO_12 : LEVEL_INFO_34;
 
   const [warmupDone, setWarmupDone] = useState(false);
-  const maxLevel = isPart12 ? 2 : 4;
+  const maxLevel = isPart12 ? 2 : guest ? 3 : 4;
   const [activeLevel, setActiveLevel] = useState<ActiveLevel>(
     initialLevel && initialLevel >= 1 && initialLevel <= maxLevel ? (initialLevel as ActiveLevel) : 1,
   );
@@ -219,8 +223,8 @@ function PracticeClientInner({ lesson, userId, progressByLevel, nextLessonUrl, k
           })}
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-          {(LEVEL_INFO_34 as readonly { level: number; label: string; desc: string }[]).map(({ level, label, desc }) => {
+        <div className={`grid grid-cols-2 ${guest ? "md:grid-cols-3" : "md:grid-cols-4"} gap-4 mb-10`}>
+          {(LEVEL_INFO_34 as readonly { level: number; label: string; desc: string }[]).filter((l) => !guest || l.level !== 4).map(({ level, label, desc }) => {
             const prog = getProgress(level);
             const isActive = activeLevel === level;
             const done = prog?.status === "completed" && prog.bestScore >= 70;

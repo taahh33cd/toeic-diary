@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { RotateCcw, Play, Pause } from "lucide-react";
 import { saveProgress } from "@/app/actions/saveProgress";
+import { usePracticeGuest } from "./guest";
 import { getTimeSpent } from "@/stores/practiceStore";
 import { generateBlanks, GeneratedBlank } from "@/lib/generateBlanks";
 import { type VocabItem } from "./TranscriptVocabModal";
@@ -65,6 +66,7 @@ function cleanAnswer(answer: string) {
 }
 
 export function Level2Practice({ lessonId, audioUrl, sentences, startTime: sessionStart, transcriptFull, keyVocab, partNumber, onScored }: Props) {
+  const guest = usePracticeGuest();
   const seed = useMemo(() => Math.floor(Math.random() * 10000), []);
 
   const sentencesWithBlanks = useMemo(() =>
@@ -364,7 +366,7 @@ export function Level2Practice({ lessonId, audioUrl, sentences, startTime: sessi
     setSubmitted(true);
     onScored(score);
 
-    void saveProgress({
+    if (!guest) void saveProgress({
       lessonId,
       level: 2,
       score,

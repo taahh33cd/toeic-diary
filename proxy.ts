@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { LEGAL_PATHS, SITE_URL } from "@/lib/legal/info";
 import { LANDING_PATHS } from "@/lib/seo/landing-links";
+import { SAMPLE_PATHS } from "@/lib/seo/dictation-samples";
 
 const PROTECTED_PREFIXES = ["/test", "/vocabulary", "/progress"];
 
@@ -81,7 +82,7 @@ async function handle(request: NextRequest) {
   if (LEGAL_PATHS.includes(pathname)) return NextResponse.next({ request });
 
   // Trang đích SEO (lib/seo/landing-links.ts): tĩnh, công khai, không cần biết là ai.
-  if (LANDING_PATHS.includes(pathname)) return NextResponse.next({ request });
+  if (LANDING_PATHS.includes(pathname) || SAMPLE_PATHS.includes(pathname)) return NextResponse.next({ request });
 
   let supabaseResponse = NextResponse.next({ request });
 

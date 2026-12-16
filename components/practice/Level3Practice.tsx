@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { RotateCcw, Play, Pause } from "lucide-react";
 import { saveProgress } from "@/app/actions/saveProgress";
+import { usePracticeGuest } from "./guest";
 import { getTimeSpent } from "@/stores/practiceStore";
 import { Part2Result } from "./Part2Result";
 import { type VocabItem } from "./TranscriptVocabModal";
@@ -102,6 +103,7 @@ function countCorrectWords(wordResults: WordResult[]): number {
 }
 
 export function Level3Practice({ lessonId, audioUrl, sentences, partNumber, correctOption, explanation, startTime: sessionStart, dbLevel = 3, nextLessonUrl, transcriptFull, keyVocab, onScored }: Props) {
+  const guest = usePracticeGuest();
   const isPart2 = partNumber === 2;
   const [activeIdx, setActiveIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -438,7 +440,7 @@ export function Level3Practice({ lessonId, audioUrl, sentences, partNumber, corr
     setFinalScore(score);
     setSubmitted(true);
     onScored(score);
-    void saveProgress({
+    if (!guest) void saveProgress({
       lessonId,
       level: dbLevel,
       score,

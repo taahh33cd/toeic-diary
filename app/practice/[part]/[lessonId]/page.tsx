@@ -6,11 +6,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PracticeClient } from "@/components/practice/PracticeClient";
 import { joinLabel } from "@/lib/vocab/save-source";
-import type { VocabItem } from "@/components/practice/TranscriptVocabModal";
-import { ensureMinBlanks } from "@/lib/generateBlanks";
 import { isUsageExempt } from "@/lib/access";
-import { parseWordTimings } from "@/lib/shadow/timing";
-import { parseStressOverride } from "@/lib/shadow/prosody";
+import { findDictationLesson, lessonKeyVocab, toPracticeLessonData } from "@/lib/dictation/lesson-data";
 import { UsageGate } from "@/components/shared/UsageGate";
 
 const PART_INFO: Record<string, { label: string; partNumber: number }> = {
@@ -36,22 +33,7 @@ export default async function PartLessonPage({
   if (!user) redirect(`/auth/login?next=/practice/${part}/${lessonId}`);
 
   const [lesson, profile] = await Promise.all([
-    prisma.lesson.findUnique({
-      where: { id: lessonId },
-      include: {
-        sentences: {
-          orderBy: { orderIndex: "asc" },
-          include: { blanks: { orderBy: { position: "asc" } } },
-        },
-        blanks: false,
-        part: {
-          select: {
-            partNumber: true,
-            testSet: { select: { name: true } },
-          },
-        },
-      },
-    }),
+    findDictationLesson(lessonId),
     prisma.profile
       .findUnique({ where: { id: user.id }, select: { displayName: true, role: true, studentCode: true, enrolledCourses: true, premiumUntil: true, freeUsageSeconds: true } })
       .catch(() => null),
@@ -77,43 +59,7 @@ export default async function PartLessonPage({
     { status: string; score: number; bestScore: number; attempts: number }
   >;
 
-  let sentences = lesson.sentences.map((s) => ({
-    id: s.id,
-    orderIndex: s.orderIndex,
-    content: s.content,
-    startTime: s.startTime,
-    endTime: s.endTime,
-    speaker: s.speaker,
-    optionLabel: s.optionLabel ?? null,
-    wordTimings: parseWordTimings(s.wordTimings),
-    stressOverride: parseStressOverride(s.stressOverride),
-    isStarred: s.isStarred ?? null,
-    blanks: s.blanks.map((b) => ({
-      id: b.id,
-      position: b.position,
-      answer: b.answer,
-      hint: b.hint,
-    })),
-  }));
-
-  // Level 1 Part 2: ensure every sentence (Q + A + B + C) has ≥2 blanks
-  if (info.partNumber === 2) {
-    sentences = ensureMinBlanks(sentences, 2);
-  }
-
-  const lessonData = {
-    id: lesson.id,
-    title: lesson.title,
-    questionStart: lesson.questionStart,
-    questionEnd: lesson.questionEnd,
-    transcriptFull: lesson.transcriptFull,
-    audioUrl: lesson.audioUrl,
-    audioDuration: lesson.audioDuration,
-    partNumber: info.partNumber,
-    correctOption: lesson.correctOption ?? null,
-    explanation: lesson.explanation ?? null,
-    sentences,
-  };
+  const lessonData = toPracticeLessonData(lesson, info.partNumber);
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#f8f9ff" }}>
@@ -156,7 +102,7 @@ export default async function PartLessonPage({
           nextLessonUrl={nextLessonUrl}
           initialLevel={Number(levelParam) || 1}
           vocabLabel={joinLabel("Dictation", lesson.part.testSet.name, `Part ${lesson.part.partNumber}`, lesson.title)}
-          keyVocab={Array.isArray(lesson.keyVocabulary) ? (lesson.keyVocabulary as unknown as VocabItem[]) : null}
+          keyVocab={lessonKeyVocab(lesson)}
         />
       </main>
 

@@ -8,6 +8,7 @@ import { LANDING_LINKS } from "@/lib/seo/landing-links";
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
 import { ORGANIZATION, jsonLdHtml } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/legal/info";
+import { DICTATION_SAMPLES, samplePath } from "@/lib/seo/dictation-samples";
 
 // Cùng bảng màu trang home; TERRA là bản đậm đạt tương phản AA (xem docs/seo-home.md).
 const INK = "#3D2B1F", SEPIA = "#6B4C2A", TERRA = "#A84E1E", CREAM = "#FFFDF6", BEIGE = "#F5EFE6", BORDER = "#D9C9B8";
@@ -56,6 +57,10 @@ export function SeoLanding({ slug }: { slug: string }) {
   const p = getLandingPage(slug);
   const fromPrice = Math.round(Math.min(...PLANS.map(perMonth)) / 1000);
   const related = LANDING_LINKS.filter((l) => l.href !== `/${slug}`);
+  // Bài chép chính tả mẫu công khai: cả 5 bài ở trang chép chính tả / luyện nghe, bài cùng Part ở trang Part.
+  const samples = DICTATION_SAMPLES.filter(
+    (x) => slug === "chep-chinh-ta-toeic" || slug === "luyen-nghe-toeic" || slug === `toeic-part-${x.part}`,
+  );
 
   const jsonLd = [
     ORGANIZATION,
@@ -94,6 +99,24 @@ export function SeoLanding({ slug }: { slug: string }) {
           <Link href="/auth/register" className="no-underline rounded-xl px-6 py-4 font-bold text-white" style={{ background: TERRA }}>Dùng thử miễn phí 120 phút →</Link>
           <Link href="/kiem-tra-trinh-do" className="no-underline rounded-xl px-5 py-3.5 font-bold" style={{ color: TERRA, border: `2px solid ${TERRA}` }}>Kiểm tra trình độ 5 phút</Link>
         </div>
+
+        {samples.length > 0 && (
+          <section className="mt-10 rounded-[22px] p-6" style={{ background: BEIGE, border: `1px solid ${BORDER}` }}>
+            <h2 className="font-bold m-0 mb-2" style={{ fontFamily: SERIF, fontSize: "clamp(20px, 3vw, 24px)", color: INK }}>
+              Làm thử chép chính tả ngay, không cần đăng ký
+            </h2>
+            <p className="m-0 mb-4 leading-relaxed" style={{ color: SEPIA }}>
+              {samples.length > 1 ? `${samples.length} bài mẫu` : "Bài mẫu"} lấy từ đề ETS 2026 Test 1, audio gốc, chấm ngay từng từ.
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {samples.map((x) => (
+                <Link key={x.slug} href={samplePath(x.slug)} className="no-underline inline-flex items-center min-h-11 rounded-xl px-4 font-bold text-[15px] text-white" style={{ background: TERRA }}>
+                  {x.label} →
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {p.sections.map((s) => <Section key={s.h2} s={s} />)}
 

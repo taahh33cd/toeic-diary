@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { RotateCcw, Play, Pause } from "lucide-react";
 import { saveProgress } from "@/app/actions/saveProgress";
+import { usePracticeGuest } from "./guest";
 import { getTimeSpent } from "@/stores/practiceStore";
 import { Part2Result } from "./Part2Result";
 import { ensureMinBlanks } from "@/lib/generateBlanks";
@@ -77,6 +78,7 @@ function cleanAnswer(answer: string) {
 }
 
 export function Level1Practice({ lessonId, audioUrl, sentences, partNumber, correctOption, explanation, startTime: sessionStart, nextLessonUrl, transcriptFull, keyVocab, onScored }: Props) {
+  const guest = usePracticeGuest();
   const isPart2 = partNumber === 2;
 
   // Ensure every sentence has at least 2 blanks; generate runtime if DB blanks are missing
@@ -418,7 +420,7 @@ export function Level1Practice({ lessonId, audioUrl, sentences, partNumber, corr
     setSubmitted(true);
     onScored(score);
 
-    void saveProgress({
+    if (!guest) void saveProgress({
       lessonId,
       level: 1,
       score,
