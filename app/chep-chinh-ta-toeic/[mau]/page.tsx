@@ -88,6 +88,9 @@ export default async function DictationSamplePage({ params }: { params: Promise<
           làm bài này trong nhật ký của bạn.
         </p>
 
+        {/* Màu nhấn/chữ mờ mặc định của giao diện luyện (#4DA8DA, #7FA3B5) chỉ đạt tương phản ~2.6
+            trên nền kem — trang công khai này dùng bản đậm cùng tông (≥4.5, WCAG AA). */}
+        <div style={{ ["--practice-accent" as string]: "#22729F", ["--text-muted" as string]: "#4F7385" }}>
         <PracticeClient
           lesson={toPracticeLessonData(lesson, sample.part)}
           userId=""
@@ -96,6 +99,7 @@ export default async function DictationSamplePage({ params }: { params: Promise<
           keyVocab={lessonKeyVocab(lesson)}
           guest
         />
+        </div>
 
         <section className="mt-14 rounded-[22px] p-7 text-center max-w-[860px] mx-auto" style={{ background: INK, color: CREAM }}>
           <h2 className="m-0 mb-3 font-bold" style={{ fontFamily: SERIF, fontSize: "clamp(22px, 3.4vw, 28px)" }}>

@@ -29,7 +29,12 @@ import {
   wordStatus,
   type SaveItemInput,
 } from "@/lib/vocab/save-client";
-import SessionRunner, { type SessionWord } from "@/components/vocab/session/SessionRunner";
+import dynamic from "next/dynamic";
+import type { SessionWord } from "@/components/vocab/session/SessionRunner";
+
+// Màn "Ôn ngay" chỉ mở khi bấm, nhưng kéo theo Firebase + framer-motion (~390KB):
+// nạp lúc cần để mọi trang có nút lưu từ (Dictation, bài mẫu…) không phải tải sẵn.
+const SessionRunner = dynamic(() => import("@/components/vocab/session/SessionRunner"), { ssr: false });
 
 type Access = "loading" | "ok" | "free" | "guest";
 type WState = { st: "saving" | "saved" | "error"; cardId?: string; created?: boolean };

@@ -8,6 +8,16 @@ import { fetchTtsBase64 } from "@/lib/tts";
 
 // ─── TTS ─────────────────────────────────────────────────────────────────────
 
+/**
+ * Trình duyệt chặn phát âm thanh khi trang chưa có thao tác nào (mở thẳng link):
+ * audio.play() bị từ chối rồi rơi xuống speechSynthesis — Chrome báo "deprecated".
+ * Vào bài bằng cú bấm (điều hướng trong app) thì vẫn tự đọc như cũ.
+ */
+function canAutoplay(): boolean {
+  if (typeof navigator === "undefined" || !("userActivation" in navigator)) return true;
+  return (navigator as Navigator & { userActivation: { hasBeenActive: boolean } }).userActivation.hasBeenActive;
+}
+
 function useTTS() {
   const [loading, setLoading] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -73,7 +83,7 @@ function FlashcardPhase({ vocab, onDone }: { vocab: VocabItem[]; onDone: () => v
   useEffect(() => {
     if (!hasAutoPlayed.current && card) {
       hasAutoPlayed.current = true;
-      void speak(card.word);
+      if (canAutoplay()) void speak(card.word);
     }
   }, [card, speak]);
 
@@ -184,7 +194,7 @@ function SpellPhase({ vocab, onDone }: { vocab: VocabItem[]; onDone: () => void 
   useEffect(() => {
     if (!hasAutoPlayed.current && card) {
       hasAutoPlayed.current = true;
-      void speak(card.word);
+      if (canAutoplay()) void speak(card.word);
     }
   }, [card, speak]);
 
