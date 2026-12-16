@@ -301,6 +301,210 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Thi thử TOEIC có miễn phí không?", a: "Bạn được dùng thử 120 phút, đủ để làm một đề. Sau đó Gói Tự luyện chỉ từ 25k/tháng mở toàn bộ đề." },
     ],
   },
+  // ── Part 1 ──────────────────────────────────────────────────────────────────
+  {
+    slug: "toeic-part-1",
+    title: "TOEIC Part 1 mô tả tranh: mẹo, bẫy và cách luyện – TOEIC Diary",
+    description:
+      "TOEIC Part 1 (6 câu mô tả tranh): các dạng tranh, bẫy hay gặp như âm giống nhau và câu bị động, mẹo đoán trước đáp án và cách luyện bằng chép chính tả audio đề ETS.",
+    h1: "TOEIC Part 1 mô tả tranh: mẹo, bẫy và cách luyện",
+    intro: [
+      "Part 1 là phần mở đầu bài thi TOEIC: 6 bức tranh, mỗi tranh có 4 câu mô tả chỉ được đọc một lần và không in trong đề. Bạn chọn câu mô tả đúng nhất.",
+      "Đây là Part dễ lấy điểm nhất, nhưng cũng dễ mất điểm oan vì vài âm nghe sót. Luyện đúng cách, bạn có thể đúng gần như trọn 6 câu.",
+    ],
+    sections: [
+      {
+        h2: "Các dạng tranh trong TOEIC Part 1",
+        items: [
+          { title: "Tranh một người", text: "Câu mô tả thường tập trung vào hành động: đang làm gì, đang cầm, nhìn, mặc gì." },
+          { title: "Tranh nhiều người", text: "Để ý hành động chung (đang họp, đang đi) và hành động riêng của từng người." },
+          { title: "Tranh đồ vật, cảnh không người", text: "Câu mô tả vị trí, trạng thái của đồ vật; hay dùng bị động như \"has been placed\", \"are stacked\"." },
+        ],
+      },
+      {
+        h2: "Những bẫy hay gặp ở Part 1",
+        bullets: [
+          "Âm nghe giống nhau: \"walking\" và \"working\", \"copy\" và \"coffee\". Phương án có từ nghe giống vật trong tranh thường là bẫy.",
+          "Đúng vật, sai hành động: câu nhắc đúng chiếc xe trong tranh nhưng nói người đàn ông đang lái, trong khi ông ấy chỉ đứng cạnh xe.",
+          "\"is being + V3\" và \"has been + V3\": \"is being painted\" là đang có người sơn; \"has been painted\" là đã sơn xong. Tranh không có người thì gần như không chọn \"is being\".",
+          "Sót đuôi -s, -ed: \"some chairs have been arranged\" nghe thành \"arrange\" là đổi hẳn nghĩa câu.",
+        ],
+      },
+      {
+        h2: "Mẹo làm TOEIC Part 1",
+        items: [
+          { title: "Nhìn tranh trước", text: "Tận dụng lúc đọc hướng dẫn để xem cả 6 tranh, đoán trước chủ ngữ và động từ có thể xuất hiện." },
+          { title: "Loại trừ khi nghe", text: "Nghe tới đâu loại tới đó: câu nào sai một chi tiết thì gạch ngay, không cần nhớ cả 4 câu." },
+          { title: "Ưu tiên câu mô tả chắc chắn", text: "Câu đúng mô tả những gì thấy rõ trong tranh, không đoán ý định hay cảm xúc của người trong tranh." },
+        ],
+      },
+      {
+        h2: "Luyện TOEIC Part 1 trên TOEIC Diary",
+        items: [
+          { title: "Chép chính tả Part 1", text: "Nghe từng câu mô tả trong đề ETS, điền từ còn trống rồi lên cấp chép cả câu. Mỗi bài chỉ vài phút." },
+          { title: "Luyện phát âm IPA", text: "Nguyên âm đơn, nguyên âm đôi và phụ âm, để phân biệt những cặp âm dễ nhầm như \"walking\" và \"working\"." },
+          { title: "Nhật ký lỗi", text: "Nhật ký ghi lại bạn hay sót âm nào (đuôi -ed, từ nhỏ…) và gợi ý bài sửa đúng lỗi đó." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "TOEIC Part 1 có bao nhiêu câu?", a: "6 câu. Mỗi câu là một bức tranh với 4 câu mô tả (A, B, C, D) chỉ đọc một lần và không in trong đề." },
+      { q: "Làm sao để không mất điểm Part 1?", a: "Nhìn tranh trước khi audio chạy, cẩn thận với các từ có âm giống nhau và phân biệt \"is being + V3\" với \"has been + V3\"." },
+      { q: "Người mới bắt đầu nên luyện Part 1 thế nào?", a: "Bắt đầu bằng chép chính tả Part 1 ở cấp điền từ: câu ngắn, có tranh hỗ trợ, giúp bạn quen tốc độ đọc của đề ETS." },
+      { q: "Luyện Part 1 trên TOEIC Diary có miễn phí không?", a: "Bạn được dùng thử 120 phút mọi bài luyện, không cần thẻ. Sau đó Gói Tự luyện chỉ từ 25k/tháng." },
+    ],
+  },
+
+  // ── Part 2 ──────────────────────────────────────────────────────────────────
+  {
+    slug: "toeic-part-2",
+    title: "TOEIC Part 2 hỏi đáp: mẹo theo từng loại câu hỏi – TOEIC Diary",
+    description:
+      "TOEIC Part 2 (25 câu hỏi – đáp): mẹo nghe theo từng loại câu hỏi Wh-, Yes/No, lựa chọn, câu hỏi đuôi, các bẫy hay gặp và cách luyện với 10 nhóm bài theo cấp độ.",
+    h1: "TOEIC Part 2 hỏi đáp: mẹo theo từng loại câu hỏi",
+    intro: [
+      "Part 2 có 25 câu: bạn nghe một câu hỏi hoặc câu nói, rồi chọn 1 trong 3 câu đáp. Không có tranh, không có chữ trong đề, mọi thứ chỉ được đọc một lần.",
+      "Nhiều người thấy Part 2 khó vì câu ngắn và nhanh. Nhưng câu hỏi Part 2 lặp lại một số loại quen thuộc; luyện theo từng loại là cách lên điểm nhanh nhất.",
+    ],
+    sections: [
+      {
+        h2: "Các loại câu hỏi trong TOEIC Part 2",
+        items: [
+          { title: "Câu hỏi Wh-", text: "What, When, Where, Who, Why, How, Which. Nghe thật rõ từ để hỏi ở đầu câu: hỏi When thì đáp án là thời gian, hỏi Where là nơi chốn." },
+          { title: "Câu hỏi Yes/No", text: "Bắt đầu bằng Do, Are, Have, Can… Đáp án đúng không nhất thiết có \"Yes\" hay \"No\"." },
+          { title: "Câu hỏi lựa chọn", text: "\"A or B?\" Đáp án thường chọn một bên, chọn cả hai, hoặc đưa ra phương án khác; hiếm khi trả lời Yes/No." },
+          { title: "Câu hỏi đuôi", text: "\"…, isn't it?\", \"…, don't you?\" Trả lời như câu hỏi Yes/No bình thường, tập trung vào nội dung." },
+        ],
+      },
+      {
+        h2: "Những bẫy hay gặp ở Part 2",
+        bullets: [
+          "Lặp lại từ trong câu hỏi: phương án nhắc lại đúng một từ trong câu hỏi thường là bẫy.",
+          "Từ có âm giống: hỏi về \"copy\" mà phương án nói về \"coffee\".",
+          "Trả lời Yes/No cho câu hỏi Wh-: hỏi \"Where…?\" mà đáp \"Yes, I did\" chắc chắn sai.",
+          "Sai thì hoặc sai người: hỏi về tương lai mà đáp bằng quá khứ, hỏi \"you\" mà đáp về \"he\".",
+        ],
+      },
+      {
+        h2: "Mẹo làm TOEIC Part 2",
+        items: [
+          { title: "Giữ từ để hỏi trong đầu", text: "Chỉ cần nhớ chắc từ để hỏi và động từ chính, phần còn lại của câu hỏi có thể nghe không trọn." },
+          { title: "Chấp nhận câu trả lời gián tiếp", text: "\"I'm not sure, let me check\", \"Ask Ms. Lee\" là những câu đáp đúng rất hay gặp, dù không trả lời thẳng." },
+          { title: "Loại trừ nhanh", text: "Gạch phương án sai ngay khi nghe; còn lại phương án hợp lý nhất thì chọn." },
+          { title: "Không tiếc câu đã qua", text: "Câu nào bỏ lỡ thì chọn tạm và tập trung câu tiếp theo, đừng để mất luôn câu sau." },
+        ],
+      },
+      {
+        h2: "Luyện TOEIC Part 2 trên TOEIC Diary",
+        paragraphs: [
+          "Phần luyện Part 2 chia thành 10 nhóm theo loại câu hỏi: 7 loại câu hỏi Wh-, câu hỏi Yes/No, câu hỏi lựa chọn và câu hỏi đuôi. Mỗi nhóm có 3 cấp độ dễ, vừa, khó, và mỗi câu đều có giải thích vì sao phương án bẫy sai.",
+          "Ngoài ra bạn có thể chép chính tả câu hỏi Part 2 trong đề ETS để quen tốc độ đọc. Nhật ký ghi lại loại câu hỏi bạn hay sai và gợi ý luyện đúng nhóm đó.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "TOEIC Part 2 có bao nhiêu câu?", a: "25 câu. Mỗi câu gồm một câu hỏi hoặc câu nói và 3 câu đáp (A, B, C), chỉ đọc một lần và không in trong đề." },
+      { q: "Vì sao Part 2 khó?", a: "Câu ngắn, đọc nhanh và không có gì để nhìn. Cách khắc phục là luyện theo từng loại câu hỏi để quen cách đáp của mỗi loại." },
+      { q: "Đáp án Part 2 có luôn trả lời thẳng câu hỏi không?", a: "Không. Câu đáp gián tiếp như \"Let me check\" hay hỏi ngược lại rất hay là đáp án đúng." },
+      { q: "Luyện Part 2 trên TOEIC Diary có giải thích không?", a: "Có. Mỗi câu giải thích vì sao đáp án đúng và vì sao từng phương án bẫy sai." },
+    ],
+  },
+
+  // ── Part 3 ──────────────────────────────────────────────────────────────────
+  {
+    slug: "toeic-part-3",
+    title: "TOEIC Part 3 hội thoại: mẹo nghe và cách luyện – TOEIC Diary",
+    description:
+      "TOEIC Part 3 (39 câu, 13 đoạn hội thoại): các dạng câu hỏi, mẹo đọc trước câu hỏi, bắt paraphrase, câu hỏi biểu đồ và cách luyện nghe sâu 5 bước với audio đề ETS.",
+    h1: "TOEIC Part 3 hội thoại: mẹo nghe và cách luyện",
+    intro: [
+      "Part 3 có 39 câu chia thành 13 đoạn hội thoại, mỗi đoạn 3 câu hỏi. Có đoạn 2 người, có đoạn 3 người, và một số câu kèm biểu đồ hay bảng thông tin.",
+      "Khác Part 1–2, câu hỏi và đáp án Part 3 được in trong đề. Biết cách đọc trước câu hỏi và nhận ra cách diễn đạt lại (paraphrase) là chìa khoá của Part này.",
+    ],
+    sections: [
+      {
+        h2: "Các dạng câu hỏi trong TOEIC Part 3",
+        bullets: [
+          "Câu hỏi chung: chủ đề cuộc hội thoại, người nói làm nghề gì, đang ở đâu. Thường trả lời trong vài câu đầu.",
+          "Câu hỏi chi tiết: thời gian, số lượng, lý do, vấn đề. Thông tin thường xuất hiện theo đúng thứ tự câu hỏi.",
+          "Câu hỏi hành động tiếp theo: người nói sẽ làm gì, đề nghị gì. Thường nằm ở cuối đoạn.",
+          "Câu hỏi ý định người nói: \"Why does the man say…?\" Phải hiểu câu nói trong ngữ cảnh, không dịch từng chữ.",
+          "Câu hỏi kèm hình: nhìn biểu đồ, bảng giá, lịch trình rồi ghép với thông tin nghe được.",
+        ],
+      },
+      {
+        h2: "Mẹo làm TOEIC Part 3",
+        items: [
+          { title: "Đọc trước 3 câu hỏi", text: "Trong lúc audio đọc câu hỏi đoạn trước, đọc lướt 3 câu hỏi của đoạn tiếp theo và gạch từ khoá." },
+          { title: "Bắt paraphrase", text: "Đáp án hiếm khi lặp đúng từ trong bài nghe. \"The meeting was postponed\" có thể thành \"An event has been rescheduled\"." },
+          { title: "Nghe theo thứ tự", text: "Thông tin trả lời câu 1, 2, 3 thường xuất hiện lần lượt. Bỏ lỡ câu 1 thì chuyển ngay sang câu 2." },
+          { title: "Chọn xong trước khi đoạn hết", text: "Chọn đáp án ngay khi nghe được, để còn thời gian đọc trước câu hỏi đoạn sau." },
+        ],
+      },
+      {
+        h2: "Luyện TOEIC Part 3 trên TOEIC Diary",
+        items: [
+          { title: "5 cấp độ kỹ năng", text: "Nền móng, Bắt tín hiệu, Paraphrase, Tốc độ & bẫy, Chống nhiễu. Bài tập gồm phân loại câu hỏi, đoán vị trí đáp án, đoán trước nội dung, nhận ra paraphrase, tìm bằng chứng và tránh bẫy." },
+          { title: "Nghe sâu 5 bước", text: "Làm 3 câu hỏi như đi thi; đọc transcript, tra từ mới; nghe theo transcript và đọc nhại; nghe chay không transcript; nghe đến khi gần như thuộc lời." },
+          { title: "Chép chính tả Part 3", text: "4 cấp: điền từ, nhiều chỗ trống, chép cả câu và tóm tắt ý có AI chấm, với audio hội thoại đề ETS." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "TOEIC Part 3 có bao nhiêu câu?", a: "39 câu, gồm 13 đoạn hội thoại, mỗi đoạn 3 câu hỏi với 4 phương án in sẵn trong đề." },
+      { q: "Có nên đọc câu hỏi Part 3 trước khi nghe không?", a: "Nên. Đọc trước 3 câu hỏi giúp bạn biết cần nghe thông tin gì, và thông tin thường xuất hiện theo thứ tự câu hỏi." },
+      { q: "Paraphrase trong Part 3 là gì?", a: "Là cách đáp án diễn đạt lại thông tin trong bài nghe bằng từ khác. Nhận ra paraphrase là kỹ năng quan trọng nhất để làm đúng Part 3–4." },
+      { q: "Nghe sâu là gì?", a: "Là cách luyện kỹ một đoạn hội thoại qua 5 bước, từ làm câu hỏi như đi thi đến nghe gần như thuộc lời, thay vì nghe lướt thật nhiều đoạn." },
+    ],
+  },
+
+  // ── Part 4 ──────────────────────────────────────────────────────────────────
+  {
+    slug: "toeic-part-4",
+    title: "TOEIC Part 4 bài nói: mẹo nghe và cách luyện – TOEIC Diary",
+    description:
+      "TOEIC Part 4 (30 câu, 10 bài nói): các loại bài nói hay gặp như thông báo, tin nhắn thoại, quảng cáo; mẹo đoán mục đích, câu hỏi biểu đồ và cách luyện với audio đề ETS.",
+    h1: "TOEIC Part 4 bài nói: mẹo nghe và cách luyện",
+    intro: [
+      "Part 4 là phần cuối của Listening: 30 câu, gồm 10 bài nói ngắn của một người, mỗi bài 3 câu hỏi. Giống Part 3, câu hỏi và đáp án được in trong đề, một số câu kèm biểu đồ hay bảng.",
+      "Bài nói Part 4 dài và liền mạch hơn hội thoại Part 3, không có người thứ hai để \"nghỉ\". Biết trước cấu trúc từng loại bài nói giúp bạn đoán được thông tin sẽ đến.",
+    ],
+    sections: [
+      {
+        h2: "Các loại bài nói hay gặp trong TOEIC Part 4",
+        items: [
+          { title: "Thông báo", text: "Ở sân bay, nhà ga, cửa hàng, công ty: thường có vấn đề, thay đổi và hướng dẫn người nghe làm gì." },
+          { title: "Tin nhắn thoại", text: "Người gọi giới thiệu bản thân, lý do gọi và đề nghị người nghe làm gì tiếp theo." },
+          { title: "Quảng cáo", text: "Sản phẩm hay dịch vụ gì, ưu đãi gì, áp dụng đến khi nào." },
+          { title: "Bản tin, dự báo", text: "Tin kinh doanh, giao thông, thời tiết: chú ý số liệu và nguyên nhân." },
+          { title: "Hướng dẫn, giới thiệu", text: "Hướng dẫn tham quan, giới thiệu diễn giả, mở đầu cuộc họp: chú ý trình tự và tên người." },
+        ],
+      },
+      {
+        h2: "Mẹo làm TOEIC Part 4",
+        items: [
+          { title: "Đoán loại bài nói từ câu hỏi", text: "Câu hỏi nhắc \"caller\" là tin nhắn thoại, \"listeners\" ở sân bay là thông báo. Biết loại bài giúp đoán cấu trúc." },
+          { title: "Câu đầu tiên rất quan trọng", text: "Mục đích bài nói, người nói là ai, người nghe là ai thường nằm ngay trong 1–2 câu đầu." },
+          { title: "Câu hỏi biểu đồ", text: "Nhìn biểu đồ trước để biết thông tin nào khác nhau giữa các dòng; đáp án thường ở cột bạn không nghe thấy trực tiếp." },
+          { title: "Ý định người nói", text: "\"What does the speaker mean when she says…?\" Đọc trước câu được trích, nghe kỹ câu trước và sau nó." },
+        ],
+      },
+      {
+        h2: "Luyện TOEIC Part 4 trên TOEIC Diary",
+        items: [
+          { title: "5 cấp độ kỹ năng Part 3 & 4", text: "Nền móng, Bắt tín hiệu, Paraphrase, Tốc độ & bẫy, Chống nhiễu, với bài nói lấy từ đề ETS 2026." },
+          { title: "Nghe sâu bài nói", text: "Luyện kỹ từng bài nói qua 5 bước: làm câu hỏi, đọc transcript, nghe và đọc nhại, nghe chay, nghe đến khi gần thuộc." },
+          { title: "Chép chính tả Part 4", text: "4 cấp: điền từ, nhiều chỗ trống, chép cả câu và tóm tắt ý có AI chấm." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "TOEIC Part 4 có bao nhiêu câu?", a: "30 câu, gồm 10 bài nói ngắn của một người, mỗi bài 3 câu hỏi với 4 phương án in sẵn trong đề." },
+      { q: "Part 4 khác Part 3 thế nào?", a: "Part 3 là hội thoại 2–3 người, Part 4 là bài nói của một người như thông báo, tin nhắn thoại, quảng cáo. Cách làm tương tự: đọc trước câu hỏi và bắt paraphrase." },
+      { q: "Làm sao để không bị đuối ở Part 4?", a: "Part 4 ở cuối phần Listening nên dễ mất tập trung. Luyện nghe sâu từng bài nói và làm đề full test tính giờ giúp bạn quen giữ sức." },
+      { q: "Luyện Part 4 trên TOEIC Diary có miễn phí không?", a: "Bạn được dùng thử 120 phút mọi bài luyện, không cần thẻ. Sau đó Gói Tự luyện chỉ từ 25k/tháng." },
+    ],
+  },
 ];
 
 /** Tên ngắn (breadcrumb, link liên quan) lấy từ LANDING_LINKS. */

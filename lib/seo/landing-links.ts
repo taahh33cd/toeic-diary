@@ -9,6 +9,10 @@ export const LANDING_LINKS = [
   { href: "/ngu-phap-toeic", label: "Ngữ pháp TOEIC" },
   { href: "/doc-hieu-toeic", label: "Đọc hiểu TOEIC Part 7" },
   { href: "/thi-thu-toeic", label: "Thi thử TOEIC online" },
+  { href: "/toeic-part-1", label: "TOEIC Part 1" },
+  { href: "/toeic-part-2", label: "TOEIC Part 2" },
+  { href: "/toeic-part-3", label: "TOEIC Part 3" },
+  { href: "/toeic-part-4", label: "TOEIC Part 4" },
 ] as const;
 
 export const LANDING_PATHS: readonly string[] = LANDING_LINKS.map((l) => l.href);
