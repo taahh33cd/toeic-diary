@@ -33,29 +33,29 @@
 - `type JournalPrefs`, `DEFAULT_PREFS`, `BOOK_NAME_MAX = 32`.
 - `parsePrefs(raw: unknown): JournalPrefs`, `effectivePrefs(stored: unknown, legacyTheme: string|null, canCustomize: boolean): JournalPrefs`, `deriveVars(header, accent, paper): Record<string,string>`, `themeVars(p: JournalPrefs): { vars: Record<string,string>; dark: boolean }`, `contrastRatio(a, b): number`, `fontStack(f): string`.
 
-- [ ] Test: parsePrefs(null/[]/42/{color:{kind:"preset",id:"nope"}}) → DEFAULT_PREFS; bookName `"  a\nb  "` → `"a b"`, 200 ký tự → 32; custom màu `"#abc"` → default, `"#a1b2c3"` → `"#A1B2C3"`; paper/font lạ → bỏ.
-- [ ] Test: effectivePrefs(custom, null, false) → DEFAULT_PREFS; (null, "ocean", true) → preset ocean; (null, "ocean", false) → default.
-- [ ] Test: themeVars preset warm = PRESET_VARS.warm (+ `--accent-on-dark`); preset mới & custom có đủ khoá của warm; custom paper `#101010` → `dark: true`, `--text-primary` sáng (lum > 0.6).
-- [ ] Chạy `npm test` → FAIL; viết code; chạy lại → PASS; commit.
+- [x] Test: parsePrefs(null/[]/42/{color:{kind:"preset",id:"nope"}}) → DEFAULT_PREFS; bookName `"  a\nb  "` → `"a b"`, 200 ký tự → 32; custom màu `"#abc"` → default, `"#a1b2c3"` → `"#A1B2C3"`; paper/font lạ → bỏ.
+- [x] Test: effectivePrefs(custom, null, false) → DEFAULT_PREFS; (null, "ocean", true) → preset ocean; (null, "ocean", false) → default.
+- [x] Test: themeVars preset warm = PRESET_VARS.warm (+ `--accent-on-dark`); preset mới & custom có đủ khoá của warm; custom paper `#101010` → `dark: true`, `--text-primary` sáng (lum > 0.6).
+- [x] Chạy `npm test` → FAIL; viết code; chạy lại → PASS; commit.
 
 ### Task 2: DB + API
 **Files:** Create `prisma/manual-migrations/032_journal_prefs.sql`, `app/api/journal/prefs/route.ts`; Modify `prisma/schema.prisma` (`journalPrefs Json? @map("journal_prefs")`); Delete `app/api/journal/theme/route.ts`.
-- [ ] Áp SQL `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS journal_prefs JSONB;` qua Supabase MCP; `npx prisma generate`.
-- [ ] PATCH: 401 chưa đăng nhập; 403 khi `!isUsageExempt`; lưu `parsePrefs(body)`; trả `{ ok, prefs }`.
-- [ ] `npx tsc --noEmit` sạch; commit.
+- [x] Áp SQL `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS journal_prefs JSONB;` qua Supabase MCP; `npx prisma generate`.
+- [x] PATCH: 401 chưa đăng nhập; 403 khi `!isUsageExempt`; lưu `parsePrefs(body)`; trả `{ ok, prefs }`.
+- [x] `npx tsc --noEmit` sạch; commit.
 
 ### Task 3: Hiển thị trong sổ
 **Files:** Modify `components/journal/ThemeProvider.tsx`, `app/(student)/journal/layout.tsx`, `app/globals.css`; Create `components/journal/JournalAreaBrand.tsx`.
 - Context: `{ saved, preview, canCustomize, setPreview(p), save(): Promise<boolean>, discard() }`. Wrapper gắn vars + `data-journal-paper`, `data-journal-dark`, `--font-hand` theo `preview`.
 - Layout chọn thêm `role, enrolledCourses, premiumUntil, journalPrefs`; truyền `effectivePrefs(...)`; bìa dùng `--accent-on-dark` thay `#FF7A3D`; `JournalAreaBrand` đọc `preview.bookName`.
 - CSS: `[data-journal-paper=grid|dots|plain]` trên `.journal-paper`; rule xanh/đỏ tối đổi sang `[data-journal-dark]`.
-- [ ] tsc sạch; chạy dev, đăng nhập TEST, sổ hiện y như cũ; commit.
+- [x] tsc sạch; chạy dev, đăng nhập TEST, sổ hiện y như cũ; commit.
 
 ### Task 4: Trang Cài đặt
 **Files:** Create `components/journal/settings/AppearanceSettings.tsx`; Modify `app/(student)/journal/settings/page.tsx`; Delete `components/journal/ThemePickerModal.tsx`, `components/journal/ThemePicker.tsx`.
 - Giống mockup: tên sổ (+3 gợi ý), tab Bộ màu / Tự phối (3 color input, cảnh báo khi `contrastRatio(accent, paper) < 2.2`), kiểu giấy, chữ tiêu đề, Lưu, Khôi phục mặc định. Không quyền: 🔒, nút → `/course/khoa-0`; `expired` → dòng gia hạn. Unmount → `discard()`.
-- [ ] Kiểm tay với TEST (desktop + 390px): đổi từng mục, Lưu, reload giữ nguyên; rời trang chưa lưu thì về cũ; commit.
+- [x] Kiểm tay với TEST (desktop + 390px): đổi từng mục, Lưu, reload giữ nguyên; rời trang chưa lưu thì về cũ; commit.
 
 ### Task 5: Deploy
-- [ ] `npm test`, `npx tsc --noEmit`, `npm run lint` (file đã sửa), `npm run build`.
+- [x] `npm test`, `npx tsc --noEmit`, `npm run lint` (file đã sửa), `npm run build`.
 - [ ] Push nhánh làm việc + `main`; chờ Vercel; kiểm live bằng TEST.
