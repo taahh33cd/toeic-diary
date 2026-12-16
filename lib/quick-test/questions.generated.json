@@ -2,23 +2,23 @@
  "source": "PRACTICE TEST EST 2024 — Test 2",
  "questions": [
   {
-   "id": "est-2024-test-2-3",
+   "id": "est-2024-test-2-2",
    "part": 1,
-   "audio": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/tests/ets-2024-test-2/q3-3.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-2/3.png",
+   "audio": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/tests/ets-2024-test-2/q2-2.mp3",
+   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-2/2.png",
    "imageWidth": null,
    "groupSize": 1,
    "prompt": null,
    "options": {
-    "A": "Some utensils have been discarded in a bin.",
-    "B": "Some bottles are being emptied into a sink.",
-    "C": "A rolling chair has been placed next to a counter.",
-    "D": "Some drawers have been left open."
+    "A": "Some window shutters are being replaced.",
+    "B": "A pillow is being arranged on a seat.",
+    "C": "An outdoor table is being cleared off.",
+    "D": "Some wooden boards are being painted."
    },
    "showText": false,
-   "answer": "C",
+   "answer": "B",
    "passage": null,
-   "reasoning": "Đáp án C\nLoại trừ phương án sai:\n- Loại (A) vì chứa thông tin không được thể hiện trong tranh - \"Some utensils have been discarded in a bin.\" (Một số đồ dùng bị bỏ vào thùng rác.)\n- Loại (B) vì chứa thông tin không được thể hiện trong tranh - \"Some bottles are being emptied into a sink.\" (Một số chai đang được đổ vào bồn rửa.). Phương án bẫy- Có sự xuất hiện của một vài cái chai trong tranh nhưng không có ai đang đổ chúng vào bồn rửa.\n- Loại (D) vì chứa thông tin không được thể hiện trong tranh - \" Some drawers have been left open.\" (Một số ngăn kéo đã bị mở.). Phương án bẫy - Có sự xuất hiện của những ngăn kéo trong tranh nhưng chúng đang trong trạng thái đóng kín."
+   "reasoning": "Đáp án B\nLoại trừ phương án sai:\n- Loại (A) vì chứa thông tin không được thể hiện trong tranh - \"Some window shutters are being replaced.\" (Một số cửa chớp đang được thay thế.). Phương án bẫy- Có sự xuất hiện của cửa chớp trong tranh nhưng không có ai đang thực hiện hành động thay thế.\n- Loại (C) vì chứa đối tượng không xuất hiện trong tranh - \"An outdoor table\" (Một chiếc bàn ngoài trời)\n- Loại (D) vì chứa thông tin không được thể hiện trong tranh - \"Some wooden boards are being painted.\" (Một số tấm gỗ đang được sơn.) Phương án bẫy - Có sự xuất hiện của các tấm gỗ trong tranh nhưng không có ai đang thực hiện hành động sơn chúng."
   },
   {
    "id": "est-2024-test-2-9",

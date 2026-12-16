@@ -1,10 +1,11 @@
 // Dựng bộ 10 câu "Kiểm tra nhanh" từ đề ETS 2024 Test 2 (đủ đáp án, không phải
 // đề đầu vào của lộ trình — dùng đề đó sẽ lộ đề đầu vào).
+// Part 1 dùng câu 2: ảnh câu 1, 3, 6 của đề này dính watermark bên khác (12/2026).
 // Chạy: node scripts/quick-test/build.mjs  →  lib/quick-test/questions.generated.json
 import { readFileSync, writeFileSync } from "node:fs";
 
 const SOURCE = "lib/full-tests/data/est-2024-test-2.json";
-const PICK = [3, 9, 20, 41, 80, 105, 113, 124, 153, 154];
+const PICK = [2, 9, 20, 41, 80, 105, 113, 124, 153, 154];
 
 const test = JSON.parse(readFileSync(SOURCE, "utf8"));
 const rows = test.groups.flatMap((g) => g.questions.map((q) => ({ g, q })));
