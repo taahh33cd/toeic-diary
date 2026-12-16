@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { B1, B1_SMALL, OUTLINE, V2, type LogoArt } from "@/lib/brand/logo-art";
+import { B1, B1_SMALL, OUTLINE, V1, V2, type LogoArt } from "@/lib/brand/logo-art";
 
 /**
  * Logo TOEIC Diary, vẽ từ lib/brand/logo-art.ts (sinh bởi scripts/brand/build-logo.py).
@@ -32,6 +32,15 @@ export function BrandLogo({ height, outline = "#2C1E0F", title }: { height: numb
   return (
     <svg width={Math.round((height * V2.width) / V2.height)} height={height} viewBox={V2.viewBox} style={{ flexShrink: 0 }} {...a11y(title)}>
       {renderArt(V2, outline)}
+    </svg>
+  );
+}
+
+/** Logo V1: cuốn sổ đứng, tên "TOEIC Diary" in trên bìa (hẹp, hợp chỗ chật như header điện thoại). */
+export function BrandBook({ height, outline = "#2C1E0F", title }: { height: number; outline?: string; title?: string }) {
+  return (
+    <svg width={Math.round((height * V1.width) / V1.height)} height={height} viewBox={V1.viewBox} style={{ flexShrink: 0 }} {...a11y(title)}>
+      {renderArt(V1, outline)}
     </svg>
   );
 }
