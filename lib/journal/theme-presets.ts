@@ -76,6 +76,8 @@ export const PRESET_VARS: Record<string, Record<string, string>> = {
     "--ink2":                 "#4A3020",
     "--journal-header-bg":    "#3D2B1F",
     "--journal-header-border":"#2A1F15",
+    // Cam sáng trên bìa như bản cũ (các bộ khác tự tính từ màu nhấn)
+    "--accent-on-dark":       "#FF7A3D",
   },
   dark: {
     "--bg-primary":           "#141010",

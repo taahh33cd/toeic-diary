@@ -98,7 +98,7 @@ export function themeVars(p: JournalPrefs): { vars: Record<string, string>; dark
     const meta = PRESETS.find((x) => x.id === id) ?? PRESETS.find((x) => x.id === DEFAULT_PRESET)!;
     vars = PRESET_VARS[meta.id] ? { ...PRESET_VARS[meta.id] } : deriveVars(meta.header, meta.accent, meta.paper, meta.text);
   }
-  vars["--accent-on-dark"] = accentOnDark(vars["--accent-primary"], vars["--journal-header-bg"]);
+  vars["--accent-on-dark"] ??= accentOnDark(vars["--accent-primary"], vars["--journal-header-bg"]);
   return { vars, dark: isDarkPaper(vars["--bg-primary"]) };
 }
 
@@ -113,7 +113,6 @@ export function fontStack(f: HeadingFont | undefined): string | undefined {
 
 function cleanName(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;
-  // eslint-disable-next-line no-control-regex
   const s = raw.replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim();
   return s ? Array.from(s).slice(0, BOOK_NAME_MAX).join("").trim() : undefined;
 }

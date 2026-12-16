@@ -1660,6 +1660,26 @@ a[aria-disabled="true"] {
   background-size: 140px 140px, auto;
 }
 
+/* ── Kiểu giấy do học viên chọn (Cài đặt → Giao diện). Mặc định = kẻ dòng ở trên. ── */
+.journal-paper[data-journal-paper="grid"] {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"),
+    linear-gradient(var(--paper-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-rule) 1px, transparent 1px);
+  background-size: 140px 140px, 22px 22px, 22px 22px;
+}
+.journal-paper[data-journal-paper="dots"] {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"),
+    radial-gradient(var(--paper-edge) 1.2px, transparent 1.4px);
+  background-size: 140px 140px, 22px 22px;
+}
+.journal-paper[data-journal-paper="plain"] {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
 /* ── Lề đỏ dọc — chỉ hiện khi đủ rộng để không ăn vào nội dung ── */
 .journal-canvas { position: relative; }
 @media (min-width: 1280px) {
@@ -1880,9 +1900,9 @@ a[aria-disabled="true"] {
   .today-row { transition: none; }
 }
 
-/* ── Theme tối: xanh/đỏ gốc quá sẫm trên nền giấy than ──
-   Chỉ theme "dark" có nền tối trong 18 theme, nên chỉnh riêng ở đây. */
-.theme-journal[data-journal-theme="dark"] {
+/* ── Nền tối (bộ Tối, nhóm Tối mới, hoặc tự phối giấy tối): xanh/đỏ gốc
+   quá sẫm trên nền giấy than. ThemeProvider bật data-journal-dark. */
+.theme-journal[data-journal-dark] {
   --accent-green: #7FB98C;
   --accent-red:   #E08A80;
 }

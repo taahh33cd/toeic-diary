@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { ViewTransition } from "react";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
-import { AreaBrand } from "@/components/shared/AreaBrand";
+import { JournalAreaBrand } from "@/components/journal/JournalAreaBrand";
 import { NavSwitcher } from "@/components/shared/NavSwitcher";
 import { ChapterTabs } from "@/components/journal/paper/ChapterTabs";
 import { JournalMobileNav } from "@/components/journal/MobileNav";
@@ -14,6 +14,8 @@ import { InstallBanner } from "@/components/shared/InstallBanner";
 import { PushPromptBanner } from "@/components/shared/PushPromptBanner";
 import { LocaleProvider } from "@/hooks/useLocale";
 import { JournalThemeWrapper } from "@/components/journal/ThemeProvider";
+import { isUsageExempt } from "@/lib/access";
+import { effectivePrefs } from "@/lib/journal/prefs";
 
 export const dynamic = "force-dynamic";
 
@@ -43,18 +45,26 @@ export default async function JournalLayout({
       displayName: meta.display_name ?? meta.full_name ?? meta.name ?? user.email?.split("@")[0] ?? null,
     },
     update: {},
-    select: { studentCode: true, displayName: true, journalTheme: true },
+    select: {
+      studentCode: true, displayName: true, journalTheme: true, journalPrefs: true,
+      role: true, enrolledCourses: true, premiumUntil: true,
+    },
   });
   // Chưa có mã học viên (Gói Tự luyện, tài khoản dùng thử): nhật ký tự học —
   // cùng cuốn sổ nhưng bộ chương riêng, không có phần cần giáo viên.
   const studentCode = profile.studentCode ?? "";
   const enrolled = studentCode !== "";
+  // Tuỳ chỉnh giao diện: chỉ Khoá 0 trở lên; không có quyền thì hiện mặc định
+  // (dữ liệu đã lưu vẫn giữ, gia hạn là hiện lại).
+  const canCustomize = isUsageExempt(profile);
+  const prefs = effectivePrefs(profile.journalPrefs, profile.journalTheme, canCustomize);
 
   return (
     <LocaleProvider>
     <JournalThemeWrapper
       className="theme-journal journal-paper min-h-screen flex flex-col"
-      initialTheme={profile.journalTheme ?? undefined}
+      initialPrefs={prefs}
+      canCustomize={canCustomize}
     >
       {/* ── Skip to main content ── */}
       <a
@@ -75,8 +85,8 @@ export default async function JournalLayout({
           ["--text-primary" as string]: "#FFFFFF",
           ["--text-secondary" as string]: "rgba(255,255,255,0.72)",
           ["--bg-secondary" as string]: "rgba(255,255,255,0.08)",
-          ["--accent-primary" as string]: "#FF7A3D",
-          ["--orange-faint" as string]: "rgba(255,122,61,0.18)",
+          ["--accent-primary" as string]: "var(--accent-on-dark)",
+          ["--orange-faint" as string]: "color-mix(in srgb, var(--accent-on-dark) 18%, transparent)",
         }}
       >
         {/* Ba vùng chia bằng flex, không canh giữa bằng absolute:
@@ -86,7 +96,7 @@ export default async function JournalLayout({
               làm thanh bìa cao gấp đôi trên điện thoại */}
           <div className="flex-1 min-w-0 overflow-hidden whitespace-nowrap">
             <div style={{ color: "var(--text-primary)" }}>
-              <AreaBrand href="/journal" area="Nhật ký" name={profile?.displayName ?? user.email?.split("@")[0]} />
+              <JournalAreaBrand name={profile?.displayName ?? user.email?.split("@")[0]} />
             </div>
           </div>
 

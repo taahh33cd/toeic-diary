@@ -143,7 +143,8 @@ model Profile {
   acceptedAt  DateTime? @map("accepted_at")
 
   // ── Preferences ──
-  journalTheme String? @map("journal_theme")
+  journalTheme String? @map("journal_theme") // cũ — chỉ đọc khi journal_prefs rỗng
+  journalPrefs Json?   @map("journal_prefs")
 
   // ── Course access ──
   enrolledCourses          Int[]     @default([]) @map("enrolled_courses") // courses 0-3 the user is enrolled in
