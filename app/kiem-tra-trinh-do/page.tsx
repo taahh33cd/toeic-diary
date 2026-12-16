@@ -74,7 +74,7 @@ export default async function QuickTestPage({ searchParams }: { searchParams: Pr
           <p className="leading-relaxed mb-3" style={{ color: SEPIA }}>
             10 câu lấy từ đề ETS thật, rải đủ 7 Part của bài thi TOEIC Listening &amp; Reading: 5 câu phần Nghe (Part 1–4, có audio) và 5 câu phần Đọc (Part 5–7). Làm xong, bạn biết ngay:
           </p>
-          <ul className="leading-relaxed pl-5 m-0" style={{ color: SEPIA }}>
+          <ul className="list-disc leading-relaxed pl-6 m-0" style={{ color: SEPIA }}>
             <li>Khoảng điểm TOEIC ước tính hiện tại</li>
             <li>Số câu đúng ở phần Nghe và phần Đọc</li>
             <li>Part cần luyện nhất, kèm bài luyện gợi ý</li>

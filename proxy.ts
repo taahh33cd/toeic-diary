@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { LEGAL_PATHS, SITE_URL } from "@/lib/legal/info";
+import { LANDING_PATHS } from "@/lib/seo/landing-links";
 
 const PROTECTED_PREFIXES = ["/test", "/vocabulary", "/progress"];
 
@@ -78,6 +79,9 @@ async function handle(request: NextRequest) {
   // 4 trang chính sách: công khai như /home (Google OAuth, payOS, bot quảng cáo
   // phải đọc được khi chưa đăng nhập), và cũng không cần biết là ai.
   if (LEGAL_PATHS.includes(pathname)) return NextResponse.next({ request });
+
+  // Trang đích SEO (lib/seo/landing-links.ts): tĩnh, công khai, không cần biết là ai.
+  if (LANDING_PATHS.includes(pathname)) return NextResponse.next({ request });
 
   let supabaseResponse = NextResponse.next({ request });
 
