@@ -1,16 +1,17 @@
 /**
  * Khu (zone) của Header dùng chung: Dictation (mặc định, gồm cả /test/*),
- * Luyện đề, Luyện tập theo Part, Tiến độ. Quyết định tiêu đề, nút Home và
+ * Luyện đề, Luyện tập theo Part, Tiến độ. Quyết định tên khu cạnh logo, nút Home và
  * danh sách nav. Kiểm tra: scripts/check-header-zones.ts
  */
-export type HeaderZone = { href: string; label: string; title: string };
+/** `area` = tên khu hiện cạnh logo TOEIC Diary trong header. */
+export type HeaderZone = { href: string; label: string; area: string };
 
-const DICTATION: HeaderZone = { href: "/dictation", label: "Dictation", title: "TOEIC Dictation Diary" };
+const DICTATION: HeaderZone = { href: "/dictation", label: "Dictation", area: "Dictation" };
 
 const ZONES: HeaderZone[] = [
-  { href: "/skills",   label: "Luyện đề",            title: "TOEIC Test Diary" },
-  { href: "/practice", label: "Luyện tập theo Part", title: "TOEIC Dictation Diary" },
-  { href: "/progress", label: "Tiến độ",             title: "TOEIC Dictation Diary" },
+  { href: "/skills",   label: "Luyện đề",            area: "Luyện đề" },
+  { href: "/practice", label: "Luyện tập theo Part", area: "Luyện tập theo Part" },
+  { href: "/progress", label: "Tiến độ",             area: "Tiến độ" },
 ];
 
 /** Thứ tự nav; `divider` = vạch ngăn sau mục đó. */

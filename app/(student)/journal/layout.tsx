@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { ViewTransition } from "react";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { prisma } from "@/lib/db/prisma";
-import { Brand } from "@/components/shared/Brand";
+import { AreaBrand } from "@/components/shared/AreaBrand";
 import { NavSwitcher } from "@/components/shared/NavSwitcher";
 import { ChapterTabs } from "@/components/journal/paper/ChapterTabs";
 import { JournalMobileNav } from "@/components/journal/MobileNav";
@@ -85,11 +85,9 @@ export default async function JournalLayout({
           {/* whitespace-nowrap: tên học viên dài thì cắt gọn, không xuống dòng
               làm thanh bìa cao gấp đôi trên điện thoại */}
           <div className="flex-1 min-w-0 overflow-hidden whitespace-nowrap">
-            <Brand
-              size="sm"
-              href="/journal"
-              label={`${profile?.displayName ?? user.email?.split("@")[0] ?? "My"}'s TOEIC Diary`}
-            />
+            <div style={{ color: "var(--text-primary)" }}>
+              <AreaBrand href="/journal" area="Nhật ký" name={profile?.displayName ?? user.email?.split("@")[0]} />
+            </div>
           </div>
 
           {/* Liên kết sang các khu khác — chỉ đủ chỗ từ 1024px trở lên */}

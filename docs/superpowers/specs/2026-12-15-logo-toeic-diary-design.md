@@ -36,3 +36,10 @@
 
 ## Phần để người làm tự quyết
 Kích thước cụ thể trong từng header, công cụ đổi chữ thành path và xuất PNG/ICO.
+
+## Cập nhật 2026-12-16: dùng logo có chữ ở mọi chỗ đủ lớn
+- **Icon app** (192/512, maskable, iPhone 180): **V1**, tức sổ đứng có "TOEIC Diary" trên bìa, nằm trên ô espresso. Nguồn: `public/icon-app.svg`, `public/icon-maskable.svg`.
+- **Favicon** (`favicon.ico`, `icon.svg`): vẫn là B1 không chữ, vì ở 16–48px chữ không đọc được.
+- **Header các khu** (Nhật ký, Dictation/Practice/Test/Luyện đề/Tiến độ, Grammar, Reading, Subskills): `AreaBrand`, gồm **V2** cao 44px, vạch ngăn, rồi "tên khu · tên học viên". Bỏ kiểu "X's TOEIC … Diary".
+- **Ảnh chia sẻ** (`app/opengraph-image.tsx`, `app/home/opengraph-image.tsx`) và **ảnh tổng kết tuần**: V2.
+- File tải về: thêm `public/brand/toeic-diary-book.{svg,png}` (V1).

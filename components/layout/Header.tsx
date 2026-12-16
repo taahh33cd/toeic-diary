@@ -7,8 +7,8 @@ import { useUIStore } from "@/stores/uiStore";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
 import { Fragment, useState, useRef, useEffect } from "react";
-import { BrandMark } from "@/components/shared/BrandLogo";
 import { headerZone, headerNavHrefs } from "./header-zones";
+import { AreaBrand } from "@/components/shared/AreaBrand";
 
 
 interface HeaderProps {
@@ -88,16 +88,10 @@ export function Header({ userEmail, userDisplayName, bg = "#4DA8DA" }: HeaderPro
     <>
     <header className={styles.header} style={{ background: bg }}>
       <div className={styles.inner}>
-        {/* Logo */}
-        <Link href={zone.href} className={styles.logo}>
-          <div className={styles.logoIcon}>
-            <BrandMark size={32} outline="#FFFDF6" />
-          </div>
-          <div className="min-w-0">
-            <div className={styles.logoTitle}>{displayName}&apos;s {zone.title}</div>
-            <div className={styles.logoSub}>TOEIC ETS 2026</div>
-          </div>
-        </Link>
+        {/* Logo TOEIC Diary + tên khu · tên học viên */}
+        <div className="min-w-0 text-white text-base font-display">
+          <AreaBrand href={zone.href} area={zone.area} name={displayName} />
+        </div>
 
         {/* Desktop nav links */}
         <nav className={styles.nav}>
@@ -319,20 +313,6 @@ const styles = {
   inner: `
     max-w-[1400px] mx-auto px-4 md:px-6
     h-16 flex items-center justify-between gap-4
-  `,
-  logo: `
-    flex items-center gap-3 no-underline
-    hover:opacity-90 transition-opacity
-    min-w-0
-  `,
-  logoIcon: `
-    flex shrink-0
-  `,
-  logoTitle: `
-    font-display font-bold text-base leading-tight text-white truncate
-  `,
-  logoSub: `
-    hidden
   `,
   nav: `
     hidden lg:flex items-center gap-3 xl:gap-5

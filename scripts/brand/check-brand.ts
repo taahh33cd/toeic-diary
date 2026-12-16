@@ -19,6 +19,7 @@ const SVGS = [
   "public/brand/toeic-diary-logo.svg",
   "public/brand/toeic-diary-badge.svg",
   "public/icon.svg",
+  "public/icon-app.svg", // V1 có chữ — nguồn icon app 192/512
   "public/icon-maskable.svg",
   "public/brand/toeic-diary-favicon.svg", // biểu tượng to hơn trong ô, cho 16–48px
 ];
@@ -111,13 +112,24 @@ function checkCopy() {
   // Script tạo PNG phải nói rõ khi thiếu Playwright, không chết với lỗi require khó hiểu
   if (!/npx playwright install chromium/.test(read("scripts/brand/rasterize.mjs"))) errors.push("scripts/brand/rasterize.mjs: thiếu hướng dẫn cài Playwright khi không tìm thấy");
   // Header các khu luyện tập (Dictation/Practice/Test/Skills/Lộ trình, Grammar, Reading, Subskills)
-  for (const p of ["components/layout/Header.tsx", "components/grammar/GrammarShell.tsx", "components/reading/ReadingBannerAndNav.tsx", "components/subskills/SubskillsHeader.tsx"])
-    if (!/<BrandMark size=\{\d+\} outline="#FFFDF6"/.test(read(p))) errors.push(`${p}: header chưa có BrandMark (viền kem trên nền đậm)`);
+  // dùng logo có chữ V2 + tên khu (AreaBrand)
+  for (const p of ["components/layout/Header.tsx", "components/grammar/GrammarShell.tsx", "components/reading/ReadingBannerAndNav.tsx", "components/subskills/SubskillsHeader.tsx", "app/(student)/journal/layout.tsx"])
+    if (!read(p).includes("<AreaBrand")) errors.push(`${p}: header chưa dùng AreaBrand (logo V2 + tên khu)`);
+  // Icon app dùng V1 (sổ đứng, tên trên bìa — bìa V1 là rect 96×112); favicon vẫn là cuốn sổ không chữ
+  for (const p of ["public/icon-app.svg", "public/icon-maskable.svg"])
+    if (!/<rect x="8" y="22" width="96" height="112"/.test(read(p))) errors.push(`${p}: icon app phải là V1 (sổ đứng có chữ)`);
+  if (!/export const V1: LogoArt/.test(read("lib/brand/logo-art.ts"))) errors.push("lib/brand/logo-art.ts: thiếu export V1");
+  const raster = read("scripts/brand/rasterize.mjs");
+  for (const out of ["public/icon-192.png", "public/icon-512.png"])
+    if (!raster.includes(`["public/icon-app.svg", "${out}"`)) errors.push(`rasterize.mjs: ${out} phải vẽ từ public/icon-app.svg (V1)`);
+  if (/"src": "\/icon\.svg"/.test(JSON.stringify(JSON.parse(read("public/manifest.json")).icons, null, 1)))
+    errors.push("public/manifest.json: icons không được dùng /icon.svg (cuốn sổ không chữ) làm icon app");
+  if (!read("components/shared/InstallBanner.tsx").includes('src="/icon-192.png"')) errors.push("components/shared/InstallBanner.tsx: ảnh phải là icon app /icon-192.png");
   // Ảnh chia sẻ (next/og)
-  for (const p of ["app/home/opengraph-image.tsx", "components/journal/self/RecapImage.tsx"]) {
+  for (const p of ["app/opengraph-image.tsx", "app/home/opengraph-image.tsx", "components/journal/self/RecapImage.tsx"]) {
     const src = read(p);
     if (OLD_BRAND.test(src)) errors.push(`${p}: còn ô H²`);
-    if (!src.includes("<BrandMark")) errors.push(`${p}: chưa dùng BrandMark`);
+    if (!src.includes("<BrandLogo")) errors.push(`${p}: chưa dùng logo có chữ BrandLogo (V2)`);
   }
   // Avatar giáo viên, không phải logo — giữ nguyên (spec)
   if (!read("components/admin/AdminTopBar.tsx").includes("H²")) errors.push("components/admin/AdminTopBar.tsx: avatar H² phải giữ nguyên");

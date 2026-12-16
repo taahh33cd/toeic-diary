@@ -11,11 +11,13 @@ const eq = (what: string, got: unknown, want: unknown) => {
   if (JSON.stringify(got) !== JSON.stringify(want)) errors.push(`${what}: được ${JSON.stringify(got)}, cần ${JSON.stringify(want)}`);
 };
 
-// Tiêu đề theo khu
-eq("tiêu đề /skills", headerZone("/skills").title, "TOEIC Test Diary");
-eq("tiêu đề /skills/full-tests/x", headerZone("/skills/full-tests/x").title, "TOEIC Test Diary");
-eq("tiêu đề /dictation", headerZone("/dictation").title, "TOEIC Dictation Diary");
-eq("tiêu đề /test/a/b (thuộc Dictation)", headerZone("/test/a/b").title, "TOEIC Dictation Diary");
+// Tên khu hiện cạnh logo V2 trong header
+eq("khu /skills", headerZone("/skills").area, "Luyện đề");
+eq("khu /skills/full-tests/x", headerZone("/skills/full-tests/x").area, "Luyện đề");
+eq("khu /dictation", headerZone("/dictation").area, "Dictation");
+eq("khu /test/a/b (thuộc Dictation)", headerZone("/test/a/b").area, "Dictation");
+eq("khu /practice/p1", headerZone("/practice/p1").area, "Luyện tập theo Part");
+eq("khu /progress", headerZone("/progress").area, "Tiến độ");
 
 // Nav: ở Luyện đề phải có đường về Dictation, không lặp Luyện đề
 eq("nav /skills", headerNavHrefs("/skills"), ["/journal", "/progress", "/dictation", "/grammar", "/reading-practice", "/subskills"]);

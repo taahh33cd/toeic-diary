@@ -92,7 +92,7 @@ export function InstallBanner() {
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon.svg" alt="TOEIC Diary" className="w-10 h-10 rounded-xl shrink-0" />
+          <img src="/icon-192.png" alt="TOEIC Diary" className="w-10 h-10 rounded-xl shrink-0" />
           <div>
             <p className="font-semibold text-sm leading-tight" style={{ color: "var(--text-primary)" }}>
               Cài ứng dụng

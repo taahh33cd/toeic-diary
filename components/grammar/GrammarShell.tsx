@@ -20,7 +20,7 @@ import {
 import { UserAvatarMenu } from "@/components/layout/UserAvatarMenu";
 import { useUIStore } from "@/stores/uiStore";
 import { TOPBAR_H } from "./scale";
-import { BrandMark } from "@/components/shared/BrandLogo";
+import { AreaBrand } from "@/components/shared/AreaBrand";
 
 const BG = "#1A4D35";           /* dark tropical green */
 const TEXT_ACTIVE   = "#FFD66B"; /* gold — retro contrast */
@@ -80,27 +80,9 @@ export function GrammarShell({ children, displayName, userEmail, userDisplayName
           }}
         >
           {/* Brand */}
-          <Link
-            href="/grammar"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              fontSize: "1rem",
-              fontWeight: 700,
-              color: TEXT_ACTIVE,
-              textDecoration: "none",
-              letterSpacing: "-0.01em",
-              whiteSpace: "nowrap",
-              // Tên học viên dài thì cắt "…" thay vì đẩy nút menu ra ngoài màn hình
-              minWidth: 0,
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-            }}
-          >
-            <BrandMark size={28} outline="#FFFDF6" />
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{displayName ? `${displayName}'s TOEIC Grammar Diary` : "TOEIC Grammar Diary"}</span>
-          </Link>
+          <div style={{ minWidth: 0, fontSize: "1rem", color: TEXT_ACTIVE, letterSpacing: "-0.01em" }}>
+            <AreaBrand href="/grammar" area="Grammar" name={displayName} />
+          </div>
 
           {/* Desktop nav */}
           <nav

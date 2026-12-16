@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fmtMinutes, type WeeklyRecap } from "@/lib/journal/self/recap";
-import { BrandMark } from "@/components/shared/BrandLogo";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export const RECAP_SIZE = { width: 1080, height: 1350 };
 
@@ -67,8 +67,7 @@ export function RecapImage({ r, name, tiles, highlight }: { r: WeeklyRecap; name
 
         <div style={{ display: "flex", marginTop: "auto", justifyContent: "space-between", alignItems: "center", borderTop: "2px dashed #6E4E38", paddingTop: 30 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ display: "flex" }}><BrandMark size={60} outline="#FFFDF6" /></div>
-            <div style={{ display: "flex", fontFamily: "Lora", fontSize: 36, fontWeight: 700 }}>TOEIC Diary</div>
+            <div style={{ display: "flex" }}><BrandLogo height={96} outline="#FFFDF6" /></div>
           </div>
           <div style={{ display: "flex", fontSize: 28, color: "#E9DCCB" }}>toeicdiary.com</div>
         </div>

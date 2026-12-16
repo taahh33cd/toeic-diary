@@ -23,13 +23,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 // [nguồn SVG, đích PNG, rộng, cao]
 const JOBS = [
-  ["public/icon.svg", "public/icon-192.png", 192, 192],
-  ["public/icon.svg", "public/icon-512.png", 512, 512],
+  ["public/icon-app.svg", "public/icon-192.png", 192, 192],
+  ["public/icon-app.svg", "public/icon-512.png", 512, 512],
   ["public/icon-maskable.svg", "public/icon-maskable-512.png", 512, 512],
   ["public/icon-maskable.svg", "public/apple-icon.png", 180, 180], // iOS tự bo góc
   ["public/brand/toeic-diary-mark.svg", "public/brand/toeic-diary-mark.png", 1024, 1024],
   ["public/brand/toeic-diary-logo.svg", "public/brand/toeic-diary-logo.png", 1200, 446],
   ["public/brand/toeic-diary-badge.svg", "public/brand/toeic-diary-badge.png", 1024, 1024],
+  ["public/brand/toeic-diary-book.svg", "public/brand/toeic-diary-book.png", 868, 1008],
 ];
 const ICO_SIZES = [16, 32, 48];
 
