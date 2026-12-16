@@ -1,5 +1,7 @@
 # Thanh chuyển khu dùng chung: thiết kế
 
+Trạng thái: đã code xong 16/12/2026 (AreaNav, AreaGrid, lib/nav/areas.ts).
+
 Chốt với chủ web ngày 16/12/2026. Mockup: kiểu A (gạch chân), menu điện thoại dạng lưới.
 
 ## Mục đích
