@@ -1,3 +1,4 @@
+-- APPLIED to production 2026-12-16.
 -- Part 1 practice dictation fixes: retime all 80 part1-advanced sentences to the sentence itself
 -- (start = speech onset - 0.1, end = speech end + 0.14, same as part1-basic), fix 2 part1-basic transcripts.
 -- Source: audit-part1-practice.csv. Undo: fix-part1-practice.rollback.sql
