@@ -19,6 +19,7 @@ import { getCatalogItem } from "@/lib/roadmap/catalog";
 import { checkEvidence } from "@/lib/roadmap/evidence";
 import type { Homework, HwItem, SubmissionsMap } from "@/lib/firebase/types";
 import { vnTodayKey } from "./library";
+import { repairHomeworkAt } from "./repair-links";
 import { isPack } from "@/lib/vocab/hw-pack";
 
 const SECTIONS = ["vocab", "listening", "reading", "practice", "other"] as const;
@@ -70,6 +71,10 @@ export async function syncHomeworkAutoDone(code: string, userId?: string): Promi
   if (!uid) return 0;
 
   const db = getAdminDb();
+  // Link bài kho đã cũ (kho đổi link sau khi giao) → sửa trước khi đối chiếu.
+  await repairHomeworkAt(`students/${code}/homework`).catch((e) =>
+    console.error("[homework repair-links]", code, e instanceof Error ? e.message : e),
+  );
   const [hwSnap, subSnap] = await Promise.all([
     db.ref(`students/${code}/homework`).get(),
     db.ref(`submissions/${code}`).get(),

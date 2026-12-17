@@ -16,6 +16,7 @@ import { sendPushToUser } from "@/lib/push";
 import type { ClassSession, Homework, HwItem } from "@/lib/firebase/types";
 import { HW_SECTION_KEYS, keepPersonal } from "./content";
 import { shiftToSchedule } from "./schedule";
+import { repairHomework } from "./repair-links";
 import { isPack } from "@/lib/vocab/hw-pack";
 
 export type HwTarget = { type: "class" | "student"; id: string };
@@ -140,10 +141,11 @@ export async function assignHomework(
   opts: { shift?: boolean } = {},
 ): Promise<{ hw: Homework; students: number }> {
   const info = await readTarget(target);
-  let final = hw;
+  // Mẫu / giáo trình / nháp có thể giữ link kho cũ → giao ra link hiện tại.
+  let final = repairHomework(hw).hw;
   if (opts.shift) {
     const { date, endDate } = shiftToSchedule(hw.date, hw.endDate, info.weekdays);
-    final = { ...hw, date };
+    final = { ...final, date };
     delete final.endDate;
     if (endDate) final.endDate = endDate;
   }

@@ -90,11 +90,14 @@ export async function assignHomeworkDecks(hw: Homework, codes: string[]): Promis
 // ─── Tự đánh dấu xong ────────────────────────────────────────────────────────
 
 /** Nhờ server đối chiếu dữ liệu làm bài. Học viên: bỏ trống `codes`. */
-export function requestAutoDone(codes?: string[]): Promise<void> {
+export function requestAutoDone(codes?: string[], classIds?: string[]): Promise<void> {
   return fetch("/api/homework/auto-done", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(codes?.length ? { codes } : {}),
+    body: JSON.stringify({
+      ...(codes?.length ? { codes } : {}),
+      ...(classIds?.length ? { classIds } : {}),
+    }),
   })
     .then(() => undefined)
     .catch(() => undefined);
@@ -104,14 +107,14 @@ export function requestAutoDone(codes?: string[]): Promise<void> {
  * Gọi đối chiếu một lần khi trang mở (và khi danh sách mã đổi). Kết quả về qua
  * listener RTDB đang có, nên không cần trả gì.
  */
-export function useAutoDoneOnMount(enabled: boolean, codes?: string[]) {
-  const key = codes?.slice().sort().join(",") ?? "";
+export function useAutoDoneOnMount(enabled: boolean, codes?: string[], classIds?: string[]) {
+  const key = `${codes?.slice().sort().join(",") ?? ""}|${classIds?.join(",") ?? ""}`;
   const done = useRef<string | null>(null);
   useEffect(() => {
     if (!enabled || done.current === key) return;
-    if (codes && codes.length === 0) return;
+    if (codes && codes.length === 0 && !classIds?.length) return;
     done.current = key;
-    requestAutoDone(codes);
+    requestAutoDone(codes, classIds);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, key]);
 }

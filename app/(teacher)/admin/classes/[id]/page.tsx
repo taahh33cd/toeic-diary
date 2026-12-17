@@ -994,7 +994,7 @@ function ClassHomeworkSection({
 }) {
   const { allSubmissions } = useAllSubmissions();
   // Mở trang là đối chiếu luôn bài làm trong web → tiến độ bên dưới là tiến độ thật.
-  useAutoDoneOnMount(true, memberCodes);
+  useAutoDoneOnMount(true, memberCodes, [classId]);
   const { allDayLinks } = useAllDayLinks();
 
   const members = useMemo(

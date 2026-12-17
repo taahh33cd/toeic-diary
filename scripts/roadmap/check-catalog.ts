@@ -21,6 +21,10 @@ import { join, resolve } from "node:path";
 
 import { CATALOG_ITEMS } from "../../lib/roadmap/catalog.generated";
 import { buildCatalog } from "./catalog-source";
+import { getCatalogEntry, getExamSet } from "../../lib/full-tests/index";
+import { countByPart, listPracticeTests } from "../../lib/listening-practice/index";
+import { TOPICS as GRAMMAR_TOPICS, getTestSlice } from "../../lib/grammar/topics";
+import { grammarQuestions } from "../../lib/grammar/questions";
 
 const APP_DIR = resolve(process.cwd(), "app");
 
@@ -86,6 +90,39 @@ for (const item of CATALOG_ITEMS) {
     checkedPaths.set(pathname, ok);
   }
   if (!ok) problems.push(`${item.id}: không có route cho ${pathname}`);
+}
+
+// ── 1b. Tham số trong href phải trỏ tới dữ liệu có thật ─────────────────────
+// Lớp 1 chỉ biết "có route [test]", không biết route đó nhận SỐ đề hay slug.
+// Từng mất toàn bộ link full test + luyện part vì ghép slug lượt làm
+// (est-2026-test-2) vào chỗ trang đòi số đề (2) — route khớp, trang 404.
+// Ở đây lặp lại đúng phép kiểm của từng trang trước khi gọi notFound().
+const isInt = (s: string) => /^[1-9]\d*$/.test(s);
+for (const item of CATALOG_ITEMS) {
+  const path = item.href.split("?")[0];
+  let m: RegExpMatchArray | null;
+  if ((m = path.match(/^\/skills\/full-tests\/([^/]+)\/([^/]+)$/))) {
+    const [, exam, test] = m;
+    const entry = isInt(test) ? getCatalogEntry(exam, Number(test)) : undefined;
+    if (!getExamSet(exam)?.available || !entry || (entry as { locked?: boolean }).locked) {
+      problems.push(`${item.id}: ${item.href} — trang full test cần SỐ đề có thật và không khoá`);
+    }
+  } else if ((m = path.match(/^\/skills\/listening\/part([12])\/([^/]+)$/))) {
+    const [, part, test] = m;
+    const entry = isInt(test) ? listPracticeTests().find((t) => t.testNumber === Number(test)) : undefined;
+    if (!entry || countByPart(entry, Number(part) as 1 | 2) === 0) {
+      problems.push(`${item.id}: ${item.href} — trang luyện part cần SỐ đề có câu Part ${part}`);
+    }
+  } else if ((m = path.match(/^\/grammar\/([^/]+)\/([^/]+)$/))) {
+    const [, topicSlug, test] = m;
+    const topic = (GRAMMAR_TOPICS as unknown as { id: string; slug: string; testSizes: number[] }[]).find(
+      (t) => t.slug === topicSlug,
+    );
+    const n = isInt(test) ? Number(test) : 0;
+    if (!topic || !n || getTestSlice(grammarQuestions, topic.id, n - 1, topic.testSizes).length === 0) {
+      problems.push(`${item.id}: ${item.href} — đề ngữ pháp rỗng hoặc không có`);
+    }
+  }
 }
 
 // ── 2. Catalog đã commit có còn khớp registry nội dung không ────────────────

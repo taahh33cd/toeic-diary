@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db/prisma";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { sendPushToUser } from "@/lib/push";
 import { syncHomeworkAutoDone } from "@/lib/homework/auto-done";
+import { repairAllClasses } from "@/lib/homework/repair-links";
 import type { Homework, HwItem, SubmissionsMap, DayLinksMap } from "@/lib/firebase/types";
 
 export const runtime = "nodejs";
@@ -48,6 +49,8 @@ export async function GET(request: NextRequest) {
   if (students.length === 0) return NextResponse.json({ ok: true, notified: 0 });
 
   const db = getAdminDb();
+  // Link bài kho đã cũ trong BTVN của lớp → sửa (bản của HV sửa trong syncHomeworkAutoDone).
+  await repairAllClasses().catch((e) => console.error("[homework-overdue repair]", e));
   // Đếm tách bạch: trước đây chỉ có `notified++` sau sendPushToUser, mà hàm đó
   // return im lặng khi HV đóng băng / chưa có thiết bị → log báo 22 "notified"
   // trong khi chỉ ~12 người nhận thật. Giờ log nói đúng từng nhóm.

@@ -18,6 +18,7 @@
     "analyze": "ANALYZE=true next build",
     "build:catalog": "tsx scripts/roadmap/build-catalog.ts",
     "check:catalog": "tsx scripts/roadmap/check-catalog.ts",
+    "audit:catalog-live": "tsx scripts/roadmap/audit-catalog-live.ts",
     "roadmap:dry-run": "tsx scripts/roadmap/dry-run.ts",
     "roadmap:verify": "tsx scripts/roadmap/verify-phase2.ts",
     "roadmap:verify3": "tsx scripts/roadmap/verify-phase3.ts",

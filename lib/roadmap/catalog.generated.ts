@@ -2,7 +2,7 @@
 // Sửa dải điểm / thời lượng / nhãn thì sửa lib/roadmap/catalog.meta.ts rồi chạy:
 //   npm run build:catalog
 //
-// Tổng: 817 mục.
+// Tổng: 806 mục.
 
 import type { CatalogItem } from "./types";
 
@@ -10,7 +10,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2024.est-2024-test-1",
     "title": "Thi thử · PRACTICE TEST EST 2024 — Test 1",
-    "href": "/skills/full-tests/est-2024/est-2024-test-1",
+    "href": "/skills/full-tests/est-2024/1",
     "kind": "full_test",
     "parts": [
       1,
@@ -40,7 +40,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2024.est-2024-test-10",
     "title": "Thi thử · PRACTICE TEST EST 2024 — Test 10",
-    "href": "/skills/full-tests/est-2024/est-2024-test-10",
+    "href": "/skills/full-tests/est-2024/10",
     "kind": "full_test",
     "parts": [
       1,
@@ -70,7 +70,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2024.est-2024-test-2",
     "title": "Thi thử · PRACTICE TEST EST 2024 — Test 2",
-    "href": "/skills/full-tests/est-2024/est-2024-test-2",
+    "href": "/skills/full-tests/est-2024/2",
     "kind": "full_test",
     "parts": [
       1,
@@ -100,7 +100,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2024.est-2024-test-3",
     "title": "Thi thử · PRACTICE TEST EST 2024 — Test 3",
-    "href": "/skills/full-tests/est-2024/est-2024-test-3",
+    "href": "/skills/full-tests/est-2024/3",
     "kind": "full_test",
     "parts": [
       1,
@@ -130,7 +130,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2024.est-2024-test-4",
     "title": "Thi thử · PRACTICE TEST EST 2024 — Test 4",
-    "href": "/skills/full-tests/est-2024/est-2024-test-4",
+    "href": "/skills/full-tests/est-2024/4",
     "kind": "full_test",
     "parts": [
       1,
@@ -160,7 +160,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2024.est-2024-test-5",
     "title": "Thi thử · PRACTICE TEST EST 2024 — Test 5",
-    "href": "/skills/full-tests/est-2024/est-2024-test-5",
+    "href": "/skills/full-tests/est-2024/5",
     "kind": "full_test",
     "parts": [
       1,
@@ -190,7 +190,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2024.est-2024-test-9",
     "title": "Thi thử · PRACTICE TEST EST 2024 — Test 9",
-    "href": "/skills/full-tests/est-2024/est-2024-test-9",
+    "href": "/skills/full-tests/est-2024/9",
     "kind": "full_test",
     "parts": [
       1,
@@ -220,7 +220,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2026.est-2026-test-10",
     "title": "Thi thử · PRACTICE TEST EST 2026 — Test 10",
-    "href": "/skills/full-tests/est-2026/est-2026-test-10",
+    "href": "/skills/full-tests/est-2026/10",
     "kind": "full_test",
     "parts": [
       1,
@@ -250,7 +250,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2026.est-2026-test-2",
     "title": "Thi thử · PRACTICE TEST EST 2026 — Test 2",
-    "href": "/skills/full-tests/est-2026/est-2026-test-2",
+    "href": "/skills/full-tests/est-2026/2",
     "kind": "full_test",
     "parts": [
       1,
@@ -280,7 +280,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2026.est-2026-test-3",
     "title": "Thi thử · PRACTICE TEST EST 2026 — Test 3",
-    "href": "/skills/full-tests/est-2026/est-2026-test-3",
+    "href": "/skills/full-tests/est-2026/3",
     "kind": "full_test",
     "parts": [
       1,
@@ -310,7 +310,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2026.est-2026-test-4",
     "title": "Thi thử · PRACTICE TEST EST 2026 — Test 4",
-    "href": "/skills/full-tests/est-2026/est-2026-test-4",
+    "href": "/skills/full-tests/est-2026/4",
     "kind": "full_test",
     "parts": [
       1,
@@ -340,7 +340,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2026.est-2026-test-5",
     "title": "Thi thử · PRACTICE TEST EST 2026 — Test 5",
-    "href": "/skills/full-tests/est-2026/est-2026-test-5",
+    "href": "/skills/full-tests/est-2026/5",
     "kind": "full_test",
     "parts": [
       1,
@@ -370,7 +370,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2026.est-2026-test-6",
     "title": "Thi thử · PRACTICE TEST EST 2026 — Test 6",
-    "href": "/skills/full-tests/est-2026/est-2026-test-6",
+    "href": "/skills/full-tests/est-2026/6",
     "kind": "full_test",
     "parts": [
       1,
@@ -400,7 +400,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2026.est-2026-test-7",
     "title": "Thi thử · PRACTICE TEST EST 2026 — Test 7",
-    "href": "/skills/full-tests/est-2026/est-2026-test-7",
+    "href": "/skills/full-tests/est-2026/7",
     "kind": "full_test",
     "parts": [
       1,
@@ -430,7 +430,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2026.est-2026-test-8",
     "title": "Thi thử · PRACTICE TEST EST 2026 — Test 8",
-    "href": "/skills/full-tests/est-2026/est-2026-test-8",
+    "href": "/skills/full-tests/est-2026/8",
     "kind": "full_test",
     "parts": [
       1,
@@ -460,7 +460,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "fulltest.est-2026.est-2026-test-9",
     "title": "Thi thử · PRACTICE TEST EST 2026 — Test 9",
-    "href": "/skills/full-tests/est-2026/est-2026-test-9",
+    "href": "/skills/full-tests/est-2026/9",
     "kind": "full_test",
     "parts": [
       1,
@@ -1098,118 +1098,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     }
   },
   {
-    "id": "grammar.cau-dieu-kien.10",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 10",
-    "href": "/grammar/cau-dieu-kien/10",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 500,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 10,
-    "prereq": [
-      "grammar.cau-dieu-kien.9"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.cau-dieu-kien.11",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 11",
-    "href": "/grammar/cau-dieu-kien/11",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 500,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 11,
-    "prereq": [
-      "grammar.cau-dieu-kien.10"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.cau-dieu-kien.12",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 12",
-    "href": "/grammar/cau-dieu-kien/12",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 500,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 12,
-    "prereq": [
-      "grammar.cau-dieu-kien.11"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.cau-dieu-kien.13",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 13",
-    "href": "/grammar/cau-dieu-kien/13",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 500,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 13,
-    "prereq": [
-      "grammar.cau-dieu-kien.12"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
     "id": "grammar.cau-dieu-kien.2",
     "title": "Ngữ pháp · Câu điều kiện — Đề 2",
     "href": "/grammar/cau-dieu-kien/2",
@@ -1257,174 +1145,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "rank": 3,
     "prereq": [
       "grammar.cau-dieu-kien.2"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.cau-dieu-kien.4",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 4",
-    "href": "/grammar/cau-dieu-kien/4",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 350,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 4,
-    "prereq": [
-      "grammar.cau-dieu-kien.3"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.cau-dieu-kien.5",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 5",
-    "href": "/grammar/cau-dieu-kien/5",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 350,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 5,
-    "prereq": [
-      "grammar.cau-dieu-kien.4"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.cau-dieu-kien.6",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 6",
-    "href": "/grammar/cau-dieu-kien/6",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 350,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 6,
-    "prereq": [
-      "grammar.cau-dieu-kien.5"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.cau-dieu-kien.7",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 7",
-    "href": "/grammar/cau-dieu-kien/7",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 500,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 7,
-    "prereq": [
-      "grammar.cau-dieu-kien.6"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.cau-dieu-kien.8",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 8",
-    "href": "/grammar/cau-dieu-kien/8",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 500,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 8,
-    "prereq": [
-      "grammar.cau-dieu-kien.7"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "cau-dieu-kien",
-      "minQuestions": 20,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.cau-dieu-kien.9",
-    "title": "Ngữ pháp · Câu điều kiện — Đề 9",
-    "href": "/grammar/cau-dieu-kien/9",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 500,
-    "bandMax": 990,
-    "estMinutes": 15,
-    "rank": 9,
-    "prereq": [
-      "grammar.cau-dieu-kien.8"
     ],
     "evidence": {
       "source": "grammar",
@@ -3451,13 +3171,13 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 10,
     "bandMax": 990,
-    "estMinutes": 15,
+    "estMinutes": 14,
     "rank": 1,
     "prereq": [],
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 20,
+      "minQuestions": 19,
       "minAccuracy": 0.6
     }
   },
@@ -3477,7 +3197,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 500,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 10,
     "prereq": [
       "grammar.mdqh.9"
@@ -3485,7 +3205,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3505,7 +3225,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 500,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 11,
     "prereq": [
       "grammar.mdqh.10"
@@ -3513,7 +3233,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3533,7 +3253,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 500,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 12,
     "prereq": [
       "grammar.mdqh.11"
@@ -3541,7 +3261,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3561,7 +3281,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 500,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 13,
     "prereq": [
       "grammar.mdqh.12"
@@ -3569,7 +3289,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3589,7 +3309,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 10,
     "bandMax": 990,
-    "estMinutes": 15,
+    "estMinutes": 14,
     "rank": 2,
     "prereq": [
       "grammar.mdqh.1"
@@ -3597,7 +3317,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 20,
+      "minQuestions": 19,
       "minAccuracy": 0.6
     }
   },
@@ -3617,7 +3337,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 350,
     "bandMax": 990,
-    "estMinutes": 15,
+    "estMinutes": 14,
     "rank": 3,
     "prereq": [
       "grammar.mdqh.2"
@@ -3625,7 +3345,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 20,
+      "minQuestions": 19,
       "minAccuracy": 0.6
     }
   },
@@ -3645,7 +3365,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 350,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 4,
     "prereq": [
       "grammar.mdqh.3"
@@ -3653,7 +3373,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3673,7 +3393,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 350,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 5,
     "prereq": [
       "grammar.mdqh.4"
@@ -3681,7 +3401,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3701,7 +3421,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 350,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 6,
     "prereq": [
       "grammar.mdqh.5"
@@ -3709,7 +3429,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3729,7 +3449,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 500,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 7,
     "prereq": [
       "grammar.mdqh.6"
@@ -3737,7 +3457,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3757,7 +3477,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 500,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 8,
     "prereq": [
       "grammar.mdqh.7"
@@ -3765,7 +3485,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3785,7 +3505,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     "bandMin": 500,
     "bandMax": 990,
-    "estMinutes": 19,
+    "estMinutes": 15,
     "rank": 9,
     "prereq": [
       "grammar.mdqh.8"
@@ -3793,7 +3513,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "mdqh",
-      "minQuestions": 25,
+      "minQuestions": 20,
       "minAccuracy": 0.6
     }
   },
@@ -3931,7 +3651,63 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "evidence": {
       "source": "grammar",
       "topicSlug": "menh-de-danh-ngu",
-      "minQuestions": 10,
+      "minQuestions": 11,
+      "minAccuracy": 0.6
+    }
+  },
+  {
+    "id": "grammar.menh-de-danh-ngu.6",
+    "title": "Ngữ pháp · Mệnh đề danh ngữ — Đề 6",
+    "href": "/grammar/menh-de-danh-ngu/6",
+    "kind": "grammar",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "drill"
+    ],
+    "bandMin": 350,
+    "bandMax": 990,
+    "estMinutes": 8,
+    "rank": 6,
+    "prereq": [
+      "grammar.menh-de-danh-ngu.5"
+    ],
+    "evidence": {
+      "source": "grammar",
+      "topicSlug": "menh-de-danh-ngu",
+      "minQuestions": 11,
+      "minAccuracy": 0.6
+    }
+  },
+  {
+    "id": "grammar.menh-de-danh-ngu.7",
+    "title": "Ngữ pháp · Mệnh đề danh ngữ — Đề 7",
+    "href": "/grammar/menh-de-danh-ngu/7",
+    "kind": "grammar",
+    "parts": [
+      5,
+      6
+    ],
+    "skill": "reading",
+    "tags": [
+      "grammar-core",
+      "drill"
+    ],
+    "bandMin": 500,
+    "bandMax": 990,
+    "estMinutes": 8,
+    "rank": 7,
+    "prereq": [
+      "grammar.menh-de-danh-ngu.6"
+    ],
+    "evidence": {
+      "source": "grammar",
+      "topicSlug": "menh-de-danh-ngu",
+      "minQuestions": 11,
       "minAccuracy": 0.6
     }
   },
@@ -4065,90 +3841,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     "rank": 5,
     "prereq": [
       "grammar.nhan-dang-hau-to.4"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "nhan-dang-hau-to",
-      "minQuestions": 30,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.nhan-dang-hau-to.6",
-    "title": "Ngữ pháp · Nhận dạng hậu tố từ loại — Đề 6",
-    "href": "/grammar/nhan-dang-hau-to/6",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 350,
-    "bandMax": 990,
-    "estMinutes": 23,
-    "rank": 6,
-    "prereq": [
-      "grammar.nhan-dang-hau-to.5"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "nhan-dang-hau-to",
-      "minQuestions": 30,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.nhan-dang-hau-to.7",
-    "title": "Ngữ pháp · Nhận dạng hậu tố từ loại — Đề 7",
-    "href": "/grammar/nhan-dang-hau-to/7",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 500,
-    "bandMax": 990,
-    "estMinutes": 23,
-    "rank": 7,
-    "prereq": [
-      "grammar.nhan-dang-hau-to.6"
-    ],
-    "evidence": {
-      "source": "grammar",
-      "topicSlug": "nhan-dang-hau-to",
-      "minQuestions": 30,
-      "minAccuracy": 0.6
-    }
-  },
-  {
-    "id": "grammar.nhan-dang-hau-to.8",
-    "title": "Ngữ pháp · Nhận dạng hậu tố từ loại — Đề 8",
-    "href": "/grammar/nhan-dang-hau-to/8",
-    "kind": "grammar",
-    "parts": [
-      5,
-      6
-    ],
-    "skill": "reading",
-    "tags": [
-      "grammar-core",
-      "drill"
-    ],
-    "bandMin": 500,
-    "bandMax": 990,
-    "estMinutes": 23,
-    "rank": 8,
-    "prereq": [
-      "grammar.nhan-dang-hau-to.7"
     ],
     "evidence": {
       "source": "grammar",
@@ -6369,7 +6061,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part1.test-1",
     "title": "Luyện Part 1 · Test 1",
-    "href": "/skills/listening/part1/ca-test-1-part1",
+    "href": "/skills/listening/part1/1",
     "kind": "part_practice",
     "parts": [
       1
@@ -6394,7 +6086,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part1.test-2",
     "title": "Luyện Part 1 · Test 2",
-    "href": "/skills/listening/part1/ca-test-2-part1",
+    "href": "/skills/listening/part1/2",
     "kind": "part_practice",
     "parts": [
       1
@@ -6419,7 +6111,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part1.test-3",
     "title": "Luyện Part 1 · Test 3",
-    "href": "/skills/listening/part1/ca-test-3-part1",
+    "href": "/skills/listening/part1/3",
     "kind": "part_practice",
     "parts": [
       1
@@ -6444,7 +6136,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part1.test-4",
     "title": "Luyện Part 1 · Test 4",
-    "href": "/skills/listening/part1/ca-test-4-part1",
+    "href": "/skills/listening/part1/4",
     "kind": "part_practice",
     "parts": [
       1
@@ -6469,7 +6161,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part1.test-5",
     "title": "Luyện Part 1 · Test 5",
-    "href": "/skills/listening/part1/ca-test-5-part1",
+    "href": "/skills/listening/part1/5",
     "kind": "part_practice",
     "parts": [
       1
@@ -6494,7 +6186,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part1.test-6",
     "title": "Luyện Part 1 · Test 6",
-    "href": "/skills/listening/part1/ca-test-6-part1",
+    "href": "/skills/listening/part1/6",
     "kind": "part_practice",
     "parts": [
       1
@@ -6519,7 +6211,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part1.test-7",
     "title": "Luyện Part 1 · Test 7",
-    "href": "/skills/listening/part1/ca-test-7-part1",
+    "href": "/skills/listening/part1/7",
     "kind": "part_practice",
     "parts": [
       1
@@ -6544,7 +6236,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part1.test-8",
     "title": "Luyện Part 1 · Test 8",
-    "href": "/skills/listening/part1/ca-test-8-part1",
+    "href": "/skills/listening/part1/8",
     "kind": "part_practice",
     "parts": [
       1
@@ -6569,7 +6261,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part1.test-9",
     "title": "Luyện Part 1 · Test 9",
-    "href": "/skills/listening/part1/ca-test-9-part1",
+    "href": "/skills/listening/part1/9",
     "kind": "part_practice",
     "parts": [
       1
@@ -6594,7 +6286,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part2.test-1",
     "title": "Luyện Part 2 · Test 1",
-    "href": "/skills/listening/part2/ca-test-1-part2",
+    "href": "/skills/listening/part2/1",
     "kind": "part_practice",
     "parts": [
       2
@@ -6619,7 +6311,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part2.test-2",
     "title": "Luyện Part 2 · Test 2",
-    "href": "/skills/listening/part2/ca-test-2-part2",
+    "href": "/skills/listening/part2/2",
     "kind": "part_practice",
     "parts": [
       2
@@ -6644,7 +6336,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part2.test-3",
     "title": "Luyện Part 2 · Test 3",
-    "href": "/skills/listening/part2/ca-test-3-part2",
+    "href": "/skills/listening/part2/3",
     "kind": "part_practice",
     "parts": [
       2
@@ -6669,7 +6361,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part2.test-4",
     "title": "Luyện Part 2 · Test 4",
-    "href": "/skills/listening/part2/ca-test-4-part2",
+    "href": "/skills/listening/part2/4",
     "kind": "part_practice",
     "parts": [
       2
@@ -6694,7 +6386,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part2.test-5",
     "title": "Luyện Part 2 · Test 5",
-    "href": "/skills/listening/part2/ca-test-5-part2",
+    "href": "/skills/listening/part2/5",
     "kind": "part_practice",
     "parts": [
       2
@@ -6719,7 +6411,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part2.test-6",
     "title": "Luyện Part 2 · Test 6",
-    "href": "/skills/listening/part2/ca-test-6-part2",
+    "href": "/skills/listening/part2/6",
     "kind": "part_practice",
     "parts": [
       2
@@ -6744,7 +6436,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part2.test-7",
     "title": "Luyện Part 2 · Test 7",
-    "href": "/skills/listening/part2/ca-test-7-part2",
+    "href": "/skills/listening/part2/7",
     "kind": "part_practice",
     "parts": [
       2
@@ -6769,7 +6461,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part2.test-8",
     "title": "Luyện Part 2 · Test 8",
-    "href": "/skills/listening/part2/ca-test-8-part2",
+    "href": "/skills/listening/part2/8",
     "kind": "part_practice",
     "parts": [
       2
@@ -6794,7 +6486,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "practice.listening.part2.test-9",
     "title": "Luyện Part 2 · Test 9",
-    "href": "/skills/listening/part2/ca-test-9-part2",
+    "href": "/skills/listening/part2/9",
     "kind": "part_practice",
     "parts": [
       2

@@ -34,7 +34,8 @@ import { TOPIC_METAS, getTopicConfig } from "../../lib/subskills/translation";
 import { topicToPartKey } from "../../lib/subskills/translation/types";
 import { levelsOf, attemptPart as chunkPartKey } from "../../lib/subskills/chunking/index";
 import { IPA_SECTIONS, ipaExerciseCount } from "../../lib/subskills/ipa/index";
-import { TOPICS as GRAMMAR_TOPICS } from "../../lib/grammar/topics";
+import { TOPICS as GRAMMAR_TOPICS, getTestSlice } from "../../lib/grammar/topics";
+import { grammarQuestions } from "../../lib/grammar/questions";
 import { listPracticeTests, countByPart } from "../../lib/listening-practice/index";
 import { practiceAttemptSlug } from "../../lib/listening-practice/adapt";
 import { EXAM_SETS, listTests } from "../../lib/full-tests/index";
@@ -460,12 +461,21 @@ function bandFrom(
 {
   const m = AREA_META.grammar;
   for (const topic of GRAMMAR_TOPICS as unknown as {
+    id: string;
     slug: string;
     name: string;
     testSizes: number[];
   }[]) {
-    topic.testSizes.forEach((size, idx) => {
+    topic.testSizes.forEach((_declared, idx) => {
       const testNo = idx + 1;
+      // `testSizes` có thể khai nhiều đề hơn số câu thật → đề rỗng, trang trả
+      // 404. Chỉ đưa vào kho đề có câu hỏi, đúng như trang sẽ dựng; số câu lấy
+      // theo câu thật để điều kiện "đủ câu" của tự chấm luôn đạt được.
+      const size = getTestSlice(grammarQuestions, topic.id, idx, topic.testSizes).length;
+      if (size === 0) {
+        skipped.push(`grammar ${topic.slug}/${testNo}: đề rỗng (chưa có câu hỏi)`);
+        return;
+      }
       // Đề con càng về sau càng khó → chỉ mở cho tầm điểm cao hơn.
       const bandMin = idx < 2 ? 10 : idx < 6 ? 350 : 500;
       push({
@@ -509,7 +519,8 @@ function bandFrom(
       push({
         id: `practice.listening.part${part}.${entry.slug}`,
         title: `Luyện Part ${part} · ${entry.title}`,
-        href: `/skills/listening/part${part}/${slug}`,
+        // Trang nhận SỐ đề (/skills/listening/part1/2); `slug` chỉ là khoá lượt làm.
+        href: `/skills/listening/part${part}/${entry.testNumber}`,
         kind: "part_practice",
         parts: [part as PartNumber],
         skill: "listening",
@@ -777,6 +788,11 @@ function bandFrom(
         skipped.push(`fulltest ${test.slug}: thiếu đáp án`);
         continue;
       }
+      // Đề khoá thì trang trả 404 cho mọi người — không đưa vào kho.
+      if (test.locked) {
+        skipped.push(`fulltest ${test.slug}: đề đang khoá`);
+        continue;
+      }
       // Đề đầu vào KHÔNG được giao lại làm mốc kiểm tra: học viên nhớ đáp án thì
       // điểm tháng sau tăng ảo và cả lộ trình đi sai hướng.
       if (exam.slug === BASELINE_EXAM_SLUG && test.slug === BASELINE_TEST_SLUG) {
@@ -786,7 +802,9 @@ function bandFrom(
       push({
         id: `fulltest.${exam.slug}.${test.slug}`,
         title: `Thi thử · ${test.title}`,
-        href: `/skills/full-tests/${exam.slug}/${test.slug}`,
+        // Trang nhận SỐ đề (/skills/full-tests/est-2026/2); `test.slug` chỉ là
+        // khoá lượt làm (evidence.testSlug).
+        href: `/skills/full-tests/${exam.slug}/${test.testNumber}`,
         kind: "full_test",
         parts: m.parts,
         skill: m.skill,
