@@ -1161,6 +1161,7 @@ function PersonalHWSection({
           targetLabel={code}
           schedule={schedule}
           history={homework}
+          assignTarget={{ type: "student", code }}
           extraTargets={{ exclude: [{ type: "student", id: code }] }}
           saveLabel="💾 Lưu BTVN"
           onSave={(hw) => handleSaveHw(hw, modal.mode === "edit")}
@@ -1189,6 +1190,11 @@ function PersonalHWSection({
           targetLabel={dupModal.target.label}
           schedule={dupModal.target.schedule ?? (dupModal.target.type === "student" && dupModal.target.code === code ? schedule : undefined)}
           saveLabel="💾 Lưu BTVN"
+          assignTarget={
+            dupModal.target.type === "class"
+              ? { type: "class", memberCodes: dupModal.target.members }
+              : { type: "student", code: dupModal.target.code }
+          }
           onSave={(hw) => handleSaveDuplicate(hw, dupModal.target)}
           onClose={() => setDupModal(null)}
         />

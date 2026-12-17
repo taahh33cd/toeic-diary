@@ -19,7 +19,8 @@ import {
   packText,
   type PackDeckRow,
 } from "@/lib/vocab/hw-pack";
-import { ddmm, fold, usedDate, type NewDraft } from "./draft";
+import { fold, type NewDraft } from "./draft";
+import { AssignedBadge, type AssignLookup } from "./assigned";
 import { Tag } from "./LibraryDrawer";
 
 type Decks = { library: PackDeckRow[]; mine: PackDeckRow[] };
@@ -118,7 +119,7 @@ export default function VocabPackPicker({
   onAdd,
   onClose,
 }: {
-  used: Map<string, string>;
+  used: AssignLookup;
   initialDeckId?: string;
   onAdd: (drafts: NewDraft[]) => void;
   onClose: () => void;
@@ -233,7 +234,7 @@ export default function VocabPackPicker({
             </p>
           )}
           {rows.map((d) => {
-            const usedOn = usedDate(used, { deckId: d.id });
+            const usedOn = used({ deckId: d.id });
             const on = d.id === pickedId;
             return (
               <label
@@ -257,7 +258,7 @@ export default function VocabPackPicker({
                     <Tag>{d.cardCount} từ</Tag>
                     {d.part ? <Tag>Part {d.part}</Tag> : null}
                     {d.withImage > 0 && <Tag>{d.withImage} ảnh</Tag>}
-                    {usedOn && <Tag tone="warn">Đã giao {ddmm(usedOn)}</Tag>}
+                    <AssignedBadge info={usedOn} />
                   </div>
                 </div>
               </label>

@@ -129,6 +129,12 @@ export type CatalogItem = {
   /** Phải xong những catalogId này trước (vd bộ medium khoá sau bộ easy). */
   prereq: string[];
   /**
+   * Độ khó đúng như trang web đang ghi (`label` giữ nguyên chữ của trang:
+   * "Dễ / Trung bình / Khó", "Cơ bản / Khá / Khó", "Cơ bản / Nâng cao").
+   * Chỉ có ở khu có nhãn độ khó thật; khu chia theo bậc thì bỏ trống.
+   */
+  difficulty?: { level: "easy" | "medium" | "hard"; label: string };
+  /**
    * Giao lại được ở các tuần sau.
    *
    * Dành cho khu không chia bộ đề — viết email chẳng hạn, học viên chọn đề ngay

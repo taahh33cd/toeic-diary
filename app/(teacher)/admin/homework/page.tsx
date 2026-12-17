@@ -31,6 +31,7 @@ function HomeworkForm({ code, onSaved }: { code: string; onSaved: () => void }) 
       targetLabel={student ? `${student.name} (${code})` : code}
       schedule={schedule}
       history={homework}
+      assignTarget={{ type: "student", code }}
       extraTargets={{ exclude: [{ type: "student", id: code }] }}
       saveLabel="💾 Lưu bài tập"
       onSave={async (hw) => {

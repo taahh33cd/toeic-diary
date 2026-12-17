@@ -490,6 +490,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.1",
     "title": "Ngữ pháp · 12 Thì — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/12-thi/1",
     "kind": "grammar",
     "parts": [
@@ -516,6 +520,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.10",
     "title": "Ngữ pháp · 12 Thì — Đề 10",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/12-thi/10",
     "kind": "grammar",
     "parts": [
@@ -544,6 +552,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.11",
     "title": "Ngữ pháp · 12 Thì — Đề 11",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/12-thi/11",
     "kind": "grammar",
     "parts": [
@@ -572,6 +584,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.12",
     "title": "Ngữ pháp · 12 Thì — Đề 12",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/12-thi/12",
     "kind": "grammar",
     "parts": [
@@ -600,6 +616,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.13",
     "title": "Ngữ pháp · 12 Thì — Đề 13",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/12-thi/13",
     "kind": "grammar",
     "parts": [
@@ -628,6 +648,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.2",
     "title": "Ngữ pháp · 12 Thì — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/12-thi/2",
     "kind": "grammar",
     "parts": [
@@ -656,6 +680,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.3",
     "title": "Ngữ pháp · 12 Thì — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/12-thi/3",
     "kind": "grammar",
     "parts": [
@@ -684,6 +712,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.4",
     "title": "Ngữ pháp · 12 Thì — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/12-thi/4",
     "kind": "grammar",
     "parts": [
@@ -712,6 +744,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.5",
     "title": "Ngữ pháp · 12 Thì — Đề 5",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/12-thi/5",
     "kind": "grammar",
     "parts": [
@@ -740,6 +776,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.6",
     "title": "Ngữ pháp · 12 Thì — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/12-thi/6",
     "kind": "grammar",
     "parts": [
@@ -768,6 +808,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.7",
     "title": "Ngữ pháp · 12 Thì — Đề 7",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/12-thi/7",
     "kind": "grammar",
     "parts": [
@@ -796,6 +840,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.8",
     "title": "Ngữ pháp · 12 Thì — Đề 8",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/12-thi/8",
     "kind": "grammar",
     "parts": [
@@ -824,6 +872,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.12-thi.9",
     "title": "Ngữ pháp · 12 Thì — Đề 9",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/12-thi/9",
     "kind": "grammar",
     "parts": [
@@ -852,6 +904,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-bi-dong.1",
     "title": "Ngữ pháp · Câu bị động — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/cau-bi-dong/1",
     "kind": "grammar",
     "parts": [
@@ -878,6 +934,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-bi-dong.2",
     "title": "Ngữ pháp · Câu bị động — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/cau-bi-dong/2",
     "kind": "grammar",
     "parts": [
@@ -906,6 +966,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-bi-dong.3",
     "title": "Ngữ pháp · Câu bị động — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/cau-bi-dong/3",
     "kind": "grammar",
     "parts": [
@@ -934,6 +998,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-bi-dong.4",
     "title": "Ngữ pháp · Câu bị động — Đề 4",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/cau-bi-dong/4",
     "kind": "grammar",
     "parts": [
@@ -962,6 +1030,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-bi-dong.5",
     "title": "Ngữ pháp · Câu bị động — Đề 5",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/cau-bi-dong/5",
     "kind": "grammar",
     "parts": [
@@ -990,6 +1062,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-bi-dong.6",
     "title": "Ngữ pháp · Câu bị động — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/cau-bi-dong/6",
     "kind": "grammar",
     "parts": [
@@ -1018,6 +1094,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-bi-dong.7",
     "title": "Ngữ pháp · Câu bị động — Đề 7",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/cau-bi-dong/7",
     "kind": "grammar",
     "parts": [
@@ -1046,6 +1126,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-bi-dong.8",
     "title": "Ngữ pháp · Câu bị động — Đề 8",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/cau-bi-dong/8",
     "kind": "grammar",
     "parts": [
@@ -1074,6 +1158,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-dieu-kien.1",
     "title": "Ngữ pháp · Câu điều kiện — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/cau-dieu-kien/1",
     "kind": "grammar",
     "parts": [
@@ -1100,6 +1188,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-dieu-kien.2",
     "title": "Ngữ pháp · Câu điều kiện — Đề 2",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/cau-dieu-kien/2",
     "kind": "grammar",
     "parts": [
@@ -1128,6 +1220,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-dieu-kien.3",
     "title": "Ngữ pháp · Câu điều kiện — Đề 3",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/cau-dieu-kien/3",
     "kind": "grammar",
     "parts": [
@@ -1156,6 +1252,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.1",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/cau-truc-cau/1",
     "kind": "grammar",
     "parts": [
@@ -1182,6 +1282,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.10",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 10",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/cau-truc-cau/10",
     "kind": "grammar",
     "parts": [
@@ -1210,6 +1314,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.11",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 11",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/cau-truc-cau/11",
     "kind": "grammar",
     "parts": [
@@ -1238,6 +1346,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.12",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 12",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/cau-truc-cau/12",
     "kind": "grammar",
     "parts": [
@@ -1266,6 +1378,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.13",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 13",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/cau-truc-cau/13",
     "kind": "grammar",
     "parts": [
@@ -1294,6 +1410,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.2",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/cau-truc-cau/2",
     "kind": "grammar",
     "parts": [
@@ -1322,6 +1442,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.3",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/cau-truc-cau/3",
     "kind": "grammar",
     "parts": [
@@ -1350,6 +1474,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.4",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/cau-truc-cau/4",
     "kind": "grammar",
     "parts": [
@@ -1378,6 +1506,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.5",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 5",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/cau-truc-cau/5",
     "kind": "grammar",
     "parts": [
@@ -1406,6 +1538,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.6",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/cau-truc-cau/6",
     "kind": "grammar",
     "parts": [
@@ -1434,6 +1570,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.7",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 7",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/cau-truc-cau/7",
     "kind": "grammar",
     "parts": [
@@ -1462,6 +1602,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.8",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 8",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/cau-truc-cau/8",
     "kind": "grammar",
     "parts": [
@@ -1490,6 +1634,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.cau-truc-cau.9",
     "title": "Ngữ pháp · Cấu trúc câu — Đề 9",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/cau-truc-cau/9",
     "kind": "grammar",
     "parts": [
@@ -1518,6 +1666,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-dong-tu-nguyen-the.1",
     "title": "Ngữ pháp · Danh động từ & Nguyên thể — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/danh-dong-tu-nguyen-the/1",
     "kind": "grammar",
     "parts": [
@@ -1544,6 +1696,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-dong-tu-nguyen-the.2",
     "title": "Ngữ pháp · Danh động từ & Nguyên thể — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/danh-dong-tu-nguyen-the/2",
     "kind": "grammar",
     "parts": [
@@ -1572,6 +1728,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-dong-tu-nguyen-the.3",
     "title": "Ngữ pháp · Danh động từ & Nguyên thể — Đề 3",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/danh-dong-tu-nguyen-the/3",
     "kind": "grammar",
     "parts": [
@@ -1600,6 +1760,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-dong-tu-nguyen-the.4",
     "title": "Ngữ pháp · Danh động từ & Nguyên thể — Đề 4",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/danh-dong-tu-nguyen-the/4",
     "kind": "grammar",
     "parts": [
@@ -1628,6 +1792,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-dong-tu-nguyen-the.5",
     "title": "Ngữ pháp · Danh động từ & Nguyên thể — Đề 5",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/danh-dong-tu-nguyen-the/5",
     "kind": "grammar",
     "parts": [
@@ -1656,6 +1824,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.1",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/danh-tu-dai-tu/1",
     "kind": "grammar",
     "parts": [
@@ -1682,6 +1854,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.10",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 10",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/danh-tu-dai-tu/10",
     "kind": "grammar",
     "parts": [
@@ -1710,6 +1886,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.11",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 11",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/danh-tu-dai-tu/11",
     "kind": "grammar",
     "parts": [
@@ -1738,6 +1918,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.12",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 12",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/danh-tu-dai-tu/12",
     "kind": "grammar",
     "parts": [
@@ -1766,6 +1950,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.13",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 13",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/danh-tu-dai-tu/13",
     "kind": "grammar",
     "parts": [
@@ -1794,6 +1982,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.2",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/danh-tu-dai-tu/2",
     "kind": "grammar",
     "parts": [
@@ -1822,6 +2014,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.3",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/danh-tu-dai-tu/3",
     "kind": "grammar",
     "parts": [
@@ -1850,6 +2046,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.4",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/danh-tu-dai-tu/4",
     "kind": "grammar",
     "parts": [
@@ -1878,6 +2078,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.5",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 5",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/danh-tu-dai-tu/5",
     "kind": "grammar",
     "parts": [
@@ -1906,6 +2110,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.6",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/danh-tu-dai-tu/6",
     "kind": "grammar",
     "parts": [
@@ -1934,6 +2142,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.7",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 7",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/danh-tu-dai-tu/7",
     "kind": "grammar",
     "parts": [
@@ -1962,6 +2174,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.8",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 8",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/danh-tu-dai-tu/8",
     "kind": "grammar",
     "parts": [
@@ -1990,6 +2206,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.danh-tu-dai-tu.9",
     "title": "Ngữ pháp · Danh từ & Đại từ — Đề 9",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/danh-tu-dai-tu/9",
     "kind": "grammar",
     "parts": [
@@ -2018,6 +2238,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.dong-tu-khuyet-thieu.1",
     "title": "Ngữ pháp · Động từ khuyết thiếu — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/dong-tu-khuyet-thieu/1",
     "kind": "grammar",
     "parts": [
@@ -2044,6 +2268,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.dong-tu-khuyet-thieu.2",
     "title": "Ngữ pháp · Động từ khuyết thiếu — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/dong-tu-khuyet-thieu/2",
     "kind": "grammar",
     "parts": [
@@ -2072,6 +2300,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.dong-tu-khuyet-thieu.3",
     "title": "Ngữ pháp · Động từ khuyết thiếu — Đề 3",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/dong-tu-khuyet-thieu/3",
     "kind": "grammar",
     "parts": [
@@ -2100,6 +2332,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.dong-tu-khuyet-thieu.4",
     "title": "Ngữ pháp · Động từ khuyết thiếu — Đề 4",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/dong-tu-khuyet-thieu/4",
     "kind": "grammar",
     "parts": [
@@ -2128,6 +2364,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.dong-tu-khuyet-thieu.5",
     "title": "Ngữ pháp · Động từ khuyết thiếu — Đề 5",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/dong-tu-khuyet-thieu/5",
     "kind": "grammar",
     "parts": [
@@ -2156,6 +2396,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.1",
     "title": "Ngữ pháp · Giới từ — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/gioi-tu/1",
     "kind": "grammar",
     "parts": [
@@ -2182,6 +2426,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.10",
     "title": "Ngữ pháp · Giới từ — Đề 10",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/gioi-tu/10",
     "kind": "grammar",
     "parts": [
@@ -2210,6 +2458,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.11",
     "title": "Ngữ pháp · Giới từ — Đề 11",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/gioi-tu/11",
     "kind": "grammar",
     "parts": [
@@ -2238,6 +2490,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.12",
     "title": "Ngữ pháp · Giới từ — Đề 12",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/gioi-tu/12",
     "kind": "grammar",
     "parts": [
@@ -2266,6 +2522,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.13",
     "title": "Ngữ pháp · Giới từ — Đề 13",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/gioi-tu/13",
     "kind": "grammar",
     "parts": [
@@ -2294,6 +2554,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.2",
     "title": "Ngữ pháp · Giới từ — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/gioi-tu/2",
     "kind": "grammar",
     "parts": [
@@ -2322,6 +2586,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.3",
     "title": "Ngữ pháp · Giới từ — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/gioi-tu/3",
     "kind": "grammar",
     "parts": [
@@ -2350,6 +2618,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.4",
     "title": "Ngữ pháp · Giới từ — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/gioi-tu/4",
     "kind": "grammar",
     "parts": [
@@ -2378,6 +2650,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.5",
     "title": "Ngữ pháp · Giới từ — Đề 5",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/gioi-tu/5",
     "kind": "grammar",
     "parts": [
@@ -2406,6 +2682,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.6",
     "title": "Ngữ pháp · Giới từ — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/gioi-tu/6",
     "kind": "grammar",
     "parts": [
@@ -2434,6 +2714,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.7",
     "title": "Ngữ pháp · Giới từ — Đề 7",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/gioi-tu/7",
     "kind": "grammar",
     "parts": [
@@ -2462,6 +2746,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.8",
     "title": "Ngữ pháp · Giới từ — Đề 8",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/gioi-tu/8",
     "kind": "grammar",
     "parts": [
@@ -2490,6 +2778,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.gioi-tu.9",
     "title": "Ngữ pháp · Giới từ — Đề 9",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/gioi-tu/9",
     "kind": "grammar",
     "parts": [
@@ -2518,6 +2810,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.1",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/hoa-hop-sv/1",
     "kind": "grammar",
     "parts": [
@@ -2544,6 +2840,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.10",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 10",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/hoa-hop-sv/10",
     "kind": "grammar",
     "parts": [
@@ -2572,6 +2872,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.2",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/hoa-hop-sv/2",
     "kind": "grammar",
     "parts": [
@@ -2600,6 +2904,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.3",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/hoa-hop-sv/3",
     "kind": "grammar",
     "parts": [
@@ -2628,6 +2936,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.4",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/hoa-hop-sv/4",
     "kind": "grammar",
     "parts": [
@@ -2656,6 +2968,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.5",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 5",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/hoa-hop-sv/5",
     "kind": "grammar",
     "parts": [
@@ -2684,6 +3000,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.6",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/hoa-hop-sv/6",
     "kind": "grammar",
     "parts": [
@@ -2712,6 +3032,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.7",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 7",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/hoa-hop-sv/7",
     "kind": "grammar",
     "parts": [
@@ -2740,6 +3064,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.8",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 8",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/hoa-hop-sv/8",
     "kind": "grammar",
     "parts": [
@@ -2768,6 +3096,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.hoa-hop-sv.9",
     "title": "Ngữ pháp · Hoà hợp S-V — Đề 9",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/hoa-hop-sv/9",
     "kind": "grammar",
     "parts": [
@@ -2796,6 +3128,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.1",
     "title": "Ngữ pháp · Liên từ — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/lien-tu/1",
     "kind": "grammar",
     "parts": [
@@ -2822,6 +3158,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.10",
     "title": "Ngữ pháp · Liên từ — Đề 10",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/lien-tu/10",
     "kind": "grammar",
     "parts": [
@@ -2850,6 +3190,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.11",
     "title": "Ngữ pháp · Liên từ — Đề 11",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/lien-tu/11",
     "kind": "grammar",
     "parts": [
@@ -2878,6 +3222,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.12",
     "title": "Ngữ pháp · Liên từ — Đề 12",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/lien-tu/12",
     "kind": "grammar",
     "parts": [
@@ -2906,6 +3254,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.13",
     "title": "Ngữ pháp · Liên từ — Đề 13",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/lien-tu/13",
     "kind": "grammar",
     "parts": [
@@ -2934,6 +3286,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.2",
     "title": "Ngữ pháp · Liên từ — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/lien-tu/2",
     "kind": "grammar",
     "parts": [
@@ -2962,6 +3318,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.3",
     "title": "Ngữ pháp · Liên từ — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/lien-tu/3",
     "kind": "grammar",
     "parts": [
@@ -2990,6 +3350,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.4",
     "title": "Ngữ pháp · Liên từ — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/lien-tu/4",
     "kind": "grammar",
     "parts": [
@@ -3018,6 +3382,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.5",
     "title": "Ngữ pháp · Liên từ — Đề 5",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/lien-tu/5",
     "kind": "grammar",
     "parts": [
@@ -3046,6 +3414,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.6",
     "title": "Ngữ pháp · Liên từ — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/lien-tu/6",
     "kind": "grammar",
     "parts": [
@@ -3074,6 +3446,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.7",
     "title": "Ngữ pháp · Liên từ — Đề 7",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/lien-tu/7",
     "kind": "grammar",
     "parts": [
@@ -3102,6 +3478,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.8",
     "title": "Ngữ pháp · Liên từ — Đề 8",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/lien-tu/8",
     "kind": "grammar",
     "parts": [
@@ -3130,6 +3510,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.lien-tu.9",
     "title": "Ngữ pháp · Liên từ — Đề 9",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/lien-tu/9",
     "kind": "grammar",
     "parts": [
@@ -3158,6 +3542,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.1",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/mdqh/1",
     "kind": "grammar",
     "parts": [
@@ -3184,6 +3572,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.10",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 10",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/mdqh/10",
     "kind": "grammar",
     "parts": [
@@ -3212,6 +3604,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.11",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 11",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/mdqh/11",
     "kind": "grammar",
     "parts": [
@@ -3240,6 +3636,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.12",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 12",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/mdqh/12",
     "kind": "grammar",
     "parts": [
@@ -3268,6 +3668,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.13",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 13",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/mdqh/13",
     "kind": "grammar",
     "parts": [
@@ -3296,6 +3700,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.2",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/mdqh/2",
     "kind": "grammar",
     "parts": [
@@ -3324,6 +3732,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.3",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/mdqh/3",
     "kind": "grammar",
     "parts": [
@@ -3352,6 +3764,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.4",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/mdqh/4",
     "kind": "grammar",
     "parts": [
@@ -3380,6 +3796,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.5",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 5",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/mdqh/5",
     "kind": "grammar",
     "parts": [
@@ -3408,6 +3828,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.6",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/mdqh/6",
     "kind": "grammar",
     "parts": [
@@ -3436,6 +3860,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.7",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 7",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/mdqh/7",
     "kind": "grammar",
     "parts": [
@@ -3464,6 +3892,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.8",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 8",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/mdqh/8",
     "kind": "grammar",
     "parts": [
@@ -3492,6 +3924,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.mdqh.9",
     "title": "Ngữ pháp · Mệnh đề quan hệ — Đề 9",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/mdqh/9",
     "kind": "grammar",
     "parts": [
@@ -3520,6 +3956,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.menh-de-danh-ngu.1",
     "title": "Ngữ pháp · Mệnh đề danh ngữ — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/menh-de-danh-ngu/1",
     "kind": "grammar",
     "parts": [
@@ -3546,6 +3986,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.menh-de-danh-ngu.2",
     "title": "Ngữ pháp · Mệnh đề danh ngữ — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/menh-de-danh-ngu/2",
     "kind": "grammar",
     "parts": [
@@ -3574,6 +4018,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.menh-de-danh-ngu.3",
     "title": "Ngữ pháp · Mệnh đề danh ngữ — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/menh-de-danh-ngu/3",
     "kind": "grammar",
     "parts": [
@@ -3602,6 +4050,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.menh-de-danh-ngu.4",
     "title": "Ngữ pháp · Mệnh đề danh ngữ — Đề 4",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/menh-de-danh-ngu/4",
     "kind": "grammar",
     "parts": [
@@ -3630,6 +4082,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.menh-de-danh-ngu.5",
     "title": "Ngữ pháp · Mệnh đề danh ngữ — Đề 5",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/menh-de-danh-ngu/5",
     "kind": "grammar",
     "parts": [
@@ -3658,6 +4114,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.menh-de-danh-ngu.6",
     "title": "Ngữ pháp · Mệnh đề danh ngữ — Đề 6",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/menh-de-danh-ngu/6",
     "kind": "grammar",
     "parts": [
@@ -3686,6 +4146,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.menh-de-danh-ngu.7",
     "title": "Ngữ pháp · Mệnh đề danh ngữ — Đề 7",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/menh-de-danh-ngu/7",
     "kind": "grammar",
     "parts": [
@@ -3714,6 +4178,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.nhan-dang-hau-to.1",
     "title": "Ngữ pháp · Nhận dạng hậu tố từ loại — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/nhan-dang-hau-to/1",
     "kind": "grammar",
     "parts": [
@@ -3740,6 +4208,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.nhan-dang-hau-to.2",
     "title": "Ngữ pháp · Nhận dạng hậu tố từ loại — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/nhan-dang-hau-to/2",
     "kind": "grammar",
     "parts": [
@@ -3768,6 +4240,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.nhan-dang-hau-to.3",
     "title": "Ngữ pháp · Nhận dạng hậu tố từ loại — Đề 3",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/nhan-dang-hau-to/3",
     "kind": "grammar",
     "parts": [
@@ -3796,6 +4272,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.nhan-dang-hau-to.4",
     "title": "Ngữ pháp · Nhận dạng hậu tố từ loại — Đề 4",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/nhan-dang-hau-to/4",
     "kind": "grammar",
     "parts": [
@@ -3824,6 +4304,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.nhan-dang-hau-to.5",
     "title": "Ngữ pháp · Nhận dạng hậu tố từ loại — Đề 5",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/nhan-dang-hau-to/5",
     "kind": "grammar",
     "parts": [
@@ -3852,6 +4336,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.1",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/1",
     "kind": "grammar",
     "parts": [
@@ -3878,6 +4366,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.10",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 10",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/10",
     "kind": "grammar",
     "parts": [
@@ -3906,6 +4398,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.11",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 11",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/11",
     "kind": "grammar",
     "parts": [
@@ -3934,6 +4430,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.12",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 12",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/12",
     "kind": "grammar",
     "parts": [
@@ -3962,6 +4462,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.13",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 13",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/13",
     "kind": "grammar",
     "parts": [
@@ -3990,6 +4494,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.14",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 14",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/14",
     "kind": "grammar",
     "parts": [
@@ -4018,6 +4526,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.15",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 15",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/15",
     "kind": "grammar",
     "parts": [
@@ -4046,6 +4558,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.16",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 16",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/16",
     "kind": "grammar",
     "parts": [
@@ -4074,6 +4590,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.17",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 17",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/17",
     "kind": "grammar",
     "parts": [
@@ -4102,6 +4622,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.18",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 18",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/18",
     "kind": "grammar",
     "parts": [
@@ -4130,6 +4654,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.19",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 19",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/19",
     "kind": "grammar",
     "parts": [
@@ -4158,6 +4686,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.2",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/2",
     "kind": "grammar",
     "parts": [
@@ -4186,6 +4718,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.20",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 20",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/20",
     "kind": "grammar",
     "parts": [
@@ -4214,6 +4750,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.21",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 21",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/21",
     "kind": "grammar",
     "parts": [
@@ -4242,6 +4782,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.22",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 22",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/22",
     "kind": "grammar",
     "parts": [
@@ -4270,6 +4814,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.23",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 23",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/23",
     "kind": "grammar",
     "parts": [
@@ -4298,6 +4846,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.24",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 24",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/24",
     "kind": "grammar",
     "parts": [
@@ -4326,6 +4878,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.25",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 25",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/25",
     "kind": "grammar",
     "parts": [
@@ -4354,6 +4910,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.26",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 26",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/26",
     "kind": "grammar",
     "parts": [
@@ -4382,6 +4942,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.27",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 27",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/27",
     "kind": "grammar",
     "parts": [
@@ -4410,6 +4974,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.28",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 28",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/28",
     "kind": "grammar",
     "parts": [
@@ -4438,6 +5006,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.29",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 29",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/29",
     "kind": "grammar",
     "parts": [
@@ -4466,6 +5038,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.3",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/3",
     "kind": "grammar",
     "parts": [
@@ -4494,6 +5070,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.30",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 30",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/part-5-tong-hop/30",
     "kind": "grammar",
     "parts": [
@@ -4522,6 +5102,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.31",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 31",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/31",
     "kind": "grammar",
     "parts": [
@@ -4550,6 +5134,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.32",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 32",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/32",
     "kind": "grammar",
     "parts": [
@@ -4578,6 +5166,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.33",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 33",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/33",
     "kind": "grammar",
     "parts": [
@@ -4606,6 +5198,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.34",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 34",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/34",
     "kind": "grammar",
     "parts": [
@@ -4634,6 +5230,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.35",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 35",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/35",
     "kind": "grammar",
     "parts": [
@@ -4662,6 +5262,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.36",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 36",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/36",
     "kind": "grammar",
     "parts": [
@@ -4690,6 +5294,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.37",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 37",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/37",
     "kind": "grammar",
     "parts": [
@@ -4718,6 +5326,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.38",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 38",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/38",
     "kind": "grammar",
     "parts": [
@@ -4746,6 +5358,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.39",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 39",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/39",
     "kind": "grammar",
     "parts": [
@@ -4774,6 +5390,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.4",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/4",
     "kind": "grammar",
     "parts": [
@@ -4802,6 +5422,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.40",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 40",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/40",
     "kind": "grammar",
     "parts": [
@@ -4830,6 +5454,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.41",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 41",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/41",
     "kind": "grammar",
     "parts": [
@@ -4858,6 +5486,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.42",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 42",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/42",
     "kind": "grammar",
     "parts": [
@@ -4886,6 +5518,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.43",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 43",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/43",
     "kind": "grammar",
     "parts": [
@@ -4914,6 +5550,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.44",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 44",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/part-5-tong-hop/44",
     "kind": "grammar",
     "parts": [
@@ -4942,6 +5582,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.5",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 5",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/5",
     "kind": "grammar",
     "parts": [
@@ -4970,6 +5614,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.6",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 6",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/6",
     "kind": "grammar",
     "parts": [
@@ -4998,6 +5646,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.7",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 7",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/7",
     "kind": "grammar",
     "parts": [
@@ -5026,6 +5678,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.8",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 8",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/8",
     "kind": "grammar",
     "parts": [
@@ -5054,6 +5710,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.part-5-tong-hop.9",
     "title": "Ngữ pháp · Part 5 tổng hợp — Đề 9",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/part-5-tong-hop/9",
     "kind": "grammar",
     "parts": [
@@ -5082,6 +5742,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.1",
     "title": "Ngữ pháp · So sánh — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/so-sanh/1",
     "kind": "grammar",
     "parts": [
@@ -5108,6 +5772,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.10",
     "title": "Ngữ pháp · So sánh — Đề 10",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/so-sanh/10",
     "kind": "grammar",
     "parts": [
@@ -5136,6 +5804,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.11",
     "title": "Ngữ pháp · So sánh — Đề 11",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/so-sanh/11",
     "kind": "grammar",
     "parts": [
@@ -5164,6 +5836,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.12",
     "title": "Ngữ pháp · So sánh — Đề 12",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/so-sanh/12",
     "kind": "grammar",
     "parts": [
@@ -5192,6 +5868,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.13",
     "title": "Ngữ pháp · So sánh — Đề 13",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/so-sanh/13",
     "kind": "grammar",
     "parts": [
@@ -5220,6 +5900,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.2",
     "title": "Ngữ pháp · So sánh — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/so-sanh/2",
     "kind": "grammar",
     "parts": [
@@ -5248,6 +5932,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.3",
     "title": "Ngữ pháp · So sánh — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/so-sanh/3",
     "kind": "grammar",
     "parts": [
@@ -5276,6 +5964,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.4",
     "title": "Ngữ pháp · So sánh — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/so-sanh/4",
     "kind": "grammar",
     "parts": [
@@ -5304,6 +5996,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.5",
     "title": "Ngữ pháp · So sánh — Đề 5",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/so-sanh/5",
     "kind": "grammar",
     "parts": [
@@ -5332,6 +6028,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.6",
     "title": "Ngữ pháp · So sánh — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/so-sanh/6",
     "kind": "grammar",
     "parts": [
@@ -5360,6 +6060,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.7",
     "title": "Ngữ pháp · So sánh — Đề 7",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/so-sanh/7",
     "kind": "grammar",
     "parts": [
@@ -5388,6 +6092,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.8",
     "title": "Ngữ pháp · So sánh — Đề 8",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/so-sanh/8",
     "kind": "grammar",
     "parts": [
@@ -5416,6 +6124,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.so-sanh.9",
     "title": "Ngữ pháp · So sánh — Đề 9",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/so-sanh/9",
     "kind": "grammar",
     "parts": [
@@ -5444,6 +6156,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.1",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/tinh-tu-trang-tu/1",
     "kind": "grammar",
     "parts": [
@@ -5470,6 +6186,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.10",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 10",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/tinh-tu-trang-tu/10",
     "kind": "grammar",
     "parts": [
@@ -5498,6 +6218,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.11",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 11",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/tinh-tu-trang-tu/11",
     "kind": "grammar",
     "parts": [
@@ -5526,6 +6250,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.12",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 12",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/tinh-tu-trang-tu/12",
     "kind": "grammar",
     "parts": [
@@ -5554,6 +6282,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.13",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 13",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/grammar/tinh-tu-trang-tu/13",
     "kind": "grammar",
     "parts": [
@@ -5582,6 +6314,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.2",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/tinh-tu-trang-tu/2",
     "kind": "grammar",
     "parts": [
@@ -5610,6 +6346,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.3",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 3",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/tinh-tu-trang-tu/3",
     "kind": "grammar",
     "parts": [
@@ -5638,6 +6378,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.4",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 4",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/tinh-tu-trang-tu/4",
     "kind": "grammar",
     "parts": [
@@ -5666,6 +6410,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.5",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 5",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/grammar/tinh-tu-trang-tu/5",
     "kind": "grammar",
     "parts": [
@@ -5694,6 +6442,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.6",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 6",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/tinh-tu-trang-tu/6",
     "kind": "grammar",
     "parts": [
@@ -5722,6 +6474,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.7",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 7",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/tinh-tu-trang-tu/7",
     "kind": "grammar",
     "parts": [
@@ -5750,6 +6506,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.8",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 8",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/tinh-tu-trang-tu/8",
     "kind": "grammar",
     "parts": [
@@ -5778,6 +6538,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "grammar.tinh-tu-trang-tu.9",
     "title": "Ngữ pháp · Tính từ & Trạng từ — Đề 9",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/grammar/tinh-tu-trang-tu/9",
     "kind": "grammar",
     "parts": [
@@ -5806,6 +6570,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "ipa.consonants.easy",
     "title": "Phát âm · Consonants — Phụ âm — Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/ipa/consonants",
     "kind": "ipa",
     "parts": [
@@ -5833,6 +6601,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "ipa.consonants.hard",
     "title": "Phát âm · Consonants — Phụ âm — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/ipa/consonants?d=hard",
     "kind": "ipa",
     "parts": [
@@ -5862,6 +6634,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "ipa.consonants.medium",
     "title": "Phát âm · Consonants — Phụ âm — Khá",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/ipa/consonants?d=medium",
     "kind": "ipa",
     "parts": [
@@ -5891,6 +6667,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "ipa.diphthongs.easy",
     "title": "Phát âm · Diphthongs — Nguyên âm đôi — Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/ipa/diphthongs",
     "kind": "ipa",
     "parts": [
@@ -5918,6 +6698,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "ipa.diphthongs.hard",
     "title": "Phát âm · Diphthongs — Nguyên âm đôi — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/ipa/diphthongs?d=hard",
     "kind": "ipa",
     "parts": [
@@ -5947,6 +6731,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "ipa.diphthongs.medium",
     "title": "Phát âm · Diphthongs — Nguyên âm đôi — Khá",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/ipa/diphthongs?d=medium",
     "kind": "ipa",
     "parts": [
@@ -5976,6 +6764,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "ipa.vowels.easy",
     "title": "Phát âm · Vowels — Nguyên âm đơn — Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/ipa/vowels",
     "kind": "ipa",
     "parts": [
@@ -6003,6 +6795,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "ipa.vowels.hard",
     "title": "Phát âm · Vowels — Nguyên âm đơn — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/ipa/vowels?d=hard",
     "kind": "ipa",
     "parts": [
@@ -6032,6 +6828,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "ipa.vowels.medium",
     "title": "Phát âm · Vowels — Nguyên âm đơn — Khá",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/ipa/vowels?d=medium",
     "kind": "ipa",
     "parts": [
@@ -7839,6 +8639,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.chi-tiet-co-ban",
     "title": "Part 7 dạng câu hỏi · Chi tiết · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/chi-tiet-co-ban",
     "kind": "subskill",
     "parts": [
@@ -7865,6 +8669,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.chi-tiet-nang-cao",
     "title": "Part 7 dạng câu hỏi · Chi tiết · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/chi-tiet-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -7893,6 +8701,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.dien-cau-co-ban",
     "title": "Part 7 dạng câu hỏi · Điền câu · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/dien-cau-co-ban",
     "kind": "subskill",
     "parts": [
@@ -7919,6 +8731,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.dien-cau-nang-cao",
     "title": "Part 7 dạng câu hỏi · Điền câu · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/dien-cau-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -7947,6 +8763,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.doi-tuong-co-ban",
     "title": "Part 7 dạng câu hỏi · Đối tượng · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/doi-tuong-co-ban",
     "kind": "subskill",
     "parts": [
@@ -7973,6 +8793,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.doi-tuong-nang-cao",
     "title": "Part 7 dạng câu hỏi · Đối tượng · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/doi-tuong-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -8001,6 +8825,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.dong-nghia-co-ban",
     "title": "Part 7 dạng câu hỏi · Đồng nghĩa · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/dong-nghia-co-ban",
     "kind": "subskill",
     "parts": [
@@ -8027,6 +8855,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.dong-nghia-nang-cao",
     "title": "Part 7 dạng câu hỏi · Đồng nghĩa · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/dong-nghia-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -8055,6 +8887,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.indicated-co-ban",
     "title": "Part 7 dạng câu hỏi · Indicated / True · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/indicated-co-ban",
     "kind": "subskill",
     "parts": [
@@ -8081,6 +8917,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.indicated-nang-cao",
     "title": "Part 7 dạng câu hỏi · Indicated / True · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/indicated-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -8109,6 +8949,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.lien-ket-co-ban",
     "title": "Part 7 dạng câu hỏi · Liên kết · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/lien-ket-co-ban",
     "kind": "subskill",
     "parts": [
@@ -8135,6 +8979,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.lien-ket-nang-cao",
     "title": "Part 7 dạng câu hỏi · Liên kết · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/lien-ket-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -8163,6 +9011,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.muc-dich-co-ban",
     "title": "Part 7 dạng câu hỏi · Mục đích · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/muc-dich-co-ban",
     "kind": "subskill",
     "parts": [
@@ -8189,6 +9041,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.muc-dich-nang-cao",
     "title": "Part 7 dạng câu hỏi · Mục đích · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/muc-dich-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -8217,6 +9073,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.not-co-ban",
     "title": "Part 7 dạng câu hỏi · NOT · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/not-co-ban",
     "kind": "subskill",
     "parts": [
@@ -8243,6 +9103,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.not-nang-cao",
     "title": "Part 7 dạng câu hỏi · NOT · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/not-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -8271,6 +9135,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.suy-luan-co-ban",
     "title": "Part 7 dạng câu hỏi · Suy luận · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/suy-luan-co-ban",
     "kind": "subskill",
     "parts": [
@@ -8297,6 +9165,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.suy-luan-nang-cao",
     "title": "Part 7 dạng câu hỏi · Suy luận · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/suy-luan-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -8325,6 +9197,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.tong-hop-1",
     "title": "Part 7 dạng câu hỏi · Tổng hợp 1",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/tong-hop-1",
     "kind": "subskill",
     "parts": [
@@ -8351,6 +9227,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.tong-hop-2",
     "title": "Part 7 dạng câu hỏi · Tổng hợp 2",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/tong-hop-2",
     "kind": "subskill",
     "parts": [
@@ -8377,6 +9257,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.tong-hop-3",
     "title": "Part 7 dạng câu hỏi · Tổng hợp 3",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/tong-hop-3",
     "kind": "subskill",
     "parts": [
@@ -8403,6 +9287,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.y-dinh-co-ban",
     "title": "Part 7 dạng câu hỏi · Ý định người viết · Cơ bản",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/reading/part7-questions/y-dinh-co-ban",
     "kind": "subskill",
     "parts": [
@@ -8429,6 +9317,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.p7q.y-dinh-nang-cao",
     "title": "Part 7 dạng câu hỏi · Ý định người viết · Nâng cao",
+    "difficulty": {
+      "level": "hard",
+      "label": "Nâng cao"
+    },
     "href": "/subskills/reading/part7-questions/y-dinh-nang-cao",
     "kind": "subskill",
     "parts": [
@@ -8457,6 +9349,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.easy.ex1",
     "title": "Part 2 · Câu hỏi lựa chọn (Alternative questions) (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/choice",
     "kind": "subskill",
     "parts": [
@@ -8484,6 +9380,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.easy.ex2",
     "title": "Part 2 · Câu hỏi lựa chọn (Alternative questions) (Cơ bản) — Bài 2 — Điền từ còn thiếu",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/choice",
     "kind": "subskill",
     "parts": [
@@ -8513,6 +9413,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.easy.ex3",
     "title": "Part 2 · Câu hỏi lựa chọn (Alternative questions) (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/choice",
     "kind": "subskill",
     "parts": [
@@ -8542,6 +9446,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.easy.ex4",
     "title": "Part 2 · Câu hỏi lựa chọn (Alternative questions) (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/choice",
     "kind": "subskill",
     "parts": [
@@ -8571,6 +9479,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.hard.ex1",
     "title": "Part 2 · Câu hỏi CHOICE (OR) — Hard (Khó) — Bài 1 — Viết câu hỏi CHOICE hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/choice?d=hard",
     "kind": "subskill",
     "parts": [
@@ -8600,6 +9512,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.hard.ex2",
     "title": "Part 2 · Câu hỏi CHOICE (OR) — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/choice?d=hard",
     "kind": "subskill",
     "parts": [
@@ -8629,6 +9545,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.hard.ex3",
     "title": "Part 2 · Câu hỏi CHOICE (OR) — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/choice?d=hard",
     "kind": "subskill",
     "parts": [
@@ -8658,6 +9578,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.hard.ex4",
     "title": "Part 2 · Câu hỏi CHOICE (OR) — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/choice?d=hard",
     "kind": "subskill",
     "parts": [
@@ -8687,6 +9611,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.medium.ex1",
     "title": "Part 2 · Câu hỏi lựa chọn — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/choice?d=medium",
     "kind": "subskill",
     "parts": [
@@ -8716,6 +9644,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.medium.ex2",
     "title": "Part 2 · Câu hỏi lựa chọn — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/choice?d=medium",
     "kind": "subskill",
     "parts": [
@@ -8745,6 +9677,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.medium.ex3",
     "title": "Part 2 · Câu hỏi lựa chọn — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/choice?d=medium",
     "kind": "subskill",
     "parts": [
@@ -8774,6 +9710,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.choice.medium.ex4",
     "title": "Part 2 · Câu hỏi lựa chọn — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/choice?d=medium",
     "kind": "subskill",
     "parts": [
@@ -8803,6 +9743,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.easy.ex1",
     "title": "Part 2 · Câu hỏi HOW (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/how",
     "kind": "subskill",
     "parts": [
@@ -8830,6 +9774,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.easy.ex2",
     "title": "Part 2 · Câu hỏi HOW (Cơ bản) — Bài 2 — Điền từ còn thiếu",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/how",
     "kind": "subskill",
     "parts": [
@@ -8859,6 +9807,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.easy.ex3",
     "title": "Part 2 · Câu hỏi HOW (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/how",
     "kind": "subskill",
     "parts": [
@@ -8888,6 +9840,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.easy.ex4",
     "title": "Part 2 · Câu hỏi HOW (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/how",
     "kind": "subskill",
     "parts": [
@@ -8917,6 +9873,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.hard.ex1",
     "title": "Part 2 · Câu hỏi HOW — Hard (Khó) — Bài 1 — Viết câu hỏi HOW hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/how?d=hard",
     "kind": "subskill",
     "parts": [
@@ -8946,6 +9906,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.hard.ex2",
     "title": "Part 2 · Câu hỏi HOW — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/how?d=hard",
     "kind": "subskill",
     "parts": [
@@ -8975,6 +9939,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.hard.ex3",
     "title": "Part 2 · Câu hỏi HOW — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/how?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9004,6 +9972,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.hard.ex4",
     "title": "Part 2 · Câu hỏi HOW — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/how?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9033,6 +10005,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.medium.ex1",
     "title": "Part 2 · Câu hỏi HOW — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/how?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9062,6 +10038,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.medium.ex2",
     "title": "Part 2 · Câu hỏi HOW — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/how?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9091,6 +10071,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.medium.ex3",
     "title": "Part 2 · Câu hỏi HOW — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/how?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9120,6 +10104,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.how.medium.ex4",
     "title": "Part 2 · Câu hỏi HOW — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/how?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9149,6 +10137,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.easy.ex1",
     "title": "Part 2 · Câu hỏi đuôi (Tag questions) (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/tag",
     "kind": "subskill",
     "parts": [
@@ -9176,6 +10168,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.easy.ex2",
     "title": "Part 2 · Câu hỏi đuôi (Tag questions) (Cơ bản) — Bài 2 — Điền đuôi câu hỏi",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/tag",
     "kind": "subskill",
     "parts": [
@@ -9205,6 +10201,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.easy.ex3",
     "title": "Part 2 · Câu hỏi đuôi (Tag questions) (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/tag",
     "kind": "subskill",
     "parts": [
@@ -9234,6 +10234,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.easy.ex4",
     "title": "Part 2 · Câu hỏi đuôi (Tag questions) (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/tag",
     "kind": "subskill",
     "parts": [
@@ -9263,6 +10267,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.hard.ex1",
     "title": "Part 2 · Câu hỏi TAG — Hard (Khó) — Bài 1 — Viết câu hỏi TAG hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/tag?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9292,6 +10300,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.hard.ex2",
     "title": "Part 2 · Câu hỏi TAG — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/tag?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9321,6 +10333,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.hard.ex3",
     "title": "Part 2 · Câu hỏi TAG — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/tag?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9350,6 +10366,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.hard.ex4",
     "title": "Part 2 · Câu hỏi TAG — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/tag?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9379,6 +10399,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.medium.ex1",
     "title": "Part 2 · Câu hỏi đuôi — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/tag?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9408,6 +10432,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.medium.ex2",
     "title": "Part 2 · Câu hỏi đuôi — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/tag?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9437,6 +10465,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.medium.ex3",
     "title": "Part 2 · Câu hỏi đuôi — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/tag?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9466,6 +10498,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.tag.medium.ex4",
     "title": "Part 2 · Câu hỏi đuôi — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/tag?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9495,6 +10531,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.easy.ex1",
     "title": "Part 2 · Câu hỏi WHAT (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/what",
     "kind": "subskill",
     "parts": [
@@ -9522,6 +10562,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.easy.ex2",
     "title": "Part 2 · Câu hỏi WHAT (Cơ bản) — Bài 2 — Điền từ còn thiếu",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/what",
     "kind": "subskill",
     "parts": [
@@ -9551,6 +10595,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.easy.ex3",
     "title": "Part 2 · Câu hỏi WHAT (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/what",
     "kind": "subskill",
     "parts": [
@@ -9580,6 +10628,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.easy.ex4",
     "title": "Part 2 · Câu hỏi WHAT (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/what",
     "kind": "subskill",
     "parts": [
@@ -9609,6 +10661,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.hard.ex1",
     "title": "Part 2 · Câu hỏi WHAT — Hard (Khó) — Bài 1 — Viết câu hỏi WHAT hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/what?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9638,6 +10694,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.hard.ex2",
     "title": "Part 2 · Câu hỏi WHAT — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/what?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9667,6 +10727,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.hard.ex3",
     "title": "Part 2 · Câu hỏi WHAT — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/what?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9696,6 +10760,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.hard.ex4",
     "title": "Part 2 · Câu hỏi WHAT — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/what?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9725,6 +10793,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.medium.ex1",
     "title": "Part 2 · Câu hỏi WHAT — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/what?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9754,6 +10826,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.medium.ex2",
     "title": "Part 2 · Câu hỏi WHAT — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/what?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9783,6 +10859,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.medium.ex3",
     "title": "Part 2 · Câu hỏi WHAT — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/what?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9812,6 +10892,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.what.medium.ex4",
     "title": "Part 2 · Câu hỏi WHAT — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/what?d=medium",
     "kind": "subskill",
     "parts": [
@@ -9841,6 +10925,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.easy.ex1",
     "title": "Part 2 · Câu hỏi WHEN (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/when",
     "kind": "subskill",
     "parts": [
@@ -9868,6 +10956,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.easy.ex2",
     "title": "Part 2 · Câu hỏi WHEN (Cơ bản) — Bài 2 — Điền từ còn thiếu",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/when",
     "kind": "subskill",
     "parts": [
@@ -9897,6 +10989,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.easy.ex3",
     "title": "Part 2 · Câu hỏi WHEN (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/when",
     "kind": "subskill",
     "parts": [
@@ -9926,6 +11022,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.easy.ex4",
     "title": "Part 2 · Câu hỏi WHEN (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/when",
     "kind": "subskill",
     "parts": [
@@ -9955,6 +11055,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.hard.ex1",
     "title": "Part 2 · Câu hỏi WHEN — Hard (Khó) — Bài 1 — Viết câu hỏi WHEN hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/when?d=hard",
     "kind": "subskill",
     "parts": [
@@ -9984,6 +11088,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.hard.ex2",
     "title": "Part 2 · Câu hỏi WHEN — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/when?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10013,6 +11121,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.hard.ex3",
     "title": "Part 2 · Câu hỏi WHEN — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/when?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10042,6 +11154,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.hard.ex4",
     "title": "Part 2 · Câu hỏi WHEN — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/when?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10071,6 +11187,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.medium.ex1",
     "title": "Part 2 · Câu hỏi WHEN — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/when?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10100,6 +11220,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.medium.ex2",
     "title": "Part 2 · Câu hỏi WHEN — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/when?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10129,6 +11253,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.medium.ex3",
     "title": "Part 2 · Câu hỏi WHEN — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/when?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10158,6 +11286,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.when.medium.ex4",
     "title": "Part 2 · Câu hỏi WHEN — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/when?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10187,6 +11319,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.easy.ex1",
     "title": "Part 2 · Câu hỏi WHERE (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/where",
     "kind": "subskill",
     "parts": [
@@ -10214,6 +11350,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.easy.ex2",
     "title": "Part 2 · Câu hỏi WHERE (Cơ bản) — Bài 2 — Điền từ còn thiếu",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/where",
     "kind": "subskill",
     "parts": [
@@ -10243,6 +11383,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.easy.ex3",
     "title": "Part 2 · Câu hỏi WHERE (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/where",
     "kind": "subskill",
     "parts": [
@@ -10272,6 +11416,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.easy.ex4",
     "title": "Part 2 · Câu hỏi WHERE (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/where",
     "kind": "subskill",
     "parts": [
@@ -10301,6 +11449,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.hard.ex1",
     "title": "Part 2 · Câu hỏi WHERE — Hard (Khó) — Bài 1 — Viết câu hỏi WHERE hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/where?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10330,6 +11482,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.hard.ex2",
     "title": "Part 2 · Câu hỏi WHERE — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/where?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10359,6 +11515,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.hard.ex3",
     "title": "Part 2 · Câu hỏi WHERE — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/where?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10388,6 +11548,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.hard.ex4",
     "title": "Part 2 · Câu hỏi WHERE — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/where?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10417,6 +11581,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.medium.ex1",
     "title": "Part 2 · Câu hỏi WHERE — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/where?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10446,6 +11614,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.medium.ex2",
     "title": "Part 2 · Câu hỏi WHERE — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/where?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10475,6 +11647,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.medium.ex3",
     "title": "Part 2 · Câu hỏi WHERE — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/where?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10504,6 +11680,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.where.medium.ex4",
     "title": "Part 2 · Câu hỏi WHERE — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/where?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10533,6 +11713,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.easy.ex1",
     "title": "Part 2 · Câu hỏi WHICH (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/which",
     "kind": "subskill",
     "parts": [
@@ -10560,6 +11744,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.easy.ex2",
     "title": "Part 2 · Câu hỏi WHICH (Cơ bản) — Bài 2 — Điền từ còn thiếu",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/which",
     "kind": "subskill",
     "parts": [
@@ -10589,6 +11777,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.easy.ex3",
     "title": "Part 2 · Câu hỏi WHICH (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/which",
     "kind": "subskill",
     "parts": [
@@ -10618,6 +11810,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.easy.ex4",
     "title": "Part 2 · Câu hỏi WHICH (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/which",
     "kind": "subskill",
     "parts": [
@@ -10647,6 +11843,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.hard.ex1",
     "title": "Part 2 · Câu hỏi WHICH — Hard (Khó) — Bài 1 — Viết câu hỏi WHICH hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/which?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10676,6 +11876,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.hard.ex2",
     "title": "Part 2 · Câu hỏi WHICH — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/which?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10705,6 +11909,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.hard.ex3",
     "title": "Part 2 · Câu hỏi WHICH — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/which?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10734,6 +11942,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.hard.ex4",
     "title": "Part 2 · Câu hỏi WHICH — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/which?d=hard",
     "kind": "subskill",
     "parts": [
@@ -10763,6 +11975,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.medium.ex1",
     "title": "Part 2 · Câu hỏi WHICH — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/which?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10792,6 +12008,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.medium.ex2",
     "title": "Part 2 · Câu hỏi WHICH — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/which?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10821,6 +12041,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.medium.ex3",
     "title": "Part 2 · Câu hỏi WHICH — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/which?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10850,6 +12074,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.which.medium.ex4",
     "title": "Part 2 · Câu hỏi WHICH — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/which?d=medium",
     "kind": "subskill",
     "parts": [
@@ -10879,6 +12107,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.easy.ex1",
     "title": "Part 2 · Câu hỏi WHO (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/who",
     "kind": "subskill",
     "parts": [
@@ -10906,6 +12138,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.easy.ex2",
     "title": "Part 2 · Câu hỏi WHO (Cơ bản) — Bài 2 — Điền từ còn thiếu",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/who",
     "kind": "subskill",
     "parts": [
@@ -10935,6 +12171,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.easy.ex3",
     "title": "Part 2 · Câu hỏi WHO (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/who",
     "kind": "subskill",
     "parts": [
@@ -10964,6 +12204,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.easy.ex4",
     "title": "Part 2 · Câu hỏi WHO (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/who",
     "kind": "subskill",
     "parts": [
@@ -10993,6 +12237,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.hard.ex1",
     "title": "Part 2 · Câu hỏi WHO — Hard (Khó) — Bài 1 — Viết câu hỏi WHO hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/who?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11022,6 +12270,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.hard.ex2",
     "title": "Part 2 · Câu hỏi WHO — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/who?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11051,6 +12303,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.hard.ex3",
     "title": "Part 2 · Câu hỏi WHO — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án (ngữ cảnh phức tạp)",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/who?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11080,6 +12336,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.hard.ex4",
     "title": "Part 2 · Câu hỏi WHO — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/who?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11109,6 +12369,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.medium.ex1",
     "title": "Part 2 · Câu hỏi WHO — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/who?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11138,6 +12402,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.medium.ex2",
     "title": "Part 2 · Câu hỏi WHO — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/who?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11167,6 +12435,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.medium.ex3",
     "title": "Part 2 · Câu hỏi WHO — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/who?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11196,6 +12468,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.who.medium.ex4",
     "title": "Part 2 · Câu hỏi WHO — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/who?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11225,6 +12501,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.easy.ex1",
     "title": "Part 2 · Câu hỏi WHY (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/why",
     "kind": "subskill",
     "parts": [
@@ -11252,6 +12532,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.easy.ex2",
     "title": "Part 2 · Câu hỏi WHY (Cơ bản) — Bài 2 — Điền từ còn thiếu",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/why",
     "kind": "subskill",
     "parts": [
@@ -11281,6 +12565,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.easy.ex3",
     "title": "Part 2 · Câu hỏi WHY (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/why",
     "kind": "subskill",
     "parts": [
@@ -11310,6 +12598,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.easy.ex4",
     "title": "Part 2 · Câu hỏi WHY (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/why",
     "kind": "subskill",
     "parts": [
@@ -11339,6 +12631,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.hard.ex1",
     "title": "Part 2 · Câu hỏi WHY — Hard (Khó) — Bài 1 — Viết câu hỏi WHY hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/why?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11368,6 +12664,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.hard.ex2",
     "title": "Part 2 · Câu hỏi WHY — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/why?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11397,6 +12697,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.hard.ex3",
     "title": "Part 2 · Câu hỏi WHY — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/why?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11426,6 +12730,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.hard.ex4",
     "title": "Part 2 · Câu hỏi WHY — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/why?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11455,6 +12763,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.medium.ex1",
     "title": "Part 2 · Câu hỏi WHY — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/why?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11484,6 +12796,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.medium.ex2",
     "title": "Part 2 · Câu hỏi WHY — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/why?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11513,6 +12829,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.medium.ex3",
     "title": "Part 2 · Câu hỏi WHY — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/why?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11542,6 +12862,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.why.medium.ex4",
     "title": "Part 2 · Câu hỏi WHY — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/why?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11571,6 +12895,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.easy.ex1",
     "title": "Part 2 · Câu hỏi Yes/No (Cơ bản) — Bài 1 — Dịch câu hỏi (kéo–thả)",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/yes-no",
     "kind": "subskill",
     "parts": [
@@ -11598,6 +12926,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.easy.ex2",
     "title": "Part 2 · Câu hỏi Yes/No (Cơ bản) — Bài 2 — Điền từ còn thiếu",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/yes-no",
     "kind": "subskill",
     "parts": [
@@ -11627,6 +12959,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.easy.ex3",
     "title": "Part 2 · Câu hỏi Yes/No (Cơ bản) — Bài 3 — Ghi lại từ khóa",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/yes-no",
     "kind": "subskill",
     "parts": [
@@ -11656,6 +12992,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.easy.ex4",
     "title": "Part 2 · Câu hỏi Yes/No (Cơ bản) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "easy",
+      "label": "Cơ bản"
+    },
     "href": "/subskills/listening/part2/yes-no",
     "kind": "subskill",
     "parts": [
@@ -11685,6 +13025,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.hard.ex1",
     "title": "Part 2 · Câu hỏi YES/NO — Hard (Khó) — Bài 1 — Viết câu hỏi Yes/No hoàn chỉnh",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/yes-no?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11714,6 +13058,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.hard.ex2",
     "title": "Part 2 · Câu hỏi YES/NO — Hard (Khó) — Bài 2 — Điền từ hoàn toàn tự do",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/yes-no?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11743,6 +13091,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.hard.ex3",
     "title": "Part 2 · Câu hỏi YES/NO — Hard (Khó) — Bài 3 — Ghép câu hỏi & đáp án",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/yes-no?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11772,6 +13124,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.hard.ex4",
     "title": "Part 2 · Câu hỏi YES/NO — Hard (Khó) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/listening/part2/yes-no?d=hard",
     "kind": "subskill",
     "parts": [
@@ -11801,6 +13157,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.medium.ex1",
     "title": "Part 2 · Câu hỏi Yes/No — Medium (Khá) — Bài 1 — Sắp xếp câu hỏi (kéo–thả từng từ)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/yes-no?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11830,6 +13190,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.medium.ex2",
     "title": "Part 2 · Câu hỏi Yes/No — Medium (Khá) — Bài 2 — Điền từ còn thiếu (không có gợi ý)",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/yes-no?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11859,6 +13223,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.medium.ex3",
     "title": "Part 2 · Câu hỏi Yes/No — Medium (Khá) — Bài 3 — Ghép câu hỏi & câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/yes-no?d=medium",
     "kind": "subskill",
     "parts": [
@@ -11888,6 +13256,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.part2.yes-no.medium.ex4",
     "title": "Part 2 · Câu hỏi Yes/No — Medium (Khá) — Bài 4 — Nghe và chọn câu trả lời",
+    "difficulty": {
+      "level": "medium",
+      "label": "Khá"
+    },
     "href": "/subskills/listening/part2/yes-no?d=medium",
     "kind": "subskill",
     "parts": [
@@ -13887,6 +15259,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.ngat-nghi.easy",
     "title": "Speaking P1 · Ngắt nghỉ — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part1/ngat-nghi",
     "kind": "subskill",
     "parts": [],
@@ -13913,6 +15289,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.ngat-nghi.hard",
     "title": "Speaking P1 · Ngắt nghỉ — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part1/ngat-nghi",
     "kind": "subskill",
     "parts": [],
@@ -13941,6 +15321,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.ngat-nghi.medium",
     "title": "Speaking P1 · Ngắt nghỉ — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part1/ngat-nghi",
     "kind": "subskill",
     "parts": [],
@@ -13969,6 +15353,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.ngu-dieu.easy",
     "title": "Speaking P1 · Ngữ điệu — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part1/ngu-dieu",
     "kind": "subskill",
     "parts": [],
@@ -13995,6 +15383,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.ngu-dieu.hard",
     "title": "Speaking P1 · Ngữ điệu — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part1/ngu-dieu",
     "kind": "subskill",
     "parts": [],
@@ -14023,6 +15415,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.ngu-dieu.medium",
     "title": "Speaking P1 · Ngữ điệu — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part1/ngu-dieu",
     "kind": "subskill",
     "parts": [],
@@ -14051,6 +15447,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.noi-am.easy",
     "title": "Speaking P1 · Nối âm — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part1/noi-am",
     "kind": "subskill",
     "parts": [],
@@ -14077,6 +15477,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.noi-am.hard",
     "title": "Speaking P1 · Nối âm — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part1/noi-am",
     "kind": "subskill",
     "parts": [],
@@ -14105,6 +15509,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.noi-am.medium",
     "title": "Speaking P1 · Nối âm — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part1/noi-am",
     "kind": "subskill",
     "parts": [],
@@ -14133,6 +15541,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.phat-am.easy",
     "title": "Speaking P1 · Phát âm nền tảng — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part1/phat-am",
     "kind": "subskill",
     "parts": [],
@@ -14159,6 +15571,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.phat-am.hard",
     "title": "Speaking P1 · Phát âm nền tảng — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part1/phat-am",
     "kind": "subskill",
     "parts": [],
@@ -14187,6 +15603,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.phat-am.medium",
     "title": "Speaking P1 · Phát âm nền tảng — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part1/phat-am",
     "kind": "subskill",
     "parts": [],
@@ -14215,6 +15635,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.trong-am.easy",
     "title": "Speaking P1 · Trọng âm câu — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part1/trong-am",
     "kind": "subskill",
     "parts": [],
@@ -14241,6 +15665,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.trong-am.hard",
     "title": "Speaking P1 · Trọng âm câu — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part1/trong-am",
     "kind": "subskill",
     "parts": [],
@@ -14269,6 +15697,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp1.trong-am.medium",
     "title": "Speaking P1 · Trọng âm câu — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part1/trong-am",
     "kind": "subskill",
     "parts": [],
@@ -14297,6 +15729,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.boi-canh.easy",
     "title": "Speaking P2 · Xác định bối cảnh chung — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part2/boi-canh",
     "kind": "subskill",
     "parts": [],
@@ -14323,6 +15759,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.boi-canh.hard",
     "title": "Speaking P2 · Xác định bối cảnh chung — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part2/boi-canh",
     "kind": "subskill",
     "parts": [],
@@ -14351,6 +15791,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.boi-canh.medium",
     "title": "Speaking P2 · Xác định bối cảnh chung — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part2/boi-canh",
     "kind": "subskill",
     "parts": [],
@@ -14379,6 +15823,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.mieu-nguoi.easy",
     "title": "Speaking P2 · Miêu tả người — Hành động & Trang phục — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part2/mieu-nguoi",
     "kind": "subskill",
     "parts": [],
@@ -14405,6 +15853,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.mieu-nguoi.hard",
     "title": "Speaking P2 · Miêu tả người — Hành động & Trang phục — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part2/mieu-nguoi",
     "kind": "subskill",
     "parts": [],
@@ -14433,6 +15885,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.mieu-nguoi.medium",
     "title": "Speaking P2 · Miêu tả người — Hành động & Trang phục — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part2/mieu-nguoi",
     "kind": "subskill",
     "parts": [],
@@ -14461,6 +15917,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.mieu-vat.easy",
     "title": "Speaking P2 · Miêu tả vật & Phong cảnh — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part2/mieu-vat",
     "kind": "subskill",
     "parts": [],
@@ -14487,6 +15947,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.mieu-vat.hard",
     "title": "Speaking P2 · Miêu tả vật & Phong cảnh — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part2/mieu-vat",
     "kind": "subskill",
     "parts": [],
@@ -14515,6 +15979,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.mieu-vat.medium",
     "title": "Speaking P2 · Miêu tả vật & Phong cảnh — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part2/mieu-vat",
     "kind": "subskill",
     "parts": [],
@@ -14543,6 +16011,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.suy-luan.easy",
     "title": "Speaking P2 · Suy luận & Cảm nhận — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part2/suy-luan",
     "kind": "subskill",
     "parts": [],
@@ -14569,6 +16041,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.suy-luan.hard",
     "title": "Speaking P2 · Suy luận & Cảm nhận — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part2/suy-luan",
     "kind": "subskill",
     "parts": [],
@@ -14597,6 +16073,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.suy-luan.medium",
     "title": "Speaking P2 · Suy luận & Cảm nhận — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part2/suy-luan",
     "kind": "subskill",
     "parts": [],
@@ -14625,6 +16105,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.vi-tri.easy",
     "title": "Speaking P2 · Vị trí & Định hướng không gian — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part2/vi-tri",
     "kind": "subskill",
     "parts": [],
@@ -14651,6 +16135,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.vi-tri.hard",
     "title": "Speaking P2 · Vị trí & Định hướng không gian — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part2/vi-tri",
     "kind": "subskill",
     "parts": [],
@@ -14679,6 +16167,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp2.vi-tri.medium",
     "title": "Speaking P2 · Vị trí & Định hướng không gian — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part2/vi-tri",
     "kind": "subskill",
     "parts": [],
@@ -14707,6 +16199,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.bang-thanh-cau.easy",
     "title": "Speaking P4 · Đọc bảng thành câu hoàn chỉnh — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part4/bang-thanh-cau",
     "kind": "subskill",
     "parts": [],
@@ -14733,6 +16229,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.bang-thanh-cau.hard",
     "title": "Speaking P4 · Đọc bảng thành câu hoàn chỉnh — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part4/bang-thanh-cau",
     "kind": "subskill",
     "parts": [],
@@ -14761,6 +16261,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.bang-thanh-cau.medium",
     "title": "Speaking P4 · Đọc bảng thành câu hoàn chỉnh — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part4/bang-thanh-cau",
     "kind": "subskill",
     "parts": [],
@@ -14789,6 +16293,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.bat-cau-hoi.easy",
     "title": "Speaking P4 · Nghe bắt dạng câu hỏi — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part4/bat-cau-hoi",
     "kind": "subskill",
     "parts": [],
@@ -14815,6 +16323,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.bat-cau-hoi.hard",
     "title": "Speaking P4 · Nghe bắt dạng câu hỏi — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part4/bat-cau-hoi",
     "kind": "subskill",
     "parts": [],
@@ -14843,6 +16355,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.bat-cau-hoi.medium",
     "title": "Speaking P4 · Nghe bắt dạng câu hỏi — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part4/bat-cau-hoi",
     "kind": "subskill",
     "parts": [],
@@ -14871,6 +16387,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.dinh-chinh.easy",
     "title": "Speaking P4 · Xử lý thông tin sai · bị huỷ — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part4/dinh-chinh",
     "kind": "subskill",
     "parts": [],
@@ -14897,6 +16417,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.dinh-chinh.hard",
     "title": "Speaking P4 · Xử lý thông tin sai · bị huỷ — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part4/dinh-chinh",
     "kind": "subskill",
     "parts": [],
@@ -14925,6 +16449,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.dinh-chinh.medium",
     "title": "Speaking P4 · Xử lý thông tin sai · bị huỷ — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part4/dinh-chinh",
     "kind": "subskill",
     "parts": [],
@@ -14953,6 +16481,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.giu-nhip.easy",
     "title": "Speaking P4 · Giữ nhịp 30 giây — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part4/giu-nhip",
     "kind": "subskill",
     "parts": [],
@@ -14979,6 +16511,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.giu-nhip.hard",
     "title": "Speaking P4 · Giữ nhịp 30 giây — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part4/giu-nhip",
     "kind": "subskill",
     "parts": [],
@@ -15007,6 +16543,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.giu-nhip.medium",
     "title": "Speaking P4 · Giữ nhịp 30 giây — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part4/giu-nhip",
     "kind": "subskill",
     "parts": [],
@@ -15035,6 +16575,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.liet-ke.easy",
     "title": "Speaking P4 · Liệt kê nhiều mục cho câu 10 — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part4/liet-ke",
     "kind": "subskill",
     "parts": [],
@@ -15061,6 +16605,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.liet-ke.hard",
     "title": "Speaking P4 · Liệt kê nhiều mục cho câu 10 — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part4/liet-ke",
     "kind": "subskill",
     "parts": [],
@@ -15089,6 +16637,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.liet-ke.medium",
     "title": "Speaking P4 · Liệt kê nhiều mục cho câu 10 — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part4/liet-ke",
     "kind": "subskill",
     "parts": [],
@@ -15117,6 +16669,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.quet-bang.easy",
     "title": "Speaking P4 · Quét bảng đúng ô — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part4/quet-bang",
     "kind": "subskill",
     "parts": [],
@@ -15143,6 +16699,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.quet-bang.hard",
     "title": "Speaking P4 · Quét bảng đúng ô — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part4/quet-bang",
     "kind": "subskill",
     "parts": [],
@@ -15171,6 +16731,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.quet-bang.medium",
     "title": "Speaking P4 · Quét bảng đúng ô — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part4/quet-bang",
     "kind": "subskill",
     "parts": [],
@@ -15199,6 +16763,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.so-va-gio.easy",
     "title": "Speaking P4 · Đọc số & thời gian thành lời — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part4/so-va-gio",
     "kind": "subskill",
     "parts": [],
@@ -15225,6 +16793,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.so-va-gio.hard",
     "title": "Speaking P4 · Đọc số & thời gian thành lời — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part4/so-va-gio",
     "kind": "subskill",
     "parts": [],
@@ -15253,6 +16825,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.so-va-gio.medium",
     "title": "Speaking P4 · Đọc số & thời gian thành lời — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part4/so-va-gio",
     "kind": "subskill",
     "parts": [],
@@ -15281,6 +16857,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.tra-loi-ngan.easy",
     "title": "Speaking P4 · Mẫu câu trả lời ngắn — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/speaking/part4/tra-loi-ngan",
     "kind": "subskill",
     "parts": [],
@@ -15307,6 +16887,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.tra-loi-ngan.hard",
     "title": "Speaking P4 · Mẫu câu trả lời ngắn — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/speaking/part4/tra-loi-ngan",
     "kind": "subskill",
     "parts": [],
@@ -15335,6 +16919,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.sp4.tra-loi-ngan.medium",
     "title": "Speaking P4 · Mẫu câu trả lời ngắn — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/speaking/part4/tra-loi-ngan",
     "kind": "subskill",
     "parts": [],
@@ -19581,6 +21169,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang1.easy",
     "title": "Writing P1 · Tầng 1: Cấu trúc câu cơ bản — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part1/tang1",
     "kind": "subskill",
     "parts": [],
@@ -19607,6 +21199,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang1.hard",
     "title": "Writing P1 · Tầng 1: Cấu trúc câu cơ bản — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part1/tang1",
     "kind": "subskill",
     "parts": [],
@@ -19635,6 +21231,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang1.medium",
     "title": "Writing P1 · Tầng 1: Cấu trúc câu cơ bản — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part1/tang1",
     "kind": "subskill",
     "parts": [],
@@ -19663,6 +21263,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang2.easy",
     "title": "Writing P1 · Tầng 2: Thì động từ — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part1/tang2",
     "kind": "subskill",
     "parts": [],
@@ -19689,6 +21293,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang2.hard",
     "title": "Writing P1 · Tầng 2: Thì động từ — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part1/tang2",
     "kind": "subskill",
     "parts": [],
@@ -19717,6 +21325,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang2.medium",
     "title": "Writing P1 · Tầng 2: Thì động từ — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part1/tang2",
     "kind": "subskill",
     "parts": [],
@@ -19745,6 +21357,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang3.easy",
     "title": "Writing P1 · Tầng 3: Giới từ & Mạo từ — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part1/tang3",
     "kind": "subskill",
     "parts": [],
@@ -19771,6 +21387,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang3.hard",
     "title": "Writing P1 · Tầng 3: Giới từ & Mạo từ — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part1/tang3",
     "kind": "subskill",
     "parts": [],
@@ -19799,6 +21419,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang3.medium",
     "title": "Writing P1 · Tầng 3: Giới từ & Mạo từ — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part1/tang3",
     "kind": "subskill",
     "parts": [],
@@ -19827,6 +21451,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang4.easy",
     "title": "Writing P1 · Tầng 4: Từ vựng theo chủ đề ảnh — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part1/tang4",
     "kind": "subskill",
     "parts": [],
@@ -19853,6 +21481,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang4.hard",
     "title": "Writing P1 · Tầng 4: Từ vựng theo chủ đề ảnh — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part1/tang4",
     "kind": "subskill",
     "parts": [],
@@ -19881,6 +21513,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang4.medium",
     "title": "Writing P1 · Tầng 4: Từ vựng theo chủ đề ảnh — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part1/tang4",
     "kind": "subskill",
     "parts": [],
@@ -19909,6 +21545,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang5.easy",
     "title": "Writing P1 · Tầng 5: Kỹ năng đọc ảnh — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part1/tang5",
     "kind": "subskill",
     "parts": [],
@@ -19935,6 +21575,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang5.hard",
     "title": "Writing P1 · Tầng 5: Kỹ năng đọc ảnh — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part1/tang5",
     "kind": "subskill",
     "parts": [],
@@ -19963,6 +21607,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp1.tang5.medium",
     "title": "Writing P1 · Tầng 5: Kỹ năng đọc ảnh — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part1/tang5",
     "kind": "subskill",
     "parts": [],
@@ -19991,6 +21639,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang0.easy",
     "title": "Writing P2 · Tầng 0: Câu email nền — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part2/tang0",
     "kind": "subskill",
     "parts": [],
@@ -20017,6 +21669,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang0.hard",
     "title": "Writing P2 · Tầng 0: Câu email nền — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part2/tang0",
     "kind": "subskill",
     "parts": [],
@@ -20045,6 +21701,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang0.medium",
     "title": "Writing P2 · Tầng 0: Câu email nền — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part2/tang0",
     "kind": "subskill",
     "parts": [],
@@ -20073,6 +21733,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang1.easy",
     "title": "Writing P2 · Tầng 2: Bóc tách đề bài — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part2/tang1",
     "kind": "subskill",
     "parts": [],
@@ -20099,6 +21763,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang1.hard",
     "title": "Writing P2 · Tầng 2: Bóc tách đề bài — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part2/tang1",
     "kind": "subskill",
     "parts": [],
@@ -20127,6 +21795,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang1.medium",
     "title": "Writing P2 · Tầng 2: Bóc tách đề bài — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part2/tang1",
     "kind": "subskill",
     "parts": [],
@@ -20155,6 +21827,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang2.easy",
     "title": "Writing P2 · Tầng 3: Bố cục email — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part2/tang2",
     "kind": "subskill",
     "parts": [],
@@ -20181,6 +21857,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang2.hard",
     "title": "Writing P2 · Tầng 3: Bố cục email — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part2/tang2",
     "kind": "subskill",
     "parts": [],
@@ -20209,6 +21889,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang2.medium",
     "title": "Writing P2 · Tầng 3: Bố cục email — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part2/tang2",
     "kind": "subskill",
     "parts": [],
@@ -20237,6 +21921,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang3.easy",
     "title": "Writing P2 · Tầng 1: Xưng hô, câu mở & lời chào kết — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part2/tang3",
     "kind": "subskill",
     "parts": [],
@@ -20263,6 +21951,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang3.hard",
     "title": "Writing P2 · Tầng 1: Xưng hô, câu mở & lời chào kết — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part2/tang3",
     "kind": "subskill",
     "parts": [],
@@ -20291,6 +21983,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang3.medium",
     "title": "Writing P2 · Tầng 1: Xưng hô, câu mở & lời chào kết — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part2/tang3",
     "kind": "subskill",
     "parts": [],
@@ -20319,6 +22015,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang4.easy",
     "title": "Writing P2 · Tầng 4: Kho diễn đạt theo mission — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part2/tang4",
     "kind": "subskill",
     "parts": [],
@@ -20345,6 +22045,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang4.hard",
     "title": "Writing P2 · Tầng 4: Kho diễn đạt theo mission — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part2/tang4",
     "kind": "subskill",
     "parts": [],
@@ -20373,6 +22077,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang4.medium",
     "title": "Writing P2 · Tầng 4: Kho diễn đạt theo mission — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part2/tang4",
     "kind": "subskill",
     "parts": [],
@@ -20401,6 +22109,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang5.easy",
     "title": "Writing P2 · Tầng 6: Dịch Việt → Anh — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part2/tang5",
     "kind": "subskill",
     "parts": [],
@@ -20427,6 +22139,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang5.hard",
     "title": "Writing P2 · Tầng 6: Dịch Việt → Anh — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part2/tang5",
     "kind": "subskill",
     "parts": [],
@@ -20455,6 +22171,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang5.medium",
     "title": "Writing P2 · Tầng 6: Dịch Việt → Anh — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part2/tang5",
     "kind": "subskill",
     "parts": [],
@@ -20483,6 +22203,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang6.easy",
     "title": "Writing P2 · Tầng 7: Chữa lỗi & so sánh — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part2/tang6",
     "kind": "subskill",
     "parts": [],
@@ -20509,6 +22233,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang6.hard",
     "title": "Writing P2 · Tầng 7: Chữa lỗi & so sánh — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part2/tang6",
     "kind": "subskill",
     "parts": [],
@@ -20537,6 +22265,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang6.medium",
     "title": "Writing P2 · Tầng 7: Chữa lỗi & so sánh — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part2/tang6",
     "kind": "subskill",
     "parts": [],
@@ -20565,6 +22297,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang7.easy",
     "title": "Writing P2 · Tầng 5: Đúng loại yêu cầu — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part2/tang7",
     "kind": "subskill",
     "parts": [],
@@ -20591,6 +22327,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang7.hard",
     "title": "Writing P2 · Tầng 5: Đúng loại yêu cầu — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part2/tang7",
     "kind": "subskill",
     "parts": [],
@@ -20619,6 +22359,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang7.medium",
     "title": "Writing P2 · Tầng 5: Đúng loại yêu cầu — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part2/tang7",
     "kind": "subskill",
     "parts": [],
@@ -20647,6 +22391,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang8.easy",
     "title": "Writing P2 · Tầng 8: Cắt cho gọn — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part2/tang8",
     "kind": "subskill",
     "parts": [],
@@ -20673,6 +22421,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang8.hard",
     "title": "Writing P2 · Tầng 8: Cắt cho gọn — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part2/tang8",
     "kind": "subskill",
     "parts": [],
@@ -20701,6 +22453,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp2.tang8.medium",
     "title": "Writing P2 · Tầng 8: Cắt cho gọn — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part2/tang8",
     "kind": "subskill",
     "parts": [],
@@ -20729,6 +22485,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang1.easy",
     "title": "Writing P3 · Tầng 1: Giải mã đề — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang1",
     "kind": "subskill",
     "parts": [],
@@ -20755,6 +22515,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang1.hard",
     "title": "Writing P3 · Tầng 1: Giải mã đề — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang1",
     "kind": "subskill",
     "parts": [],
@@ -20783,6 +22547,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang1.medium",
     "title": "Writing P3 · Tầng 1: Giải mã đề — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang1",
     "kind": "subskill",
     "parts": [],
@@ -20811,6 +22579,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang10.easy",
     "title": "Writing P3 · Tầng 10: Đa dạng cấu trúc — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang10",
     "kind": "subskill",
     "parts": [],
@@ -20837,6 +22609,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang10.hard",
     "title": "Writing P3 · Tầng 10: Đa dạng cấu trúc — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang10",
     "kind": "subskill",
     "parts": [],
@@ -20865,6 +22641,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang10.medium",
     "title": "Writing P3 · Tầng 10: Đa dạng cấu trúc — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang10",
     "kind": "subskill",
     "parts": [],
@@ -20893,6 +22673,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang11.easy",
     "title": "Writing P3 · Tầng 11: Chọn từ — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang11",
     "kind": "subskill",
     "parts": [],
@@ -20919,6 +22703,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang11.hard",
     "title": "Writing P3 · Tầng 11: Chọn từ — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang11",
     "kind": "subskill",
     "parts": [],
@@ -20947,6 +22735,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang11.medium",
     "title": "Writing P3 · Tầng 11: Chọn từ — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang11",
     "kind": "subskill",
     "parts": [],
@@ -20975,6 +22767,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang12.easy",
     "title": "Writing P3 · Tầng 12: Mở bài & kết bài — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang12",
     "kind": "subskill",
     "parts": [],
@@ -21001,6 +22797,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang12.hard",
     "title": "Writing P3 · Tầng 12: Mở bài & kết bài — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang12",
     "kind": "subskill",
     "parts": [],
@@ -21029,6 +22829,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang12.medium",
     "title": "Writing P3 · Tầng 12: Mở bài & kết bài — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang12",
     "kind": "subskill",
     "parts": [],
@@ -21057,6 +22861,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang2.easy",
     "title": "Writing P3 · Tầng 2: Chọn phe & luận điểm — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang2",
     "kind": "subskill",
     "parts": [],
@@ -21083,6 +22891,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang2.hard",
     "title": "Writing P3 · Tầng 2: Chọn phe & luận điểm — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang2",
     "kind": "subskill",
     "parts": [],
@@ -21111,6 +22923,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang2.medium",
     "title": "Writing P3 · Tầng 2: Chọn phe & luận điểm — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang2",
     "kind": "subskill",
     "parts": [],
@@ -21139,6 +22955,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang3.easy",
     "title": "Writing P3 · Tầng 3: Chuỗi lý do – ví dụ — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang3",
     "kind": "subskill",
     "parts": [],
@@ -21165,6 +22985,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang3.hard",
     "title": "Writing P3 · Tầng 3: Chuỗi lý do – ví dụ — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang3",
     "kind": "subskill",
     "parts": [],
@@ -21193,6 +23017,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang3.medium",
     "title": "Writing P3 · Tầng 3: Chuỗi lý do – ví dụ — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang3",
     "kind": "subskill",
     "parts": [],
@@ -21221,6 +23049,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang4.easy",
     "title": "Writing P3 · Tầng 4: Khung bốn đoạn — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang4",
     "kind": "subskill",
     "parts": [],
@@ -21247,6 +23079,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang4.hard",
     "title": "Writing P3 · Tầng 4: Khung bốn đoạn — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang4",
     "kind": "subskill",
     "parts": [],
@@ -21275,6 +23111,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang4.medium",
     "title": "Writing P3 · Tầng 4: Khung bốn đoạn — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang4",
     "kind": "subskill",
     "parts": [],
@@ -21303,6 +23143,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang5.easy",
     "title": "Writing P3 · Tầng 5: Từ chung chung sang cụ thể — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang5",
     "kind": "subskill",
     "parts": [],
@@ -21329,6 +23173,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang5.hard",
     "title": "Writing P3 · Tầng 5: Từ chung chung sang cụ thể — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang5",
     "kind": "subskill",
     "parts": [],
@@ -21357,6 +23205,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang5.medium",
     "title": "Writing P3 · Tầng 5: Từ chung chung sang cụ thể — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang5",
     "kind": "subskill",
     "parts": [],
@@ -21385,6 +23237,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang6.easy",
     "title": "Writing P3 · Tầng 6: Mạch nối — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang6",
     "kind": "subskill",
     "parts": [],
@@ -21411,6 +23267,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang6.hard",
     "title": "Writing P3 · Tầng 6: Mạch nối — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang6",
     "kind": "subskill",
     "parts": [],
@@ -21439,6 +23299,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang6.medium",
     "title": "Writing P3 · Tầng 6: Mạch nối — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang6",
     "kind": "subskill",
     "parts": [],
@@ -21467,6 +23331,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang7.easy",
     "title": "Writing P3 · Tầng 7: Cắt lặp và lạc ý — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang7",
     "kind": "subskill",
     "parts": [],
@@ -21493,6 +23361,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang7.hard",
     "title": "Writing P3 · Tầng 7: Cắt lặp và lạc ý — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang7",
     "kind": "subskill",
     "parts": [],
@@ -21521,6 +23393,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang7.medium",
     "title": "Writing P3 · Tầng 7: Cắt lặp và lạc ý — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang7",
     "kind": "subskill",
     "parts": [],
@@ -21549,6 +23425,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang8.easy",
     "title": "Writing P3 · Tầng 8: Sạch lỗi trong bài dài — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang8",
     "kind": "subskill",
     "parts": [],
@@ -21575,6 +23455,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang8.hard",
     "title": "Writing P3 · Tầng 8: Sạch lỗi trong bài dài — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang8",
     "kind": "subskill",
     "parts": [],
@@ -21603,6 +23487,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang8.medium",
     "title": "Writing P3 · Tầng 8: Sạch lỗi trong bài dài — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang8",
     "kind": "subskill",
     "parts": [],
@@ -21631,6 +23519,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang9.easy",
     "title": "Writing P3 · Tầng 9: Tốc độ sản xuất — Dễ",
+    "difficulty": {
+      "level": "easy",
+      "label": "Dễ"
+    },
     "href": "/subskills/writing/part3/tang9",
     "kind": "subskill",
     "parts": [],
@@ -21657,6 +23549,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang9.hard",
     "title": "Writing P3 · Tầng 9: Tốc độ sản xuất — Khó",
+    "difficulty": {
+      "level": "hard",
+      "label": "Khó"
+    },
     "href": "/subskills/writing/part3/tang9",
     "kind": "subskill",
     "parts": [],
@@ -21685,6 +23581,10 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     "id": "sub.wp3.tang9.medium",
     "title": "Writing P3 · Tầng 9: Tốc độ sản xuất — Trung bình",
+    "difficulty": {
+      "level": "medium",
+      "label": "Trung bình"
+    },
     "href": "/subskills/writing/part3/tang9",
     "kind": "subskill",
     "parts": [],

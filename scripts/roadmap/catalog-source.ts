@@ -36,6 +36,7 @@ import { levelsOf, attemptPart as chunkPartKey } from "../../lib/subskills/chunk
 import { IPA_SECTIONS, ipaExerciseCount } from "../../lib/subskills/ipa/index";
 import { TOPICS as GRAMMAR_TOPICS, getTestSlice } from "../../lib/grammar/topics";
 import { grammarQuestions } from "../../lib/grammar/questions";
+import { TEST_DIFFICULTY, DIFFICULTY_LABEL } from "../../lib/grammar/test-difficulty";
 import { listPracticeTests, countByPart } from "../../lib/listening-practice/index";
 import { practiceAttemptSlug } from "../../lib/listening-practice/adapt";
 import { EXAM_SETS, listTests } from "../../lib/full-tests/index";
@@ -137,6 +138,7 @@ function bandFrom(
         push({
           id: `sub.part2.${set.questionWord}.${diff}.ex${exIdx + 1}`,
           title: `Part 2 · ${set.labelVi} (${diffLabel}) — ${ex.title}`,
+          difficulty: { level: diff, label: diffLabel },
           href,
           kind: "subskill",
           parts: m.parts,
@@ -426,6 +428,7 @@ function bandFrom(
       push({
         id: `ipa.${section.key}.${diff}`,
         title: `Phát âm · ${section.label} — ${diffLabel}`,
+        difficulty: { level: diff, label: diffLabel },
         href:
           diff === "easy"
             ? `/subskills/ipa/${section.key}`
@@ -481,6 +484,11 @@ function bandFrom(
       push({
         id: `grammar.${topic.slug}.${testNo}`,
         title: `Ngữ pháp · ${topic.name} — Đề ${testNo}`,
+        // Cùng nhãn trang /grammar hiện ở danh sách đề.
+        difficulty: (() => {
+          const level = TEST_DIFFICULTY[topic.id]?.[idx] ?? "medium";
+          return { level, label: DIFFICULTY_LABEL[level] };
+        })(),
         href: `/grammar/${topic.slug}/${testNo}`,
         kind: "grammar",
         parts: m.parts,
@@ -631,6 +639,9 @@ function bandFrom(
     push({
       id: `sub.p7q.${l.slug}`,
       title: `Part 7 dạng câu hỏi · ${l.title}`,
+      ...(l.level === "co-ban" || l.level === "nang-cao"
+        ? { difficulty: adv ? { level: "hard" as const, label: "Nâng cao" } : { level: "easy" as const, label: "Cơ bản" } }
+        : {}),
       href: `/subskills/reading/part7-questions/${l.slug}`,
       kind: "subskill",
       parts: m.parts,
@@ -727,6 +738,7 @@ function bandFrom(
         push({
           id: `sub.${g.key}.${sk.id}.${d}`,
           title: `${g.label} · ${sk.labelVi} — ${VI[d]}`,
+          difficulty: { level: d, label: VI[d] },
           href: `${g.route}/${sk.id}`,
           kind: "subskill",
           parts: m.parts,

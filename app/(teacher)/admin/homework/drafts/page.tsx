@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import HomeworkEditor from "@/components/admin/homework/HomeworkEditor";
+import { useClasses } from "@/hooks/firebase/useClasses";
 import { contentOf, itemCount, totalMinutes, type HwContent } from "@/lib/homework/content";
 import { HW_CATS, fmtDayShort, vnTodayKey } from "@/lib/homework/library";
 
@@ -47,6 +48,7 @@ export default function DraftsPage() {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [editing, setEditing] = useState<Draft | null>(null);
+  const { classes } = useClasses();
 
   const weekEnd = addDays(week, 6);
   const isThisWeek = week === monday(today);
@@ -196,6 +198,11 @@ export default function DraftsPage() {
       {editing && (
         <HomeworkEditor
           heading={`Sửa nháp — ${editing.run.targetLabel}`}
+          assignTarget={
+            editing.run.targetType === "class"
+              ? { type: "class", memberCodes: classes.find((c) => c.id === editing.run.targetId)?.members ?? [] }
+              : { type: "student", code: editing.run.targetId }
+          }
           targetLabel={`${editing.run.curriculum.title} · Buổi ${editing.lessonNo}`}
           initial={{
             id: editing.homeworkId ?? "draft",

@@ -1290,6 +1290,7 @@ function ClassHomeworkSection({
           targetLabel={`${classLabel} · ${memberCodes.length} HV`}
           schedule={schedule}
           history={homework}
+          assignTarget={{ type: "class", memberCodes }}
           extraTargets={{ exclude: [{ type: "class", id: classId }] }}
           onSave={handleSave}
           onAutosave={handleAutosave}
@@ -1317,6 +1318,11 @@ function ClassHomeworkSection({
           heading="Nhân bản BTVN"
           targetLabel={dupModal.target.label}
           schedule={dupModal.target.schedule}
+          assignTarget={
+            dupModal.target.type === "class"
+              ? { type: "class", memberCodes: dupModal.target.members }
+              : { type: "student", code: dupModal.target.code }
+          }
           onSave={(hw) => handleSaveDuplicate(hw, dupModal.target)}
           onClose={() => setDupModal(null)}
         />

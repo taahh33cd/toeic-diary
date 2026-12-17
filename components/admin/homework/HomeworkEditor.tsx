@@ -27,23 +27,22 @@ import {
   sectionForLib,
   vnTodayKey,
   type HwCatKey,
+  type LibItem,
 } from "@/lib/homework/library";
 import RichTextInput from "./RichTextInput";
-import LibraryDrawer, { Tag } from "./LibraryDrawer";
+import LibraryDrawer, { DifficultyTag, Tag } from "./LibraryDrawer";
+import { AssignedBadge, useAssignLookup, type AssignInfo, type AssignTarget } from "./assigned";
 import VocabPackPicker, { MODE_LABEL, ModeChecklist, loadPackDecks } from "./VocabPackPicker";
 import { PRACTICE_NAME, isPack } from "@/lib/vocab/hw-pack";
 import TemplatePicker, { saveTemplate } from "./TemplatePicker";
 import TargetPicker, { targetKey, type PickedTarget } from "./TargetPicker";
 import { contentOf } from "@/lib/homework/content";
 import {
-  ddmm,
   emptySections,
   hwToSections,
   isLinked,
   sectionsToHw,
   uid,
-  usedDate,
-  usedMap,
   type Draft,
   type NewDraft,
   type Sections,
@@ -66,6 +65,11 @@ export type HomeworkEditorProps = {
   inline?: boolean;
   /** Đang sửa BTVN đã lưu (autosave chỉ cập nhật, không tạo mới). */
   isEdit?: boolean;
+  /**
+   * Lớp / HV đang được soạn bài — để nhãn "Đã giao" biết HV nào đã có bài nào,
+   * ngày nào, đã làm chưa. Bỏ trống thì chỉ dựa vào `history`.
+   */
+  assignTarget?: AssignTarget;
   /** Chỉ soạn nội dung (buổi giáo trình, mẫu) — ẩn ngày giao/hạn nộp/tiêu đề. */
   contentOnly?: boolean;
   /**
@@ -83,6 +87,7 @@ export default function HomeworkEditor({
   targetLabel,
   schedule,
   history,
+  assignTarget,
   saveLabel = "💾 Lưu & Giao cho HV",
   onSave,
   onAutosave,
@@ -163,7 +168,7 @@ export default function HomeworkEditor({
     onAutosaveRef.current = onAutosave;
   }, [onAutosave]);
 
-  const used = useMemo(() => usedMap(history, initial?.id), [history, initial?.id]);
+  const used = useAssignLookup({ target: assignTarget, history, excludeHwId: hwIdRef.current });
 
   // Tự lưu 1 giây sau lần sửa cuối (bỏ qua lần render đầu — chưa sửa gì).
   useEffect(() => {
@@ -615,7 +620,7 @@ export default function HomeworkEditor({
                       draft={d}
                       section={key}
                       flash={flash === d.uid}
-                      usedOn={usedDate(used, d)}
+                      assigned={used(d)}
                       onChange={(p) => update(key, d.uid, p)}
                       onRemove={() => remove(key, d.uid)}
                       onMoveTo={(to) => moveTo(key, d.uid, to)}
@@ -777,7 +782,7 @@ function ItemCard({
   draft,
   section,
   flash,
-  usedOn,
+  assigned,
   onChange,
   onRemove,
   onMoveTo,
@@ -785,7 +790,7 @@ function ItemCard({
   draft: Draft;
   section: HwCatKey;
   flash: boolean;
-  usedOn: string | null;
+  assigned: AssignInfo | null;
   onChange: (p: Partial<Draft>) => void;
   onRemove: () => void;
   onMoveTo: (to: HwCatKey) => void;
@@ -824,7 +829,8 @@ function ItemCard({
         )}
         {draft.personal && <Tag tone="info">🎯 Bài riêng</Tag>}
         {linked && draft.minutes ? <Tag>⏱ {draft.minutes}′</Tag> : null}
-        {usedOn && <Tag tone="warn">Đã giao {ddmm(usedOn)}</Tag>}
+        {draft.catalogId && <ItemDifficulty id={draft.catalogId} />}
+        <AssignedBadge info={assigned} />
         {wasLinked && !linked && (
           <button
             type="button"
@@ -909,4 +915,19 @@ function ItemCard({
       )}
     </div>
   );
+}
+
+/** Nhãn độ khó cho bài kho trong form — lấy từ kho đã tải (nếu đã tải). */
+function ItemDifficulty({ id }: { id: string }) {
+  const [d, setD] = useState<LibItem["difficulty"] | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadLibrary()
+      .then((lib) => alive && setD(lib.find((i) => i.id === id)?.difficulty ?? null))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [id]);
+  return d ? <DifficultyTag d={d} /> : null;
 }

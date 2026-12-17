@@ -9,7 +9,8 @@ import { loadDecks, loadLibrary } from "@/lib/homework/client";
 import { HW_CATS, KIND_LABEL, sectionForLib, type HwCatKey, type LibItem } from "@/lib/homework/library";
 import type { Homework, HwItem } from "@/lib/firebase/types";
 import type { DeckSummary } from "@/lib/vocab/client";
-import { ddmm, fold, usedDate, type NewDraft } from "./draft";
+import { ddmm, fold, type NewDraft } from "./draft";
+import { AssignedBadge, type AssignInfo, type AssignLookup } from "./assigned";
 import { packDraft } from "./VocabPackPicker";
 import { DEFAULT_PACK_MODES } from "@/lib/vocab/hw-pack";
 
@@ -21,12 +22,35 @@ type Row = {
   title: string;
   sub: string[];
   draft: NewDraft;
-  used: string | null;
+  used: AssignInfo | null;
   auto: boolean;
+  difficulty?: LibItem["difficulty"];
 };
 
 const MAX_ROWS = 120;
 const PARTS = [1, 2, 3, 4, 5, 6, 7];
+type Level = "easy" | "medium" | "hard";
+/** Bộ lọc gom về 3 mức; nhãn trên từng bài vẫn giữ đúng chữ của trang web. */
+const LEVELS: [Level, string][] = [
+  ["easy", "Dễ"],
+  ["medium", "Trung bình"],
+  ["hard", "Khó"],
+];
+const LEVEL_STYLE: Record<Level, { background: string; color: string }> = {
+  easy: { background: "rgba(47,125,79,.12)", color: "#2F7D4F" },
+  medium: { background: "rgba(178,106,0,.12)", color: "#A66A00" },
+  hard: { background: "rgba(176,58,58,.11)", color: "#B03A3A" },
+};
+
+/** Nhãn độ khó, đúng chữ trang web (Dễ / Cơ bản / Khá / Nâng cao…). */
+export function DifficultyTag({ d }: { d: NonNullable<LibItem["difficulty"]> }) {
+  return (
+    <span className="text-[10.5px] font-semibold px-1.5 py-px rounded whitespace-nowrap" style={LEVEL_STYLE[d.level]}>
+      {d.label}
+    </span>
+  );
+}
+
 const KINDS: LibItem["kind"][] = ["subskill", "grammar", "part_practice", "full_test", "ipa", "shadow", "submission"];
 
 export default function LibraryDrawer({
@@ -38,8 +62,8 @@ export default function LibraryDrawer({
 }: {
   section: HwCatKey;
   initialQuery?: string;
-  /** Bài đã giao trước đây cho đối tượng này: khoá → ngày. */
-  used: Map<string, string>;
+  /** Tra "đã giao" cho đối tượng đang soạn (xem ./assigned). */
+  used: AssignLookup;
   onAdd: (drafts: NewDraft[]) => void;
   onClose: () => void;
 }) {
@@ -48,6 +72,7 @@ export default function LibraryDrawer({
   const [part, setPart] = useState<number | null>(null);
   const [kind, setKind] = useState<LibItem["kind"] | null>(null);
   const [onlyNew, setOnlyNew] = useState(false);
+  const [diff, setDiff] = useState<Set<Level>>(new Set());
   const [picked, setPicked] = useState<Map<string, NewDraft>>(new Map());
 
   const [lib, setLib] = useState<LibItem[] | null>(null);
@@ -84,6 +109,7 @@ export default function LibraryDrawer({
     return lib
       .filter((i) => (part ? i.parts.includes(part) : true))
       .filter((i) => (kind ? i.kind === kind : true))
+      .filter((i) => (diff.size ? !!i.difficulty && diff.has(i.difficulty.level) : true))
       .filter((i) => (fq ? fold(i.title).includes(fq) || i.href.toLowerCase().includes(fq) : true))
       // Bài đúng mục đang thêm (vd mục Nghe → bài nghe) lên trước; còn lại giữ thứ tự kho.
       .map((i, idx) => ({ i, idx, rank: sectionForLib(i) === section ? 0 : 1 }))
@@ -104,12 +130,13 @@ export default function LibraryDrawer({
           title: i.title,
           sub: [KIND_LABEL[i.kind], ...(parts ? [parts] : []), `${i.minutes}′`],
           draft,
-          used: usedDate(used, draft),
+          used: used(draft),
           auto: true,
+          difficulty: i.difficulty,
         };
       })
       .filter((r) => (onlyNew ? !r.used : true));
-  }, [lib, part, kind, fq, used, onlyNew, section]);
+  }, [lib, part, kind, diff, fq, used, onlyNew, section]);
 
   const deckRows = useMemo<Row[]>(() => {
     if (!decks) return [];
@@ -124,7 +151,7 @@ export default function LibraryDrawer({
           title: d.title,
           sub: [`${d.cardCount} thẻ`],
           draft,
-          used: usedDate(used, draft),
+          used: used(draft),
           auto: true,
         };
       })
@@ -205,6 +232,27 @@ export default function LibraryDrawer({
                   </Chip>
                 ))}
               </>
+            )}
+            {src === "web" && (
+              <span className="basis-full flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] mr-0.5" style={{ color: "var(--text-muted)" }}>Độ khó:</span>
+                {LEVELS.map(([lv, label]) => (
+                  <Chip
+                    key={lv}
+                    on={diff.has(lv)}
+                    onClick={() =>
+                      setDiff((d) => {
+                        const n = new Set(d);
+                        if (n.has(lv)) n.delete(lv);
+                        else n.add(lv);
+                        return n;
+                      })
+                    }
+                  >
+                    {label}
+                  </Chip>
+                ))}
+              </span>
             )}
             <Chip on={onlyNew} onClick={() => setOnlyNew(!onlyNew)}>
               Chưa giao
@@ -318,7 +366,8 @@ function Rows({
                 <Tag key={s}>{s}</Tag>
               ))}
               {r.auto ? <Tag tone="ok">Tự chấm</Tag> : <Tag tone="warn">HV tự tick</Tag>}
-              {r.used && <Tag tone="warn">Đã giao {ddmm(r.used)}</Tag>}
+              {r.difficulty && <DifficultyTag d={r.difficulty} />}
+              <AssignedBadge info={r.used} />
             </div>
           </div>
         </label>
@@ -360,7 +409,7 @@ function ExternalRows({
   toggle,
 }: {
   fq: string;
-  used: Map<string, string>;
+  used: AssignLookup;
   onlyNew: boolean;
   picked: Map<string, NewDraft>;
   toggle: (r: Row) => void;
@@ -409,7 +458,7 @@ function ExternalRows({
           title: plain,
           sub: [host, `dùng ${v.count} lần`, `gần nhất ${ddmm(v.date)}`],
           draft,
-          used: usedDate(used, draft),
+          used: used(draft),
           auto: false,
         };
       })

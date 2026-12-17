@@ -4,6 +4,7 @@ import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 import LibraryDrawer from "@/components/admin/homework/LibraryDrawer";
+import { useAssignLookup } from "@/components/admin/homework/assigned";
 import type { NewDraft } from "@/components/admin/homework/draft";
 import { useClasses } from "@/hooks/firebase/useClasses";
 import type { Homework, HwItem } from "@/lib/firebase/types";
@@ -49,6 +50,10 @@ function Personal() {
   const [err, setErr] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [drawerFor, setDrawerFor] = useState<string | null>(null);
+  // "Đã giao" trong kho = theo đúng HV đang chọn bài thêm.
+  const drawerLookup = useAssignLookup({
+    target: drawerFor ? { type: "student", code: drawerFor } : undefined,
+  });
 
   const cls = classes.find((c) => c.id === classId);
   const hwList = useMemo(() => asList(cls?.homework).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15), [cls]);
@@ -237,7 +242,7 @@ function Personal() {
       {drawerFor && (
         <LibraryDrawer
           section="reading"
-          used={new Map()}
+          used={drawerLookup}
           onClose={() => setDrawerFor(null)}
           onAdd={async (drafts: NewDraft[]) => {
             const code = drawerFor;

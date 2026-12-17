@@ -1,5 +1,5 @@
 import type { Homework, HwItem } from "@/lib/firebase/types";
-import { HW_CATS, type HwCatKey } from "@/lib/homework/library";
+import { HW_CATS, internalPath, type HwCatKey } from "@/lib/homework/library";
 
 /** Một mục đang soạn. `srcLink` = link gốc của bài kho; sửa link khác đi là thành bài thường. */
 export type Draft = {
@@ -115,7 +115,9 @@ export function keysOf(it: { catalogId?: string; deckId?: string; link?: string 
   const out: string[] = [];
   if (it.catalogId) out.push(`c:${it.catalogId}`);
   if (it.deckId) out.push(`d:${it.deckId}`);
-  if (it.link?.trim()) out.push(`l:${it.link.trim()}`);
+  // Link trong web (tên miền cũ, mới hay đường dẫn tương đối) quy về một dạng.
+  const link = it.link?.trim();
+  if (link) out.push(`l:${internalPath(link) ?? link}`);
   return out;
 }
 

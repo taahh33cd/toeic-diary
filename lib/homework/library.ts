@@ -34,6 +34,8 @@ export type LibItem = {
   bandMin: number;
   bandMax: number;
   minutes: number;
+  /** Độ khó đúng chữ trang web; bài không có nhãn thì bỏ trống. */
+  difficulty?: CatalogItem["difficulty"];
 };
 
 export function toLibItem(c: CatalogItem): LibItem {
@@ -47,6 +49,7 @@ export function toLibItem(c: CatalogItem): LibItem {
     bandMin: c.bandMin,
     bandMax: c.bandMax,
     minutes: c.estMinutes,
+    ...(c.difficulty ? { difficulty: c.difficulty } : {}),
   };
 }
 
