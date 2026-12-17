@@ -5,7 +5,6 @@
  *   1. Ngữ pháp theo chủ đề (grammar_attempts) — chủ đề đúng dưới 60%.
  *   2. Kỹ năng con (subskill_attempts) — khu điểm trung bình dưới 60.
  *   3. Độ chính xác từng part: đề thi thử gần nhất + luyện part 30 ngày.
- *   4. Sổ lỗi sai giáo viên ghi (RTDB students/{code}/errorLog) — loại lỗi lặp lại.
  * Mỗi điểm yếu → bài trong kho (lib/roadmap/catalog), bỏ bài đã có trong BTVN
  * gần đây và bài HV đã làm đạt (cùng bộ kiểm "đã xong" của Lộ trình).
  * Không gọi AI: gợi ý phải giải thích được bằng số liệu cho giáo viên duyệt.
@@ -15,7 +14,6 @@ import { prisma } from "@/lib/db/prisma";
 import { CATALOG_ITEMS, filterCatalog, sortForPlanner } from "@/lib/roadmap/catalog";
 import { checkEvidence } from "@/lib/roadmap/evidence";
 import type { CatalogItem, PartNumber } from "@/lib/roadmap/types";
-import type { ErrorLogEntry } from "@/lib/firebase/types";
 import { sectionForLib, type HwCatKey } from "./library";
 
 const DAY = 86_400_000;
@@ -55,25 +53,12 @@ const GRAMMAR_TOPIC: Record<string, string> = {
   "part-5-tong-hop": "Part 5 tổng hợp", "so-sanh": "so sánh", "tinh-tu-trang-tu": "tính từ & trạng từ",
 };
 
-/** Loại lỗi trong sổ lỗi → nhóm bài trong kho. */
-const ERROR_MAP: { key: string; side: "listening" | "reading"; label: string; filter: Parameters<typeof filterCatalog>[0] }[] = [
-  { key: "grammar", side: "reading", label: "lỗi ngữ pháp", filter: { anyTag: ["grammar-core"], parts: [5, 6] } },
-  { key: "vocabulary", side: "reading", label: "lỗi từ vựng (Đọc)", filter: { anyTag: ["vocab"] } },
-  { key: "no_time", side: "reading", label: "không kịp giờ (Đọc)", filter: { anyTag: ["reading-speed"] } },
-  { key: "paraphrase", side: "listening", label: "không nhận ra paraphrase", filter: { anyTag: ["paraphrase"] } },
-  { key: "new_word", side: "listening", label: "từ mới khi nghe", filter: { anyTag: ["vocab", "listening-decode"] } },
-  { key: "distractor", side: "listening", label: "mắc bẫy đáp án nhiễu", filter: { anyTag: ["listening-decode"], parts: [2, 3, 4] } },
-  { key: "miss_keyword", side: "listening", label: "lỡ từ khoá khi nghe", filter: { anyTag: ["listening-decode"], parts: [3, 4] } },
-  { key: "speed", side: "listening", label: "nghe không kịp tốc độ", filter: { anyTag: ["listening-decode", "chunking"] } },
-];
-
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const lowFirst = (items: CatalogItem[]) => sortForPlanner(items);
 
 export async function suggestForStudent(opts: {
   code: string;
   userId: string | null;
-  errorLog?: Record<string, ErrorLogEntry> | null;
   /** catalogId đã có trong BTVN gần đây / BTVN đang gắn vào. */
   exclude: Set<string>;
   budget: number;
@@ -186,26 +171,6 @@ export async function suggestForStudent(opts: {
       );
       weaknesses.push({ why: `${PART_NAME[p]}: đúng ${pct(a)} (${n} câu)`, candidates: cands, severity: 1 - a });
     }
-  }
-
-  // 4. Sổ lỗi sai (30 ngày)
-  const counts = new Map<string, number>();
-  for (const e of Object.values(opts.errorLog ?? {})) {
-    if (!e?.date || Date.parse(e.date) < since.getTime()) continue;
-    activity++;
-    for (const m of ERROR_MAP) {
-      const v = (e[m.side] as Record<string, number> | undefined)?.[m.key] ?? 0;
-      if (v > 0) counts.set(m.key, (counts.get(m.key) ?? 0) + v);
-    }
-  }
-  for (const m of ERROR_MAP) {
-    const c = counts.get(m.key) ?? 0;
-    if (c < 3) continue;
-    weaknesses.push({
-      why: `Sổ lỗi: ${c} lần ${m.label}`,
-      candidates: lowFirst(filterCatalog({ ...m.filter, band: score ?? undefined, ignoreBandMax: true, noneTag: ["checkpoint", "sw"] })),
-      severity: Math.min(0.8, c / 20),
-    });
   }
 
   weaknesses.sort((a, b) => b.severity - a.severity);

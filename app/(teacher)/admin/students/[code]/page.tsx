@@ -465,163 +465,6 @@ function ToeicScoresSection({ student, code }: { student: Student; code: string 
   );
 }
 
-// ─── 6. Error Log Viewer (L11) ────────────────────────────────────────────────
-
-function ErrorLogSection({ student }: { student: Student }) {
-  const [showSessions, setShowSessions] = useState(false);
-  const [expandedSession, setExpandedSession] = useState<string | null>(null);
-
-  const errorLog = student.errorLog;
-  if (!errorLog || Object.keys(errorLog).length === 0) {
-    return (
-      <SectionCard title="📒 Nhật ký lỗi">
-        <p className="text-sm text-center py-3" style={{ color: "var(--text-muted)" }}>Chưa có dữ liệu nhật ký lỗi</p>
-      </SectionCard>
-    );
-  }
-
-  const sessions = Object.entries(errorLog)
-    .map(([key, e]) => ({ key, ...e }))
-    .sort((a, b) => (b.date ?? b.key).localeCompare(a.date ?? a.key));
-
-  const totalLs = sessions.reduce((s, e) => s + (e.lsTotal ?? 0), 0);
-  const totalRd = sessions.reduce((s, e) => s + (e.rdTotal ?? 0), 0);
-
-  const lsCount: Record<string, number> = {};
-  const rdCount: Record<string, number> = {};
-  sessions.forEach((e) => {
-    if (e.listening) Object.entries(e.listening).forEach(([k, v]) => { if (v) lsCount[k] = (lsCount[k] ?? 0) + (v as number); });
-    if (e.reading)   Object.entries(e.reading).forEach(([k, v])   => { if (v) rdCount[k]  = (rdCount[k]  ?? 0) + (v as number); });
-  });
-
-  const top3Ls = Object.entries(lsCount).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  const top3Rd = Object.entries(rdCount).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  const maxVal = Math.max(...[...top3Ls, ...top3Rd].map(([, v]) => v), 1);
-
-  return (
-    <SectionCard
-      title="📒 Nhật ký lỗi"
-      action={
-        <button
-          onClick={() => setShowSessions((v) => !v)}
-          className="text-xs px-2.5 py-1 rounded-lg"
-          style={{ background: "var(--border)", color: "var(--text-secondary)" }}
-        >
-          {showSessions ? "Ẩn buổi" : `${sessions.length} buổi →`}
-        </button>
-      }
-    >
-      <div className="space-y-4">
-        {/* Summary stats */}
-        <div className="grid grid-cols-3 gap-2 text-center">
-          {[
-            { label: "Buổi log", val: sessions.length },
-            { label: "Lỗi LS", val: totalLs },
-            { label: "Lỗi RD", val: totalRd },
-          ].map(({ label, val }) => (
-            <div key={label} className="rounded-lg p-2" style={{ background: "var(--bg-primary)" }}>
-              <div className="text-lg font-bold" style={{ color: "var(--accent-primary)" }}>{val}</div>
-              <div className="text-[10px]" style={{ color: "var(--text-muted)" }}>{label}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Top error types chart */}
-        <div className="grid grid-cols-2 gap-4">
-          {[{ title: "Top lỗi Listening", data: top3Ls, color: "#3b82f6" }, { title: "Top lỗi Reading", data: top3Rd, color: "#f59e0b" }].map(({ title, data, color }) => (
-            <div key={title}>
-              <p className="text-xs font-medium mb-2" style={{ color: "var(--text-secondary)" }}>{title}</p>
-              <div className="space-y-1.5">
-                {data.length === 0 ? (
-                  <p className="text-xs" style={{ color: "var(--text-muted)" }}>—</p>
-                ) : data.map(([type, count]) => (
-                  <div key={type} className="flex items-center gap-2">
-                    <div className="flex-1 relative h-4 rounded" style={{ background: "var(--border)" }}>
-                      <div className="absolute inset-y-0 left-0 rounded" style={{ width: `${(count / maxVal) * 100}%`, background: color, opacity: 0.7 }} />
-                      <span className="absolute inset-0 flex items-center px-1.5 text-[10px] font-medium" style={{ color: "var(--text-primary)" }}>{type}</span>
-                    </div>
-                    <span className="text-xs font-bold" style={{ color, minWidth: 16 }}>{count}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* L11: Session list */}
-        {showSessions && (
-          <div className="space-y-1.5 pt-1 border-t" style={{ borderColor: "var(--border)" }}>
-            <p className="text-xs font-medium mb-2" style={{ color: "var(--text-secondary)" }}>Chi tiết từng buổi</p>
-            {sessions.map((s) => {
-              const isOpen = expandedSession === s.key;
-              const dateLabel = s.date ? fmtDate(s.date) : s.key;
-              return (
-                <div key={s.key} className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--border)" }}>
-                  <div
-                    className="flex items-center gap-3 px-3 py-2 cursor-pointer"
-                    style={{ background: "var(--bg-primary)" }}
-                    onClick={() => setExpandedSession(isOpen ? null : s.key)}
-                  >
-                    <span className="text-xs font-medium flex-1" style={{ color: "var(--text-primary)" }}>{dateLabel}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: "rgba(59,130,246,0.1)", color: "#3b82f6" }}>
-                      LS: {s.lsTotal ?? 0}
-                    </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: "rgba(245,158,11,0.1)", color: "#f59e0b" }}>
-                      RD: {s.rdTotal ?? 0}
-                    </span>
-                    {isOpen ? <ChevronUp size={12} style={{ color: "var(--text-muted)" }} /> : <ChevronDown size={12} style={{ color: "var(--text-muted)" }} />}
-                  </div>
-                  {isOpen && (
-                    <div className="px-3 pb-3 pt-2 border-t space-y-2" style={{ borderColor: "var(--border)" }}>
-                      {s.testName && (
-                        <p className="text-xs italic" style={{ color: "var(--text-muted)" }}>{s.testName}{s.sessionType ? ` · ${s.sessionType}` : ""}</p>
-                      )}
-                      <div className="grid grid-cols-2 gap-3">
-                        {[
-                          { title: "Listening", data: s.listening, color: "#3b82f6" },
-                          { title: "Reading", data: s.reading, color: "#f59e0b" },
-                        ].map(({ title, data, color }) => (
-                          data && Object.keys(data).length > 0 ? (
-                            <div key={title}>
-                              <p className="text-[10px] font-semibold mb-1" style={{ color }}>{title}</p>
-                              {Object.entries(data as Record<string, number>)
-                                .filter(([, v]) => v > 0)
-                                .sort(([, a], [, b]) => b - a)
-                                .map(([type, count]) => (
-                                  <div key={type} className="flex justify-between text-[10px] mb-0.5">
-                                    <span style={{ color: "var(--text-secondary)" }}>{type}</span>
-                                    <span className="font-bold" style={{ color }}>{count}</span>
-                                  </div>
-                                ))
-                              }
-                            </div>
-                          ) : null
-                        ))}
-                      </div>
-                      {s.details && s.details.length > 0 && (
-                        <div className="pt-1">
-                          <p className="text-[10px] font-semibold mb-1" style={{ color: "var(--text-secondary)" }}>Chi tiết câu sai</p>
-                          {s.details.slice(0, 5).map((d, i) => (
-                            <div key={i} className="text-[10px] flex gap-1 mb-0.5">
-                              {d.qNum && <span style={{ color: "var(--text-muted)" }}>#{d.qNum}</span>}
-                              {d.content && <span style={{ color: "var(--text-primary)" }} className="truncate">{d.content}</span>}
-                              {d.reviewed === "yes" && <span style={{ color: "rgb(5,150,105)" }}>✓</span>}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-    </SectionCard>
-  );
-}
-
 // ─── 9. Modules ───────────────────────────────────────────────────────────────
 
 const MODULE_STATUSES = [
@@ -1931,14 +1774,14 @@ function FixedScheduleSection({ student, code }: { student: Student; code: strin
 // + Nhắn HV / Ghi chú nội bộ (1/3) → tab các mục ít dùng. Thông tin cơ bản sửa
 // trong ngăn kéo từ nút "Sửa thông tin" ở header.
 
-type TabKey = "scores" | "errors" | "modules" | "schedule";
+type TabKey = "scores" | "modules" | "schedule";
 const TAB_STORE = "admin.student.tab";
 
 function BottomTabs({ student, code }: { student: Student; code: string }) {
   const [tab, setTab] = useState<TabKey>(() => {
     try {
       const v = typeof window !== "undefined" ? localStorage.getItem(TAB_STORE) : null;
-      return v === "errors" || v === "modules" || v === "schedule" ? v : "scores";
+      return v === "modules" || v === "schedule" ? v : "scores";
     } catch { return "scores"; }
   });
   function pick(t: TabKey) {
@@ -1947,7 +1790,6 @@ function BottomTabs({ student, code }: { student: Student; code: string }) {
   }
   const tabs: { key: TabKey; label: string; count?: number }[] = [
     { key: "scores", label: "🎯 Điểm TOEIC", count: student.scores?.length ?? 0 },
-    { key: "errors", label: "📒 Nhật ký lỗi", count: Object.keys(student.errorLog ?? {}).length },
     { key: "modules", label: "📚 Học phần", count: student.modules?.length ?? 0 },
     { key: "schedule", label: "🗓 Lịch học" },
   ];
@@ -1965,7 +1807,6 @@ function BottomTabs({ student, code }: { student: Student; code: string }) {
         ))}
       </div>
       {tab === "scores" && <ToeicScoresSection student={student} code={code} />}
-      {tab === "errors" && <ErrorLogSection student={student} />}
       {tab === "modules" && <ModulesSection student={student} code={code} />}
       {tab === "schedule" && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

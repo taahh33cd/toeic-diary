@@ -7,7 +7,7 @@ import { requireGrader } from "@/lib/submissions/guard";
 import { suggestForStudent } from "@/lib/homework/suggest";
 import { HW_SECTION_KEYS } from "@/lib/homework/content";
 import { vnTodayKey } from "@/lib/homework/library";
-import type { ErrorLogEntry, Homework, HwItem } from "@/lib/firebase/types";
+import type { Homework, HwItem } from "@/lib/firebase/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -63,7 +63,6 @@ export async function POST(req: Request) {
         const st = ((await db.ref(`students/${code}`).get()).val() ?? {}) as {
           name?: string;
           frozen?: boolean;
-          errorLog?: Record<string, ErrorLogEntry>;
           homework?: unknown;
         };
         if (st.frozen) return null;
@@ -72,7 +71,7 @@ export async function POST(req: Request) {
           if ((h.endDate ?? h.date) >= cutoff || h.id === hwId) catalogIds(h).forEach((c) => exclude.add(c));
         }
         try {
-          const s = await suggestForStudent({ code, userId: uid.get(code) ?? null, errorLog: st.errorLog, exclude, budget });
+          const s = await suggestForStudent({ code, userId: uid.get(code) ?? null, exclude, budget });
           return { ...s, name: st.name ?? code };
         } catch (e) {
           console.error("[suggest]", code, e instanceof Error ? e.message : e);

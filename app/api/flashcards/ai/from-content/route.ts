@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const NGUON = ["lesson", "reading", "error-log", "wrong-answers"] as const;
+const NGUON = ["lesson", "reading", "wrong-answers"] as const;
 
 /** Liệt kê nguồn học viên chọn được (bài đã học, bài đọc đã làm, đề đã thi…). */
 export async function GET(req: NextRequest) {
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const options = await listSources(gate.userId, gate.studentCode, raw as ContentSource);
+    const options = await listSources(gate.userId, raw as ContentSource);
     return NextResponse.json({ options });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
   if (!limit.ok) return NextResponse.json({ error: limit.message }, { status: 429 });
 
   try {
-    const { text, label } = await layVanBan(gate.userId, gate.studentCode, source, ref);
+    const { text, label } = await layVanBan(gate.userId, source, ref);
     if (!text.trim()) {
       // Phân biệt rõ hai tình huống: lượt thi không có câu nào sai là chuyện
       // bình thường, còn không lấy được nội dung mới là trục trặc.

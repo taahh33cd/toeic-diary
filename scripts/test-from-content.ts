@@ -10,7 +10,7 @@ import "dotenv/config";
 import { prisma } from "@/lib/db/prisma";
 import { layVanBan, listSources, rutTuVung, type ContentSource } from "@/lib/vocab/from-content";
 
-const NGUON: ContentSource[] = ["lesson", "reading", "wrong-answers", "error-log"];
+const NGUON: ContentSource[] = ["lesson", "reading", "wrong-answers"];
 
 function cat(s: string, n: number) {
   const m = s.replace(/\s+/g, " ").trim();
@@ -37,7 +37,7 @@ async function main() {
 
   for (const source of NGUON) {
     console.log(`\n${"═".repeat(70)}\nNGUỒN: ${source}`);
-    const options = await listSources(user.id, user.studentCode, source);
+    const options = await listSources(user.id, source);
     console.log(`  ${options.length} lựa chọn`);
     if (options.length === 0) {
       console.log("  (học viên này chưa có dữ liệu cho nguồn đó — bỏ qua)");
@@ -48,7 +48,7 @@ async function main() {
     }
 
     const chon = options[0];
-    const { text, label } = await layVanBan(user.id, user.studentCode, source, chon.id);
+    const { text, label } = await layVanBan(user.id, source, chon.id);
     console.log(`\n  Lấy: ${label}`);
     console.log(`  Văn bản ${text.length} ký tự: "${cat(text, 150)}"`);
 

@@ -1,6 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
 import { prisma } from "@/lib/db/prisma";
-import { getAdminDb } from "@/lib/firebase/admin";
 import { loadTest } from "@/lib/full-tests";
 import { normalizeWord } from "./normalize";
 import type { CardDraft } from "./types";
@@ -12,7 +11,7 @@ import type { CardDraft } from "./types";
  * "câu sai" — ôn đúng chỗ yếu thay vì học danh sách chung chung.
  */
 
-export type ContentSource = "lesson" | "reading" | "error-log" | "wrong-answers";
+export type ContentSource = "lesson" | "reading" | "wrong-answers";
 
 export interface SourceOption {
   id: string;
@@ -38,7 +37,6 @@ function boHtml(s: string): string {
 /** Danh sách nguồn học viên chọn được, mới học trước. */
 export async function listSources(
   userId: string,
-  studentCode: string | null,
   source: ContentSource
 ): Promise<SourceOption[]> {
   if (source === "lesson") {
@@ -107,21 +105,12 @@ export async function listSources(
     }));
   }
 
-  // error-log: cả sổ lỗi là một nguồn, không phải chọn
-  if (!studentCode) return [];
-  try {
-    const snap = await getAdminDb().ref(`students/${studentCode}/errorLog`).get();
-    const n = snap.exists() ? Object.keys(snap.val() ?? {}).length : 0;
-    return n > 0 ? [{ id: "all", label: "Toàn bộ sổ lỗi", note: `${n} buổi đã ghi` }] : [];
-  } catch {
-    return [];
-  }
+  return [];
 }
 
 /** Gom văn bản thô của một nguồn. Trả chuỗi rỗng khi không có gì. */
 export async function layVanBan(
   userId: string,
-  studentCode: string | null,
   source: ContentSource,
   ref: string
 ): Promise<{ text: string; label: string }> {
@@ -181,20 +170,7 @@ export async function layVanBan(
     return { text: manh.join("\n\n"), label: `Câu sai trong ${a.testSlug}` };
   }
 
-  // error-log
-  if (!studentCode) return { text: "", label: "" };
-  try {
-    const snap = await getAdminDb().ref(`students/${studentCode}/errorLog`).get();
-    if (!snap.exists()) return { text: "", label: "" };
-    const log = snap.val() as Record<string, { details?: { content?: string }[] }>;
-    const dong = Object.values(log)
-      .flatMap((e) => e.details ?? [])
-      .map((d) => d.content)
-      .filter((c): c is string => !!c && c.trim().length > 0);
-    return { text: dong.join("\n"), label: "Sổ lỗi của bạn" };
-  } catch {
-    return { text: "", label: "" };
-  }
+  return { text: "", label: "" };
 }
 
 /**

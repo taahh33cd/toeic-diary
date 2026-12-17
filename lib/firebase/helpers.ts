@@ -30,9 +30,6 @@ import type {
   ScheduleItem,
   SchoolClass,
   ClassSession,
-  ErrorLogEntry,
-  ErrorDetail,
-  ParaphraseEntry,
 } from "./types";
 
 // ─── Students ────────────────────────────────────────────────────────────────
@@ -625,87 +622,6 @@ export async function removeClassMember(
     ref(firebaseDb, `classes/${id}/members`),
     existing.filter((c) => c !== studentCode)
   );
-}
-
-// ─── Error Log (path: students/{code}/errorLog/{sessionKey}) ─────────────────
-
-export async function addErrorEntry(
-  code: string,
-  entry: Omit<ErrorLogEntry, "savedAt"> & { date?: string }
-): Promise<string> {
-  const key = `${Date.now()}`;
-  const { date: entryDate, ...rest } = entry;
-  const data: ErrorLogEntry = {
-    date: entryDate ?? new Date().toISOString().slice(0, 10),
-    savedAt: new Date().toISOString(),
-    ...rest,
-  };
-  await set(ref(firebaseDb, `students/${code}/errorLog/${key}`), data);
-  return key;
-}
-
-export async function deleteErrorEntry(
-  code: string,
-  key: string
-): Promise<void> {
-  await remove(ref(firebaseDb, `students/${code}/errorLog/${key}`));
-}
-
-export async function markDetailReviewed(
-  code: string,
-  sessionKey: string,
-  detailIndex: number
-): Promise<void> {
-  await set(
-    ref(firebaseDb, `students/${code}/errorLog/${sessionKey}/details/${detailIndex}/reviewed`),
-    "yes"
-  );
-}
-
-export async function updateErrorDetail(
-  code: string,
-  sessionKey: string,
-  detailIndex: number,
-  patch: Partial<ErrorDetail>
-): Promise<void> {
-  await update(
-    ref(firebaseDb, `students/${code}/errorLog/${sessionKey}/details/${detailIndex}`),
-    patch
-  );
-}
-
-// ─── Paraphrase Log (path: students/{code}/paraphraseLog/{key}) ──────────────
-
-export async function addParaphraseEntry(
-  code: string,
-  entry: Pick<ParaphraseEntry, "source" | "target" | "part">
-): Promise<string> {
-  const key = `pr${Date.now()}`;
-  const data: ParaphraseEntry = {
-    ...entry,
-    addedDate: new Date().toISOString().slice(0, 10),
-    repCount: 0,
-  };
-  await set(ref(firebaseDb, `students/${code}/paraphraseLog/${key}`), data);
-  return key;
-}
-
-export async function reviewParaphraseEntry(
-  code: string,
-  key: string,
-  repCount: number
-): Promise<void> {
-  await update(ref(firebaseDb, `students/${code}/paraphraseLog/${key}`), {
-    repCount: repCount + 1,
-    lastReview: new Date().toISOString().slice(0, 10),
-  });
-}
-
-export async function deleteParaphraseEntry(
-  code: string,
-  key: string
-): Promise<void> {
-  await remove(ref(firebaseDb, `students/${code}/paraphraseLog/${key}`));
 }
 
 // ─── Review Progress (path: students/{code}/reviewProgress/{scoreKey}/{partKey}/{stepId}) ─

@@ -5,7 +5,7 @@ import type { CardDraft } from "@/lib/vocab/types";
 
 const RED = "var(--accent-red, #B94040)";
 
-export type ContentSource = "lesson" | "reading" | "wrong-answers" | "error-log";
+export type ContentSource = "lesson" | "reading" | "wrong-answers";
 
 interface SourceOption {
   id: string;
@@ -17,7 +17,6 @@ const NGUON: { id: ContentSource; nhan: string; moTa: string }[] = [
   { id: "wrong-answers", nhan: "Câu bạn làm sai", moTa: "Từ trong đúng những câu vừa sai ở đề thi thử" },
   { id: "lesson", nhan: "Bài nghe đã học", moTa: "Transcript bài dictation/listening" },
   { id: "reading", nhan: "Bài đọc đã làm", moTa: "Đoạn văn Part 7 bạn vừa luyện" },
-  { id: "error-log", nhan: "Sổ lỗi", moTa: "Những ghi chú lỗi bạn tự viết" },
 ];
 
 /** Dưới ngưỡng này thì nội dung quá ngắn, từ rút ra sẽ cơ bản. */
