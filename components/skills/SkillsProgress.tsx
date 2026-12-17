@@ -158,7 +158,7 @@ export function SkillsProgress({ d }: { d: SkillsDashboard }) {
           {d.recent.length ? (
             <div style={rowGrid}>
               {d.recent.map((r, k) => (
-                <Link key={k} href={r.href} style={{ display: "contents", textDecoration: "none" }}>
+                <Link key={k} href={r.href} style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: 12, alignItems: "center", textDecoration: "none" }}>
                   <span style={{ color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.label}</span>
                   <strong style={{ color: toneColor(r.tone), fontVariantNumeric: "tabular-nums" }}>{r.value}</strong>
                 </Link>

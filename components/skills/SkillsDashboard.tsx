@@ -73,9 +73,11 @@ export function PartBars({ parts, showDelta = false, hideEmpty = false }: { part
   return (
     <div style={{ display: "grid", gridTemplateColumns: showDelta ? "26px 1fr 38px 32px" : "26px 1fr 38px", gap: "7px 10px", alignItems: "center", fontSize: FS.xs }}>
       {rows.map((p) => (
-        <div key={p.part} title={p.pct30 == null ? "Chưa có dữ liệu 30 ngày" : `${p.n} câu · 30 ngày`} style={{ display: "contents" }}>
+        <div key={p.part} style={{ display: "contents" }}>
           <span style={{ color: "var(--text-secondary)", fontWeight: 600 }}>P{p.part}</span>
-          <Bar pct={p.pct30} color={barColor(p.pct30)} />
+          <div title={p.pct30 == null ? "Chưa có dữ liệu 30 ngày" : `${p.n} câu · 30 ngày`}>
+            <Bar pct={p.pct30} color={barColor(p.pct30)} />
+          </div>
           <span style={{ color: "var(--text-primary)", fontVariantNumeric: "tabular-nums", textAlign: "right" }}>{p.pct30 == null ? "–" : `${p.pct30}%`}</span>
           {showDelta && <Delta v={p.delta} />}
         </div>
