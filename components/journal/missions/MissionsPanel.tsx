@@ -46,11 +46,11 @@ function PackProgress({ st, modes }: { st: PackStatus[string] | undefined; modes
   }
   const n = modes.filter((m) => st.doneModes.includes(m)).length;
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, color: "#6B5744" }}>
-      <b style={{ color: st.learnDone ? "#2F5A3B" : "#6B5744" }}>{st.learnDone ? "Học ✓" : `Học ${st.flipped} thẻ`}</b>
+    <span style={{ display: "inline-flex", alignItems: "center", flexWrap: "wrap", gap: 4, fontSize: 12, color: "#6B5744" }}>
+      <b style={{ whiteSpace: "nowrap", color: st.learnDone ? "#2F5A3B" : "#6B5744" }}>{st.learnDone ? "Học ✓" : `Học ${st.flipped} thẻ`}</b>
       {(st.learnDone || st.started) && modes.length > 0 && (
         <>
-          <span>· {PRACTICE_NAME}</span>
+          <span style={{ whiteSpace: "nowrap" }}>· {PRACTICE_NAME}</span>
           {modes.map((m) => (
             <span key={m} aria-hidden="true" style={{ width: 14, height: 6, borderRadius: 9, background: st.doneModes.includes(m) ? "#2F5D80" : "#D9CFC0" }} />
           ))}
