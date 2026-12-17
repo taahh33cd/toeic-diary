@@ -166,7 +166,24 @@ export function ImagePickerDialog({
     return () => window.removeEventListener("keydown", f);
   }, [onClose]);
 
-  const chon = (url: string | null) => {
+  const [luu, setLuu] = useState(false);
+  const chon = async (url: string | null) => {
+    // Link Pixabay hết hạn sau ~24 giờ: tải ảnh lên kho của web trước khi gắn
+    if (url && /pixabay\.com/.test(url)) {
+      setLuu(true);
+      try {
+        const r = await fetch("/api/hq/vocab/images", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rehost: url }),
+        });
+        const j = (await r.json().catch(() => ({}))) as { url?: string };
+        if (j.url) url = j.url;
+      } catch {
+        /* giữ link gốc */
+      }
+      setLuu(false);
+    }
     onPick(url);
     onClose();
   };
@@ -227,6 +244,7 @@ export function ImagePickerDialog({
         )}
 
         {err && <p className="text-sm" style={{ color: "#9b2c22" }}>{err}</p>}
+        {luu && <p className="text-sm" style={{ color: MUTED }}>Đang lưu ảnh…</p>}
 
         <div className="grid grid-cols-3 gap-2.5" style={{ minHeight: 120 }}>
           {ds === null &&
@@ -236,7 +254,8 @@ export function ImagePickerDialog({
             return (
               <button
                 key={`${m.url}-${i}`}
-                onClick={() => chon(m.url)}
+                onClick={() => void chon(m.url)}
+                disabled={luu}
                 aria-label={`Chọn ảnh ${i + 1}`}
                 className="relative overflow-hidden"
                 style={{ aspectRatio: "4 / 3", borderRadius: 12, border: `3px solid ${sel ? GREEN : "transparent"}`, background: "#eef2f0" }}
@@ -276,7 +295,7 @@ export function ImagePickerDialog({
             className="flex-1 flex gap-2"
             onSubmit={(e) => {
               e.preventDefault();
-              if (/^https:\/\/\S+$/.test(link.trim())) chon(link.trim());
+              if (/^https:\/\/\S+$/.test(link.trim())) void chon(link.trim());
               else setErr("Link ảnh phải bắt đầu bằng https://");
             }}
           >
@@ -295,7 +314,7 @@ export function ImagePickerDialog({
             )}
           </form>
           {current && (
-            <button onClick={() => chon(null)} className="px-3.5 rounded-[10px] text-[13px] font-semibold" style={{ height: 40, border: "1px solid #f0c9c4", color: "#9b2c22" }}>
+            <button onClick={() => void chon(null)} className="px-3.5 rounded-[10px] text-[13px] font-semibold" style={{ height: 40, border: "1px solid #f0c9c4", color: "#9b2c22" }}>
               Bỏ ảnh
             </button>
           )}
