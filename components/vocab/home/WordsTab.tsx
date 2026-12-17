@@ -32,6 +32,26 @@ const KIND_ORDER: SourceKind[] = ["dictation", "grammar", "reading", "translatio
 
 const PER_PAGE = 20;
 
+import { SO_TU } from "./NotebookHeader";
+
+function Nhom({ ten, children }: { ten: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-[11px] font-extrabold tracking-wider uppercase" style={{ color: "var(--text-secondary)" }}>{ten}</p>
+      <div className="flex gap-1.5 flex-wrap">{children}</div>
+    </div>
+  );
+}
+
+function BoLoc({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} className="rounded-lg px-2.5 text-xs font-semibold" style={{ minHeight: 30, background: "var(--bg-secondary)", color: "var(--text-secondary)" }}>
+      {children} <span aria-hidden="true">×</span>
+      <span className="sr-only">bỏ lọc</span>
+    </button>
+  );
+}
+
 type StatusFilter = "all" | "due" | "learning" | "mastered" | "leech";
 type Sort = "due" | "recent" | "az" | "leech";
 
@@ -76,6 +96,8 @@ export default function WordsTab({
   const [dialog, setDialog] = useState<null | "add" | "create">(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ text: string; err?: boolean } | null>(null);
+  const [loc, setLoc] = useState(false);
+  const [chon, setChon] = useState(false);
 
   const counts = useMemo(
     () => ({
@@ -152,6 +174,15 @@ export default function WordsTab({
     fn();
     setPage(0);
   };
+  const nLoc = [src !== "all", lv !== "all", part !== "all", deck !== "all"].filter(Boolean).length;
+  const xoaLoc = () =>
+    setFilter(() => {
+      setSrc("all");
+      setLv("all");
+      setPart("all");
+      setDeck("all");
+      setSort("due");
+    });
 
   async function xoa(list: WordRow[]) {
     const ten = list.length === 1 ? `“${list[0].word}”` : `${list.length} từ`;
@@ -237,83 +268,141 @@ export default function WordsTab({
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Bộ lọc */}
-      <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Lọc theo trạng thái">
-        {(
-          [
-            ["all", `Tất cả · ${words.length}`],
-            ["due", `Đến hạn · ${counts.due}`],
-            ["learning", `Đang học · ${counts.learning}`],
-            ["mastered", `Đã thuộc · ${counts.mastered}`],
-            ["leech", `Hay quên · ${counts.leech}`],
-          ] as [StatusFilter, string][]
-        ).map(([k, label]) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={st === k}
-            onClick={() => setFilter(() => setSt(k))}
-            className="shrink-0 whitespace-nowrap rounded-full px-3.5 text-sm font-semibold"
-            style={{ minHeight: 38, ...chipStyle(st === k) }}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      {kindCounts.length > 0 && (
-        <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 items-center" role="group" aria-label="Lọc theo nguồn">
-          <span className="shrink-0 text-xs font-semibold mr-1" style={{ color: "var(--text-muted)" }}>Nguồn:</span>
-          {([["all", "Tất cả"], ...kindCounts.map(([k, n]) => [k, `${KIND_LABEL[k]} · ${n}`])] as [SourceKind | "all", string][]).map(
-            ([k, label]) => (
+      {/* Bộ lọc: một hàng trạng thái + nút Lọc (bảng trượt / khung nổi) + nút Chọn */}
+      <div className="flex gap-2 items-center">
+        <div className="flex gap-1.5 overflow-x-auto flex-1 min-w-0 pb-0.5" role="group" aria-label="Lọc theo trạng thái">
+          {(
+            [
+              ["all", "Tất cả", words.length],
+              ["due", "Đến hạn", counts.due],
+              ["learning", "Đang học", counts.learning],
+              ["mastered", "Đã thuộc", counts.mastered],
+              ["leech", "Hay quên", counts.leech],
+            ] as [StatusFilter, string, number][]
+          )
+            .filter(([k, , n]) => k === "all" || n > 0 || st === k)
+            .map(([k, label, n]) => (
               <button
                 key={k}
                 type="button"
-                aria-pressed={src === k}
-                onClick={() => setFilter(() => setSrc(k))}
-                className="shrink-0 whitespace-nowrap rounded-full px-3 text-xs font-semibold"
-                style={{ minHeight: 34, ...chipStyle(src === k) }}
+                aria-pressed={st === k}
+                onClick={() => setFilter(() => setSt(k))}
+                className="shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold"
+                style={{ minHeight: 36, ...chipStyle(st === k) }}
               >
-                {label}
+                {label} {n}
               </button>
-            ),
+            ))}
+        </div>
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            onClick={() => setLoc((o) => !o)}
+            aria-expanded={loc}
+            aria-haspopup="dialog"
+            className="rounded-full px-3 text-[13px] font-bold flex items-center gap-1.5"
+            style={{ minHeight: 36, border: `1.5px solid ${nLoc ? SO_TU : "var(--border)"}`, background: nLoc ? "#EEF4F9" : "var(--bg-elevated)", color: nLoc ? "#1F4361" : "var(--text-primary)" }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+            Lọc{nLoc ? ` · ${nLoc}` : ""}
+          </button>
+          {loc && (
+            <>
+              <div className="fixed inset-0 z-[70] lg:bg-transparent" style={{ background: "rgba(44,30,15,.45)" }} onClick={() => setLoc(false)} aria-hidden="true" />
+              <div
+                role="dialog"
+                aria-label="Lọc từ"
+                className="fixed left-0 right-0 bottom-0 z-[71] rounded-t-3xl px-5 pt-3 flex flex-col gap-4 lg:absolute lg:left-auto lg:bottom-auto lg:right-0 lg:top-full lg:mt-2 lg:w-[400px] lg:rounded-2xl lg:pt-4"
+                style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", boxShadow: "0 16px 40px rgba(60,40,20,.2)", paddingBottom: "max(18px, env(safe-area-inset-bottom))", maxHeight: "85vh", overflowY: "auto" }}
+                onKeyDown={(e) => e.key === "Escape" && setLoc(false)}
+              >
+                <div className="w-11 h-1.5 rounded-full self-center lg:hidden" style={{ background: "var(--border)" }} />
+                <div className="flex items-center">
+                  <p className="flex-1 text-xl font-bold" style={{ fontFamily: "var(--font-hand)", color: "#1F4361" }}>Lọc từ</p>
+                  <button type="button" onClick={() => setLoc(false)} aria-label="Đóng" className="w-11 h-11 text-2xl" style={{ color: "var(--text-muted)" }}>×</button>
+                </div>
+                {kindCounts.length > 0 && (
+                  <Nhom ten="Nguồn">
+                    {([["all", "Tất cả"], ...kindCounts.map(([k, n]) => [k, `${KIND_LABEL[k]} ${n}`])] as [SourceKind | "all", string][]).map(([k, label]) => (
+                      <button key={k} type="button" aria-pressed={src === k} onClick={() => setFilter(() => setSrc(k))} className="rounded-full px-3 text-[13px] font-semibold" style={{ minHeight: 36, ...chipStyle(src === k) }}>
+                        {label}
+                      </button>
+                    ))}
+                  </Nhom>
+                )}
+                <Nhom ten="Cấp độ">
+                  {["all", ...LEVELS].map((l) => (
+                    <button key={l} type="button" aria-pressed={lv === l} onClick={() => setFilter(() => setLv(l))} className="rounded-full px-3 text-[13px] font-semibold" style={{ minHeight: 36, ...chipStyle(lv === l) }}>
+                      {l === "all" ? "Mọi cấp" : levelLabel(l)}
+                    </button>
+                  ))}
+                </Nhom>
+                {parts.length > 0 && (
+                  <Nhom ten="Part">
+                    {["all", ...parts.map(String)].map((p) => (
+                      <button key={p} type="button" aria-pressed={part === p} onClick={() => setFilter(() => setPart(p))} className="rounded-full px-3 text-[13px] font-semibold" style={{ minHeight: 36, minWidth: 40, ...chipStyle(part === p) }}>
+                        {p === "all" ? "Mọi Part" : p}
+                      </button>
+                    ))}
+                  </Nhom>
+                )}
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="flex flex-col gap-1.5 text-[11px] font-extrabold tracking-wider uppercase" style={{ color: "var(--text-secondary)" }}>
+                    Bộ thẻ
+                    <select value={deck} onChange={(e) => setFilter(() => setDeck(e.target.value))} className="rounded-lg px-2 text-sm font-medium normal-case tracking-normal" style={selectStyle}>
+                      <option value="all">Mọi bộ</option>
+                      {decks.map((d) => (
+                        <option key={d.id} value={d.id}>{d.title}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex flex-col gap-1.5 text-[11px] font-extrabold tracking-wider uppercase" style={{ color: "var(--text-secondary)" }}>
+                    Sắp xếp
+                    <select value={sort} onChange={(e) => setFilter(() => setSort(e.target.value as Sort))} className="rounded-lg px-2 text-sm font-medium normal-case tracking-normal" style={selectStyle}>
+                      {SORTS.map((s) => (
+                        <option key={s.id} value={s.id}>{s.label}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <div className="flex gap-2 pt-1">
+                  <button type="button" onClick={xoaLoc} className="rounded-xl px-4 text-sm font-bold" style={{ minHeight: 48, border: "1px solid var(--border)", color: "var(--text-secondary)" }}>
+                    Xoá lọc
+                  </button>
+                  <button type="button" onClick={() => setLoc(false)} className="flex-1 rounded-xl text-sm font-extrabold" style={{ minHeight: 48, background: SO_TU, color: "#fff" }}>
+                    Xem {filtered.length} từ
+                  </button>
+                </div>
+              </div>
+            </>
           )}
         </div>
-      )}
-      <div className="flex gap-2 flex-wrap items-center">
-        <div className="flex gap-1.5 flex-wrap" role="group" aria-label="Lọc theo cấp độ">
-          {["all", ...LEVELS].map((l) => (
-            <button
-              key={l}
-              type="button"
-              aria-pressed={lv === l}
-              onClick={() => setFilter(() => setLv(l))}
-              className="rounded-full px-3 text-xs font-semibold"
-              style={{ minHeight: 34, ...chipStyle(lv === l) }}
-            >
-              {l === "all" ? "Mọi cấp" : levelLabel(l)}
-            </button>
-          ))}
-        </div>
-        <div className="flex gap-2 flex-wrap sm:ml-auto">
-          <select aria-label="Lọc theo Part" value={part} onChange={(e) => setFilter(() => setPart(e.target.value))} className="rounded-lg px-2 text-sm" style={selectStyle}>
-            <option value="all">Mọi Part</option>
-            {parts.map((p) => (
-              <option key={p} value={String(p)}>Part {p}</option>
-            ))}
-          </select>
-          <select aria-label="Lọc theo bộ" value={deck} onChange={(e) => setFilter(() => setDeck(e.target.value))} className="rounded-lg px-2 text-sm" style={{ ...selectStyle, maxWidth: 170 }}>
-            <option value="all">Mọi bộ</option>
-            {decks.map((d) => (
-              <option key={d.id} value={d.id}>{d.title}</option>
-            ))}
-          </select>
-          <select aria-label="Sắp xếp" value={sort} onChange={(e) => setFilter(() => setSort(e.target.value as Sort))} className="rounded-lg px-2 text-sm" style={selectStyle}>
-            {SORTS.map((s) => (
-              <option key={s.id} value={s.id}>{s.label}</option>
-            ))}
-          </select>
-        </div>
+        <button
+          type="button"
+          aria-pressed={chon}
+          onClick={() => {
+            setChon((c) => !c);
+            setSel(new Set());
+          }}
+          className="shrink-0 rounded-full px-3 text-[13px] font-semibold"
+          style={{ minHeight: 36, ...chipStyle(chon) }}
+        >
+          {chon ? "Xong" : "Chọn"}
+        </button>
       </div>
+
+      {/* Lọc đang bật: bấm × để bỏ từng cái */}
+      {(nLoc > 0 || sort !== "due") && (
+        <div className="flex gap-1.5 items-center flex-wrap -mt-1">
+          {src !== "all" && <BoLoc onClick={() => setFilter(() => setSrc("all"))}>{KIND_LABEL[src]}</BoLoc>}
+          {lv !== "all" && <BoLoc onClick={() => setFilter(() => setLv("all"))}>{levelLabel(lv)}</BoLoc>}
+          {part !== "all" && <BoLoc onClick={() => setFilter(() => setPart("all"))}>Part {part}</BoLoc>}
+          {deck !== "all" && <BoLoc onClick={() => setFilter(() => setDeck("all"))}>{deckTitle(deck) ?? "Bộ"}</BoLoc>}
+          <span className="text-xs ml-auto" style={{ color: "var(--text-muted)" }}>
+            {filtered.length} từ · {SORTS.find((s) => s.id === sort)?.label.toLowerCase()}
+          </span>
+        </div>
+      )}
 
       {msg && (
         <p
@@ -351,10 +440,10 @@ export default function WordsTab({
       {/* Danh sách */}
       <div className="rounded-2xl overflow-hidden" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
         <div
-          className="hidden md:grid items-center gap-x-2 px-3 py-2 text-xs font-bold uppercase tracking-wider md:grid-cols-[36px_1.3fr_1.6fr_64px_160px_44px]"
+          className={`hidden md:grid items-center gap-x-2 px-3 py-2 text-xs font-bold uppercase tracking-wider ${chon ? "md:grid-cols-[36px_1.3fr_1.6fr_64px_160px_44px]" : "md:grid-cols-[1.3fr_1.6fr_64px_160px_44px]"}`}
           style={{ color: "var(--text-muted)", borderBottom: "1px solid var(--border)" }}
         >
-          <input type="checkbox" checked={allOnPage} onChange={togglePage} aria-label="Chọn cả trang" className="w-5 h-5" style={{ accentColor: "#2F5D80" }} />
+          {chon && <input type="checkbox" checked={allOnPage} onChange={togglePage} aria-label="Chọn cả trang" className="w-5 h-5" style={{ accentColor: "#2F5D80" }} />}
           <span>Từ</span>
           <span>Nghĩa</span>
           <span>Cấp</span>
@@ -381,19 +470,21 @@ export default function WordsTab({
           return (
             <div key={w.wordKey} style={{ borderBottom: "1px solid var(--border)" }}>
               <div
-                className="grid items-center gap-x-2 px-3 py-2 cursor-pointer grid-cols-[32px_1fr_auto_44px] md:grid-cols-[36px_1.3fr_1.6fr_64px_160px_44px]"
+                className={`grid items-center gap-x-2 px-3 py-2 cursor-pointer ${chon ? "grid-cols-[32px_1fr_auto_44px] md:grid-cols-[36px_1.3fr_1.6fr_64px_160px_44px]" : "pl-4 grid-cols-[1fr_auto_44px] md:grid-cols-[1.3fr_1.6fr_64px_160px_44px]"}`}
                 style={{ minHeight: 60 }}
-                onClick={() => setOpen(isOpen ? null : w.wordKey)}
+                onClick={() => (chon ? toggle(w.wordKey) : setOpen(isOpen ? null : w.wordKey))}
               >
-                <input
-                  type="checkbox"
-                  checked={sel.has(w.wordKey)}
-                  onChange={() => toggle(w.wordKey)}
-                  onClick={(e) => e.stopPropagation()}
-                  aria-label={`Chọn ${w.word}`}
-                  className="w-5 h-5"
-                  style={{ accentColor: "#2F5D80" }}
-                />
+                {chon && (
+                  <input
+                    type="checkbox"
+                    checked={sel.has(w.wordKey)}
+                    onChange={() => toggle(w.wordKey)}
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`Chọn ${w.word}`}
+                    className="w-5 h-5"
+                    style={{ accentColor: "#2F5D80" }}
+                  />
+                )}
                 <div className="min-w-0">
                   <p className="flex items-baseline gap-1.5 min-w-0">
                     <button
@@ -436,7 +527,7 @@ export default function WordsTab({
               </div>
 
               {isOpen && (
-                <div className="px-4 pb-3 pt-1 flex flex-col gap-2 text-sm md:pl-12" style={{ color: "var(--text-primary)" }}>
+                <div className="px-4 pb-3 pt-1 flex flex-col gap-2 text-sm" style={{ color: "var(--text-primary)" }}>
                   {ipa && <p className="md:hidden" style={{ color: "var(--text-muted)" }}>{ipa}{w.pos ? ` · ${w.pos}` : ""}</p>}
                   {w.definition && <p style={{ color: "var(--text-muted)" }}>{w.definition}</p>}
                   {w.example && <p className="italic">“{w.example}”</p>}

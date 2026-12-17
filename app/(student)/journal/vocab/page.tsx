@@ -6,28 +6,38 @@ import { useProfile } from "@/hooks/useProfile";
 import { useVocabWords } from "@/hooks/useVocabWords";
 import { useDecks } from "@/hooks/useDecks";
 import { useVocabQueue } from "@/hooks/useVocabQueue";
-import { PageHeading } from "@/components/journal/paper/PageHeading";
 import SessionRunner, { fromWordRow } from "@/components/vocab/session/SessionRunner";
 import LookupBox from "@/components/vocab/home/LookupBox";
-import TodayCard from "@/components/vocab/home/TodayCard";
+import NotebookHeader, { BookIcon, SO_TU } from "@/components/vocab/home/NotebookHeader";
 import WordsTab from "@/components/vocab/home/WordsTab";
 import DecksTab from "@/components/vocab/home/DecksTab";
 import LibraryTab from "@/components/vocab/home/LibraryTab";
 import { MissionsPanel } from "@/components/journal/missions/MissionsPanel";
 import { prefetchRoadmapToday, useRoadmapTodayVisible } from "@/components/roadmap/TodayBlock";
-import { getGameStats, tagWordLevels, thuTuOn, wordIsDue, type GameStats, type WordRow } from "@/lib/vocab/client";
+import { getGameStats, tagWordLevels, thuTuOn, type GameStats, type WordRow } from "@/lib/vocab/client";
 import { useVocabSettings } from "@/lib/vocab/useVocabSettings";
 import { sharedJson } from "@/lib/shared-fetch";
 import { MUC_TIEU_ON, START_REVIEW_EVENT } from "@/components/vocab/home/SavedReviewMission";
 
 type Tab = "words" | "decks" | "library";
+type Pane = "missions" | "notebook";
+const CAM = "#C4622D";
+
+const CheckIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 11l3 3 8-8" />
+    <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
+  </svg>
+);
 
 /**
- * Nhiệm vụ & Từ vựng — desktop hai cột, điện thoại xếp chồng:
- *   - Trái: Nhiệm vụ (lộ trình AI hôm nay + BTVN thầy giao) — MissionsPanel.
- *     Chưa có mã học viên thì chỉ còn lộ trình; không có cả lộ trình thì bỏ
- *     hẳn cột này, trang về một cột như Sổ từ vựng cũ.
- *   - Phải: Sổ từ — tra từ, "Ôn 10 từ", tab Từ đã lưu / Bộ thẻ / Thư viện.
+ * Học hôm nay — hai khu có màu riêng: Nhiệm vụ (cam) và Sổ từ (xanh).
+ *   - Từ 1024px: hai cột cạnh nhau.
+ *   - Dưới 1024px: hai tab lớn, mỗi lúc một khu; mặc định mở Nhiệm vụ khi còn
+ *     việc, xong hết thì mở Sổ từ.
+ *   - Nhiệm vụ: lộ trình AI hôm nay + ôn từ hằng ngày + BTVN thầy giao (nếu có
+ *     mã học viên). HV Gói Tự luyện chưa có lộ trình thấy thẻ mời tạo lộ trình.
+ *     Tài khoản miễn phí không có lộ trình: bỏ khu Nhiệm vụ, chỉ còn Sổ từ.
  */
 export default function VocabPage() {
   const { profile, loading: profileLoading } = useProfile();
@@ -45,7 +55,15 @@ export default function VocabPage() {
   const { cho: choGui, day: thuGuiLai } = useVocabQueue();
   const studentCode = profile?.studentCode ?? null;
   const roadmapVisible = useRoadmapTodayVisible(!profileLoading && !studentCode);
-  const showMissions = !!studentCode || roadmapVisible === true;
+  const showMissions = !!studentCode || canUse === true || roadmapVisible === true;
+  // Tab trên điện thoại/tablet: người dùng chọn thì giữ; chưa chọn thì theo số việc còn lại.
+  const [missionOpen, setMissionOpen] = useState<number | null>(null);
+  const [userPane, setUserPane] = useState<Pane | null>(() => {
+    if (typeof window === "undefined") return null;
+    const p = new URLSearchParams(window.location.search);
+    return p.get("tab") ? "notebook" : p.get("pane") === "missions" ? "missions" : null;
+  });
+  const pane: Pane = userPane ?? (missionOpen === 0 ? "notebook" : "missions");
   // Cho phép mở thẳng một tab: /journal/vocab?tab=decks. Đọc lúc khởi tạo là
   // an toàn: lần render đầu (cả trên server) luôn là khung chờ, chưa vẽ tab.
   const [tab, setTab] = useState<Tab>(() => {
@@ -84,13 +102,6 @@ export default function VocabPage() {
     };
   }, [rows]);
 
-  const due = useMemo(
-    () =>
-      words
-        .filter(wordIsDue)
-        .sort((a, b) => (a.dueAt ? new Date(a.dueAt).getTime() : 0) - (b.dueAt ? new Date(b.dueAt).getTime() : 0)),
-    [words]
-  );
   const caiDat = useVocabSettings();
   const thuTu = useMemo(() => thuTuOn(words, caiDat.review.pick), [words, caiDat.review.pick]);
   const soTuPhien = caiDat.review.size === 0 ? thuTu.length : Math.min(caiDat.review.size, thuTu.length);
@@ -118,20 +129,60 @@ export default function VocabPage() {
     return () => window.removeEventListener(START_REVIEW_EVENT, on);
   }, []);
 
-  /** Trang có cột Nhiệm vụ: tiêu đề chung + lưới hai cột từ 1024px. */
-  function withMissions(note: string, right: ReactNode) {
+  /** Trang có khu Nhiệm vụ: hai tab dưới 1024px, hai cột từ 1024px. */
+  function withMissions(right: ReactNode, soTu: number | null) {
     if (!showMissions) return null;
+    const tabBtn = (id: Pane, label: string, icon: ReactNode, badge: ReactNode, mau: string) => {
+      const on = pane === id;
+      return (
+        <button
+          type="button"
+          role="tab"
+          id={`pane-${id}`}
+          aria-selected={on}
+          aria-controls={`panel-${id}`}
+          onClick={() => {
+            setUserPane(id);
+            window.scrollTo({ top: 0 });
+          }}
+          className="rounded-[14px] flex items-center justify-center gap-2 text-[15px] sm:text-base"
+          style={{ minHeight: 52, background: on ? mau : "transparent", color: on ? "#fff" : mau, fontWeight: on ? 800 : 700 }}
+        >
+          {icon}
+          {label}
+          {badge}
+        </button>
+      );
+    };
     return (
-      <div className="flex flex-col gap-5">
-        <PageHeading title="Nhiệm vụ & Từ vựng" note={note} />
+      <div className="flex flex-col gap-4">
+        <div role="tablist" aria-label="Khu" className="lg:hidden grid grid-cols-2 gap-1.5 p-[5px] rounded-[18px]" style={{ background: "var(--bg-secondary, #E9DFD0)" }}>
+          {tabBtn(
+            "missions",
+            "Nhiệm vụ",
+            <CheckIcon />,
+            missionOpen ? (
+              <span className="rounded-full px-2 text-xs font-extrabold" style={pane === "missions" ? { background: "#fff", color: CAM } : { background: CAM, color: "#fff" }}>
+                {missionOpen}
+              </span>
+            ) : null,
+            pane === "missions" ? CAM : "#A24E20"
+          )}
+          {tabBtn(
+            "notebook",
+            "Sổ từ",
+            <BookIcon size={18} />,
+            soTu ? <span className="text-xs font-semibold" style={{ opacity: 0.8 }}>{soTu}</span> : null,
+            SO_TU
+          )}
+        </div>
         <div className="grid gap-8 lg:gap-6 lg:grid-cols-2 items-start">
-          <MissionsPanel studentCode={studentCode} />
-          <section aria-labelledby="sotu-heading" className="flex flex-col gap-5 min-w-0">
-            <h2 id="sotu-heading" className="text-[17px] font-bold -mb-2" style={{ color: "var(--text-primary)" }}>
-              Sổ từ
-            </h2>
+          <div id="panel-missions" role="tabpanel" aria-labelledby="pane-missions" className={`min-w-0 ${pane === "missions" ? "" : "hidden lg:block"}`}>
+            <MissionsPanel studentCode={studentCode} onOpenChange={setMissionOpen} />
+          </div>
+          <div id="panel-notebook" role="tabpanel" aria-labelledby="pane-notebook" className={`flex-col gap-4 min-w-0 ${pane === "notebook" ? "flex" : "hidden lg:flex"}`}>
             {right}
-          </section>
+          </div>
         </div>
       </div>
     );
@@ -159,17 +210,18 @@ export default function VocabPage() {
   if (!canUse) {
     const locked = (
       <>
-        <div className="rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:items-center" style={{ background: "var(--bg-elevated)", border: "1.5px solid var(--accent-primary)" }}>
+        <NotebookHeader title="Sổ từ vựng" note="Thư viện bộ từ vựng TOEIC soạn sẵn" />
+        <div className="rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-3 sm:gap-4 sm:items-center" style={{ background: "#3A2A1F", color: "#FBF4EA" }}>
           <div className="flex-1">
-            <p className="font-bold" style={{ color: "var(--text-primary)" }}>🔒 Sổ từ vựng dành cho học viên Khoá 0 trở lên</p>
-            <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
-              Đăng ký Gói Tự luyện để thêm các bộ dưới đây vào sổ, ôn theo lịch nhắc và chơi game từ vựng.
+            <p className="font-extrabold">Mở khoá sổ từ cá nhân</p>
+            <p className="text-sm mt-1 leading-relaxed" style={{ color: "#E2D2BE" }}>
+              Đăng ký Gói Tự luyện để lưu từ gặp khi luyện đề, thêm các bộ dưới đây vào sổ, ôn theo lịch nhắc và chơi game từ vựng.
             </p>
           </div>
           <Link
             href="/course/khoa-0"
-            className="rounded-lg px-4 text-sm font-bold flex items-center justify-center"
-            style={{ minHeight: 44, background: "var(--accent-primary)", color: "#fff" }}
+            className="rounded-xl px-5 font-extrabold flex items-center justify-center"
+            style={{ minHeight: 48, background: "#F0A36B", color: "#2B2118" }}
           >
             Xem Gói Tự luyện
           </Link>
@@ -177,14 +229,7 @@ export default function VocabPage() {
         <LibraryTab />
       </>
     );
-    return (
-      withMissions("Bài thầy giao và thư viện bộ từ vựng TOEIC soạn sẵn", locked) ?? (
-        <div className="flex flex-col gap-5 max-w-5xl">
-          <PageHeading title="Sổ từ vựng" note="Thư viện bộ từ vựng TOEIC soạn sẵn" />
-          {locked}
-        </div>
-      )
-    );
+    return withMissions(locked, null) ?? <div className="flex flex-col gap-4 max-w-5xl">{locked}</div>;
   }
 
   // Phiên ôn chiếm trọn màn hình để tập trung, thoát là về đúng chỗ cũ.
@@ -211,8 +256,8 @@ export default function VocabPage() {
       className="px-4 text-[15px] font-bold -mb-px"
       style={{
         minHeight: 48,
-        color: tab === id ? "var(--accent-primary)" : "var(--text-muted)",
-        borderBottom: `3px solid ${tab === id ? "var(--accent-primary)" : "transparent"}`,
+        color: tab === id ? SO_TU : "var(--text-muted)",
+        borderBottom: `3px solid ${tab === id ? SO_TU : "transparent"}`,
       }}
     >
       {label}
@@ -222,10 +267,25 @@ export default function VocabPage() {
   const note =
     words.length === 0
       ? "Chưa có từ nào — tra từ đầu tiên ở ô bên dưới."
-      : `${words.length} từ · ${decks.length} bộ thẻ · ${mastered} đã thuộc`;
+      : `${words.length} từ · ${decks.length} bộ · ${mastered} đã thuộc`;
 
   const notebook = (
     <>
+      <NotebookHeader
+        note={note}
+        stats={
+          words.length > 0
+            ? {
+                todayXp: gstats?.todayXp ?? 0,
+                goal: gstats?.goal ?? 50,
+                streak: gstats?.streak ?? 0,
+                size: soTuPhien,
+                onStart: () => startStudy(thuTu, `Ôn ${soTuPhien} từ`),
+              }
+            : undefined
+        }
+      />
+
       {choGui > 0 && (
         <div className="rounded-xl px-4 py-3 flex items-center gap-3 flex-wrap" style={{ background: "rgba(196,98,45,.08)", border: "1px solid rgba(196,98,45,.25)" }}>
           <span className="text-sm flex-1" style={{ color: "var(--text-primary)" }}>
@@ -239,19 +299,8 @@ export default function VocabPage() {
 
       <LookupBox words={words} decks={decks} onStudyWord={(w) => startStudy([w], w.word)} />
 
-      {words.length > 0 && (
-        <TodayCard
-          dueCount={due.length}
-          todayXp={gstats?.todayXp ?? 0}
-          goal={gstats?.goal ?? 50}
-          streak={gstats?.streak ?? 0}
-          size={soTuPhien}
-          onStart={() => startStudy(thuTu, `Ôn ${soTuPhien} từ`)}
-        />
-      )}
-
       <div role="tablist" aria-label="Khu vực" className="flex gap-1 overflow-x-auto" style={{ borderBottom: "1.5px solid var(--border)" }}>
-        {tabBtn("words", `Từ đã lưu · ${words.length}`)}
+        {tabBtn("words", "Từ đã lưu")}
         {tabBtn("decks", `Bộ thẻ · ${decks.length}`)}
         {tabBtn("library", "Thư viện")}
       </div>
@@ -264,12 +313,5 @@ export default function VocabPage() {
     </>
   );
 
-  return (
-    withMissions(note, notebook) ?? (
-      <div className="flex flex-col gap-5 max-w-5xl">
-        <PageHeading title="Sổ từ vựng" note={note} />
-        {notebook}
-      </div>
-    )
-  );
+  return withMissions(notebook, words.length) ?? <div className="flex flex-col gap-4 max-w-5xl">{notebook}</div>;
 }
