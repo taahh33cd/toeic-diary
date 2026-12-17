@@ -187,3 +187,21 @@ Nạp dữ liệu: `lib/skills/dashboard-server.ts` truy vấn song song (Promis
 - `/journal/scores?tab=errorlog` và `?tab=paraphrase` chuyển về Kết quả; menu không còn 2 mục;
   trang giáo viên không còn tab; gợi ý BTVN vẫn chạy.
 - Deploy `main`, kiểm lại trên toeicdiary.com với `TEST`.
+
+## Sửa sau khi xem bản live (2026-12-17, chiều)
+
+Chủ web thấy bản "mức giữa" vẫn quá tối giản ⇒ **quay về nội dung đầy đủ của mockup đầu**
+(mô tả ngắn dưới tên, chú thích nguồn số, câu "Đã làm x/y câu · lưu … trước", "còn n đề
+chưa làm"), và đổi bố cục Overview sang **phương án B**:
+
+- Hero: eyebrow "Luyện đề · 4 kỹ năng", lời chào, dòng phụ "Luyện theo đúng format và giao
+  diện đề thi thật."; 4 ô số: Full Test gần nhất · Lượt đã nộp · Đúng Listening · Bài S/W đã chấm.
+- Cột trái: **mỗi kỹ năng một hàng** — tên + mô tả (vd "Part 1-4 · 47 đề"), chip theo Part
+  (P1–P4 / P5–P7, % 30 ngày, Part yếu tô vàng, chưa có "–") hoặc theo câu S/W (đã chấm /
+  band / chờ chấm), thanh tiến độ + dòng số. Dưới các hàng: thẻ Full Test (ô ghi "Test n" + điểm).
+- Cột phải (dính): thẻ Làm tiếp + "Nên luyện: Part n · x%, còn m đề chưa làm".
+- Không còn thẻ "Theo Part" và "Speaking và Writing" riêng ở Overview (đã nằm trong hàng).
+- Progress quay về mockup đầu: 4 ô (Điểm cao nhất · So với đề đầu · Câu đã làm · Ngày luyện / 30),
+  "Điểm Full Test theo thời gian" (chú thích Total / Listening / Reading), "Từng Part · 30 ngày
+  gần nhất", "Lịch luyện · 12 tuần" + chú thích, bảng Speaking và Writing + "Xem bài nộp",
+  "10 lượt gần nhất" có cột chế độ (Thi thử / Luyện tập / Đang làm) + "Toàn bộ lịch sử ở Kết quả".
