@@ -17,5 +17,13 @@ test("activeZoneTab: tab Dictation đúng trang", () => {
   assert.equal(activeZoneTab(z, "/test/a/b"), "/dictation");
   assert.equal(activeZoneTab(z, "/practice/part-3/l1"), "/practice");
   assert.equal(activeZoneTab(z, "/progress"), "/progress");
-  assert.equal(activeZoneTab(headerZone("/skills"), "/skills"), null);
+  assert.equal(activeZoneTab(headerZone("/roadmap"), "/roadmap"), null);
+});
+
+test("activeZoneTab: Mock Tests có Overview / Progress, tab dài nhất thắng", () => {
+  const z = headerZone("/skills");
+  assert.deepEqual(z.tabs.map((t) => t.label), ["Overview", "Progress"]);
+  assert.equal(activeZoneTab(z, "/skills"), "/skills");
+  assert.equal(activeZoneTab(z, "/skills/listening/part1"), "/skills");
+  assert.equal(activeZoneTab(z, "/skills/progress"), "/skills/progress");
 });

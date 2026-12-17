@@ -20,7 +20,15 @@ const DICTATION: HeaderZone = {
 };
 
 const ZONES: HeaderZone[] = [
-  { href: "/skills",  label: "Mock Tests", area: "Mock Tests", tabs: [] },
+  {
+    href: "/skills",
+    label: "Mock Tests",
+    area: "Mock Tests",
+    tabs: [
+      { href: "/skills",          label: "Overview", match: ["/skills"] },
+      { href: "/skills/progress", label: "Progress", match: ["/skills/progress"] },
+    ],
+  },
   { href: "/roadmap", label: "Roadmap",    area: "Roadmap",    tabs: [] },
 ];
 
@@ -30,7 +38,13 @@ export function headerZone(pathname: string): HeaderZone {
   return ZONES.find((z) => under(pathname, z.href)) ?? DICTATION;
 }
 
-/** href của tab đang chọn trong khu, hoặc null. */
+/** href của tab đang chọn trong khu, hoặc null. Match dài nhất thắng (/skills/progress nằm dưới /skills). */
 export function activeZoneTab(zone: HeaderZone, pathname: string): string | null {
-  return zone.tabs.find((t) => t.match.some((m) => under(pathname, m)))?.href ?? null;
+  let best: { href: string; len: number } | null = null;
+  for (const t of zone.tabs) {
+    for (const m of t.match) {
+      if (under(pathname, m) && (!best || m.length > best.len)) best = { href: t.href, len: m.length };
+    }
+  }
+  return best?.href ?? null;
 }
