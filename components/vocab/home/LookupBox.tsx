@@ -74,6 +74,8 @@ export default function LookupBox({
   const deckSel = deckValid ? deckId : "";
 
   const query = q.trim();
+  // Gợi ý "Tra gần đây" chỉ hiện khi đang gõ — lúc thường ô tra chỉ còn một hàng
+  const [focus, setFocus] = useState(false);
   const byKey = useMemo(() => new Map(words.map((w) => [w.wordKey, w])), [words]);
   const matches = useMemo(() => {
     if (!query) return [];
@@ -154,14 +156,18 @@ export default function LookupBox({
 
   return (
     <section
-      className="rounded-2xl p-3 sm:p-4 flex flex-col gap-3"
-      style={{ background: "var(--bg-elevated)", border: "1.5px solid var(--border)" }}
+      className={query ? "rounded-2xl p-3 sm:p-4 flex flex-col gap-3" : "flex flex-col gap-2"}
+      style={query ? { background: "var(--bg-elevated)", border: "1.5px solid var(--border)" } : undefined}
       aria-label="Tra từ"
+      onFocus={() => setFocus(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocus(false);
+      }}
     >
-      <div className="flex gap-2 items-stretch flex-wrap">
+      <div className="flex gap-2 items-stretch">
         <div
-          className="flex-1 flex items-center gap-2 rounded-xl px-3 focus-within:ring-2 focus-within:ring-[var(--accent-primary)]"
-          style={{ background: "var(--bg-primary)", minHeight: 52, flexBasis: 260 }}
+          className="flex-1 min-w-0 flex items-center gap-2 rounded-[14px] pl-3 pr-1.5 focus-within:ring-2 focus-within:ring-[var(--accent-primary)]"
+          style={{ background: query ? "var(--bg-primary)" : "var(--bg-elevated)", border: query ? undefined : "1px solid var(--border)", minHeight: 50 }}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -179,7 +185,7 @@ export default function LookupBox({
                 tra();
               } else if (e.key === "Escape") clear();
             }}
-            placeholder={dir === "en" ? "Tra từ tiếng Anh hoặc tìm trong sổ…" : "Gõ nghĩa tiếng Việt, ví dụ: hợp đồng…"}
+            placeholder={dir === "en" ? "Tra từ hoặc tìm trong sổ…" : "Gõ nghĩa tiếng Việt, ví dụ: hợp đồng…"}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
@@ -192,32 +198,23 @@ export default function LookupBox({
               ×
             </button>
           )}
-        </div>
-        <div role="group" aria-label="Chiều tra" className="flex rounded-xl p-1 gap-1" style={{ background: "var(--bg-primary)" }}>
-          {(["en", "vi"] as const).map((d) => (
-            <button
-              key={d}
-              type="button"
-              aria-pressed={dir === d}
-              onClick={() => {
-                setDir(d);
-                if (phase.kind !== "idle") setPhase({ kind: "idle" });
-              }}
-              className="px-3 rounded-lg text-sm font-semibold"
-              style={
-                dir === d
-                  ? { background: "var(--bg-elevated)", color: "var(--text-primary)", boxShadow: "0 1px 2px rgba(0,0,0,.08)" }
-                  : { color: "var(--text-muted)" }
-              }
-            >
-              {d === "en" ? "Anh → Việt" : "Việt → Anh"}
-            </button>
-          ))}
+          <button
+            type="button"
+            onClick={() => {
+              setDir(dir === "en" ? "vi" : "en");
+              if (phase.kind !== "idle") setPhase({ kind: "idle" });
+            }}
+            aria-label={`Đổi chiều tra, đang ${dir === "en" ? "Anh sang Việt" : "Việt sang Anh"}`}
+            className="shrink-0 rounded-lg px-2.5 text-xs font-bold whitespace-nowrap"
+            style={{ minHeight: 40, color: "#2F5D80", background: "#EEF4F9" }}
+          >
+            {dir === "en" ? "Anh → Việt" : "Việt → Anh"}
+          </button>
         </div>
       </div>
 
-      {!query && (
-        <div className="flex gap-2 items-center flex-wrap text-xs" style={{ color: "var(--text-muted)" }}>
+      {!query && focus && (
+        <div className="flex gap-2 items-center flex-wrap text-xs px-1" style={{ color: "var(--text-muted)" }}>
           {recent.length > 0 ? (
             <>
               <span>Tra gần đây:</span>

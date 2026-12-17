@@ -20,7 +20,8 @@ interface Due {
  * chưa dùng được sổ (403) hoặc sổ còn trống. Đếm theo từ đã ôn trong ngày
  * (giờ Việt Nam), không cộng XP riêng — XP đến từ chính lúc ôn.
  */
-export function SavedReviewMission() {
+/** Số từ đến hạn + số từ đã ôn hôm nay. null = chưa tải hoặc không dùng được sổ. */
+export function useSavedReviewDue(): Due | null {
   const [d, setD] = useState<Due | null>(null);
 
   useEffect(() => {
@@ -39,6 +40,17 @@ export function SavedReviewMission() {
       window.removeEventListener("vocab:changed", lai);
     };
   }, []);
+  return d;
+}
+
+/** Nhiệm vụ ôn từ hôm nay còn dang dở không (0/1), hoặc không có (null). */
+export function savedReviewLeft(d: Due | null): number | null {
+  if (!d || d.total === 0) return null;
+  return (d.reviewedToday ?? 0) >= MUC_TIEU_ON ? 0 : 1;
+}
+
+export function SavedReviewMission() {
+  const d = useSavedReviewDue();
 
   if (!d || d.total === 0) return null;
   const da = Math.min(d.reviewedToday ?? 0, MUC_TIEU_ON);

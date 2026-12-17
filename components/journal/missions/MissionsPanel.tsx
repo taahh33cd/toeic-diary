@@ -15,8 +15,8 @@ import type { HwFilesForHw, HwViewed } from "@/lib/firebase/types";
 import { awardXp } from "@/lib/xp-client";
 import type { Homework } from "@/lib/firebase/types";
 import { EXAM_LABEL, goalDeadline, goalExamType, goalTotal } from "@/lib/exam-goal";
-import { RoadmapTodayBlock } from "@/components/roadmap/TodayBlock";
-import { SavedReviewMission } from "@/components/vocab/home/SavedReviewMission";
+import { RoadmapTodayBlock, roadmapLeft, useRoadmapToday } from "@/components/roadmap/TodayBlock";
+import { SavedReviewMission, savedReviewLeft, useSavedReviewDue } from "@/components/vocab/home/SavedReviewMission";
 import { IntentLink as Link } from "@/components/shared/IntentLink";
 import { PRACTICE_NAME, isPack, packPath } from "@/lib/vocab/hw-pack";
 
@@ -970,9 +970,15 @@ function HwCard({
  * Trên điện thoại cột này nằm trên Sổ từ và thu gọn được (nhớ trên máy);
  * desktop luôn mở vì đã có cột riêng.
  */
-const COLLAPSE_KEY = "journal-missions-collapsed";
 
-export function MissionsPanel({ studentCode }: { studentCode: string | null }) {
+export function MissionsPanel({
+  studentCode,
+  onOpenChange,
+}: {
+  studentCode: string | null;
+  /** Báo số việc còn dang dở (BTVN + lộ trình + ôn từ) khi đã tải xong */
+  onOpenChange?: (open: number) => void;
+}) {
   const code = studentCode ?? undefined;
   const { homework, loading: hwLoading } = useHomework(code);
   const { goal, loading: goalLoading } = useGoal(code);
@@ -984,24 +990,6 @@ export function MissionsPanel({ studentCode }: { studentCode: string | null }) {
   useAutoDoneOnMount(!!studentCode);
   const packs = usePackStatus(!!studentCode && homework.some((h) => SECTIONS.some((s) => (h[s] ?? []).some((it) => isPack(it)))));
   const [showCongrats, setShowCongrats] = useState(false); // G11
-  // Đọc lúc khởi tạo là an toàn: trang cha chỉ vẽ cột này sau khung chờ tải
-  // hồ sơ, nên lần render đầu (cả trên server) chưa có nó.
-  const [collapsed, setCollapsed] = useState(() => {
-    try {
-      return typeof window !== "undefined" && localStorage.getItem(COLLAPSE_KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
-  function toggle() {
-    setCollapsed((c) => {
-      try {
-        localStorage.setItem(COLLAPSE_KEY, c ? "0" : "1");
-      } catch {}
-      return !c;
-    });
-  }
-
   const loading = !!studentCode && (hwLoading || goalLoading || subLoading);
 
   const td = today();
@@ -1017,44 +1005,61 @@ export function MissionsPanel({ studentCode }: { studentCode: string | null }) {
     const deadline = hw.endDate ?? hw.date;
     return deadline < td && !calcHwIsDone(hw, submissions, dlMap);
   }).length;
-  const hwRemaining = Math.max(0, hwTotal - hwDone - hwOverdue);
   const hwOpen = hwTotal - hwDone;
+
+  // Tổng việc hôm nay cho thẻ tiêu đề + huy hiệu ở tab
+  const roadmap = useRoadmapToday();
+  const saved = useSavedReviewDue();
+  const rm = roadmapLeft(roadmap);
+  const svLeft = savedReviewLeft(saved);
+  const hw = studentCode ? { open: hwOpen, total: hwTotal } : { open: 0, total: 0 };
+  const open = hw.open + rm.left + (svLeft ?? 0);
+  const total = hw.total + rm.total + (svLeft === null ? 0 : 1);
+  const ready = !loading && roadmap !== undefined;
+  useEffect(() => {
+    if (ready) onOpenChange?.(open);
+  }, [ready, open, onOpenChange]);
 
   return (
     <section aria-labelledby="missions-heading" className="min-w-0">
-      {/* Tiêu đề cột + nút thu gọn (chỉ điện thoại) */}
-      <div className="flex items-center gap-2 mb-3">
-        <h2 id="missions-heading" className="text-[17px] font-bold" style={{ color: "var(--text-primary)" }}>
-          Nhiệm vụ
-        </h2>
-        {studentCode && !loading && hwOpen > 0 && (
-          <span
-            className="text-xs font-bold px-2 py-0.5 rounded-full"
-            style={{ background: "var(--accent-primary)", color: "#fff" }}
-          >
-            {hwOpen} chưa xong
+      {/* Thẻ tiêu đề màu cam: phân biệt với khu Sổ từ (xanh) */}
+      <div className="rounded-[20px] px-4 py-4 sm:px-5 mb-4 flex flex-col gap-3" style={{ background: "#F6E3D6", border: "1.5px solid #E9B898" }}>
+        <div className="flex items-center gap-3">
+          <span className="shrink-0 flex items-center justify-center rounded-[14px]" style={{ width: 46, height: 46, background: "#C4622D" }} aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 11l3 3 8-8" /><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" /></svg>
           </span>
+          <div className="flex-1 min-w-0">
+            <h2 id="missions-heading" className="text-2xl lg:text-[28px] leading-tight font-bold" style={{ fontFamily: "var(--font-hand)", color: "#8A3B12" }}>
+              Nhiệm vụ hôm nay
+            </h2>
+            <p className="text-[13px] lg:text-sm mt-0.5" style={{ color: "#6B4A33" }}>
+              {!ready
+                ? "Đang tải…"
+                : [
+                    total === 0 ? "Chưa có việc nào" : open > 0 ? `Còn ${open} việc` : "Đã xong hết việc hôm nay",
+                    hw.total > 0 ? `BTVN ${hwDone}/${hw.total} xong` : null,
+                    studentCode && hwOverdue > 0 ? `${hwOverdue} quá hạn` : null,
+                    goalTotal(goal) !== null ? `Mục tiêu ${EXAM_LABEL[goalExamType(goal)]} ${goalTotal(goal)}` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+            </p>
+          </div>
+        </div>
+        {ready && total > 0 && (
+          <div className="h-2 rounded-full overflow-hidden" style={{ background: "#EBC9B2" }} role="progressbar" aria-label="Tiến độ nhiệm vụ hôm nay" aria-valuemin={0} aria-valuemax={total} aria-valuenow={total - open}>
+            <div className="h-full rounded-full" style={{ width: `${((total - open) / total) * 100}%`, background: "#C4622D", transition: "width .4s" }} />
+          </div>
         )}
-        <div className="flex-1" />
-        <button
-          type="button"
-          onClick={toggle}
-          aria-expanded={!collapsed}
-          aria-controls="missions-body"
-          className="lg:hidden text-sm font-semibold px-3 rounded-lg"
-          style={{ minHeight: 40, color: "var(--accent-primary)", border: "1px solid var(--border)" }}
-        >
-          {collapsed ? "Mở ▾" : "Thu gọn ▴"}
-        </button>
       </div>
 
-      <div id="missions-body" className={collapsed ? "hidden lg:block" : undefined}>
+      <div id="missions-body">
         {/* Việc của lộ trình AI, đặt TRÊN khối BTVN: bài thầy giao có hạn nộp nên
             học viên vốn đã đi tìm, còn lộ trình là việc hằng ngày — để dưới là bị
             cuộn qua. Khối tự ẩn với ai chưa có lộ trình. Lộ trình đọc từ Postgres
             nên không chờ Firebase. */}
         <SavedReviewMission />
-        <RoadmapTodayBlock />
+        <RoadmapTodayBlock invite={!studentCode} />
 
         {!studentCode ? null : loading ? (
           <div className="space-y-3 animate-pulse">
@@ -1064,59 +1069,6 @@ export function MissionsPanel({ studentCode }: { studentCode: string | null }) {
           </div>
         ) : (
           <>
-            {/* Dải trạng thái: mục tiêu + số bài, một dòng thay cho ba khối chồng nhau */}
-            {(goalTotal(goal) !== null || hwTotal > 0) && (
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: ".5rem",
-                  flexWrap: "wrap",
-                  padding: ".55rem .85rem",
-                  background: "var(--bg-elevated,#FBF7F2)",
-                  border: "1px solid var(--border,#DDD0BC)",
-                  marginBottom: ".6rem",
-                  fontSize: ".75rem",
-                }}
-              >
-                {goalTotal(goal) !== null && (
-                  <>
-                    <span style={{ color: "#9A8672" }}>Mục tiêu {EXAM_LABEL[goalExamType(goal)]}</span>
-                    <span style={{ fontWeight: 700, color: "#C4622D" }}>{goalTotal(goal)}</span>
-                    {goalDeadline(goal) && (
-                      <span style={{ color: "#9A8672" }}>
-                        trước {new Date(goalDeadline(goal)!).toLocaleDateString("vi-VN")}
-                      </span>
-                    )}
-                    {hwTotal > 0 && <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>}
-                  </>
-                )}
-                {hwTotal > 0 && (
-                  <>
-                    <span style={{ fontWeight: 700, color: "#2C1E0F" }}>{hwTotal}</span>
-                    <span style={{ color: "#9A8672" }}>BTVN</span>
-                    <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>
-                    <span style={{ fontWeight: 700, color: "#4A7C59" }}>{hwDone}</span>
-                    <span style={{ color: "#9A8672" }}>hoàn thành</span>
-                    {hwOverdue > 0 && (
-                      <>
-                        <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>
-                        <span style={{ fontWeight: 700, color: "#B03A2A" }}>{hwOverdue}</span>
-                        <span style={{ color: "#9A8672" }}>quá hạn</span>
-                      </>
-                    )}
-                    {hwRemaining > 0 && (
-                      <>
-                        <span style={{ color: "var(--border,#DDD0BC)", userSelect: "none" }}>·</span>
-                        <span style={{ fontWeight: 700, color: "#9A8672" }}>{hwRemaining}</span>
-                        <span style={{ color: "#9A8672" }}>còn lại</span>
-                      </>
-                    )}
-                  </>
-                )}
-              </div>
-            )}
-
             {/* Lưu ý về bằng chứng: gấp lại, học viên đọc một lần là đủ */}
             <details style={{ marginBottom: "1.25rem" }}>
               <summary
