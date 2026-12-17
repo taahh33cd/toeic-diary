@@ -154,7 +154,7 @@ test("skills: reading từ partScores P5-7; writing pending + band TB; q1-5 từ
   assert.equal(d.skills.reading.done, 1);
   assert.equal(d.skills.reading.total, 10);
   assert.equal(d.skills.reading.pct, Math.round((100 * 54) / 84));
-  assert.equal(d.skills.writing.done, 5);
+  assert.equal(d.skills.writing.done, 4); // 3 bộ đề + 2 câu Q1-5 cũ = 1 bộ
   assert.equal(d.skills.writing.pending, 1);
   assert.equal(d.skills.writing.band, 140);
   assert.equal(d.skills.speaking.done, 1);
@@ -163,7 +163,7 @@ test("skills: reading từ partScores P5-7; writing pending + band TB; q1-5 từ
   const q8 = d.sw.find((s) => s.label === "Writing Q8");
   assert.equal(q8?.value, "130"); // band của bài đã chấm mới nhất
   assert.equal(d.sw.find((s) => s.label === "Speaking Q8-10")?.value, "đã lưu");
-  assert.equal(d.sw.find((s) => s.label === "Writing Q1-5")?.value, "2/20");
+  assert.equal(d.sw.find((s) => s.label === "Writing Q1-5")?.value, "2 câu");
 });
 
 test("suggest: Part yếu nhất (≥10 câu) → đề chưa làm đầu tiên; P5-7 → full kế tiếp", () => {
@@ -215,4 +215,32 @@ test("heatmap + ngày luyện theo giờ VN: 23:30 VN ngày 16 vẫn là ngày 1
   assert.equal(map["2026-12-17"], 1);
   assert.equal(d.heatmap[83].day, "2026-12-17");
   assert.equal(d.progressKpi.activeDays30, 2);
+});
+
+test("lượt full nộp trắng (total ≤ 10) không vào trend / ô Full Test / cao nhất", () => {
+  const d = buildSkillsDashboard(input({
+    fulls: [
+      full({ testNumber: 1, total: 540, at: daysAgo(20) }),
+      full({ testNumber: 2, total: 745, at: daysAgo(10) }),
+      full({ testNumber: 3, total: 10, correct: 0, at: daysAgo(1) }),
+    ],
+  }));
+  assert.deepEqual(d.trend.map((t) => t.total), [540, 745]);
+  assert.equal(d.kpi.latestFull, 745);
+  assert.equal(d.progressKpi.best, 745);
+  assert.equal(d.full[0].tests[2].done, true);
+  assert.equal(d.full[0].tests[2].best, null);
+});
+
+test("writing q1-5: bài nộp theo bộ đề thắng điểm từng câu cũ; đã chấm không band → 'đã chấm'", () => {
+  const d = buildSkillsDashboard(input({
+    subs: [
+      sub({ unit: "q1-5", testKey: "easy-6", status: "graded", band: null, at: daysAgo(1) }),
+      sub({ unit: "q1-5", testKey: "easy-6", status: "submitted", band: null, at: daysAgo(2) }),
+      sub({ unit: "q1-5", testKey: "easy-1", status: "graded", band: 70, at: daysAgo(5) }),
+    ],
+    q15Best: { a: 80, b: 60, c: 70 },
+  }));
+  assert.equal(d.skills.writing.done, 2);
+  assert.equal(d.sw.find((s) => s.label === "Writing Q1-5")?.value, "đã chấm");
 });

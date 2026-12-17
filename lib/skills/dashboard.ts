@@ -54,7 +54,7 @@ export interface SwSub {
 export interface SkillsCatalog {
   listening: Record<1 | 2 | 3 | 4, { slug: string; href: string; questions: number }[]>;
   fullSets: { slug: string; title: string; tests: number }[];
-  /** unit → số bộ đề (writing q1-5 = số câu) */
+  /** unit → số bộ đề */
   sw: { speaking: Record<string, number>; writing: Record<string, number> };
 }
 
@@ -94,8 +94,13 @@ export const PART_Q: Record<number, number> = { 1: 6, 2: 25, 3: 39, 4: 30, 5: 30
 export const WEAK_PCT = 65;
 /** Ít câu hơn mức này thì chưa đủ căn cứ gợi ý. */
 const MIN_N = 10;
+/** Điểm quy đổi thấp nhất (0 câu đúng cả hai phần) — lượt nộp trắng, không coi là điểm. */
+const BLANK_TOTAL = 10;
+const realTotal = (t: number | null) => (t != null && t > BLANK_TOTAL ? t : null);
 const DAY = 86_400_000;
 const HEAT_DAYS = 84;
+/** Writing Q1-5: một bộ đề = 5 câu */
+const Q15_SET_SIZE = 5;
 
 export const vnDay = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
 const pct = (c: number, g: number) => (g > 0 ? Math.round((100 * c) / g) : null);
@@ -133,7 +138,7 @@ function swStat(subs: SwSub[], total: number, extraDone = 0): SkillStat {
 }
 
 function subValue(s: SwSub): { value: string; tone: Tone } {
-  if (s.status === "graded" && s.band != null) return { value: String(s.band), tone: "ok" };
+  if (s.status === "graded") return { value: s.band != null ? String(s.band) : "đã chấm", tone: "ok" };
   if (s.status === "submitted") return { value: "chờ chấm", tone: "pending" };
   return { value: "đã lưu", tone: "ok" };
 }
@@ -161,7 +166,7 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
       const n = k + 1;
       const mine = runs.filter((f) => f.testNumber === n);
       const done = mine.filter((f) => f.status === "done");
-      const totals = done.map((f) => f.total).filter((t): t is number => t != null);
+      const totals = done.map((f) => realTotal(f.total)).filter((t): t is number => t != null);
       return {
         n,
         href: fullHref(set.slug, n),
@@ -206,6 +211,12 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
     if (href) suggest = { part: weakest.part, pct: weakest.pct30!, href };
   }
 
+  // Writing Q1-5 giờ lưu như bài nộp (theo bộ 5 câu); điểm từng câu tự chấm
+  // (subskill_attempts) chỉ là dữ liệu cũ — dùng khi chưa có bài nộp Q1-5 nào.
+  const hasQ15Subs = subs.some((s) => s.skill === "writing" && s.unit === "q1-5");
+  const q15Count = hasQ15Subs ? 0 : Object.keys(q15Best).length;
+  const legacyQ15Sets = Math.ceil(q15Count / Q15_SET_SIZE);
+
   // ── Kỹ năng ──
   const listeningTotal = ([1, 2, 3, 4] as const).reduce((a, p) => a + catalog.listening[p].length, 0);
   const listeningSlugs = new Set(([1, 2, 3, 4] as const).flatMap((p) => catalog.listening[p].map((t) => t.slug)));
@@ -233,12 +244,12 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
       band: null,
     },
     speaking: swStat(subs.filter((s) => s.skill === "speaking"), sumValues(catalog.sw.speaking)),
-    writing: swStat(subs.filter((s) => s.skill === "writing"), sumValues(catalog.sw.writing), Object.keys(q15Best).length),
+    writing: swStat(subs.filter((s) => s.skill === "writing"), sumValues(catalog.sw.writing), legacyQ15Sets),
   };
 
   // ── Hero ──
   const doneFulls = fulls.filter((f) => f.status === "done").sort((a, b) => a.at.getTime() - b.at.getTime());
-  const withTotal = doneFulls.filter((f) => f.total != null);
+  const withTotal = doneFulls.filter((f) => realTotal(f.total) != null);
   const kpi = {
     latestFull: withTotal.length ? withTotal[withTotal.length - 1].total : null,
     submitted: parts.filter((r) => r.status === "done").length + doneFulls.length + subs.filter((s) => s.status !== "draft").length,
@@ -264,14 +275,13 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
   const sw: SkillsDashboard["sw"] = [];
   for (const skill of ["speaking", "writing"] as const) {
     for (const unit of Object.keys(catalog.sw[skill])) {
-      if (skill === "writing" && unit === "q1-5") {
-        const n = Object.keys(q15Best).length;
-        if (n > 0) sw.push({ label: unitLabel(skill, unit), value: `${n}/${catalog.sw.writing[unit]}`, tone: "ok" });
+      if (skill === "writing" && unit === "q1-5" && q15Count > 0) {
+        sw.push({ label: unitLabel(skill, unit), value: `${q15Count} câu`, tone: "ok" });
         continue;
       }
       const mine = subs.filter((s) => s.skill === skill && s.unit === unit).sort((a, b) => b.at.getTime() - a.at.getTime());
       if (!mine.length) continue;
-      const graded = mine.find((s) => s.status === "graded" && s.band != null);
+      const graded = mine.find((s) => s.status === "graded");
       sw.push({ label: unitLabel(skill, unit), ...subValue(graded ?? mine[0]) });
     }
   }

@@ -52,14 +52,14 @@ export function Bar({ pct, color = ACCENT, height = 8 }: { pct: number | null; c
 export const barColor = (pct: number | null) => (pct != null && pct < WEAK_PCT ? "var(--skills-weak)" : ACCENT);
 
 /** Ô số ở đầu trang: một con số + một nhãn ngắn. */
-export function Kpis({ items }: { items: { label: string; value: number | null; suffix?: string; color?: string }[] }) {
+export function Kpis({ items }: { items: { label: string; value: number | null; prefix?: string; suffix?: string; color?: string }[] }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`, gap: 10 }}>
-      {items.map(({ label, value, suffix, color }) => (
+      {items.map(({ label, value, prefix, suffix, color }) => (
         <div key={label} style={{ background: "var(--bg-secondary)", border: "1px solid var(--border)", borderRadius: 12, padding: "0.6rem 0.9rem", minWidth: 0 }}>
           <div style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>{label}</div>
           <div style={{ fontSize: FS.lg, fontWeight: 800, color: color ?? "var(--text-primary)", lineHeight: 1.2, whiteSpace: "nowrap" }}>
-            {value == null ? "–" : <><CountUp to={value} />{suffix}</>}
+            {value == null ? "–" : <>{prefix}<CountUp to={value} />{suffix}</>}
           </div>
         </div>
       ))}

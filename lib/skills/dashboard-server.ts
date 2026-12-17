@@ -14,7 +14,7 @@ import { SPEAKING_Q34_TESTS } from "@/lib/skills/speaking-q3-4";
 import { Q57_TESTS } from "@/lib/skills/speaking-q5-7";
 import { SPEAKING_Q810_TESTS } from "@/lib/skills/speaking-q8-10";
 import { Q11_TESTS } from "@/lib/skills/speaking-q11";
-import { WRITING_Q1_5, Q15_PART_KEY } from "@/lib/skills/writing-q1-5";
+import { Q15_LEVELS, Q15_PART_KEY, Q15_TEST_SIZE, exercisesByLevel } from "@/lib/skills/writing-q1-5";
 import { Q67_TESTS } from "@/lib/skills/writing-q6-7";
 import { Q8_PROMPTS } from "@/lib/skills/writing-q8";
 import {
@@ -47,7 +47,12 @@ export function skillsCatalog(): SkillsCatalog {
         "q8-10": SPEAKING_Q810_TESTS.length,
         q11: Q11_TESTS.length,
       },
-      writing: { "q1-5": WRITING_Q1_5.length, "q6-7": Q67_TESTS.length, q8: Q8_PROMPTS.length },
+      writing: {
+        // Bộ 5 câu theo từng mức, như WritingSentenceClient chia đề
+        "q1-5": Q15_LEVELS.reduce((a, l) => a + Math.ceil(exercisesByLevel(l.value).length / Q15_TEST_SIZE), 0),
+        "q6-7": Q67_TESTS.length,
+        q8: Q8_PROMPTS.length,
+      },
     },
   };
 }
