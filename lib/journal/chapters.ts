@@ -67,8 +67,6 @@ export const CHAPTERS: Chapter[] = [
     Icon: IconScore,
     pages: [
       { href: "/journal/scores", pathname: "/journal/scores", labelVi: "Kết quả", labelEn: "Results", Icon: IconScore },
-      { href: "/journal/scores?tab=errorlog", pathname: "/journal/scores", tab: "errorlog", labelVi: "Nhật ký lỗi", labelEn: "Error log", Icon: IconErrorLog },
-      { href: "/journal/scores?tab=paraphrase", pathname: "/journal/scores", tab: "paraphrase", labelVi: "Paraphrase", labelEn: "Paraphrase", Icon: IconJournal },
       { href: "/journal/errors", pathname: "/journal/errors", labelVi: "Lỗi tự ghi", labelEn: "Auto error log", Icon: IconErrorLog },
       { href: "/journal/habits", pathname: "/journal/habits", labelVi: "Thói quen", labelEn: "Habits", Icon: IconProgress },
       { href: "/journal/recap", pathname: "/journal/recap", labelVi: "Tổng kết", labelEn: "Weekly recap", Icon: IconJournal },
