@@ -308,7 +308,7 @@ export default function WordsTab({
           </button>
           {loc && (
             <>
-              <div className="fixed inset-0 z-[70] lg:bg-transparent" style={{ background: "rgba(44,30,15,.45)" }} onClick={() => setLoc(false)} aria-hidden="true" />
+              <div className="fixed inset-0 z-[70] bg-[rgba(44,30,15,.45)] lg:bg-transparent" onClick={() => setLoc(false)} aria-hidden="true" />
               <div
                 role="dialog"
                 aria-label="Lọc từ"

@@ -185,7 +185,7 @@ export default function LookupBox({
                 tra();
               } else if (e.key === "Escape") clear();
             }}
-            placeholder={dir === "en" ? "Tra từ tiếng Anh hoặc tìm trong sổ…" : "Gõ nghĩa tiếng Việt, ví dụ: hợp đồng…"}
+            placeholder={dir === "en" ? "Tra từ hoặc tìm trong sổ…" : "Gõ nghĩa tiếng Việt, ví dụ: hợp đồng…"}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
