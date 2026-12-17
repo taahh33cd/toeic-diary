@@ -329,13 +329,16 @@ function HwCard({
         style={{ all: "unset", boxSizing: "border-box", width: "100%", cursor: "pointer", padding: "14px", display: "flex", flexDirection: "column", gap: 10, position: "relative" }}
       >
         {party && !calm && CONF.concat(CONF, CONF.slice(0, 4)).map((c, k) => (
-          <motion.span
+          <span
             key={k}
             aria-hidden="true"
-            initial={{ x: 0, y: 0, opacity: 1, rotate: 0 }}
-            animate={{ x: (k % 2 ? 1 : -1) * (12 + ((k * 7) % 40)), y: -36 - ((k * 13) % 46), opacity: 0, rotate: 260 }}
-            transition={{ duration: 0.9, ease: "easeOut", delay: (k % 4) * 0.04 }}
-            style={{ position: "absolute", left: `${8 + k * 6.2}%`, top: 34, width: 8, height: 8, borderRadius: k % 3 ? 2 : 9, background: c, pointerEvents: "none" }}
+            className="hw-confetti"
+            style={{
+              left: `${6 + k * 4.8}%`, top: 40, width: 8, height: 8, borderRadius: k % 3 ? 2 : 9, background: c,
+              animationDelay: `${(k % 4) * 40}ms`,
+              ["--dx" as string]: `${(k % 2 ? 1 : -1) * (12 + ((k * 7) % 40))}px`,
+              ["--dy" as string]: `${-30 - ((k * 13) % 40)}px`,
+            } as React.CSSProperties}
           />
         ))}
         <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
@@ -532,8 +535,8 @@ function HwCard({
                             </button>
 
                             <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
-                              {/* Gạch ngang chạy từ trái sang khi tick */}
-                              <span
+                              {/* Gạch ngang chạy từ trái sang khi tick (span nằm trong div để chỉ gạch dưới chữ) */}
+                              <div><span
                                 style={{
                                   fontSize: 15, fontWeight: 600, lineHeight: 1.4, overflowWrap: "anywhere",
                                   color: isChecked ? "#7A6652" : "var(--text-primary,#2C1E0F)",
@@ -544,7 +547,7 @@ function HwCard({
                                   transition: calm ? "none" : "background-size .35s ease, color .3s",
                                 }}
                                 dangerouslySetInnerHTML={{ __html: item.text }}
-                              />
+                              /></div>
                               {(item.personal || pack || item.catalogId || item.deckId || item.desc) && (
                                 <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                                   {item.personal && (

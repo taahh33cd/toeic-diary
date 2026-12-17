@@ -2062,3 +2062,18 @@ a[aria-disabled="true"] {
   .lp-reveal { opacity: 1; transform: none; transition: none; }
   .lp-lift:hover { transform: none; }
 }
+
+/* Mảnh giấy màu khi xong một bài BTVN (MissionsPanel) */
+.hw-confetti {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  animation: hw-confetti 0.95s ease-out forwards;
+}
+@keyframes hw-confetti {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw-confetti { display: none; }
+}
