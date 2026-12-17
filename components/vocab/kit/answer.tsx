@@ -133,7 +133,16 @@ export function OptionTile({
         </span>
         {imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl} alt="" className="flex-1 min-w-0 w-full" style={{ height: 110, objectFit: "cover", borderRadius: 14 }} />
+          <img
+            src={imageUrl}
+            alt=""
+            loading="lazy"
+            className="flex-1 min-w-0 w-full"
+            style={{ aspectRatio: "4 / 3", objectFit: "cover", borderRadius: 14, background: "var(--bg-secondary)" }}
+            onError={(e) => {
+              e.currentTarget.style.visibility = "hidden";
+            }}
+          />
         ) : (
           <span className="flex-1 min-w-0">{label}</span>
         )}

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CalendarClock, Check, Flag, Lock, Play, RotateCcw, Send, Timer, Volume2, X } from "lucide-react";
 import {
   BigButton,
+  CardImage,
   Confetti,
   FocusBar,
   GREEN,
@@ -664,8 +665,7 @@ export default function QuizRunner({
                 </span>
                 {cau.de.nghe && <ListenButton onPlay={() => void playWord(cau.word)} color={col} />}
                 {cau.de.anh && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={cau.de.anh} alt="" className="mx-auto" style={{ maxHeight: 190, objectFit: "contain", borderRadius: 20 }} />
+                  <CardImage src={cau.de.anh} width={260} radius={20} className="mx-auto block" />
                 )}
                 {cau.de.chu && laDienTu(cau.type) ? (
                   <p className="text-left" style={{ fontSize: "1.12rem", lineHeight: 1.75 }}>

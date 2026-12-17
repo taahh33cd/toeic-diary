@@ -1,5 +1,6 @@
 "use client";
 
+import { CardImage } from "@/components/vocab/kit/ui";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -356,6 +357,7 @@ export default function DeckDetailPage() {
                   </p>
                   <p className="text-sm truncate" style={{ color: "var(--text-muted)" }}>{c.meaningVi ?? "—"}</p>
                 </div>
+                {c.imageUrl && <CardImage src={c.imageUrl} width={48} radius={10} className="shrink-0" />}
                 <span className="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: pill.bg, color: pill.fg }}>{pill.label}</span>
               </li>
             );

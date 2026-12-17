@@ -7,7 +7,7 @@ import { playWord } from "@/lib/vocab/audio";
 import FlipCard from "./FlipCard";
 import { motion } from "framer-motion";
 import { Check, CheckCheck, GraduationCap, Hand, RotateCcw, Volume2 } from "lucide-react";
-import { BigButton, FocusBar, GREEN, GREEN_DARK, RED, RED_DARK, Wrap } from "@/components/vocab/kit/ui";
+import { BigButton, CardImage, FocusBar, GREEN, GREEN_DARK, RED, RED_DARK, Wrap } from "@/components/vocab/kit/ui";
 import { Pill } from "@/components/vocab/kit/game";
 import { DEFAULT_SETTINGS, type VocabSettings } from "@/lib/vocab/settings";
 
@@ -219,8 +219,7 @@ export default function StudyDeck({
         {card.meaningVi || <span style={{ color: "var(--text-muted)" }}>—</span>}
       </span>
       {card.imageUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={card.imageUrl} alt="" style={{ maxHeight: 140, objectFit: "contain", borderRadius: 16 }} />
+        <CardImage src={card.imageUrl} width={176} />
       )}
       {card.example && (
         <span className="text-sm italic px-3 py-2 rounded-2xl" style={{ background: "var(--bg-secondary)", color: "var(--text-primary)" }}>

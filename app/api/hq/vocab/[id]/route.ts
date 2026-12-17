@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
-import { sheetFrom } from "@/lib/vocab/library-sheet";
+import { imagesFrom, sheetFrom } from "@/lib/vocab/library-sheet";
 import { metaFrom } from "@/lib/vocab/library-server";
 import { audit, auditEdit, can, requireHq } from "@/lib/hq/access";
 import { namesOf } from "@/lib/hq/review";
@@ -39,6 +39,7 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
     id: d.id,
     meta,
     sheet: sheetFrom(d.sheet),
+    images: imagesFrom(d.sheet),
     status: d.libraryStatus,
     dirty: d.sheetDirty,
     publishAt: d.publishAt,
@@ -65,6 +66,8 @@ const putInput = z.object({
     part: z.number().int().min(1).max(7).nullable(),
   }),
   sheet: z.object({ word: col, pos: col, ipa: col, meaning: col, example: col }),
+  /** Ảnh theo word_key; thiếu = giữ ảnh đang lưu */
+  images: z.record(z.string().max(120), z.string().url().max(1000)).optional(),
   /** updatedAt bản đang mở; người khác đã lưu sau mốc này thì từ chối để khỏi ghi đè */
   base: z.string().datetime({ offset: true }).optional(),
 });
@@ -85,6 +88,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   if (!d) return NextResponse.json({ error: "Không tìm thấy bộ" }, { status: 404 });
 
   const { meta, sheet, base } = parsed.data;
+  const images = parsed.data.images ?? imagesFrom(d.sheet);
   if (base && d.updatedAt.getTime() !== new Date(base).getTime() && d.lastEditedBy !== gate.userId) {
     const ten = await namesOf([d.lastEditedBy]);
     const ai = (d.lastEditedBy && ten.get(d.lastEditedBy)) || "Người khác";
@@ -98,7 +102,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   const r = await prisma.vocabDeck.update({
     where: { id },
     data: {
-      sheet: { ...sheet, meta },
+      sheet: { ...sheet, meta, images },
       lastEditedBy: gate.userId,
       ...(live
         ? { sheetDirty: true }

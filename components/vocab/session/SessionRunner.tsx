@@ -15,6 +15,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Flame, Hand, RotateCcw, Sparkles, Trophy, Volume2 } from "lucide-react";
 import {
   BigButton,
+  CardImage,
   Confetti,
   CountUp,
   FocusBar,
@@ -785,10 +786,7 @@ function NghiaLon({ w }: { w: SessionWord }) {
   const cfg = useCfg();
   return (
     <div className="py-2 flex flex-col items-center gap-2">
-      {cfg.showImage && w.imageUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={w.imageUrl} alt="" style={{ maxHeight: 120, objectFit: "contain", borderRadius: 16 }} />
-      )}
+      {cfg.showImage && w.imageUrl && <CardImage src={w.imageUrl} width={128} radius={14} />}
       <p className="text-[1.6rem] font-bold leading-snug">{w.meaningVi}</p>
     </div>
   );
@@ -868,10 +866,7 @@ function LearnEx({ w, onNext }: { w: SessionWord; onNext: () => void }) {
               <span className="text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
                 {w.meaningVi || "—"}
               </span>
-              {cfg.showImage && w.imageUrl && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={w.imageUrl} alt="" style={{ maxHeight: 120, objectFit: "contain", borderRadius: 16 }} />
-              )}
+              {cfg.showImage && w.imageUrl && <CardImage src={w.imageUrl} width={176} />}
               {w.example && (
                 <span className="text-sm italic px-3 py-2 rounded-2xl" style={{ background: "var(--bg-secondary)", color: "var(--text-primary)" }}>
                   “{w.example}”
@@ -1026,10 +1021,7 @@ function TypeEx({ item, w, onAnswer, onNext }: { item: Item; w: SessionWord; onA
           <ListenButton onPlay={nghe} color={mau} />
         ) : (
           <div className="py-2 flex flex-col gap-2">
-            {cfg.showImage && w.imageUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={w.imageUrl} alt="" className="mx-auto" style={{ maxHeight: 120, objectFit: "contain", borderRadius: 16 }} />
-            )}
+            {cfg.showImage && w.imageUrl && <CardImage src={w.imageUrl} width={128} radius={14} className="mx-auto" />}
             <p className="text-[1.6rem] font-bold leading-snug">{w.meaningVi}</p>
             {item.cloze && (
               <p className="text-[15px] leading-relaxed" style={{ fontFamily: "Lora, serif", color: "var(--text-muted)" }}>

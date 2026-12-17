@@ -1,7 +1,9 @@
 import { prisma } from "@/lib/db/prisma";
 import { isUsageExempt } from "@/lib/access";
 import { sendPushToUser } from "@/lib/push";
-import { analyzeSheet, sheetFrom, sheetToCards, type SheetReport } from "./library-sheet";
+import { analyzeSheet, imagesFrom, sheetFrom, sheetToCards, type SheetImages, type SheetReport } from "./library-sheet";
+import { normalizeWord } from "./normalize";
+import { isRehosted, rehostImage } from "./image-search";
 
 /** Thông tin bộ đang soạn, lưu cùng bảng 5 cột trong cột sheet. */
 export interface SheetMeta {
@@ -58,7 +60,10 @@ export async function applySheet(
     part: deck.part,
   });
 
-  const cards = sheetToCards(report);
+  // Ảnh lấy từ nguồn ngoài (Pixabay/Openverse) được tải lên Cloudinary lúc đăng:
+  // điều khoản Pixabay không cho dẫn link lâu dài, link Openverse có thể chết.
+  const images = await rehostSheetImages(deckId, deck.sheet, report);
+  const cards = sheetToCards(report, images);
   await prisma.$transaction([
     prisma.vocabCard.deleteMany({ where: { deckId } }),
     prisma.vocabCard.createMany({
@@ -89,7 +94,7 @@ export async function syncClones(deckId: string): Promise<number> {
       part: true,
       cards: {
         orderBy: { order: "asc" },
-        select: { word: true, wordKey: true, ipa: true, pos: true, meaningVi: true, example: true, order: true },
+        select: { word: true, wordKey: true, ipa: true, pos: true, meaningVi: true, example: true, imageUrl: true, order: true },
       },
     },
   });
@@ -164,4 +169,28 @@ export async function notifyDueDecks(now = new Date()): Promise<number> {
   });
   for (const d of due) await notifyNewDeck(d.id);
   return due.length;
+}
+
+/**
+ * Tải ảnh chưa nằm trên Cloudinary của những từ có trong bộ lên Cloudinary và
+ * ghi link mới lại vào bảng (lần đăng sau khỏi tải lại). Ảnh tải hỏng thì giữ
+ * link gốc — thẻ vẫn có ảnh, chỉ chưa được lưu bền.
+ */
+async function rehostSheetImages(deckId: string, sheet: unknown, report: SheetReport): Promise<SheetImages> {
+  const images = imagesFrom(sheet);
+  const keys = new Set(report.rows.map((r) => normalizeWord(r.word)));
+  const can = Object.entries(images).filter(([k, u]) => keys.has(k) && !isRehosted(u));
+  if (!can.length) return images;
+  const moi = { ...images };
+  for (let i = 0; i < can.length; i += 6) {
+    await Promise.all(
+      can.slice(i, i + 6).map(async ([k, u]) => {
+        const r = await rehostImage(u);
+        if (r) moi[k] = r;
+      })
+    );
+  }
+  const o = (sheet && typeof sheet === "object" ? sheet : {}) as Record<string, unknown>;
+  await prisma.vocabDeck.update({ where: { id: deckId }, data: { sheet: { ...o, images: moi } as object } });
+  return moi;
 }

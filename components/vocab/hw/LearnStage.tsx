@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, Check, Hand, RotateCw, Volume2 } from "lucide-re
 import FlipCard from "@/components/vocab/FlipCard";
 import { playWord } from "@/lib/vocab/audio";
 import type { CardRow } from "@/lib/vocab/client";
-import { BigButton, GREEN, GREEN_DARK } from "@/components/vocab/kit/ui";
+import { BigButton, CardImage, GREEN, GREEN_DARK } from "@/components/vocab/kit/ui";
 
 export default function LearnStage({
   cards,
@@ -149,7 +149,7 @@ export default function LearnStage({
         })}
       </div>
 
-      <div className="relative" style={{ height: card.imageUrl ? 380 : 310 }}>
+      <div className="relative" style={{ height: card.imageUrl ? 400 : 310 }}>
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.div
             key={card.id}
@@ -182,7 +182,7 @@ export default function LearnStage({
               enter={false}
               flipped={mat}
               onFlip={lat}
-              height={card.imageUrl ? 380 : 310}
+              height={card.imageUrl ? 400 : 310}
               overlay={
                 <button
                   type="button"
@@ -250,15 +250,7 @@ export default function LearnStage({
                       </span>
                     )}
                   </span>
-                  {card.imageUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={card.imageUrl}
-                      alt=""
-                      className="rounded-xl"
-                      style={{ maxHeight: 150, objectFit: "contain" }}
-                    />
-                  )}
+                  {card.imageUrl && <CardImage src={card.imageUrl} width={184} />}
                   {card.example && (
                     <span
                       className="text-sm italic px-3 py-2 rounded-xl max-w-md"

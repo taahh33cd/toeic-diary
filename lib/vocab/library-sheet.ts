@@ -1,4 +1,4 @@
-import { normalizeWord } from "./normalize";
+import { normalizeWord } from "./normalize.ts";
 
 /**
  * Bảng 5 cột của Xưởng soạn bộ (/hq/vocab). Dùng chung client + server:
@@ -52,6 +52,20 @@ export function sheetFrom(v: unknown): Sheet {
   const s = { ...EMPTY_SHEET };
   for (const k of SHEET_KEYS) if (typeof o[k] === "string") s[k] = o[k] as string;
   return s;
+}
+
+/**
+ * Ảnh của từng từ, lưu cạnh bảng 5 cột (khoá theo word_key, không theo dòng:
+ * sửa hay xếp lại dòng không làm lệch ảnh).
+ */
+export type SheetImages = Record<string, string>;
+
+export function imagesFrom(v: unknown): SheetImages {
+  const o = (v && typeof v === "object" ? (v as Record<string, unknown>).images : null) as Record<string, unknown> | null;
+  const out: SheetImages = {};
+  if (!o || typeof o !== "object") return out;
+  for (const [k, u] of Object.entries(o)) if (typeof u === "string" && /^https:\/\//.test(u)) out[k] = u;
+  return out;
 }
 
 /** Tách dòng, bỏ các dòng trống ở CUỐI (dòng trống giữa chừng vẫn giữ để đếm đúng vị trí). */
@@ -275,10 +289,11 @@ export function buildAiPrompt(part: number | null): string {
 }
 
 /** Dòng hợp lệ → dữ liệu thẻ, giữ đúng thứ tự admin nhập. Gọi sau khi canPublish. */
-export function sheetToCards(report: SheetReport) {
+export function sheetToCards(report: SheetReport, images: SheetImages = {}) {
   return report.rows.map((r, i) => ({
     word: r.word,
     wordKey: normalizeWord(r.word),
+    imageUrl: images[normalizeWord(r.word)] ?? null,
     pos: r.pos,
     ipa: r.ipa,
     meaningVi: r.meaning,

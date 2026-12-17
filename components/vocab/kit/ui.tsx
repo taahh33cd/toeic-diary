@@ -494,3 +494,23 @@ const CSS = `
   .hw-confetti{display:none}
 }
 `;
+
+/**
+ * Ảnh minh hoạ của thẻ: khung 4:3 bo góc, ảnh cắt vừa khung (ảnh từ nhiều
+ * nguồn có tỉ lệ khác nhau). Link hỏng thì tự ẩn, thẻ trông như không có ảnh.
+ */
+export function CardImage({ src, width = 200, radius = 16, className = "" }: { src: string; width?: number | string; radius?: number; className?: string }) {
+  const [hong, setHong] = useState(false);
+  if (hong) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      onError={() => setHong(true)}
+      className={className}
+      style={{ width, maxWidth: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: radius, background: "var(--bg-secondary)" }}
+    />
+  );
+}

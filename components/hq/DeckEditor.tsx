@@ -15,6 +15,8 @@ import {
   type SheetKey,
 } from "@/lib/vocab/library-sheet";
 import { playWord } from "@/lib/vocab/audio";
+import { normalizeWord } from "@/lib/vocab/normalize";
+import { ImageBar, ImagePickerDialog, RowImage, type Img } from "./DeckImages";
 
 type Status = "draft" | "published" | "archived";
 interface Meta {
@@ -77,6 +79,12 @@ export function DeckEditor({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
   const [returning, setReturning] = useState(false);
   const [conflict, setConflict] = useState("");
+  /** Ảnh theo word_key, lưu cùng bảng */
+  const [images, setImages] = useState<Record<string, string>>({});
+  /** Từ khoá AI đã dùng cho từng từ (chỉ trong phiên, để gợi ý lại khi đổi ảnh) */
+  const [kws, setKws] = useState<Record<string, string[]>>({});
+  const [dangTim, setDangTim] = useState<Set<string>>(new Set());
+  const [doiAnh, setDoiAnh] = useState<string | null>(null);
 
   const version = useRef(0);
   const savedVersion = useRef(0);
@@ -92,6 +100,7 @@ export function DeckEditor({ id }: { id: string }) {
         if (!r.ok) throw new Error(j.error ?? "Không tải được bộ");
         setMeta(j.meta);
         setSheet(j.sheet);
+        setImages(j.images ?? {});
         base.current = j.updatedAt;
         setInfo({
           status: j.status, dirty: j.dirty, publishAt: j.publishAt, publishedAt: j.publishedAt,
@@ -113,7 +122,7 @@ export function DeckEditor({ id }: { id: string }) {
       const r = await fetch(`/api/hq/vocab/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ meta, sheet, ...(base.current ? { base: base.current } : {}) }),
+        body: JSON.stringify({ meta, sheet, images, ...(base.current ? { base: base.current } : {}) }),
       });
       const j = await r.json().catch(() => ({}));
       if (r.status === 409 && j.conflict) {
@@ -131,13 +140,13 @@ export function DeckEditor({ id }: { id: string }) {
       setSave({ state: "error", msg: e instanceof Error ? e.message : "Lưu thất bại" });
       return false;
     }
-  }, [id, meta, sheet, conflict]);
+  }, [id, meta, sheet, images, conflict]);
 
   useEffect(() => {
     if (!info || version.current === 0) return;
     const t = setTimeout(flush, 1200);
     return () => clearTimeout(t);
-  }, [meta, sheet, info, flush]);
+  }, [meta, sheet, images, info, flush]);
 
   useEffect(() => {
     const warn = (e: BeforeUnloadEvent) => {
@@ -155,6 +164,59 @@ export function DeckEditor({ id }: { id: string }) {
     version.current++;
     setSheet(s);
   };
+  const setAnh = (word: string, url: string | null) => {
+    version.current++;
+    const k = normalizeWord(word);
+    setImages((m) => {
+      const n = { ...m };
+      if (url) n[k] = url;
+      else delete n[k];
+      return n;
+    });
+  };
+
+  /** Gợi ý ảnh cho nhiều từ: gửi từng đợt 6 từ để hiện tiến độ. */
+  async function goiYAnh(ghiDe: boolean) {
+    const ds = report.rows.filter((r) => r.word && (ghiDe || !images[normalizeWord(r.word)]));
+    const xem = new Set<string>();
+    const uniq = ds.filter((r) => {
+      const k = normalizeWord(r.word);
+      if (xem.has(k)) return false;
+      xem.add(k);
+      return true;
+    });
+    setDangTim(new Set(uniq.map((r) => normalizeWord(r.word))));
+    for (let i = 0; i < uniq.length; i += 6) {
+      const dot = uniq.slice(i, i + 6);
+      try {
+        const r = await fetch("/api/hq/vocab/images", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: dot.map((x) => ({ word: x.word, meaning: x.meaning, pos: x.pos })) }),
+        });
+        const j = (await r.json().catch(() => ({}))) as { items?: { word: string; kws: string[]; best: Img | null }[]; error?: string };
+        if (!r.ok) throw new Error(j.error ?? "Không tìm được ảnh");
+        version.current++;
+        setImages((m) => {
+          const n = { ...m };
+          for (const it of j.items ?? []) if (it.best) n[normalizeWord(it.word)] = it.best.url;
+          return n;
+        });
+        setKws((m) => {
+          const n = { ...m };
+          for (const it of j.items ?? []) n[normalizeWord(it.word)] = it.kws;
+          return n;
+        });
+      } catch (e) {
+        setNotice(e instanceof Error ? e.message : "Không tìm được ảnh");
+      }
+      setDangTim((s) => {
+        const n = new Set(s);
+        for (const x of dot) n.delete(normalizeWord(x.word));
+        return n;
+      });
+    }
+  }
 
   // ── Phân tích ──────────────────────────────────────────────────────────────
   const report = useMemo(() => analyzeSheet(sheet), [sheet]);
@@ -573,6 +635,14 @@ export function DeckEditor({ id }: { id: string }) {
         )}
       </section>
 
+      {/* ── Ảnh minh hoạ ── */}
+      <ImageBar
+        total={report.rows.filter((r) => r.word).length}
+        withImg={report.rows.filter((r) => r.word && images[normalizeWord(r.word)]).length}
+        busy={dangTim.size}
+        onRun={goiYAnh}
+      />
+
       {/* ── Bảng soát + xem trước ── */}
       <div className="grid gap-4 lg:grid-cols-[1fr_320px] items-start">
         <section aria-label="Bảng soát" className="hq-card">
@@ -587,6 +657,7 @@ export function DeckEditor({ id }: { id: string }) {
               <thead className="sticky top-0" style={{ background: "#f3f6f5" }}>
                 <tr className="text-left text-xs" style={{ color: "#3d4642" }}>
                   <th className="px-2.5 py-2 w-10">#</th>
+                  <th className="px-2.5 py-2 w-[84px]">Ảnh</th>
                   <th className="px-2.5 py-2">Từ</th>
                   <th className="px-2.5 py-2">Từ loại</th>
                   <th className="px-2.5 py-2">IPA</th>
@@ -597,7 +668,7 @@ export function DeckEditor({ id }: { id: string }) {
               </thead>
               <tbody>
                 {report.rows.length === 0 && (
-                  <tr><td colSpan={7} className="px-3 py-6 text-center" style={{ color: MUTED }}>Chưa có từ nào.</td></tr>
+                  <tr><td colSpan={8} className="px-3 py-6 text-center" style={{ color: MUTED }}>Chưa có từ nào.</td></tr>
                 )}
                 {report.rows.map((r) => {
                   const cell = (k: SheetKey) =>
@@ -605,10 +676,23 @@ export function DeckEditor({ id }: { id: string }) {
                   return (
                     <tr key={r.line} style={{ borderTop: "1px solid #edf1ef", background: curRow?.line === r.line ? "#f1f9f5" : undefined }}>
                       <td className="px-2.5 py-2 align-top tabular-nums" style={{ color: MUTED }}>{r.line}</td>
+                      <td className="px-2.5 py-1.5 align-top">
+                        {r.word && (
+                          <RowImage
+                            url={images[normalizeWord(r.word)]}
+                            loading={dangTim.has(normalizeWord(r.word))}
+                            word={r.word}
+                            onOpen={() => { setSel(r.line - 1); setFace("back"); setDoiAnh(r.word); }}
+                          />
+                        )}
+                      </td>
                       <td className="px-2.5 py-2 align-top" style={cell("word")}>
                         <button onClick={() => { setSel(r.line - 1); setFace("front"); }} className="font-semibold text-left hover:underline">
                           {r.word || "(trống)"}
                         </button>
+                        {r.word && kws[normalizeWord(r.word)] && kws[normalizeWord(r.word)][0].toLowerCase() !== r.word.toLowerCase() && (
+                          <div className="text-xs font-normal" style={{ color: MUTED }}>AI: {kws[normalizeWord(r.word)][0]}</div>
+                        )}
                       </td>
                       <td className="px-2.5 py-2 align-top" style={cell("pos")}>{r.pos}</td>
                       <td className="px-2.5 py-2 align-top" style={cell("ipa")}>{r.ipa}</td>
@@ -668,6 +752,12 @@ export function DeckEditor({ id }: { id: string }) {
                 <div className="flex-1 py-3 space-y-2 text-sm">
                   <p><b>{curRow.word}</b> <span style={{ color: MUTED }}>({curRow.pos})</span></p>
                   <p className="text-base">{curRow.meaning}</p>
+                  {images[normalizeWord(curRow.word)] && (
+                    <button onClick={() => setDoiAnh(curRow.word)} className="block w-full" aria-label={`Đổi ảnh cho ${curRow.word}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={images[normalizeWord(curRow.word)]} alt="" className="w-full rounded-xl" style={{ aspectRatio: "4 / 3", objectFit: "cover" }} />
+                    </button>
+                  )}
                   <Example text={curRow.example} word={curRow.word} />
                 </div>
               )}
@@ -684,6 +774,17 @@ export function DeckEditor({ id }: { id: string }) {
       </div>
 
       {aiOpen && <AiPromptDialog part={meta.part} onClose={() => setAiOpen(false)} />}
+
+      {doiAnh && (
+        <ImagePickerDialog
+          word={doiAnh}
+          meaning={report.rows.find((r) => r.word === doiAnh)?.meaning ?? ""}
+          current={images[normalizeWord(doiAnh)] ?? null}
+          kws={kws[normalizeWord(doiAnh)] ?? null}
+          onPick={(url) => setAnh(doiAnh, url)}
+          onClose={() => setDoiAnh(null)}
+        />
+      )}
 
       {returning && <ReturnDialog busy={busy} onClose={() => setReturning(false)} onSend={sendBack} />}
 

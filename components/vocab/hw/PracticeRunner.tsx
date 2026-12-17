@@ -16,7 +16,7 @@ import { O_TRONG } from "@/lib/vocab/cloze";
 import { cauChoThe, chamGo, laDangGo, laDienTu, type CauHoi, type QuizType } from "@/lib/vocab/quiz";
 import type { CardRow, WordFormRow } from "@/lib/vocab/client";
 import type { ModeState } from "@/lib/vocab/hw-pack";
-import { GREEN, ModeIcon, RED, SHADOW, modeColor } from "@/components/vocab/kit/ui";
+import { CardImage, GREEN, ModeIcon, RED, SHADOW, modeColor } from "@/components/vocab/kit/ui";
 import { FeedbackSheet, ListenButton, OptionTile, TypeSlots } from "@/components/vocab/kit/answer";
 
 /** Đọc đồng hồ ngoài component — chỉ gọi trong handler, không trong render. */
@@ -273,8 +273,7 @@ export default function PracticeRunner({
             </span>
             {cau.de.nghe && <ListenButton onPlay={nghe} color={col} />}
             {cau.de.anh && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={cau.de.anh} alt="" className="mx-auto" style={{ maxHeight: 190, objectFit: "contain", borderRadius: 20 }} />
+              <CardImage src={cau.de.anh} width={260} radius={20} className="mx-auto block" />
             )}
             {cau.de.chu && laDienTu(cau.type) ? (
               <p className="text-left" style={{ fontSize: "1.12rem", lineHeight: 1.75, color: "var(--text-primary)" }}>
