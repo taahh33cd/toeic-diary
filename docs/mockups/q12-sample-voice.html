@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Bản đọc mẫu Q1–2 (Azure Bree HD)</title>
+<style>
+  :root { --ink:#1f2430; --soft:#5b6272; --muted:#9aa1ad; --line:#e4e7ec; --panel:#f7f8fa; --brand:#2f6fed; --brand-soft:#e8f0fe; --rec:#e5484d; --ok:#1f9d55; --user:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#eef0f4; }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:1.35rem; margin:0 0 4px; }
+  .sub { color:var(--soft); margin:0 0 28px; font-size:.93rem; }
+  .screen { background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:34px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .tag { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--brand); background:var(--brand-soft); padding:3px 8px; border-radius:6px; margin-bottom:6px; }
+  .cap { padding:16px 22px 0; }
+  .cap h2 { margin:0 0 4px; font-size:1.05rem; }
+  .cap p { margin:0; color:var(--soft); font-size:.87rem; line-height:1.5; }
+  .bar { display:flex; justify-content:space-between; align-items:center; background:#1f2d4d; color:#fff; padding:10px 18px; font-size:.85rem; margin-top:14px; }
+  .bar b { font-variant-numeric:tabular-nums; }
+  .body { padding:20px 24px; }
+  .passage { font-size:1.08rem; line-height:1.95; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px 20px; }
+  .done { color:var(--ink); }
+  .todo { color:var(--muted); }
+  .now { background:#ffe58a; border-radius:4px; padding:1px 3px; font-weight:700; display:inline-block; transform:scale(1.12); }
+  .pause { color:var(--brand); font-weight:800; margin:0 2px; }
+  .player { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px; }
+  .btn { border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 14px; font-size:.88rem; font-weight:600; color:var(--ink); }
+  .btn.primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .btn.rec { background:var(--rec); color:#fff; border-color:var(--rec); }
+  .btn.sm { padding:5px 10px; font-size:.8rem; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg span { padding:7px 11px; font-size:.82rem; font-weight:600; color:var(--soft); }
+  .seg span.on { background:var(--brand-soft); color:var(--brand); }
+  .voice { display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--soft); margin-left:auto; }
+  .dot { width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#f9a8d4,#a78bfa); }
+  .progress { flex:1 1 220px; height:6px; background:var(--line); border-radius:3px; position:relative; min-width:160px; }
+  .progress i { position:absolute; left:0; top:0; bottom:0; width:38%; background:var(--brand); border-radius:3px; }
+  .nav { display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--line); padding:12px 18px; background:#fafbfc; }
+  .note { font-size:.8rem; color:var(--soft); margin-top:10px; }
+  .note b { color:var(--ink); }
+
+  /* Đọc theo mẫu */
+  .sent-nav { display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:.9rem; color:var(--soft); }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { width:28px; height:28px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:.78rem; font-weight:700; color:var(--soft); background:#fff; }
+  .chip.ok { background:#e7f7ee; border-color:#b7e4c7; color:var(--ok); }
+  .chip.cur { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .big { position:relative; padding:46px 8px 8px; }
+  .big svg { position:absolute; left:0; top:0; width:100%; height:56px; }
+  .big .line { font-size:1.45rem; line-height:1.6; }
+  .w-n { font-weight:800; }
+  .w-m { font-weight:600; }
+  .w-f { font-weight:500; color:var(--muted); }
+  .legend { display:flex; gap:16px; font-size:.78rem; color:var(--soft); margin:6px 0 14px 8px; }
+  .legend i { display:inline-block; width:18px; height:3px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+  .cmp { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:.84rem; }
+  .card h4 { margin:0 0 6px; font-size:.82rem; color:var(--soft); text-transform:uppercase; letter-spacing:.03em; }
+  .wave { height:34px; background:repeating-linear-gradient(90deg, var(--brand) 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(#000 0 0); opacity:.55; border-radius:4px; }
+  .wave.user { background:repeating-linear-gradient(90deg, var(--user) 0 2px, transparent 2px 5px); }
+  .kbd { font-size:.75rem; color:var(--muted); margin-top:12px; }
+  .kbd code { background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
+
+  /* Admin */
+  table { width:100%; border-collapse:collapse; font-size:.86rem; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--soft); font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:.03em; }
+  .st { font-size:.74rem; font-weight:700; padding:3px 8px; border-radius:10px; white-space:nowrap; }
+  .st.ok { background:#e7f7ee; color:var(--ok); }
+  .st.new { background:#fff4e0; color:#b45309; }
+  .st.none { background:var(--panel); color:var(--soft); }
+  .say { margin-top:6px; font-size:.78rem; color:var(--soft); }
+  .say code { background:var(--brand-soft); color:var(--brand); padding:1px 5px; border-radius:4px; }
+  @media (max-width:700px){ .cmp{grid-template-columns:1fr;} .big .line{font-size:1.15rem;} .voice{margin-left:0;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bản đọc mẫu Speaking Q1–2 · giọng Azure “Bree” (HD)</h1>
+  <p class="sub">Mockup tĩnh để duyệt bố cục, chưa phải code thật. 3 màn: (1) nghe mẫu lúc chuẩn bị, (2) đọc theo mẫu từng câu, (3) admin duyệt audio.</p>
+
+  <!-- ===== 1. Màn chuẩn bị ===== -->
+  <div class="screen">
+    <div class="cap">
+      <span class="tag">Màn 1 · Luyện tập — lúc chuẩn bị</span>
+      <h2>Nút “Nghe bản đọc mẫu” giờ phát giọng Bree, chữ chạy theo</h2>
+      <p>Thay giọng trình duyệt hiện nay. Từ đang đọc được tô vàng, chữ đã đọc qua đậm lên. Dấu <span class="pause">/</span> hiện ở chỗ Bree <b>ngắt hơi thật</b> (đo từ audio), để HV biết chỗ nghỉ.</p>
+    </div>
+    <div class="bar"><span>Speaking · Bộ 1 · Luyện tập</span><span>Question 1 / 2</span><b>00:31</b></div>
+    <div class="body">
+      <div class="passage">
+        <span class="done">Hi. <span class="pause">/</span> This is Myra Peters <span class="pause">/</span> calling about my appointment with Dr. Jones. <span class="pause">/</span> I have a three o'clock appointment <span class="pause">/</span> scheduled for </span><span class="now">this</span><span class="todo"> afternoon. Unfortunately, I won't be able to keep it because of an important meeting at work. So, I'll need to reschedule. I was hoping to come in sometime next week. Any time Monday, Tuesday, or Wednesday afternoon would work for me. I hope the doctor has some time available on one of those days. Please call me back and let me know.</span>
+      </div>
+      <div class="player">
+        <button class="btn primary">⏸ Tạm dừng</button>
+        <div class="seg"><span>0.5×</span><span>0.75×</span><span class="on">1×</span></div>
+        <div class="progress"><i></i></div>
+        <div class="voice"><span class="dot"></span>Bree · US · giọng mẫu</div>
+      </div>
+      <p class="note">Bấm vào một từ bất kỳ → phát lại từ câu đó. Chậm 0.75×/0.5× giữ nguyên cao độ giọng (không méo).</p>
+    </div>
+    <div class="nav"><button class="btn">⏹ Dừng bản mẫu</button><button class="btn">🎯 Đọc theo mẫu từng câu</button><button class="btn primary">Trả lời ngay ▶</button></div>
+  </div>
+
+  <!-- ===== 2. Đọc theo mẫu ===== -->
+  <div class="screen">
+    <div class="cap">
+      <span class="tag">Màn 2 · Đọc theo mẫu (dùng lại bộ Shadow)</span>
+      <h2>Từng câu: nghe Bree → nhại lại → so giọng mình với mẫu</h2>
+      <p>Mở từ nút “Đọc theo mẫu” ở màn 1 và ở màn xem lại sau khi trả lời. Đường xanh là <b>ngữ điệu thật của Bree</b> đo từ audio; đường cam là giọng HV vừa thu, vẽ chồng lên để tự đối chiếu lên/xuống giọng, chỗ nhấn, chỗ nghỉ.</p>
+    </div>
+    <div class="body">
+      <div class="sent-nav">
+        <button class="btn sm">◀</button> Câu <b style="color:var(--ink)">3</b>/9 <button class="btn sm">▶</button>
+        <div class="chips" style="margin-left:12px"><span class="chip ok">1</span><span class="chip ok">2</span><span class="chip cur">3</span><span class="chip">4</span><span class="chip">5</span><span class="chip">6</span><span class="chip">7</span><span class="chip">8</span><span class="chip">9</span></div>
+        <div class="seg" style="margin-left:auto"><span class="on">Từng câu</span><span>Cả bài</span></div>
+      </div>
+
+      <div class="big">
+        <svg viewBox="0 0 1000 56" preserveAspectRatio="none">
+          <path d="M10,40 C60,38 90,30 120,34 C170,40 200,36 240,30 C280,24 300,40 340,38 C380,36 400,16 440,12 C480,10 500,34 540,38 C600,42 640,40 690,30 C730,22 760,14 800,18 C850,24 900,44 990,48" fill="none" stroke="#2f6fed" stroke-width="3" stroke-linecap="round"/>
+          <path d="M10,42 C60,40 90,36 120,36 C170,38 200,38 240,36 C280,34 300,38 340,38 C380,36 400,28 440,26 C480,26 500,36 540,38 C600,40 640,38 690,36 C730,34 760,30 800,30 C850,32 900,40 990,42" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+        </svg>
+        <div class="line">
+          <span class="w-f">I</span> <span class="w-m">have</span> <span class="w-f">a</span> <span class="w-n">three o'clock</span> <span class="w-m">appointment</span> <span class="pause">/</span> <span class="w-m">scheduled</span> <span class="w-f">for</span> <span class="w-f">this</span> <span class="w-n">afternoon</span>.
+        </div>
+      </div>
+      <div class="legend"><span><i style="background:#2f6fed"></i>Bree (mẫu)</span><span><i style="background:#f59e0b"></i>Giọng bạn</span><span><b>Đậm</b> = từ được nhấn · <span class="pause">/</span> = chỗ ngắt hơi</span></div>
+
+      <div class="player">
+        <button class="btn primary">🔊 Nghe mẫu</button>
+        <div class="seg"><span>0.5×</span><span class="on">0.75×</span><span>1×</span></div>
+        <button class="btn rec">● Ghi âm</button>
+        <button class="btn">⇄ So sánh (mẫu → mình)</button>
+        <button class="btn">〰 Ẩn ngữ điệu</button>
+      </div>
+
+      <div class="cmp">
+        <div class="card"><h4>Mẫu · Bree</h4><div class="wave"></div><div style="margin-top:6px;color:var(--soft)">3,4 giây</div></div>
+        <div class="card"><h4>Bạn · vừa thu</h4><div class="wave user"></div><div style="margin-top:6px;color:var(--soft)">3,9 giây · <span style="color:var(--ok);font-weight:700">✓ đã đọc đủ câu</span></div></div>
+      </div>
+      <p class="kbd">Phím tắt: <code>Space</code> nghe mẫu · <code>R</code> ghi/dừng · <code>P</code> nghe lại mình · <code>←</code>/<code>→</code> câu trước/sau</p>
+    </div>
+  </div>
+
+  <!-- ===== 3. Admin ===== -->
+  <div class="screen">
+    <div class="cap">
+      <span class="tag">Màn 3 · Admin — duyệt bản đọc mẫu</span>
+      <h2>admin.toeicdiary.com → Speaking Q1–2 → Bản đọc mẫu</h2>
+      <p>Đề mới tự có audio (sinh lần đầu có người bấm nghe, hoặc bấm “Sinh” ở đây). Giáo viên nghe duyệt; nếu Bree đọc dở thì “Sinh lại” (giọng HD mỗi lần đọc hơi khác) hoặc sửa “cách đọc” cho từ khó.</p>
+    </div>
+    <div class="body">
+      <table>
+        <thead><tr><th>Bộ đề</th><th>Đoạn</th><th>Audio</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Bộ 1 · Q1</td>
+            <td>Tin nhắn thoại — “Hi. This is Myra Peters calling…”
+              <div class="say">Cách đọc: <code>Dr.</code> → “Doctor”</div></td>
+            <td><button class="btn sm">▶ 0:38</button></td>
+            <td><span class="st ok">✓ Đã duyệt</span></td>
+            <td><button class="btn sm">Sinh lại</button></td>
+          </tr>
+          <tr>
+            <td>Bộ 1 · Q2</td>
+            <td>Giới thiệu diễn giả — “Our speaker tonight is Mr. John Wilson…”</td>
+            <td><button class="btn sm">▶ 0:41</button></td>
+            <td><span class="st new">Chưa duyệt</span></td>
+            <td><button class="btn sm primary">Duyệt</button> <button class="btn sm">Sinh lại</button></td>
+          </tr>
+          <tr>
+            <td>Đề mẫu ETS · Q1</td>
+            <td>Quảng cáo — “If you're shopping, sightseeing…”</td>
+            <td>—</td>
+            <td><span class="st none">Chưa có audio</span></td>
+            <td><button class="btn sm primary">Sinh</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
