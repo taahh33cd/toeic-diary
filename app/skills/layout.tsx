@@ -22,7 +22,7 @@ export default async function SkillsLayout({
     .catch(() => null);
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg-primary)" }}>
+    <div className="theme-skills" style={{ minHeight: "100vh", background: "var(--bg-primary)" }}>
       <Header userEmail={user.email} userDisplayName={profile?.displayName} bg={SKILLS_HEADER_BG} />
       {children}
       <AnnotateLayer />

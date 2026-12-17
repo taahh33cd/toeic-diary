@@ -269,6 +269,40 @@
   .theme-reading .rd-tile:hover, .theme-reading .rd-btn:hover { transform: none; }
 }
 
+/* Khu Luyện đề /skills: màu khu chàm + cùng bộ hiệu ứng rd-* của Reading */
+.theme-skills {
+  --skills-accent: #4f46e5;
+  --skills-accent-soft: color-mix(in srgb, #4f46e5 11%, transparent);
+  --skills-warn: #b45309;
+  --skills-weak: #f59e0b;
+}
+.dark .theme-skills {
+  --skills-accent: #818cf8;
+  --skills-accent-soft: color-mix(in srgb, #818cf8 18%, transparent);
+  --skills-warn: #fbbf24;
+}
+.theme-skills .rd-in   { animation: rd-up 0.5s cubic-bezier(.2,.8,.2,1) both; }
+.theme-skills .rd-bar  { transform-origin: left; animation: rd-grow 0.9s cubic-bezier(.2,.8,.2,1) 0.35s both; }
+.theme-skills .rd-col  { transform-origin: bottom; animation: rd-rise 0.7s ease-out 0.4s both; }
+.theme-skills .rd-tile { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.15s ease; }
+.theme-skills .rd-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--skills-accent); }
+.theme-skills .rd-btn  { transition: filter 0.15s ease, transform 0.15s ease; }
+.theme-skills .rd-btn:hover { transform: translateX(2px); filter: brightness(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-skills .rd-in, .theme-skills .rd-bar, .theme-skills .rd-col { animation: none; }
+  .theme-skills .rd-tile, .theme-skills .rd-btn { transition: none; }
+  .theme-skills .rd-tile:hover, .theme-skills .rd-btn:hover { transform: none; }
+}
+/* Overview: điện thoại xếp Làm tiếp → kỹ năng → Full Test → Theo Part; ≥1024px hai cột */
+.sk-grid { display: flex; flex-direction: column; gap: 1rem; }
+.sk-grid > .sk-resume { order: 1; } .sk-grid > .sk-skills { order: 2; }
+.sk-grid > .sk-full   { order: 3; } .sk-grid > .sk-parts  { order: 4; }
+@media (min-width: 1024px) {
+  .sk-grid { display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.25rem 1.75rem; align-items: start; }
+  .sk-grid > .sk-resume { grid-column: 1; grid-row: 1; } .sk-grid > .sk-parts { grid-column: 1; grid-row: 2; }
+  .sk-grid > .sk-skills { grid-column: 2; grid-row: 1; } .sk-grid > .sk-full  { grid-column: 2; grid-row: 2; }
+}
+
 /* ─────────────────────────────────────────────────────────
    THEME: GRAMMAR — Tropical Retro (white / green / gold)
    Apply class "theme-grammar" on the section wrapper div.
