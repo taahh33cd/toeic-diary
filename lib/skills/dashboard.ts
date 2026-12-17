@@ -9,6 +9,7 @@
  */
 
 export type RunStatus = "in_progress" | "done";
+export type RunMode = "real" | "practice";
 
 export interface PartRun {
   skill: "listening" | "reading";
@@ -17,6 +18,8 @@ export interface PartRun {
   title: string;
   href: string;
   status: RunStatus;
+  /** "real" = Thi thử, "practice" = Luyện tập */
+  mode: RunMode;
   correct: number | null;
   gradable: number | null;
   answered: number;
@@ -29,6 +32,7 @@ export interface FullRun {
   title: string;
   href: string;
   status: RunStatus;
+  mode: RunMode;
   correct: number | null;
   gradable: number | null;
   total: number | null;
@@ -73,19 +77,24 @@ export interface SkillStat { done: number; total: number; pct: number | null; pe
 export interface FullTile { n: number; href: string; done: boolean; best: number | null; inProgress: boolean }
 export interface FullStrip { slug: string; title: string; total: number; done: number; next: number | null; tests: FullTile[] }
 export type Tone = "ok" | "pending";
+export interface SwUnit { unit: string; label: string; value: string | null; tone: Tone }
 
 export interface SkillsDashboard {
-  kpi: { latestFull: number | null; submitted: number; listeningPct: number | null };
-  resume: { title: string; href: string; answered: number; total: number } | null;
-  suggest: { part: number; pct: number; href: string } | null;
+  kpi: { latestFull: number | null; submitted: number; listeningPct: number | null; swGraded: number };
+  resume: { title: string; href: string; answered: number; total: number; at: string } | null;
+  /** remaining = số đề của Part đó (P5–7: số đề Full Test) chưa làm */
+  suggest: { part: number; pct: number; href: string; remaining: number } | null;
   parts: PartStat[];
   skills: { listening: SkillStat; reading: SkillStat; speaking: SkillStat; writing: SkillStat };
   full: FullStrip[];
   trend: { at: string; total: number; listening: number | null; reading: number | null }[];
-  progressKpi: { best: number | null; gain: number | null; activeDays30: number };
+  progressKpi: { best: number | null; gain: number | null; activeDays30: number; questions: number };
   heatmap: { day: string; count: number }[];
+  /** Mọi unit trong catalog, value null = chưa có bài — chip ở hàng kỹ năng */
+  swUnits: { speaking: SwUnit[]; writing: SwUnit[] };
+  /** Chỉ unit đã có bài — bảng ở Progress */
   sw: { label: string; value: string; tone: Tone }[];
-  recent: { label: string; value: string; href: string; tone: Tone }[];
+  recent: { label: string; mode: string; value: string; href: string; tone: Tone }[];
 }
 
 /** Số câu mỗi part của đề TOEIC — tổng câu của lượt thi trọn đề đang dở. */
@@ -105,6 +114,8 @@ const Q15_SET_SIZE = 5;
 export const vnDay = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
 const pct = (c: number, g: number) => (g > 0 ? Math.round((100 * c) / g) : null);
 const fullHref = (slug: string, n: number) => `/skills/full-tests/${slug}/${n}`;
+const RECENT = 10;
+const modeLabel = (s: RunStatus, m: RunMode) => (s === "in_progress" ? "Đang làm" : m === "real" ? "Thi thử" : "Luyện tập");
 const unitLabel = (skill: SwSub["skill"], unit: string) => `${skill === "speaking" ? "Speaking" : "Writing"} ${unit.toUpperCase()}`;
 
 type Score = { part: number; correct: number; gradable: number; at: Date };
@@ -184,11 +195,11 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
   const open: Open[] = [
     ...parts.filter((r) => r.status === "in_progress").map((r) => {
       const q = catalog.listening[r.part as 1 | 2 | 3 | 4]?.find((t) => t.slug === r.testSlug)?.questions;
-      return { at: r.at, v: { title: `P${r.part} · ${r.title}`, href: r.href, answered: r.answered, total: q ?? Math.max(r.answered, 1) } };
+      return { at: r.at, v: { title: `P${r.part} · ${r.title}`, href: r.href, answered: r.answered, total: q ?? Math.max(r.answered, 1), at: r.at.toISOString() } };
     }),
     ...fulls.filter((f) => f.status === "in_progress").map((f) => {
       const list = f.parts.length ? f.parts : [1, 2, 3, 4, 5, 6, 7];
-      return { at: f.at, v: { title: `Full Test · ${f.title}`, href: f.href, answered: f.answered, total: list.reduce((a, p) => a + (PART_Q[p] ?? 0), 0) } };
+      return { at: f.at, v: { title: `Full Test · ${f.title}`, href: f.href, answered: f.answered, total: list.reduce((a, p) => a + (PART_Q[p] ?? 0), 0), at: f.at.toISOString() } };
     }),
   ].sort((a, b) => b.at.getTime() - a.at.getTime());
   const resume = open[0]?.v ?? null;
@@ -201,14 +212,20 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
   if (weakest) {
     const doneSlugs = new Set(parts.filter((r) => r.status === "done").map((r) => r.testSlug));
     let href: string | null = null;
+    let remaining = 0;
     if (weakest.part <= 4) {
       const list = catalog.listening[weakest.part as 1 | 2 | 3 | 4] ?? [];
-      href = (list.find((t) => !doneSlugs.has(t.slug)) ?? list[0])?.href ?? null;
+      const todo = list.filter((t) => !doneSlugs.has(t.slug));
+      remaining = todo.length;
+      href = (todo[0] ?? list[0])?.href ?? null;
     } else {
       const s = full[0];
-      if (s) href = fullHref(s.slug, s.next ?? 1);
+      if (s) {
+        href = fullHref(s.slug, s.next ?? 1);
+        remaining = s.total - s.done;
+      }
     }
-    if (href) suggest = { part: weakest.part, pct: weakest.pct30!, href };
+    if (href) suggest = { part: weakest.part, pct: weakest.pct30!, href, remaining };
   }
 
   // Writing Q1-5 giờ lưu như bài nộp (theo bộ 5 câu); điểm từng câu tự chấm
@@ -254,6 +271,7 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
     latestFull: withTotal.length ? withTotal[withTotal.length - 1].total : null,
     submitted: parts.filter((r) => r.status === "done").length + doneFulls.length + subs.filter((s) => s.status !== "draft").length,
     listeningPct,
+    swGraded: subs.filter((s) => s.status === "graded").length,
   };
 
   // ── Progress ──
@@ -272,19 +290,14 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
   const activeDays30 = [...perDay.keys()].filter((d) => last30.has(d)).length;
 
   // ── Speaking · Writing theo unit ──
-  const sw: SkillsDashboard["sw"] = [];
-  for (const skill of ["speaking", "writing"] as const) {
-    for (const unit of Object.keys(catalog.sw[skill])) {
-      if (skill === "writing" && unit === "q1-5" && q15Count > 0) {
-        sw.push({ label: unitLabel(skill, unit), value: `${q15Count} câu`, tone: "ok" });
-        continue;
-      }
+  const units = (skill: SwSub["skill"]): SwUnit[] =>
+    Object.keys(catalog.sw[skill]).map((unit) => {
+      const label = unitLabel(skill, unit);
+      if (skill === "writing" && unit === "q1-5" && q15Count > 0) return { unit, label, value: `${q15Count} câu`, tone: "ok" };
       const mine = subs.filter((s) => s.skill === skill && s.unit === unit).sort((a, b) => b.at.getTime() - a.at.getTime());
-      if (!mine.length) continue;
-      const graded = mine.find((s) => s.status === "graded");
-      sw.push({ label: unitLabel(skill, unit), ...subValue(graded ?? mine[0]) });
-    }
-  }
+      if (!mine.length) return { unit, label, value: null, tone: "ok" };
+      return { unit, label, ...subValue(mine.find((s) => s.status === "graded") ?? mine[0]) };
+    });
 
   // ── Gần đây ──
   type Row = SkillsDashboard["recent"][number] & { at: Date };
@@ -292,6 +305,7 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
     ...parts.map((r) => ({
       at: r.at,
       label: `P${r.part} · ${r.title}`,
+      mode: modeLabel(r.status, r.mode),
       href: r.href,
       ...(r.status === "done"
         ? { value: `${r.correct ?? 0}/${r.gradable ?? 0}`, tone: "ok" as Tone }
@@ -300,6 +314,7 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
     ...fulls.map((f) => ({
       at: f.at,
       label: `Full Test · ${f.title}`,
+      mode: modeLabel(f.status, f.mode),
       href: f.href,
       ...(f.status === "done"
         ? { value: f.total != null ? String(f.total) : `${f.correct ?? 0}/${f.gradable ?? 0}`, tone: "ok" as Tone }
@@ -308,14 +323,20 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
     ...subs.map((s) => ({
       at: s.at,
       label: s.title,
+      mode: s.skill === "speaking" ? "Speaking" : "Writing",
       href: "/journal/submissions",
       ...subValue(s),
     })),
   ];
   const recent = rows
     .sort((a, b) => b.at.getTime() - a.at.getTime())
-    .slice(0, 5)
-    .map(({ label, value, href, tone }) => ({ label, value, href, tone }));
+    .slice(0, RECENT)
+    .map(({ label, mode, value, href, tone }) => ({ label, mode, value, href, tone }));
 
-  return { kpi, resume, suggest, parts: partStats, skills, full, trend, progressKpi: { best, gain, activeDays30 }, heatmap, sw, recent };
+  const questions = parts.filter((r) => r.status === "done").reduce((a, r) => a + (r.gradable ?? 0), 0) + doneFulls.reduce((a, f) => a + (f.gradable ?? 0), 0);
+  const swUnits = { speaking: units("speaking"), writing: units("writing") };
+  const sw = [...swUnits.speaking, ...swUnits.writing]
+    .filter((u): u is SwUnit & { value: string } => u.value != null)
+    .map((u) => ({ label: u.label, value: u.value, tone: u.tone }));
+  return { kpi, resume, suggest, parts: partStats, skills, full, trend, progressKpi: { best, gain, activeDays30, questions }, heatmap, swUnits, sw, recent };
 }

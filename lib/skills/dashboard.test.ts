@@ -36,14 +36,14 @@ function input(over: Partial<SkillsInput> = {}): SkillsInput {
 function part(over: Partial<PartRun>): PartRun {
   return {
     skill: "listening", part: 1, testSlug: "p1-a", title: "Test A", href: "/skills/listening/part1/1",
-    status: "done", correct: 5, gradable: 6, answered: 6, at: daysAgo(1), ...over,
+    status: "done", mode: "practice", correct: 5, gradable: 6, answered: 6, at: daysAgo(1), ...over,
   };
 }
 
 function full(over: Partial<FullRun>): FullRun {
   return {
     examSlug: "est-2026", testNumber: 1, title: "Test 1", href: "/skills/full-tests/est-2026/1",
-    status: "done", correct: 150, gradable: 200, total: 700, listening: 380, reading: 320,
+    status: "done", mode: "real", correct: 150, gradable: 200, total: 700, listening: 380, reading: 320,
     partScores: null, parts: [1, 2, 3, 4, 5, 6, 7], answered: 200, at: daysAgo(2), ...over,
   };
 }
@@ -79,7 +79,7 @@ test("resume: lượt dở mới nhất; tổng câu lấy từ catalog / số p
     parts: [part({ status: "in_progress", testSlug: "p3-a", part: 3, correct: null, gradable: null, answered: 18, at: daysAgo(1), title: "CA 5" })],
     fulls: [full({ status: "in_progress", total: null, correct: null, gradable: null, answered: 40, at: daysAgo(3) })],
   }));
-  assert.deepEqual(d.resume, { title: "P3 · CA 5", href: "/skills/listening/part1/1", answered: 18, total: 39 });
+  assert.deepEqual(d.resume, { title: "P3 · CA 5", href: "/skills/listening/part1/1", answered: 18, total: 39, at: daysAgo(1).toISOString() });
 
   const d2 = buildSkillsDashboard(input({
     fulls: [full({ status: "in_progress", total: null, parts: [1, 2], answered: 10 })],
@@ -174,12 +174,12 @@ test("suggest: Part yếu nhất (≥10 câu) → đề chưa làm đầu tiên;
       part({ part: 2, testSlug: "p2-a", correct: 12, gradable: 25 }),
     ],
   }));
-  assert.deepEqual(d.suggest, { part: 2, pct: 48, href: "/skills/listening/part2/2" });
+  assert.deepEqual(d.suggest, { part: 2, pct: 48, href: "/skills/listening/part2/2", remaining: 1 });
 
   const d2 = buildSkillsDashboard(input({
     fulls: [full({ testNumber: 1, partScores: [{ part: 7, correct: 10, gradable: 54 }, { part: 1, correct: 6, gradable: 6 }] })],
   }));
-  assert.deepEqual(d2.suggest, { part: 7, pct: 19, href: "/skills/full-tests/est-2026/2" });
+  assert.deepEqual(d2.suggest, { part: 7, pct: 19, href: "/skills/full-tests/est-2026/2", remaining: 9 });
 
   // Part 1 chỉ 6 câu < 10 ⇒ không đủ căn cứ
   const d3 = buildSkillsDashboard(input({ parts: [part({ correct: 1, gradable: 6 })] }));
@@ -243,4 +243,27 @@ test("writing q1-5: bài nộp theo bộ đề thắng điểm từng câu cũ; 
   }));
   assert.equal(d.skills.writing.done, 2);
   assert.equal(d.sw.find((s) => s.label === "Writing Q1-5")?.value, "đã chấm");
+});
+
+test("số liệu mockup đầu: bài S/W đã chấm, câu đã làm, đơn vị S/W theo catalog", () => {
+  const d = buildSkillsDashboard(input({
+    parts: [part({ correct: 5, gradable: 6 }), part({ status: "in_progress", correct: null, gradable: null, at: daysAgo(0.2) })],
+    fulls: [full({ gradable: 200 })],
+    subs: [sub({ status: "graded", band: 150 }), sub({ testKey: "t2", status: "submitted", band: null })],
+  }));
+  assert.equal(d.kpi.swGraded, 1);
+  assert.equal(d.progressKpi.questions, 206);
+  assert.deepEqual(d.swUnits.speaking.map((u) => [u.unit, u.value]), [["q8-10", null]]);
+  assert.deepEqual(d.swUnits.writing.map((u) => [u.unit, u.value]), [["q1-5", null], ["q8", "150"]]);
+});
+
+test("10 lượt gần nhất kèm chế độ: Thi thử / Luyện tập / Đang làm / Speaking / Writing", () => {
+  const parts = Array.from({ length: 12 }, (_, k) => part({ at: daysAgo(10 + k) }));
+  const d = buildSkillsDashboard(input({
+    parts: [...parts, part({ status: "in_progress", correct: null, gradable: null, answered: 2, at: daysAgo(0.1) })],
+    fulls: [full({ at: daysAgo(0.2) })],
+    subs: [sub({ skill: "speaking", unit: "q8-10", at: daysAgo(0.3) })],
+  }));
+  assert.equal(d.recent.length, 10);
+  assert.deepEqual(d.recent.slice(0, 4).map((r) => r.mode), ["Đang làm", "Thi thử", "Speaking", "Luyện tập"]);
 });

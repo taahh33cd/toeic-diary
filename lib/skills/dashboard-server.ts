@@ -28,6 +28,7 @@ import {
 
 const countAnswers = (a: unknown) => (a && typeof a === "object" && !Array.isArray(a) ? Object.keys(a).length : 0);
 const status = (s: string) => (s === "in_progress" ? "in_progress" : "done") as PartRun["status"];
+const runMode = (config: unknown): PartRun["mode"] => ((config as { mode?: string } | null)?.mode === "real" ? "real" : "practice");
 const shortExam = (title: string) => title.replace(/^PRACTICE TEST\s+/i, "");
 
 /** Danh mục đề: số đề mỗi part Listening, bộ Full Test đang mở, số bộ đề Speaking/Writing. */
@@ -64,7 +65,7 @@ export async function loadSkillsDashboard(userId: string): Promise<SkillsDashboa
         where: { userId },
         orderBy: { updatedAt: "desc" },
         take: 300,
-        select: { skill: true, part: true, testSlug: true, status: true, answers: true, correct: true, gradable: true, completedAt: true, updatedAt: true },
+        select: { skill: true, part: true, testSlug: true, status: true, config: true, answers: true, correct: true, gradable: true, completedAt: true, updatedAt: true },
       })
       .catch((e) => (console.error("[skills/dashboard] part", e), [])),
     prisma.fullTestAttempt
@@ -101,6 +102,7 @@ export async function loadSkillsDashboard(userId: string): Promise<SkillsDashboa
       title: (parsed && practiceTestTitle(parsed.testNumber, parsed.part)) ?? a.testSlug,
       href: parsed ? `/skills/${skill}/part${a.part}/${parsed.testNumber}` : `/skills/${skill}`,
       status: status(a.status),
+      mode: runMode(a.config),
       correct: a.correct,
       gradable: a.gradable,
       answered: countAnswers(a.answers),
@@ -120,6 +122,7 @@ export async function loadSkillsDashboard(userId: string): Promise<SkillsDashboa
       title: shortTestTitle(entry?.title ?? a.testSlug, exam?.title),
       href: n ? `/skills/full-tests/${a.examSlug}/${n}` : "/skills/full-tests",
       status: status(a.status),
+      mode: runMode(a.config),
       correct: a.correct,
       gradable: a.gradable,
       total: a.total,
