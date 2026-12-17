@@ -76,7 +76,7 @@ async function pixabay(q: string, page: number): Promise<FoundImage[]> {
 }
 
 async function openverse(q: string, page: number): Promise<FoundImage[]> {
-  const path = `img_cache/openverse/${khoa(q)}_${page}`;
+  const path = `img_cache/openverse2/${khoa(q)}_${page}`;
   const cached = await docCache<FoundImage[]>(path, CACHE_MS.Openverse);
   if (cached) return cached;
   const u = new URL("https://api.openverse.org/v1/images/");
@@ -90,7 +90,8 @@ async function openverse(q: string, page: number): Promise<FoundImage[]> {
   const d = (await res.json()) as { results?: { url?: string; thumbnail?: string }[] };
   const out: FoundImage[] = (d.results ?? [])
     .filter((r) => r.url && /^https:\/\//.test(r.url))
-    .map((r) => ({ url: r.url!, thumb: r.thumbnail ?? r.url!, src: "Openverse" as const }));
+    // Bản gốc trên Flickr… có khi vài MB: dùng bản thu nhỏ (~600px) của Openverse cho thẻ
+    .map((r) => ({ url: r.thumbnail ?? r.url!, thumb: r.thumbnail ?? r.url!, src: "Openverse" as const }));
   void ghiCache(path, out);
   return out;
 }
