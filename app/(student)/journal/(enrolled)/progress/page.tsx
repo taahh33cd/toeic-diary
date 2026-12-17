@@ -90,24 +90,26 @@ export default function ProgressPage() {
       {!loading && homework.length > 0 && (
         <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 8 }}>
           {/* Tổng kết */}
-          <div style={{ borderRadius: 16, background: "var(--bg-elevated,#FBF7F2)", border: "1px solid var(--border,#DDD0BC)", padding: "12px 16px", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-            <div style={{ flex: 1, minWidth: 140 }}>
-              <div style={{ fontSize: 22, fontWeight: 800, color: "#2C1E0F" }}>{pct}%</div>
-              <div style={{ fontSize: 12, color: "#5E4B38" }}>đã xong · {counts.done}/{counts.all} bài</div>
-              <div style={{ marginTop: 6, height: 6, borderRadius: 9, background: "#EDE3D5", overflow: "hidden" }}>
-                <div style={{ height: "100%", width: `${pct}%`, borderRadius: 9, background: "#4A7C59", transition: "width .6s ease" }} />
+          <div style={{ borderRadius: 16, background: "var(--bg-elevated,#FBF7F2)", border: "1px solid var(--border,#DDD0BC)", padding: "12px 16px", display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 22, fontWeight: 800, color: "#2C1E0F", lineHeight: 1.1 }}>{pct}%</div>
+                <div style={{ fontSize: 12, color: "#5E4B38" }}>đã xong · {counts.done}/{counts.all} bài</div>
               </div>
+              {[
+                { label: "Xong", value: counts.done, color: "#2F5A3B" },
+                { label: "Quá hạn", value: counts.overdue, color: counts.overdue ? "#A3301F" : "#5E4B38" },
+                { label: "Sắp tới", value: counts.future, color: "#2C1E0F" },
+              ].map((s) => (
+                <div key={s.label} style={{ textAlign: "center", minWidth: 52 }}>
+                  <div style={{ fontSize: 17, fontWeight: 800, color: s.color }}>{s.value}</div>
+                  <div style={{ fontSize: 11, color: "#5E4B38", whiteSpace: "nowrap" }}>{s.label}</div>
+                </div>
+              ))}
             </div>
-            {[
-              { label: "Xong", value: counts.done, color: "#2F5A3B" },
-              { label: "Quá hạn", value: counts.overdue, color: counts.overdue ? "#A3301F" : "#5E4B38" },
-              { label: "Sắp tới", value: counts.future, color: "#2C1E0F" },
-            ].map((s) => (
-              <div key={s.label} style={{ textAlign: "center", minWidth: 48 }}>
-                <div style={{ fontSize: 17, fontWeight: 800, color: s.color }}>{s.value}</div>
-                <div style={{ fontSize: 11, color: "#5E4B38" }}>{s.label}</div>
-              </div>
-            ))}
+            <div style={{ height: 6, borderRadius: 9, background: "#EDE3D5", overflow: "hidden" }}>
+              <div style={{ height: "100%", width: `${pct}%`, borderRadius: 9, background: "#4A7C59", transition: "width .6s ease" }} />
+            </div>
           </div>
 
           {/* Bộ lọc */}
