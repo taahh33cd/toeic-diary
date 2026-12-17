@@ -242,7 +242,17 @@ export function ImagePickerDialog({
                 style={{ aspectRatio: "4 / 3", borderRadius: 12, border: `3px solid ${sel ? GREEN : "transparent"}`, background: "#eef2f0" }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.thumb} alt="" loading="lazy" className="w-full h-full" style={{ objectFit: "cover" }} />
+                <img
+                  src={m.thumb}
+                  alt=""
+                  loading="lazy"
+                  className="w-full h-full"
+                  style={{ objectFit: "cover" }}
+                  onError={(e) => {
+                    const b = e.currentTarget.closest("button");
+                    if (b) b.style.display = "none";
+                  }}
+                />
                 <span className="absolute left-1.5 bottom-1.5 text-[10px] font-bold px-1.5 rounded" style={{ background: "rgba(0,0,0,.45)", color: "#fff" }}>
                   {m.src}
                 </span>
