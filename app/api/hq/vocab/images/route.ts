@@ -1,7 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { requireHq } from "@/lib/hq/access";
-import { imageKeywords, pixabayOn, searchImages } from "@/lib/vocab/image-search";
+import { imageKeywords, pixabayOn, rehostImage, searchImages, type FoundImage } from "@/lib/vocab/image-search";
+
+/**
+ * Link ảnh Pixabay (pixabay.com/get/…) chỉ sống khoảng 24 giờ: ảnh Pixabay
+ * được chọn phải tải ngay lên Cloudinary, không đợi tới lúc đăng bộ.
+ */
+async function giuAnh(a: FoundImage): Promise<FoundImage> {
+  if (a.src !== "Pixabay") return a;
+  const url = await rehostImage(a.url);
+  return url ? { ...a, url } : a;
+}
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +26,8 @@ export async function GET(req: NextRequest) {
   const anh = await searchImages(q, page);
   return NextResponse.json({ anh, pixabay: pixabayOn() });
 }
+
+const rehostInput = z.object({ rehost: z.string().url().max(1000) });
 
 const postInput = z.object({
   items: z
@@ -32,7 +44,14 @@ const postInput = z.object({
 export async function POST(req: NextRequest) {
   const gate = await requireHq();
   if (!gate.ok) return NextResponse.json({ error: gate.error }, { status: gate.status });
-  const parsed = postInput.safeParse(await req.json().catch(() => null));
+  const body = await req.json().catch(() => null);
+  // Một ảnh vừa được chọn trong khung đổi ảnh: tải lên Cloudinary
+  const rh = rehostInput.safeParse(body);
+  if (rh.success) {
+    const url = await rehostImage(rh.data.rehost);
+    return NextResponse.json({ url: url ?? rh.data.rehost, saved: !!url });
+  }
+  const parsed = postInput.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "Dữ liệu không hợp lệ" }, { status: 400 });
   const { items } = parsed.data;
 
@@ -42,7 +61,7 @@ export async function POST(req: NextRequest) {
       const ds = [...new Set([...(kws[it.word] ?? []), it.word])];
       for (const q of ds) {
         const anh = await searchImages(q);
-        if (anh.length) return { word: it.word, kws: kws[it.word] ?? [it.word], best: anh[0] };
+        if (anh.length) return { word: it.word, kws: kws[it.word] ?? [it.word], best: await giuAnh(anh[0]) };
       }
       return { word: it.word, kws: kws[it.word] ?? [it.word], best: null };
     })
