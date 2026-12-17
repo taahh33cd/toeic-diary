@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useHomework } from "@/hooks/firebase/useHomework";
 import { useAutoDoneOnMount } from "@/lib/homework/client";
 import { useGoal } from "@/hooks/firebase/useGoal";
@@ -14,7 +14,7 @@ import { useHwViewed } from "@/hooks/firebase/useHwViewed";
 import type { HwFilesForHw, HwViewed } from "@/lib/firebase/types";
 import { awardXp } from "@/lib/xp-client";
 import type { Homework } from "@/lib/firebase/types";
-import { EXAM_LABEL, goalDeadline, goalExamType, goalTotal } from "@/lib/exam-goal";
+import { EXAM_LABEL, goalExamType, goalTotal } from "@/lib/exam-goal";
 import { RoadmapTodayBlock, roadmapLeft, useRoadmapToday } from "@/components/roadmap/TodayBlock";
 import { SavedReviewMission, savedReviewLeft, useSavedReviewDue } from "@/components/vocab/home/SavedReviewMission";
 import { IntentLink as Link } from "@/components/shared/IntentLink";
@@ -39,11 +39,26 @@ function usePackStatus(enabled: boolean): PackStatus {
   return packs;
 }
 
-function packChip(st: PackStatus[string] | undefined, modes: string[]): string {
-  if (!st || (!st.started && st.flipped === 0)) return "Chưa bắt đầu";
-  if (!st.started) return st.learnDone ? `Học ✓ · ${PRACTICE_NAME} 0/${modes.length}` : `Học ${st.flipped} thẻ`;
+/** "Học ✓ · Luyện nhớ ▬▬ 1/2" — tiến độ gói từ vựng thầy giao */
+function PackProgress({ st, modes }: { st: PackStatus[string] | undefined; modes: string[] }) {
+  if (!st || (!st.started && st.flipped === 0)) {
+    return <span style={{ fontSize: 12, color: "#6B5744" }}>Chưa bắt đầu</span>;
+  }
   const n = modes.filter((m) => st.doneModes.includes(m)).length;
-  return `Học ✓ · ${PRACTICE_NAME} ${n}/${modes.length}`;
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, color: "#6B5744" }}>
+      <b style={{ color: st.learnDone ? "#2F5A3B" : "#6B5744" }}>{st.learnDone ? "Học ✓" : `Học ${st.flipped} thẻ`}</b>
+      {(st.learnDone || st.started) && modes.length > 0 && (
+        <>
+          <span>· {PRACTICE_NAME}</span>
+          {modes.map((m) => (
+            <span key={m} aria-hidden="true" style={{ width: 14, height: 6, borderRadius: 9, background: st.doneModes.includes(m) ? "#2F5D80" : "#D9CFC0" }} />
+          ))}
+          <span>{n}/{modes.length}</span>
+        </>
+      )}
+    </span>
+  );
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -92,133 +107,38 @@ const SEC_META: Record<string, { label: string; bg: string; color: string; emoji
   other:     { label: "Khác",         bg: "rgba(160,112,64,.1)", color: "#A07040", emoji: "⭐" },
 };
 
-// ─── Progress ring ────────────────────────────────────────────────────────────
-
-function ProgressRing({
-  pct, done, color,
-}: { pct: number; done: boolean; color: string }) {
-  // Animate from 0 on first mount; then follow live changes immediately
-  const [displayed, setDisplayed] = useState(0);
-  const isFirst = useRef(true);
-
-  useEffect(() => {
-    if (isFirst.current) {
-      isFirst.current = false;
-      const id = setTimeout(() => setDisplayed(done ? 100 : pct), 60);
-      return () => clearTimeout(id);
-    }
-    setDisplayed(done ? 100 : pct);
-  }, [pct, done]);
-
-  const r = 18, circ = 2 * Math.PI * r;
-  return (
-    <div style={{ flexShrink: 0, position: "relative", width: 44, height: 44 }}>
-      <svg width="44" height="44" style={{ position: "absolute", top: 0, left: 0, transform: "rotate(-90deg)" }}>
-        <circle cx="22" cy="22" r={r} fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth="3" />
-        <circle
-          cx="22" cy="22" r={r} fill="none"
-          stroke={color} strokeWidth="3"
-          strokeDasharray={circ}
-          strokeDashoffset={circ - (circ * displayed) / 100}
-          style={{ transition: "stroke-dashoffset 0.65s ease" }}
-        />
-      </svg>
-      <div style={{
-        position: "absolute", inset: 0,
-        display: "flex", alignItems: "center", justifyContent: "center",
-        fontSize: done ? "1rem" : ".68rem",
-        fontWeight: 700,
-        color,
-      }}>
-        {done ? "✓" : `${Math.round(displayed)}%`}
-      </div>
-    </div>
-  );
-}
-
 // ─── Homework card ────────────────────────────────────────────────────────────
-
-// ─── G11: Congrats Popup ─────────────────────────────────────────────────────
-
-function CongratsPopup({ onClose }: { onClose: () => void }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      style={{
-        position: "fixed", inset: 0, zIndex: 200,
-        background: "rgba(44,30,15,.6)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-      }}
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ scale: 0.82, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.82, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        style={{
-          background: "#FBF7F2",
-          width: "calc(100vw - 3rem)",
-          maxWidth: 340,
-          padding: "2rem 1.5rem",
-          textAlign: "center",
-          boxShadow: "0 12px 40px rgba(44,30,15,.2)",
-        }}
-        onClick={e => e.stopPropagation()}
-      >
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 400, damping: 18, delay: 0.1 }}
-          style={{ fontSize: "2.8rem", marginBottom: ".5rem" }}
-        >
-          🎉
-        </motion.div>
-        <div style={{ fontSize: "1.3rem", fontWeight: 700, color: "#2C1E0F", marginBottom: ".4rem" }}>
-          Hoàn thành!
-        </div>
-        <p style={{ fontSize: ".85rem", color: "#9A8672", marginBottom: "1.25rem" }}>
-          Bạn đã hoàn thành 100% nhiệm vụ ngày hôm nay. Tuyệt vời! 💪
-        </p>
-        <button
-          onClick={onClose}
-          style={{
-            background: "#C4622D", color: "#fff",
-            border: "none", padding: ".65rem 2rem",
-            fontWeight: 700, fontSize: ".9rem",
-            cursor: "pointer",
-          }}
-        >
-          Đóng
-        </button>
-      </motion.div>
-    </motion.div>
-  );
-}
 
 // ─── Homework card ────────────────────────────────────────────────────────────
 
 function HwCard({
-  hw, isCurrent, studentCode, submitted, submittedUrl, dayLinkUrl, onDone, allSubmissions, hwFilesForHw, hwViewedForHw, packs,
+  hw, isCurrent, studentCode, submitted, submittedUrl, dayLinkUrl, onCelebrate, allSubmissions, hwFilesForHw, hwViewedForHw, packs,
 }: {
   packs: PackStatus;
   hw: Homework; isCurrent: boolean; studentCode: string;
   submitted: boolean; submittedUrl?: string; dayLinkUrl?: string;
-  onDone?: () => void;
+  /** Tick xong việc cuối: true khi bắt đầu ăn mừng, false khi xong (để danh sách giữ thẻ lại tới lúc đó) */
+  onCelebrate?: (hwId: string, on: boolean) => void;
   allSubmissions: Record<string, { ticked?: boolean; auto?: boolean }>;
   hwFilesForHw: HwFilesForHw;
   hwViewedForHw?: HwViewed;
 }) {
-  const [open, setOpen] = useState(isCurrent);
+  // Bài đang làm mở sẵn; bài đã xong thì đóng
+  const [open, setOpen] = useState(() => isCurrent && !calcHwIsDone(hw, allSubmissions, {}));
   const [showDescMap, setShowDescMap] = useState<Record<string, boolean>>({});
   const [uploading, setUploading] = useState<number | null>(null);
   const [batch, setBatch] = useState<{ index: number; total: number } | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<{ id: string; url: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [party, setParty] = useState(false);
+  const [whyOpen, setWhyOpen] = useState(false);
+  const [descFull, setDescFull] = useState<Record<string, boolean>>({});
+  const calm = useReducedMotion();
+  const partyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (partyTimer.current) clearTimeout(partyTimer.current);
+  }, []);
 
   // ── Nhận xét của giáo viên (hwViewed/{code}/{hwId}) ──
   const fileNotes = hwViewedForHw?.fileNotes ?? {};
@@ -271,7 +191,6 @@ function HwCard({
   useEffect(() => {
     if (!isMountedRef2.current) { isMountedRef2.current = true; return; }
     if (allItemsChecked) {
-      onDone?.();
       // Trigger Firebase Cloud Function A2 → push notification to admin
       saveProgress(studentCode, hw.date, {
         done: totalItems,
@@ -284,19 +203,36 @@ function HwCard({
   const isFuture  = hw.date > td;
   const ringPct = totalItems > 0 ? (checkedCount / totalItems) * 100 : 0;
 
-  // Status class → colors
-  const statusColors = isDone
-    ? { header: "linear-gradient(135deg,#f2f9f5,#e8f5ee)", calDay: "#4A7C59", calSub: "#4A7C59", label: "#4A7C59", ring: "#4A7C59", divider: "rgba(74,124,89,.3)", border: "rgba(74,124,89,.35)" }
-    : isOverdue
-    ? { header: "linear-gradient(135deg,#fdf2f0,#fae8e5)", calDay: "#B03A2A", calSub: "#B03A2A", label: "#B03A2A", ring: "#B03A2A", divider: "rgba(176,58,42,.25)", border: "rgba(176,58,42,.35)" }
-    : isCurrent
-    ? { header: "linear-gradient(135deg,#2C1E0F,#3D2A10)", calDay: "#E8885C", calSub: "rgba(255,255,255,.45)", label: "#fff", ring: "#C4622D", divider: "rgba(196,98,45,.3)", border: "rgba(196,98,45,.3)" }
-    : isFuture
-    ? { header: "#faf7f2", calDay: "#2C1E0F", calSub: "#9A8672", label: "#2C1E0F", ring: "#9A8672", divider: "var(--border,#DDD0BC)", border: "var(--border,#DDD0BC)" }
-    : { header: "var(--bg-elevated,#FBF7F2)", calDay: "#2C1E0F", calSub: "#9A8672", label: "#2C1E0F", ring: "#9A8672", divider: "var(--border,#DDD0BC)", border: "var(--border,#DDD0BC)" };
+  const deadline = hw.endDate ?? hw.date;
+  const daysLate = isOverdue ? Math.max(1, Math.round((Date.parse(td) - Date.parse(deadline)) / 86_400_000)) : 0;
+  const green = isDone || party;
+  const tone = green ? "done" : isFuture ? "future" : isCurrent ? "current" : "plain";
 
   const dateLabel = startDate.toLocaleDateString("vi-VN", { day: "numeric", month: "long" });
   const endLabel  = endDate ? endDate.toLocaleDateString("vi-VN", { day: "numeric", month: "numeric" }) : null;
+  const status = green
+    ? { text: party && !isDone ? "Xong bài!" : "Hoàn thành", bg: "#CFE2D4", color: "#2F5A3B" }
+    : isOverdue
+      ? { text: `Quá hạn ${daysLate} ngày`, bg: "#FBE3DF", color: "#A3301F" }
+      : isFuture
+        ? { text: "Sắp tới", bg: "#EFE7DA", color: "#5E4B38" }
+        : endDate
+          ? { text: `Hạn ${endDate.toLocaleDateString("vi-VN", { weekday: "short" })} ${endLabel}`, bg: "#F6E3D6", color: "#8A3B12" }
+          : null;
+  const tile = green
+    ? { bg: "#CFE2D4", color: "#2F5A3B" }
+    : tone === "current"
+      ? { bg: "#F6E3D6", color: "#8A3B12" }
+      : isOverdue
+        ? { bg: "#FBE3DF", color: "#A3301F" }
+        : { bg: "#EFE7DA", color: "#2C1E0F" };
+  const cardLook: React.CSSProperties = green
+    ? { background: party ? "#E6EFE8" : "#F3F8F4", border: `${party ? 2 : 1}px solid ${party ? "#4A7C59" : "rgba(74,124,89,.35)"}` }
+    : tone === "current"
+      ? { background: "var(--bg-elevated,#FBF7F2)", border: "2px solid #C4622D", boxShadow: "0 6px 18px rgba(196,98,45,.14)" }
+      : tone === "future"
+        ? { background: "transparent", border: "1.5px dashed #CDBEA8" }
+        : { background: "var(--bg-elevated,#FBF7F2)", border: "1px solid var(--border,#DDD0BC)" };
 
   async function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? []);
@@ -364,138 +300,87 @@ function HwCard({
       return next;
     });
     if (newVal) {
+      try { navigator.vibrate?.(12); } catch {}
+      // Tick việc cuối: giữ thẻ lại trong danh sách để kịp ăn mừng rồi mới chuyển vào "Đã xong".
+      if (totalItems > 0 && checkedCount + 1 === totalItems) {
+        onCelebrate?.(hw.id, true);
+        setParty(true);
+        partyTimer.current = setTimeout(() => {
+          setParty(false);
+          onCelebrate?.(hw.id, false);
+        }, calm ? 700 : 1700);
+      }
       saveSubmission(studentCode, fbKey, { ticked: true, updatedAt: new Date().toISOString() });
     } else {
       removeSubmission(studentCode, fbKey);
     }
   }
 
+  const CONF = ["#C4622D", "#2F5D80", "#E0A93B", "#4A7C59", "#B03A2A"];
+  const title = hw.title || `${dateLabel}${endLabel ? ` → ${endLabel}` : ""}`;
+
   return (
-    <div style={{
-      background: "var(--bg-elevated,#FBF7F2)",
-      border: `1px solid ${statusColors.border}`,
-      borderRadius: 20,
-      marginBottom: ".7rem",
-      overflow: "hidden",
-    }}>
+    <div style={{ ...cardLook, borderRadius: 18, overflow: "hidden", transition: "background .4s, border-color .4s, box-shadow .4s" }}>
       {/* ── Header ── */}
-      <div
+      <button
+        type="button"
         onClick={() => setOpen(v => !v)}
-        style={{
-          display: "flex", alignItems: "center", gap: ".9rem",
-          padding: ".85rem 1.1rem",
-          cursor: "pointer", userSelect: "none",
-          background: statusColors.header,
-          borderBottom: open ? `1px solid ${statusColors.divider}` : "1px solid transparent",
-          transition: "background .15s",
-        }}
+        aria-expanded={open}
+        style={{ all: "unset", boxSizing: "border-box", width: "100%", cursor: "pointer", padding: "14px", display: "flex", flexDirection: "column", gap: 10, position: "relative" }}
       >
-        {/* Calendar widget */}
-        <div style={{ flexShrink: 0, width: 52, textAlign: "center", padding: ".3rem .2rem" }}>
-          <div style={{
-            fontFamily: "'Lora', Georgia, serif",
-            fontSize: "1.9rem", fontWeight: 700, lineHeight: 1,
-            color: statusColors.calDay,
-          }}>
-            {startDate.getDate()}
+        {party && !calm && CONF.concat(CONF, CONF.slice(0, 4)).map((c, k) => (
+          <motion.span
+            key={k}
+            aria-hidden="true"
+            initial={{ x: 0, y: 0, opacity: 1, rotate: 0 }}
+            animate={{ x: (k % 2 ? 1 : -1) * (12 + ((k * 7) % 40)), y: -36 - ((k * 13) % 46), opacity: 0, rotate: 260 }}
+            transition={{ duration: 0.9, ease: "easeOut", delay: (k % 4) * 0.04 }}
+            style={{ position: "absolute", left: `${8 + k * 6.2}%`, top: 34, width: 8, height: 8, borderRadius: k % 3 ? 2 : 9, background: c, pointerEvents: "none" }}
+          />
+        ))}
+        <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+          {/* Ô ngày nhỏ */}
+          <div style={{ width: 46, flexShrink: 0, textAlign: "center", borderRadius: 12, padding: "6px 0", background: tile.bg, color: tile.color, transition: "background .4s, color .4s" }}>
+            <div style={{ fontSize: 11, fontWeight: 700 }}>{startDate.toLocaleDateString("vi-VN", { weekday: "short" })}</div>
+            <div style={{ fontSize: 20, fontWeight: 800, lineHeight: 1.1 }}>{startDate.getDate()}</div>
+            <div style={{ fontSize: 10 }}>thg {startDate.getMonth() + 1}</div>
           </div>
-          <div style={{
-            fontSize: ".6rem", textTransform: "uppercase", letterSpacing: ".08em",
-            color: statusColors.calSub, marginTop: ".05rem",
-          }}>
-            Tháng {startDate.getMonth() + 1}
-          </div>
-          <div style={{
-            fontSize: ".62rem", fontWeight: 600, marginTop: ".08rem",
-            color: statusColors.calSub,
-          }}>
-            {startDate.toLocaleDateString("vi-VN", { weekday: "short" })}
-          </div>
-        </div>
-
-        {/* Divider */}
-        <div style={{ width: 1, height: 44, background: statusColors.divider, flexShrink: 0 }} />
-
-        {/* Content */}
-        <div style={{ flex: 1, minWidth: 0 }}>
-          {hw.title && (
-            <div style={{
-              fontSize: ".92rem", fontWeight: 700,
-              color: statusColors.label,
-              whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
-              marginBottom: ".1rem",
-            }}>
-              {hw.title}
+          <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 5 }}>
+            <div style={{ fontWeight: 800, fontSize: 16, lineHeight: 1.3, color: "var(--text-primary,#2C1E0F)", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}>
+              {title}
             </div>
-          )}
-          <div style={{
-            fontSize: hw.title ? ".76rem" : ".92rem",
-            fontWeight: hw.title ? 400 : 600,
-            color: hw.title
-              ? (isCurrent && !isDone ? "rgba(255,255,255,.55)" : "#9A8672")
-              : statusColors.label,
-            whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
-            marginBottom: ".2rem",
-          }}>
-            {dateLabel}{endLabel ? ` → ${endLabel}` : ""}
+            <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: "#6B5744" }}>
+              {status && (
+                <motion.span
+                  key={status.text}
+                  initial={calm ? false : { scale: 0.7, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  style={{ fontSize: 11, fontWeight: 800, borderRadius: 6, padding: "2px 7px", background: status.bg, color: status.color, whiteSpace: "nowrap" }}
+                >
+                  {status.text}
+                </motion.span>
+              )}
+              <span>
+                {checkedCount}/{totalItems} việc
+                {sections.length > 0 && ` · ${sections.map(sec => SEC_META[sec].label).join(", ")}`}
+              </span>
+              {noteCount > 0 ? (
+                <span style={{ fontWeight: 700, color: "#A24E20" }}>· Thầy đã nhận xét</span>
+              ) : teacherViewed ? (
+                <span style={{ color: "#2F5A3B" }}>· Thầy đã xem</span>
+              ) : null}
+            </div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
-            {isDone && (
-              <span style={{
-                fontSize: ".6rem", fontWeight: 700, padding: ".18rem .5rem",
-                background: "rgba(74,124,89,.15)", color: "#4A7C59",
-              }}>
-                ✓ Hoàn thành
-              </span>
-            )}
-            {isOverdue && !isDone && (
-              <span style={{
-                fontSize: ".6rem", fontWeight: 700, padding: ".18rem .5rem",
-                background: "rgba(176,58,42,.15)", color: "#B03A2A",
-              }}>
-                Quá hạn
-              </span>
-            )}
-            {isCurrent && !isDone && (
-              <span style={{
-                fontSize: ".6rem", fontWeight: 700, padding: ".18rem .5rem",
-                background: "#C4622D", color: "#fff",
-              }}>
-                HIỆN TẠI
-              </span>
-            )}
-            {noteCount > 0 ? (
-              <span style={{
-                fontSize: ".6rem", fontWeight: 700, padding: ".18rem .5rem",
-                background: "#C4622D", color: "#fff",
-              }}>
-                💬 GV nhận xét{noteCount > 1 ? ` (${noteCount})` : ""}
-              </span>
-            ) : teacherViewed && (
-              <span style={{
-                fontSize: ".6rem", fontWeight: 700, padding: ".18rem .5rem",
-                background: "rgba(74,124,89,.15)", color: "#4A7C59",
-              }}>
-                👁 GV đã xem
-              </span>
-            )}
-            <span style={{ fontSize: ".7rem", color: isCurrent ? "rgba(255,255,255,.45)" : "#9A8672" }}>
-              {totalItems} nhiệm vụ
-            </span>
-          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5744" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" style={{ marginTop: 4, flexShrink: 0, transition: "transform .25s", transform: open ? "rotate(180deg)" : "none" }}>
+            <path d="M6 9l6 6 6-6" />
+          </svg>
         </div>
-
-        {/* Progress ring */}
-        <ProgressRing pct={isDone ? 100 : ringPct} done={isDone} color={statusColors.ring} />
-
-        {/* Toggle */}
-        <span style={{
-          fontSize: ".7rem", color: isCurrent ? "rgba(255,255,255,.3)" : "#9A8672",
-          transition: "transform .2s",
-          transform: open ? "rotate(180deg)" : "none",
-          flexShrink: 0,
-        }}>▼</span>
-      </div>
+        {!isFuture && totalItems > 0 && (
+          <div style={{ height: 6, borderRadius: 9, background: "#EDE3D5", overflow: "hidden" }}>
+            <div style={{ height: "100%", borderRadius: 9, width: `${green ? 100 : ringPct}%`, background: green ? "#4A7C59" : "#C4622D", transition: "width .5s ease, background .4s" }} />
+          </div>
+        )}
+      </button>
 
       {/* ── Body ── */}
       <AnimatePresence initial={false}>
@@ -505,18 +390,268 @@ function HwCard({
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
+          transition={{ duration: calm ? 0 : 0.28, ease: [0.4, 0, 0.2, 1] }}
           style={{ overflow: "hidden" }}
         >
-        <div style={{ padding: ".9rem 1.1rem 1.1rem" }}>
+        <div style={{ borderTop: "1px solid #EAE0D1" }}>
 
-          {/* ── File gallery + upload ── */}
-          <div style={{ marginBottom: ".9rem", border: "1px solid var(--border,#DDD0BC)", background: "var(--bg-primary,#F5EFE6)" }}>
-            <div style={{ padding: ".4rem .75rem", borderBottom: "1px solid var(--border,#DDD0BC)", fontSize: ".6rem", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#9A8672", display: "flex", alignItems: "center", gap: ".4rem" }}>
-              📎 BẰNG CHỨNG <span style={{ fontWeight: 400, opacity: .6 }}>(khuyến khích)</span>
+          {/* ── Nhận xét của thầy: đọc trước tiên ── */}
+          {(teacherViewed || noteCount > 0) && (
+            <div style={{ padding: "12px 14px 0" }}>
+              {/* ── Nhận xét của giáo viên (chỉ đọc) ── */}
+              {(teacherViewed || noteCount > 0) && (() => {
+                const legacyUrl = dayLinkUrl ?? submittedUrl;
+                const known = [
+                  ...Object.entries(hwFilesForHw).map(([id, f]) => ({ id, url: f.url })),
+                  ...(legacyUrl ? [{ id: "__legacy__", url: legacyUrl }] : []),
+                ];
+                const knownIds = new Set(known.map(k => k.id));
+                const items = [
+                  ...known.map(k => ({ ...k, note: fileNotes[k.id] })),
+                  // Nhận xét còn sót của file đã xoá: vẫn hiện để không mất lời thầy.
+                  ...Object.entries(fileNotes)
+                    .filter(([id]) => !knownIds.has(id))
+                    .map(([id, note]) => ({ id, url: undefined as string | undefined, note })),
+                ].filter(x => x.note?.text?.trim());
+
+                return (
+                  <div style={{ border: "1px solid rgba(196,98,45,.35)", background: "rgba(196,98,45,.06)", borderRadius: 12, overflow: "hidden" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: ".4rem", flexWrap: "wrap", padding: ".4rem .6rem", borderBottom: items.length || generalNote ? "1px solid rgba(196,98,45,.25)" : "none" }}>
+                      <span style={{ fontSize: ".6rem", fontWeight: 700, letterSpacing: ".08em", color: "#C4622D" }}>
+                        NHẬN XÉT CỦA THẦY
+                      </span>
+                      {teacherViewed && (
+                        <span style={{ fontSize: ".62rem", color: "#4A7C59", fontWeight: 600 }}>
+                          ✓ Thầy đã xem · {new Date(hwViewedForHw!.viewedAt).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
+                        </span>
+                      )}
+                    </div>
+
+                    {generalNote && (
+                      <div style={{ padding: ".5rem .6rem", borderBottom: items.length ? "1px solid rgba(196,98,45,.18)" : "none" }}>
+                        <div style={{ fontSize: ".58rem", fontWeight: 700, letterSpacing: ".06em", color: "#9A8672", marginBottom: ".2rem" }}>CHUNG CẢ BUỔI</div>
+                        <div style={{ fontSize: ".82rem", color: "var(--text-primary,#2C1E0F)", whiteSpace: "pre-wrap", lineHeight: 1.5 }}>{generalNote}</div>
+                      </div>
+                    )}
+
+                    {items.map(({ id, url, note }, i) => {
+                      const isVid = !!url && /\.(mp4|mov|avi|webm|mkv)/i.test(url.split("?")[0]);
+                      return (
+                        <div key={id} style={{ display: "flex", gap: ".55rem", padding: ".5rem .6rem", borderTop: i === 0 && !generalNote ? "none" : "1px solid rgba(196,98,45,.18)" }}>
+                          {url ? (
+                            isVid ? (
+                              <button type="button" onClick={() => setLightbox({ id, url })} style={{ width: 44, height: 44, flexShrink: 0, background: "rgba(26,62,128,.08)", border: "1px solid rgba(26,62,128,.25)", cursor: "pointer", fontSize: "1.1rem" }}>🎬</button>
+                            ) : (
+                              <img src={url} alt="" onClick={() => setLightbox({ id, url })} style={{ width: 44, height: 44, objectFit: "cover", flexShrink: 0, cursor: "pointer", border: "1px solid var(--border,#DDD0BC)", display: "block" }} />
+                            )
+                          ) : (
+                            <div style={{ width: 44, height: 44, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,.04)", border: "1px solid var(--border,#DDD0BC)", fontSize: "1rem" }}>📄</div>
+                          )}
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div style={{ fontSize: ".82rem", color: "var(--text-primary,#2C1E0F)", whiteSpace: "pre-wrap", lineHeight: 1.5 }}>{note!.text}</div>
+                            {note!.ts && (
+                              <div style={{ fontSize: ".6rem", color: "#9A8672", marginTop: ".15rem" }}>
+                                {new Date(note!.ts).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+
+                    {!generalNote && items.length === 0 && (
+                      <div style={{ padding: ".45rem .6rem", fontSize: ".75rem", color: "#9A8672", fontStyle: "italic" }}>
+                        Thầy đã xem bài nộp, chưa để lại nhận xét.
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
             </div>
-            <div style={{ padding: ".5rem .75rem", display: "flex", flexDirection: "column", gap: ".5rem" }}>
+          )}
 
+          {/* ── Việc cần làm ── */}
+          {sections.length === 0 ? (
+            <p style={{ padding: "12px 14px", fontSize: ".83rem", color: "#6B5744", fontStyle: "italic" }}>Không có bài tập.</p>
+          ) : (
+            <div style={{ padding: "4px 14px 4px" }}>
+              {sections.map(sec => {
+                const meta = SEC_META[sec];
+                const items = hw[sec] ?? [];
+                return (
+                  <div key={sec} style={{ marginTop: 10 }}>
+                    <p style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 800, letterSpacing: ".07em", textTransform: "uppercase", color: meta.color }}>
+                      <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: meta.color }} />
+                      {meta.label}
+                    </p>
+                    {items.map((item, i) => {
+                      const key = `${sec}-${i}`;
+                      const isChecked = checked[key] ?? false;
+                      const descKey = `${key}-desc`;
+                      const showDesc = showDescMap[descKey] ?? !isChecked;
+                      const pack = isPack(item);
+                      const packSt = pack ? packs[`${hw.id}:${item.deckId}`] : undefined;
+                      const auto = allSubmissions[`${hw.id}_${sec}_${i}`]?.auto;
+                      const descLong = (item.desc ?? "").replace(/<[^>]+>/g, "").length > 160;
+                      return (
+                        <div key={key} style={{ borderBottom: i < items.length - 1 ? "1px solid #EAE0D1" : "none" }}>
+                          <div
+                            style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "10px 0", cursor: pack ? "default" : "pointer" }}
+                            onClick={() => toggleItem(sec, i)}
+                          >
+                            {/* Ô tick 24px, vùng bấm 44px */}
+                            <button
+                              type="button"
+                              disabled={pack}
+                              aria-pressed={isChecked}
+                              aria-label={pack ? "Tự đánh dấu khi làm xong bài trên web" : isChecked ? "Bỏ đánh dấu" : "Đánh dấu đã làm"}
+                              onClick={e => { e.stopPropagation(); toggleItem(sec, i); }}
+                              style={{ all: "unset", width: 44, height: 44, margin: "-10px -10px -10px -10px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, cursor: pack ? "default" : "pointer" }}
+                            >
+                              <motion.span
+                                style={{
+                                  width: 24, height: 24, borderRadius: 7, boxSizing: "border-box",
+                                  border: isChecked ? "2px solid #4A7C59" : `2px solid ${pack ? "#D9CFC0" : "#B9AA95"}`,
+                                  background: isChecked ? "#4A7C59" : "transparent",
+                                  display: "flex", alignItems: "center", justifyContent: "center",
+                                  transition: "background .2s, border-color .2s",
+                                }}
+                                animate={isChecked && !calm ? { scale: [0.7, 1.2, 1] } : { scale: 1 }}
+                                transition={{ duration: 0.32, times: [0, 0.55, 1] }}
+                              >
+                                {isChecked && (
+                                  <svg width="13" height="10" viewBox="0 0 10 8" fill="none" aria-hidden="true">
+                                    <motion.path
+                                      d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
+                                      initial={calm ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.2, ease: "easeOut" }}
+                                    />
+                                  </svg>
+                                )}
+                              </motion.span>
+                            </button>
+
+                            <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
+                              {/* Gạch ngang chạy từ trái sang khi tick */}
+                              <span
+                                style={{
+                                  fontSize: 15, fontWeight: 600, lineHeight: 1.4, overflowWrap: "anywhere",
+                                  color: isChecked ? "#7A6652" : "var(--text-primary,#2C1E0F)",
+                                  backgroundImage: "linear-gradient(currentColor, currentColor)",
+                                  backgroundRepeat: "no-repeat", backgroundPosition: "0 58%",
+                                  backgroundSize: isChecked ? "100% 1.5px" : "0% 1.5px",
+                                  WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone",
+                                  transition: calm ? "none" : "background-size .35s ease, color .3s",
+                                }}
+                                dangerouslySetInnerHTML={{ __html: item.text }}
+                              />
+                              {(item.personal || pack || item.catalogId || item.deckId || item.desc) && (
+                                <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                                  {item.personal && (
+                                    <span title="Thầy giao riêng cho bạn, dựa trên phần bạn còn yếu" style={{ fontSize: 11, fontWeight: 700, borderRadius: 6, padding: "2px 7px", background: "rgba(176,122,26,.12)", color: "#8A5A0C" }}>
+                                      Bài riêng
+                                    </span>
+                                  )}
+                                  {pack && !isChecked && <PackProgress st={packSt} modes={item.modes ?? []} />}
+                                  {(item.catalogId || item.deckId) && (pack ? isChecked : true) && (
+                                    <span title="Làm xong bài trên web là tự được đánh dấu" style={{ fontSize: 11, fontWeight: 700, color: "#2F5A3B" }}>
+                                      {isChecked && auto ? "✓ Hệ thống ghi nhận" : "Tự chấm"}
+                                    </span>
+                                  )}
+                                  {item.desc && (
+                                    <button
+                                      type="button"
+                                      onClick={e => { e.stopPropagation(); setShowDescMap(prev => ({ ...prev, [descKey]: !showDesc })); }}
+                                      aria-expanded={showDesc}
+                                      style={{ all: "unset", cursor: "pointer", fontSize: 12, fontWeight: 700, color: meta.color, padding: "4px 0" }}
+                                    >
+                                      {showDesc ? "Ẩn hướng dẫn ▴" : "Hướng dẫn ▾"}
+                                    </button>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+
+                            {pack && (
+                              <Link
+                                href={packPath(item.deckId!, hw.id)}
+                                onClick={e => e.stopPropagation()}
+                                style={{
+                                  flexShrink: 0, minHeight: 40, padding: "0 12px", borderRadius: 10, display: "flex", alignItems: "center",
+                                  fontSize: 13, fontWeight: 800, textDecoration: "none", whiteSpace: "nowrap",
+                                  background: isChecked ? "transparent" : "#C4622D",
+                                  color: isChecked ? "#2F5A3B" : "#fff",
+                                  border: isChecked ? "1px solid rgba(74,124,89,.4)" : "none",
+                                }}
+                              >
+                                {isChecked ? "Xem lại" : packSt?.started || packSt?.flipped ? "Làm tiếp" : "Làm bài"}
+                              </Link>
+                            )}
+                            {item.link && !pack && !isChecked && (
+                              <a
+                                href={item.link} target="_blank" rel="noopener noreferrer"
+                                onClick={e => e.stopPropagation()}
+                                style={{ flexShrink: 0, minHeight: 40, padding: "0 12px", borderRadius: 10, display: "flex", alignItems: "center", fontSize: 13, fontWeight: 800, textDecoration: "none", whiteSpace: "nowrap", background: "#C4622D", color: "#fff" }}
+                              >
+                                {LINK_LABEL[sec] ?? "Mở link ↗"}
+                              </a>
+                            )}
+                          </div>
+
+                          {/* Hướng dẫn: tự mở khi chưa xong, tự thu lại khi đã tick */}
+                          <AnimatePresence initial={false}>
+                            {item.desc && showDesc && (
+                              <motion.div
+                                key="desc"
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: calm ? 0 : 0.22, ease: [0.4, 0, 0.2, 1] }}
+                                style={{ overflow: "hidden" }}
+                              >
+                                <div style={{ margin: "0 0 10px 36px", padding: "8px 10px", borderRadius: 10, background: `${meta.color}0D` }}>
+                                  <div
+                                    style={{
+                                      fontSize: 13, color: "var(--text-secondary,#6B4C30)", lineHeight: 1.6,
+                                      ...(descLong && !descFull[descKey] ? { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" as const, overflow: "hidden" } : {}),
+                                    }}
+                                    dangerouslySetInnerHTML={{ __html: item.desc }}
+                                  />
+                                  {descLong && (
+                                    <button
+                                      type="button"
+                                      onClick={() => setDescFull(prev => ({ ...prev, [descKey]: !prev[descKey] }))}
+                                      style={{ all: "unset", cursor: "pointer", marginTop: 4, fontSize: 12, fontWeight: 700, color: meta.color, padding: "4px 0" }}
+                                    >
+                                      {descFull[descKey] ? "Thu gọn" : "Xem thêm"}
+                                    </button>
+                                  )}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* ── Bằng chứng: không bắt buộc, để cuối ── */}
+          <div style={{ borderTop: "1px solid #EAE0D1", marginTop: 8, padding: "12px 14px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <p style={{ flex: 1, fontSize: 11, fontWeight: 800, letterSpacing: ".07em", color: "#5E4B38" }}>BẰNG CHỨNG · KHÔNG BẮT BUỘC</p>
+              <button type="button" onClick={() => setWhyOpen(v => !v)} aria-expanded={whyOpen} style={{ all: "unset", cursor: "pointer", fontSize: 12, fontWeight: 700, color: "#8A3B12", padding: "6px 0" }}>
+                Vì sao?
+              </button>
+            </div>
+            {whyOpen && (
+              <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--text-primary,#2C1E0F)", padding: "8px 10px", borderRadius: 10, background: "rgba(196,98,45,.08)" }}>
+                Chụp ảnh / quay video hoặc ghi âm lại bài đã làm (vở, giáo trình, ảnh màn hình…) rồi tải lên đây. Thầy xem được và nhận xét ngay trên từng ảnh.
+              </p>
+            )}
               {/* Gallery: new files + old Storage file from dayLinks */}
               {(() => {
                 const oldStorageUrl = (dayLinkUrl ?? submittedUrl);
@@ -592,76 +727,6 @@ function HwCard({
                 );
               })()}
 
-              {/* ── Nhận xét của giáo viên (chỉ đọc) ── */}
-              {(teacherViewed || noteCount > 0) && (() => {
-                const legacyUrl = dayLinkUrl ?? submittedUrl;
-                const known = [
-                  ...Object.entries(hwFilesForHw).map(([id, f]) => ({ id, url: f.url })),
-                  ...(legacyUrl ? [{ id: "__legacy__", url: legacyUrl }] : []),
-                ];
-                const knownIds = new Set(known.map(k => k.id));
-                const items = [
-                  ...known.map(k => ({ ...k, note: fileNotes[k.id] })),
-                  // Nhận xét còn sót của file đã xoá: vẫn hiện để không mất lời thầy.
-                  ...Object.entries(fileNotes)
-                    .filter(([id]) => !knownIds.has(id))
-                    .map(([id, note]) => ({ id, url: undefined as string | undefined, note })),
-                ].filter(x => x.note?.text?.trim());
-
-                return (
-                  <div style={{ border: "1px solid rgba(196,98,45,.35)", background: "rgba(196,98,45,.06)" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: ".4rem", flexWrap: "wrap", padding: ".4rem .6rem", borderBottom: items.length || generalNote ? "1px solid rgba(196,98,45,.25)" : "none" }}>
-                      <span style={{ fontSize: ".6rem", fontWeight: 700, letterSpacing: ".08em", color: "#C4622D" }}>
-                        💬 NHẬN XÉT CỦA GIÁO VIÊN
-                      </span>
-                      {teacherViewed && (
-                        <span style={{ fontSize: ".62rem", color: "#4A7C59", fontWeight: 600 }}>
-                          ✓ Thầy đã xem · {new Date(hwViewedForHw!.viewedAt).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
-                        </span>
-                      )}
-                    </div>
-
-                    {generalNote && (
-                      <div style={{ padding: ".5rem .6rem", borderBottom: items.length ? "1px solid rgba(196,98,45,.18)" : "none" }}>
-                        <div style={{ fontSize: ".58rem", fontWeight: 700, letterSpacing: ".06em", color: "#9A8672", marginBottom: ".2rem" }}>CHUNG CẢ BUỔI</div>
-                        <div style={{ fontSize: ".82rem", color: "var(--text-primary,#2C1E0F)", whiteSpace: "pre-wrap", lineHeight: 1.5 }}>{generalNote}</div>
-                      </div>
-                    )}
-
-                    {items.map(({ id, url, note }, i) => {
-                      const isVid = !!url && /\.(mp4|mov|avi|webm|mkv)/i.test(url.split("?")[0]);
-                      return (
-                        <div key={id} style={{ display: "flex", gap: ".55rem", padding: ".5rem .6rem", borderTop: i === 0 && !generalNote ? "none" : "1px solid rgba(196,98,45,.18)" }}>
-                          {url ? (
-                            isVid ? (
-                              <button type="button" onClick={() => setLightbox({ id, url })} style={{ width: 44, height: 44, flexShrink: 0, background: "rgba(26,62,128,.08)", border: "1px solid rgba(26,62,128,.25)", cursor: "pointer", fontSize: "1.1rem" }}>🎬</button>
-                            ) : (
-                              <img src={url} alt="" onClick={() => setLightbox({ id, url })} style={{ width: 44, height: 44, objectFit: "cover", flexShrink: 0, cursor: "pointer", border: "1px solid var(--border,#DDD0BC)", display: "block" }} />
-                            )
-                          ) : (
-                            <div style={{ width: 44, height: 44, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,.04)", border: "1px solid var(--border,#DDD0BC)", fontSize: "1rem" }}>📄</div>
-                          )}
-                          <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ fontSize: ".82rem", color: "var(--text-primary,#2C1E0F)", whiteSpace: "pre-wrap", lineHeight: 1.5 }}>{note!.text}</div>
-                            {note!.ts && (
-                              <div style={{ fontSize: ".6rem", color: "#9A8672", marginTop: ".15rem" }}>
-                                {new Date(note!.ts).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-
-                    {!generalNote && items.length === 0 && (
-                      <div style={{ padding: ".45rem .6rem", fontSize: ".75rem", color: "#9A8672", fontStyle: "italic" }}>
-                        Thầy đã xem bài nộp, chưa để lại nhận xét.
-                      </div>
-                    )}
-                  </div>
-                );
-              })()}
-
               {/* Backward compat: old Drive link (non-Storage, read-only) */}
               {(dayLinkUrl || submittedUrl) && (() => {
                 const fileUrl = (dayLinkUrl ?? submittedUrl)!;
@@ -677,13 +742,12 @@ function HwCard({
               {/* Hidden file input */}
               <input ref={fileInputRef} type="file" accept="image/*,video/mp4,video/quicktime" multiple style={{ display: "none" }} onChange={handleFileSelect} />
 
-              {/* Upload button OR progress */}
               {uploading !== null ? (
                 <div>
-                  <div style={{ fontSize: ".68rem", color: "#9A8672", marginBottom: ".2rem" }}>
+                  <div style={{ fontSize: 12, color: "#6B5744", marginBottom: 4 }}>
                     {batch && batch.total > 1 ? `Đang tải ${batch.index}/${batch.total} · ${uploading}%…` : `Đang tải lên ${uploading}%…`}
                   </div>
-                  <div style={{ height: 3, background: "rgba(0,0,0,.08)", overflow: "hidden" }}>
+                  <div style={{ height: 4, borderRadius: 9, background: "rgba(0,0,0,.08)", overflow: "hidden" }}>
                     <div style={{ height: "100%", background: "#C4622D", width: `${uploading}%`, transition: "width .3s ease" }} />
                   </div>
                 </div>
@@ -691,231 +755,16 @@ function HwCard({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  style={{ width: "100%", padding: ".6rem .75rem", border: "1.5px dashed var(--border,#DDD0BC)", background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: ".45rem" }}
+                  style={{ width: "100%", minHeight: 52, borderRadius: 12, border: "1.5px dashed #CDBEA8", background: "transparent", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2, padding: "6px 10px" }}
                 >
-                  <span style={{ fontSize: ".9rem" }}>📤</span>
-                  <span style={{ fontSize: ".78rem", fontWeight: 600, color: "var(--text-primary,#2C1E0F)" }}>Thêm ảnh / video</span>
-                  <span style={{ fontSize: ".62rem", color: "#9A8672" }}>· Chọn nhiều file · Ảnh ≤5MB · Video ≤100MB</span>
+                  <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 700, color: "var(--text-primary,#2C1E0F)" }}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                    Thêm ảnh / video
+                  </span>
+                  <span style={{ fontSize: 11, color: "#6B5744" }}>Chọn nhiều file · Ảnh ≤5MB · Video ≤100MB</span>
                 </button>
               )}
-            </div>
           </div>
-
-          {/* ── Section groups ── */}
-          {sections.length === 0 ? (
-            <p style={{ fontSize: ".83rem", color: "#9A8672", fontStyle: "italic" }}>Không có bài tập.</p>
-          ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: ".85rem" }}>
-              {sections.map(sec => {
-                const meta = SEC_META[sec];
-                const items = hw[sec] ?? [];
-                const isPractice = sec === "practice";
-                return (
-                  <div key={sec} style={{ borderRadius: "0.75rem", overflow: "hidden", border: `1.5px solid ${meta.color}30` }}>
-                    {/* Section header */}
-                    <div style={{
-                      display: "flex", alignItems: "center", gap: ".5rem",
-                      padding: ".45rem .75rem",
-                      background: `${meta.color}14`, borderBottom: `1px solid ${meta.color}25`,
-                    }}>
-                      <span style={{ width: "0.625rem", height: "0.625rem", borderRadius: "50%", flexShrink: 0, background: meta.color }} />
-                      <span style={{ fontSize: ".63rem", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: meta.color }}>
-                        {meta.label}
-                      </span>
-                    </div>
-
-                    {/* Items */}
-                    <div style={{ padding: ".55rem .75rem", display: "flex", flexDirection: "column", gap: ".4rem", background: "var(--bg-primary,#F5EFE6)" }}>
-                      {items.map((item, i) => {
-                        const key = `${sec}-${i}`;
-                        const isChecked = checked[key] ?? false;
-                        const descKey = `${key}-desc`;
-                        const showDesc = showDescMap[descKey] ?? !isChecked;
-                        const pack = isPack(item);
-                        const packSt = pack ? packs[`${hw.id}:${item.deckId}`] : undefined;
-                        return (
-                          <div
-                            key={key}
-                            style={{
-                              border: isChecked ? "1px solid rgba(74,124,89,.4)" : `1px solid ${meta.color}25`,
-                              background: isChecked ? "rgba(74,124,89,.06)" : `${meta.color}05`,
-                              transition: "all .15s",
-                            }}
-                          >
-                            {/* Main row */}
-                            <div
-                              style={{
-                                display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".5rem .75rem",
-                                padding: ".5rem .75rem",
-                                cursor: pack ? "default" : "pointer",
-                                opacity: isChecked ? 0.78 : 1,
-                              }}
-                              onClick={() => toggleItem(sec, i)}
-                            >
-                              {/* Checkbox */}
-                              <motion.div
-                                style={{
-                                  flexShrink: 0, width: 16, height: 16,
-                                  border: isChecked ? "none" : "1.5px solid #9A8672",
-                                  background: isChecked ? "#4A7C59" : "transparent",
-                                  display: "flex", alignItems: "center", justifyContent: "center",
-                                }}
-                                animate={isChecked ? { scale: [0.8, 1.15, 1] } : { scale: 1 }}
-                                transition={{ duration: 0.2, times: [0, 0.5, 1] }}
-                              >
-                                {isChecked && (
-                                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                                    <motion.path
-                                      d="M1 4L3.5 6.5L9 1"
-                                      stroke="white"
-                                      strokeWidth="1.5"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      initial={{ pathLength: 0 }}
-                                      animate={{ pathLength: 1 }}
-                                      transition={{ duration: 0.15, ease: "easeOut" }}
-                                    />
-                                  </svg>
-                                )}
-                              </motion.div>
-
-                              {/* Text */}
-                              <span style={{
-                                flex: "1 1 12rem", minWidth: 0, overflowWrap: "anywhere", fontSize: ".86rem", fontWeight: 500,
-                                textDecoration: isChecked ? "line-through" : "none",
-                                color: isChecked ? "#9A8672" : "var(--text-primary,#2C1E0F)",
-                                transition: "all .2s",
-                              }}
-                                dangerouslySetInnerHTML={{ __html: item.text }}
-                              />
-
-                              {item.personal && (
-                                <span
-                                  title="Thầy giao riêng cho bạn, dựa trên phần bạn còn yếu"
-                                  style={{
-                                    flexShrink: 0, fontSize: ".66rem", fontWeight: 600,
-                                    padding: ".15rem .45rem", whiteSpace: "nowrap",
-                                    background: "rgba(176,122,26,.12)", color: "#9A6A12",
-                                  }}
-                                >
-                                  🎯 Bài riêng
-                                </span>
-                              )}
-
-                              {/* Bài trong web: hệ thống tự đánh dấu khi làm xong */}
-                              {pack && !isChecked && (
-                                <span
-                                  title="Làm xong Học + Luyện nhớ là tự được đánh dấu"
-                                  style={{
-                                    flexShrink: 0, fontSize: ".66rem", fontWeight: 600,
-                                    padding: ".15rem .45rem", whiteSpace: "nowrap",
-                                    background: "rgba(59,110,168,.1)", color: "#3B6EA8",
-                                  }}
-                                >
-                                  {packChip(packSt, item.modes ?? [])}
-                                </span>
-                              )}
-
-                              {(item.catalogId || item.deckId) && (pack ? isChecked : true) && (
-                                <span
-                                  title="Làm xong bài trên web là tự được đánh dấu"
-                                  style={{
-                                    flexShrink: 0, fontSize: ".66rem", fontWeight: 600,
-                                    padding: ".15rem .45rem", whiteSpace: "nowrap",
-                                    background: "rgba(74,124,89,.12)", color: "#4A7C59",
-                                  }}
-                                >
-                                  {isChecked && allSubmissions[`${hw.id}_${sec}_${i}`]?.auto ? "✓ Hệ thống ghi nhận" : "⚡ Tự chấm"}
-                                </span>
-                              )}
-
-                              {/* Gói từ vựng: mở trong journal, cùng tab */}
-                              {pack && (
-                                <Link
-                                  href={packPath(item.deckId!, hw.id)}
-                                  onClick={e => e.stopPropagation()}
-                                  style={{
-                                    flexShrink: 0, fontSize: ".72rem", fontWeight: 600,
-                                    padding: ".2rem .65rem",
-                                    background: isChecked ? "transparent" : "var(--orange,#C4622D)",
-                                    color: isChecked ? "#4A7C59" : "#fff",
-                                    border: isChecked ? "1px solid rgba(74,124,89,.4)" : "none",
-                                    textDecoration: "none", whiteSpace: "nowrap",
-                                  }}
-                                >
-                                  {isChecked ? "Xem lại" : packSt?.started || packSt?.flipped ? "Làm tiếp →" : "Làm bài →"}
-                                </Link>
-                              )}
-
-                              {/* Link button */}
-                              {item.link && !pack && (
-                                <a
-                                  href={item.link} target="_blank" rel="noopener noreferrer"
-                                  onClick={e => e.stopPropagation()}
-                                  style={{
-                                    flexShrink: 0, fontSize: ".72rem", fontWeight: 600,
-                                    padding: ".2rem .65rem",
-                                    background: "var(--orange,#C4622D)", color: "#fff",
-                                    textDecoration: "none", whiteSpace: "nowrap",
-                                    opacity: isChecked ? 0.4 : 1,
-                                    pointerEvents: isChecked ? "none" : "auto",
-                                  }}
-                                >
-                                  {LINK_LABEL[sec] ?? "Mở link ↗"}
-                                </a>
-                              )}
-
-                              {/* Desc toggle button */}
-                              {item.desc && (
-                                <button
-                                  type="button"
-                                  onClick={e => { e.stopPropagation(); setShowDescMap(prev => ({ ...prev, [descKey]: !prev[descKey] })); }}
-                                  style={{
-                                    flexShrink: 0, fontSize: ".68rem", fontWeight: 600,
-                                    padding: ".2rem .55rem",
-                                    border: `1px solid ${showDesc ? meta.color : "var(--border,#DDD0BC)"}`,
-                                    background: showDesc ? `${meta.color}14` : "transparent",
-                                    color: showDesc ? meta.color : "#9A8672",
-                                    cursor: "pointer", whiteSpace: "nowrap",
-                                  }}
-                                >
-                                  {showDesc ? "Ẩn hướng dẫn" : "Xem hướng dẫn"}
-                                </button>
-                              )}
-                            </div>
-
-                            {/* Desc expanded */}
-                            <AnimatePresence initial={false}>
-                              {item.desc && showDesc && (
-                                <motion.div
-                                  key="desc"
-                                  initial={{ height: 0, opacity: 0 }}
-                                  animate={{ height: "auto", opacity: 1 }}
-                                  exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-                                  style={{ overflow: "hidden" }}
-                                >
-                                  <div
-                                    style={{
-                                      padding: ".5rem .75rem .6rem 2.5rem",
-                                      borderTop: `1px solid ${meta.color}20`,
-                                      fontSize: ".78rem", color: "var(--text-secondary,#6B4C30)", lineHeight: 1.6,
-                                      background: `${meta.color}08`,
-                                    }}
-                                    dangerouslySetInnerHTML={{ __html: item.desc }}
-                                  />
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </div>
         </motion.div>
       )}
@@ -989,7 +838,22 @@ export function MissionsPanel({
   // Đối chiếu bài làm trong web → tự đánh dấu các mục lấy từ kho bài.
   useAutoDoneOnMount(!!studentCode);
   const packs = usePackStatus(!!studentCode && homework.some((h) => SECTIONS.some((s) => (h[s] ?? []).some((it) => isPack(it)))));
-  const [showCongrats, setShowCongrats] = useState(false); // G11
+  // Thẻ đang ăn mừng: giữ ở nhóm "Cần làm" thêm chút cho kịp hiệu ứng
+  const [holding, setHolding] = useState<Set<string>>(new Set());
+  const [showDone, setShowDone] = useState(false);
+  const [justDone, setJustDone] = useState(0);
+  const calm = useReducedMotion();
+  const celebrate = useCallback((id: string, on: boolean) => {
+    setHolding((h) => {
+      const n = new Set(h);
+      if (on) n.add(id);
+      else n.delete(id);
+      return n;
+    });
+    if (!on) {
+      setJustDone((k) => k + 1);
+    }
+  }, []);
   const loading = !!studentCode && (hwLoading || goalLoading || subLoading);
 
   const td = today();
@@ -1069,83 +933,111 @@ export function MissionsPanel({
           </div>
         ) : (
           <>
-            {/* Lưu ý về bằng chứng: gấp lại, học viên đọc một lần là đủ */}
-            <details style={{ marginBottom: "1.25rem" }}>
-              <summary
-                style={{
-                  cursor: "pointer",
-                  fontSize: ".75rem",
-                  color: "#9A8672",
-                  padding: ".35rem 0",
-                  listStyle: "none",
-                }}
-              >
-                📸 Vì sao phải nộp bằng chứng? <span style={{ textDecoration: "underline" }}>Xem</span>
-              </summary>
-              <p
-                style={{
-                  fontSize: ".8rem",
-                  color: "var(--text-primary,#2C1E0F)",
-                  lineHeight: 1.5,
-                  padding: ".7rem .9rem",
-                  background: "rgba(196,98,45,.08)",
-                  border: "1px solid rgba(196,98,45,.3)",
-                  marginTop: ".35rem",
-                }}
-              >
-                Với mỗi phần bài tập, hãy chụp ảnh / quay video hoặc ghi âm lại toàn bộ bài đã
-                làm (vở, giáo trình, ảnh chụp màn hình…) và tải lên mục <strong>Bằng chứng</strong>{" "}
-                để được ghi nhận.
-              </p>
-            </details>
-
-            {/* G11: Congrats popup */}
-            <AnimatePresence>
-              {showCongrats && <CongratsPopup onClose={() => setShowCongrats(false)} />}
-            </AnimatePresence>
-
             {homework.length === 0 ? (
-              <div style={{
-                padding: "3rem 1.5rem", textAlign: "center",
-                border: "1px solid var(--border,#DDD0BC)",
-                background: "var(--bg-elevated,#FBF7F2)",
-              }}>
+              <div style={{ padding: "2rem 1.5rem", textAlign: "center", borderRadius: 18, border: "1px solid var(--border,#DDD0BC)", background: "var(--bg-elevated,#FBF7F2)" }}>
                 <p style={{ fontWeight: 600, color: "var(--text-primary,#2C1E0F)" }}>Chưa có bài tập</p>
-                <p style={{ fontSize: ".82rem", color: "#9A8672", marginTop: ".4rem" }}>
-                  Bài tập sẽ xuất hiện khi giáo viên giao.
-                </p>
+                <p style={{ fontSize: ".82rem", color: "#6B5744", marginTop: ".4rem" }}>Bài tập sẽ xuất hiện khi giáo viên giao.</p>
               </div>
-            ) : (
-              <motion.div
-                initial="hidden"
-                animate="visible"
-                variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
-              >
-                {homework.map((hw, i) => (
-                  <motion.div
-                    key={`${hw.date}-${i}`}
-                    variants={{
-                      hidden:  { opacity: 0, y: 12 },
-                      visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.4, 0, 0.2, 1] } },
-                    }}
-                  >
-                    <HwCard
-                      hw={hw}
-                      isCurrent={hw === currentHw}
-                      studentCode={studentCode}
-                      submitted={!!submissions[hw.date]?.ticked}
-                      submittedUrl={submissions[hw.date]?.url}
-                      dayLinkUrl={dlMap[hw.id]?.link}
-                      onDone={() => setShowCongrats(true)}
-                      allSubmissions={submissions}
-                      hwFilesForHw={hwFiles[hw.id] ?? {}}
-                      hwViewedForHw={hwViewed[hw.id]}
-                      packs={packs}
-                    />
-                  </motion.div>
-                ))}
-              </motion.div>
-            )}
+            ) : (() => {
+              const isDoneHw = (hw: Homework) => calcHwIsDone(hw, submissions, dlMap);
+              const active = homework.filter((hw) => !isDoneHw(hw) || holding.has(hw.id));
+              const done = homework.filter((hw) => isDoneHw(hw) && !holding.has(hw.id));
+              // Bài xong quá 30 ngày chỉ còn ở trang Tiến độ
+              const cutoff = new Date(Date.parse(td) - 30 * 86_400_000).toISOString().slice(0, 10);
+              const doneRecent = done.filter((hw) => (hw.endDate ?? hw.date) >= cutoff);
+              const doneOld = done.length - doneRecent.length;
+              const card = (hw: Homework) => (
+                <HwCard
+                  hw={hw}
+                  isCurrent={hw === currentHw}
+                  studentCode={studentCode}
+                  submitted={!!submissions[hw.date]?.ticked}
+                  submittedUrl={submissions[hw.date]?.url}
+                  dayLinkUrl={dlMap[hw.id]?.link}
+                  onCelebrate={celebrate}
+                  allSubmissions={submissions}
+                  hwFilesForHw={hwFiles[hw.id] ?? {}}
+                  hwViewedForHw={hwViewed[hw.id]}
+                  packs={packs}
+                />
+              );
+              return (
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: ".07em", color: "#5E4B38" }}>
+                    BÀI THẦY GIAO{active.length ? ` · ${active.length} CẦN LÀM` : ""}
+                  </p>
+                  {active.length === 0 && (
+                    <div style={{ padding: "1rem", borderRadius: 18, background: "#E6EFE8", color: "#2F5A3B", fontWeight: 700, fontSize: 14, textAlign: "center" }}>
+                      Đã xong hết bài thầy giao. Giỏi lắm!
+                    </div>
+                  )}
+                  <AnimatePresence initial={false}>
+                    {active.map((hw) => (
+                      <motion.div
+                        key={hw.id}
+                        layout={!calm}
+                        initial={calm ? false : { opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={calm ? { opacity: 0 } : { opacity: 0, scale: 0.94, height: 0, marginTop: -12, transition: { duration: 0.35, ease: [0.4, 0, 0.2, 1] } }}
+                        transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+                      >
+                        {card(hw)}
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+
+                  {done.length > 0 && (
+                    <motion.div layout={!calm} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                      <button
+                        type="button"
+                        onClick={() => setShowDone((v) => !v)}
+                        aria-expanded={showDone}
+                        style={{ all: "unset", boxSizing: "border-box", width: "100%", minHeight: 48, borderRadius: 14, background: "#E6EFE8", padding: "12px 14px", display: "flex", gap: 10, alignItems: "center", cursor: "pointer" }}
+                      >
+                        <span aria-hidden="true" style={{ width: 24, height: 24, borderRadius: "50%", background: "#4A7C59", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 800 }}>✓</span>
+                        <span style={{ flex: 1, fontWeight: 700, fontSize: 14, color: "#2F5A3B" }}>Đã xong · {done.length} bài</span>
+                        <AnimatePresence>
+                          {justDone > 0 && !showDone && (
+                            <motion.span
+                              key={justDone}
+                              initial={calm ? false : { scale: 0.4, opacity: 0 }}
+                              animate={{ scale: [1.25, 1], opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.4 }}
+                              style={{ fontSize: 12, fontWeight: 800, color: "#fff", background: "#4A7C59", borderRadius: 99, padding: "1px 7px" }}
+                            >
+                              +1
+                            </motion.span>
+                          )}
+                        </AnimatePresence>
+                        <span style={{ fontSize: 13, fontWeight: 700, color: "#2F5A3B" }}>{showDone ? "Ẩn ▴" : "Xem ▾"}</span>
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {showDone && (
+                          <motion.div
+                            key="done-list"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: calm ? 0 : 0.28, ease: [0.4, 0, 0.2, 1] }}
+                            style={{ overflow: "hidden", display: "flex", flexDirection: "column", gap: 10 }}
+                          >
+                            {doneRecent.map((hw) => (
+                              <div key={hw.id}>{card(hw)}</div>
+                            ))}
+                            {doneOld > 0 && (
+                              <Link href="/journal/progress" style={{ fontSize: 13, color: "#5E4B38", textAlign: "center", padding: "6px 0" }}>
+                                {doneOld} bài cũ hơn 30 ngày · xem ở <u>Tiến độ</u>
+                              </Link>
+                            )}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </motion.div>
+                  )}
+                </div>
+              );
+            })()}
           </>
         )}
       </div>
