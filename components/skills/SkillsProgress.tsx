@@ -7,8 +7,8 @@ import { Card, Kpis, PartBars, h3, muted, reveal } from "./SkillsDashboard";
 const ACCENT = "var(--skills-accent)";
 const SERIES = [
   { key: "total", label: "Total", color: ACCENT, dash: undefined },
-  { key: "listening", label: "L", color: "#00a888", dash: "2 4" },
-  { key: "reading", label: "R", color: "#f47230", dash: "8 4" },
+  { key: "listening", label: "Listening", color: "#00a888", dash: "2 4" },
+  { key: "reading", label: "Reading", color: "#f47230", dash: "8 4" },
 ] as const;
 
 const ddmm = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).slice(5).split("-").reverse().join("/");
@@ -94,25 +94,29 @@ function Heatmap({ days }: { days: SkillsDashboard["heatmap"] }) {
 const rowGrid = { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: "8px 12px", alignItems: "center", fontSize: FS.xs } as const;
 const toneColor = (t: "ok" | "pending") => (t === "pending" ? "var(--skills-warn)" : "var(--text-primary)");
 
+const linkSt = { display: "inline-flex", alignItems: "center", gap: 4, fontSize: FS.xs, color: ACCENT, fontWeight: 700, textDecoration: "none" } as const;
+
 export function SkillsProgress({ d }: { d: SkillsDashboard }) {
   const nextFull = d.full[0];
   const startHref = nextFull?.next ? nextFull.tests[nextFull.next - 1].href : "/skills/full-tests";
   const hasParts = d.parts.some((p) => p.pct30 != null);
+  const gain = d.progressKpi.gain;
   return (
     <main style={{ maxWidth: 1080, margin: "0 auto", width: "100%", padding: "clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 1.75rem) 3.5rem", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "1rem" }}>
       <div {...reveal(0)}>
         <Kpis
           items={[
-            { label: "Cao nhất", value: d.progressKpi.best },
-            { label: "Tăng", value: d.progressKpi.gain, prefix: d.progressKpi.gain != null && d.progressKpi.gain > 0 ? "+" : "", color: d.progressKpi.gain != null && d.progressKpi.gain > 0 ? "var(--accent-green)" : undefined },
-            { label: "Ngày luyện · 30", value: d.progressKpi.activeDays30 },
+            { label: "Điểm cao nhất", value: d.progressKpi.best },
+            { label: "So với đề đầu", value: gain, prefix: gain != null && gain > 0 ? "+" : "", color: gain != null && gain > 0 ? "var(--accent-green)" : undefined },
+            { label: "Câu đã làm", value: d.progressKpi.questions },
+            { label: "Ngày luyện / 30", value: d.progressKpi.activeDays30 },
           ]}
         />
       </div>
 
       <Card i={1}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <span style={h3}>Điểm Full Test</span>
+          <span style={h3}>Điểm Full Test theo thời gian</span>
           {d.trend.length >= 2 && <Legend />}
         </div>
         <ScoreTrend trend={d.trend} startHref={startHref} />
@@ -120,53 +124,57 @@ export function SkillsProgress({ d }: { d: SkillsDashboard }) {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1rem" }}>
         <Card i={2}>
-          <span style={h3}>Theo Part · 30 ngày</span>
-          {hasParts ? <PartBars parts={d.parts} showDelta hideEmpty /> : <span style={muted}>–</span>}
+          <span style={h3}>Từng Part · 30 ngày gần nhất</span>
+          {hasParts ? <PartBars parts={d.parts} showDelta hideEmpty /> : <span style={muted}>Chưa có lượt nào trong 30 ngày.</span>}
+          <span style={muted}>↑↓ so với 30 ngày trước đó · gộp luyện Part và Full Test</span>
         </Card>
         <Card i={3}>
           <span style={h3}>Lịch luyện · 12 tuần</span>
           <Heatmap days={d.heatmap} />
           <span style={{ ...muted, display: "inline-flex", alignItems: "center", gap: 5 }}>
-            <Flame size={14} color="var(--skills-warn)" aria-hidden /> {d.progressKpi.activeDays30} ngày
+            <Flame size={14} color="var(--skills-warn)" aria-hidden /> {d.progressKpi.activeDays30} ngày luyện trong 30 ngày
           </span>
+          <span style={muted}>Mỗi ô một ngày · đậm hơn là nhiều lượt hơn</span>
         </Card>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1rem" }}>
         <Card i={4}>
-          <span style={h3}>Speaking · Writing</span>
+          <span style={h3}>Speaking và Writing</span>
           {d.sw.length ? (
             <div style={rowGrid}>
               {d.sw.map((r) => (
                 <div key={r.label} style={{ display: "contents" }}>
                   <span style={{ color: "var(--text-secondary)" }}>{r.label}</span>
-                  <strong style={{ color: toneColor(r.tone), fontVariantNumeric: "tabular-nums" }}>{r.value}</strong>
+                  <strong style={{ color: toneColor(r.tone), fontVariantNumeric: "tabular-nums" }}>{/^\d+$/.test(r.value) ? `band ${r.value}` : r.value}</strong>
                 </div>
               ))}
             </div>
           ) : (
-            <Link href="/skills/speaking" style={{ fontSize: FS.xs, color: ACCENT, fontWeight: 700, textDecoration: "none" }}>Bắt đầu →</Link>
+            <span style={muted}>Chưa nộp bài Speaking / Writing nào.</span>
           )}
+          <Link href={d.sw.length ? "/journal/submissions" : "/skills/speaking"} style={{ ...linkSt, marginTop: "auto" }}>
+            {d.sw.length ? "Xem bài nộp" : "Bắt đầu luyện"} <ArrowRight size={13} aria-hidden />
+          </Link>
         </Card>
         <Card i={5}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={h3}>Gần đây</span>
-            <Link href="/journal/scores" style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: FS.xs, color: ACCENT, fontWeight: 700, textDecoration: "none" }}>
-              Tất cả <ArrowRight size={13} aria-hidden />
-            </Link>
-          </div>
+          <span style={h3}>10 lượt gần nhất</span>
           {d.recent.length ? (
-            <div style={rowGrid}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 7, fontSize: FS.xs }}>
               {d.recent.map((r, k) => (
-                <Link key={k} href={r.href} style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: 12, alignItems: "center", textDecoration: "none" }}>
+                <Link key={k} href={r.href} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto auto", gap: 12, alignItems: "center", textDecoration: "none" }}>
                   <span style={{ color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.label}</span>
-                  <strong style={{ color: toneColor(r.tone), fontVariantNumeric: "tabular-nums" }}>{r.value}</strong>
+                  <span style={{ color: "var(--text-muted)", whiteSpace: "nowrap" }}>{r.mode}</span>
+                  <strong style={{ color: toneColor(r.tone), fontVariantNumeric: "tabular-nums", minWidth: 44, textAlign: "right" }}>{r.value}</strong>
                 </Link>
               ))}
             </div>
           ) : (
-            <span style={muted}>–</span>
+            <span style={muted}>Chưa có lượt làm bài nào.</span>
           )}
+          <Link href="/journal/scores" style={{ ...linkSt, marginTop: "auto" }}>
+            Toàn bộ lịch sử ở Kết quả <ArrowRight size={13} aria-hidden />
+          </Link>
         </Card>
       </div>
     </main>

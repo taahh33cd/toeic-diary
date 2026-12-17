@@ -284,7 +284,7 @@ function FullStripRow({ s }: { s: FullStrip }) {
             : isNext
             ? { border: `1.5px solid ${ACCENT}`, color: ACCENT }
             : { background: "var(--bg-elevated)", color: "var(--text-muted)" };
-          const value = t.best != null ? String(t.best) : t.done ? "✓" : isNext ? (t.inProgress ? "Làm tiếp" : "Làm") : "–";
+          const value = t.best != null ? String(t.best) : t.done ? "✓" : isNext ? (t.inProgress ? "Tiếp" : "Làm") : "–";
           const tip = t.best != null ? `Test ${t.n} · ${t.best} điểm` : t.done ? `Test ${t.n} · đã làm (chưa đủ 7 part)` : t.inProgress ? `Test ${t.n} · đang làm` : `Test ${t.n} · chưa làm`;
           return (
             <Link key={t.n} href={t.href} title={tip} aria-label={tip} className="rd-tile" style={{ ...look, borderRadius: 9, padding: "6px 2px", display: "flex", flexDirection: "column", alignItems: "center", gap: 1, textDecoration: "none" }}>
