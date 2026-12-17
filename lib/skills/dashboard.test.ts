@@ -267,3 +267,15 @@ test("10 lượt gần nhất kèm chế độ: Thi thử / Luyện tập / Đan
   assert.equal(d.recent.length, 10);
   assert.deepEqual(d.recent.slice(0, 4).map((r) => r.mode), ["Đang làm", "Thi thử", "Speaking", "Luyện tập"]);
 });
+
+test("Bài S/W đã chấm đếm theo bộ đề khác nhau, nộp lại cùng bộ không cộng dồn", () => {
+  const d = buildSkillsDashboard(input({
+    subs: [
+      sub({ unit: "q1-5", testKey: "easy-6", status: "graded", band: null }),
+      sub({ unit: "q1-5", testKey: "easy-6", status: "graded", band: null }),
+      sub({ unit: "q1-5", testKey: "easy-1", status: "graded", band: 70 }),
+      sub({ unit: "q8", testKey: "t1", status: "submitted", band: null }),
+    ],
+  }));
+  assert.equal(d.kpi.swGraded, 2);
+});

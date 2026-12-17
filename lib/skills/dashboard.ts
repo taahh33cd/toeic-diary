@@ -271,7 +271,7 @@ export function buildSkillsDashboard(i: SkillsInput): SkillsDashboard {
     latestFull: withTotal.length ? withTotal[withTotal.length - 1].total : null,
     submitted: parts.filter((r) => r.status === "done").length + doneFulls.length + subs.filter((s) => s.status !== "draft").length,
     listeningPct,
-    swGraded: subs.filter((s) => s.status === "graded").length,
+    swGraded: new Set(subs.filter((s) => s.status === "graded").map((s) => `${s.skill}|${s.unit}|${s.testKey}`)).size,
   };
 
   // ── Progress ──

@@ -293,15 +293,23 @@
   .theme-skills .rd-tile, .theme-skills .rd-btn { transition: none; }
   .theme-skills .rd-tile:hover, .theme-skills .rd-btn:hover { transform: none; }
 }
-/* Overview: điện thoại xếp Làm tiếp → kỹ năng → Full Test → Theo Part; ≥1024px hai cột */
+/* Overview (bố cục B): cột chính = hàng kỹ năng + Full Test, cột phải dính = Làm tiếp.
+   Điện thoại: Làm tiếp lên đầu. */
 .sk-grid { display: flex; flex-direction: column; gap: 1rem; }
-.sk-grid > .sk-resume { order: 1; } .sk-grid > .sk-skills { order: 2; }
-.sk-grid > .sk-full   { order: 3; } .sk-grid > .sk-parts  { order: 4; }
+.sk-grid > .sk-resume { order: 1; } .sk-grid > .sk-main { order: 2; }
 @media (min-width: 1024px) {
-  .sk-grid { display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.25rem 1.75rem; align-items: start; }
-  .sk-grid > .sk-resume { grid-column: 1; grid-row: 1; } .sk-grid > .sk-parts { grid-column: 1; grid-row: 2; }
-  .sk-grid > .sk-skills { grid-column: 2; grid-row: 1; } .sk-grid > .sk-full  { grid-column: 2; grid-row: 2; }
+  .sk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 340px); gap: 1.5rem; align-items: start; }
+  .sk-grid > .sk-main { grid-column: 1; grid-row: 1; }
+  .sk-grid > .sk-resume { grid-column: 2; grid-row: 1; position: sticky; top: 84px; }
 }
+/* Hàng kỹ năng: tên | chip | tiến độ | mũi tên; hẹp thì xếp chồng */
+.sk-row { display: grid; grid-template-columns: 1fr; gap: 0.7rem; align-items: center; }
+@media (min-width: 720px) { .sk-row { grid-template-columns: minmax(130px, 160px) minmax(0, 1fr) minmax(130px, 170px) 16px; gap: 0.9rem; } }
+.sk-row .sk-arrow { display: none; }
+@media (min-width: 720px) { .sk-row .sk-arrow { display: block; } }
+/* Ô Full Test: 5 ô/hàng trên điện thoại, 10 ô từ 640px */
+.sk-ft { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 640px) { .sk-ft { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
 
 /* ─────────────────────────────────────────────────────────
    THEME: GRAMMAR — Tropical Retro (white / green / gold)
