@@ -70,7 +70,7 @@
    "questionStart": 1,
    "questionEnd": 1,
    "audio": "q1-1.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-8/1.png",
+   "image": "/images/full-tests/est-2024/test-8/1.png",
    "transcript": "1. Look at the picture marked #1 in your test book. A. She's taking off her badge. B. She's leaning over a desk. C. She's locking a door. D. She's lifting a bin. [BLANK_AUDIO]",
    "keywords": [],
    "questions": [
@@ -160,7 +160,7 @@
    "questionStart": 4,
    "questionEnd": 4,
    "audio": "q4-4.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-8/4.png",
+   "image": "/images/full-tests/est-2024/test-8/4.png",
    "transcript": "4. Look at the picture marked #4 in your test book. A. One of the workers is opening a display case. B. One of the workers is tying a necktie. C. The workers are behind a counter. D. The workers are grading some customers.",
    "keywords": [],
    "questions": [
@@ -190,7 +190,7 @@
    "questionStart": 5,
    "questionEnd": 5,
    "audio": "q5-5.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-8/5.png",
+   "image": "/images/full-tests/est-2024/test-8/5.png",
    "transcript": "A. Some rocks are piled in a wheelbarrow. B. Some telephone wires are suspended over a road. C. Some benches are occupied. D. Some trees are shading a picnic table.",
    "keywords": [],
    "questions": [
@@ -220,7 +220,7 @@
    "questionStart": 6,
    "questionEnd": 6,
    "audio": "q6-6.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-8/6.png",
+   "image": "/images/full-tests/est-2024/test-8/6.png",
    "transcript": "6. Look at the picture marked number 6 in your test book. A. Some papers have been pinned to a bulletin board. B. A clock has been set on a bedside table. C. A painting has been propped against a chair. D. Some medical equipment has been placed on a shelf.",
    "keywords": [],
    "questions": [

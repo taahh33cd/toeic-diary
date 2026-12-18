@@ -25,7 +25,7 @@
    "questionStart": 1,
    "questionEnd": 1,
    "audio": "q1-1.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-6/1.png",
+   "image": "/images/full-tests/est-2024/test-6/1.png",
    "transcript": "1. Look at the picture marked #1 in your test book. A. She's shoveling snow from a walkway. B. She's using walking sticks. C. She's removing her cap. D. She's drinking from a water bottle.",
    "keywords": [],
    "questions": [
@@ -85,7 +85,7 @@
    "questionStart": 3,
    "questionEnd": 3,
    "audio": "q3-3.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-6/3.png",
+   "image": "/images/full-tests/est-2024/test-6/3.png",
    "transcript": "3. Look at the picture marked #3 in your test book. A. The man is holding a bucket of water. B. The man is replacing a tire. C. The man is watering a tree. D. The man is scrubbing the front of a car. [BLANK_AUDIO]",
    "keywords": [],
    "questions": [
@@ -175,7 +175,7 @@
    "questionStart": 6,
    "questionEnd": 6,
    "audio": "q6-6.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-6/6.png",
+   "image": "/images/full-tests/est-2024/test-6/6.png",
    "transcript": "6. Look at the picture marked number 6 in your test book. A. Some wooden planter boxes have been set next to each other. B. Some wood logs have been piled in a corner. C. The outside walls of a house are made of bricks. D. Some windows are being installed.",
    "keywords": [],
    "questions": [
@@ -2350,7 +2350,7 @@
    "questionStart": 95,
    "questionEnd": 97,
    "audio": "q95-97.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-6/95-97.png",
+   "image": "/images/full-tests/est-2024/test-6/95-97.png",
    "transcript": "Good afternoon, Mr. Kwon, this is Olga Popova from the Smith Theater. You're next on the wait list for theater tickets. On your preference form, you requested four tickets together in either the orchestra or the mid-balcony. Unfortunately, those sections are completely sold out on the date you requested. But I do have four tickets together in the lower balcony for that date. I'll be happy to set aside those tickets if you'd like. I can hold this request for 24 hours. Please call our box office as soon as possible to let me know if you're still interested. Number 95. Who most likely is the speaker? Number 96. How much do tickets in the available section cost? Number 97. What does the listener need to do within 24 hours?",
    "keywords": [],
    "questions": [
@@ -2418,7 +2418,7 @@
    "questionStart": 98,
    "questionEnd": 100,
    "audio": "q98-100.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-6/98-100.png",
+   "image": "/images/full-tests/est-2024/test-6/98-100.png",
    "transcript": "Welcome to this bus tour of the Kensey Harbor. Unfortunately, one of the stops on our itinerary, the museum, is closed, and we won't be able to visit it. The museum had a water pipe burst overnight. It looks like repair and cleanup work will last this whole week. I apologize, since I know many of you were looking forward to seeing the museum's exhibit on local fish. To make up for this, we're providing complimentary meal vouchers so you can enjoy a free lunch, on us, when we get to the area around the cannery. Number 98. Which stop has been canceled? Number 99. Why has a stop been canceled? Number 100. What will the listeners receive?",
    "keywords": [],
    "questions": [

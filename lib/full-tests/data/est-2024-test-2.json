@@ -19,7 +19,7 @@
    "questionStart": 1,
    "questionEnd": 1,
    "audio": "q1-1.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-2/1.png",
+   "image": "/images/full-tests/est-2024/test-2/1.png",
    "transcript": "1. Look at the picture marked #1 in your testbook. A. She's inserting a cord into an outlet. B. She's pressing a button on a machine. C. She's gripping the handle of a drawer. D. She's tacking a notice onto the wall.",
    "keywords": [],
    "questions": [
@@ -79,7 +79,7 @@
    "questionStart": 3,
    "questionEnd": 3,
    "audio": "q3-3.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-2/3.png",
+   "image": "/images/full-tests/est-2024/test-2/3.png",
    "transcript": "3. Look at the picture marked #3 in your test book. A. Some utensils have been discarded in a bin. B. Some bottles are being emptied into a sink. C. A rolling chair has been placed next to a counter. D. Some drawers have been left open.",
    "keywords": [],
    "questions": [
@@ -169,7 +169,7 @@
    "questionStart": 6,
    "questionEnd": 6,
    "audio": "q6-6.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-2/6.png",
+   "image": "/images/full-tests/est-2024/test-2/6.png",
    "transcript": "6. Look at the picture marked number 6 in your test book. A. Some luggage is stacked next to an escalator. B. A suitcase is being lifted onto a shuttle bus. C. Some suitcases are displayed in a shop window. D. A luggage rack has two levels.",
    "keywords": [],
    "questions": [

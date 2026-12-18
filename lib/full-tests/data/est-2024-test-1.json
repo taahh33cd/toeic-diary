@@ -19,7 +19,7 @@
    "questionStart": 1,
    "questionEnd": 1,
    "audio": "q1-1.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-1/1.png",
+   "image": "/images/full-tests/est-2024/test-1/1.png",
    "transcript": "A. She's eating in a picnic area. B. She's waiting in line at a food truck. C. She's wiping off a bench.",
    "keywords": [],
    "questions": [
@@ -44,7 +44,7 @@
    "questionStart": 2,
    "questionEnd": 2,
    "audio": "q2-2.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-1/2.png",
+   "image": "/images/full-tests/est-2024/test-1/2.png",
    "transcript": "A. The man is brushing snow off the roof of a car. B. The man is standing in the snow beside a car. C. The man is shoveling snow from a walkway.",
    "keywords": [],
    "questions": [
@@ -149,7 +149,7 @@
    "questionStart": 6,
    "questionEnd": 6,
    "audio": "q6-6.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-1/6.png",
+   "image": "/images/full-tests/est-2024/test-1/6.png",
    "transcript": "A One of the men is sweeping a patio. B One of the men is replacing some flooring. C A door has been taken off its frame. D A light fixture has been left on the ground.",
    "keywords": [],
    "questions": [
@@ -1575,7 +1575,7 @@
    "questionStart": 62,
    "questionEnd": 64,
    "audio": "q62-64.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-1/62-64.png",
+   "image": "/images/full-tests/est-2024/test-1/62-64.png",
    "transcript": "M-Au: Thanks for calling Customized Concepts. How can I help you? W-Am: My company wants to give every employee a gift, something useful but not too big. Since we're about to host our annual staff basketball tournament, I thought a water bottle might be good. M-Au: We carry a few drink containers. If you're at our Web site, you'll see them under the Lifestyle tab. W-Am: Let me pull it up now... All right. M-Au: I recommend the metal bottle with the wide-mouthed lid. It's easier to clean than the one with the straw. W-Am: OK, thanks. And you could put our company logo on it, right? M-Au: Yes. You'll just need to send me the graphic file. W-Am: I can do that. Number 62. Who is a gift for? Number 63. Look at the graphic. What is the price of the item the man recommends? Number 64. What is the woman going to send to the man?",
    "keywords": [],
    "questions": [
@@ -2323,7 +2323,7 @@
    "questionStart": 95,
    "questionEnd": 97,
    "audio": "q95-97.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-1/95-97.png",
+   "image": "/images/full-tests/est-2024/test-1/95-97.png",
    "transcript": "M-Cn: As mayor of Lakeville, I'm pleased to welcome you to the celebration for our town's newly renovated Lakeville Park. There are a lot of new areas to explore, so we've planned a short hike. We'll be walking around the pond and along the renovated walking trail. We'll end our walk on the hill on the north side of the park. There we'll be having some free snacks and ice cream. For those of you taking photos, don't forget to post them on the city's Web site. We'd like to commemorate this special day. Number 95. According to the speaker, what was recently completed? Number 96. Look at the graphic. Where does the speaker say refreshments will be served? Number 97. What are the listeners reminded to do?",
    "keywords": [],
    "questions": [

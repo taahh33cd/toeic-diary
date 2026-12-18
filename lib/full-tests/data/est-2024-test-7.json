@@ -53,7 +53,7 @@
    "questionStart": 2,
    "questionEnd": 2,
    "audio": "q2-2.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-7/2.png",
+   "image": "/images/full-tests/est-2024/test-7/2.png",
    "transcript": "2. Look at the picture marked #2 in your test book. A. One of the women is pushing a cart towards an exit. B. One of the women is hanging a coat on a hook. C. The women are restocking some store shelves. D. The women are purchasing some groceries.",
    "keywords": [],
    "questions": [
@@ -83,7 +83,7 @@
    "questionStart": 3,
    "questionEnd": 3,
    "audio": "q3-3.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-7/3.png",
+   "image": "/images/full-tests/est-2024/test-7/3.png",
    "transcript": "3. Look at the picture marked #3 in your test book. A. The man is resting his arm on a counter. B. The man is folding his coat. C. A cabinet door has been left open. D. Some stools are being wiped down.",
    "keywords": [],
    "questions": [
@@ -113,7 +113,7 @@
    "questionStart": 4,
    "questionEnd": 4,
    "audio": "q4-4.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-7/4.png",
+   "image": "/images/full-tests/est-2024/test-7/4.png",
    "transcript": "4. Look at the picture marked #4 in your test book. A. Some balconies are decorated with banners. B. Some signs have been posted in front of a building. C. A cafe has been set up on a street corner. D. A tour group is standing outside a building.",
    "keywords": [],
    "questions": [

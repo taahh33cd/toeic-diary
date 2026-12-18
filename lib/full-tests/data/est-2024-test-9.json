@@ -49,7 +49,7 @@
    "questionStart": 2,
    "questionEnd": 2,
    "audio": "q2-2.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-9/2.png",
+   "image": "/images/full-tests/est-2024/test-9/2.png",
    "transcript": "2. Look at the picture marked #2 in your test book. A. Some shirts have been hung on a clothing rack. B. A light fixture is attached to a column. C. Some boxes of clothing have been set on the floor. D. Some merchandise is on display in a store.",
    "keywords": [],
    "questions": [
@@ -139,7 +139,7 @@
    "questionStart": 5,
    "questionEnd": 5,
    "audio": "q5-5.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-9/5.png",
+   "image": "/images/full-tests/est-2024/test-9/5.png",
    "transcript": "A. Snow is being cleared away. B. Ricks are being arranged on a walkway. C. Tree branches are being trimmed. D. A shovel is leaning against a flower pot.",
    "keywords": [],
    "questions": [
@@ -2633,7 +2633,7 @@
    "questionStart": 98,
    "questionEnd": 100,
    "audio": "q98-100.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-9/98-100.png",
+   "image": "/images/full-tests/est-2024/test-9/98-100.png",
    "transcript": "M-Cn: This is Yun Kang with local information for Greenville residents. Your taxes have increased significantly this year-I know you've noticed, and you want to know what your money's being spent on! The city is going ahead with four major projects to improve your library, parkland, firehouse, and streets. Work on the firehouse is currently in progress, while the other projects will be started in coming months. Remember: the election for mayor is approaching, and your vote affects what projects become future priorities in the community. The candidates are holding a debate in our studios this Wednesday, and you're all encouraged to attend. Number 98. What does the speaker say residents have noticed? Number 99. Look at the graphic. What is the cost of the project currently being worked on? Number 100. What is scheduled for Wednesday?",
    "keywords": [],
    "questions": [

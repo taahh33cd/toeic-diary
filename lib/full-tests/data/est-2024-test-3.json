@@ -49,7 +49,7 @@
    "questionStart": 2,
    "questionEnd": 2,
    "audio": "q2-2.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-3/2.png",
+   "image": "/images/full-tests/est-2024/test-3/2.png",
    "transcript": "2. Look at the picture marked #2 in your test book. A. They're putting trash in a bag. B. They're taking off their jackets. C. They're facing a shelving unit. D. They're painting a room.",
    "keywords": [],
    "questions": [
@@ -139,7 +139,7 @@
    "questionStart": 5,
    "questionEnd": 5,
    "audio": "q5-5.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-3/5.png",
+   "image": "/images/full-tests/est-2024/test-3/5.png",
    "transcript": "A. A railing is being removed. B. A roof is under construction. C. Some workers are carrying a ladder. D. Some workers are holding sheets of metal.",
    "keywords": [],
    "questions": [
@@ -3329,7 +3329,7 @@
    "questionStart": 98,
    "questionEnd": 100,
    "audio": "q98-100.mp3",
-   "image": "https://tcpolxjxtgptbzpbtwvq.supabase.co/storage/v1/object/public/audio/full-tests/est-2024/test-3/98-100.png",
+   "image": "/images/full-tests/est-2024/test-3/98-100.png",
    "transcript": "Good morning. My presentation will look closely at the nutritional benefits of eating fruit. Patients often wonder whether the amount of sugar in fruit makes fruit unhealthy, and some even consider limiting it in their diet. But it's more nuanced than that. Last year, I published a paper reporting on my research on eating the current recommended serving of fruit each day versus eating less of it for weight-loss purposes. I'll spend the next 45 minutes going through the results, and then it'll be time for the coffee break. During the coffee break, feel free to wander to the dining room, where our sponsor has set up a booth to sample a new nutritional beverage. Number 98. Who is the speaker? Number 99. What did the speaker do last year? Number 100. According to the speaker, where can the listeners test a product?",
    "keywords": [],
    "questions": [
