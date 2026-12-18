@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { imagesFrom, sheetFrom } from "@/lib/vocab/library-sheet";
+import { naturalCompare, tagsFrom } from "@/lib/vocab/deck-facets";
 import { metaFrom } from "@/lib/vocab/library-server";
 import { audit, auditEdit, can, requireHq } from "@/lib/hq/access";
 import { namesOf } from "@/lib/hq/review";
@@ -40,6 +41,8 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
     meta,
     sheet: sheetFrom(d.sheet),
     images: imagesFrom(d.sheet),
+    tags: tagsFrom(d.sheet),
+    allTags: await tatCaNhan(),
     status: d.libraryStatus,
     dirty: d.sheetDirty,
     publishAt: d.publishAt,
@@ -102,7 +105,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   const r = await prisma.vocabDeck.update({
     where: { id },
     data: {
-      sheet: { ...sheet, meta, images },
+      sheet: { ...sheet, meta, images, tags: tagsFrom(d.sheet) },
       lastEditedBy: gate.userId,
       ...(live
         ? { sheetDirty: true }
@@ -134,4 +137,12 @@ export async function DELETE(_req: NextRequest, { params }: Ctx) {
   await prisma.vocabDeck.delete({ where: { id } });
   await audit(gate.userId, "deck.delete", { deckId: id, detail: { title: d.title } });
   return NextResponse.json({ ok: true });
+}
+
+/** Mọi nhãn đã dùng ở các bộ thư viện, để gợi ý khi gắn nhãn. */
+async function tatCaNhan(): Promise<string[]> {
+  const ds = await prisma.vocabDeck.findMany({ where: { libraryStatus: { not: null } }, select: { sheet: true } });
+  const m = new Map<string, string>();
+  for (const d of ds) for (const t of tagsFrom(d.sheet)) if (!m.has(t.toLowerCase())) m.set(t.toLowerCase(), t);
+  return [...m.values()].sort(naturalCompare);
 }

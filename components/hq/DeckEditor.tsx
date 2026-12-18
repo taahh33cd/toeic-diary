@@ -17,6 +17,7 @@ import {
 import { playWord } from "@/lib/vocab/audio";
 import { normalizeWord } from "@/lib/vocab/normalize";
 import { ImageBar, ImagePickerDialog, RowImage, type Img } from "./DeckImages";
+import { DeckTags } from "./DeckTags";
 
 type Status = "draft" | "published" | "archived";
 interface Meta {
@@ -85,6 +86,7 @@ export function DeckEditor({ id }: { id: string }) {
   const [kws, setKws] = useState<Record<string, string[]>>({});
   const [dangTim, setDangTim] = useState<Set<string>>(new Set());
   const [doiAnh, setDoiAnh] = useState<string | null>(null);
+  const [tagInfo, setTagInfo] = useState<{ tags: string[]; all: string[] } | null>(null);
 
   const version = useRef(0);
   const savedVersion = useRef(0);
@@ -101,6 +103,7 @@ export function DeckEditor({ id }: { id: string }) {
         setMeta(j.meta);
         setSheet(j.sheet);
         setImages(j.images ?? {});
+        setTagInfo({ tags: j.tags ?? [], all: j.allTags ?? [] });
         base.current = j.updatedAt;
         setInfo({
           status: j.status, dirty: j.dirty, publishAt: j.publishAt, publishedAt: j.publishedAt,
@@ -525,6 +528,18 @@ export function DeckEditor({ id }: { id: string }) {
         <p className="text-xs md:col-span-2" style={{ color: MUTED }}>
           Ai học được: HV đã đăng ký <b>Khoá 0 trở lên</b>. Tài khoản miễn phí thấy bộ trong Thư viện nhưng bị khoá.
         </p>
+        {tagInfo && (
+          <DeckTags
+            deckId={id}
+            title={meta.title}
+            part={meta.part}
+            tags={tagInfo.tags}
+            allTags={tagInfo.all}
+            onSaved={(at) => {
+              base.current = at;
+            }}
+          />
+        )}
       </section>
 
       {notice && (
