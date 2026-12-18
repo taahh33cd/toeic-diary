@@ -5,7 +5,9 @@ Quét 18/12/2026: so khớp mẫu chữ trên cả 370 ảnh của 20 đề, r�
 
 **Tổng: 39 ảnh** — EST 2024: 38, EST 2026: 1.
 
-Hiện ở: thi thử full test (`/skills/full-tests`), luyện từng Part, màn xem lại bài làm (nhật ký, admin). Bài kiểm tra trình độ (`/kiem-tra-trinh-do`) đã đổi sang ảnh sạch.
+**Đã xoá watermark cả 39 ảnh (18/12/2026)**: ảnh EST 2024 đã làm sạch nằm ở `public/images/full-tests/est-2024/` (bản gốc vẫn trên Supabase Storage, không còn dùng); đường dẫn trong `lib/full-tests/data` đã đổi. Cột "Ảnh" bên dưới là link bản gốc.
+
+Từng hiện ở: thi thử full test (`/skills/full-tests`), luyện từng Part, màn xem lại bài làm (nhật ký, admin). Bài kiểm tra trình độ (`/kiem-tra-trinh-do`) đã đổi sang ảnh sạch.
 
 | Đề | Part | Câu | Ảnh |
 |---|---|---|---|
