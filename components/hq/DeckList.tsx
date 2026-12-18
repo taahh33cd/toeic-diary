@@ -217,7 +217,8 @@ export function DeckList() {
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Tìm tên bộ hoặc từ bên trong (vd: invoice)…"
                 aria-label="Tìm bộ theo tên hoặc từ"
-                className="flex-1 min-w-0 outline-none text-sm bg-transparent"
+                className="flex-1 min-w-0 text-sm bg-transparent"
+                style={{ outline: "none", boxShadow: "none" }}
               />
               {q && (
                 <button onClick={() => setQ("")} aria-label="Xoá ô tìm" className="material-symbols-outlined text-[18px]" style={{ color: MUTED }}>
@@ -248,6 +249,7 @@ export function DeckList() {
                       key={v}
                       onClick={() => bat(g, v)}
                       aria-pressed={on}
+                      aria-label={`${GROUP_NAME[g]} ${label}, ${n} bộ`}
                       className="rounded-full px-3 text-[13px] font-semibold disabled:opacity-40"
                       disabled={!on && n === 0}
                       style={{ height: 32, border: `1px solid ${on ? GREEN : "#cfd8d4"}`, background: on ? GREEN : "#fff", color: on ? "#fff" : "#16201b" }}
